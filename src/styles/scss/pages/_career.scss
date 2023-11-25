@@ -1,0 +1,145 @@
+.career-page-wrapper {
+
+
+    & .bi-quote-180::before {
+        transform: rotate(180deg);
+        vertical-align: 5px;
+        padding-right: 8px;
+      }
+    & .bi-quote::before {
+        
+        vertical-align: 5px;
+        padding-right: 8px;
+      }
+
+    section{
+        margin-bottom: 4rem;
+    }
+
+    & #hero-section{
+        margin-bottom: unset !important;
+    }
+
+  & .banner-wrapper {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    & img {
+      z-index: -1;
+    }
+    & .banner-text {
+      z-index: 9;
+      font-size: 1.2rem;
+      & blockquote {
+        font-size: 1.5rem;
+      }
+     
+    }
+  }
+
+  & #dream-job {
+    // color: var(--kh-secondary);
+    & .main-title{
+        font-size: 2rem;
+        color: #fff;
+    }
+    & .dream-content {
+      background-color: var(--kh-primary);
+      color: #fff;
+      padding: 36px 24px 22px;
+    }
+    & .skew-out {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 0;
+      padding-bottom: 8.7489%;
+      color: var(--kh-primary);
+
+      &::after {
+        content: "";
+        position: absolute;
+        transform: skewY(-5deg);
+        transform-origin: top left;
+        width: 100%;
+        height: 0;
+        padding-bottom: 8.7489%;
+        background: currentColor;
+        top: 0;
+      }
+    }
+  }
+  
+  & #find-job,#entry-job{
+    & .main-title{
+        font-size: 1.5rem;
+    }
+    & .job-sury{
+        gap:2rem;
+    }
+    & h4{
+        line-height: 1;
+    }
+  }
+
+  & #job-testimonials-slider{
+    & blockquote{
+        font-size: 1.5rem;
+    }
+    & .user-info{
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #000;
+        & span{
+            font-weight: 400;
+        }
+    }
+  }
+
+  & #entry-job{
+    & .entey-card{
+        border: 1px solid #ccc;
+        
+    margin-top: 2rem;
+        img{
+            height: auto;
+            width: 100%;
+        }
+        h2{
+            font-size: 1.35rem;
+        }
+        p{
+          min-height: 180px;
+        }
+    }
+  }
+
+  #cta{
+    & .ctva-wrapper{
+      gap: 2.5rem;
+      background-color: var(--kh-ternary);
+      padding: 40px;
+      border-radius: 1rem;
+      flex-wrap: wrap;
+      color: #fff;
+      & .info-box{
+        flex:1
+      }
+      & .title{
+        color:#fff;
+      }
+      & a{
+        color:#fff;
+      }
+    }
+
+    & .apply{
+      background-color: var(--kh-primary);
+      text-align: center;
+    }
+  }
+
+}

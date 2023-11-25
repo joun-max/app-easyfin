@@ -1,0 +1,54 @@
+.over-all-review {
+  background-color: #fff;
+  border: 1px solid #f4f4f4;
+  padding: 1.5rem;
+
+  & > div:not(:last-child) {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  & .start-sys {
+    & td {
+      padding: 1px 5px;
+    }
+  }
+}
+
+.clearfix {
+  &::before,
+  ::after {
+    display: table;
+    content: "";
+    line-height: 0;
+  }
+
+  &::after {
+    clear: both;
+  }
+  & img {
+    float: right;
+    margin:0 0 20px 20px;
+  }
+}
+.profile-side-section{
+ & > div:not(:last-child){
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+ }
+
+.profile-side-table{
+    width: 100%;
+
+    & td,th{
+        text-align: left;
+        vertical-align: top;
+        font-size: 18px;
+        line-height: 20px;
+        padding: 8px;
+    }
+}
+}
+

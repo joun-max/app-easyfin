@@ -1,0 +1,89 @@
+/**
+Home Page
+*/
+
+/* Hero Sectino start */
+.hero-banner {
+  padding: 60px 0 90px;
+  & .hero-heading {
+    font-size: calc(1vw + 3rem);
+    & span {
+      color: var(--kh-primary);
+    }
+  }
+  & .Typewriter{
+    display: inline;
+  }
+  & .Typewriter__cursor {
+      color: var(--heading) !important;
+      font-weight: 400;
+  
+  }
+  & p {
+    font-size: 1.2rem;
+  }
+  & .illustration-one {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 25.44%;
+    z-index: -1;
+    @media screen and (max-width:996px) {
+      width: 35vw;
+    }
+    @media screen and (max-width:600px) {
+      width: 100%;
+    }
+   
+  }
+  & .illustration-two {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28.05%;
+    z-index: -1;
+    @media screen and (max-width:600px) {
+      display: none;
+    }
+    @media screen and (max-width:996px) {
+      width: 35vw;
+    }
+  }
+}
+
+/** card block start */
+.calc-card-item {
+  border: 1px solid $primary;
+  border-radius: 10px;
+  padding: 3rem 1.5rem;
+  background: #fff;
+  transition: all 0.3s ease-in-out;
+  text-align: center;
+
+  & .calc-card-image-block {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+
+    & .calc-card-image {
+      height: 100%;
+      max-width: 100%;
+    }
+  }
+  & .calc-card-heading {
+  }
+  & .calc-card-content {
+  }
+  & a.btn {
+  }
+
+  &:hover {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border-color: $ternary;
+  }
+
+}
+.calculator-content{
+  user-select: none;
+}
+/* Card vlock end */

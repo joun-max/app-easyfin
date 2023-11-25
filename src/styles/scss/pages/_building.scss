@@ -1,0 +1,204 @@
+.building-saving {
+  #saving-contract {
+    margin-top: 2rem;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  section {
+    margin-bottom: 4rem;
+  }
+
+  #rate-risk {
+    .rate-risk-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      gap: 1.2rem;
+      padding: 3rem 2rem;
+      border-radius: 5px;
+      transition: 0.3s ease-in-out;
+      min-height: 320px;
+      margin-bottom: 2rem;
+      &.one {
+        background-color: var(--kh-primary);
+        & h2,
+        h6,
+        h4 {
+          color: #fff;
+        }
+        & .link-no-style {
+          color: #fff;
+        }
+      }
+      &.two {
+        background-color: var(--kh-ternary);
+
+        & h2,
+        h6,
+        h4 {
+          color: #fff;
+        }
+      }
+      &:hover {
+        box-shadow: 0px 0px 15px 1px #2f2e2e;
+      }
+      & h2 {
+        font-size: 1.55rem;
+      }
+      & h6 {
+        font-size: 1.2rem;
+        line-height: 1.8;
+      }
+
+      & h4 {
+        font-size: 1.25rem;
+        font-weight: 500;
+      }
+    }
+  }
+  .busp {
+    .sc-title {
+      font-size: 1.8rem;
+    }
+    h2.main-title {
+      font-size: 1.125rem;
+      margin-bottom: 2rem !important;
+      line-height: 1.5;
+      letter-spacing: .2px;
+    }
+  }
+
+  #new-inform {
+    img {
+      width: 100%;
+    }
+  }
+
+  #amenties {
+    & .amtes {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      & img {
+        border-radius: 50%;
+        width: 100px;
+        height: auto;
+      }
+      & .title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-top: 1.25rem;
+      }
+    }
+  }
+
+  #house-card-section {
+    & .info-card {
+      border: 1px solid #ccc;
+      border-radius: 1rem;
+      padding: 1.8rem;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      
+      @media screen and (max-width:768px) {
+        margin-bottom: 2rem;
+      }
+      & .title {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      & .sub-title {
+        margin-bottom: 2rem;
+      }
+    }
+  }
+
+  #cta{
+    & .ctva-wrapper{
+      gap: 2.5rem;
+      background-color: var(--kh-primary);
+      padding: 40px;
+      border-radius: 1rem;
+      flex-wrap: wrap;
+      color: #fff;
+      & .title{
+        color:#fff;
+      }
+      & a{
+        color:#fff;
+      }
+    }
+  }
+
+  #bottom-section{
+    & .btm-flex{
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+    }
+    & .info-card{
+      border: 1px solid #ccc;
+      border-radius: 1rem;
+      padding: 1.8rem;
+      flex: 1 0 30%;
+      @media screen and (max-width:600px) {
+        flex: 1 0 100%;
+      }
+      & .title {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+    }
+  }
+
+
+}
+
+.foerderungen-bausparen-wrapper{
+#hero-contract{
+  & img{
+    width:100%;
+    height: auto;
+  }
+  & p{
+    font-size: 1.125rem;
+  }
+}
+
+#card-section{
+  & .btm-flex{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+  }
+  & .info-card{
+    border: 1px solid #ccc;
+    border-radius: 1rem;
+    padding: 1.8rem;
+    flex: 1 0 45%;
+    @media screen and (max-width:600px) {
+      flex: 1 0 100%;
+    }
+    & .title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    & p{
+      min-height: 80px;
+    }
+  }
+}
+
+  }

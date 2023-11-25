@@ -1,0 +1,55 @@
+/*--
+/* Button CSS
+/*----------------------------------------*/
+
+@each $color, $value in $theme-colors {
+  .btn-#{$color} {
+    @if $color == "primary" {
+      @include button-variant(
+        $value,
+        $value,
+        $color: $white,
+        $hover-background: $ternary
+      );
+    } @else if $color == "secondary" {
+      @include button-variant(
+        $value,
+        $value,
+        $color: $white,
+        $hover-background: $ternary
+      );
+    } @else if $color == "ternary" {
+      @include button-variant(
+        $value,
+        $value,
+        $color: $white,
+        $hover-background: $primary,
+        $hover-color: $white
+      );
+    } @else {
+      @include button-variant($value, $value);
+    }
+    // line-height: 1.5;
+  }
+}
+
+@each $color, $value in $theme-colors {
+  .btn-outline-#{$color} {
+    @if $color == "primary" {
+      @include button-outline-variant(
+        $value,
+        $white,
+        $active-background: $value,
+        $active-border: $value,
+        $active-color: $white
+      );
+    } @else if $color == "secondary" {
+      @include button-outline-variant($value, $white);
+    } @else if $color == "ternary" {
+      @include button-outline-variant($value, $white);
+    } @else {
+      @include button-outline-variant($value);
+    }
+  }
+}
+

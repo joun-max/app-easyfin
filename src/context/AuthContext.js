@@ -1,0 +1,151 @@
+// ** React Imports
+import { createContext, useEffect, useState } from 'react';
+
+// ** Next Import
+import { useRouter } from 'next/router';
+
+// ** Axios
+import axios from 'axios';
+
+// ** Config
+import authConfig from 'src/configs/auth';
+//import mock from 'src/@fake-db/mock'
+import dayjs from 'dayjs';
+
+// ** Defaults
+const defaultProvider = {
+  setPartnerOnboarding: () => null,
+  applicantData: {
+    houseHold: {},
+    finance: {}
+  },
+  setApplicantData: () => null,
+  user: null,
+  loading: true,
+  setUser: () => null,
+  setLoading: () => Boolean,
+  login: () => Promise.resolve(),
+  logout: () => Promise.resolve(),
+  register: () => Promise.resolve()
+};
+const AuthContext = createContext(defaultProvider);
+
+const AuthProvider = ({ children }) => {
+  // ** States
+
+  const [applicantData, setApplicantData] = useState(defaultProvider.applicantData);
+  const [user, setUser] = useState(defaultProvider.user);
+  const [loading, setLoading] = useState(defaultProvider.loading);
+
+  // ** Hooks
+  const router = useRouter();
+
+  useEffect(() => {
+    console.log('AUTHHH');
+
+    let user = JSON.parse(localStorage.getItem('userData'));
+    if (user) {
+      user['role'] = 'admin';
+      setUser(user);
+    }
+
+    const initAuth = async () => {
+      //  debugger
+      const storedToken = window.localStorage.getItem(authConfig.storageTokenKeyName);
+      if (storedToken) {
+        setLoading(true);
+        //mock.restore()
+        await axios
+          .get(`${process.env.API_URL}/auth`, {
+            headers: {
+              Authorization: storedToken
+            }
+          })
+          .then(async (response) => {
+            setLoading(false);
+            let role = '';
+            console.log('asas', response.data.data);
+            if (response.data.data.userType === 1) {
+              role = 'admin';
+            }
+            setUser({ ...response.data.data, role: 'admin' });
+          })
+          .catch((err) => {
+            console.log('jhgfjsg', err);
+            localStorage.removeItem('userData');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('accessToken');
+            setUser(null);
+            setLoading(false);
+            if (authConfig.onTokenExpiration === 'logout' && !router.pathname.includes('login')) {
+              router.replace('/login');
+            }
+          });
+      } else {
+        setLoading(false);
+      }
+    };
+
+    // initAuth()
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleLogin = (params, errorCallback) => {
+    //mock.restore()
+    axios
+      .post(`${process.env.API_URL}/auth/login`, params)
+      .then((response) => {
+        params.rememberMe
+          ? localStorage.setItem(authConfig.storageTokenKeyName, response.data.accessToken)
+          : null;
+
+        console.log(response.data.data);
+        setUser({ ...response.data.data, role: 'admin' });
+        console.log('here');
+        localStorage.setItem('userData', JSON.stringify({ ...response.data.data, role: 'admin' }));
+        localStorage.setItem('accessToken', response.data.accessToken);
+
+        router.push('/dashboard/partner');
+      })
+      .catch((err) => {
+        if (errorCallback) errorCallback(err);
+      });
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    window.localStorage.removeItem('userData');
+    window.localStorage.removeItem(authConfig.storageTokenKeyName);
+    router.push('/');
+  };
+
+  const handleRegister = (params, errorCallback) => {
+    axios
+      .post(authConfig.registerEndpoint, params)
+      .then((res) => {
+        if (res.data.error) {
+          if (errorCallback) errorCallback(res.data.error);
+        } else {
+          handleLogin({ email: params.email, password: params.password });
+        }
+      })
+      .catch((err) => (errorCallback ? errorCallback(err) : null));
+  };
+
+  const values = {
+    applicantData,
+    setApplicantData,
+    user,
+    loading,
+    setUser,
+    setLoading,
+    login: handleLogin,
+    logout: handleLogout,
+    register: handleRegister
+  };
+
+  return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;
+};
+
+export { AuthContext, AuthProvider };

@@ -1,0 +1,73 @@
+const Typography = theme => {
+  return {
+    h1: {
+      fontWeight: 600,
+      fontSize:"2.5rem",
+      color: theme.palette.text.primary
+    },
+    h2: {
+      fontWeight: 600,
+      fontSize:"2rem",
+      color: theme.palette.text.primary
+    },
+    h3: {
+      fontWeight: 600,
+      fontSize:"1.75rem",
+      color: theme.palette.text.primary
+    },
+    h4: {
+      fontWeight: 600,
+      fontSize:"1.5rem",
+      color: theme.palette.text.primary
+    },
+    h5: {
+      fontWeight: 500,
+      fontSize:"1.25rem",
+      color: theme.palette.text.primary
+    },
+    h6: {
+      fontWeight:500,
+      fontSize:"1.125rem",
+      color: theme.palette.text.primary
+    },
+    subtitle1: {
+      color: theme.palette.text.primary,
+      fontSize:"11px",
+      fontWeight:500,
+      lineHeight:"11px !important",
+    },
+    subtitle2: {
+      color: theme.palette.text.primary,
+      fontSize:"11px",
+      fontWeight:"600 !important",
+      lineHeight:"14px !important",
+
+
+    },
+    body1: {
+      color: theme.palette.text.primary,
+      fontSize:"14px",
+      fontWeight:400,
+      lineHeight:"14px !important"
+
+    },
+    body2: {
+      color: theme.palette.text.primary,
+      fontSize:"14px",
+      fontWeight:600,
+      lineHeight:"16px !important"
+
+    },
+    button: {
+      color: theme.palette.text.primary
+    },
+    caption: {
+      color: theme.palette.text.secondary
+    },
+    overline: {
+      color: theme.palette.text.secondary
+    }
+  }
+}
+
+export default Typography

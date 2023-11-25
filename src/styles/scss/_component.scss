@@ -1,0 +1,10 @@
+// Add Components here
+@import "./component/button";
+@import "./component/testimonial";
+@import "./component/breadcrumb";
+
+.btn{
+    padding-inline: 1.188rem !important;
+    padding: 8px;
+    line-height: 1.5;
+}

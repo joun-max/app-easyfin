@@ -1,0 +1,360 @@
+import React ,{useState,useEffect}from 'react'
+import { Grid, Button, Select, MenuItem, Backdrop, CircularProgress, FormGroup, Typography, IconButton  } from "@mui/material";
+import dayjs from "dayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import * as yup from "yup";
+import { useForm, Controller } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { errorTransaltion, countryList } from "@/helper";
+import {
+    CsTextField,
+    CsSelect,
+    CsDatepicker,
+    CsFormLabel,
+  } from "@/@core/components/styledComponents";
+  import { useAuth } from "@/hooks/useAuth";
+  import FormError from "@/views/components/FormError";
+  import { ApiOnboarding } from "@/services/api/ApiOnboarding";
+  import { Icon } from '@iconify/react';
+
+function BasicForm({partnerOnboarding,toggleSideBar,setPartnerOnboarding}) {
+    const [loading, setLoading] = useState(false);
+    const {user} = useAuth();
+
+    const schema = yup.object().shape({
+      firstName: yup.string().required(errorTransaltion.required),
+      lastName: yup.string().required(errorTransaltion.required),
+      dob: yup.date().required(errorTransaltion.required).typeError(errorTransaltion.required),
+      phoneNumber: yup.number().required(errorTransaltion.required).typeError(errorTransaltion.required),
+      email: yup.string().email(),
+      fax: yup.number().required(errorTransaltion.required).typeError(errorTransaltion.required),
+      street: yup.string().required(errorTransaltion.required),
+      building: yup.string().required(errorTransaltion.required),
+      city: yup.string().required(errorTransaltion.required),
+      zipCode: yup.string().required(errorTransaltion.required),
+      state: yup.string().required(errorTransaltion.required),
+      country: yup.string().required(errorTransaltion.required),
+    });
+  
+    const {
+      control,
+      setError,
+      handleSubmit,
+      setValue,
+      formState: { errors ,isDirty},
+    } = useForm({
+      defaultValues: partnerOnboarding,
+      mode: "onBlur",
+      resolver: yupResolver(schema),
+    });
+  
+    useEffect(() => {
+      setValue('firstName',partnerOnboarding?.firstName)
+      setValue('lastName',partnerOnboarding?.lastName)
+      setValue('dob',partnerOnboarding?.dob)
+      setValue('phoneNumber',partnerOnboarding?.phoneNumber)
+      setValue('email',partnerOnboarding?.email)
+      setValue('fax',partnerOnboarding?.fax)
+      setValue('building',partnerOnboarding?.address?.building)
+      setValue('street',partnerOnboarding?.address?.street)
+      setValue('city',partnerOnboarding?.address?.city)
+      setValue('state',partnerOnboarding?.address?.state)
+      setValue('zipCode',partnerOnboarding?.address?.zipCode)
+      setValue('country',partnerOnboarding?.address?.country)
+      
+  
+    },[partnerOnboarding]);
+  
+  
+    const submit = (data) => {
+      setLoading(true);
+      let sentData = {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        dob: data.dob,
+        phoneNumber: data.phoneNumber,
+        fax: data.fax,
+        address: {
+          building: data.building,
+          street: data.street,
+          city: data.city,
+          state: data.state,
+          zipCode: data.zipCode,
+          country: data.country,
+        },
+      };
+  if(isDirty){
+      setPartnerOnboarding({ ...partnerOnboarding, ...sentData });
+      ApiOnboarding.saveBasicInfo(user.id, sentData)
+        .then((res) => {
+          if (res && res.code === 200) {
+            setLoading(false);
+           
+          } else {
+            setLoading(false);
+  
+            toast.error("Somthing went wrong", {
+              position: toast.POSITION.BOTTOM_LEFT,
+            });
+          }
+        })
+        .catch((err) => {
+          setLoading(false);
+  
+          toast.error("Somthing went wrong", {
+            position: toast.POSITION.BOTTOM_LEFT,
+          });
+        });
+      }
+    };
+  return (
+    <form onSubmit={handleSubmit(submit)} >
+        <Grid container spacing={3}>
+          <Grid item xs={11}>
+            <Typography as="p" variant='h5'>Basic Information</Typography>
+          </Grid>
+          <Grid item xs={1} textAlign={"right"}>
+            <IconButton onClick={toggleSideBar}><Icon icon="ion:close-outline" /></IconButton>
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Vorname</CsFormLabel>
+              <Controller
+                name="firstName"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="firstName" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Nachname</CsFormLabel>
+              <Controller
+                name="lastName"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="lastName" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup fullWidth>
+              <CsFormLabel className="required">Geburtsdatum</CsFormLabel>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                {/* <DemoContainer components={["DatePicker", "DatePicker"]}> */}
+                <Controller
+                  name="dob"
+                  control={control}
+                  render={({ field: { value, onChange, onBlur } }) => (
+                    <CsDatepicker
+                      value={dayjs(value)}
+                      onChange={(newValue) => onChange(newValue)}
+                    />
+                  )}
+                />
+                {/* </DemoContainer> */}
+              </LocalizationProvider>
+            </FormGroup>
+            <FormError errors={errors} name="dob" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Mobilnummer</CsFormLabel>
+              <Controller
+                name="phoneNumber"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="number"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="phoneNumber" />
+          </Grid>
+
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Fax</CsFormLabel>
+              <Controller
+                name="fax"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="number"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="fax" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">E-Mail</CsFormLabel>
+              <Controller
+                name="email"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField type="email" value={value} disabled />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="email" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Hausnummer</CsFormLabel>
+              <Controller
+                name="building"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="building" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Stadt</CsFormLabel>
+              <Controller
+                name="city"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="city" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Straße</CsFormLabel>
+              <Controller
+                name="street"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="street" />
+          </Grid>
+
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Staat/Provinz</CsFormLabel>
+              <Controller
+                name="state"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="state" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">PLZ/Postleitzahl</CsFormLabel>
+              <Controller
+                name="zipCode"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsTextField
+                    type="text"
+                    value={value}
+                    onChange={onChange}
+                    onBlur={onBlur}
+                  />
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="zipCode" />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <FormGroup>
+              <CsFormLabel className="required">Country</CsFormLabel>
+              <Controller
+                name="country"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <CsSelect
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={value}
+                    onChange={onChange}
+                  >
+                    {countryList.map((item, key) => {
+                      return (
+                        <MenuItem value={item.code3} key={key}>
+                          {item.name}
+                        </MenuItem>
+                      );
+                    })}
+                  </CsSelect>
+                )}
+              />
+            </FormGroup>
+            <FormError errors={errors} name="country" />
+          </Grid>
+          <Grid
+            item
+            xs={12}
+            sx={{ display: "flex", justifyContent: "space-between" }}
+          >
+
+            <Button  variant="contained" type="submit" size="medium">
+            Submit 
+            </Button>
+          </Grid>
+        </Grid>
+      </form>
+  )
+}
+
+export default BasicForm

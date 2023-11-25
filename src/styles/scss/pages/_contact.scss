@@ -1,0 +1,26 @@
+.contact_title {
+    font-size: 17px;
+    color: var(--kh-primary);
+    padding-left: 40px;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+
+    &:before{
+        content: "";
+        position: absolute;
+        width: 24px;
+        height: 1px;
+        background:  var(--kh-primary);
+        left: 0;
+        top: 14px;
+    }
+}
+
+.contact_information_section{
+    & a.call{
+        color: var(--kh-primary) !important;
+        font-size: 1.125rem !important;
+    }
+}
+

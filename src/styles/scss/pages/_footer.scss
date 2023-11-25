@@ -1,0 +1,97 @@
+footer{
+    padding-top: 4rem;
+    background-color: #151922;
+}
+
+.footer_wrapper{
+    padding-bottom: 3rem;
+    & a{
+        text-decoration: none;
+        color: #fff;
+        line-height: 44px;
+        font-size: 1.0625rem;
+        &:hover{
+            color: var(--kh-primary);
+        }
+    }
+    & p{
+        line-height: 27px;
+        font-size: 1.0625rem;
+        color: #fff;
+    }
+
+    .footer-title{
+        padding-bottom: 1rem;
+        margin-bottom: 1.125rem;
+        color: #fff;
+        position: relative;
+        width: fit-content;
+        &:before{
+            position: absolute;
+    content: '';
+    width: 70%;
+    height: 3px;
+    background: var(--kh-primary);
+    left: 0;
+    bottom: 0;
+        }
+
+    }
+
+    .mobile,.email{
+        line-height: 28px;
+    }
+    .mobile{
+        font-size: 1.125rem;
+        margin-top: 1.25rem;
+        margin-bottom: 1.95rem;
+        display: flex;
+    }
+
+    .social-icon{
+        margin: 0;
+        padding: 0;
+        
+    }
+    .social-icon li{
+        list-style: none;
+    }
+
+    .social-icon a {
+        padding: 0.7rem;
+        border: 1px solid #d7d7d7;
+        border-radius: 5px;
+        text-align: center;
+        line-height: 33px;
+        color: rgba(0,0,0);
+        margin-right: .625rem;
+        transition: .3s ease-in-out;
+        background-color: #fff;
+
+        &:hover{
+            
+                background: var(--prime-five);
+                border-color: var(--prime-five);
+                color: #fff;
+            
+        }
+    }
+
+}
+
+.bottom-footer{
+    padding: 1rem;
+    background-color: #1F2530;
+    color: #fff;
+    & a{
+        text-decoration: none;
+        color: #fff;
+        line-height: 2.5rem;
+        font-size: 1.0625rem;
+        margin-right: 1.25rem;
+
+        &:hover{
+            color: var(--kh-primary);
+        }
+    }
+}

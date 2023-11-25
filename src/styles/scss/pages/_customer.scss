@@ -1,0 +1,14 @@
+.radio-box{
+    border: 1px solid rgba(0, 0, 255, 0.3);
+    cursor: pointer;
+    display: block;
+    height: 50px;
+    display: flex;
+}
+.radio-box:hover{
+    border: 1px solid rgba(0, 0, 255, .6);
+}
+.radio-box.active{
+    border: 1px solid rgba(0, 0, 255, 1);
+    background-color:  rgba(0, 0, 255, .1);
+}

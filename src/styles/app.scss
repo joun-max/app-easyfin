@@ -1,0 +1,239 @@
+@import "/node_modules/bootstrap/scss/functions";
+// Custom  overrides
+@import "./scss/variables";
+@import "/node_modules/bootstrap/scss/variables";
+@import "/node_modules/bootstrap/scss/variables-dark";
+@import "/node_modules/bootstrap/scss/maps";
+@import "/node_modules/bootstrap/scss/mixins";
+@import "/node_modules/bootstrap/scss/utilities";
+$utilities: map-merge(
+  $utilities,
+  (
+    "cursor": (
+      property: cursor,
+      class: cursor,
+      responsive: true,
+      values: auto pointer grab,
+    ),
+  )
+);
+@import "/node_modules/bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+// @import "/node_modules/bootstrap/scss/offcanvas";
+
+@import "./scss/component";
+
+/*
+Remove junk from below
+*/
+@import "./scss/navbar";
+@import "./scss/main";
+@import "./scss/framework";
+@import "./scss/responsive";
+@import "./scss/nice-select";
+//
+@import "./scss/page";
+
+p{
+  hyphens: auto;
+}
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 990;
+  // padding-top: 12px;
+  // padding-bottom: 12px;
+  background: #fff;
+  box-shadow: 0 13px 35px -12px rgba(35, 35, 35, 0.1);
+}
+
+.header_logo{
+  width: 100%;
+  height: 70px;
+}
+
+.about_section_img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.bg-wrapper {
+  background: #1f1f1f;
+  border-radius: 40px;
+}
+
+.bg-wrapper .sc-title {
+  color: #ff3294;
+}
+
+form.row.contact-form {
+  box-shadow: 0px 0px 8px 2px #d5d5d5;
+  padding: 45px 30px;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+}
+
+.error {
+  font-size: 14px;
+  line-height: 20px;
+  color: #dc3545;
+  margin: 0;
+  margin-top: 5px;
+}
+
+.finiance_form {
+  padding: 1rem 2rem 2.5rem;
+  border-radius: 4px;
+  box-shadow: -3px 3px 11px 0px #0000006b;
+  margin-top: 4rem;
+}
+
+.btn_scroll_top {
+  outline: unset;
+  border: unset;
+  background: transparent;
+  border-radius: 50%;
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 9999;
+  line-height: 0;
+  padding: 0;
+  color: var(--kh-primary);
+}
+
+.navbar-toggler {
+  width: 44px;
+  height: 38px;
+  padding: 0;
+  box-shadow: none;
+  position: relative;
+  z-index: 99;
+  border: none;
+  background: var(--kh-primary);
+  border-radius: 6px;
+}
+
+label {
+  font-family: var(--app-sec-font);
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+label.form-label {
+  font-family: var(--app-sec-font);
+  font-weight: 500;
+  font-size: 1.125rem;
+}
+
+.letter_wrapper {
+  gap: 0.4rem;
+  margin-top: 3rem;
+}
+
+.lexikon_letter:not(.disabled) {
+  border: 1px solid var(--kh-primary);
+  border-radius: 2px;
+  color: var(--kh-primary);
+  text-decoration: none;
+  padding: 1rem;
+  line-height: 0.51;
+  font-family: var(--app-sec-font);
+}
+
+.lexikon_letter.disabled {
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  color: #ccc;
+  text-decoration: none;
+  padding: 1rem;
+  line-height: 0.51;
+  font-family: var(--app-sec-font);
+}
+
+.lexikon_letter:hover:not(.disabled) {
+  color: var(--kh-secondary);
+  border: 1px solid var(--kh-secondary);
+}
+
+.accrodian_wrapper {
+  margin-top: 2.5rem;
+}
+
+.input-group {
+  display: inline-flex;
+  border: 1px solid #ced4da;
+  border-radius: 0.3rem;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: #80c4e6;
+  }
+
+  & input,
+  & span {
+    border: unset;
+  }
+
+  &.invalid {
+    border: 1px solid #dc3545;
+  }
+}
+
+.btn_scroll_top:after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  top: 100%;
+  left: 5%;
+  height: 10px;
+  width: 90%;
+  opacity: 1;
+  background: radial-gradient(ellipse at center, #0188cc85 0, transparent 80%);
+}
+
+.slider_item {
+  align-self: center;
+}
+
+.slider_image {
+  height: auto;
+}
+
+.swiper-android .swiper-slide,
+.swiper-wrapper {
+  padding-bottom: 3rem;
+}
+
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-bullets.swiper-pagination-horizontal,
+.swiper-pagination-custom,
+.swiper-pagination-fraction {
+  top: 95%;
+}
+
+.main_logo {
+  width: 200px;
+}
+
+.link-no-style {
+  display: block;
+  text-decoration: none;
+  color: var(--kh-primary);
+}
+
+@media screen and (min-width: 600px) {
+  .main_logo {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 992px) {
+  .sidebar-logo {
+    display: block !important;
+    margin-bottom: 1rem !important;
+    padding-top: unset !important;
+    width: 180px;
+  }
+}

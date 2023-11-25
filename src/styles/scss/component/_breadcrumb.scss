@@ -1,0 +1,21 @@
+.breadcrum_wrapper{
+    min-height: 220px;
+    text-align: center;
+    background-color: var(--kh-primary);
+    color: #fff;
+    padding: 3rem;
+}
+
+.breadcrumb{
+    justify-content: center;
+    margin-top: 2rem;
+
+    & a{
+        color: #fff;
+        text-decoration: none;
+    }
+}
+
+.breadcrumb-item + .breadcrumb-item::before{
+    color: #fff;
+}

@@ -1,0 +1,11 @@
+{
+    "Dashboards": "Dashboards",
+    "Home": "Home",
+    "All Leads": "All Leads",
+    "Partner": "Partner",
+    "List": "List",
+    "Add partner": "Add partner",
+    "lead_form":{
+        "Salutation":"Salutation"
+    }
+}
