@@ -121,7 +121,7 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Further contact option
             </Typography>
-            <
+            <textarea
               name="applicant1.contactOptions"
               className="border_0 c_input"
               onChange={formik.handleChange}></textarea>
