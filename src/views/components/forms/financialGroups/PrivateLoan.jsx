@@ -5,112 +5,117 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
 function PrivateLoan({ closeSideBar }) {
-    const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData } = useAuth();
 
-    const initialState = {
-        rate: '',
-        creditor: '',
-        currentRemainingDebt: '',
-        endOfTerm: '',
-    };
-    const Schema = yup.object({
-        rate: yup.number().required('Field is required'),
-        creditor: yup.string(),
-        currentRemainingDebt: yup
-            .number()
-            .typeError('Only numbers are allowed'),
-        endOfTerm: yup.string(),
-    });
-    const formik = useFormik({
-        initialValues: applicantData.finance?.privateLoan
-            ? applicantData.finance?.privateLoan
-            : initialState,
-        validationSchema: Schema,
-        onSubmit: (values) => {
-            setApplicantData({
-                ...applicantData,
-                finance: {
-                    ...applicantData.finance,
-                    ['privateLoan']: { ...values },
-                },
-            });
-            closeSideBar();
-        },
-    });
-    return (
-        <form onSubmit={formik.handleSubmit}>
-            <Grid container spacing={3}>
-                <Grid item xs={12}>
-                    <label className='f15w400 label_block'>Rate</label>
-                    <TextField
-                        fullWidth
-                        type='text'
-                        className='w-100 c_input'
-                        name='rate'
-                        value={formik.values.rate}
-                        onChange={formik.handleChange}
-                    />
-                    <Typography as='p' fontSize='13px' color='error.main'>
-                        {formik.touched.rate && formik.errors.rate}
-                    </Typography>
-                </Grid>
-                <Grid item xs={12}>
-                    <label className='f15w400 label_block'>Creditor</label>
-                    <TextField
-                        fullWidth
-                        type='text'
-                        className='w-100 c_input'
-                        name='creditor'
-                        value={formik.values.creditor}
-                        onChange={formik.handleChange}
-                    />
-                    <Typography as='p' fontSize='13px' color='error.main'>
-                        {formik.touched.creditor && formik.errors.creditor}
-                    </Typography>
-                </Grid>
-                <Grid item xs={12}>
-                    <label className='f15w400 label_block'>
-                        Current remaining debt
-                    </label>
-                    <TextField
-                        fullWidth
-                        size='small'
-                        type='text'
-                        className='w-100 c_input'
-                        name='currentRemainingDebt'
-                        value={formik.values.currentRemainingDebt}
-                        onChange={formik.handleChange}
-                    />
-                    <Typography as='p' fontSize='13px' color='error.main'>
-                        {formik.touched.currentRemainingDebt &&
-                            formik.errors.currentRemainingDebt}
-                    </Typography>
-                </Grid>
-                <Grid item xs={12}>
-                    <label className='f15w400 label_block'>End of term</label>
-                    <TextField
-                        fullWidth
-                        size='small'
-                        type='text'
-                        className='w-100 c_input'
-                        name='endOfTerm'
-                        value={formik.values.endOfTerm}
-                        onChange={formik.handleChange}
-                    />
-                    <Typography as='p' fontSize='13px' color='error.main'>
-                        {formik.touched.endOfTerm && formik.errors.endOfTerm}
-                    </Typography>
-                </Grid>
-                <Grid item xs={12}>
-                    <Box textAlign='right' mt={4}>
-                        <Button variant='contained' type='submit'>
-                            Save
-                        </Button>
-                    </Box>
-                </Grid>
-            </Grid>
-        </form>
-    );
+  const initialState = {
+    rate: '',
+    creditor: '',
+    currentRemainingDebt: '',
+    endOfTerm: ''
+  };
+  const Schema = yup.object({
+    rate: yup.number().required('Field is required'),
+    creditor: yup.string(),
+    currentRemainingDebt: yup.number().typeError('Only numbers are allowed'),
+    endOfTerm: yup.string()
+  });
+  const formik = useFormik({
+    initialValues: applicantData.finance?.privateLoan
+      ? applicantData.finance?.privateLoan
+      : initialState,
+    validationSchema: Schema,
+    onSubmit: (values) => {
+      setApplicantData({
+        ...applicantData,
+        finance: {
+          ...applicantData.finance,
+          ['privateLoan']: { ...values }
+        }
+      });
+      closeSideBar();
+    }
+  });
+  return (
+    <form onSubmit={formik.handleSubmit}>
+      <Grid container spacing={4}>
+        <Grid item xs={12}>
+          <Typography as="label" variant="label1" mb={1}>
+            Rate
+          </Typography>
+          <TextField
+            fullWidth
+            size="small"
+            type="text"
+            className="w-100 c_input"
+            name="rate"
+            value={formik.values.rate}
+            onChange={formik.handleChange}
+          />
+          <Typography as="p" fontSize="13px" color="error.main">
+            {formik.touched.rate && formik.errors.rate}
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography as="label" variant="label1" mb={1}>
+            Creditor
+          </Typography>
+          <TextField
+            fullWidth
+            size="small"
+            type="text"
+            className="w-100 c_input"
+            name="creditor"
+            value={formik.values.creditor}
+            onChange={formik.handleChange}
+          />
+          <Typography as="p" fontSize="13px" color="error.main">
+            {formik.touched.creditor && formik.errors.creditor}
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography as="label" variant="label1" mb={1}>
+            Current remaining debt
+          </Typography>
+          <TextField
+            fullWidth
+            size="small"
+            type="text"
+            className="w-100 c_input"
+            name="currentRemainingDebt"
+            value={formik.values.currentRemainingDebt}
+            onChange={formik.handleChange}
+          />
+          <Typography as="p" fontSize="13px" color="error.main">
+            {formik.touched.currentRemainingDebt && formik.errors.currentRemainingDebt}
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography as="label" variant="label1" mb={1}>
+            End of term
+          </Typography>
+          <TextField
+            fullWidth
+            size="small"
+            type="text"
+            className="w-100 c_input"
+            name="endOfTerm"
+            value={formik.values.endOfTerm}
+            onChange={formik.handleChange}
+          />
+          <Typography as="p" fontSize="13px" color="error.main">
+            {formik.touched.endOfTerm && formik.errors.endOfTerm}
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Box textAlign="right" mt={4}>
+            <Button variant="contained" type="submit">
+              Save
+            </Button>
+          </Box>
+        </Grid>
+      </Grid>
+    </form>
+  );
 }
 
 export default PrivateLoan;

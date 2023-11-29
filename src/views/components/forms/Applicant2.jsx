@@ -1,18 +1,21 @@
 import {
   Box,
   Divider,
+  FormControl,
+  FormControlLabel,
   Grid,
-  IconButton,
+  Radio,
+  RadioGroup,
   Stack,
-  Typography,
-} from "@mui/material";
-import React from "react";
-import { Icon } from "@iconify/react";
-import { useAuth } from "@/hooks/useAuth";
+  Typography
+} from '@mui/material';
+import React from 'react';
+import { Icon } from '@iconify/react';
+import { useAuth } from '@/hooks/useAuth';
 
 function applicant2({ formik }) {
   // eslint
-    const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData } = useAuth();
 
   const handleApplicantJob = (e) => {
     const val = e.target.value;
@@ -22,9 +25,9 @@ function applicant2({ formik }) {
         ...applicantData.houseHold,
         applicant2: {
           ...applicantData.houseHold.applicant2,
-          typeOfEmployement: val,
-        },
-      },
+          typeOfEmployement: val
+        }
+      }
     });
   };
 
@@ -32,81 +35,29 @@ function applicant2({ formik }) {
     <>
       <Stack direction="row" justifyContent="space-between" mb={2}>
         <Typography as="p" fontWeight={600} variant="subtitle2">
-        Antragsteller 2
+          Antragsteller 2
         </Typography>
         <Icon icon="carbon:trash-can" width={16} />
       </Stack>
 
       <Box className="applicant_form" mt={-1}>
-        <Stack direction="row" justifyContent="start" gap={2}>
-          <Box>
-            <input
-              type="radio"
-              name="applicant2.salutation"
-              id="salutation_herr"
-              value="Herr"
-              onChange={formik.handleChange}
-            />
-            <label
-              htmlFor="salutation"
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-            >
-              Herr
-            </label>
-          </Box>
-          <Box>
-            <input
-              type="radio"
-              name="applicant2.salutation"
-              id="salutation_frau"
-              value="Frau"
-              onChange={formik.handleChange}
-            />
-            <label
-              htmlFor="salutation"
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-            >
-              Frau
-            </label>
-          </Box>
-          <Box>
-            <input
-              type="checkbox"
-              name="applicant2.salutation"
-              id="salutation_frau"
-              value="Prof."
-              onChange={formik.handleChange}
-            />
-            <label
-              htmlFor="salutation"
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-            >
-              Prof.
-            </label>
-          </Box>
-          <Box>
-            <input
-              type="checkbox"
-              name="applicant2.salutation"
-              id="salutation_frau"
-              value="Dr."
-              onChange={formik.handleChange}
-            />
-            <label
-              htmlFor="salutation"
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-            >
-              Dr.
-            </label>
-          </Box>
-        </Stack>
-        <Grid container columnSpacing={4} rowSpacing={1}>
+        <Grid container columnSpacing={4} rowSpacing={2}>
+          <Grid item xs={12}>
+            <FormControl>
+              <RadioGroup
+                row
+                aria-labelledby="demo-row-radio-buttons-group-label"
+                name="applicant2.salutation"
+                onChange={formik.onChange}>
+                <FormControlLabel value="Herr" control={<Radio />} label="Herr" />
+                <FormControlLabel value="Frau" control={<Radio />} label="Frau" />
+              </RadioGroup>
+            </FormControl>
+          </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">First name</label>
+            <Typography as="label" variant="body1" mb={1}>
+              First name
+            </Typography>
             <input
               name="applicant2.firstName"
               className="border_0 c_input"
@@ -114,7 +65,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Last name</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Last name
+            </Typography>
             <input
               name="applicant2.lastName"
               className="border_0 c_input"
@@ -122,9 +75,11 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Telephone</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Telephone
+            </Typography>
             <Stack direction="row" gap={1}>
-              <Box flexBasis={"30%"}>
+              <Box flexBasis={'30%'}>
                 <input
                   type="number"
                   className="border_0 c_input"
@@ -144,7 +99,9 @@ function applicant2({ formik }) {
             </Stack>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Email</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Email
+            </Typography>
             <input
               name="applicant2.email"
               className="border_0 c_input"
@@ -153,8 +110,10 @@ function applicant2({ formik }) {
           </Grid>
           <Grid item xs={12} sm={6}>
             <Stack direction="row" gap={1}>
-              <Box flexBasis={"50%"}>
-                <label className="f15w400 label_block">Date of birth</label>
+              <Box flexBasis={'50%'}>
+                <Typography as="label" variant="body1" mb={1}>
+                  Date of birth
+                </Typography>
 
                 <input
                   type="date"
@@ -164,7 +123,9 @@ function applicant2({ formik }) {
                 />
               </Box>
               <Box flexBasis="50%">
-                <label className="f15w400 label_block">Birth place</label>
+                <Typography as="label" variant="body1" mb={1}>
+                  Birth place
+                </Typography>
 
                 <input
                   type="text"
@@ -176,20 +137,21 @@ function applicant2({ formik }) {
             </Stack>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">
+            <Typography as="label" variant="body1" mb={1}>
               Further contact option
-            </label>
+            </Typography>
             <textarea
               name="applicant2.contactOptions"
               className="border_0 c_input"
-              onChange={formik.handleChange}
-            ></textarea>
+              onChange={formik.handleChange}></textarea>
           </Grid>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
           </Grid>
           <Grid item xs={12} sm={5}>
-            <label className="f15w400 label_block">Street</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Street
+            </Typography>
             <input
               type="text"
               className="border_0 c_input"
@@ -198,7 +160,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={1}>
-            <label className="f15w400 label_block">Nr</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Nr
+            </Typography>
             <input
               type="text"
               className="border_0 c_input"
@@ -207,7 +171,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={2}>
-            <label className="f15w400 label_block">Zip code</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Zip code
+            </Typography>
             <input
               type="text"
               className="border_0 c_input"
@@ -216,7 +182,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">City</label>
+            <Typography as="label" variant="body1" mb={1}>
+              City
+            </Typography>
             <input
               type="text"
               className="border_0 c_input"
@@ -225,7 +193,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">Residence since</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Residence since
+            </Typography>
             <input
               type="number"
               className="border_0 c_input"
@@ -234,34 +204,34 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">marital status</label>
+            <Typography as="label" variant="body1" mb={1}>
+              marital status
+            </Typography>
             <select
               className="border_0 c_input"
               name="applicant2.maritalStatus"
-              onChange={formik.handleChange}
-            >
+              onChange={formik.handleChange}>
               <option value="">--select--</option>
               <option value="Married">Married</option>
               <option value="Available">Available</option>
               <option value="Living separately">Living separately</option>
               <option value="Occur">Occur</option>
-              <option value="Registered life partnership">
-                Registered life partnership
-              </option>
+              <option value="Registered life partnership">Registered life partnership</option>
               <option value="Widowed">Widowed</option>
             </select>
           </Grid>
           <Grid item xs={12} sm={6}></Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Nationality</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Nationality
+            </Typography>
             <select
               className="border_0 c_input"
               name="applicant2.natinality"
-              onChange={formik.handleChange}
-            >
+              onChange={formik.handleChange}>
               <option value="">--select--</option>
               <option value="10">Deutschland</option>
               <option value="13">France</option>
@@ -330,9 +300,7 @@ function applicant2({ formik }) {
               <option value="62">Botsuana</option>
               <option value="63">Bouvet-Insel</option>
               <option value="64">Brasilien</option>
-              <option value="65">
-                Britische Territorien im Indischen Ozean
-              </option>
+              <option value="65">Britische Territorien im Indischen Ozean</option>
               <option value="66">Brunei Darussalam</option>
               <option value="67">Burkina Faso</option>
               <option value="68">Burundi</option>
@@ -500,9 +468,7 @@ function applicant2({ formik }) {
               <option value="230">Turkmenistan</option>
               <option value="231">Turks, Caicos Islands</option>
               <option value="232">Tuvalu</option>
-              <option value="233">
-                Remaining islands in the Pacific of the USA
-              </option>
+              <option value="233">Remaining islands in the Pacific of the USA</option>
               <option value="234">Uganda</option>
               <option value="235">Ukraine</option>
               <option value="236">Uruguay</option>
@@ -521,26 +487,25 @@ function applicant2({ formik }) {
             </select>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Tax Id</label>
-            <input
-              type="text"
-              className="border_0 c_input"
-              name="applicant2.taxId"
-            />
+            <Typography as="label" variant="body1" mb={1}>
+              Tax Id
+            </Typography>
+            <input type="text" className="border_0 c_input" name="applicant2.taxId" />
           </Grid>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Type of employment</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Type of employment
+            </Typography>
             <select
               className="border_0 c_input"
               name="applicant2.typeOfEmployement"
               onChange={(e) => {
                 formik.handleChange(e);
                 handleApplicantJob(e);
-              }}
-            >
+              }}>
               <option value="">--select--</option>
               <option value="employee">employee</option>
               <option value="workers">workers</option>
@@ -553,7 +518,9 @@ function applicant2({ formik }) {
             </select>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Net income</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Net income
+            </Typography>
             <input
               type="number"
               className="border_0 c_input"
@@ -562,35 +529,32 @@ function applicant2({ formik }) {
             />
           </Grid>
           {[
-            "employee",
-            "workers",
-            "unemployed",
-            "official",
-            "freelancer",
-            "householdPerson",
-            "selfEmployedPerson",
+            'employee',
+            'workers',
+            'unemployed',
+            'official',
+            'freelancer',
+            'householdPerson',
+            'selfEmployedPerson'
           ].includes(formik.values.applicant2.typeOfEmployement) && (
             <Grid item xs={12} sm={6}>
-              <label className="f15w400 label_block">Profession</label>
-              <input
-                type="number"
-                className="border_0 c_input"
-                name="applicant2.profession"
-              />
+              <Typography as="label" variant="body1" mb={1}>
+                Profession
+              </Typography>
+              <input type="number" className="border_0 c_input" name="applicant2.profession" />
             </Grid>
           )}
-          {["employee", "workers", "official"].includes(
+          {['employee', 'workers', 'official'].includes(
             formik.values.applicant2.typeOfEmployement
           ) && (
             <Grid item xs={12} sm={6}>
-              <label className="f15w400 label_block">
+              <Typography as="label" variant="body1" mb={1}>
                 Number of salaries per year
-              </label>
+              </Typography>
               <select
                 className="border_0 c_input"
                 name="applicant2.salariesPerYear"
-                onChange={formik.handleChange}
-              >
+                onChange={formik.handleChange}>
                 <option value="12">12</option>
                 <option value="12.5">12,5</option>
                 <option value="13">13</option>
@@ -601,11 +565,13 @@ function applicant2({ formik }) {
               </select>
             </Grid>
           )}
-          {["employee", "workers", "official"].includes(
+          {['employee', 'workers', 'official'].includes(
             formik.values.applicant2.typeOfEmployement
           ) && (
             <Grid item xs={12} sm={6}>
-              <label className="f15w400 label_block">Employer</label>
+              <Typography as="label" variant="body1" mb={1}>
+                Employer
+              </Typography>
               <input
                 type="number"
                 className="border_0 c_input"
@@ -614,13 +580,13 @@ function applicant2({ formik }) {
               />
             </Grid>
           )}
-          {["employee", "workers", "official"].includes(
+          {['employee', 'workers', 'official'].includes(
             formik.values.applicant2.typeOfEmployement
           ) && (
             <Grid item xs={12} sm={6}>
-              <label className="f15w400 label_block">
+              <Typography as="label" variant="body1" mb={1}>
                 Is the employer based in Germany?
-              </label>
+              </Typography>
               <span>
                 <input
                   type="radio"
@@ -629,15 +595,11 @@ function applicant2({ formik }) {
                   id="employerYes"
                   onChange={formik.handleChange}
                 />
-                <label
-                  className="f15w400"
-                  style={{ marginLeft: "5px" }}
-                  htmlFor="employerYes"
-                >
+                <label className="f15w400" style={{ marginLeft: '5px' }} htmlFor="employerYes">
                   Yes
                 </label>
               </span>
-              <span style={{ marginLeft: "25px" }}>
+              <span style={{ marginLeft: '25px' }}>
                 <input
                   type="radio"
                   value="No"
@@ -645,21 +607,19 @@ function applicant2({ formik }) {
                   id="employerNo"
                   onChange={formik.handleChange}
                 />
-                <label
-                  className="f15w400"
-                  style={{ marginLeft: "5px" }}
-                  htmlFor="employerNo"
-                >
+                <label className="f15w400" style={{ marginLeft: '5px' }} htmlFor="employerNo">
                   No
                 </label>
               </span>
             </Grid>
           )}
-          {["employee", "workers", "official"].includes(
+          {['employee', 'workers', 'official'].includes(
             formik.values.applicant2.typeOfEmployement
           ) && (
             <Grid item xs={12} sm={6}>
-              <label className="f15w400 label_block">Employed since</label>
+              <Typography as="label" variant="body1" mb={1}>
+                Employed since
+              </Typography>
               <input
                 type="number"
                 className="border_0 c_input"
@@ -668,12 +628,14 @@ function applicant2({ formik }) {
               />
             </Grid>
           )}
-          {["freelancer", "selfEmployedPerson"].includes(
+          {['freelancer', 'selfEmployedPerson'].includes(
             formik.values.applicant2.typeOfEmployement
           ) && (
             <>
               <Grid item xs={12} sm={6}>
-                <label className="f15w400 label_block">Active since</label>
+                <Typography as="label" variant="body1" mb={1}>
+                  Active since
+                </Typography>
                 <input
                   type="number"
                   className="border_0 c_input"
@@ -682,7 +644,9 @@ function applicant2({ formik }) {
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <label className="f15w400 label_block">Job title</label>
+                <Typography as="label" variant="body1" mb={1}>
+                  Job title
+                </Typography>
                 <input
                   type="number"
                   className="border_0 c_input"
@@ -691,7 +655,9 @@ function applicant2({ formik }) {
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <label className="f15w400 label_block">company</label>
+                <Typography as="label" variant="body1" mb={1}>
+                  company
+                </Typography>
                 <input
                   type="number"
                   className="border_0 c_input"
@@ -701,32 +667,30 @@ function applicant2({ formik }) {
               </Grid>
             </>
           )}
-          {["employee", "workers", "official"].includes(
+          {['employee', 'workers', 'official'].includes(
             formik.values.applicant2.typeOfEmployement
           ) && (
             <Grid item xs={12} sm={6}>
-              <label className="f15w400 label_block">&nbsp;</label>
+              <Typography as="label" variant="body1" mb={1}>
+                &nbsp;
+              </Typography>
               <input
                 type="checkbox"
                 name="applicant2.isProbation"
-                value={"yes"}
+                value={'yes'}
                 id="probationaryPeriod"
                 onChange={formik.handleChange}
               />
-              <label
-                className="f15w400"
-                style={{ marginLeft: "5px" }}
-                htmlFor="probationaryPeriod"
-              >
+              <label className="f15w400" style={{ marginLeft: '5px' }} htmlFor="probationaryPeriod">
                 Probationary period
               </label>
             </Grid>
           )}
-          {["employee", "workers"].includes(
-            formik.values.applicant2.typeOfEmployement
-          ) && (
+          {['employee', 'workers'].includes(formik.values.applicant2.typeOfEmployement) && (
             <Grid item xs={12} sm={6}>
-              <label className="f15w400 label_block">Employment status</label>
+              <Typography as="label" variant="body1" mb={1}>
+                Employment status
+              </Typography>
               <span>
                 <input
                   type="radio"
@@ -737,13 +701,12 @@ function applicant2({ formik }) {
                 />
                 <label
                   className="f15w400"
-                  style={{ marginLeft: "5px" }}
-                  htmlFor="employerunlimited"
-                >
+                  style={{ marginLeft: '5px' }}
+                  htmlFor="employerunlimited">
                   unlimited
                 </label>
               </span>
-              <span style={{ marginLeft: "25px" }}>
+              <span style={{ marginLeft: '25px' }}>
                 <input
                   type="radio"
                   value="limited"
@@ -751,24 +714,22 @@ function applicant2({ formik }) {
                   name="applicant2.employmentStatus"
                   onChange={formik.handleChange}
                 />
-                <label
-                  className="f15w400"
-                  style={{ marginLeft: "5px" }}
-                  htmlFor="employelimited"
-                >
+                <label className="f15w400" style={{ marginLeft: '5px' }} htmlFor="employelimited">
                   limited
                 </label>
               </span>
             </Grid>
           )}
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
             <Typography as="h4" mt={1} fontWeight={600}>
               Situation after retirement
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Start of retirement</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Start of retirement
+            </Typography>
             <input
               type="text"
               className="border_0 c_input"
@@ -777,7 +738,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Statutory pension</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Statutory pension
+            </Typography>
             <input
               type="number"
               className="border_0 c_input"
@@ -786,7 +749,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Private Rent</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Private Rent
+            </Typography>
             <input
               type="number"
               className="border_0 c_input"
@@ -795,7 +760,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Other income</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Other income
+            </Typography>
             <input
               type="number"
               className="border_0 c_input"
@@ -805,15 +772,15 @@ function applicant2({ formik }) {
           </Grid>
 
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
             <Typography as="h4" mt={1} fontWeight={600}>
               Riester information
             </Typography>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">
+            <Typography as="label" variant="body1" mb={1}>
               Social Security Number
-            </label>
+            </Typography>
             <input
               type="text"
               className="border_0 c_input"
@@ -822,7 +789,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Income previous year</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Income previous year
+            </Typography>
             <input
               type="number"
               className="border_0 c_input"
@@ -831,7 +800,9 @@ function applicant2({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Income act. Year</label>
+            <Typography as="label" variant="body1" mb={1}>
+              Income act. Year
+            </Typography>
             <input
               type="number"
               className="border_0 c_input"

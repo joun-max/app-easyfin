@@ -1,6 +1,6 @@
-import { Box, Divider, IconButton, Stack, Typography } from "@mui/material";
-import React from "react";
-import { Icon } from "@iconify/react";
+import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
+import React from 'react';
+import { Icon } from '@iconify/react';
 
 function AssetsUsedHousehold({ formik }) {
   return (
@@ -15,16 +15,11 @@ function AssetsUsedHousehold({ formik }) {
           direction="row"
           alignItems="center"
           gap={2}
-          sx={{ cursor: "pointer" }}
-          onClick={() => addToFieldArray("parkingSpace")}
+          sx={{ cursor: 'pointer' }}
+          // onClick={() => addToFieldArray("parkingSpace")}
         >
           <Box>
-            <Icon
-              icon="typcn:plus"
-              className="plus_icon"
-              width={12}
-              height={12}
-            />
+            <Icon icon="typcn:plus" className="plus_icon" width={12} height={12} />
           </Box>
           <Box>
             <Typography as="p" color="primary.main" variant="subtitle1">
@@ -33,19 +28,18 @@ function AssetsUsedHousehold({ formik }) {
           </Box>
         </Stack>
 
-        <Divider sx={{ borderColor: "#fff", margin: "12px 0" }} />
+        <Divider sx={{ borderColor: '#fff', margin: '12px 0' }} />
         <Stack
           direction="row"
           alignItems="start"
-        //   justifyContent="space-between"
-          gap={5}
-        >
-          <Box  flexBasis={"20%"}>
+          //   justifyContent="space-between"
+          gap={5}>
+          <Box flexBasis={'20%'}>
             <Typography as="p" variant="subtitle1" fontWeight={600}>
               Life/pension insurance
             </Typography>
           </Box>
-          <Box flexBasis={"10%"}>
+          <Box flexBasis={'10%'}>
             <label className="f15w400 label_block">Value</label>
             <Box position="relative">
               <input
@@ -58,10 +52,8 @@ function AssetsUsedHousehold({ formik }) {
               <span className="input-props">€</span>
             </Box>
           </Box>
-          <Box  flexBasis={"30%"}>
-            <label className="f15w400 label_block">
-              How should the assets be used?
-            </label>
+          <Box flexBasis={'30%'}>
+            <label className="f15w400 label_block">How should the assets be used?</label>
             <Stack direction="row" gap={3} alignItems="center">
               <label className="f15w400 label_block">
                 <input
@@ -69,7 +61,7 @@ function AssetsUsedHousehold({ formik }) {
                   value="not at all"
                   name="howAssetsUsed"
                   onChange={formik.handleChange}
-                  style={{ marginRight: "5px" }}
+                  style={{ marginRight: '5px' }}
                 />
                 <span>Not at all</span>
               </label>
@@ -79,7 +71,7 @@ function AssetsUsedHousehold({ formik }) {
                   value="dissolve"
                   name="howAssetsUsed"
                   onChange={formik.handleChange}
-                  style={{ margiRight: "5px" }}
+                  style={{ margiRight: '5px' }}
                 />
                 <span> Dissolve</span>
               </label>
@@ -89,16 +81,14 @@ function AssetsUsedHousehold({ formik }) {
                   value="assign repayment"
                   name="howAssetsUsed"
                   onChange={formik.handleChange}
-                  style={{ marginRight: "5px" }}
+                  style={{ marginRight: '5px' }}
                 />
                 <span>Assign/substitue repayment</span>
               </label>
             </Stack>
           </Box>
-          <Box  flexBasis={"15%"}>
-            <label className="f15w400 label_block">
-              Maximum amount to be used
-            </label>
+          <Box flexBasis={'15%'}>
+            <label className="f15w400 label_block">Maximum amount to be used</label>
             <Box position="relative">
               <input
                 type="number"
@@ -116,19 +106,18 @@ function AssetsUsedHousehold({ formik }) {
             </IconButton>
           </Box>
         </Stack>
-        <Divider sx={{ borderColor: "#fff", margin: "12px 0" }} />
+        <Divider sx={{ borderColor: '#fff', margin: '12px 0' }} />
         <Stack
           direction="row"
           alignItems="start"
-        //   justifyContent="space-between"
-          gap={5}
-        >
-          <Box flexBasis={"20%"}>
+          //   justifyContent="space-between"
+          gap={5}>
+          <Box flexBasis={'20%'}>
             <Typography as="p" variant="subtitle1" fontWeight={600}>
-            Bank and savings balances
+              Bank and savings balances
             </Typography>
           </Box>
-          <Box flexBasis={"10%"}>
+          <Box flexBasis={'10%'}>
             <label className="f15w400 label_block">Value</label>
             <Box position="relative">
               <input
@@ -141,10 +130,8 @@ function AssetsUsedHousehold({ formik }) {
               <span className="input-props">€</span>
             </Box>
           </Box>
-          <Box flexBasis={"30%"}>
-            <label className="f15w400 label_block">
-              How should the assets be used?
-            </label>
+          <Box flexBasis={'30%'}>
+            <label className="f15w400 label_block">How should the assets be used?</label>
             <Stack direction="row" gap={3} alignItems="center">
               <label className="f15w400 label_block">
                 <input
@@ -152,7 +139,7 @@ function AssetsUsedHousehold({ formik }) {
                   value="not at all"
                   name="howAssetsUsed"
                   onChange={formik.handleChange}
-                  style={{ marginRight: "5px" }}
+                  style={{ marginRight: '5px' }}
                 />
                 <span>Not at all</span>
               </label>
@@ -162,17 +149,14 @@ function AssetsUsedHousehold({ formik }) {
                   value="dissolve"
                   name="howAssetsUsed"
                   onChange={formik.handleChange}
-                  style={{ margiRight: "5px" }}
+                  style={{ margiRight: '5px' }}
                 />
                 <span> Dissolve</span>
               </label>
-             
             </Stack>
           </Box>
-          <Box  flexBasis={"15%"}>
-            <label className="f15w400 label_block">
-              Maximum amount to be used
-            </label>
+          <Box flexBasis={'15%'}>
+            <label className="f15w400 label_block">Maximum amount to be used</label>
             <Box position="relative">
               <input
                 type="number"
@@ -191,8 +175,6 @@ function AssetsUsedHousehold({ formik }) {
           </Box>
         </Stack>
       </Box>
-
-
     </>
   );
 }
