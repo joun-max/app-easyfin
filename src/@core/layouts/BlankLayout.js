@@ -1,11 +1,11 @@
 // ** MUI Imports
-import { styled } from '@mui/material/styles'
-import Box from '@mui/material/Box'
-import BlankHeader from "../../views/includes/BlankHeader"
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import BlankHeader from '../../views/includes/BlankHeader';
 // Styled component for Blank Layout component
 const BlankLayoutWrapper = styled(Box)(({ theme }) => ({
   // height: '100vh',
-backgroundColor:"#F8F7FA",
+  backgroundColor: '#F8F7FA',
   // For V1 Blank layout pages
   '& .content-center': {
     display: 'flex',
@@ -22,18 +22,20 @@ backgroundColor:"#F8F7FA",
     overflowX: 'hidden',
     position: 'relative'
   }
-}))
+}));
 
 const BlankLayout = ({ children }) => {
   return (
-    <BlankLayoutWrapper className='layout-wrapper'>
+    <BlankLayoutWrapper className="layout-wrapper">
       <BlankHeader />
-      <Box pb={8} className='app-content' sx={{ overflow: 'hidden', minHeight: '100vh', position: 'relative' }}>
+      <Box
+        pb={8}
+        className="app-content"
+        sx={{ overflow: 'hidden', minHeight: '100vh', position: 'relative' }}>
         {children}
       </Box>
     </BlankLayoutWrapper>
-  )
-}
+  );
+};
 
-
-export default BlankLayout
+export default BlankLayout;

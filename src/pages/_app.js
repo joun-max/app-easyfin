@@ -1,4 +1,3 @@
-import Layout from '@/views/layouts/Layout';
 import 'react-rangeslider/lib/index.css';
 import '@/styles/globals.css';
 import '@/styles/app.scss';
@@ -54,6 +53,7 @@ import 'prismjs/components/prism-tsx';
 // ** React Perfect Scrollbar Style
 import 'react-perfect-scrollbar/dist/css/styles.css';
 import 'src/iconify-bundle/icons-bundle-react';
+import BlankLayout from '@/@core/layouts/BlankLayout';
 // import BlankLayout from '@/@core/layouts/BlankLayout';
 
 // ** Global css styles
@@ -96,16 +96,10 @@ const App = (props) => {
   const getLayout =
     Component.getLayout ??
     ((page) => {
-      if (
-        path.includes('/dashboard') &&
-        !path.includes('/onboarding') &&
-        !path.includes('/dashboard/customer')
-      ) {
-        return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
-      } else if (path.includes('/') || path.includes('/login')) {
+      if (path === '/') {
         return <>{page}</>;
       } else {
-        return <Layout>{page}</Layout>;
+        return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
       }
     });
   const setConfig = Component.setConfig ?? undefined;
@@ -115,44 +109,32 @@ const App = (props) => {
 
   return (
     <>
-      {path.includes('/dashboard') ? (
-        <CacheProvider value={emotionCache}>
-          <Head>
-            <title>EasyFin: Das All-in-One-Baufi-Tool</title>
+      <CacheProvider value={emotionCache}>
+        <Head>
+          <title>Admin EasyFin</title>
 
-            <meta name="viewport" content="initial-scale=1, width=device-width" />
-          </Head>
-          <AuthProvider>
-            <SettingsProvider {...(setConfig ? { pageSettings: setConfig() } : {})}>
-              <SettingsConsumer>
-                {({ settings }) => {
-                  return (
-                    <ThemeComponent settings={settings}>
-                      <WindowWrapper>
-                        <Guard authGuard={authGuard} guestGuard={guestGuard}>
-                          <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
-                            {getLayout(<Component {...pageProps} />)}
-                          </AclGuard>
-                        </Guard>
-                      </WindowWrapper>
-                      {/* <ReactHotToast>
-                      <Toaster
-                        position={settings.toastPosition}
-                        toastOptions={{ className: 'react-hot-toast', duration: 5000 }}
-                      />
-                    </ReactHotToast> */}
-                    </ThemeComponent>
-                  );
-                }}
-              </SettingsConsumer>
-            </SettingsProvider>
-          </AuthProvider>
-        </CacheProvider>
-      ) : (
-        <>
-          <AuthProvider>{getLayout(<Component {...pageProps} />)}</AuthProvider>
-        </>
-      )}
+          <meta name="viewport" content="initial-scale=1, width=device-width" />
+        </Head>
+        <AuthProvider>
+          <SettingsProvider {...(setConfig ? { pageSettings: setConfig() } : {})}>
+            <SettingsConsumer>
+              {({ settings }) => {
+                return (
+                  <ThemeComponent settings={settings}>
+                    <WindowWrapper>
+                      <Guard authGuard={authGuard} guestGuard={guestGuard}>
+                        <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
+                          {getLayout(<Component {...pageProps} />)}
+                        </AclGuard>
+                      </Guard>
+                    </WindowWrapper>
+                  </ThemeComponent>
+                );
+              }}
+            </SettingsConsumer>
+          </SettingsProvider>
+        </AuthProvider>
+      </CacheProvider>
     </>
   );
 };

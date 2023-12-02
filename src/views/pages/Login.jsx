@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import Link from 'next/link';
-import Auth from '@/services/api/auth';
+import { LoginApi } from '@/services/api/index';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 // ** Third Party Imports
@@ -59,88 +59,46 @@ const Login = () => {
 
   const submit = (data) => {
     setLoading(true);
-    // const { email, password } = data;
+    const { email, password } = data;
 
-    localStorage.setItem(
-      'userData',
-      JSON.stringify({
-        id: '655dc957760be7e29597e847',
-        email: 'john.doe303@yopmail.com'
+    LoginApi({ email, password })
+      .then((res) => {
+        if (res && res.success) {
+          setLoading(false);
+          localStorage.setItem('userData', JSON.stringify(res.data.user));
+          localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
+          toast.success('Logged in successfully', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+          setUser(res.data.user);
+          router.push('/dashboard');
+        } else if (res && !res.success) {
+          setLoading(false);
+          if (res.error.message === 'NOT_FOUND') {
+            toast.error('Email is not registered with us.', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else if (res.error.code === '"INCORRECT_PASSWORD"') {
+            toast.error('Incorrect Password ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Somthing went wrong ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        } else {
+          setLoading(false);
+          toast.error('Bad connection', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
       })
-    );
-    localStorage.setItem(
-      'accessToken',
-      JSON.stringify(
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lMzAzQHlvcG1haWwuY29tIiwidXNlcklEIjoiNjU1ZGM5NTc3NjBiZTdlMjk1OTdlODQ3IiwiYWNjb3VudFR5cGUiOiJQQVJUTkVSIiwiZW1haWxWZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzAwOTAxNjQzfQ.0sw5_ki2HhU37pqr7GWdWT-PRB-c6qw8mp_kZam3ue8'
-      )
-    );
-    toast.success('Logged in successfully', {
-      position: toast.POSITION.BOTTOM_LEFT
-    });
-    setUser({
-      id: '655dc957760be7e29597e847',
-      email: 'john.doe303@yopmail.com',
-      accessToken:
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lMzAzQHlvcG1haWwuY29tIiwidXNlcklEIjoiNjU1ZGM5NTc3NjBiZTdlMjk1OTdlODQ3IiwiYWNjb3VudFR5cGUiOiJQQVJUTkVSIiwiZW1haWxWZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzAwOTAxNjQzfQ.0sw5_ki2HhU37pqr7GWdWT-PRB-c6qw8mp_kZam3ue8',
-      role: 'admin'
-    });
-    router.push(`/dashboard`);
-    // Auth.login({ email, password })
-    //   .then((res) => {
-    //     console.log('ERRRRR', res);
-    //     if (res && res.success) {
-    //       setLoading(false);
-    //       localStorage.setItem(
-    //         'userData',
-    //         JSON.stringify({
-    //           id: '655dc957760be7e29597e847',
-    //           email: 'john.doe303@yopmail.com'
-    //         })
-    //       );
-    //       localStorage.setItem(
-    //         'accessToken',
-    //         JSON.stringify(
-    //           'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lMzAzQHlvcG1haWwuY29tIiwidXNlcklEIjoiNjU1ZGM5NTc3NjBiZTdlMjk1OTdlODQ3IiwiYWNjb3VudFR5cGUiOiJQQVJUTkVSIiwiZW1haWxWZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzAwOTAxNjQzfQ.0sw5_ki2HhU37pqr7GWdWT-PRB-c6qw8mp_kZam3ue8'
-    //         )
-    //       );
-    //       toast.success('Logged in successfully', {
-    //         position: toast.POSITION.BOTTOM_LEFT
-    //       });
-    //       setUser({
-    //         id: '655dc957760be7e29597e847',
-    //         email: 'john.doe303@yopmail.com',
-    //         accessToken:
-    //           'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImpvaG4uZG9lMzAzQHlvcG1haWwuY29tIiwidXNlcklEIjoiNjU1ZGM5NTc3NjBiZTdlMjk1OTdlODQ3IiwiYWNjb3VudFR5cGUiOiJQQVJUTkVSIiwiZW1haWxWZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzAwOTAxNjQzfQ.0sw5_ki2HhU37pqr7GWdWT-PRB-c6qw8mp_kZam3ue8',
-    //         role: 'admin'
-    //       });
-    //       router.push(`/dashboard`);
-    //     } else if (res && !res.success) {
-    //       setLoading(false);
-    //       if (res.error.message === 'NOT_FOUND') {
-    //         toast.error('Email is not registered with us.', {
-    //           position: toast.POSITION.BOTTOM_LEFT
-    //         });
-    //       } else if (res.error.code === '"INCORRECT_PASSWORD"') {
-    //         toast.error('Incorrect Password ', {
-    //           position: toast.POSITION.BOTTOM_LEFT
-    //         });
-    //       } else {
-    //         toast.error('Somthing went wrong ', {
-    //           position: toast.POSITION.BOTTOM_LEFT
-    //         });
-    //       }
-    //     } else {
-    //       setLoading(false);
-    //       toast.error('Bad connection', {
-    //         position: toast.POSITION.BOTTOM_LEFT
-    //       });
-    //     }
-    //   })
-    //   .catch((err) => {
-    //     toast.error('Login failed !', {
-    //       position: toast.POSITION.BOTTOM_LEFT
-    //     });
-    //   });
+      .catch((err) => {
+        toast.error('Login failed !', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      });
   };
   return (
     <>

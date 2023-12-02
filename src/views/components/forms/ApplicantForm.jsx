@@ -11,6 +11,7 @@ import {
   FormControl
 } from '@mui/material';
 import React from 'react';
+import { TextareaAutosize as BaseTextareaAutosize } from '@mui/base/TextareaAutosize';
 
 function ApplicantForm({ formik }) {
   return (
@@ -121,10 +122,10 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Further contact option
             </Typography>
-            <textarea
+            <BaseTextareaAutosize
               name="applicant1.contactOptions"
               className="border_0 c_input"
-              onChange={formik.handleChange}></textarea>
+              onChange={formik.handleChange}></BaseTextareaAutosize>
           </Grid>
           <Grid item xs={12}>
             <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
@@ -133,7 +134,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Street
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="border_0 c_input"
               name="applicant1.street"
@@ -144,7 +146,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Nr
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="border_0 c_input"
               name="applicant1.no"
@@ -155,7 +158,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Zip code
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="border_0 c_input"
               name="applicant1.zipCode"
@@ -166,7 +170,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               City
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="border_0 c_input"
               name="applicant1.city"
@@ -177,7 +182,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Residence since
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="border_0 c_input"
               name="applicant1.residenceSince"
@@ -471,7 +477,12 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Tax Id
             </Typography>
-            <input type="text" className="border_0 c_input" name="applicant1.taxId" />
+            <CsTextFieldSM
+              fullWidth
+              type="text"
+              className="border_0 c_input"
+              name="applicant1.taxId"
+            />
           </Grid>
           <Grid item xs={12}>
             <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
@@ -499,7 +510,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Net income
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="border_0 c_input"
               name="applicant1.netIncome"
@@ -550,7 +562,8 @@ function ApplicantForm({ formik }) {
               <Typography as="label" variant="body1" mb={1}>
                 Employer
               </Typography>
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="number"
                 className="border_0 c_input"
                 name="applicant1.employer"
@@ -598,7 +611,8 @@ function ApplicantForm({ formik }) {
               <Typography as="label" variant="body1" mb={1}>
                 Employed since
               </Typography>
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="number"
                 className="border_0 c_input"
                 name="applicant1.employedSince"
@@ -711,7 +725,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Start of retirement
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="border_0 c_input"
               name="applicant1.startOfRetirement"
@@ -722,7 +737,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Statutory pension
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="border_0 c_input"
               name="applicant1.statutoryPension"
@@ -733,7 +749,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Private Rent
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="border_0 c_input"
               name="applicant1.privateRent"
@@ -744,7 +761,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Other income
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="border_0 c_input"
               name="applicant1.otherIncome"
@@ -762,7 +780,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Social Security Number
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="border_0 c_input"
               name="applicant1.socialSecurityNumber"
@@ -784,7 +803,8 @@ function ApplicantForm({ formik }) {
             <Typography as="label" variant="body1" mb={1}>
               Income act. Year
             </Typography>
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="border_0 c_input"
               name="applicant1.incomeActYear"

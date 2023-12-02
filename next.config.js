@@ -21,7 +21,7 @@ module.exports = {
   },
   env: {
     // API_URL:"https://kh24.api.healthywealthyzone.com/v1"
-    API_URL: 'https://api.dev.easyfin.io/v1'
+    API_URL: 'https://api.admin.dev.easyfin.io/v1'
   },
   webpack: (config) => {
     config.resolve.alias = {

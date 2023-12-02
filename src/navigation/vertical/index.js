@@ -6,29 +6,26 @@ const navigation = () => {
       icon: 'tabler:smart-home'
     },
     {
-      title: 'Assigned lead',
-      path: '/dashboard/partner/lead',
-      icon: 'tabler:growth',
-    },
-    {
-      title: 'Partner',
+      title: 'Companies',
       path: '/partner',
-      icon: 'carbon:user',
+      icon: 'tabler:git-pull-request',
       badgeColor: 'primary',
       children: [
         {
-          title: 'List',
-          path: '/dashboard/partner/list'
+          title: 'Request List',
+          path: '/companies/requests'
         },
         {
-          title: 'Add partner',
-          path: '/dashboard/partner/add'
+          title: 'Active List',
+          path: '/companies/active'
+        },
+        {
+          title: 'Revised list',
+          path: '/companies/revised'
         }
       ]
-    },
+    }
+  ];
+};
 
-
-  ]
-}
-
-export default navigation
+export default navigation;

@@ -21,9 +21,10 @@ const Card = (theme, skin) => {
       styleOverrides: {
         root: {
           padding: theme.spacing(6),
-          '& + .MuiCardContent-root, & + .MuiCardActions-root, & + .MuiCollapse-root .MuiCardContent-root': {
-            paddingTop: 0
-          },
+          '& + .MuiCardContent-root, & + .MuiCardActions-root, & + .MuiCollapse-root .MuiCardContent-root':
+            {
+              paddingTop: 0
+            },
           '& .MuiCardHeader-subheader': {
             fontSize: '0.875rem',
             marginTop: theme.spacing(1),
@@ -81,7 +82,7 @@ const Card = (theme, skin) => {
         }
       }
     }
-  }
-}
+  };
+};
 
-export default Card
+export default Card;
