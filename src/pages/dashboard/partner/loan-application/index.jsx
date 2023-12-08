@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Container, Tab, Tabs, Box, Typography, Grid, Stack } from '@mui/material';
 import { Icon } from '@iconify/react';
-import ApplicantForm from '@/views/components/forms/ApplicantForm';
+import Applicant1 from '@/views/components/forms/Applicant1';
 import Applicant2 from '@/views/components/forms/Applicant2';
 import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
@@ -110,7 +110,17 @@ function LoanApplication() {
     setTabValue(newValue);
   };
 
-  const cancel = () => console.log('cancel');
+  const handleSave = () => {
+    if (tabValue !== 2) {
+      setTabValue((prev) => prev + 1);
+    }
+  };
+
+  const cancel = () => {
+    if (tabValue !== 0) {
+      setTabValue((prev) => prev - 1);
+    }
+  };
 
   return (
     <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
@@ -167,7 +177,7 @@ function LoanApplication() {
               </Stack>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <ApplicantForm formik={formik} />
+              <Applicant1 formik={formik} />
             </Grid>
             <Grid item xs={12} sm={6}>
               <Applicant2 formik={formik} />
@@ -220,7 +230,6 @@ function LoanApplication() {
               </Box>
             </Grid>
           </Grid>
-          <FixedFooter cancel={cancel} />
         </form>
       </CustomTabPanel>
       <CustomTabPanel value={tabValue} index={1}>
@@ -254,6 +263,7 @@ function LoanApplication() {
           </Box>
         </Box>
       </CustomTabPanel>
+      <FixedFooter cancel={cancel} save={handleSave} />
     </Box>
   );
 }

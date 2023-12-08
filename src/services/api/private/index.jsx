@@ -1,0 +1,217 @@
+import LocalServices from '@/services/LocalServices';
+import axios from 'axios';
+
+// axios.interceptors.response.use(
+//   (response) => {
+//     return response;
+//   },
+//   function (error) {
+//     console.log('INTERCEPTOR', error.response.status);
+//     const originalRequest = config;
+//     if (error.response.status === 401) {
+//       console.log('JOUNNNN');
+//       originalRequest._retry = true;
+//       const access_token = error.response.data.accessToken;
+//       LocalServices.setService('token', access_token);
+//       axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
+//       return axios(originalRequest);
+//     }
+//     if (error.response.status === 403) {
+//       console.log('JSGHFG');
+//       redirectToLoginPage();
+//     }
+//     return Promise.reject(error);
+//   }
+// );
+
+function redirectToLoginPage() {
+  // Replace with your logic to redirect to the login page
+  localStorage.removeItem('userData');
+  localStorage.removeItem('accessToken');
+  window.location.href = '/';
+}
+
+export const rolesApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/partner/roles`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const invitesApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/partner/invites`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const acceptInvite = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/partner/acceptInvite/${data.inviteId}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const rejectInvite = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/partner/rejectInvite/${data.inviteId}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const partnerOnboardingList = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/partner/onboardings`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const sendPartnerInviteApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${process.env.API_URL_APP}/partners/invite`, data, options)
+    .then((res) => {
+      return res.data;
+    })
+    .catch((err) => err.response);
+};
+
+export const partnerInvitesApi = (page) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .get(`${process.env.API_URL_APP}/partners/list-invited?page=${page}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
+export const deleteInvitesApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .post(`${process.env.API_URL_APP}/partners/invite/${id}/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
+
+export const partnerActiveApi = (page) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .get(`${process.env.API_URL_APP}/partners/list?page=${page}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
+
+export const partnerRequestApi = (page) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .get(`${process.env.API_URL_APP}/partners/requests?page=${page}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
+
+export const showPartnerApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .get(`${process.env.API_URL_APP}/partners/${id}/show`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      console.log('ERRRRR', err);
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+
+export const PartnerStatusApi = (id, status) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .post(`${process.env.API_URL_APP}/partners/${id}/statusUpdate`, { status }, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      console.log('ERRRRR', err);
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};

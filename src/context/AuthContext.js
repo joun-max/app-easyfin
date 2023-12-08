@@ -39,6 +39,7 @@ const AuthProvider = ({ children }) => {
 
   // ** Hooks
   const router = useRouter();
+  const path = router.pathname;
 
   useEffect(() => {
     console.log('AUTHHH');
@@ -48,6 +49,10 @@ const AuthProvider = ({ children }) => {
       user['role'] = 'admin';
       setUser(user);
     }
+
+    // if (user && (path.includes('/') || path.includes('/forgot-password'))) {
+    //   router.push('/companies');
+    // }
 
     const initAuth = async () => {
       //  debugger

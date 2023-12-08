@@ -6,7 +6,7 @@ const path = require('path');
 // Remove this if you're not using Fullcalendar features
 
 module.exports = {
-  trailingSlash: true,
+  trailingSlash: false,
   reactStrictMode: false,
   transpilePackages: [
     '@fullcalendar/common',
@@ -21,6 +21,7 @@ module.exports = {
   },
   env: {
     // API_URL:"https://kh24.api.healthywealthyzone.com/v1"
+    API_URL_APP: 'https://api.app.dev.easyfin.io/v1',
     API_URL: 'https://api.dev.easyfin.io/v1'
   },
   webpack: (config) => {

@@ -1,0 +1,1063 @@
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  Divider,
+  Grid,
+  Stack,
+  Tooltip,
+  Typography
+} from '@mui/material';
+import moment from 'moment';
+
+import { PartnerStatusApi, showPartnerApi } from '@/services/api/private';
+import { Backdrop, CircularProgress } from '@mui/material';
+import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import Link from 'next/link';
+import { Icon } from '@iconify/react';
+import Swal from 'sweetalert2';
+
+function Details({ id }) {
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState({});
+
+  useEffect(() => {
+    getDetails();
+  }, [id]);
+
+  const getDetails = () => {
+    toast.error('Email is not registered with us.', {
+      position: toast.POSITION.BOTTOM_RIGHT
+    });
+
+    setLoading(true);
+    showPartnerApi(id)
+      .then((res) => {
+        setLoading(false);
+        if (res && res.success) {
+          setData({ ...res.data.partner });
+        } else {
+          toast.error('Data fetch failed', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => {
+        setLoading(false);
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      });
+  };
+
+  const PartnerStatusChange = (status) => {
+    setLoading(true);
+    if (status === 'DECLINE') {
+      Swal.fire({
+        title: 'Are you sure, you want to decline this company request?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, decline it!'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          PartnerStatusApi(id, { status: 'DECLINE' })
+            .then((res) => {
+              if (res && res.success) {
+                Swal.fire({
+                  title: 'Company Declined',
+                  text: 'You have successfully declined the partner request',
+                  icon: 'success'
+                });
+              } else {
+                setLoading(false);
+                Swal.fire({
+                  title: 'Error',
+                  text: 'Somthing went wrong',
+                  icon: 'error'
+                });
+              }
+            })
+            .catch(() => {
+              setLoading(false);
+              Swal.fire({
+                title: 'Error',
+                text: 'Somthing went wrong',
+                icon: 'error'
+              });
+            });
+        } else {
+          setLoading(false);
+        }
+      });
+    } else {
+      Swal.fire({
+        title: 'Are you sure, you want to approve this partner request?',
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, approve it!'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          PartnerStatusApi(id, { status: 'APPROVE' })
+            .then((res) => {
+              if (res && res.success) {
+                Swal.fire({
+                  title: 'Company Approved',
+                  text: 'You have successfully approved the compartnerpany',
+                  icon: 'success'
+                });
+              } else {
+                setLoading(false);
+                Swal.fire({
+                  title: 'Error',
+                  text: 'Somthing went wrong',
+                  icon: 'error'
+                });
+              }
+            })
+            .catch((err) => {
+              setLoading(false);
+              Swal.fire({
+                title: 'Error',
+                text: 'Somthing went wrong',
+                icon: 'error'
+              });
+            });
+        } else {
+          setLoading(false);
+        }
+      });
+    }
+  };
+
+  return (
+    <>
+      {!loading && Object.keys(data).length > 0 && (
+        <Box position="relative">
+          <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
+            <CardHeader title={`Details of ${data.firstName} ${data.lastName}`} />
+          </Card>
+
+          <Card>
+            <CardHeader sx={{ padding: '20px 25px' }} title="Basic information" />
+            <CardContent>
+              <Grid container spacing={4}>
+                <Grid item xs={12} sm={6}>
+                  <Stack gap={3}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        First name
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.firstName}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        Last name
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.lastName}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        E-mail
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.email}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        Phone number
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.phoneNumber}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        Fax
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.fax}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        Date of birth
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.dob}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <Typography as="h6" variant="body2" mb={2}>
+                    Address
+                  </Typography>
+                  <Divider sx={{ borderColor: '#000' }} />
+                  <Stack gap={3} mt={2}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        House no
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.address?.building}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        Street
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.address?.street}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        City
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.address?.city}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        State
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.address?.state}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                        Country
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.address?.country}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+
+          <Card sx={{ marginTop: '2rem' }}>
+            <CardHeader sx={{ padding: '20px 25px' }} title="Makler information" />
+            <CardContent>
+              <Grid container spacing={4}>
+                <Grid item xs={12} sm={6}>
+                  <Stack gap={3}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        Name der Zulassungsbehörde für 34c
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.approvalAuth34c}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        Adresse der Zulassungsbehörde für 34c
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.addRegAuth34c}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        Steuernummer
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.taxId34c}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        Umsatzsteuer-lD
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.vatId}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <Stack gap={3}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'140px'}>
+                        Lizenznummer 34i
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.licenceNo34i}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'140px'}>
+                        Lizenznummer 34d
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.licenceNo34d}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'140px'}>
+                        IHK 34d
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.ihk34d}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'140px'}>
+                        Lizenznummer 34f
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.licenceNo34f}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+
+          <Card sx={{ marginTop: '2rem' }}>
+            <CardHeader sx={{ padding: '20px 25px' }} title="steuerinformation" />
+            <CardContent>
+              <Grid container spacing={4}>
+                <Grid item xs={12} sm={6}>
+                  <Stack gap={3}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        Unternehmensform
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.approvalAcompany_formuth34c}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        IBAN
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.IBAN}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        Recommendation From
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.referred_from}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'270px'}>
+                        Beteiligungen: von und an Versicherungsunternehmen über 10%
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.holding_over_10p}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+
+          <Card sx={{ marginTop: '2rem' }}>
+            <CardHeader sx={{ padding: '20px 25px' }} title="Document" />
+            <CardContent>
+              <Grid container spacing={4}>
+                <Grid item xs={12} sm={12}>
+                  <Stack gap={3}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Gibt es Eintragungen im polizeilichen Führungszeugnis?
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.haveGoodCreditScore}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Gibt es Eintragungen im Gewerbezentralregister?
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.haveCriminalRecord}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Lebst du in geordneten Vermögensverhältnissen und hast eine positive
+                        Schufaauskunft?
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.haveTradeRegistered}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Schufa report
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.creditScoreDoc?.id && (
+                          <Tooltip title={data.creditScoreDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link href={data.creditScoreDoc?.downloadUrl ?? '/'} target="_blank">
+                                {data.creditScoreDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Polizeiliches Führungszeugnis
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.criminalRecordDoc?.id && (
+                          <Tooltip title={data.criminalRecordDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link
+                                href={data.criminalRecordDoc?.downloadUrl ?? '/'}
+                                target="_blank">
+                                {data.criminalRecordDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Rechnung/Quittung
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.tradeRegisterDoc?.id && (
+                          <Tooltip title={data.tradeRegisterDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link
+                                href={data.tradeRegisterDoc?.downloadUrl ?? '/'}
+                                target="_blank">
+                                {data.tradeRegisterDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Personalausweis
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.photoIdDoc?.id && (
+                          <Tooltip title={data.photoIdDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link href={data.photoIdDoc?.downloadUrl ?? '/'} target="_blank">
+                                {data.photoIdDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Personalausweis
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.photoIdDoc?.id && (
+                          <Tooltip title={data.photoIdDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link href={data.photoIdDoc?.downloadUrl ?? '/'} target="_blank">
+                                {data.photoIdDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Vermögensschadenhaftpflichtversicherung
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.insuranceDoc?.id && (
+                          <Tooltip title={data.insuranceDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link href={data.insuranceDoc?.downloadUrl ?? '/'} target="_blank">
+                                {data.insuranceDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+                  </Stack>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+
+          <Card sx={{ marginTop: '2rem' }}>
+            <CardHeader sx={{ padding: '20px 25px' }} title="Provision" />
+            <CardContent>
+              <Grid container spacing={4}>
+                {!!data.workingFinAgent.length && (
+                  <Grid item xs={12} sm={6}>
+                    {data.workingFinAgent.map((item, index) => {
+                      return (
+                        <Stack gap={3} key={index}>
+                          <Stack direction="row" alignItems={'center'} gap={4}>
+                            <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                              Bank
+                            </Typography>
+                            <Typography as="p" fontWeight={600}>
+                              :
+                            </Typography>
+                            <Typography as="p" fontWeight={500}>
+                              {item.providerName}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="row" alignItems={'center'} gap={4}>
+                            <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                              Wunsch in %
+                            </Typography>
+                            <Typography as="p" fontWeight={600}>
+                              :
+                            </Typography>
+                            <Typography as="p" fontWeight={500}>
+                              {item.currentProvision}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="row" alignItems={'center'} gap={4}>
+                            <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                              Istsituation in %
+                            </Typography>
+                            <Typography as="p" fontWeight={600}>
+                              :
+                            </Typography>
+                            <Typography as="p" fontWeight={500}>
+                              {item.expectations}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="row" alignItems={'center'} gap={4}>
+                            <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                              Provision document
+                            </Typography>
+                            <Typography as="p" fontWeight={600}>
+                              :
+                            </Typography>
+                            <Box>
+                              {item.currentProvisionProof?.id && (
+                                <Tooltip title={item.currentProvisionProof?.name}>
+                                  <Typography
+                                    as="span"
+                                    sx={{
+                                      maxWidth: '150px',
+                                      whiteSpace: 'nowrap',
+                                      overflow: 'hidden',
+                                      textOverflow: 'ellipsis'
+                                    }}>
+                                    <Link
+                                      href={item.currentProvisionProof?.downloadUrl ?? '/'}
+                                      target="_blank">
+                                      {item.currentProvisionProof?.name}
+                                      <Icon icon="tabler:download" />
+                                    </Link>
+                                  </Typography>
+                                </Tooltip>
+                              )}
+                            </Box>
+                          </Stack>
+                        </Stack>
+                      );
+                    })}
+                  </Grid>
+                )}
+
+                <Grid item xs={12} sm={6}>
+                  <Stack gap={3}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
+                        Welchen Baufinex Status haben Sie
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.baufinexStatus}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
+                        Status Bild
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.baufinexStatusProof?.id && (
+                          <Tooltip title={data.baufinexStatusProof?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link
+                                href={data.baufinexStatusProof?.downloadUrl ?? '/'}
+                                target="_blank">
+                                {data.baufinexStatusProof?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
+                        Welchen Forum Status haben Sie?
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.forumStatus}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
+                        Status Bild
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.forumStatusProof?.id && (
+                          <Tooltip title={data.forumStatusProof?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link
+                                href={data.forumStatusProof?.downloadUrl ?? '/'}
+                                target="_blank">
+                                {data.forumStatusProof?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
+                        Provisionsvereinbarung in %
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.insurencePercent}
+                      </Typography>
+                    </Stack>
+                  </Stack>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+
+          <Card sx={{ marginTop: '2rem', marginBottom: '4rem' }}>
+            <CardHeader sx={{ padding: '20px 25px' }} title="Organization" />
+            <CardContent>
+              <Grid container spacing={4}>
+                <Grid item xs={12} sm={6}>
+                  <Stack gap={3}>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'130px'}>
+                        Profile picture
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.partnerPicture?.id && (
+                          <Tooltip title={data.partnerPicture?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link href={data.partnerPicture?.downloadUrl ?? '/'} target="_blank">
+                                {data.partnerPicture?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                    </Stack>
+                    {data.haveCompany && (
+                      <>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Organization name
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.orgName}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Website
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.orgWebsite}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Email
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.email}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Phone
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.phone}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Address
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.address}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Organization chamber number
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.orgComNumber}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Managing director
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.manDirector}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Broker registration number
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.brokerRegNumber}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Organisation chamber of commerce
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.orgChCommerce}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Privacy policy link
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.policylink}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Terms & condition link
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Typography as="p" fontWeight={500}>
+                            {data.organization?.tnclink}
+                          </Typography>
+                        </Stack>
+                        <Stack direction="row" alignItems={'center'} gap={4}>
+                          <Typography as="p" fontWeight={600} flexBasis={'240px'}>
+                            Büroaußenaufnahme
+                          </Typography>
+                          <Typography as="p" fontWeight={600}>
+                            :
+                          </Typography>
+                          <Box>
+                            {data.buildingImage?.id && (
+                              <Tooltip title={data.buildingImage?.name}>
+                                <Typography
+                                  as="span"
+                                  sx={{
+                                    maxWidth: '150px',
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis'
+                                  }}>
+                                  <Link
+                                    href={data.buildingImage?.downloadUrl ?? '/'}
+                                    target="_blank">
+                                    {data.buildingImage?.name}
+                                    <Icon icon="tabler:download" />
+                                  </Link>
+                                </Typography>
+                              </Tooltip>
+                            )}
+                          </Box>
+                        </Stack>
+                      </>
+                    )}
+                  </Stack>
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
+
+          <Card
+            sx={{
+              position: 'fixed',
+              bottom: 0,
+              right: '22px',
+              padding: '1rem',
+              width: { xs: '94%', sm: '94%', md: '96%', lg: '77%' }
+            }}>
+            <Stack direction="row" justifyContent="space-between">
+              <Button variant="outlined" onClick={() => PartnerStatusChange('DECLINE')}>
+                Decline
+              </Button>
+              <Button variant="contained" onClick={() => PartnerStatusChange('APPROVE')}>
+                Approve
+              </Button>
+            </Stack>
+          </Card>
+        </Box>
+      )}
+
+      <Backdrop open={loading}>
+        <CircularProgress />
+      </Backdrop>
+    </>
+  );
+}
+
+export default Details;

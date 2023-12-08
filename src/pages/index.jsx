@@ -2,10 +2,21 @@ import Head from 'next/head';
 
 import { Container } from '@mui/material';
 import Login from '@/views/pages/Login';
+import { useEffect } from 'react';
+import LocalServices from '@/services/LocalServices';
+import { useRouter } from 'next/router';
 
 // const inter = Inter({ subsets: ["latin"] });
 
 export default function Home() {
+  const route = useRouter();
+
+  useEffect(() => {
+    if (LocalServices.getServices('token')) {
+      route.push('/companies');
+    }
+  }, []);
+
   return (
     <>
       <Head>

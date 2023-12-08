@@ -15,7 +15,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function PropertyForm({ closeSideBar }) {
+function PropertyForm({ closeSideBar, mode, editIndex }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
@@ -33,16 +33,16 @@ function PropertyForm({ closeSideBar }) {
     marketValue: yup.string().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.otherProperty
-      ? applicantData.finance?.otherProperty
-      : initialState,
+    initialValues: mode === 'edit' ? applicantData.finance?.otherProperty[editIndex] : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
       setApplicantData({
         ...applicantData,
         finance: {
           ...applicantData.finance,
-          ['otherProperty']: { ...values }
+          ['otherProperty']: applicantData.finance.otherProperty
+            ? [...applicantData.finance.otherProperty, { ...values }]
+            : [{ ...values }]
         }
       });
       closeSideBar(false);

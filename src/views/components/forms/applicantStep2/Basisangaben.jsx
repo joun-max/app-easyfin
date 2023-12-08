@@ -1,12 +1,25 @@
-import { Grid, Typography, Box, Divider } from "@mui/material";
-import React from "react";
+import { CsSelectSM, CsTextFieldSM, CsFomControlLabel } from '@/@core/components/styledComponents';
+import {
+  Grid,
+  Typography,
+  Box,
+  Divider,
+  FormControl,
+  MenuItem,
+  RadioGroup,
+  Radio
+} from '@mui/material';
+import React from 'react';
 
 function Basisangaben({ formik }) {
   return (
     <>
       <Grid item xs={12} sm={4}>
-        <label className="f15w400 label_block">Street</label>
-        <input
+        <Typography as="label" variant="label1" mb={1}>
+          Street
+        </Typography>
+        <CsTextFieldSM
+          fullWidth
           type="text"
           className="w_100 border_0 c_input"
           name="street"
@@ -18,8 +31,11 @@ function Basisangaben({ formik }) {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={2}>
-        <label className="f15w400 label_block">house No</label>
-        <input
+        <Typography as="label" variant="label1" mb={1}>
+          house No
+        </Typography>
+        <CsTextFieldSM
+          fullWidth
           type="text"
           className="w_100 border_0 c_input"
           name="no"
@@ -31,8 +47,11 @@ function Basisangaben({ formik }) {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={2}>
-        <label className="f15w400 label_block">zipcode</label>
-        <input
+        <Typography as="label" variant="label1" mb={1}>
+          zipcode
+        </Typography>
+        <CsTextFieldSM
+          fullWidth
           type="text"
           className="w_100 border_0 c_input"
           name="zipcode"
@@ -44,8 +63,11 @@ function Basisangaben({ formik }) {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={4}>
-        <label className="f15w400 label_block">City</label>
-        <input
+        <Typography as="label" variant="label1" mb={1}>
+          City
+        </Typography>
+        <CsTextFieldSM
+          fullWidth
           type="text"
           className="w_100 border_0 c_input"
           name="city"
@@ -57,31 +79,37 @@ function Basisangaben({ formik }) {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={6}>
-        <label className="f15w400 label_block">Type of property</label>
-        <select
-          name="propertyType"
-          onChange={formik.handleChange}
-          className="w_100 border_0 c_input"
-        >
-          <option value="">--select--</option>
-          <option value="Building ground">Building ground</option>
-          <option value="Semi-detached house">Semi-detached house</option>
-          <option value="condominium">condominium</option>
-          <option value="detached house">detached house</option>
-          <option value="PropertyWithoutType">Property Without Type</option>
-          <option value="Apartment building">Apartment building</option>
-          <option value="townhouse">Town house</option>
-          <option value="Two-family house">Two-family house</option>
-        </select>
+        <Typography as="label" variant="label1" mb={1}>
+          Type of property
+        </Typography>
+        <FormControl fullwidth>
+          <CsSelectSM
+            name="propertyType"
+            onChange={formik.handleChange}
+            className="w_100 border_0 c_input">
+            <MenuItem value="">--select--</MenuItem>
+            <MenuItem value="Building ground">Building ground</MenuItem>
+            <MenuItem value="Semi-detached house">Semi-detached house</MenuItem>
+            <MenuItem value="condominium">condominium</MenuItem>
+            <MenuItem value="detached house">detached house</MenuItem>
+            <MenuItem value="PropertyWithoutType">Property Without Type</MenuItem>
+            <MenuItem value="Apartment building">Apartment building</MenuItem>
+            <MenuItem value="townhouse">Town house</MenuItem>
+            <MenuItem value="Two-family house">Two-family house</MenuItem>
+          </CsSelectSM>
+        </FormControl>
         <Typography as="p" fontSize="13px" color="error.main">
           {formik.touched.art && formik.errors.art}
         </Typography>
       </Grid>
       {/* plot size */}
       <Grid item xs={12} sm={4}>
-        <label className="f15w400 label_block">plot size</label>
+        <Typography as="label" variant="label1" mb={1}>
+          plot size
+        </Typography>
         <Box position="relative">
-          <input
+          <CsTextFieldSM
+            fullWidth
             type="text"
             className="w_100 c_input border_0"
             name="plotSize"
@@ -98,9 +126,11 @@ function Basisangaben({ formik }) {
       </Grid>
 
       {/* property type */}
-      {["Building ground"].includes(formik.values.propertyType) && (
+      {['Building ground'].includes(formik.values.propertyType) && (
         <Grid item xs={12} sm={6}>
-          <label className="f15w400 label_block">Property Type</label>
+          <Typography as="label" variant="label1" mb={1}>
+            Property Type
+          </Typography>
           <label className="label_block">
             <input
               value="UNBUILT_RESIDENTIAL PLOT"
@@ -111,9 +141,8 @@ function Basisangaben({ formik }) {
             />
             <label
               className="f15w400"
-              style={{ textTransform: "capitalize", marginLeft: "8px" }}
-              htmlFor="UNBUILT_RESIDENTIAL"
-            >
+              style={{ textTransform: 'capitalize', marginLeft: '8px' }}
+              htmlFor="UNBUILT_RESIDENTIAL">
               UNBUILT_RESIDENTIAL PLOT
             </label>
           </label>
@@ -127,9 +156,8 @@ function Basisangaben({ formik }) {
             />
             <label
               className="f15w400"
-              style={{ textTransform: "capitalize", marginLeft: "8px" }}
-              htmlFor="UNBUILT_MIXED"
-            >
+              style={{ textTransform: 'capitalize', marginLeft: '8px' }}
+              htmlFor="UNBUILT_MIXED">
               UNBUILT_MIXED PLOT
             </label>
           </label>
@@ -143,9 +171,8 @@ function Basisangaben({ formik }) {
             />
             <label
               className="f15w400"
-              style={{ textTransform: "capitalize", marginLeft: "8px" }}
-              htmlFor="UNBUILT_COMMERCIAL"
-            >
+              style={{ textTransform: 'capitalize', marginLeft: '8px' }}
+              htmlFor="UNBUILT_COMMERCIAL">
               UNBUILT COMMERCIAL PLOT
             </label>
           </label>
@@ -159,9 +186,8 @@ function Basisangaben({ formik }) {
             />
             <label
               className="f15w400"
-              style={{ textTransform: "capitalize", marginLeft: "8px" }}
-              htmlFor="AGRICULTURAL_PLOT"
-            >
+              style={{ textTransform: 'capitalize', marginLeft: '8px' }}
+              htmlFor="AGRICULTURAL_PLOT">
               AGRICULTURAL_PLOT
             </label>
           </label>
@@ -175,9 +201,8 @@ function Basisangaben({ formik }) {
             />
             <label
               className="f15w400"
-              style={{ textTransform: "capitalize", marginLeft: "8px" }}
-              htmlFor="OTHER_PLOT"
-            >
+              style={{ textTransform: 'capitalize', marginLeft: '8px' }}
+              htmlFor="OTHER_PLOT">
               OTHER_PLOT
             </label>
           </label>
@@ -186,18 +211,21 @@ function Basisangaben({ formik }) {
 
       {/* building object */}
       {[
-        "Semi-detached house",
-        "condominium",
-        "detached house",
-        "PropertyWithoutType",
-        "Apartment building",
-        "townhouse",
-        "Two-family house",
+        'Semi-detached house',
+        'condominium',
+        'detached house',
+        'PropertyWithoutType',
+        'Apartment building',
+        'townhouse',
+        'Two-family house'
       ].includes(formik.values.propertyType) && (
         <>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">year of construction</label>
-            <input
+            <Typography as="label" variant="label1" mb={1}>
+              year of construction
+            </Typography>
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="w_100 border_0 c_input"
               name="yearOfConstruction"
@@ -206,9 +234,12 @@ function Basisangaben({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Number of full floors</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Number of full floors
+            </Typography>
 
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="w_100 c_input border_0"
               name="noFullFloor"
@@ -217,7 +248,9 @@ function Basisangaben({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Custruction method</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Custruction method
+            </Typography>
             <span>
               <input
                 type="radio"
@@ -226,15 +259,11 @@ function Basisangaben({ formik }) {
                 id="employerYes"
                 onChange={formik.handleChange}
               />
-              <label
-                className="f15w400"
-                style={{ marginLeft: "5px" }}
-                htmlFor="employerYes"
-              >
+              <label className="f15w400" style={{ marginLeft: '5px' }} htmlFor="employerYes">
                 Solid
               </label>
             </span>
-            <span style={{ marginLeft: "15px" }}>
+            <span style={{ marginLeft: '15px' }}>
               <input
                 type="radio"
                 value="other"
@@ -242,64 +271,62 @@ function Basisangaben({ formik }) {
                 id="employerNo"
                 onChange={formik.handleChange}
               />
-              <label
-                className="f15w400"
-                style={{ marginLeft: "5px" }}
-                htmlFor="employerNo"
-              >
+              <label className="f15w400" style={{ marginLeft: '5px' }} htmlFor="employerNo">
                 Other
               </label>
             </span>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">&nbsp;</label>
-            {formik.values.custructionMethod === "other" && (
-              <select
-                className="w_100 border_0 c_input"
-                onChange={formik.handleChange}
-              >
-                <option value="SOLID">SOLID</option>
-                <option value="WOOD">WOOD</option>
-                <option value="GLASS_STEEL">GLASS_STEEL</option>
-                <option value="FACHWERK_WITH_BRICKS">
-                  FACHWERK_WITH_BRICKS
-                </option>
-                <option value="FACHWERK_WITH_STROH_LEHM">
-                  FACHWERK_WITH_STROH_LEHM
-                </option>
-              </select>
+            <Typography as="label" variant="label1" mb={1}>
+              &nbsp;
+            </Typography>
+            {formik.values.custructionMethod === 'other' && (
+              <FormControl fullwidth>
+                <CsSelectSM className="w_100 border_0 c_input" onChange={formik.handleChange}>
+                  <MenuItem value="SOLID">SOLID</MenuItem>
+                  <MenuItem value="WOOD">WOOD</MenuItem>
+                  <MenuItem value="GLASS_STEEL">GLASS_STEEL</MenuItem>
+                  <MenuItem value="FACHWERK_WITH_BRICKS">FACHWERK_WITH_BRICKS</MenuItem>
+                  <MenuItem value="FACHWERK_WITH_STROH_LEHM">FACHWERK_WITH_STROH_LEHM</MenuItem>
+                </CsSelectSM>
+              </FormControl>
             )}
           </Grid>
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">Condition</label>
-            <select
-              className="w_100 border_0 c_input"
-              onChange={formik.handleChange}
-            >
-              <option value="">--select--</option>
-              <option value="VERY GOOD">VERY GOOD</option>
-              <option value="GOOD">GOOD</option>
-              <option value="MEDIUM">MEDIUM</option>
-              <option value="MODERATE">MODERATE</option>
-              <option value="BAD">BAD</option>
-            </select>
+            <Typography as="label" variant="label1" mb={1}>
+              Condition
+            </Typography>
+            <FormControl fullwidth>
+              <CsSelectSM className="w_100 border_0 c_input" onChange={formik.handleChange}>
+                <MenuItem value="">--select--</MenuItem>
+                <MenuItem value="VERY GOOD">VERY GOOD</MenuItem>
+                <MenuItem value="GOOD">GOOD</MenuItem>
+                <MenuItem value="MEDIUM">MEDIUM</MenuItem>
+                <MenuItem value="MODERATE">MODERATE</MenuItem>
+                <MenuItem value="BAD">BAD</MenuItem>
+              </CsSelectSM>
+            </FormControl>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">Equipment</label>
-            <select
-              className="w_100 border_0 c_input"
-              onChange={formik.handleChange}
-            >
-              <option value="">--select--</option>
-              <option value="STRONG_UPPORTED">STRONG_UPPORTED</option>
-              <option value="RAISED">RAISED</option>
-              <option value="MEDIUM">MEDIUM</option>
-            </select>
+            <Typography as="label" variant="label1" mb={1}>
+              Equipment
+            </Typography>
+            <FormControl fullwidth>
+              <CsSelectSM className="w_100 border_0 c_input" onChange={formik.handleChange}>
+                <MenuItem value="">--select--</MenuItem>
+                <MenuItem value="STRONG_UPPORTED">STRONG_UPPORTED</MenuItem>
+                <MenuItem value="RAISED">RAISED</MenuItem>
+                <MenuItem value="MEDIUM">MEDIUM</MenuItem>
+              </CsSelectSM>
+            </FormControl>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">Total area</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Total area
+            </Typography>
 
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="w_100 c_input border_0"
               name="totalArea"
@@ -309,288 +336,228 @@ function Basisangaben({ formik }) {
           </Grid>
 
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">Type of use</label>
-            <select
-              name="typeOfUse"
-              className="w_100 border_0 c_input"
-              onChange={formik.handleChange}
-            >
-              <option value="">--select--</option>
-              <option value="owner-occupied">Owner occupied</option>
-              <option value="rented">Rented</option>
-              <option value="partially rented">Partially rented</option>
-            </select>
+            <Typography as="label" variant="label1" mb={1}>
+              Type of use
+            </Typography>
+            <FormControl fullwidth>
+              <CsSelectSM
+                name="typeOfUse"
+                className="w_100 border_0 c_input"
+                onChange={formik.handleChange}>
+                <MenuItem value="">--select--</MenuItem>
+                <MenuItem value="owner-occupied">Owner occupied</MenuItem>
+                <MenuItem value="rented">Rented</MenuItem>
+                <MenuItem value="partially rented">Partially rented</MenuItem>
+              </CsSelectSM>
+            </FormControl>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">Commercial entry</label>
-            <select
-              name="commercialEntry"
-              className="w_100 border_0 c_input"
-              onChange={formik.handleChange}
-            >
-              <option value="">--select--</option>
-              <option value="Existing Business">Existing Business</option>
-              <option value="No Business">No Business</option>
-            </select>
+            <Typography as="label" variant="label1" mb={1}>
+              Commercial entry
+            </Typography>
+            <FormControl fullwidth>
+              <CsSelectSM
+                name="commercialEntry"
+                className="w_100 border_0 c_input"
+                onChange={formik.handleChange}>
+                <MenuItem value="">--select--</MenuItem>
+                <MenuItem value="Existing Business">Existing Business</MenuItem>
+                <MenuItem value="No Business">No Business</MenuItem>
+              </CsSelectSM>
+            </FormControl>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <label className="f15w400 label_block">Modernization Capture</label>
-            <select
-              name="ModernizationCapture"
-              className="w_100 border_0 c_input"
-              onChange={formik.handleChange}
-            >
-              <option value="">--select--</option>
-              <option value="Existing Modernization">
-                Existing Modernization
-              </option>
-              <option value="No Modernization">No Modernization</option>
-            </select>
+            <Typography as="label" variant="label1" mb={1}>
+              Modernization Capture
+            </Typography>
+            <FormControl fullwidth>
+              <CsSelectSM
+                name="ModernizationCapture"
+                className="w_100 border_0 c_input"
+                onChange={formik.handleChange}>
+                <MenuItem value="">--select--</MenuItem>
+                <MenuItem value="Existing Modernization">Existing Modernization</MenuItem>
+                <MenuItem value="No Modernization">No Modernization</MenuItem>
+              </CsSelectSM>
+            </FormControl>
           </Grid>
         </>
       )}
       {/* building object ends*/}
 
       {/* house type */}
-      {["Apartment building", "townhouse", "Two-family house"].includes(
+      {['Apartment building', 'townhouse', 'Two-family house'].includes(
         formik.values.propertyType
       ) && (
         <Grid item xs={12} sm={4}>
-          <label className="f15w400 label_block">house type</label>
-          <select
-            className="w_100 border_0 c_input"
-            onChange={formik.handleChange}
-            name="houseType"
-          >
-            <option value="FREESTANDING">FREESTANDING</option>
-            <option value="HEADHOUSE">HEADHOUSE</option>
-            <option value="GLASS_STEEL">GLASS_STEEL</option>
-            <option value="MIDDLE HOUSE">MIDDLE HOUSE</option>
-          </select>
+          <Typography as="label" variant="label1" mb={1}>
+            house type
+          </Typography>
+          <FormControl fullwidth>
+            <CsSelectSM
+              className="w_100 border_0 c_input"
+              onChange={formik.handleChange}
+              name="houseType">
+              <MenuItem value="FREESTANDING">FREESTANDING</MenuItem>
+              <MenuItem value="HEADHOUSE">HEADHOUSE</MenuItem>
+              <MenuItem value="GLASS_STEEL">GLASS_STEEL</MenuItem>
+              <MenuItem value="MIDDLE HOUSE">MIDDLE HOUSE</MenuItem>
+            </CsSelectSM>
+          </FormControl>
         </Grid>
       )}
 
       {/* Granny flat */}
-      {["Semi-detached house", "detached house", "townhouse"].includes(
+      {['Semi-detached house', 'detached house', 'townhouse'].includes(
         formik.values.propertyType
       ) && (
         <Grid item xs={12} sm={6}>
-          <label className="f15w400 label_block">Granny flat available</label>
-          <span>
-            <input
-              type="radio"
-              value="yes"
-              name="grannyFlatAvailable"
-              id="employerYes"
-              onChange={formik.handleChange}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="employerYes"
-            >
-              Yes
-            </label>
-          </span>
-          <span style={{ marginLeft: "25px" }}>
-            <input
-              type="radio"
-              value="No"
-              name="grannyFlatAvailable"
-              id="employerNo"
-              onChange={formik.handleChange}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="employerNo"
-            >
-              No
-            </label>
-          </span>
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.livingSpace && formik.errors.livingSpace}
+          <Typography as="label" variant="label1" mb={1}>
+            Granny flat available
           </Typography>
+          <FormControl>
+            <RadioGroup
+              row
+              onChange={formik.handleChange}
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name="grannyFlatAvailable">
+              <CsFomControlLabel
+                sx={{ fontSize: '12px !important' }}
+                value="yes"
+                control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                label="Yes"
+              />
+              <CsFomControlLabel
+                sx={{ fontSize: '12px !important' }}
+                value="no"
+                control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                label="No"
+              />
+            </RadioGroup>
+          </FormControl>
         </Grid>
       )}
 
       {/* fabricated */}
-      {["Semi-detached house", "detached house", "Two-family house"].includes(
+      {['Semi-detached house', 'detached house', 'Two-family house'].includes(
         formik.values.propertyType
       ) && (
         <Grid item xs={12} sm={6}>
-          <label className="f15w400 label_block">prefabricated house</label>
-          <span>
-            <input
-              type="radio"
-              value="yes"
-              name="custructionMethod"
-              id="prefabricatedYes"
+          <Typography as="label" variant="label1" mb={1}>
+            prefabricated house
+          </Typography>
+          <FormControl>
+            <RadioGroup
+              row
               onChange={formik.handleChange}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="prefabricatedYes"
-            >
-              Yes
-            </label>
-          </span>
-          <span style={{ marginLeft: "25px" }}>
-            <input
-              type="radio"
-              value="no"
-              name="custructionMethod"
-              id="prefabricatedNo"
-              onChange={formik.handleChange}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="prefabricatedNo"
-            >
-              NO
-            </label>
-          </span>
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name="custructionMethod">
+              <CsFomControlLabel
+                sx={{ fontSize: '12px !important' }}
+                value="yes"
+                control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                label="Yes"
+              />
+              <CsFomControlLabel
+                sx={{ fontSize: '12px !important' }}
+                value="no"
+                control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                label="No"
+              />
+            </RadioGroup>
+          </FormControl>
         </Grid>
       )}
 
       {/* Useable areas */}
       {[
-        "Semi-detached house",
-        "detached house",
-        "Apartment building",
-        "townhouse",
-        "Two-family house",
+        'Semi-detached house',
+        'detached house',
+        'Apartment building',
+        'townhouse',
+        'Two-family house'
       ].includes(formik.values.propertyType) && (
         <>
-        <Grid item xs={12}>&nbsp;</Grid>
-          <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Attic</label>
-            <label className="label_block">
-              <input
-                value="FULLY EQUIPPED"
-                type="radio"
-                name="attic"
-                onChange={formik.handleChange}
-                id="FULLY"
-              />
-              <label
-                className="f15w400"
-                style={{ textTransform: "capitalize", marginLeft: "8px" }}
-                htmlFor="FULLY"
-              >
-                FULLY EQUIPPED
-              </label>
-            </label>
-            <label className="label_block">
-              <input
-                value="PARTIALLY DISCONNECTED"
-                type="radio"
-                name="attic"
-                onChange={formik.handleChange}
-                id="PARTIALLY"
-              />
-              <label
-                className="f15w400"
-                style={{ textTransform: "capitalize", marginLeft: "8px" }}
-                htmlFor="PARTIALLY"
-              >
-                PARTIALLY DISCONNECTED
-              </label>
-            </label>
-            <label className="label_block">
-              <input
-                value="NOT_DEVELOPED"
-                type="radio"
-                name="attic"
-                onChange={formik.handleChange}
-                id="NOT_DEVELOPED"
-              />
-              <label
-                className="f15w400"
-                style={{ textTransform: "capitalize", marginLeft: "8px" }}
-                htmlFor="NOT_DEVELOPED"
-              >
-                NOT_DEVELOPED
-              </label>
-            </label>
-            <label className="label_block">
-              <input
-                value="FLAT ROOF"
-                type="radio"
-                name="attic"
-                onChange={formik.handleChange}
-                id="FLAT"
-              />
-              <label
-                className="f15w400"
-                style={{ textTransform: "capitalize", marginLeft: "8px" }}
-                htmlFor="FLAT"
-              >
-                FLAT ROOF
-              </label>
-            </label>
+          <Grid item xs={12}>
+            &nbsp;
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Basement</label>
-            <label className="label_block">
-              <input
-                value="BASEMENT"
-                type="radio"
-                name="basement"
-                onChange={formik.handleChange}
-                id="BASEMENT"
-              />
-              <label
-                className="f15w400"
-                style={{ textTransform: "capitalize", marginLeft: "8px" }}
-                htmlFor="BASEMENT"
-              >
-                BASEMENT
-              </label>
-            </label>
-            <label className="label_block">
-              <input
-                value="PARTIAL_LOWER CELLAR"
-                type="radio"
-                name="basement"
-                onChange={formik.handleChange}
-                id="PARTIAL_LOWER"
-              />
-              <label
-                className="f15w400"
-                style={{ textTransform: "capitalize", marginLeft: "8px" }}
-                htmlFor="PARTIAL_LOWER"
-              >
-                PARTIAL_LOWER CELLAR
-              </label>
-            </label>
-            <label className="label_block">
-              <input
-                value="NOT_LOWER CELLAR"
-                type="radio"
-                name="basement"
-                onChange={formik.handleChange}
-                id="NOT_LOWER"
-              />
-              <label
-                className="f15w400"
-                style={{ textTransform: "capitalize", marginLeft: "8px" }}
-                htmlFor="NOT_LOWER"
-              >
-                NOT_LOWER CELLAR
-              </label>
-            </label>
+            <Typography as="label" variant="label1" mb={1}>
+              Attic
+            </Typography>
+            <FormControl fullWidth>
+              <RadioGroup
+                aria-labelledby="demo-controlled-radio-buttons-group"
+                name="controlled-radio-buttons-group"
+                // value={value}
+                onChange={formik.handleChange}>
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value="FULLY EQUIPPED"
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label="FULLY EQUIPPED"
+                />
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value="PARTIALLY DISCONNECTED"
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label="PARTIALLY DISCONNECTED"
+                />
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value="NOT_DEVELOPED"
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label="NOT_DEVELOPED"
+                />
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value="FLAT ROOF"
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label="FLAT ROOF"
+                />
+              </RadioGroup>
+            </FormControl>
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <Typography as="label" variant="label1" mb={1}>
+              Basement
+            </Typography>
+            <FormControl fullWidth>
+              <RadioGroup
+                aria-labelledby="demo-controlled-radio-buttons-group"
+                name="controlled-radio-buttons-group"
+                // value={value}
+                onChange={formik.handleChange}>
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value="BASEMENT"
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label="BASEMENT"
+                />
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value="PARTIAL_LOWER CELLAR"
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label="PARTIAL_LOWER CELLAR"
+                />
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value="NOT_LOWER CELLAR"
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label="NOT_LOWER CELLAR"
+                />
+              </RadioGroup>
+            </FormControl>
+            
           </Grid>
         </>
       )}
 
       {/* co-owner share */}
-      {["condominium"].includes(formik.values.propertyType) && (
+      {['condominium'].includes(formik.values.propertyType) && (
         <>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
           </Grid>
           <Grid item xs={12}>
             <Typography as="p" variant="subtitle2">
@@ -598,9 +565,12 @@ function Basisangaben({ formik }) {
             </Typography>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Proportion</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Proportion
+            </Typography>
 
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="w_100 c_input border_0"
               name="proportion"
@@ -609,9 +579,12 @@ function Basisangaben({ formik }) {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">Totally</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Totally
+            </Typography>
 
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="w_100 c_input border_0"
               name="proportion"
@@ -620,22 +593,20 @@ function Basisangaben({ formik }) {
             />
           </Grid>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
           </Grid>
         </>
       )}
 
-      {["condominium", "Apartment building"].includes(
-        formik.values.propertyType
-      ) && (
+      {['condominium', 'Apartment building'].includes(formik.values.propertyType) && (
         <>
-        
           <Grid item xs={12} sm={6}>
-            <label className="f15w400 label_block">
+            <Typography as="label" variant="label1" mb={1}>
               Number of residential units in the property
-            </label>
+            </Typography>
 
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="w_100 c_input border_0"
               name="noResidentialUnits"
@@ -645,15 +616,14 @@ function Basisangaben({ formik }) {
           </Grid>
         </>
       )}
-      {["condominium", "Apartment building"].includes(
-        formik.values.propertyType
-      ) && (
+      {['condominium', 'Apartment building'].includes(formik.values.propertyType) && (
         <Grid item xs={12} sm={6}>
-          <label className="f15w400 label_block">
+          <Typography as="label" variant="label1" mb={1}>
             Number of commercial units in the object
-          </label>
+          </Typography>
 
-          <input
+          <CsTextFieldSM
+            fullWidth
             type="number"
             className="w_100 c_input border_0"
             name="noCommercialUnits"
@@ -662,13 +632,13 @@ function Basisangaben({ formik }) {
           />
         </Grid>
       )}
-      {["condominium"].includes(formik.values.propertyType) && (
+      {['condominium'].includes(formik.values.propertyType) && (
         <Grid item xs={12} sm={6}>
-          <label className="f15w400 label_block">
+          <Typography as="label" variant="label1" mb={1}>
             designation housing unit
-          </label>
-
-          <input
+          </Typography>
+          <CsTextFieldSM
+            fullWidth
             type="text"
             className="w_100 c_input border_0"
             name="designationHousingUnit"

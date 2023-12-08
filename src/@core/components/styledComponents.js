@@ -7,7 +7,8 @@ import {
   Card,
   Stack,
   Autocomplete,
-  Button
+  Button,
+  FormControlLabel
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
@@ -28,9 +29,9 @@ export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   height: '30px',
   fontSize: '14px',
   '& .text_area': {
-    height: 'auto',
+    height: 'auto !important',
     '& .MuiInputBase-root': {
-      height: 'auto'
+      height: 'auto !important'
     }
   },
   '& .MuiInputBase-root': {
@@ -40,6 +41,44 @@ export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   },
   '& .MuiInputBase-input': {
     padding: '4px 8px'
+  }
+}));
+
+export const CsTextAreaSM = styled(TextField)(({ theme }) => ({
+  borderRadius: '3px',
+  backgroundColor: theme.palette.common.white,
+  fontSize: '14px',
+  '& .MuiInputBase-root': {
+    borderRadius: '3px',
+    padding: '4px 8px !important',
+
+    fontSize: '14px'
+  },
+  '& .MuiInputBase-input': {
+    padding: '4px 8px !important'
+  }
+}));
+
+export const CsSelectSM = styled(Select)(({ theme }) => ({
+  backgroundColor: theme.palette.common.white,
+  height: '30px',
+  fontSize: '14px',
+  borderRadius: '3px',
+
+  '&.large': {
+    height: '55px !important',
+    '& .MuiInputBAse-root': {
+      height: '55px !important'
+    }
+  },
+  '& .MuiInputBase-root': {
+    height: '30px'
+  }
+}));
+
+export const CsFomControlLabel = styled(FormControlLabel)(({}) => ({
+  '& .MuiTypography-root': {
+    fontSize: '12px'
   }
 }));
 

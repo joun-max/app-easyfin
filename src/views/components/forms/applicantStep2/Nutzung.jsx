@@ -1,13 +1,27 @@
-import { Grid, Box, Typography, Stack, Divider } from "@mui/material";
-import React from "react";
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import {
+  Grid,
+  Box,
+  Typography,
+  Stack,
+  Divider,
+  FormControl,
+  FormControlLabel,
+  Radio,
+  RadioGroup
+} from '@mui/material';
+import React from 'react';
 
 function Nutzung({ formik }) {
   return (
     <>
       <Grid item xs={12} sm={3}>
-        <label className="f15w400 label_block">Total living space</label>
+        <Typography as="label" variant="label1">
+          Total living space
+        </Typography>
         <Box position="relative">
-          <input
+          <CsTextFieldSM
+            fullWidth
             type="text"
             className="w_100 c_input border_0"
             name="totalLivingSpace"
@@ -20,52 +34,29 @@ function Nutzung({ formik }) {
         </Box>
       </Grid>
       <Grid item xs={12}>
-        <label className="f15w400 label_block">
+        <Typography as="label" variant="label1">
           How is the living space used?
-        </label>
-        <Stack direction="row" gap={"15px"} mt={1}>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="selfUsed"
-                name="livingSpaceUsed"
-                id="selfUsed"
-                onChange={formik.handleChange}
-              />
-              self used
-            </label>
-          </Box>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="rented"
-                name="livingSpaceUsed"
-                onChange={formik.handleChange}
-              />
-              Rented
-            </label>
-          </Box>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="both"
-                name="livingSpaceUsed"
-                id="both"
-                onChange={formik.handleChange}
-              />
-              Both
-            </label>
-          </Box>
-        </Stack>
+        </Typography>
+        <FormControl fullWidth>
+          <RadioGroup
+            row
+            onChange={formik.handleChange}
+            aria-labelledby="demo-row-radio-buttons-group-label"
+            name="livingSpaceUsed">
+            <FormControlLabel value="selfUsed" control={<Radio />} label="self used" />
+            <FormControlLabel value="rented" control={<Radio />} label="Rented" />
+            <FormControlLabel value="both" control={<Radio />} label="Both" />
+          </RadioGroup>
+        </FormControl>
       </Grid>
-      {["rented", "both"].includes(formik.values.livingSpaceUsed) && (
+      {['rented', 'both'].includes(formik.values.livingSpaceUsed) && (
         <Grid item xs={12} sm={6}>
-          <label className="f15w400 label_block">Rental income</label>
+          <Typography as="label" variant="label1">
+            Rental income
+          </Typography>
           <Box position="relative">
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="w_100 c_input border_0"
               name="rentalIncome"
@@ -77,11 +68,14 @@ function Nutzung({ formik }) {
         </Grid>
       )}
       <Grid item xs={12} sm={6}>
-        {["both"].includes(formik.values.livingSpaceUsed) && (
+        {['both'].includes(formik.values.livingSpaceUsed) && (
           <>
-            <label className="f15w400 label_block">Rented living space</label>
+            <Typography as="label" variant="label1">
+              Rented living space
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="rentedLivingSpace"
@@ -96,42 +90,31 @@ function Nutzung({ formik }) {
         )}
       </Grid>
       <Grid item xs={12}>
-        <Divider sx={{ borderColor: "#fff", borderWidth: "2px" }} />
+        <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
       </Grid>
       <Grid item xs={12}>
-        <label className="f15w400 label_block">
+        <Typography as="label" variant="label1">
           Commercial space available
-        </label>
-        <Stack direction="row" gap={"15px"} mt={1}>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="yes"
-                name="commerciaSpaceAvailable"
-                onChange={formik.handleChange}
-              />
-              Yes
-            </label>
-          </Box>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="no"
-                name="commerciaSpaceAvailable"
-                onChange={formik.handleChange}
-              />
-              NO
-            </label>
-          </Box>
-        </Stack>
+        </Typography>
+        <FormControl fullWidth>
+          <RadioGroup
+            row
+            onChange={formik.handleChange}
+            aria-labelledby="demo-row-radio-buttons-group-label"
+            name="commerciaSpaceAvailable">
+            <FormControlLabel value="yes" control={<Radio />} label="Yes" />
+            <FormControlLabel value="no" control={<Radio />} label="No" />
+          </RadioGroup>
+        </FormControl>
       </Grid>
-      {formik.values.commerciaSpaceAvailable === "yes" && (
+      {formik.values.commerciaSpaceAvailable === 'yes' && (
         <Grid item xs={12} sm={4}>
-          <label className="f15w400 label_block">Enter commercial area</label>
+          <Typography as="label" variant="label1">
+            Enter commercial area
+          </Typography>
           <Box position="relative">
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="w_100 c_input border_0"
               name="commmercialArea"
@@ -144,83 +127,65 @@ function Nutzung({ formik }) {
           </Box>
         </Grid>
       )}
- {formik.values.commerciaSpaceAvailable === "yes" && (
-      <Grid item xs={12}>
-        <label className="f15w400 label_block">
-          How is the Commercial area used?
-        </label>
-        <Stack direction="row" gap={"15px"} mt={1}>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="selfUsed"
-                name="commercialSpaceUsed"
-                id="selfUsed"
-                onChange={formik.handleChange}
-              />
-              self used
-            </label>
-          </Box>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="rented"
-                name="commercialSpaceUsed"
-                onChange={formik.handleChange}
-              />
-              Rented
-            </label>
-          </Box>
-          <Box>
-            <label className="f15w400 flex_label">
-              <input
-                type="radio"
-                value="both"
-                name="commercialSpaceUsed"
-                id="both"
-                onChange={formik.handleChange}
-              />
-              Both
-            </label>
-          </Box>
-        </Stack>
-      </Grid>
- )}
-      {["rented", "both"].includes(formik.values.commercialSpaceUsed) && formik.values.commerciaSpaceAvailable === "yes" && (
-        <Grid item xs={12} sm={6}>
-          <label className="f15w400 label_block">Rental income</label>
-          <Box position="relative">
-            <input
-              type="text"
-              className="w_100 c_input border_0"
-              name="CommmercialrentalIncome"
-              value={formik.values.CommmercialrentalIncome}
+      {formik.values.commerciaSpaceAvailable === 'yes' && (
+        <Grid item xs={12}>
+          <Typography as="label" variant="label1">
+            How is the Commercial area used?
+          </Typography>
+          <FormControl fullWidth>
+            <RadioGroup
+              row
               onChange={formik.handleChange}
-            />
-            <span className="input-props">€</span>
-          </Box>
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name="commercialSpaceUsed">
+              <FormControlLabel value="selfUsed" control={<Radio />} label="self used" />
+              <FormControlLabel value="rented" control={<Radio />} label="Rented" />
+              <FormControlLabel value="both" control={<Radio />} label="Both" />
+            </RadioGroup>
+          </FormControl>
         </Grid>
       )}
-      <Grid item xs={12} sm={6}>
-        {["both"].includes(formik.values.commercialSpaceUsed) && formik.values.commerciaSpaceAvailable === "yes" && (
-          <>
-            <label className="f15w400 label_block">Rented living space</label>
+      {['rented', 'both'].includes(formik.values.commercialSpaceUsed) &&
+        formik.values.commerciaSpaceAvailable === 'yes' && (
+          <Grid item xs={12} sm={6}>
+            <Typography as="label" variant="label1">
+              Rental income
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="rentedCommercialSpace"
-                value={formik.values.rentedCommercialSpace}
+                name="CommmercialrentalIncome"
+                value={formik.values.CommmercialrentalIncome}
                 onChange={formik.handleChange}
               />
-              <span className="input-props">
-                m<sup>2</sup>
-              </span>
+              <span className="input-props">€</span>
             </Box>
-          </>
+          </Grid>
         )}
+      <Grid item xs={12} sm={6}>
+        {['both'].includes(formik.values.commercialSpaceUsed) &&
+          formik.values.commerciaSpaceAvailable === 'yes' && (
+            <>
+              <Typography as="label" variant="label1">
+                Rented living space
+              </Typography>
+              <Box position="relative">
+                <CsTextFieldSM
+                  fullWidth
+                  type="text"
+                  className="w_100 c_input border_0"
+                  name="rentedCommercialSpace"
+                  value={formik.values.rentedCommercialSpace}
+                  onChange={formik.handleChange}
+                />
+                <span className="input-props">
+                  m<sup>2</sup>
+                </span>
+              </Box>
+            </>
+          )}
       </Grid>
     </>
   );

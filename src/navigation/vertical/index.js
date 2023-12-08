@@ -6,9 +6,9 @@ const navigation = () => {
       icon: 'tabler:smart-home'
     },
     {
-      title: 'Assigned lead',
-      path: '/dashboard/partner/lead',
-      icon: 'tabler:growth',
+      title: 'Loan application',
+      path: '/dashboard/partner/applicants',
+      icon: 'tabler:clipboard-list'
     },
     {
       title: 'Partner',
@@ -17,8 +17,16 @@ const navigation = () => {
       badgeColor: 'primary',
       children: [
         {
-          title: 'List',
-          path: '/dashboard/partner/list'
+          title: 'Invites',
+          path: '/dashboard/partner/invites'
+        },
+        {
+          title: 'Active List',
+          path: '/dashboard/partner/active'
+        },
+        {
+          title: 'Request List',
+          path: '/dashboard/partner/request'
         },
         {
           title: 'Add partner',
@@ -26,9 +34,17 @@ const navigation = () => {
         }
       ]
     },
+    {
+      title: 'Customers',
+      path: '/dashboard/customers',
+      icon: 'icon-park-outline:customer'
+    },
+    {
+      title: 'Settings',
+      path: '/settings',
+      icon: 'lets-icons:setting-line-light'
+    }
+  ];
+};
 
-
-  ]
-}
-
-export default navigation
+export default navigation;

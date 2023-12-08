@@ -1,42 +1,42 @@
 // ** React Imports
-import { useEffect } from 'react'
+import { useEffect } from 'react';
 
 // ** Next Import
-import { useRouter } from 'next/router'
+import { useRouter } from 'next/router';
 
 // ** Hooks Import
-import { useAuth } from 'src/hooks/useAuth'
+import { useAuth } from 'src/hooks/useAuth';
 
-const AuthGuard = props => {
-  const { children, fallback } = props
-  const auth = useAuth()
-  const router = useRouter()
+const AuthGuard = (props) => {
+  const { children, fallback } = props;
+  const auth = useAuth();
+  const router = useRouter();
   useEffect(
     () => {
       if (!router.isReady) {
-        return
+        return;
       }
-console.log(auth.user,localStorage.getItem('userData'))
-      // if (auth.user === null && !localStorage.getItem('userData')) {
-      //   if (router.asPath !== '/') {
-      //     router.replace({
-      //       pathname: '/login',
-      //       query: { returnUrl: router.asPath }
-      //     })
-      //   } else {
-      //     router.replace('/login')
-      //   }
-      // }
+      console.log('JSGHFG', auth.user, localStorage.getItem('userData'));
+      if (auth.user === null && !localStorage.getItem('userData')) {
+        if (router.asPath !== '/') {
+          router.replace({
+            pathname: '/',
+            query: { returnUrl: router.asPath }
+          });
+        } else {
+          router.replace('/');
+        }
+      }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [router.route]
-  )
+  );
 
-  if (auth.loading || auth.user === null) {
-    return fallback
-  }
+  // if (auth.loading || auth.user === null) {
+  //   return fallback;
+  // }
 
-  return <>{children}</>
-}
+  return <>{children}</>;
+};
 
-export default AuthGuard
+export default AuthGuard;
