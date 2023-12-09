@@ -4,5 +4,40 @@
     "All Leads": "Alle Leads",
     "partner": "Partner",
     "List": "Liste",
-    "Add partner": "Partner hinzufügen"
+    "Add partner": "Partner hinzufügen",
+    "ADD_NEW":"neue hinzufügen",
+    "APPLICANT_FORM":{
+        "BASIC_INFORMATION":"Grundinformationen",
+        "SALUTATION":"Anrede",
+        "FIRST_NAME":"Vorname",
+        "LAST_NAME":"Nachname",
+        "EMAIL":"E-Mail",
+        "PHONE":"Telefon",
+        "PROFILE":"Profil",
+        "EMPLOYMENT_STATUS":"Beschäftigungsstatus",
+        "MONTHLY_INCOME":"Monatliches Einkommen",
+        "RESIDENCY_STATUS":"Aufenthaltsstatus",
+        "LOAN_APPLICATION_DETAILS":"Kreditantragsdetails",
+        "APPLYING_ALONE":"Alleine bewerben",
+        "ADVISOR":"Berater",
+        "EXTERNAL_ID":"Externe ID",
+        "FINANCING_TYPE":"Finanzierungstyp",
+        "PURCHASE_PRICE":"Kaufpreis",
+        "CAPITAL_RAISING_AMOUNT":"Betrag der Kapitalbeschaffung",
+        "MODERNIZATION_COST":"Modernisierungskosten",
+        "CONSTRUCTION_COST":"Baukosten",
+        "REFINANCE_AMOUNT_NEEDS":"Refinanzierungsbedarf",
+        "MAXDOWN_PAYMENT":"Maximale Anzahlung",
+        "CITY":"Stadt",
+        "ZIP":"PLZ",
+        "REAL_ESTATE_FEES":"Immobiliengebühren",
+        "FINANCING_TYPE_DATA":{
+            "BUY_A_NEW_BUILDING_FROM_DEVELOPER":"KaufNeubauVomBautraeger",
+            "BUY_AN_EXISTING_PROPERTY":"Neubau",
+            "OWN_CONSTRUCTION_PROJECT":"Eigenes Bauprojekt",
+            "MODERNIZATION":"ModernisierungUmbauAnbau",
+            "REFINANCE":"Anschlussfinanzierung",
+            "CAPITAL_RAISING":"Kapitalbeschaffung"
+        }
+    }
 }

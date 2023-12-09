@@ -28,10 +28,7 @@ const navigation = () => {
           title: 'Request List',
           path: '/dashboard/partner/request'
         },
-        {
-          title: 'Add partner',
-          path: '/dashboard/partner/add'
-        }
+
       ]
     },
     {

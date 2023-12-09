@@ -1,28 +1,27 @@
 import LocalServices from '@/services/LocalServices';
 import axios from 'axios';
 
-// axios.interceptors.response.use(
-//   (response) => {
-//     return response;
-//   },
-//   function (error) {
-//     console.log('INTERCEPTOR', error.response.status);
-//     const originalRequest = config;
-//     if (error.response.status === 401) {
-//       console.log('JOUNNNN');
-//       originalRequest._retry = true;
-//       const access_token = error.response.data.accessToken;
-//       LocalServices.setService('token', access_token);
-//       axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
-//       return axios(originalRequest);
-//     }
-//     if (error.response.status === 403) {
-//       console.log('JSGHFG');
-//       redirectToLoginPage();
-//     }
-//     return Promise.reject(error);
-//   }
-// );
+axios.interceptors.response.use(
+  (response) => {
+    return response;
+  },
+  function (error) {
+    const originalRequest = error.config;
+    if (error.response.status === 401) {
+      originalRequest._retry = true;
+      const access_token = error.response.data.accessToken;
+      console.log('Access', access_token);
+      LocalServices.setService('token', access_token);
+      axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
+      return axios(originalRequest);
+    }
+    if (error.response.status === 403) {
+      console.log('JSGHFG');
+      redirectToLoginPage();
+    }
+    return Promise.reject(error);
+  }
+);
 
 function redirectToLoginPage() {
   // Replace with your logic to redirect to the login page

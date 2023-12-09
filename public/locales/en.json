@@ -5,7 +5,40 @@
     "Partner": "Partner",
     "List": "List",
     "Add partner": "Add partner",
-    "lead_form":{
-        "Salutation":"Salutation"
+    "ADD_NEW":"Add new",
+    "APPLICANT_FORM":{
+        "BASIC_INFORMATION":"Basic information",
+        "SALUTATION":"Salutation",
+        "FIRST_NAME":"First name",
+        "LAST_NAME":"Last name",
+        "EMAIL":"Email",
+        "PHONE":"Phone",
+        "PROFILE":"Profile",
+        "EMPLOYMENT_STATUS":"Employment status",
+        "MONTHLY_INCOME":"Monthly income",
+        "RESIDENCY_STATUS":"Residency status",
+        "LOAN_APPLICATION_DETAILS":"Loan apllication details",
+        "APPLYING_ALONE":"Applying alone",
+        "ADVISOR":"Advisor",
+        "EXTERNAL_ID":"External id",
+        "FINANCING_TYPE":"Financing type",
+        "PURCHASE_PRICE":"Purchase price",
+        "CAPITAL_RAISING_AMOUNT":"Capital raising amount",
+        "MODERNIZATION_COST":"Modernization cost",
+        "CONSTRUCTION_COST":"Construction cost",
+        "REFINANCE_AMOUNT_NEEDS":"Refinance amount needs",
+        "MAXDOWN_PAYMENT":"Maxdown payment",
+        "CITY":"City",
+        "ZIP":"Zip",
+        "REAL_ESTATE_FEES":"Real estate fees",
+        "FINANCING_TYPE_DATA": {
+            "BUY_A_NEW_BUILDING_FROM_DEVELOPER":"Buy a new building from developer",
+            "BUY_AN_EXISTING_PROPERTY":"Buy an existing property",
+            "OWN_CONSTRUCTION_PROJECT":"Own construction project",
+            "MODERNIZATION":"Modernization",
+            "REFINANCE":"Refinance",
+            "CAPITAL_RAISING":"Capital Raising"
+        }
+
     }
 }

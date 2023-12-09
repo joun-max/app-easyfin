@@ -1,8 +1,10 @@
 import { useAuth } from '@/hooks/useAuth';
 import Auth from '@/services/api/auth';
 import {
+  Backdrop,
   Box,
   Button,
+  CircularProgress,
   Container,
   Grid,
   Table,
@@ -20,7 +22,7 @@ import { rolesApi, invitesApi, partnerOnboardingList } from '@/services/api/priv
 
 function Companies() {
   const { user, setUser } = useAuth();
-
+  const [loading, setLoading] = useState(false);
   const [roles, setRoles] = useState([]);
   const [invites, setInvites] = useState([]);
   const [onboardings, setOnboardings] = useState([]);
@@ -33,7 +35,7 @@ function Companies() {
 
   const preApis = async () => {
     let token;
-
+    setLoading(true);
     JSON.parse(localStorage.getItem('accessToken'));
     if (localStorage.getItem('accessToken')) {
       let rolesList = await rolesApi({ token });
@@ -50,8 +52,10 @@ function Companies() {
       if (inviteLists && inviteLists.success && inviteLists.data.invites.length > 0) {
         setInvites(onbordingList.data.invites);
       }
+      setLoading(false);
     } else {
       route.push('/');
+      setLoading(false);
     }
   };
 
@@ -183,6 +187,9 @@ function Companies() {
         </Grid>
         <Grid item xs={12} sm={6}></Grid>
       </Grid>
+      <Backdrop open={loading}>
+        <CircularProgress />
+      </Backdrop>
     </Container>
   );
 }

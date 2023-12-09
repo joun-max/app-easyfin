@@ -16,6 +16,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { FormInitialstate, BasicInfoSchema } from '@/utils/Schemas';
 import FinanceTypeForm from './FinanceTypeForm';
+import Translations from '@/layouts/components/Translations';
 
 function LeadForm() {
   const formik = useFormik({
@@ -31,7 +32,9 @@ function LeadForm() {
       <Grid container spacing={3}>
         <Grid item xs={6}>
           <FormControl size="small" fullWidth>
-            <CsFormLabel className="required">Salutation</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.SALUTATION" />
+            </CsFormLabel>
             <Select
               defaultValue="Mr."
               name="salutation"
@@ -48,7 +51,9 @@ function LeadForm() {
         <Grid item xs={6}></Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <CsFormLabel className="required">First name</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.FIRST_NAME" />
+            </CsFormLabel>
             <TextField
               size="small"
               type="text"
@@ -63,7 +68,9 @@ function LeadForm() {
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <CsFormLabel className="required">Last name</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.LAST_NAME" />
+            </CsFormLabel>
             <TextField
               size="small"
               type="text"
@@ -78,7 +85,9 @@ function LeadForm() {
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <CsFormLabel className="required">Email</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.EMAIL" />
+            </CsFormLabel>
             <TextField
               size="small"
               type="email"
@@ -93,7 +102,9 @@ function LeadForm() {
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <CsFormLabel className="required">Phone</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.PHONE" />
+            </CsFormLabel>
             <TextField
               size="small"
               type="number"
@@ -109,13 +120,15 @@ function LeadForm() {
 
         <Grid item xs={12}>
           <Typography as="h6" variant="body2" mt={4} mb={2}>
-            Profile
+            <Translations text="APPLICANT_FORM.PROFILE" />
           </Typography>
         </Grid>
 
         <Grid item xs={6}>
           <FormControl size="small" fullWidth>
-            <CsFormLabel className="required">Employment status</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.EMPLOYMENT_STATUS" />
+            </CsFormLabel>
             <Select
               defaultValue="Mr."
               name="employmentStatus"
@@ -131,7 +144,9 @@ function LeadForm() {
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <CsFormLabel className="required">Monthly income</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.MONTHLY_INCOME" />
+            </CsFormLabel>
             <TextField
               size="small"
               type="number"
@@ -150,7 +165,9 @@ function LeadForm() {
 
         <Grid item xs={6}>
           <FormControl size="small" fullWidth>
-            <CsFormLabel className="required">Residency status</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.RESIDENCY_STATUS" />
+            </CsFormLabel>
             <Select
               defaultValue="national"
               name="residencyStatus"
@@ -187,12 +204,14 @@ function LeadForm() {
         <Grid item xs={6}></Grid>
         <Grid item xs={12}>
           <Typography as="h6" variant="body2" mt={5}>
-            Loan application details
+            <Translations text="APPLICANT_FORM.LOAN_APPLICATION_DETAILS" />
           </Typography>
         </Grid>
         <Grid item xs={6}>
           <FormControl size="small" fullWidth>
-            <CsFormLabel className="required">Applying alone</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.APPLYING_ALONE" />
+            </CsFormLabel>
             <Select
               defaultValue="yes"
               name="applyingAlone"
@@ -208,7 +227,9 @@ function LeadForm() {
         </Grid>
         <Grid item xs={6}>
           <FormControl size="small" fullWidth>
-            <CsFormLabel className="required">Advisor</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.ADVISOR" />
+            </CsFormLabel>
             <Select
               defaultValue=""
               name="advisor"
@@ -221,7 +242,9 @@ function LeadForm() {
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <CsFormLabel>External ID</CsFormLabel>
+            <CsFormLabel>
+              <Translations text="APPLICANT_FORM.EXTERNAL_ID" />
+            </CsFormLabel>
             <TextField
               size="small"
               type="text"
@@ -247,7 +270,9 @@ function LeadForm() {
         </Grid> */}
         <Grid item xs={6}>
           <FormControl size="small" fullWidth>
-            <CsFormLabel className="required">Financing type</CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE" />
+            </CsFormLabel>
             <Select
               defaultValue=""
               name="financingType"
@@ -257,13 +282,23 @@ function LeadForm() {
               error={formik.touched.financingType && Boolean(formik.errors.financingType)}
               helperText={formik.touched.financingType && formik.errors.financingType}>
               <MenuItem value="Buy a new building from developer">
-                Buy a new building from developer
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
               </MenuItem>
-              <MenuItem value="Buy an existing property">Buy an existing property</MenuItem>
-              <MenuItem value="Own construction project">Own construction project</MenuItem>
-              <MenuItem value="Modernization">Modernization</MenuItem>
-              <MenuItem value="Refinance">Refinance</MenuItem>
-              <MenuItem value="Capital Raising">Capital Raising</MenuItem>
+              <MenuItem value="Buy an existing property">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+              </MenuItem>
+              <MenuItem value="Own construction project">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+              </MenuItem>
+              <MenuItem value="Modernization">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+              </MenuItem>
+              <MenuItem value="Refinance">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+              </MenuItem>
+              <MenuItem value="Capital Raising">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+              </MenuItem>
             </Select>
           </FormControl>
         </Grid>
@@ -274,8 +309,8 @@ function LeadForm() {
         landOwned={undefined}
         formik={formik}
       />
-      <Box sx={{ marginTop: '18px' }}>
-        <Button pt={2} variant="contained" size="small" type="submit">
+      <Box sx={{ marginTop: '18px', textAlign: 'right' }}>
+        <Button pt={2} variant="contained" type="submit">
           Submit
         </Button>
       </Box>

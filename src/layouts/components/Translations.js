@@ -1,11 +1,11 @@
 // ** Third Party Import
-import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next';
 
 const Translations = ({ text }) => {
   // ** Hook
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
-  return <>{`${t(text)}`}</>
-}
+  return <>{`${t(text)}`}</>;
+};
 
-export default Translations
+export default Translations;
