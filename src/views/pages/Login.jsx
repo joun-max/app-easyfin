@@ -65,7 +65,6 @@ const Login = () => {
     login({ email, password })
       .then((res) => {
         if (res && res.success) {
-          
           setLoading(false);
           localStorage.setItem('userData', JSON.stringify(res.data.user));
           localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
@@ -77,16 +76,21 @@ const Login = () => {
             accessToken: res.data.accessToken,
             role: 'admin'
           });
+
           if (!res.data.user.emailVerified) {
             toast.success('Email is not verified', {
               position: toast.POSITION.BOTTOM_LEFT
             });
           } else {
-            router.push(`/companies`);
+            if (res.data.user.roleId) {
+              router.push('/dashboard');
+            } else {
+              router.push(`/companies`);
+            }
           }
         } else if (res && !res.success) {
           setLoading(false);
-          if (res.error.message === 'NOT_FOUND') {
+          if (res.error.code === 'NOT_FOUND') {
             toast.error('Email is not registered with us.', {
               position: toast.POSITION.BOTTOM_LEFT
             });
@@ -229,7 +233,7 @@ const Login = () => {
                                     aria-label="toggle password visibility"
                                     onClick={() => setShowPassword((prevState) => !prevState)}>
                                     {showPassword ? (
-                                       <Icon icon="mdi:eye-off-outline" />
+                                      <Icon icon="mdi:eye-off-outline" />
                                     ) : (
                                       <Icon icon="mdi:eye-outline" />
                                     )}
@@ -293,7 +297,7 @@ const Login = () => {
           </Stack>
         </Grid>
         <Grid item xs={12} sm={12} md={6} position="relative">
-          <Image src={AuthBanner} fill={1} alt="banner" />
+          <Image src={Logo} fill={1} alt="banner" />
         </Grid>
       </Grid>
 

@@ -30,6 +30,21 @@ function redirectToLoginPage() {
   window.location.href = '/';
 }
 
+export const validateToken = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${process.env.API_URL}/validate-token`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
 export const rolesApi = () => {
   const options = {
     headers: {

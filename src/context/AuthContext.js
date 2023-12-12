@@ -11,6 +11,8 @@ import axios from 'axios';
 import authConfig from 'src/configs/auth';
 //import mock from 'src/@fake-db/mock'
 import dayjs from 'dayjs';
+import { validateToken } from '@/services/api/private';
+import LocalServices from '@/services/LocalServices';
 
 // ** Defaults
 const defaultProvider = {
@@ -42,6 +44,23 @@ const AuthProvider = ({ children }) => {
   const path = router.pathname;
 
   useEffect(() => {
+    const handleAppMessage = (event) => {
+      console.log('EFFFFFFFFFFFFF', event);
+      if (event.origin === 'http://localhost:3000') {
+        localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
+        localStorage.setItem('userData', JSON.stringify(event.data.user));
+        console.log('Received message from parent:', event.data);
+      }
+    };
+
+    window.addEventListener('message', handleAppMessage, false);
+
+    return () => {
+      window.removeEventListener('message', handleAppMessage);
+    };
+  }, []);
+
+  useEffect(() => {
     console.log('AUTHHH');
 
     let user = JSON.parse(localStorage.getItem('userData'));
@@ -56,44 +75,48 @@ const AuthProvider = ({ children }) => {
 
     const initAuth = async () => {
       //  debugger
-      const storedToken = window.localStorage.getItem(authConfig.storageTokenKeyName);
+      const storedToken = localStorage.getItem('accessToken');
       if (storedToken) {
         setLoading(true);
         //mock.restore()
-        await axios
-          .get(`${process.env.API_URL}/auth`, {
-            headers: {
-              Authorization: storedToken
+        validateToken(storedToken)
+          .then((res) => {
+            console.log('RESPONSE', res);
+            if (res.status === 401) {
+              console.log('RESPONSE 1');
+              LocalServices.setService('token', res.response?.data.accessToken);
+            }
+            if (res.status === 403) {
+              LocalServices.setService('token', res.response?.data.accessToken);
+              setUser(null);
+              router.push('/signin');
             }
           })
-          .then(async (response) => {
-            setLoading(false);
-            let role = '';
-            console.log('asas', response.data.data);
-            if (response.data.data.userType === 1) {
-              role = 'admin';
+          .catch((res) => {
+            console.log('RESPONSE err', res);
+            if (res.response?.status === 401) {
+              console.log('RESPONSE 2');
+
+              LocalServices.setService('token', res.response?.data.accessToken);
             }
-            setUser({ ...response.data.data, role: 'admin' });
-          })
-          .catch((err) => {
-            console.log('jhgfjsg', err);
-            localStorage.removeItem('userData');
-            localStorage.removeItem('refreshToken');
-            localStorage.removeItem('accessToken');
-            setUser(null);
-            setLoading(false);
-            if (authConfig.onTokenExpiration === 'logout' && !router.pathname.includes('login')) {
-              router.replace('/login');
+            if (res.response?.status === 403) {
+              console.log('RESPONSE 3');
+
+              router.push('/signin');
             }
           });
       } else {
         setLoading(false);
+        setUser(null);
+        localStorage.removeItem('userData');
+        router.push('/signin');
       }
     };
 
-    // initAuth()
+    if (path.includes('/dashboard') || path.includes('/companies')) {
+      initAuth();
+    }
     setLoading(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogin = (params, errorCallback) => {

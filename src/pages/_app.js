@@ -56,6 +56,8 @@ import 'react-perfect-scrollbar/dist/css/styles.css';
 import 'src/iconify-bundle/icons-bundle-react';
 // import BlankLayout from '@/@core/layouts/BlankLayout';
 import 'react-toastify/dist/ReactToastify.css';
+import { useEffect } from 'react';
+import Script from 'next/script';
 // ** Global css styles
 // import '../../styles/globals.css'
 
@@ -88,6 +90,22 @@ const Guard = ({ children, authGuard, guestGuard }) => {
 const App = (props) => {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
   const router = useRouter();
+
+  // useEffect(() => {
+  //   const handleAppMessage = (event) => {
+  //     console.log('EFFFFFFFFFFFFF', event.origin);
+  //     if (event.origin === 'http://localhost:3000') {
+  //       localStorage.setItem('dummy_token', event.data);
+  //       console.log('Received message from parent:', event.data);
+  //     }
+  //   };
+
+  //   window.addEventListener('message', handleAppMessage);
+
+  //   return () => {
+  //     window.removeEventListener('message', handleAppMessage);
+  //   };
+  // }, []);
 
   // Variables
   const contentHeightFixed = Component.contentHeightFixed ?? false;

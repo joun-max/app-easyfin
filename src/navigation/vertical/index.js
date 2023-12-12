@@ -2,7 +2,7 @@ const navigation = () => {
   return [
     {
       title: 'Home',
-      path: '/dashboard/partner',
+      path: '/dashboard',
       icon: 'tabler:smart-home'
     },
     {

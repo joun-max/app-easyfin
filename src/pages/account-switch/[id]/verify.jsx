@@ -9,12 +9,14 @@ function verify({ id, token, data }) {
     localStorage.setItem('accessToken', JSON.stringify(token));
     localStorage.setItem('roleId', JSON.stringify(id));
     if (data.code === 200) {
-      router.push('/companies');
+      router.push('/dashboard');
+      setLoading(false);
     }
   }, []);
 
   return (
     <Backdrop open={loading}>
+      {console.log('ACCOUNT_SWITCH', data)}
       <CircularProgress />
     </Backdrop>
   );
@@ -23,13 +25,16 @@ function verify({ id, token, data }) {
 export default verify;
 
 export async function getServerSideProps(context) {
-  const res = await fetch(`https://api.app.dev.easyfin.io/v1`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${context.query.token}`
+  const res = await fetch(
+    `https://api.app.dev.easyfin.io/v1//switch-dashboard/${context.query.id}`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${context.query.token}`
+      }
     }
-  });
+  );
   const data = await res.json();
   console.log(context);
 
