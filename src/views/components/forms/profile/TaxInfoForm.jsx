@@ -1,10 +1,6 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState } from 'react';
 
-import {
-  CsTextField,
-  CsSelect,
-  CsFormLabel,
-} from "@/@core/components/styledComponents";
+import { CsTextField, CsSelect, CsFormLabel } from '@/@core/components/styledComponents';
 import {
   Grid,
   FormGroup,
@@ -21,39 +17,38 @@ import {
   FormControl,
   Backdrop,
   CircularProgress,
-  IconButton,
-} from "@mui/material";
-import Icon from "src/@core/components/icon";
-import * as yup from "yup";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { errorTransaltion } from "@/helper";
-import FormError from "@/views/components/FormError";
-import { ApiOnboarding } from "@/services/api/ApiOnboarding";
-import { useAuth } from "@/hooks/useAuth";
+  IconButton
+} from '@mui/material';
+import Icon from 'src/@core/components/icon';
+import * as yup from 'yup';
+import { useForm, Controller } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { errorTransaltion } from '@/helper';
+import FormError from '@/views/components/FormError';
+// import { ApiOnboarding } from "@/services/api/ApiOnboarding";
+import { useAuth } from '@/hooks/useAuth';
 // import { setLocale } from 'yup';
 
-const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
-
+const TaxInfoForm = ({ partnerOnboarding, toggleSideBar }) => {
   const [loading, setLoading] = useState(false);
-  const {setPartnerOnboarding,user} = useAuth()
+  const { setPartnerOnboarding, user } = useAuth();
 
   const schema = yup.object().shape({
     taxId: yup.string().required(errorTransaltion.required),
-    iban: yup.string().required(errorTransaltion.required),
+    iban: yup.string().required(errorTransaltion.required)
   });
 
   const {
     control,
     setError,
     handleSubmit,
-    formState: { errors, isDirty },
+    formState: { errors, isDirty }
   } = useForm({
     defaultValues: { ...partnerOnboarding },
-    mode: "onBlur",
-    resolver: yupResolver(schema),
+    mode: 'onBlur',
+    resolver: yupResolver(schema)
   });
 
   const submit = (data) => {
@@ -64,7 +59,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
       iban: data.iban,
       company_form: data.company_form,
       referred_from: data.referred_from,
-      holding_over_10p: data.holding_over_10p,
+      holding_over_10p: data.holding_over_10p
     };
 
     if (isDirty) {
@@ -76,31 +71,35 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
 
             toggleSideBar();
           } else {
-            toast.error("Failed to save data", {
-              position: toast.POSITION.BOTTOM_LEFT,
+            toast.error('Failed to save data', {
+              position: toast.POSITION.BOTTOM_LEFT
             });
           }
         })
         .catch((err) => {
-          toast.error("Failed to save data", {
-            position: toast.POSITION.BOTTOM_LEFT,
+          toast.error('Failed to save data', {
+            position: toast.POSITION.BOTTOM_LEFT
           });
         });
     } else {
-        toggleSideBar();
+      toggleSideBar();
     }
   };
 
   return (
     <Fragment>
-      {console.log("isDirty", isDirty)}
-      <form onSubmit={handleSubmit(submit)} style={{ padding: "1rem" }}>
+      {console.log('isDirty', isDirty)}
+      <form onSubmit={handleSubmit(submit)} style={{ padding: '1rem' }}>
         <Grid container spacing={3}>
-        <Grid item xs={11}>
-            <Typography as="p" variant='h5'>Makler Information</Typography>
+          <Grid item xs={11}>
+            <Typography as="p" variant="h5">
+              Makler Information
+            </Typography>
           </Grid>
-          <Grid item xs={1} textAlign={"right"}>
-            <IconButton onClick={toggleSideBar}><Icon icon="ion:close-outline" /></IconButton>
+          <Grid item xs={1} textAlign={'right'}>
+            <IconButton onClick={toggleSideBar}>
+              <Icon icon="ion:close-outline" />
+            </IconButton>
           </Grid>
 
           <Grid item xs={12} sm={6}>
@@ -110,12 +109,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
                 name="taxId"
                 control={control}
                 render={({ field: { value, onChange, onBlur } }) => (
-                  <CsTextField
-                    type="text"
-                    value={value}
-                    onChange={onChange}
-                    onBlur={onBlur}
-                  />
+                  <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                 )}
               />
             </FormGroup>
@@ -129,9 +123,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
                 control={control}
                 render={({ field: { value, onChange, onBlur } }) => (
                   <CsSelect onChange={onChange} value={value}>
-                    <MenuItem value="Einzelunternehmen">
-                      Einzelunternehmen
-                    </MenuItem>
+                    <MenuItem value="Einzelunternehmen">Einzelunternehmen</MenuItem>
                     <MenuItem value="Gesellschaft bürgerlichen Rechts (GbR)">
                       Gesellschaft bürgerlichen Rechts (GbR)
                     </MenuItem>
@@ -150,9 +142,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
                     <MenuItem value="Unternehmergesellschaft (haftungsbeschränkt)">
                       Unternehmergesellschaft (haftungsbeschränkt)
                     </MenuItem>
-                    <MenuItem value="Aktiengesellschaft (AG)">
-                      Aktiengesellschaft (AG)
-                    </MenuItem>
+                    <MenuItem value="Aktiengesellschaft (AG)">Aktiengesellschaft (AG)</MenuItem>
                     <MenuItem value="GmbH & Co KG">GmbH & Co KG</MenuItem>
                   </CsSelect>
                 )}
@@ -167,12 +157,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
                 name="iban"
                 control={control}
                 render={({ field: { value, onChange, onBlur } }) => (
-                  <CsTextField
-                    type="text"
-                    value={value}
-                    onChange={onChange}
-                    onBlur={onBlur}
-                  />
+                  <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                 )}
               />
             </FormGroup>
@@ -186,12 +171,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
                 name="referred_from"
                 control={control}
                 render={({ field: { value, onChange, onBlur } }) => (
-                  <CsTextField
-                    type="text"
-                    value={value}
-                    onChange={onChange}
-                    onBlur={onBlur}
-                  />
+                  <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                 )}
               />
             </FormGroup>
@@ -199,7 +179,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
           <Grid item xs={12} sm={12}>
             <FormControl>
               <CsFormLabel>
-                Beteiligungen: von und an Versicherungsunternehmen über 10%{" "}
+                Beteiligungen: von und an Versicherungsunternehmen über 10%{' '}
               </CsFormLabel>
               <Controller
                 name="holding_over_10p"
@@ -210,30 +190,16 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
                     value={value}
                     name="simple-radio"
                     onChange={onChange}
-                    aria-label="simple-radio"
-                  >
-                    <FormControlLabel
-                      value="yes"
-                      control={<Radio />}
-                      label="Ja"
-                    />
-                    <FormControlLabel
-                      value="no"
-                      control={<Radio />}
-                      label="Nein"
-                    />
+                    aria-label="simple-radio">
+                    <FormControlLabel value="yes" control={<Radio />} label="Ja" />
+                    <FormControlLabel value="no" control={<Radio />} label="Nein" />
                   </RadioGroup>
                 )}
               />
             </FormControl>
           </Grid>
-          <Grid
-            item
-            xs={12}
-            sx={{ display: "flex", justifyContent: "space-between" }}
-          >
-           
-            <Button  variant="contained" type="submit">
+          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Button variant="contained" type="submit">
               Submit
             </Button>
           </Grid>
@@ -242,7 +208,7 @@ const TaxInfoForm = ({ partnerOnboarding,toggleSideBar }) => {
       <Backdrop open={loading}>
         <CircularProgress />
       </Backdrop>
-      <ToastContainer/>
+      <ToastContainer />
     </Fragment>
   );
 };

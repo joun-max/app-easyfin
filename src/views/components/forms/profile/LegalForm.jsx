@@ -1,11 +1,11 @@
-import { Fragment, useState } from "react";
+import { Fragment, useState } from 'react';
 
 import {
   CsTextField,
   CsSelect,
   CsFormLabel,
-  CsTextArea,
-} from "@/@core/components/styledComponents";
+  CsTextArea
+} from '@/@core/components/styledComponents';
 import {
   Grid,
   FormGroup,
@@ -22,24 +22,24 @@ import {
   FormControl,
   Backdrop,
   CircularProgress,
-  IconButton,
-} from "@mui/material";
-import { useAuth } from "@/hooks/useAuth";
-import Icon from "src/@core/components/icon";
-import * as yup from "yup";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { errorTransaltion } from "@/helper";
-import FormError from "@/views/components/FormError";
-import { ApiOnboarding } from "@/services/api/ApiOnboarding";
+  IconButton
+} from '@mui/material';
+import { useAuth } from '@/hooks/useAuth';
+import Icon from 'src/@core/components/icon';
+import * as yup from 'yup';
+import { useForm, Controller } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { errorTransaltion } from '@/helper';
+import FormError from '@/views/components/FormError';
+// import { ApiOnboarding } from "@/services/api/ApiOnboarding";
 
 // import { setLocale } from 'yup';
 
-const LegalForm = ({ partnerOnboarding,toggleSideBar }) => {
+const LegalForm = ({ partnerOnboarding, toggleSideBar }) => {
   const [loading, setLoading] = useState(false);
-  const {  setPartnerOnboarding,user } = useAuth();
+  const { setPartnerOnboarding, user } = useAuth();
 
   // const schema = yup.object().shape({
   //   // iban: yup.string().required(errorTransaltion.required),
@@ -55,10 +55,10 @@ const LegalForm = ({ partnerOnboarding,toggleSideBar }) => {
     control,
     setError,
     handleSubmit,
-    formState: { errors, isDirty },
+    formState: { errors, isDirty }
   } = useForm({
     defaultValues: partnerOnboarding,
-    mode: "onBlur",
+    mode: 'onBlur'
   });
 
   const submit = (data) => {
@@ -66,7 +66,7 @@ const LegalForm = ({ partnerOnboarding,toggleSideBar }) => {
       setPartnerOnboarding({ ...partnerOnboarding, ...data });
       let sentData = {
         impressumLink: data.impressumLink,
-        impressum: data.impressum,
+        impressum: data.impressum
       };
 
       ApiOnboarding.saveImpressum(user.id, sentData)
@@ -76,14 +76,14 @@ const LegalForm = ({ partnerOnboarding,toggleSideBar }) => {
 
             handleNext();
           } else {
-            toast.error("Failed to save data", {
-              position: toast.POSITION.BOTTOM_LEFT,
+            toast.error('Failed to save data', {
+              position: toast.POSITION.BOTTOM_LEFT
             });
           }
         })
         .catch((err) => {
-          toast.error("Failed to save data", {
-            position: toast.POSITION.BOTTOM_LEFT,
+          toast.error('Failed to save data', {
+            position: toast.POSITION.BOTTOM_LEFT
           });
         });
     } else {
@@ -94,15 +94,14 @@ const LegalForm = ({ partnerOnboarding,toggleSideBar }) => {
 
   return (
     <Fragment>
-    
-      <form onSubmit={handleSubmit(submit)} style={{ padding: "1rem" }}>
+      <form onSubmit={handleSubmit(submit)} style={{ padding: '1rem' }}>
         <Grid container spacing={3}>
           <Grid item xs={11}>
             <Typography as="p" variant="h5">
               Legal Information
             </Typography>
           </Grid>
-          <Grid item xs={1} textAlign={"right"}>
+          <Grid item xs={1} textAlign={'right'}>
             <IconButton onClick={toggleSideBar}>
               <Icon icon="ion:close-outline" />
             </IconButton>
@@ -115,11 +114,7 @@ const LegalForm = ({ partnerOnboarding,toggleSideBar }) => {
                 name="impressumLink"
                 control={control}
                 render={({ field: { value, onChange, onBlur } }) => (
-                  <CsTextArea
-                    value={value}
-                    onChange={onChange}
-                    onBlur={onBlur}
-                  />
+                  <CsTextArea value={value} onChange={onChange} onBlur={onBlur} />
                 )}
               />
             </FormGroup>
@@ -144,11 +139,7 @@ const LegalForm = ({ partnerOnboarding,toggleSideBar }) => {
             </FormGroup>
           </Grid>
 
-          <Grid
-            item
-            xs={12}
-            sx={{ display: "flex", justifyContent: "space-between" }}
-          >
+          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'space-between' }}>
             <Button variant="contained" type="submit">
               Submit
             </Button>

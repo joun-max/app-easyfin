@@ -1,10 +1,6 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from 'react';
 
-import {
-  CsTextField,
-  CsSelect,
-  CsFormLabel,
-} from "@/@core/components/styledComponents";
+import { CsTextField, CsSelect, CsFormLabel } from '@/@core/components/styledComponents';
 import {
   Grid,
   FormGroup,
@@ -19,71 +15,71 @@ import {
   FormControl,
   Backdrop,
   CircularProgress,
-  IconButton,
-} from "@mui/material";
-import { useAuth } from "@/hooks/useAuth";
-import Icon from "src/@core/components/icon";
-import * as yup from "yup";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { errorTransaltion } from "@/helper";
-import FormError from "@/views/components/FormError";
-import { ApiOnboarding } from "@/services/api/ApiOnboarding";
+  IconButton
+} from '@mui/material';
+import { useAuth } from '@/hooks/useAuth';
+import Icon from 'src/@core/components/icon';
+import * as yup from 'yup';
+import { useForm, Controller } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { errorTransaltion } from '@/helper';
+import FormError from '@/views/components/FormError';
+// import { ApiOnboarding } from "@/services/api/ApiOnboarding";
 // import { setLocale } from 'yup';
 
 const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
   const [loading, setLoading] = useState(false);
-  const {setPartnerOnboarding,user} = useAuth()
+  const { setPartnerOnboarding, user } = useAuth();
   const [licenceType, setLicenceType] = useState({
-    "34c": partnerOnboarding.licenceNo34c ? true : false,
-    "34i": partnerOnboarding.licenceNo34i ? true : false,
-    "34d": partnerOnboarding.licenceNo34d ? true : false,
-    "34f": partnerOnboarding.licenceNo34f ? true : false,
+    '34c': partnerOnboarding.licenceNo34c ? true : false,
+    '34i': partnerOnboarding.licenceNo34i ? true : false,
+    '34d': partnerOnboarding.licenceNo34d ? true : false,
+    '34f': partnerOnboarding.licenceNo34f ? true : false
   });
 
   let schema = yup.object().shape({
-    "34c": yup.boolean(),
-    "34i": yup.boolean(),
-    "34d": yup.boolean(),
-    "34f": yup.boolean(),
-    licenceNo34c: yup.string().when("34c", {
+    '34c': yup.boolean(),
+    '34i': yup.boolean(),
+    '34d': yup.boolean(),
+    '34f': yup.boolean(),
+    licenceNo34c: yup.string().when('34c', {
       is: true,
-      then: yup.string().required(errorTransaltion.required),
+      then: yup.string().required(errorTransaltion.required)
     }),
-    licenceNo34i: yup.string().when("34i", {
+    licenceNo34i: yup.string().when('34i', {
       is: true,
-      then: yup.string().required(errorTransaltion.required),
+      then: yup.string().required(errorTransaltion.required)
     }),
-    licenceNo34d: yup.string().when("34d", {
+    licenceNo34d: yup.string().when('34d', {
       is: true,
-      then: yup.string().required(errorTransaltion.required),
+      then: yup.string().required(errorTransaltion.required)
     }),
-    licenceNo34f: yup.string().when("34f", {
+    licenceNo34f: yup.string().when('34f', {
       is: true,
-      then: yup.string().required(errorTransaltion.required),
+      then: yup.string().required(errorTransaltion.required)
     }),
-    taxId34c: yup.string().when("34c", {
+    taxId34c: yup.string().when('34c', {
       is: true,
-      then: yup.string().required(errorTransaltion.required),
+      then: yup.string().required(errorTransaltion.required)
     }),
-    vatId: yup.string().when("34c", {
+    vatId: yup.string().when('34c', {
       is: true,
-      then: yup.string().required(errorTransaltion.required),
-    }),
+      then: yup.string().required(errorTransaltion.required)
+    })
   });
 
-  schema = schema.test("customTest", null, (obj) => {
-    if (obj["34c"] || obj["34i"] || obj["34d"] || obj["34f"]) {
+  schema = schema.test('customTest', null, (obj) => {
+    if (obj['34c'] || obj['34i'] || obj['34d'] || obj['34f']) {
       return true;
     }
 
-    return new yup.ValidationError(errorTransaltion.licence, null, "licence");
+    return new yup.ValidationError(errorTransaltion.licence, null, 'licence');
   });
 
   useEffect(() => {
-    setValue("34c", partnerOnboarding.licenceNo34c ? true : false);
+    setValue('34c', partnerOnboarding.licenceNo34c ? true : false);
   }, []);
 
   const {
@@ -91,18 +87,18 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
     setError,
     setValue,
     handleSubmit,
-    formState: { errors, isDirty },
+    formState: { errors, isDirty }
   } = useForm({
     defaultValues: partnerOnboarding,
-    mode: "onBlur",
-    resolver: yupResolver(schema),
+    mode: 'onBlur',
+    resolver: yupResolver(schema)
   });
 
   useEffect(() => {
-    setValue("34c", partnerOnboarding.licenceNo34c ? true : false);
-    setValue("34i", partnerOnboarding.licenceNo34i ? true : false);
-    setValue("34d", partnerOnboarding.licenceNo34d ? true : false);
-    setValue("34f", partnerOnboarding.licenceNo34f ? true : false);
+    setValue('34c', partnerOnboarding.licenceNo34c ? true : false);
+    setValue('34i', partnerOnboarding.licenceNo34i ? true : false);
+    setValue('34d', partnerOnboarding.licenceNo34d ? true : false);
+    setValue('34f', partnerOnboarding.licenceNo34f ? true : false);
   }, []);
 
   const submit = (data) => {
@@ -117,14 +113,14 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
           } else {
             setLoading(false);
 
-            toast.error("Failed to save data", {
-              position: toast.POSITION.BOTTOM_LEFT,
+            toast.error('Failed to save data', {
+              position: toast.POSITION.BOTTOM_LEFT
             });
           }
         })
         .catch((err) => {
-          toast.error("Failed to save data", {
-            position: toast.POSITION.BOTTOM_LEFT,
+          toast.error('Failed to save data', {
+            position: toast.POSITION.BOTTOM_LEFT
           });
         });
     } else {
@@ -138,36 +134,36 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
     let checked = e.target.checked;
     setLicenceType({
       ...licenceType,
-      [e.target.value]: !licenceType[e.target.value],
+      [e.target.value]: !licenceType[e.target.value]
     });
     if (licenceType.hasOwnProperty(e.target.value)) {
-      if (!checked && val === "34i") {
-        setValue("licenceNo34i", "");
-        setPartnerOnboarding({ ...partnerOnboarding, licenceNo34i: "" });
+      if (!checked && val === '34i') {
+        setValue('licenceNo34i', '');
+        setPartnerOnboarding({ ...partnerOnboarding, licenceNo34i: '' });
       }
-      if (!checked && val === "34c") {
-        setValue("licenceNo34c", "");
-        setValue("taxId34c", "");
-        setValue("vatId", "");
+      if (!checked && val === '34c') {
+        setValue('licenceNo34c', '');
+        setValue('taxId34c', '');
+        setValue('vatId', '');
         setPartnerOnboarding({
           ...partnerOnboarding,
-          licenceNo34c: "",
-          taxId34c: "",
-          vatId: "",
+          licenceNo34c: '',
+          taxId34c: '',
+          vatId: ''
         });
       }
-      if (!checked && val === "34d") {
-        setValue("licenceNo34d", "");
-        setValue("ihk34d", "");
+      if (!checked && val === '34d') {
+        setValue('licenceNo34d', '');
+        setValue('ihk34d', '');
         setPartnerOnboarding({
           ...partnerOnboarding,
-          licenceNo34d: "",
-          ihk34d: "",
+          licenceNo34d: '',
+          ihk34d: ''
         });
       }
-      if (!checked && val === "34f") {
-        setValue("licenceNo34f", "");
-        setPartnerOnboarding({ ...partnerOnboarding, licenceNo34f: "" });
+      if (!checked && val === '34f') {
+        setValue('licenceNo34f', '');
+        setPartnerOnboarding({ ...partnerOnboarding, licenceNo34f: '' });
       }
     }
   };
@@ -181,7 +177,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               Makler Information
             </Typography>
           </Grid>
-          <Grid item xs={1} textAlign={"right"}>
+          <Grid item xs={1} textAlign={'right'}>
             <IconButton onClick={toggleSideBar}>
               <Icon icon="ion:close-outline" />
             </IconButton>
@@ -202,9 +198,9 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                         handleLicenceChange(value);
                       }}
                       checked={
-                        partnerOnboarding.licence.hasOwnProperty("34c")
-                          ? partnerOnboarding.licence["34c"]
-                          : licenceType["34c"]
+                        partnerOnboarding.licence.hasOwnProperty('34c')
+                          ? partnerOnboarding.licence['34c']
+                          : licenceType['34c']
                       }
                     />
                   }
@@ -225,9 +221,9 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                         handleLicenceChange(value);
                       }}
                       checked={
-                        partnerOnboarding.licence.hasOwnProperty("34i")
-                          ? partnerOnboarding.licence["34i"]
-                          : licenceType["34i"]
+                        partnerOnboarding.licence.hasOwnProperty('34i')
+                          ? partnerOnboarding.licence['34i']
+                          : licenceType['34i']
                       }
                     />
                   }
@@ -248,9 +244,9 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                         handleLicenceChange(value);
                       }}
                       checked={
-                        partnerOnboarding.licence.hasOwnProperty("34d")
-                          ? partnerOnboarding.licence["34d"]
-                          : licenceType["34d"]
+                        partnerOnboarding.licence.hasOwnProperty('34d')
+                          ? partnerOnboarding.licence['34d']
+                          : licenceType['34d']
                       }
                     />
                   }
@@ -271,9 +267,9 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                         handleLicenceChange(value);
                       }}
                       checked={
-                        partnerOnboarding.licence.hasOwnProperty("34f")
-                          ? partnerOnboarding.licence["34f"]
-                          : licenceType["34f"]
+                        partnerOnboarding.licence.hasOwnProperty('34f')
+                          ? partnerOnboarding.licence['34f']
+                          : licenceType['34f']
                       }
                     />
                   }
@@ -289,23 +285,16 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
             )}
           </Grid>
 
-          {licenceType["34c"] && (
+          {licenceType['34c'] && (
             <>
               <Grid item xs={12} sm={6}>
                 <FormGroup>
-                  <CsFormLabel className="required">
-                    Lizenznummer 34c
-                  </CsFormLabel>
+                  <CsFormLabel className="required">Lizenznummer 34c</CsFormLabel>
                   <Controller
                     name="licenceNo34c"
                     control={control}
                     render={({ field: { value, onChange, onBlur } }) => (
-                      <CsTextField
-                        type="text"
-                        value={value}
-                        onChange={onChange}
-                        onBlur={onBlur}
-                      />
+                      <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                     )}
                   />
                 </FormGroup>
@@ -321,15 +310,13 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                     render={({ field: { value, onChange, onBlur } }) => (
                       <CsSelect onChange={onChange} value={value}>
                         <MenuItem value="Welche Tätigkeiten fallen unter die Erlaubnispflicht nach § 34c GewO?">
-                          Welche Tätigkeiten fallen unter die Erlaubnispflicht
-                          nach § 34c GewO?
+                          Welche Tätigkeiten fallen unter die Erlaubnispflicht nach § 34c GewO?
                         </MenuItem>
                         <MenuItem value="Immobilienmakler nach § 34c Absatz 1 Satz 1 Nr. 1 GewO">
                           Immobilienmakler nach § 34c Absatz 1 Satz 1 Nr. 1 GewO
                         </MenuItem>
                         <MenuItem value="Darlehensvermittler nach § 34c Absatz 1 Satz 1 Nr. 2 GewO">
-                          Darlehensvermittler nach § 34c Absatz 1 Satz 1 Nr. 2
-                          GewO
+                          Darlehensvermittler nach § 34c Absatz 1 Satz 1 Nr. 2 GewO
                         </MenuItem>
                         <MenuItem value="Bauträger nach § 34c Absatz 1 Satz 1 Nr. 3a GewO">
                           Bauträger nach § 34c Absatz 1 Satz 1 Nr. 3a GewO
@@ -338,12 +325,11 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                           Baubetreuer nach § 34c Absatz 1 Satz 1 Nr. 3b GewO
                         </MenuItem>
                         <MenuItem value="Wohnimmobilienverwalter nach § 34c Absatz 1 Satz 1 Nr. 4 GewO">
-                          Wohnimmobilienverwalter nach § 34c Absatz 1 Satz 1 Nr.
-                          4 GewO
+                          Wohnimmobilienverwalter nach § 34c Absatz 1 Satz 1 Nr. 4 GewO
                         </MenuItem>
                         <MenuItem value="Was gilt für Angestellte von Gewerbetreibenden mit Erlaubnis nach § 34c GewO?">
-                          Was gilt für Angestellte von Gewerbetreibenden mit
-                          Erlaubnis nach § 34c GewO?
+                          Was gilt für Angestellte von Gewerbetreibenden mit Erlaubnis nach § 34c
+                          GewO?
                         </MenuItem>
                       </CsSelect>
                     )}
@@ -357,12 +343,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                     name="taxId34c"
                     control={control}
                     render={({ field: { value, onChange, onBlur } }) => (
-                      <CsTextField
-                        type="text"
-                        value={value}
-                        onChange={onChange}
-                        onBlur={onBlur}
-                      />
+                      <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                     )}
                   />
                 </FormGroup>
@@ -370,19 +351,12 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               </Grid>
               <Grid item xs={12} sm={6}>
                 <FormGroup>
-                  <CsFormLabel className="required">
-                    Umsatzsteuer-lD
-                  </CsFormLabel>
+                  <CsFormLabel className="required">Umsatzsteuer-lD</CsFormLabel>
                   <Controller
                     name="vatId"
                     control={control}
                     render={({ field: { value, onChange, onBlur } }) => (
-                      <CsTextField
-                        type="text"
-                        value={value}
-                        onChange={onChange}
-                        onBlur={onBlur}
-                      />
+                      <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                     )}
                   />
                 </FormGroup>
@@ -390,7 +364,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               </Grid>
             </>
           )}
-          {licenceType["34d"] && (
+          {licenceType['34d'] && (
             <Grid item xs={12} sm={6}>
               <FormGroup>
                 <CsFormLabel className="required">Lizenznummer 34d</CsFormLabel>
@@ -398,19 +372,14 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                   name="licenceNo34d"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField
-                      type="text"
-                      value={value}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                    />
+                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                   )}
                 />
               </FormGroup>
               <FormError errors={errors} name="licenceNo34d" />
             </Grid>
           )}
-          {licenceType["34d"] && (
+          {licenceType['34d'] && (
             <Grid item xs={12} sm={6}>
               <FormControl fullWidth>
                 <CsFormLabel>IHK 34d</CsFormLabel>
@@ -420,12 +389,10 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsSelect onChange={onChange} value={value}>
                       <MenuItem value="Welche Tätigkeiten fallen unter die Erlaubnispflicht nach § 34d GewO?">
-                        Welche Tätigkeiten fallen unter die Erlaubnispflicht
-                        nach § 34d GewO?
+                        Welche Tätigkeiten fallen unter die Erlaubnispflicht nach § 34d GewO?
                       </MenuItem>
                       <MenuItem value="Versicherungsvermittler mit Erlaubnis nach § 34d Absatz 1 GewO">
-                        Versicherungsvermittler mit Erlaubnis nach § 34d Absatz
-                        1 GewO
+                        Versicherungsvermittler mit Erlaubnis nach § 34d Absatz 1 GewO
                       </MenuItem>
                       <MenuItem value="Versicherungsberater nach § 34d Absatz 2 GewO">
                         Versicherungsberater nach § 34d Absatz 2 GewO
@@ -434,11 +401,10 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                         Versicherungsvermittler mit Ausnahme von de
                       </MenuItem>
                       <MenuItem value="Erlaubnispflicht nach § 34d Absatz 6 GewO ">
-                        Erlaubnispflicht nach § 34d Absatz 6 GewO{" "}
+                        Erlaubnispflicht nach § 34d Absatz 6 GewO{' '}
                       </MenuItem>
                       <MenuItem value="Gebundene Versicherungsvertreter nach § 34d Absatz 7 Nummer 1 GewO">
-                        Gebundene Versicherungsvertreter nach § 34d Absatz 7
-                        Nummer 1 GewO
+                        Gebundene Versicherungsvertreter nach § 34d Absatz 7 Nummer 1 GewO
                       </MenuItem>
                       <MenuItem value="Annexvermittler nach § 34d Absatz 8 GewO">
                         Annexvermittler nach § 34d Absatz 8 GewO
@@ -449,7 +415,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               </FormControl>
             </Grid>
           )}
-          {licenceType["34f"] && (
+          {licenceType['34f'] && (
             <Grid item xs={12}>
               <FormGroup>
                 <CsFormLabel className="required">Lizenznummer 34f</CsFormLabel>
@@ -457,19 +423,14 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                   name="licenceNo34f"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField
-                      type="text"
-                      value={value}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                    />
+                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                   )}
                 />
               </FormGroup>
               <FormError errors={errors} name="licenceNo34f" />
             </Grid>
           )}
-          {licenceType["34i"] && (
+          {licenceType['34i'] && (
             <Grid item xs={12}>
               <FormGroup>
                 <CsFormLabel className="required">Lizenznummer 34i</CsFormLabel>
@@ -477,12 +438,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
                   name="licenceNo34i"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField
-                      type="text"
-                      value={value}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                    />
+                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
                   )}
                 />
               </FormGroup>
@@ -490,12 +446,8 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
             </Grid>
           )}
 
-          <Grid
-            item
-            xs={12}
-            sx={{ display: "flex", justifyContent: "space-between" }}
-          >
-            <Button  variant="contained" type="submit">
+          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'space-between' }}>
+            <Button variant="contained" type="submit">
               Submit
             </Button>
           </Grid>

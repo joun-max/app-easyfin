@@ -15,7 +15,7 @@ import {
 } from "@mui/material";
 import { Icon } from "@iconify/react";
 import { useAuth } from "@/hooks/useAuth";
-import { ApiOnboarding } from "@/services/api/ApiOnboarding";
+// import { ApiOnboarding } from "@/services/api/ApiOnboarding";
 import { useDropzone } from "react-dropzone";
 import { DropBox } from "@/@core/components/styledComponents";
 

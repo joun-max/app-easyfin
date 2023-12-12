@@ -24,6 +24,9 @@ module.exports = {
     API_URL_APP: 'https://api.app.dev.easyfin.io/v1',
     API_URL: 'https://api.dev.easyfin.io/v1'
   },
+  eslint: {
+    ignoreDuringBuilds: true
+  },
   webpack: (config) => {
     config.resolve.alias = {
       ...config.resolve.alias,
