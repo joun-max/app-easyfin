@@ -1,27 +1,37 @@
 /*  */
 
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
 .app-light-bg {
   background: #f6f9fb;
 }
-
 
 /* .chat_bot span::before{
   display: flex;
   f
 } */
 
-label.required{
+label.required {
   position: relative;
 }
-label.required::after{
+label.required::after {
   content: ' * ';
-  color: #F00;
+  color: #f00;
   font-size: 1.2rem;
   position: absolute;
   bottom: 0;
   margin-left: 3px;
   /* background-color: #F00; */
-
 }
 
 /* Backdrop loader */
@@ -34,23 +44,35 @@ label.required::after{
 .spinner-border {
   display: block;
   position: fixed;
-  top: calc(50% - (58px / 2));  
+  top: calc(50% - (58px / 2));
   right: calc(50% - (58px / 2));
   color: #1976d2;
 }
 
 #backdrop {
-position:absolute;
-top:0;
-width: 100vw;
-height: 100vh;
-z-index: 999;
-background-color: rgba(0, 0, 0, 0.4);
+  position: absolute;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999;
+  background-color: rgba(0, 0, 0, 0.4);
 }
 
 .MuiFormHelperText-root {
   color: rgba(51, 48, 60, 0.6);
-  font-family: Public Sans,sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+  font-family:
+    Public Sans,
+    sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol';
   font-weight: 400;
   font-size: 0.75rem;
   line-height: 1.66;

@@ -60,6 +60,7 @@ const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  
   useEffect(() => {
     console.log('AUTHHH');
 
