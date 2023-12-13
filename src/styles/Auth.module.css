@@ -20,6 +20,7 @@
     display: block;
     margin-bottom: 2px;
     position: relative;
+    line-height: 1.5 !important;
 }
 
 .form_wrapper label.required::after {

@@ -1,20 +1,20 @@
 const DefaultPalette = (mode, skin) => {
   // ** Vars
-  const whiteColor = '#FFF'
-  const lightColor = '51, 48, 60'
-  const darkColor = '228, 230, 244'
-  const darkPaperBgColor = '#2F3349'
-  const mainColor = mode === 'light' ? lightColor : darkColor
+  const whiteColor = '#FFF';
+  const lightColor = '34, 34, 34';
+  const darkColor = '228, 230, 244';
+  const darkPaperBgColor = '#2F3349';
+  const mainColor = mode === 'light' ? lightColor : darkColor;
 
   const defaultBgColor = () => {
     if (skin === 'bordered' && mode === 'light') {
-      return whiteColor
+      return whiteColor;
     } else if (skin === 'bordered' && mode === 'dark') {
-      return darkPaperBgColor
+      return darkPaperBgColor;
     } else if (mode === 'light') {
-      return '#F8F7FA'
-    } else return '#25293C'
-  }
+      return '#F8F7FA';
+    } else return '#25293C';
+  };
 
   return {
     customColors: {
@@ -103,7 +103,7 @@ const DefaultPalette = (mode, skin) => {
       disabledBackground: `rgba(${mainColor}, 0.12)`,
       focus: `rgba(${mainColor}, 0.12)`
     }
-  }
-}
+  };
+};
 
-export default DefaultPalette
+export default DefaultPalette;

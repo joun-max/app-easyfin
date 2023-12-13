@@ -40,7 +40,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(true);
   const { setUser } = useAuth();
   const schema = yup.object().shape({
-    email: yup.string().email('Invalid email').required('Email field id required'),
+    email: yup.string().email('Invalid email').required('Email field is required'),
     password: yup.string().required('Password field is required')
   });
   const defaultValues = {
@@ -117,8 +117,8 @@ const Login = () => {
       });
   };
   return (
-    <Container maxWidth="xl">
-      <Grid container spacing={4} overflow={'hidden'}>
+    <Container maxWidth="lg">
+      <Grid container overflow={'hidden'}>
         <Grid item xs={12} sm={12} md={6}>
           <Stack
             direction="row"
@@ -256,13 +256,14 @@ const Login = () => {
 
                   <Grid item xs={12}>
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
-                      <Box className="form-check form-check-inline">
+                      <Box className="">
                         <FormGroup>
                           <Controller
                             name="keepLogedIn"
                             control={control}
                             render={({ field: { value, onChange, onBlur } }) => (
                               <FormControlLabel
+                            
                                 control={<Checkbox onChange={onChange} />}
                                 label=" Keep me logged in"
                               />
@@ -297,7 +298,7 @@ const Login = () => {
           </Stack>
         </Grid>
         <Grid item xs={12} sm={12} md={6} position="relative">
-          <Image src={Logo} fill={1} alt="banner" />
+          <Image src={AuthBanner} fill={1} alt="banner" />
         </Grid>
       </Grid>
 

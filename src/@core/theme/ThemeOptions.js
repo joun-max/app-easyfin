@@ -45,10 +45,10 @@ const themeOptions = settings => {
           ].join(',')
       },
       shadows: shadows(mode === 'semi-dark' ? 'light' : mode),
-      ...spacing,
+      // ...spacing,
       breakpoints: breakpoints(),
       shape: {
-        borderRadius: 6
+        borderRadius: 4
       },
       mixins: {
         toolbar: {

@@ -1,4 +1,4 @@
-const input = theme => {
+const input = (theme) => {
   return {
     MuiInputLabel: {
       styleOverrides: {
@@ -41,25 +41,23 @@ const input = theme => {
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          '&:hover:not(.Mui-focused):not(.Mui-disabled):not(.Mui-error) .MuiOutlinedInput-notchedOutline': {
-            borderColor: `rgba(${theme.palette.customColors.main}, 0.32)`
-          },
-          '&:hover.Mui-error .MuiOutlinedInput-notchedOutline': {
-            borderColor: theme.palette.error.main
-          },
-          '& .MuiOutlinedInput-notchedOutline': {
-            borderColor: `rgba(${theme.palette.customColors.main}, 0.22)`
-          },
-          '&.Mui-disabled .MuiOutlinedInput-notchedOutline': {
-            borderColor: theme.palette.text.disabled
-          },
-          '&.Mui-focused': {
-            boxShadow: `0 2px 3px 0 rgba(${theme.palette.customColors.main}, 0.1)`
+          '&:hover': {
+            '&  fieldset': {
+              /* fieldset of TextField:hover when it's not error */
+              borderColor: `${theme.palette.primary.main} !important`,
+              borderWidth: '2px'
+            }
+          }
+        },
+        notchedOutline: {
+          borderColor: `rgb(${theme.palette.customColors.main})`,
+          '&:hover': {
+            borderColor: '#1C84CA'
           }
         }
       }
     }
-  }
-}
+  };
+};
 
-export default input
+export default input;

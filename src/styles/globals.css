@@ -26,10 +26,10 @@ label.required {
 }
 label.required::after {
   content: ' * ';
-  color: #f00;
-  font-size: 1.2rem;
+  color: #F00;
+  font-size: .8rem;
   position: absolute;
-  bottom: 0;
+  bottom: 5px;
   margin-left: 3px;
   /* background-color: #F00; */
 }

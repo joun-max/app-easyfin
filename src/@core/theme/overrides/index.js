@@ -19,7 +19,7 @@ import MuiAvatar from './avatars'
 import MuiDivider from './divider'
 import MuiPopover from './popover'
 import MuiTooltip from './tooltip'
-import MuiCheckbox from './checkbox'
+// import MuiCheckbox from './checkbox'
 import MuiBackdrop from './backdrop'
 import MuiDataGrid from './dataGrid'
 import MuiProgress from './progress'
@@ -50,7 +50,7 @@ const Overrides = (theme, settings) => {
   const menu = MuiMenu(theme, skin)
   const tooltip = MuiTooltip(theme)
   const cards = MuiCard(theme, skin)
-  const checkbox = MuiCheckbox(theme)
+  // const checkbox = MuiCheckbox(theme)
   const backdrop = MuiBackdrop(theme)
   const dataGrid = MuiDataGrid(theme)
   const progress = MuiProgress(theme)
@@ -83,7 +83,7 @@ const Overrides = (theme, settings) => {
     MuiLink,
     popover,
     tooltip,
-    checkbox,
+    // checkbox,
     backdrop,
     dataGrid,
     MuiPaper,

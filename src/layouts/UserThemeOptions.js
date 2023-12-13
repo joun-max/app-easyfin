@@ -106,7 +106,7 @@ const UserThemeOptions = () => {
       }
     },
     shape: {
-      borderRadius: 8
+      // borderRadius: 8
     },
 
     typography: {

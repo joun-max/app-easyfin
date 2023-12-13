@@ -1,5 +1,10 @@
+import '@fontsource/roboto';
+
 const Typography = (theme) => {
   return {
+    htmlFontSize: 16,
+    pxToRem: (value) => `${parseInt(value) / 16}rem`,
+    fontFamily: "'Roboto', sans-serif",
     h1: {
       fontWeight: 600,
       fontSize: '2.5rem',
@@ -44,9 +49,10 @@ const Typography = (theme) => {
     },
     body1: {
       color: theme.palette.text.primary,
-      fontSize: '14px',
-      fontWeight: 400,
-      lineHeight: '14px !important'
+      fontFamily: "'Roboto', sans-serif",
+      fontSize: '1rem',
+      fontWeight: 500,
+      verticalAlign: 'inherit'
     },
     body2: {
       color: theme.palette.text.primary,

@@ -1,7 +1,7 @@
 // ** Theme Config Imports
-import themeConfig from 'src/configs/themeConfig'
+import themeConfig from 'src/configs/themeConfig';
 
-const Button = theme => {
+const Button = (theme) => {
   return {
     MuiButton: {
       styleOverrides: {
@@ -43,12 +43,12 @@ const Button = theme => {
       },
       variants: [
         {
-          props: { variant: 'dashed',color:'primary' },
+          props: { variant: 'dashed', color: 'primary' },
           style: {
             textTransform: 'none',
-            border: `2px dashed #8479F2`,
-          },
-        },
+            border: `2px dashed #8479F2`
+          }
+        }
       ]
     },
     MuiButtonBase: {
@@ -56,7 +56,7 @@ const Button = theme => {
         disableRipple: themeConfig.disableRipple
       }
     }
-  }
-}
+  };
+};
 
-export default Button
+export default Button;
