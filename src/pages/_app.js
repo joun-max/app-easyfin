@@ -91,21 +91,21 @@ const App = (props) => {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
   const router = useRouter();
 
-  // useEffect(() => {
-  //   const handleAppMessage = (event) => {
-  //     console.log('EFFFFFFFFFFFFF', event.origin);
-  //     if (event.origin === 'http://localhost:3000') {
-  //       localStorage.setItem('dummy_token', event.data);
-  //       console.log('Received message from parent:', event.data);
-  //     }
-  //   };
+  useEffect(() => {
+    const handleAppMessage = (event) => {
+      if (event.origin === 'https://demo.easyfin.io') {
+        localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
+        localStorage.setItem('userData', JSON.stringify(event.data.user));
+        console.log('Received message from parent:', event.data);
+      }
+    };
 
-  //   window.addEventListener('message', handleAppMessage);
+    window.addEventListener('message', handleAppMessage);
 
-  //   return () => {
-  //     window.removeEventListener('message', handleAppMessage);
-  //   };
-  // }, []);
+    return () => {
+      window.removeEventListener('message', handleAppMessage);
+    };
+  }, []);
 
   // Variables
   const contentHeightFixed = Component.contentHeightFixed ?? false;
