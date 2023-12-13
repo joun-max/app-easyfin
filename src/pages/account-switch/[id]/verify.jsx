@@ -6,12 +6,12 @@ import React, { useEffect, useState } from 'react';
 function verify({ id, token, data }) {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const {setUser} = useAuth()
+  const { setUser } = useAuth();
   useEffect(() => {
     localStorage.setItem('accessToken', JSON.stringify(token));
     localStorage.setItem('roleId', JSON.stringify(id));
     if (data.success) {
-      setUser(data.data.user)
+      setUser(data.data.user);
       router.push('/dashboard');
       setLoading(false);
     }

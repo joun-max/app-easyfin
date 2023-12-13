@@ -11,13 +11,18 @@ const AuthGuard = (props) => {
   const { children, fallback } = props;
   const auth = useAuth();
   const router = useRouter();
+  const path = router.pathname;
   useEffect(
     () => {
       if (!router.isReady) {
         return;
       }
       console.log('JSGHFG', auth.user, localStorage.getItem('userData'));
-      if (auth.user === null && !localStorage.getItem('userData')) {
+      if (
+        auth.user === null &&
+        !localStorage.getItem('userData') &&
+        !path.includes('/account-switch')
+      ) {
         if (router.asPath !== '/') {
           router.replace({
             pathname: '/',
