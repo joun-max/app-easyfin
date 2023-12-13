@@ -45,8 +45,7 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const handleAppMessage = (event) => {
-      console.log('EFFFFFFFFFFFFF', event);
-      if (event.origin === 'http://localhost:3000') {
+      if (event.origin === 'https://demo.easyfin.io') {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
         console.log('Received message from parent:', event.data);
@@ -60,7 +59,6 @@ const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  
   useEffect(() => {
     console.log('AUTHHH');
 
