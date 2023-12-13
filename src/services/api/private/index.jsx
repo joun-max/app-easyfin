@@ -218,7 +218,7 @@ export const PartnerStatusApi = (id, status) => {
   };
 
   return axios
-    .post(`${process.env.API_URL_APP}/partners/${id}/statusUpdate`, { status }, options)
+    .post(`${process.env.API_URL_APP}/partners/${id}/statusUpdate`, status, options)
     .then((res) => res.data)
     .catch((err) => {
       console.log('ERRRRR', err);
