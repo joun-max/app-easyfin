@@ -13,7 +13,7 @@ export default function Home() {
 
   useEffect(() => {
     if (LocalServices.getServices('token')) {
-      route.push('/companies');
+      route.push('/dasboard');
     }
   }, []);
 
