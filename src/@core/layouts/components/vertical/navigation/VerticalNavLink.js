@@ -32,7 +32,7 @@ const MenuNavLink = styled(ListItemButton)(({ theme }) => ({
   transition: 'padding-left .25s ease-in-out, padding-right .25s ease-in-out',
   '&.active': {
     '&, &:hover': {
-      boxShadow: `0px 2px 6px ${hexToRGBA(theme.palette.primary.main, 0.48)}`,
+      // boxShadow: `0px 2px 6px ${hexToRGBA(theme.palette.primary.main, 0.48)}`,
       background: `linear-gradient(72.47deg, ${
         theme.direction === 'ltr' ? theme.palette.primary.main : hexToRGBA(theme.palette.primary.main, 0.7)
       } 22.16%, ${
@@ -130,7 +130,7 @@ const VerticalNavLink = ({
             }
           }}
           sx={{
-            py: 2,
+            py: 1,
             ...conditionalColors(),
             ...(item.disabled ? { pointerEvents: 'none' } : { cursor: 'pointer' }),
             px: navCollapsed && !navHover ? (collapsedNavWidth - navigationBorderWidth - 22 - 28) / 8 : 4

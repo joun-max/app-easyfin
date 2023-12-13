@@ -138,7 +138,7 @@ const Navigation = props => {
           {userNavMenuContent ? (
             userNavMenuContent(props)
           ) : (
-            <List className='nav-items' sx={{ pt: 0, '& > :first-child': { mt: '0' } }}>
+            <List className='nav-items side_nav_js' sx={{ pt: 0, '& > :first-child': { mt: '1rem' } }}>
             
               <VerticalNavItems
                 navHover={navHover}

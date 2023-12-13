@@ -179,7 +179,7 @@ const HorizontalNavGroup = props => {
                 ...(!hasParent
                   ? {
                       '&.Mui-selected': {
-                        boxShadow: `0px 2px 6px ${hexToRGBA(theme.palette.primary.main, 0.48)}`,
+                        // boxShadow: `0px 2px 6px ${hexToRGBA(theme.palette.primary.main, 0.48)}`,
                         background: `linear-gradient(72.47deg, ${
                           theme.direction === 'ltr'
                             ? theme.palette.primary.main

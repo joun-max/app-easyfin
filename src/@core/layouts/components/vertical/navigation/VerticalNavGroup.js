@@ -214,8 +214,8 @@ const VerticalNavGroup = props => {
             })}
             sx={{
               py: 2,
-              mx: 3.5,
-              borderRadius: 1,
+              // mx: 3.5,
+              // borderRadius: 1,
               ...conditionalColors(),
               width: `calc(100% - ${theme.spacing(3.5 * 2)})`,
               transition: 'padding-left .25s ease-in-out, padding-right .25s ease-in-out',
