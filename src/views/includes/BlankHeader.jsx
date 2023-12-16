@@ -53,7 +53,7 @@ function BlankHeader() {
 
           <Box sx={{ flexGrow: 0 }}>
             <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-              <Avatar alt="Remy Sharp" src="/assets/images/dummy-profile-pic.jpg" />
+              {/* <Avatar alt="Remy Sharp" src="/assets/images/dummy-profile-pic.jpg" /> */}
             </IconButton>
 
             <Menu

@@ -17,6 +17,7 @@
         "EMPLOYMENT_STATUS":"Employment status",
         "MONTHLY_INCOME":"Monthly income",
         "RESIDENCY_STATUS":"Residency status",
+        "DO_FILL_LOAN_APPLICATION":"Create loan applicaion",
         "LOAN_APPLICATION_DETAILS":"Loan apllication details",
         "APPLYING_ALONE":"Applying alone",
         "ADVISOR":"Advisor",

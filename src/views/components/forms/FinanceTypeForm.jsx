@@ -7,8 +7,8 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
   return (
     <>
       <Grid container spacing={3} mt={2}>
-        {(value === 'Buy a new building from developer' ||
-          value === 'Buy an existing property') && (
+        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' ||
+          value === 'KAUF') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
               <CsFormLabel className="required">
@@ -155,8 +155,8 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )} */}
-        {/* {(value === 'Buy a new building from developer' ||
-          value === 'Buy an existing property') && (
+        {/* {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' ||
+          value === 'KAUF') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
               <CsFormLabel>Found property</CsFormLabel>
@@ -174,7 +174,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )} */}
-        {/* {(value === 'Buy a new building from developer' || value === 'Buy an existing property') &&
+        {/* {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') &&
           foundProperty === 'Yes' && (
             <Grid item xs={6}>
               <FormControl fullWidth>
@@ -285,8 +285,8 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
           </>
         )}
 
-        {(value === 'Buy a new building from developer' ||
-          value === 'Buy an existing property' ||
+        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' ||
+          value === 'KAUF' ||
           value === 'Own construction project') && (
           <Grid item xs={6}>
             <FormControl fullWidth>

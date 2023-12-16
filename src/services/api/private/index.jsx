@@ -7,7 +7,8 @@ axios.interceptors.response.use(
   },
   function (error) {
     const originalRequest = error.config;
-    if (error.response.status === 401) {
+    console.log('INTERPERTOR');
+    if (error.response.status === 401 && error.response.data?.error?.code === 'TOKEN_EXPIRED') {
       originalRequest._retry = true;
       const access_token = error.response.data.accessToken;
       console.log('Access', access_token);
@@ -221,11 +222,49 @@ export const PartnerStatusApi = (id, status) => {
     .post(`${process.env.API_URL_APP}/partners/${id}/statusUpdate`, status, options)
     .then((res) => res.data)
     .catch((err) => {
-      console.log('ERRRRR', err);
       if (err.response) {
         return err.response.data;
       } else {
         return { code: 500 };
       }
     });
+};
+
+export const switchAccount = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/switch-dashboard/${id}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const InviteCustomerApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${process.env.API_URL_APP}/customers/invite`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const CreateLoanApplicationApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${process.env.API_URL_APP}/customers/${id}/create-loan-application`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
 };

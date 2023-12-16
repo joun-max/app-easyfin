@@ -137,7 +137,7 @@ const Assigned = () => {
         open={sideDrawer}
         onClose={newApplicantForm}
         sx={{
-          '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
+          '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 1rem' }
         }}>
         <Stack
           direction="row"
@@ -155,7 +155,7 @@ const Assigned = () => {
             </IconButton>
           </Box>
         </Stack>
-        <LeadForm />
+        <LeadForm close={newApplicantForm}/>
       </Drawer>
     </>
   );

@@ -10,7 +10,6 @@ import axios from 'axios';
 // ** Config
 import authConfig from 'src/configs/auth';
 //import mock from 'src/@fake-db/mock'
-import dayjs from 'dayjs';
 import { validateToken } from '@/services/api/private';
 import LocalServices from '@/services/LocalServices';
 
@@ -45,7 +44,7 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const handleAppMessage = (event) => {
-      if (event.origin === 'https://demo.easyfin.io') {
+      if (event.origin === `${process.env.PUBLIC_URL}`) {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
         console.log('Received message from parent:', event.data);
@@ -54,15 +53,9 @@ const AuthProvider = ({ children }) => {
 
     window.addEventListener('message', handleAppMessage, false);
 
-    return () => {
-      window.removeEventListener('message', handleAppMessage);
-    };
-  }, []);
-
-  useEffect(() => {
     console.log('AUTHHH');
 
-    let user = JSON.parse(localStorage.getItem('userData'));
+    let user = localStorage.getItem('userData') ? JSON.parse(localStorage.getItem('userData')) : '';
     if (user) {
       user['role'] = 'admin';
       setUser(user);
@@ -116,6 +109,9 @@ const AuthProvider = ({ children }) => {
       initAuth();
     }
     setLoading(false);
+    return () => {
+      window.removeEventListener('message', handleAppMessage);
+    };
   }, []);
 
   const handleLogin = (params, errorCallback) => {

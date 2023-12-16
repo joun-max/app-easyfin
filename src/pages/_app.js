@@ -93,7 +93,7 @@ const App = (props) => {
 
   useEffect(() => {
     const handleAppMessage = (event) => {
-      if (event.origin === 'https://demo.easyfin.io') {
+      if (event.origin === `${process.env.PUBLIC_URL}`) {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
         console.log('Received message from parent:', event.data);
