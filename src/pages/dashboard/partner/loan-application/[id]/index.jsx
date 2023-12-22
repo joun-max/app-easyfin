@@ -27,11 +27,10 @@ import { ToastContainer, toast } from 'react-toastify';
 import { diff, updatedDiff } from 'deep-object-diff';
 import { getChangedValues } from '@/utils/hepler';
 
-function LoanApplication() {
+function LoanApplication({ id }) {
   const [submitForms, setSubmitForms] = useState(false);
 
-  const route = useRouter();
-  let id = route.query.id;
+
   const { applicantData, setApplicantData } = useAuth();
   const [loading, setLoading] = useState(false);
   const [isChild, setIsChild] = useState(false);
@@ -155,7 +154,7 @@ function LoanApplication() {
           return false;
         }
       });
-console.log("isValide",isValide)
+
       if (isValide[0]) return;
 
       setApplicantData((prevState) => ({
@@ -200,7 +199,7 @@ console.log("isValide",isValide)
 
   return (
     <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
-      {console.log("submitForms",submitForms)}
+      {console.log('submitForms', submitForms)}
       <Box
         sx={{
           borderBottom: 1,
@@ -369,6 +368,10 @@ console.log("isValide",isValide)
 }
 
 export default LoanApplication;
+
+export async function getServerSideProps(context) {
+  return { props: { id: context.query.id } };
+}
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
