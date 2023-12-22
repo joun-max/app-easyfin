@@ -10,13 +10,14 @@ import {
   Select,
   FormGroup,
   FormControlLabel,
-  Checkbox
+  Checkbox,
+  Autocomplete
 } from '@mui/material';
 import React from 'react';
-import { CsFormLabel } from '../../../@core/components/styledComponents';
-import { Icon } from '@iconify/react';
+import { CsFormLabel } from '@/@core/components/styledComponents';
+import { countries } from '@/utils/hepler';
 import { useFormik } from 'formik';
-import * as yup from 'yup';
+
 import { FormInitialstate, BasicInfoSchema } from '@/utils/Schemas';
 import FinanceTypeForm from './FinanceTypeForm';
 import Translations from '@/layouts/components/Translations';
@@ -24,14 +25,14 @@ import { CreateLoanApplicationApi, InviteCustomerApi } from '@/services/api/priv
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 
-function LeadForm({ close }) {
+function LeadForm({ close, reload }) {
   const { user } = useAuth();
   const formik = useFormik({
     initialValues: FormInitialstate.basicDetails,
     validationSchema: BasicInfoSchema,
     onSubmit: (values) => {
       sendInvite(values);
-      close();
+      
     }
   });
 
@@ -58,6 +59,10 @@ function LeadForm({ close }) {
               position: toast.POSITION.BOTTOM_LEFT
             });
           }
+          setTimeout(() => {
+            close();
+            reload((prev) => !prev);
+          }, 1200);
         } else {
           toast.error('Invite sent failed', {
             position: toast.POSITION.BOTTOM_LEFT
@@ -244,6 +249,38 @@ function LeadForm({ close }) {
               />
             </FormControl>
           </Grid>
+          <Grid item xs={6}>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.NATIONALITY" />
+            </CsFormLabel>
+            <FormControl size="small" fullWidth>
+              <Autocomplete
+                name="nationality"
+                onChange={(event, newValue) => {
+                  formik.setFieldValue('nationality', newValue.code || '');
+                }}
+                size="small"
+                disablePortal
+                id="customers"
+                options={countries}
+                getOptionLabel={(option) => option.label || ''}
+                renderOption={(props, option) => (
+                  <Box component="li" {...props}>
+                    {option.label}
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    name="nationality"
+                    placeholder="Select nationality"
+                    error={formik.touched.nationality && Boolean(formik.errors.nationality)}
+                    helperText={formik.touched.nationality && formik.errors.nationality}
+                  />
+                )}
+              />
+            </FormControl>
+          </Grid>
 
           <Grid item xs={6}>
             <FormControl size="small" fullWidth>
@@ -285,7 +322,6 @@ function LeadForm({ close }) {
             />
           </FormControl>
         </Grid> */}
-          <Grid item xs={6}></Grid>
           <Grid item xs={12}>
             <FormGroup>
               <FormControlLabel

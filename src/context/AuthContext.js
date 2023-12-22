@@ -16,10 +16,10 @@ import LocalServices from '@/services/LocalServices';
 // ** Defaults
 const defaultProvider = {
   setPartnerOnboarding: () => null,
-  applicantData: {
-    houseHold: {},
-    finance: {}
-  },
+  applicantData: {},
+  // application:{
+  //   houseHolds
+  // },
   setApplicantData: () => null,
   user: null,
   loading: true,

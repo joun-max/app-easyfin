@@ -32,6 +32,9 @@
         "CITY":"Stadt",
         "ZIP":"PLZ",
         "REAL_ESTATE_FEES":"Immobiliengebühren",
+        "CUSTOMERS":"Kunde",
+        "SELECT_CUSTOMER":"Kunde auswählen",
+        "NATIONALITY":"Nationalität",
         "FINANCING_TYPE_DATA":{
             "BUY_A_NEW_BUILDING_FROM_DEVELOPER":"KaufNeubauVomBautraeger",
             "BUY_AN_EXISTING_PROPERTY":"Neubau",

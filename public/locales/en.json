@@ -32,6 +32,9 @@
         "CITY":"City",
         "ZIP":"Zip",
         "REAL_ESTATE_FEES":"Real estate fees",
+        "CUSTOMERS":"Customers",
+        "SELECT_CUSTOMER":"Select customer",
+        "NATIONALITY":"Nationality",
         "FINANCING_TYPE_DATA": {
             "BUY_A_NEW_BUILDING_FROM_DEVELOPER":"Buy a new building from developer",
             "BUY_AN_EXISTING_PROPERTY":"Buy an existing property",

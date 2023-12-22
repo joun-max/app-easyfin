@@ -1,17 +1,28 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import ChildrenForm from '../../../../components/forms/ChildrenForm';
 
-function ChildrenBlock({ child, addChildren, setChildValue, removeChild }) {
+function ChildrenBlock({
+  child,
+  addChildren,
+  setChildValue,
+  removeChild,
+  submitForms,
+  setSubmitForms,
+  collectData,
+  isChild,
+  addIsChild,
+  setIsChild
+}) {
   const addChild = () => {
     const childDataObj = {
-      surname: '',
-      dob: '',
-      childBenifit: '',
-      maintenainceIncome: '',
-      maintenainceamount: '',
-      childAllowanceRiester: ''
+      name: '',
+      dateOfBirth: '',
+      childBenefit: false,
+      ismaintenance: false,
+      maintenance: '',
+      referenceId: false
     };
     addChildren(childDataObj, Object.keys(child).length);
   };
@@ -25,21 +36,40 @@ function ChildrenBlock({ child, addChildren, setChildValue, removeChild }) {
         </Typography>
       </Box>
       <Box className="bg_main" sx={{ cursor: 'pointer' }}>
-        <Stack direction="row" gap={2} onClick={addChild}>
-          <Box>
-            <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
+        <Stack
+          direction="row"
+          gap={2}
+          onClick={addChild}
+          justifyContent="space-between"
+          alignItems="center"
+          mb={5}>
+          <Box
+            sx={{ display: 'flex', flexDirection: 'row', gap: 2, alignItems: 'center' }}
+            onClick={() => addIsChild(true)}>
+            <Box>
+              <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
+            </Box>
+            <Box>
+              <Typography as="p" color="primary.main">
+                Capture children
+              </Typography>
+            </Box>
           </Box>
-          <Box>
-            <Typography as="p" color="primary.main">
-              Capture children
-            </Typography>
+          <Box marginLeft="auto">
+            {isChild && (
+              <Button
+                variant="outlined"
+                onClick={() => setIsChild()}
+                size="small"
+                sx={{ textTransform: 'initial' }}>
+                No children
+              </Button>
+            )}
           </Box>
-          <Box marginLeft="auto"></Box>
         </Stack>
 
-        {child.length !== 0 && (
+        {child.length !== 0 && isChild && (
           <>
-            {console.log(child)}
             {Object.keys(child).map((item, index) => {
               return (
                 <ChildrenForm
@@ -48,6 +78,9 @@ function ChildrenBlock({ child, addChildren, setChildValue, removeChild }) {
                   setChildValue={setChildValue}
                   i={item}
                   removeChild={removeChild}
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                  collectData={collectData}
                 />
               );
             })}

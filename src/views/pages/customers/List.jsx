@@ -6,11 +6,7 @@ import {
   CardContent,
   CardHeader,
   Drawer,
-  FormControl,
   IconButton,
-  InputLabel,
-  MenuItem,
-  Select,
   Stack,
   Typography
 } from '@mui/material';
@@ -20,41 +16,50 @@ import React, { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
-import axios from 'axios';
 import { dateFormat } from '@/utils/hepler';
 import LeadForm from '@/views/components/forms/LeadForm';
+import { customersListApi } from '@/services/api/private';
 
 const List = () => {
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
+  const [totalRow, setTotalRow] = useState(0);
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
-    getAssigned();
-  }, [reload]);
+    getCustomers();
+  }, [page, reload]);
 
-  const getAssigned = async () => {
-    console.log('CALLED');
+  const getCustomers = async () => {
     //mock.restore()
     setLoading(true);
-    // try {
-    //   axios
-    //     .get(`${process.env.API_URL}/store/assigned-lead/${user._id}`)
-    //     .then(res => {
-    //       setLoading(false)
-    //       setRows(res.data.data)
-    //       console.log(res.data.data)
-    //     })
-    //     .catch(err => {
-    //       console.log(err)
-    //       setLoading(false)
-    //     })
-    // } catch (error) {
-    //   console.log('ERROR',error)
-    //   setLoading(false)
-    // }
+    setLoading(true);
+    try {
+      customersListApi(page + 1)
+        .then((res) => {
+          if (res && res.success) {
+            console.log(res.data.customers.docs)
+            setRows(res.data.customers.docs);
+            setTotalRow(res?.data?.customers?.totalDocs);
+            setLoading(false);
+          } else {
+            setLoading(false);
+
+            toast.error('Failed to fetch customers', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        })
+        .catch(() => {});
+    } catch (error) {
+      setLoading(false);
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
   };
 
   const columns = [
@@ -62,26 +67,11 @@ const List = () => {
       field: 'id',
       headerName: 'S.No',
       width: 70,
-      renderCell: (index) => index.api.getRowIndex(index.row._id) + 1
+      renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
     },
-    { field: 'firstName', headerName: 'First name', width: 200 },
-    {
-      field: 'lastName',
-      headerName: 'Last name',
-      width: 200
-    },
-
-    { field: 'email', headerName: 'Email', width: 200 },
-    { field: 'phone', headerName: 'Phone', width: 200 },
-
-    {
-      field: 'updatedAt',
-      headerName: 'Updated At',
-      width: 150,
-      renderCell: ({ row }) => {
-        return <>{dateFormat(row.updatedAt)}</>;
-      }
-    },
+    { field: 'name', headerName: 'Name', width: 250 },
+    { field: 'email', headerName: 'Email', width: 350 },
+    { field: 'phoneNumber', headerName: 'Phone', width: 200 },
     {
       field: 'action',
       headerName: 'Action',
@@ -89,7 +79,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/lead/${row._id}`}>
+            <Link href={`/lead/${row.id}`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>
@@ -100,12 +90,12 @@ const List = () => {
     }
   ];
 
-  const newApplicantForm = (event) => {
-    if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-      return;
-    }
-
+  const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
+  };
+
+  const handlePageChange = (params) => {
+    setPage(params);
   };
 
   return (
@@ -114,21 +104,28 @@ const List = () => {
         <CardHeader
           title="All customer"
           action={
-            <Button variant="contained" onClick={newApplicantForm}>
-              Add new
+            <Button
+              variant="contained"
+              onClick={newApplicantForm}
+              sx={{ textTransform: 'initial' }}>
+              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} /> Add new
             </Button>
           }
         />
         <CardContent>
           <DataGrid
-            getRowId={(row) => row._id}
+            getRowId={(row) => row.id}
             autoHeight
             rowHeight={62}
             rows={rows}
             columns={columns}
+            rowCount={totalRow}
+            pagination
+            onPageChange={handlePageChange}
             pageSize={10}
             disableSelectionOnClick
-            rowsPerPageOptions={[10, 25, 50]}
+            loading={rows.length===0 ? true : false}
+            rowsPerPageOptions={[10, 20, 30, 40, 80]}
           />
         </CardContent>
       </Card>
@@ -156,7 +153,7 @@ const List = () => {
             </IconButton>
           </Box>
         </Stack>
-        <LeadForm />
+        <LeadForm close={newApplicantForm} reload={setReload} />
       </Drawer>
     </>
   );

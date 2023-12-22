@@ -21,12 +21,13 @@ const AuthGuard = (props) => {
       if (
         auth.user === null &&
         !localStorage.getItem('userData') &&
-        !path.includes('/account-switch')
+        !path.includes('/account-switch') && 
+        !path.includes('/forgot-password') 
       ) {
         if (router.asPath !== '/') {
           router.replace({
             pathname: '/',
-            query: { returnUrl: router.asPath }
+            // query: { returnUrl: router.asPath }
           });
         } else {
           router.replace('/');

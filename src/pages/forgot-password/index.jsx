@@ -1,9 +1,7 @@
 import Image from 'next/image';
 
-import Link from 'next/link';
-import Auth, { forgotPassword } from '@/services/api/auth';
-import { useAuth } from '@/hooks/useAuth';
-import { Icon } from '@iconify/react';
+import { forgotPassword } from '@/services/api/auth';
+
 // ** Third Party Imports
 import * as yup from 'yup';
 import { useForm, Controller } from 'react-hook-form';
@@ -27,6 +25,7 @@ import {
 import styles from '@/styles/Auth.module.css';
 import AuthBanner from '@/images/AuthBanner.png';
 import { useRouter } from 'next/router';
+import LocalServices from '@/services/LocalServices';
 
 const ForgotPassword = () => {
   const [loading, setLoading] = useState(false);
@@ -75,7 +74,7 @@ const ForgotPassword = () => {
 
         // reset();
       })
-      .catch((err) => {
+      .catch(() => {
         setLoading(false);
         toast.error('Somthing went wrong', {
           position: toast.POSITION.BOTTOM_LEFT

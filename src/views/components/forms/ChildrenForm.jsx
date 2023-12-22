@@ -1,193 +1,127 @@
-import React from "react";
-import { Grid, IconButton, Stack, Box } from "@mui/material";
-import { Icon } from "@iconify/react";
-import { useAuth } from "@/hooks/useAuth";
+import React from 'react';
+import {
+  Typography,
+  IconButton,
+  Stack,
+  Box,
+  FormControl,
+  RadioGroup,
+  FormControlLabel,
+  Radio
+} from '@mui/material';
+import { CsTextFieldSM, CsSelectSM, CsTextAreaSM } from '@/@core/components/styledComponents';
+import { Icon } from '@iconify/react';
+import { useAuth } from '@/hooks/useAuth';
 
 function ChildrenForm({ item, setChildValue, i, removeChild }) {
   const { applicantData, setApplicantData } = useAuth();
 
   return (
-    <>
-      <Stack direction="row" alignItems="center" gap={2} mt={0.5} mb={"12px"}>
-        <Box flexBasis={"20%"}>
-          <label className="f15w400 label_block">Surname</label>
-          <input
+    <>{console.log("item",item)}
+      <Stack direction="row" alignItems="center" gap={2} mt={0.5} mb={'12px'}>
+        <Box flexBasis={'20%'}>
+          <Typography as="label" variant="body1" mb={1}>
+            Surname
+          </Typography>
+          <CsTextFieldSM
             type="text"
             className="border_0 c_input w-100"
             name="name"
-            value={item.surname}
+            value={item.name}
             onChange={(e) => {
-              setChildValue(e, i, "surname");
+              setChildValue(e, i, 'name');
             }}
           />
         </Box>
-        <Box flexBasis={"13%"}>
-          <label className="f15w400 label_block">Date of birth</label>
-          <input
-            type="text"
+        <Box flexBasis={'13%'}>
+          <Typography as="label" variant="body1" mb={1}>
+            Date of birth
+          </Typography>
+          <CsTextFieldSM
+            type="date"
             className="border_0 c_input w-100"
-            name="dob"
-            value={item.dob}
+            name="dateOfBirth"
+            value={item.dateOfBirth}
             onChange={(e) => {
-              setChildValue(e, i, "dob");
+              setChildValue(e, i, 'dateOfBirth');
             }}
           />
         </Box>
-        <Box flexBasis={"15%"}>
-          <label className="f15w400 label_block">Child benifit</label>
-          <span>
-            <input
-              type="radio"
-              name="childBenifit"
-              id="Childyes"
-              value={"yes"}
+        <Box flexBasis={'15%'}>
+          <Typography as="label" variant="body1" mb={1}>
+            Child benifit
+          </Typography>
+          <FormControl fullWidth>
+            <RadioGroup
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name={`childBenefit`}
+              value={item.childBenefit}
               onChange={(e) => {
-                setChildValue(e, i, "childBenifit");
-              }}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="Childyes"
-            >
-              Yes
-            </label>
-          </span>
-          <span style={{ marginLeft: "25px" }}>
-            <input
-              type="radio"
-              name="childBenifit"
-              id="employerNo"
-              onChange={(e) => {
-                setChildValue(e, i, "childBenifit");
-              }}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="employerNo"
-            >
-              No
-            </label>
-          </span>
+                setChildValue(e, i, 'childBenefit');
+              }}>
+              <FormControlLabel value={false} control={<Radio />} label="No" />
+              <FormControlLabel value={true} control={<Radio />} label="Yes" />
+            </RadioGroup>
+          </FormControl>
         </Box>
-        <Box flexBasis={"15%"}>
-          <label className="f15w400 label_block">Maintenaince Income</label>
-          <span>
-            <input
-              type="radio"
-              name="maintenainceIncome"
-              id="maintenainceIncomeyes"
-              value={item.maintenainceIncome}
+        <Box flexBasis={'15%'}>
+          <Typography as="label" variant="body1" mb={1}>
+            Maintenaince Income
+          </Typography>
+          <FormControl fullWidth>
+            <RadioGroup
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name={`ismaintenance`}
+              value={item.ismaintenance}
               onChange={(e) => {
-                setChildValue(e, i, "maintenainceIncome");
-              }}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="maintenainceIncomeyes"
-            >
-              Yes
-            </label>
-          </span>
-          <span style={{ marginLeft: "25px" }}>
-            <input
-              type="radio"
-              name="maintenainceIncome"
-              id="maintenainceIncomeNo"
-              value={item.maintenainceIncome}
-              onChange={(e) => {
-                setChildValue(e, i, "maintenainceIncome");
-              }}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="maintenainceIncomeNo"
-            >
-              No
-            </label>
-          </span>
+                setChildValue(e, i, 'ismaintenance');
+              }}>
+              <FormControlLabel value={false} control={<Radio />} label="No" />
+              <FormControlLabel value={true} control={<Radio />} label="Yes" />
+            </RadioGroup>
+          </FormControl>
         </Box>
-        {item.maintenainceIncome && (
-          <Box flexBasis={"10%"}>
-            <label className="f15w400 label_block">Maintenaince amount</label>
-            <input
+        {item.maintenance && (
+          <Box flexBasis={'10%'}>
+            <Typography as="label" variant="body1" mb={1}>
+              Maintenaince amount
+            </Typography>
+            <CsTextFieldSM
               type="number"
               className="border_0 c_input"
-              name="maintenainceamount"
-              value={item.maintenainceamount}
+              name="ismaintenance"
+              value={item.ismaintenance}
               onChange={(e) => {
-                setChildValue(e, i, "maintenainceamount");
+                setChildValue(e, i, 'ismaintenance');
               }}
             />
           </Box>
         )}
-        <Box flex={1} flexBasis={"18%"}>
-          <label className="f15w400 label_block">
+        <Box flex={1} flexBasis={'18%'}>
+          <Typography as="label" variant="body1" mb={1}>
             Child allowance for Riester?
-          </label>
-
-          <span>
-            <input
-              type="radio"
-              name="childAllowanceRiester"
-              id="Applicantno"
-              value={item.childAllowanceRiester || "no"}
+          </Typography>
+          <FormControl fullWidth>
+            <RadioGroup
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name={`referenceId`}
+              value={item.referenceId}
               onChange={(e) => {
-                setChildValue(e, i, "childAllowanceRiester");
-              }}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="Applicantno"
-            >
-              No
-            </label>
-          </span>
-          <span style={{ marginLeft: "20px" }}>
-            <input
-              type="radio"
-              name="childAllowanceRiester"
-              id="Applicant1"
-              value={item.childAllowanceRiester || "applicant1"}
-              onChange={(e) => {
-                setChildValue(e, i, "childAllowanceRiester");
-              }}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="Applicant1"
-            >
-              Applicant 1
-            </label>
-          </span>
-          {applicantData.houseHold?.applicant2?.typeOfEmployement && (
-            <span style={{ marginLeft: "20px" }}>
-            <input
-              type="radio"
-              name="childAllowanceRiester"
-              id="Applicant2"
-              value={item.childAllowanceRiester || "applicant2"}
-              onChange={(e) => {
-                setChildValue(e, i, "childAllowanceRiester");
-              }}
-            />
-            <label
-              className="f15w400"
-              style={{ marginLeft: "5px" }}
-              htmlFor="Applicant2"
-            >
-              Applicant 2
-            </label>
-          </span>
-          )}
-          
+                setChildValue(e, i, 'referenceId');
+              }}>
+              <FormControlLabel value={false} control={<Radio />} label="No" />
+              <FormControlLabel value={'Applicant 1'} control={<Radio />} label="Applicant 1" />
+              {Object.keys(applicantData.households?.['0'].applicants?.secondApplicant).length >
+                0 && (
+                <FormControlLabel value={'Applicant 2'} control={<Radio />} label="Applicant 2" />
+              )}
+            </RadioGroup>
+          </FormControl>
         </Box>
-        <Box flexBasis={"2%"}>
+        <Box flexBasis={'2%'}>
           <label className="f15w400 label_block">&nbsp;</label>
           <IconButton sx={{ padding: 0 }} onClick={() => removeChild(i)}>
             <Icon icon="carbon:trash-can" width={20} height={20} />

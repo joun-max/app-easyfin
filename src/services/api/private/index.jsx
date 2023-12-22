@@ -3,21 +3,25 @@ import axios from 'axios';
 
 axios.interceptors.response.use(
   (response) => {
+    console.log('RESPONSE', response);
     return response;
   },
   function (error) {
     const originalRequest = error.config;
-    console.log('INTERPERTOR');
+    console.log(
+      'INTERPERTOR',
+      error.response.status === 401,
+      error.response.data?.error?.code === 'TOKEN_EXPIRED'
+    );
     if (error.response.status === 401 && error.response.data?.error?.code === 'TOKEN_EXPIRED') {
+      console.log('INSIDE INTERSEPTOR');
       originalRequest._retry = true;
-      const access_token = error.response.data.accessToken;
-      console.log('Access', access_token);
+      const access_token = error.response.data.data.accessToken;
       LocalServices.setService('token', access_token);
-      axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
+      axios.options.headers.Authorization = `Bearer ${access_token}`;
       return axios(originalRequest);
     }
-    if (error.response.status === 403) {
-      console.log('JSGHFG');
+    if (error.response.status === 403 && error.response.data?.error?.code === 'TOKEN_REVOKED') {
       redirectToLoginPage();
     }
     return Promise.reject(error);
@@ -230,6 +234,12 @@ export const PartnerStatusApi = (id, status) => {
     });
 };
 
+/*
+ *
+ *
+ * Switch dashboard
+ *
+ */
 export const switchAccount = (id) => {
   const options = {
     headers: {
@@ -243,6 +253,12 @@ export const switchAccount = (id) => {
     .catch((err) => err.response);
 };
 
+/*
+ *
+ *
+ * Invite customer
+ *
+ */
 export const InviteCustomerApi = (data) => {
   const options = {
     headers: {
@@ -256,6 +272,13 @@ export const InviteCustomerApi = (data) => {
     .catch((err) => err.response);
 };
 
+/*
+ *
+ *
+ * Create loan application
+ *
+ */
+
 export const CreateLoanApplicationApi = (id, data) => {
   const options = {
     headers: {
@@ -265,6 +288,156 @@ export const CreateLoanApplicationApi = (id, data) => {
   };
   return axios
     .post(`${process.env.API_URL_APP}/customers/${id}/create-loan-application`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Loan aplication list
+ *
+ */
+export const loanApplicationApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/loan-applications/list`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Loan aplication details
+ *
+ */
+export const showLoanApplicationApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/loan-applications/${id}/show`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * save application
+ *
+ */
+export const saveLoanApplicationApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .patch(`${process.env.API_URL_APP}/loan-applications/${id}/save`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * All Customer list
+ *
+ */
+export const allCustomerApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/customers/all`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Customers list
+ *
+ */
+export const customersListApi = (page) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/customers/list?page=${page}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Single Customer details
+ *
+ */
+export const customerShowApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/customers/${id}/show`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Single Customer loan applications list
+ *
+ */
+export const customerLoansApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/customers/${id}/loan-applications`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Export application to europase
+ *
+ */
+export const exportToEuropaceApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/loan-applications/${id}/export-europace`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
