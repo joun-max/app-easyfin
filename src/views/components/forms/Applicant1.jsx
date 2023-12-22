@@ -669,13 +669,16 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   <Typography as="label" variant="body1" mb={1}>
                     Job title
                   </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
+                  <FormControl fullWidth>
+                  <CsSelectSM
                     name="financialData.occupation.independentActivity.jobTitle"
                     value={formik.values.financialData?.occupation?.independentActivity?.jobTitle}
-                    onChange={formik.handleChange}
-                  />
+                    onChange={formik.handleChange}>
+                    <MenuItem value="">Select</MenuItem>
+                    <MenuItem value="ALTENPFLEGER">elderly care nurse</MenuItem>
+                    <MenuItem value="AMBULANTER_KRANKENPFLEGER">home care nurse</MenuItem>
+                  </CsSelectSM>
+                  </FormControl>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="body1" mb={1}>
