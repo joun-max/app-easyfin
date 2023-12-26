@@ -5,38 +5,45 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 
-function BuildingSavingsContractForm({ closeSideBar }) {
+function buildingSavingContractsContractForm({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
   const initialState = {
-    buildingSavings: [
+    buildingSavingContracts: [
       {
-        amountSaved: '',
-        savingscontribution: ''
+        savedAmount: '',
+        contributionMonthly: ''
       }
     ]
   };
 
   const Schema = yup.object({
-    buildingSavings: yup.array().of(
+    buildingSavingContracts: yup.array().of(
       yup.object().shape({
-        amountSaved: yup.number().required('Field is required'),
-        savingscontribution: yup.number().required('Field is required')
+        savedAmount: yup.number().required('Field is required'),
+        contributionMonthly: yup.number().required('Field is required')
       })
     )
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.buildingSavings
-      ? { buildingSavings: applicantData.finance?.buildingSavings }
+    initialValues: applicantData.households?.['0']?.financialSituation?.assets
+      ?.buildingSavingContracts
+      ? applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['buildingSavingContract']: [...values.buildingSavings]
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            assets: {
+              ...household?.financialSituation?.assets,
+              buildingSavingContracts: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -45,24 +52,24 @@ function BuildingSavingsContractForm({ closeSideBar }) {
     formik.setTouched({});
     formik.setErrors({});
 
-    let index = formik.values.buildingSavings.length;
+    let index = formik.values.buildingSavingContracts.length;
 
-    formik.setFieldValue(`buildingSavings[${index}]`, {
-      amountSaved: '',
-      savingscontribution: ''
+    formik.setFieldValue(`buildingSavingContracts[${index}]`, {
+      savedAmount: '',
+      contributionMonthly: ''
     });
   };
 
   const removeinsurance = (index) => {
-    let rwv = formik.values.buildingSavings.filter((item, i) => i !== index);
+    let rwv = formik.values.buildingSavingContracts.filter((item, i) => i !== index);
 
-    formik.setFieldValue(`buildingSavings`, rwv);
+    formik.setFieldValue(`buildingSavingContracts`, rwv);
   };
 
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        {formik.values.buildingSavings.map((item, index) => {
+        {formik.values.buildingSavingContracts.map((item, index) => {
           return (
             <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
               <Grid container spacing={3}>
@@ -71,7 +78,7 @@ function BuildingSavingsContractForm({ closeSideBar }) {
                     <Typography as="label" variant="body2">
                       Saving contract {index + 1}
                     </Typography>
-                    {formik.values.buildingSavings.length > 1 && (
+                    {formik.values.buildingSavingContracts.length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
                         <Icon icon="carbon:trash-can" width={15} />
                       </IconButton>
@@ -87,16 +94,16 @@ function BuildingSavingsContractForm({ closeSideBar }) {
                     size="small"
                     type="text"
                     className="w-100 c_input"
-                    name={`buildingSavings[${index}].amountSaved`}
-                    value={formik.values.buildingSavings[index].amountSaved}
+                    name={`buildingSavingContracts[${index}].savedAmount`}
+                    value={formik.values.buildingSavingContracts[index].savedAmount}
                     onChange={formik.handleChange}
                     error={
-                      formik.touched.buildingSavings &&
-                      Boolean(formik.errors.buildingSavings?.[0]?.amountSaved)
+                      formik.touched.buildingSavingContracts &&
+                      Boolean(formik.errors.buildingSavingContracts?.[0]?.savedAmount)
                     }
                     helperText={
-                      formik.touched.buildingSavings &&
-                      formik.errors.buildingSavings?.[index]?.amountSaved
+                      formik.touched.buildingSavingContracts &&
+                      formik.errors.buildingSavingContracts?.[index]?.savedAmount
                     }
                   />
                 </Grid>
@@ -109,20 +116,20 @@ function BuildingSavingsContractForm({ closeSideBar }) {
                     size="small"
                     type="text"
                     className="w-100 c_input"
-                    name={`buildingSavings[${index}].savingscontribution`}
-                    value={formik.values.buildingSavings[index].savingscontribution}
+                    name={`buildingSavingContracts[${index}].contributionMonthly`}
+                    value={formik.values.buildingSavingContracts[index].contributionMonthly}
                     onChange={formik.handleChange}
                     error={
-                      formik.touched.buildingSavings &&
-                      Boolean(formik.errors.buildingSavings?.[0]?.savingscontribution)
+                      formik.touched.buildingSavingContracts &&
+                      Boolean(formik.errors.buildingSavingContracts?.[0]?.contributionMonthly)
                     }
                     helperText={
-                      formik.touched.buildingSavings &&
-                      formik.errors.buildingSavings?.[index]?.savingscontribution
+                      formik.touched.buildingSavingContracts &&
+                      formik.errors.buildingSavingContracts?.[index]?.contributionMonthly
                     }
                   />
                   <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.savingscontribution && formik.errors.savingscontribution}
+                    {formik.touched.contributionMonthly && formik.errors.contributionMonthly}
                   </Typography>
                 </Grid>
               </Grid>
@@ -153,4 +160,4 @@ function BuildingSavingsContractForm({ closeSideBar }) {
   );
 }
 
-export default BuildingSavingsContractForm;
+export default buildingSavingContractsContractForm;

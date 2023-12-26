@@ -12,38 +12,42 @@ function LifeInsurance({ closeSideBar, index }) {
   }, []);
 
   const initialState = {
-    lifeInsurance: [
+    lifeOrPensionInsurance: [
       {
-        redemptionValue: '',
-        bonus: ''
+        repuchaseValue: '',
+        premiumMonthly: ''
       }
     ]
   };
   const Schema = yup.object({
-    lifeInsurance: yup.array().of(
+    lifeOrPensionInsurance: yup.array().of(
       yup.object().shape({
-        redemptionValue: yup.number().required('Field is required'),
-        bonus: yup.number().typeError('Only numbers are allowed')
+        repuchaseValue: yup.number().required('Field is required'),
+        premiumMonthly: yup.number().typeError('Only numbers are allowed')
       })
     )
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.lifeInsurance
-      ? {
-          lifeInsurance: index
-            ? applicantData.finance?.lifeInsurance.find((it, i) => index === i)
-            : applicantData.finance?.lifeInsurance
-        }
+    initialValues: applicantData.households?.['0']?.financialSituation?.assets
+      ?.lifeOrPensionInsurance
+      ? applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['lifeInsurance']: [...values.lifeInsurance]
-        }
-      });
+      console.log(values);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            assets: {
+              ...household?.financialSituation?.assets,
+              lifeOrPensionInsurance: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -52,24 +56,24 @@ function LifeInsurance({ closeSideBar, index }) {
     formik.setTouched({});
     formik.setErrors({});
 
-    let index = formik.values.lifeInsurance.length;
+    let index = formik.values.lifeOrPensionInsurance.length;
 
-    formik.setFieldValue(`lifeInsurance[${index}]`, {
-      redemptionValue: '',
-      bonus: ''
+    formik.setFieldValue(`lifeOrPensionInsurance[${index}]`, {
+      repuchaseValue: '',
+      premiumMonthly: ''
     });
   };
 
   const removeinsurance = (index) => {
-    let rwv = formik.values.lifeInsurance.filter((item, i) => i !== index);
+    let rwv = formik.values.lifeOrPensionInsurance.filter((item, i) => i !== index);
 
-    formik.setFieldValue(`lifeInsurance`, rwv);
+    formik.setFieldValue(`lifeOrPensionInsurance`, rwv);
   };
 
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={3}>
-        {formik.values.lifeInsurance.map((item, index) => {
+        {formik.values.lifeOrPensionInsurance?.map((item, index) => {
           return (
             <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
               <Grid container spacing={3}>
@@ -78,7 +82,7 @@ function LifeInsurance({ closeSideBar, index }) {
                     <Typography as="p" variant="body2">
                       Insurance {index + 1}
                     </Typography>
-                    {formik.values.lifeInsurance.length > 1 && (
+                    {formik.values.lifeOrPensionInsurance.length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
                         <Icon icon="carbon:trash-can" width={15} />
                       </IconButton>
@@ -94,16 +98,16 @@ function LifeInsurance({ closeSideBar, index }) {
                     size="small"
                     type="number"
                     className="w-100 c_input"
-                    name={`lifeInsurance[${index}].redemptionValue`}
-                    value={formik.values.lifeInsurance[index].redemptionValue}
+                    name={`lifeOrPensionInsurance[${index}].repuchaseValue`}
+                    value={formik.values.lifeOrPensionInsurance[index].repuchaseValue}
                     onChange={formik.handleChange}
                     error={
-                      formik.touched.lifeInsurance &&
-                      Boolean(formik.errors.lifeInsurance?.[0]?.redemptionValue)
+                      formik.touched.lifeOrPensionInsurance &&
+                      Boolean(formik.errors.lifeOrPensionInsurance?.[0]?.repuchaseValue)
                     }
                     helperText={
-                      formik.touched.lifeInsurance &&
-                      formik.errors.lifeInsurance?.[index]?.redemptionValue
+                      formik.touched.lifeOrPensionInsurance &&
+                      formik.errors.lifeOrPensionInsurance?.[index]?.repuchaseValue
                     }
                   />
                 </Grid>
@@ -116,15 +120,16 @@ function LifeInsurance({ closeSideBar, index }) {
                     size="small"
                     type="number"
                     className="w-100 c_input"
-                    name={`lifeInsurance[${index}].bonus`}
-                    value={formik.values.lifeInsurance[index].bonus}
+                    name={`lifeOrPensionInsurance[${index}].premiumMonthly`}
+                    value={formik.values.lifeOrPensionInsurance[index].premiumMonthly}
                     onChange={formik.handleChange}
                     error={
-                      formik.touched.lifeInsurance &&
-                      Boolean(formik.errors.lifeInsurance?.[0]?.bonus)
+                      formik.touched.lifeOrPensionInsurance &&
+                      Boolean(formik.errors.lifeOrPensionInsurance?.[0]?.premiumMonthly)
                     }
                     helperText={
-                      formik.touched.lifeInsurance && formik.errors.lifeInsurance?.[index]?.bonus
+                      formik.touched.lifeOrPensionInsurance &&
+                      formik.errors.lifeOrPensionInsurance?.[index]?.premiumMonthly
                     }
                   />
                 </Grid>

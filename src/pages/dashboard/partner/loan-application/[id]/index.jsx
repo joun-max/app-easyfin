@@ -7,7 +7,11 @@ import {
   Typography,
   Grid,
   Stack,
-  CircularProgress
+  CircularProgress,
+  FormControl,
+  RadioGroup,
+  Radio,
+  FormControlLabel
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
@@ -29,7 +33,6 @@ import { getChangedValues } from '@/utils/hepler';
 
 function LoanApplication({ id }) {
   const [submitForms, setSubmitForms] = useState(false);
-
 
   const { applicantData, setApplicantData } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -128,11 +131,8 @@ function LoanApplication({ id }) {
         ...prevState,
         households: prevState.households.map((household) => ({
           ...household,
-          applicants: {
-            ...household.applicants,
-            childCapture: {
-              '@type': 'KEINE_KINDER'
-            }
+          childCapture: {
+            '@type': 'KEINE_KINDER'
           }
         }))
       }));
@@ -142,14 +142,17 @@ function LoanApplication({ id }) {
         if (!child.name) {
           setChildNumber((prevState) => ({
             ...prevState,
-            [index]: { ...childNumber[index], error: true, message: 'Field is required' }
+            [index]: {
+              ...childNumber[index],
+              error: { name: { required: true, message: 'Feild is required' } }
+            }
           }));
           setSubmitForms(false);
           return true;
         } else {
           setChildNumber((prevState) => ({
             ...prevState,
-            [index]: { ...childNumber[index], error: undefined, message: undefined }
+            [index]: { ...childNumber[index], error: {} }
           }));
           return false;
         }
@@ -161,25 +164,34 @@ function LoanApplication({ id }) {
         ...prevState,
         households: prevState.households.map((household) => ({
           ...household,
-          applicants: {
-            ...household.applicants,
-            childCapture: {
-              '@type': 'VORHANDENE_KINDER',
-              children: Object.values(childNumber)
-            }
+          childCapture: {
+            '@type': 'VORHANDENE_KINDER',
+            children: Object.values(childNumber)
           }
         }))
       }));
     }
   };
 
+  const changeExpReactEstate = (e) => {
+    let val = e.target.value;
+    setApplicantData((prevData) => ({
+      ...prevData,
+      households: prevData.households.map((household) => ({
+        ...household,
+        expRealEstateFin: val
+      }))
+    }));
+  };
+
   useEffect(() => {
     let perConf = JSON.parse(localStorage.getItem('applicationData'));
     let changesData = diff(perConf, applicantData);
-    // let changesData = getChangedValues(applicantData, perConf);
+    let changesData1 = getChangedValues(applicantData, perConf);
 
-    console.log('changesData', applicantData, changesData);
-    if (collectData && Object.keys(changesData).length > 0) {
+    console.log('changesData', applicantData, changesData1);
+    if (submitForms && collectData && Object.keys(changesData).length > 0) {
+      console.log('submitFORMS', submitForms);
       setLoading(true);
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
@@ -199,7 +211,6 @@ function LoanApplication({ id }) {
 
   return (
     <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
-      {console.log('submitForms', submitForms)}
       <Box
         sx={{
           borderBottom: 1,
@@ -291,21 +302,16 @@ function LoanApplication({ id }) {
                   </Typography>
                 </Box>
                 <Box className="bg_main">
-                  <span>
-                    <input type="radio" value="yes" name="employmentStatus" id="Experienceyes" />
-                    <label
-                      className="f15w400"
-                      style={{ marginLeft: '5px' }}
-                      htmlFor="Experienceyes">
-                      Yes
-                    </label>
-                  </span>
-                  <span style={{ marginLeft: '25px' }}>
-                    <input type="radio" value="no" name="employmentStatus" id="ExperienceNO" />
-                    <label className="f15w400" style={{ marginLeft: '5px' }} htmlFor="ExperienceNO">
-                      No
-                    </label>
-                  </span>
+                  <FormControl>
+                    <RadioGroup
+                      row
+                      aria-labelledby="demo-row-radio-buttons-group-label"
+                      value={applicantData?.households?.['0']?.expRealEstateFin}
+                      onChange={changeExpReactEstate}>
+                      <FormControlLabel value={true} control={<Radio />} label="Yes" />
+                      <FormControlLabel value={false} control={<Radio />} label="No" />
+                    </RadioGroup>
+                  </FormControl>
                 </Box>
               </Grid>
               <Grid item xs={12}>
@@ -313,11 +319,15 @@ function LoanApplication({ id }) {
                   <Typography as="h4" fontSize={'15px'}>
                     <span style={{ fontWeight: 600 }}>Assets,income,expences,liabilities:</span>
                   </Typography>
-                  <Box>{/* <FinancialGroups /> */}</Box>
+                  <Box>
+                    <FinancialGroups />
+                  </Box>
                 </Box>
               </Grid>
               <Grid item xs={12}>
-                <Box mt={2}>{/* <PropertyBlock /> */}</Box>
+                <Box mt={2}>
+                  <PropertyBlock />
+                </Box>
               </Grid>
             </Grid>
           </CustomTabPanel>

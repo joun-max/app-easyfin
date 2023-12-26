@@ -19,40 +19,64 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
-    street: '',
-    no: '',
-    zipCode: '',
-    marketValue: '',
-    livingSpace: '',
-    propertyUses: ''
+    immobilie: {
+      address: {
+        street: '',
+        houseNo: '',
+        plz: '',
+        ort: ''
+      }
+    },
+    marketValue: ''
   };
   const Schema = yup.object({
-    street: yup.string().required('Field is required'),
-    no: yup.string().required('Field is required'),
-    zipCode: yup.string().required('Field is required'),
+    immobilie: yup.object({
+      address: yup.object({
+        street: yup.string().required('Field is required'),
+        houseNo: yup.string().required('Field is required'),
+        plz: yup.string().required('Field is required'),
+        ort: yup.string().required('Field is required')
+      })
+    }),
     marketValue: yup.string().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: mode === 'edit' ? applicantData.finance?.otherProperty[editIndex] : initialState,
+    initialValues:
+      mode === 'edit'
+        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien[editIndex]
+        : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['otherProperty']: applicantData.finance.otherProperty
-            ? [...applicantData.finance.otherProperty, { ...values }]
-            : [{ ...values }]
-        }
-      });
+      setApplicantData((prevData) => ({
+        ...prevData,
+        households: prevData.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household.financialSituation,
+            existingImmobilienCapture: {
+              '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
+              existingImmobilien:
+                household?.financialSituation?.existingImmobilienCapture?.existingImmobilien
+                  .length > 0
+                  ? [
+                      ...household.financialSituation.existingImmobilienCapture.existingImmobilien,
+                      values
+                    ]
+                  : [values]
+            }
+          }
+        }))
+      }));
       closeSideBar(false);
     }
   });
 
   return (
     <form onSubmit={formik.handleSubmit}>
+      {console.log(formik.values)}
       <Grid container spacing={4}>
-        <Grid item xs={12}>
+        <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
             Street
           </Typography>
@@ -61,8 +85,8 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             size="small"
             type="text"
             // className="w-100 c_input"
-            name="street"
-            value={formik.values.street}
+            name="immobilie.address.street"
+            value={formik.values.immobilie?.address?.street}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
@@ -71,15 +95,15 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            No.
+            House no.
           </Typography>
           <TextField
             fullWidth
             size="small"
             type="text"
             // className="w-100 c_input"
-            name="no"
-            value={formik.values.no}
+            name="immobilie.address.houseNo"
+            value={formik.values.immobilie?.address?.houseNo}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
@@ -95,12 +119,29 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             size="small"
             type="text"
             // className="w-100 c_input"
-            name="zipCode"
-            value={formik.values.zipCode}
+            name="immobilie.address.plz"
+            value={formik.values.immobilie?.address?.plz}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.zipCode && formik.errors.zipCode}
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="label" variant="label1" mb={1}>
+            Location
+          </Typography>
+          <TextField
+            fullWidth
+            size="small"
+            type="text"
+            // className="w-100 c_input"
+            name="immobilie.address.ort"
+            value={formik.values.immobilie?.address?.ort}
+            onChange={formik.handleChange}
+          />
+          <Typography as="p" fontSize="13px" color="error.main">
+            {formik.touched.ort && formik.errors.ort}
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>

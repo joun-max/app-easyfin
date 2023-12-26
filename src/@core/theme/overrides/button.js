@@ -9,7 +9,8 @@ const Button = (theme) => {
           fontWeight: 500,
           lineHeight: 1.7143,
           letterSpacing: '0.43px',
-          padding: `${theme.spacing(1.75, 5)}`
+          padding: `${theme.spacing(1.75, 5)}`,
+          textTransform: 'initial'
         },
         contained: {
           boxShadow: theme.shadows[2],

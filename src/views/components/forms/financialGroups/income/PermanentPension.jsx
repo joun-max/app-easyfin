@@ -14,18 +14,26 @@ function PermanentPension({ closeSideBar }) {
     amount: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.permanentPension
-      ? applicantData.finance?.permanentPension
+    initialValues: applicantData.households?.['0']?.financialSituation?.incomes
+      ?.totalUnlimitedSupplementaryPensionsMonthly
+      ? applicantData.households?.['0']?.financialSituation?.incomes
+          ?.totalUnlimitedSupplementaryPensionsMonthly
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['permanentPension']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            incomes: {
+              ...household?.financialSituation?.incomes,
+              totalUnlimitedSupplementaryPensionsMonthly: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });

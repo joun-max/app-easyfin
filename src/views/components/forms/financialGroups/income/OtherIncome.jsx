@@ -4,30 +4,35 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function OtherAssets({ closeSideBar }) {
+function OtherIncome({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
-    amount: '',
-    secondaryStartDate: ''
+    amount: ''
   };
   const Schema = yup.object({
-    amount: yup.number().required('Field is required'),
-    secondaryStartDate: yup.number().required('Field is required')
+    amount: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.secondaryEmplyment
-      ? applicantData.finance?.secondaryEmplyment
+    initialValues: applicantData.households?.['0']?.financialSituation?.incomes
+      ?.totalOtherIncomeMonthly
+      ? applicantData.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['secondaryEmplyment']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            incomes: {
+              ...household?.financialSituation?.incomes,
+              totalOtherIncomeMonthly: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -36,19 +41,19 @@ function OtherAssets({ closeSideBar }) {
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            CurrentValue
+            Amount
           </Typography>
           <TextField
             fullWidth
             size="small"
-            type="number"
+            type="text"
             className="w-100 c_input"
-            name="currentValue"
-            value={formik.values.currentValue}
+            name="amount"
+            value={formik.values.amount}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.currentValue && formik.errors.currentValue}
+            {formik.touched.amount && formik.errors.amount}
           </Typography>
         </Grid>
 
@@ -64,4 +69,4 @@ function OtherAssets({ closeSideBar }) {
   );
 }
 
-export default OtherAssets;
+export default OtherIncome;

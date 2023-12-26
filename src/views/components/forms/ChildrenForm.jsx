@@ -17,7 +17,8 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
   const { applicantData, setApplicantData } = useAuth();
 
   return (
-    <>{console.log("item",item)}
+    <>
+      {console.log('item', item)}
       <Stack direction="row" alignItems="center" gap={2} mt={0.5} mb={'12px'}>
         <Box flexBasis={'20%'}>
           <Typography as="label" variant="body1" mb={1}>
@@ -31,6 +32,8 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             onChange={(e) => {
               setChildValue(e, i, 'name');
             }}
+            error={Boolean(item?.error?.name)}
+            helperText={Boolean(item?.error?.name) && item?.error?.name?.message}
           />
         </Box>
         <Box flexBasis={'13%'}>

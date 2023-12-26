@@ -4,30 +4,36 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function StocksForm({ closeSideBar }) {
+function SavingBalanceForm({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
-
   const initialState = {
-    marketValue: '',
-    dividends: ''
+    creditBalance: '',
+    intIncomeYearly: ''
   };
   const Schema = yup.object({
-    marketValue: yup.number().required('Field is required').typeError('Only numbers are allowed'),
-    dividends: yup.number().typeError('Only numbers are allowed')
+    creditBalance: yup.number().required('Field is required'),
+    intIncomeYearly: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.securitiesStocks
-      ? applicantData.finance?.securitiesStocks
+    initialValues: applicantData.households?.['0']?.financialSituation?.assets
+      ?.totalBankAndSavingsBalance
+      ? applicantData.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['securitiesStocks']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            assets: {
+              ...household?.financialSituation?.assets,
+              totalBankAndSavingsBalance: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -36,36 +42,36 @@ function StocksForm({ closeSideBar }) {
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Market value
+            Credit
           </Typography>
           <TextField
             fullWidth
             size="small"
-            type="number"
+            type="text"
             className="w-100 c_input"
-            name="marketValue"
-            value={formik.values.marketValue}
+            name="creditBalance"
+            value={formik.values.creditBalance}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.marketValue && formik.errors.marketValue}
+            {formik.touched.creditBalance && formik.errors.creditBalance}
           </Typography>
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Dividends
+            Interest income
           </Typography>
           <TextField
             fullWidth
             size="small"
-            type="number"
+            type="text"
             className="w-100 c_input"
-            name="dividends"
-            value={formik.values.dividends}
+            name="intIncomeYearly"
+            value={formik.values.intIncomeYearly}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.dividends && formik.errors.dividends}
+            {formik.touched.intIncomeYearly && formik.errors.intIncomeYearly}
           </Typography>
         </Grid>
         <Grid item xs={12}>
@@ -80,4 +86,4 @@ function StocksForm({ closeSideBar }) {
   );
 }
 
-export default StocksForm;
+export default SavingBalanceForm;

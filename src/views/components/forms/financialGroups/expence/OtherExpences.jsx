@@ -4,30 +4,35 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function SecondaryEmployment({ closeSideBar }) {
+function OtherExpences({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
-    amount: '',
-    secondaryStartDate: ''
+    amount: ''
   };
   const Schema = yup.object({
-    amount: yup.number().required('Field is required'),
-    secondaryStartDate: yup.number().required('Field is required')
+    amount: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.secondaryEmplyment
-      ? applicantData.finance?.secondaryEmplyment
+    initialValues: applicantData.households?.['0']?.financialSituation?.expenses
+      ?.totalOtherExpensesMonthly
+      ? applicantData.households?.['0']?.financialSituation?.expenses?.totalOtherExpensesMonthly
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['secondaryEmplyment']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            expenses: {
+              ...household?.financialSituation?.expenses,
+              totalOtherExpensesMonthly: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -41,7 +46,7 @@ function SecondaryEmployment({ closeSideBar }) {
           <TextField
             fullWidth
             size="small"
-            type="number"
+            type="text"
             className="w-100 c_input"
             name="amount"
             value={formik.values.amount}
@@ -51,23 +56,7 @@ function SecondaryEmployment({ closeSideBar }) {
             {formik.touched.amount && formik.errors.amount}
           </Typography>
         </Grid>
-        <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            Start of secondary activity
-          </Typography>
-          <TextField
-            fullWidth
-            size="small"
-            type="text"
-            className="w-100 c_input"
-            name="secondaryStartDate"
-            value={formik.values.secondaryStartDate}
-            onChange={formik.handleChange}
-          />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.secondaryStartDate && formik.errors.secondaryStartDate}
-          </Typography>
-        </Grid>
+
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
@@ -80,4 +69,4 @@ function SecondaryEmployment({ closeSideBar }) {
   );
 }
 
-export default SecondaryEmployment;
+export default OtherExpences;
