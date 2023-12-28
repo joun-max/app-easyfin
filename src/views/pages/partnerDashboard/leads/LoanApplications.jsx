@@ -23,7 +23,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { dateFormat } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
 import { exportToEuropaceApi, loanApplicationApi } from '@/services/api/private';
-import { toast } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
 
 const LoanApplications = ({ customers }) => {
   const { user } = useAuth();
@@ -215,6 +215,7 @@ const LoanApplications = ({ customers }) => {
         </Stack>
         <CreateLoan close={newApplicantForm} reload={setReload} customers={customers} />
       </Drawer>
+      <ToastContainer />
     </>
   );
 };
