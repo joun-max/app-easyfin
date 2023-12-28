@@ -4,49 +4,59 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function PrivateHealthIncurance({ closeSideBar }) {
+function VariableIncome({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
-    amount: ''
+    totalVariableIncomeMonthly: ''
   };
+
   const Schema = yup.object({
-    amount: yup.number().required('Field is required')
+    totalVariableIncomeMonthly: yup.number().required('Field is required')
   });
+
   const formik = useFormik({
-    initialValues: applicantData.finance?.privateHealthInsurance
-      ? applicantData.finance?.privateHealthInsurance
+    initialValues: applicantData.households?.['0']?.financialSituation?.incomes
+      ?.totalVariableIncomeMonthly
+      ? applicantData.households?.['0']?.financialSituation?.incomes?.totalVariableIncomeMonthly
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['privateHealthInsurance']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            incomes: {
+              ...household?.financialSituation?.incomes,
+              totalVariableIncomeMonthly: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Amount
+            Total Amount
           </Typography>
           <TextField
             fullWidth
             size="small"
             type="text"
             className="w-100 c_input"
-            name="amount"
-            value={formik.values.amount}
+            name="totalVariableIncomeMonthly"
+            value={formik.values.totalVariableIncomeMonthly}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.amount && formik.errors.amount}
+            {formik.touched.totalVariableIncomeMonthly && formik.errors.totalVariableIncomeMonthly}
           </Typography>
         </Grid>
 
@@ -62,4 +72,4 @@ function PrivateHealthIncurance({ closeSideBar }) {
   );
 }
 
-export default PrivateHealthIncurance;
+export default VariableIncome;

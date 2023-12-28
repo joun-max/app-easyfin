@@ -4,7 +4,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function OtherExpences({ closeSideBar }) {
+function PermanentPension({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
@@ -14,18 +14,26 @@ function OtherExpences({ closeSideBar }) {
     amount: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.otherExpenses
-      ? applicantData.finance?.otherExpenses
+    initialValues: applicantData.households?.['0']?.financialSituation?.incomes
+      ?.totalUnlimitedSupplementaryPensionsMonthly
+      ? applicantData.households?.['0']?.financialSituation?.incomes
+          ?.totalUnlimitedSupplementaryPensionsMonthly
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['otherExpenses']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            incomes: {
+              ...household?.financialSituation?.incomes,
+              totalUnlimitedSupplementaryPensionsMonthly: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -62,4 +70,4 @@ function OtherExpences({ closeSideBar }) {
   );
 }
 
-export default OtherExpences;
+export default PermanentPension;

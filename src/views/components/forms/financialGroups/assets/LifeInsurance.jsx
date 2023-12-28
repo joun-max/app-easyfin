@@ -1,42 +1,53 @@
-import { Box, Button, Grid, TextField, Typography, Stack, IconButton } from '@mui/material';
-import React from 'react';
+import { Box, Button, Grid, Typography, TextField, Stack, IconButton } from '@mui/material';
+import React, { useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 
-function BuildingSavingsContractForm({ closeSideBar }) {
+function LifeInsurance({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
+
   const initialState = {
-    buildingSavings: [
+    lifeOrPensionInsurance: [
       {
-        amountSaved: '',
-        savingscontribution: ''
+        repuchaseValue: '',
+        premiumMonthly: ''
       }
     ]
   };
-
   const Schema = yup.object({
-    buildingSavings: yup.array().of(
+    lifeOrPensionInsurance: yup.array().of(
       yup.object().shape({
-        amountSaved: yup.number().required('Field is required'),
-        savingscontribution: yup.number().required('Field is required')
+        repuchaseValue: yup.number().required('Field is required'),
+        premiumMonthly: yup.number().typeError('Only numbers are allowed')
       })
     )
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.buildingSavings
-      ? { buildingSavings: applicantData.finance?.buildingSavings }
+    initialValues: applicantData.households?.['0']?.financialSituation?.assets
+      ?.lifeOrPensionInsurance
+      ? {
+          lifeOrPensionInsurance:
+            applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+        }
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['buildingSavingContract']: [...values.buildingSavings]
-        }
-      });
+      console.log(values);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            assets: {
+              ...household?.financialSituation?.assets,
+              lifeOrPensionInsurance: values.lifeOrPensionInsurance
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -45,33 +56,33 @@ function BuildingSavingsContractForm({ closeSideBar }) {
     formik.setTouched({});
     formik.setErrors({});
 
-    let index = formik.values.buildingSavings.length;
+    let index = formik.values.lifeOrPensionInsurance.length;
 
-    formik.setFieldValue(`buildingSavings[${index}]`, {
-      amountSaved: '',
-      savingscontribution: ''
+    formik.setFieldValue(`lifeOrPensionInsurance[${index}]`, {
+      repuchaseValue: '',
+      premiumMonthly: ''
     });
   };
 
   const removeinsurance = (index) => {
-    let rwv = formik.values.buildingSavings.filter((item, i) => i !== index);
+    let rwv = formik.values.lifeOrPensionInsurance.filter((item, i) => i !== index);
 
-    formik.setFieldValue(`buildingSavings`, rwv);
+    formik.setFieldValue(`lifeOrPensionInsurance`, rwv);
   };
 
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        {formik.values.buildingSavings.map((item, index) => {
+        {formik.values.lifeOrPensionInsurance?.map((item, index) => {
           return (
             <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
               <Grid container spacing={3}>
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
-                    <Typography as="label" variant="body2">
-                      Saving contract {index + 1}
+                    <Typography as="p" variant="body2">
+                      Insurance {index + 1}
                     </Typography>
-                    {formik.values.buildingSavings.length > 1 && (
+                    {formik.values.lifeOrPensionInsurance.length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
                         <Icon icon="carbon:trash-can" width={15} />
                       </IconButton>
@@ -80,55 +91,53 @@ function BuildingSavingsContractForm({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Amount saved
+                    Redemption value
                   </Typography>
                   <TextField
                     fullWidth
                     size="small"
-                    type="text"
+                    type="number"
                     className="w-100 c_input"
-                    name={`buildingSavings[${index}].amountSaved`}
-                    value={formik.values.buildingSavings[index].amountSaved}
+                    name={`lifeOrPensionInsurance[${index}].repuchaseValue`}
+                    value={formik.values.lifeOrPensionInsurance[index].repuchaseValue}
                     onChange={formik.handleChange}
                     error={
-                      formik.touched.buildingSavings &&
-                      Boolean(formik.errors.buildingSavings?.[0]?.amountSaved)
+                      formik.touched.lifeOrPensionInsurance &&
+                      Boolean(formik.errors.lifeOrPensionInsurance?.[0]?.repuchaseValue)
                     }
                     helperText={
-                      formik.touched.buildingSavings &&
-                      formik.errors.buildingSavings?.[index]?.amountSaved
+                      formik.touched.lifeOrPensionInsurance &&
+                      formik.errors.lifeOrPensionInsurance?.[index]?.repuchaseValue
                     }
                   />
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Savings contribution
+                    Bonus
                   </Typography>
                   <TextField
                     fullWidth
                     size="small"
-                    type="text"
+                    type="number"
                     className="w-100 c_input"
-                    name={`buildingSavings[${index}].savingscontribution`}
-                    value={formik.values.buildingSavings[index].savingscontribution}
+                    name={`lifeOrPensionInsurance[${index}].premiumMonthly`}
+                    value={formik.values.lifeOrPensionInsurance[index].premiumMonthly}
                     onChange={formik.handleChange}
                     error={
-                      formik.touched.buildingSavings &&
-                      Boolean(formik.errors.buildingSavings?.[0]?.savingscontribution)
+                      formik.touched.lifeOrPensionInsurance &&
+                      Boolean(formik.errors.lifeOrPensionInsurance?.[0]?.premiumMonthly)
                     }
                     helperText={
-                      formik.touched.buildingSavings &&
-                      formik.errors.buildingSavings?.[index]?.savingscontribution
+                      formik.touched.lifeOrPensionInsurance &&
+                      formik.errors.lifeOrPensionInsurance?.[index]?.premiumMonthly
                     }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.savingscontribution && formik.errors.savingscontribution}
-                  </Typography>
                 </Grid>
               </Grid>
             </Grid>
           );
         })}
+
         <Grid item xs={12}>
           {!formik.values.length <= 3 && (
             <Button
@@ -153,4 +162,4 @@ function BuildingSavingsContractForm({ closeSideBar }) {
   );
 }
 
-export default BuildingSavingsContractForm;
+export default LifeInsurance;

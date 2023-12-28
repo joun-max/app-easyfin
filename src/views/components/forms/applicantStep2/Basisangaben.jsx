@@ -9,11 +9,27 @@ import {
   RadioGroup,
   Radio
 } from '@mui/material';
-import React from 'react';
+import React, { useState } from 'react';
+import { useFormik } from 'formik';
+import * as yup from 'yup';
+import { useAuth } from '@/hooks/useAuth';
 
-function Basisangaben({ formik }) {
+function Basisangaben({ type, editIndex }) {
+  const { applicantData, setApplicantData } = useAuth();
+  const formik = useFormik({
+    initialValues:
+      type === 'existingProperty'
+        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien[editIndex]
+        : {},
+    validationSchema: {},
+    onSubmit: (values) => {
+      console.log(values);
+    }
+  });
+
   return (
-    <>
+    <>{console.log(formik.values)}
       <Grid item xs={12} sm={4}>
         <Typography as="label" variant="label1" mb={1}>
           Street
@@ -22,8 +38,8 @@ function Basisangaben({ formik }) {
           fullWidth
           type="text"
           className="w_100 border_0 c_input"
-          name="street"
-          value={formik.values.street}
+          name="immobilie.address.street"
+          value={formik.values.immobilie?.address?.street}
           onChange={formik.handleChange}
         />
         <Typography as="p" fontSize="13px" color="error.main">
@@ -38,8 +54,8 @@ function Basisangaben({ formik }) {
           fullWidth
           type="text"
           className="w_100 border_0 c_input"
-          name="no"
-          value={formik.values.no}
+          name="immobilie.address.houseNo"
+          value={formik.values.immobilie?.address?.houseNo}
           onChange={formik.handleChange}
         />
         <Typography as="p" fontSize="13px" color="error.main">
@@ -54,8 +70,8 @@ function Basisangaben({ formik }) {
           fullWidth
           type="text"
           className="w_100 border_0 c_input"
-          name="zipcode"
-          value={formik.values.zipcode}
+          name="immobilie.address.plz"
+          value={formik.values.immobilie?.address?.plz}
           onChange={formik.handleChange}
         />
         <Typography as="p" fontSize="13px" color="error.main">
@@ -70,8 +86,8 @@ function Basisangaben({ formik }) {
           fullWidth
           type="text"
           className="w_100 border_0 c_input"
-          name="city"
-          value={formik.values.city}
+          name="immobilie.address.ort"
+          value={formik.values.immobilie?.address?.ort}
           onChange={formik.handleChange}
         />
         <Typography as="p" fontSize="13px" color="error.main">
@@ -79,10 +95,10 @@ function Basisangaben({ formik }) {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={6}>
-        <Typography as="label" variant="label1" mb={1}>
-          Type of property
-        </Typography>
         <FormControl fullwidth>
+          <Typography as="label" variant="label1" mb={1}>
+            Type of property
+          </Typography>
           <CsSelectSM
             name="propertyType"
             onChange={formik.handleChange}
@@ -548,7 +564,6 @@ function Basisangaben({ formik }) {
                 />
               </RadioGroup>
             </FormControl>
-            
           </Grid>
         </>
       )}

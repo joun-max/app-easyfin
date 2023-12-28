@@ -1,25 +1,25 @@
 import { Grid, Stack, Box, Typography, Drawer, IconButton } from '@mui/material';
 import React, { useState, useCallback } from 'react';
 import { Icon } from '@iconify/react';
-import SavingBalanceForm from '@/views/components/forms/financialGroups/SavingBalanceForm';
-import SecondaryEmployment from '@/views/components/forms/financialGroups/SecondaryEmployment';
-import RentExpences from '@/views/components/forms/financialGroups/RentExpences';
-import StocksForm from '@/views/components/forms/financialGroups/StocksForm';
-import BuildingSavingsContractForm from '@/views/components/forms/financialGroups/BuildingSavingsContractForm';
-import LifeInsurance from '@/views/components/forms/financialGroups/LifeInsurance';
-import SavingsPlans from '@/views/components/forms/financialGroups/SavingsPlans';
-import OtherAssets from '@/views/components/forms/financialGroups/OtherAssets';
-import PermanentPension from '@/views/components/forms/financialGroups/PermanentPension';
-import VariableIncome from '@/views/components/forms/financialGroups/VariableIncome';
-import OtherIncome from '@/views/components/forms/financialGroups/OtherIncome';
-import SpouceSupport from '@/views/components/forms/financialGroups/SpouceSupport';
-import MaintenanceObligations from '@/views/components/forms/financialGroups/MaintenanceObligations';
-import PrivateHealthIncurance from '@/views/components/forms/financialGroups/PrivateHealthIncurance';
-import OtherExpences from '@/views/components/forms/financialGroups/OtherExpences';
-import OtherInsuranceExpences from '@/views/components/forms/financialGroups/OtherInsuranceExpences';
-import InstallmentLoan from '@/views/components/forms/financialGroups/InstallmentLoan';
-import PrivateLoan from '@/views/components/forms/financialGroups/PrivateLoan';
-import OtherLiabilities from '@/views/components/forms/financialGroups/OtherLiabilities';
+import SavingBalanceForm from '@/views/components/forms/financialGroups/assets/SavingBalanceForm';
+import SavingsPlans from '@/views/components/forms/financialGroups/assets/SavingsPlans';
+import StocksForm from '@/views/components/forms/financialGroups/assets/StocksForm';
+import BuildingSavingsContractForm from '@/views/components/forms/financialGroups/assets/BuildingSavingsContractForm';
+import LifeInsurance from '@/views/components/forms/financialGroups/assets/LifeInsurance';
+import OtherAssets from '@/views/components/forms/financialGroups/assets/OtherAssets';
+import SecondaryEmployment from '@/views/components/forms/financialGroups/income/SecondaryEmployment';
+import PermanentPension from '@/views/components/forms/financialGroups/income/PermanentPension';
+import VariableIncome from '@/views/components/forms/financialGroups/income/VariableIncome';
+import OtherIncome from '@/views/components/forms/financialGroups/income/OtherIncome';
+import SpouceSupport from '@/views/components/forms/financialGroups/income/SpouceSupport';
+import RentExpences from '@/views/components/forms/financialGroups/expence/RentExpences';
+import MaintenanceObligations from '@/views/components/forms/financialGroups/expence/MaintenanceObligations';
+import PrivateHealthIncurance from '@/views/components/forms/financialGroups/expence/PrivateHealthIncurance';
+import OtherExpences from '@/views/components/forms/financialGroups/expence/OtherExpences';
+import OtherInsuranceExpences from '@/views/components/forms/financialGroups/expence/OtherInsuranceExpences';
+import InstallmentLoan from '@/views/components/forms/financialGroups/liablilities/InstallmentLoan';
+import PrivateLoan from '@/views/components/forms/financialGroups/liablilities/PrivateLoan';
+import OtherLiabilities from '@/views/components/forms/financialGroups/liablilities/OtherLiabilities';
 import { useAuth } from '@/hooks/useAuth';
 
 function FinancialGroups() {
@@ -339,10 +339,14 @@ function FinancialGroups() {
           </Box>
         </>
       </Stack>
+
+      {/* Data visiblity after save area */}
+
       <Box>
-        {/* Data visiblity after save area */}
+        {console.log(applicantData)}
         <Grid container spacing={2}>
-          {applicantData?.finance?.bankSavingBalance && (
+          {applicantData.households?.['0']?.financialSituation?.assets
+            ?.totalBankAndSavingsBalance && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -351,16 +355,26 @@ function FinancialGroups() {
 
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Credit</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance.bankSavingBalance.credit}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Credit
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalBankAndSavingsBalance?.creditBalance
+                      }
+                    </Typography>
                   </Box>
                   <Box>
-                    <label className="f15w400 label_block">Interest income</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance.bankSavingBalance.interestIncome}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Interest income
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalBankAndSavingsBalance?.intIncomeYearly
+                      }
+                    </Typography>
                   </Box>
                   <Box alignSelf="center">
                     <ActionBUtton
@@ -374,7 +388,8 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.securitiesStocks && (
+
+          {applicantData.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -383,17 +398,24 @@ function FinancialGroups() {
 
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Market value</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.securitiesStocks.marketValue}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Market value
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalPortfolioAssets?.depositValue
+                      }
+                    </Typography>
                   </Box>
-                  <Box>
-                    <label className="f15w400 label_block">Dividends</label>
-                    <label className="f15w400 label_block">
+                  {/* <Box>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Dividends
+                    </Typography>
+                    <Typography as="p" variant="label2">
                       {applicantData?.finance?.securitiesStocks.dividends}
-                    </label>
-                  </Box>
+                    </Typography>
+                  </Box> */}
                   <Box alignSelf="center">
                     <ActionBUtton
                       actions={actions}
@@ -406,41 +428,57 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.buildingSavingContract && (
-            <Grid item xs={12} sm={6}>
-              <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
-                  Life/pension insurance
-                </Typography>
 
-                <Stack direction="row" justifyContent="space-between" alignItems="start">
-                  <Box>
-                    <label className="f15w400 label_block">Amount Saved</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.buildingSavingContract.amountSaved}
-                    </label>
+          {applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
+             && (
+            <Grid item xs={12} sm={6}>
+              {applicantData.households?.[
+                '0'
+              ]?.financialSituation?.assets?.buildingSavingContracts.map((item, index) => {
+                return (
+                  <Box className="finance_grid_bg" key={index}>
+                    <Typography as="p" mb={2}>
+                      Building saving contract
+                    </Typography>
+
+                    <Stack direction="row" justifyContent="space-between" alignItems="start">
+                      <Box>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Amount Saved
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item.savedAmount}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Savings contribution
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item.contributionMonthly}
+                        </Typography>
+                      </Box>
+                      <Box alignSelf="center">
+                        <ActionBUtton
+                          actions={actions}
+                          keyId="buildingSavingContract"
+                          showComponent={showComponent}
+                          removeFinanceData={removeFinanceData}
+                        />
+                      </Box>
+                    </Stack>
                   </Box>
-                  <Box>
-                    <label className="f15w400 label_block">Savings contribution</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.buildingSavingContract.savingscontribution}
-                    </label>
-                  </Box>
-                  <Box alignSelf="center">
-                    <ActionBUtton
-                      actions={actions}
-                      keyId="buildingSavingContract"
-                      showComponent={showComponent}
-                      removeFinanceData={removeFinanceData}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
+                );
+              })}
             </Grid>
           )}
-          {applicantData?.finance?.lifeInsurance && (
+
+          {applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+            && (
             <Grid item xs={12} sm={6}>
-              {applicantData?.finance?.lifeInsurance?.map((insurance, index) => {
+              {applicantData.households?.[
+                '0'
+              ]?.financialSituation?.assets?.lifeOrPensionInsurance?.map((insurance, index) => {
                 return (
                   <Box className="finance_grid_bg" key={index}>
                     <Typography as="p" mb={2}>
@@ -448,16 +486,20 @@ function FinancialGroups() {
                     </Typography>
                     <Stack direction="row" justifyContent="space-between" alignItems="start">
                       <Box>
-                        <label className="f15w400 label_block">Redemption value</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.lifeInsurance[index].redemptionValue}
-                        </label>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Redemption value
+                        </Typography>
+                        <Typography as="p" variant="label2" mb={1}>
+                          {insurance.repuchaseValue}
+                        </Typography>
                       </Box>
                       <Box>
-                        <label className="f15w400 label_block">Bonus</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.lifeInsurance[index].bonus}
-                        </label>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Bonus
+                        </Typography>
+                        <Typography as="p" variant="label2" mb={1}>
+                          {insurance.premiumMonthly}
+                        </Typography>
                       </Box>
                       <Box alignSelf="center">
                         <ActionBUtton
@@ -474,7 +516,8 @@ function FinancialGroups() {
               })}
             </Grid>
           )}
-          {applicantData?.finance?.savingsPlans && (
+
+          {applicantData.households?.['0']?.financialSituation?.assets?.totalSavingsPlans && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -482,16 +525,26 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Current value</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.savingsPlans.currentValue}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Current value
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalSavingsPlans?.currentValue
+                      }
+                    </Typography>
                   </Box>
                   <Box>
-                    <label className="f15w400 label_block">Contribution</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.savingsPlans.contribution}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Contribution
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalSavingsPlans?.amountMonthly
+                      }
+                    </Typography>
                   </Box>
                   <Box alignSelf="center">
                     <ActionBUtton
@@ -505,7 +558,8 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.otherAssets && (
+
+          {applicantData.households?.['0']?.financialSituation?.assets?.totalOtherAssets && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -513,10 +567,15 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount Saved</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.otherAssets.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Current value
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalOtherAssets.currentValue
+                      }
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -531,38 +590,52 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.secondaryEmplyment && (
+
+          {applicantData.households?.['0']?.financialSituation?.assets?.incomeFromSidelineActivities
+             && (
             <Grid item xs={12} sm={6}>
-              <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
-                  Income from secondary employment
-                </Typography>
-                <Stack direction="row" justifyContent="space-between" alignItems="start">
-                  <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.secondaryEmplyment.amount}
-                    </label>
+              {applicantData.households?.[
+                '0'
+              ]?.financialSituation?.incomes?.incomeFromSidelineActivities.map((item, index) => {
+                return (
+                  <Box className="finance_grid_bg" key={index}>
+                    <Typography as="p" mb={2}>
+                      Income from secondary employment
+                    </Typography>
+                    <Stack direction="row" justifyContent="space-between" alignItems="start">
+                      <Box>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Amount
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item.amountMonthly}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Start of secondary activity
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item.startOfActivity}
+                        </Typography>
+                      </Box>
+                      <Box alignSelf="center">
+                        <ActionBUtton
+                          actions={actions}
+                          keyId="secondaryEmplyment"
+                          showComponent={showComponent}
+                          removeFinanceData={removeFinanceData}
+                        />
+                      </Box>
+                    </Stack>
                   </Box>
-                  <Box>
-                    <label className="f15w400 label_block">Start of secondary activity</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.secondaryEmplyment.secondaryStartDate}
-                    </label>
-                  </Box>
-                  <Box alignSelf="center">
-                    <ActionBUtton
-                      actions={actions}
-                      keyId="secondaryEmplyment"
-                      showComponent={showComponent}
-                      removeFinanceData={removeFinanceData}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
+                );
+              })}
             </Grid>
           )}
-          {applicantData?.finance?.permanentPension && (
+
+          {applicantData.households?.['0']?.financialSituation?.incomes
+            ?.totalUnlimitedSupplementaryPensionsMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -570,17 +643,17 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.secondaryEmplyment.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.incomes
+                          ?.totalUnlimitedSupplementaryPensionsMonthly?.amount
+                      }
+                    </Typography>
                   </Box>
-                  <Box>
-                    <label className="f15w400 label_block">Start of secondary activity</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.secondaryEmplyment.secondaryStartDate}
-                    </label>
-                  </Box>
+
                   <Box alignSelf="center">
                     <ActionBUtton
                       actions={actions}
@@ -593,7 +666,8 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.spousalSupport && (
+
+          {applicantData.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -601,10 +675,15 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.variableIncome.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.incomes
+                          ?.totalSpousalSupport
+                      }
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -619,7 +698,9 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.variableIncome && (
+
+          {applicantData.households?.['0']?.financialSituation?.incomes
+            ?.totalVariableIncomeMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -627,10 +708,15 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.variableIncome.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.incomes
+                          ?.totalVariableIncomeMonthly
+                      }
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -645,7 +731,9 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.otherRevenue && (
+
+          {applicantData.households?.['0']?.financialSituation?.incomes
+            ?.totalOtherIncomeMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -653,10 +741,15 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.otherRevenue.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.incomes
+                          ?.totalOtherIncomeMonthly?.amount
+                      }
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -671,7 +764,8 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.rentExpenses && (
+
+          {applicantData.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -679,16 +773,26 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.rentExpenses.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.expenses
+                          ?.totalRentalExpenses?.amountMonthly
+                      }
+                    </Typography>
                   </Box>
                   <Box>
-                    <label className="f15w400 label_block">Eliminated with financing</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.rentExpenses.eliminatedWithFinance}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Eliminated with financing
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {applicantData.households?.['0']?.financialSituation?.expenses
+                        ?.totalRentalExpenses?.withFinancing
+                        ? 'Yes'
+                        : 'No'}
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -703,33 +807,45 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.maintenanceObligations && (
-            <Grid item xs={12} sm={6}>
-              <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
-                  Maintenance obligations
-                </Typography>
-                <Stack direction="row" justifyContent="space-between" alignItems="start">
-                  <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.maintenanceObligations.amount}
-                    </label>
-                  </Box>
 
-                  <Box alignSelf="center">
-                    <ActionBUtton
-                      actions={actions}
-                      keyId="maintenanceObligations"
-                      showComponent={showComponent}
-                      removeFinanceData={removeFinanceData}
-                    />
+          {applicantData.households?.['0']?.financialSituation?.expenses
+            ?.maintenanceObligationsMonthly && (
+            <Grid item xs={12} sm={6}>
+              {applicantData.households?.[
+                '0'
+              ]?.financialSituation?.expenses?.maintenanceObligationsMonthly.map((item, index) => {
+                return (
+                  <Box className="finance_grid_bg" key={index}>
+                    <Typography as="p" mb={2}>
+                      Maintenance obligations
+                    </Typography>
+                    <Stack direction="row" justifyContent="space-between" alignItems="start">
+                      <Box>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Amount
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item.amount}
+                        </Typography>
+                      </Box>
+
+                      <Box alignSelf="center">
+                        <ActionBUtton
+                          actions={actions}
+                          keyId="maintenanceObligations"
+                          showComponent={showComponent}
+                          removeFinanceData={removeFinanceData}
+                        />
+                      </Box>
+                    </Stack>
                   </Box>
-                </Stack>
-              </Box>
+                );
+              })}
             </Grid>
           )}
-          {applicantData?.finance?.privateHealthInsurance && (
+
+          {applicantData.households?.['0']?.financialSituation?.expenses
+            ?.totalPrivateHealthInsurancesMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -737,10 +853,15 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.privateHealthInsurance.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.expenses
+                          ?.totalPrivateHealthInsurancesMonthly
+                      }
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -755,7 +876,9 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.otherExpenses && (
+
+          {applicantData.households?.['0']?.financialSituation?.expenses
+            ?.totalOtherExpensesMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -763,10 +886,15 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.otherExpenses.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.expenses
+                          ?.totalOtherExpensesMonthly?.amount
+                      }
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -781,7 +909,9 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.otherInsuranceExpenses && (
+
+          {applicantData.households?.['0']?.financialSituation?.expenses
+            ?.totalOtherInsuranceExpensesMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -789,10 +919,15 @@ function FinancialGroups() {
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <label className="f15w400 label_block">Amount</label>
-                    <label className="f15w400 label_block">
-                      {applicantData?.finance?.otherInsuranceExpenses.amount}
-                    </label>
+                    <Typography as="p" variant="label1" mb={1}>
+                      Amount
+                    </Typography>
+                    <Typography as="p" variant="label2">
+                      {
+                        applicantData.households?.['0']?.financialSituation?.expenses
+                          ?.totalOtherInsuranceExpensesMonthly?.amount
+                      }
+                    </Typography>
                   </Box>
 
                   <Box alignSelf="center">
@@ -807,103 +942,134 @@ function FinancialGroups() {
               </Box>
             </Grid>
           )}
-          {applicantData?.finance?.installmentLoad && (
-            <Grid item xs={12} sm={6}>
-              <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
-                  Insatallment loan/leasing
-                </Typography>
-                <Stack direction="row" justifyContent="space-between" alignItems="start">
-                  <Box flex={1}>
-                    <Grid container spacing={1}>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Rate</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.installmentLoad.Rate}
-                        </label>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Creditor</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.installmentLoad.Creditor}
-                        </label>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Current remaining debt</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.installmentLoad.currentRemainingDebt}
-                        </label>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">End of term</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.installmentLoad.endOfTerm}
-                        </label>
-                      </Grid>
-                    </Grid>
-                  </Box>
 
-                  <Box alignSelf="center">
-                    <ActionBUtton
-                      actions={actions}
-                      keyId="installmentLoad"
-                      showComponent={showComponent}
-                      removeFinanceData={removeFinanceData}
-                    />
+          {applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans
+             && (
+            <Grid item xs={12} sm={6}>
+              {applicantData.households?.[
+                '0'
+              ]?.financialSituation?.liabilities?.installmentLoans.map((item, index) => {
+                return (
+                  <Box className="finance_grid_bg" key={index}>
+                    <Typography as="p" mb={2}>
+                      Insatallment loan/leasing
+                    </Typography>
+                    <Stack direction="row" justifyContent="space-between" alignItems="start">
+                      <Box flex={1}>
+                        <Grid container spacing={1}>
+                          <Grid item xs={12} sm={6}>
+                            <Typography as="p" variant="label1" mb={1}>
+                              Rate
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {item.rateMonthly}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <Typography as="p" variant="label1" mb={1}>
+                              Creditor
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {item.creditor}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <Typography as="p" variant="label1" mb={1}>
+                              Current remaining debt
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {item.residualDebt}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <Typography as="p" variant="label1" mb={1}>
+                              End of term
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {item.endOfTerm}
+                            </Typography>
+                          </Grid>
+                        </Grid>
+                      </Box>
+
+                      <Box alignSelf="center">
+                        <ActionBUtton
+                          actions={actions}
+                          keyId="installmentLoad"
+                          showComponent={showComponent}
+                          removeFinanceData={removeFinanceData}
+                        />
+                      </Box>
+                    </Stack>
                   </Box>
-                </Stack>
-              </Box>
+                );
+              })}
             </Grid>
           )}
-          {applicantData?.finance?.privateLoan && (
+          {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan && (
             <Grid item xs={12} sm={6}>
-              <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
-                  Private loan
-                </Typography>
-                <Stack direction="row" justifyContent="space-between" alignItems="start">
-                  <Box flex={1}>
-                    <Grid container spacing={1}>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Rate</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.privateLoan.rate}
-                        </label>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Creditor</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.privateLoan.creditor}
-                        </label>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Current remaining debt</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.privateLoan.currentRemainingDebt}
-                        </label>
-                      </Grid>
-                      <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">End of term</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.privateLoan.endOfTerm}
-                        </label>
-                      </Grid>
-                    </Grid>
-                  </Box>
+              {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.map(
+                (item, index) => {
+                  return (
+                    <Box className="finance_grid_bg" key={index}>
+                      <Typography as="p" mb={2}>
+                        Private loan
+                      </Typography>
+                      <Stack direction="row" justifyContent="space-between" alignItems="start">
+                        <Box flex={1}>
+                          <Grid container spacing={1}>
+                            <Grid item xs={12} sm={6}>
+                              <Typography as="p" variant="label1" mb={1}>
+                                Rate
+                              </Typography>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {item.rateMonthly}
+                              </Typography>
+                            </Grid>
+                            <Grid item xs={12} sm={6}>
+                              <Typography as="p" variant="label1" mb={1}>
+                                Creditor
+                              </Typography>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {item.creditor}
+                              </Typography>
+                            </Grid>
+                            <Grid item xs={12} sm={6}>
+                              <Typography as="p" variant="label1" mb={1}>
+                                Current remaining debt
+                              </Typography>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {item.residualDebt}
+                              </Typography>
+                            </Grid>
+                            <Grid item xs={12} sm={6}>
+                              <Typography as="p" variant="label1" mb={1}>
+                                End of term
+                              </Typography>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {item.endOfTerm}
+                              </Typography>
+                            </Grid>
+                          </Grid>
+                        </Box>
 
-                  <Box alignSelf="center">
-                    <ActionBUtton
-                      actions={actions}
-                      keyId="privateLoan"
-                      showComponent={showComponent}
-                      removeFinanceData={removeFinanceData}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
+                        <Box alignSelf="center">
+                          <ActionBUtton
+                            actions={actions}
+                            keyId="privateLoan"
+                            showComponent={showComponent}
+                            removeFinanceData={removeFinanceData}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                }
+              )}
             </Grid>
           )}
-          {applicantData?.finance?.otherLiablities && (
+
+          {applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiablities && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
@@ -913,28 +1079,48 @@ function FinancialGroups() {
                   <Box flex={1}>
                     <Grid container spacing={1}>
                       <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Rate</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.otherLiablities.Rate}
-                        </label>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Rate
+                        </Typography>
+                        <Typography as="p" variant="label2" mb={1}>
+                          {
+                            applicantData.households?.['0']?.financialSituation?.liabilities
+                              ?.otherLiablities?.rateMonthly
+                          }
+                        </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Creditor</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.otherLiablities.Creditor}
-                        </label>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Creditor
+                        </Typography>
+                        <Typography as="p" variant="label2" mb={1}>
+                          {
+                            applicantData.households?.['0']?.financialSituation?.liabilities
+                              ?.otherLiablities?.creditor
+                          }
+                        </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">Current remaining debt</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.otherLiablities.currentRemainingDebt}
-                        </label>
+                        <Typography as="p" variant="label1" mb={1}>
+                          Current remaining debt
+                        </Typography>
+                        <Typography as="p" variant="label2" mb={1}>
+                          {
+                            applicantData.households?.['0']?.financialSituation?.liabilities
+                              ?.otherLiablities?.residualDebt
+                          }
+                        </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <label className="f15w400 label_block">End of term</label>
-                        <label className="f15w400 label_block">
-                          {applicantData?.finance?.otherLiablities.endOfTerm}
-                        </label>
+                        <Typography as="p" variant="label1" mb={1}>
+                          End of term
+                        </Typography>
+                        <Typography as="p" variant="label2" mb={1}>
+                          {
+                            applicantData.households?.['0']?.financialSituation?.liabilities
+                              ?.otherLiablities?.endOfTerm
+                          }
+                        </Typography>
                       </Grid>
                     </Grid>
                   </Box>
@@ -974,9 +1160,9 @@ function FinancialGroups() {
             </IconButton>
           </Box>
         </Stack>
+
         {/* Components */}
         <Box className="saving_assets">
-          {console.log('INDEX', 4, editIndex)}
           {activeComponent && getComponent(activeComponent, editIndex)}
         </Box>
       </Drawer>
@@ -993,7 +1179,7 @@ function ActionBUtton({ keyId, showComponent, removeFinanceData, actions, index 
         <Icon icon="carbon:edit" />
       </IconButton>
       <IconButton onClick={() => removeFinanceData(keyId, index)}>
-        <Icon icon="carbon:trash-can" />
+        {/* <Icon icon="carbon:trash-can" /> */}
       </IconButton>
     </>
   );

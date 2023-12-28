@@ -4,28 +4,37 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function VariableIncome({ closeSideBar }) {
+function SpouceSupport({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
-    amount: ''
+    totalSpousalSupport: ''
   };
   const Schema = yup.object({
-    amount: yup.number().required('Field is required')
+    totalSpousalSupport: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.variableIncome
-      ? applicantData.finance?.variableIncome
+    initialValues: applicantData.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport
+      ? {
+          totalSpousalSupport:
+            applicantData.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport
+        }
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['variableIncome']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            incomes: {
+              ...household?.financialSituation?.incomes,
+              totalSpousalSupport: values.totalSpousalSupport
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -41,12 +50,12 @@ function VariableIncome({ closeSideBar }) {
             size="small"
             type="text"
             className="w-100 c_input"
-            name="amount"
-            value={formik.values.amount}
+            name="totalSpousalSupport"
+            value={formik.values.totalSpousalSupport}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.amount && formik.errors.amount}
+            {formik.touched.totalSpousalSupport && formik.errors.totalSpousalSupport}
           </Typography>
         </Grid>
 
@@ -62,4 +71,4 @@ function VariableIncome({ closeSideBar }) {
   );
 }
 
-export default VariableIncome;
+export default SpouceSupport;

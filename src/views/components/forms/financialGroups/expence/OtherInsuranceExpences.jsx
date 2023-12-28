@@ -4,7 +4,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function MaintenanceObligations({ closeSideBar }) {
+function OtherInsuranceExpences({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
@@ -14,18 +14,26 @@ function MaintenanceObligations({ closeSideBar }) {
     amount: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.maintenanceObligations
-      ? applicantData.finance?.maintenanceObligations
+    initialValues: applicantData.households?.['0']?.financialSituation?.expenses
+      ?.totalOtherInsuranceExpensesMonthly
+      ? applicantData.households?.['0']?.financialSituation?.expenses
+          ?.totalOtherInsuranceExpensesMonthly
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['maintenanceObligations']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            expenses: {
+              ...household?.financialSituation?.expenses,
+              totalOtherInsuranceExpensesMonthly: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -62,4 +70,4 @@ function MaintenanceObligations({ closeSideBar }) {
   );
 }
 
-export default MaintenanceObligations;
+export default OtherInsuranceExpences;

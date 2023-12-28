@@ -1,0 +1,137 @@
+import { Box, Button, Grid, Typography, TextField, Stack, IconButton } from '@mui/material';
+import React from 'react';
+import { useFormik } from 'formik';
+import * as yup from 'yup';
+import { useAuth } from '@/hooks/useAuth';
+import { Icon } from '@iconify/react';
+
+function MaintenanceObligations({ closeSideBar }) {
+  const { applicantData, setApplicantData } = useAuth();
+
+  const initialState = {
+    maintenanceObligationsMonthly: [
+      {
+        amount: ''
+      }
+    ]
+  };
+  const Schema = yup.object({
+    maintenanceObligationsMonthly: yup.array().of(
+      yup.object().shape({
+        amount: yup.number().required('Field is required')
+      })
+    )
+  });
+  const formik = useFormik({
+    initialValues: applicantData.households?.['0']?.financialSituation?.expenses
+      ?.maintenanceObligationsMonthly
+      ? {
+          maintenanceObligationsMonthly:
+            applicantData.households?.['0']?.financialSituation?.expenses
+              ?.maintenanceObligationsMonthly
+        }
+      : initialState,
+    validationSchema: Schema,
+    onSubmit: (values) => {
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            expenses: {
+              ...household?.financialSituation?.expenses,
+              maintenanceObligationsMonthly: values.maintenanceObligationsMonthly
+            }
+          }
+        }))
+      }));
+      closeSideBar();
+    }
+  });
+
+  const addAnother = () => {
+    formik.setTouched({});
+    formik.setErrors({});
+
+    let index = formik.values.maintenanceObligationsMonthly.length;
+
+    formik.setFieldValue(`maintenanceObligationsMonthly[${index}]`, {
+      amount: ''
+    });
+  };
+
+  const removeinsurance = (index) => {
+    let rwv = formik.values.maintenanceObligationsMonthly.filter((item, i) => i !== index);
+
+    formik.setFieldValue(`maintenanceObligationsMonthly`, rwv);
+  };
+
+  return (
+    <form onSubmit={formik.handleSubmit}>
+      {console.log(
+        applicantData.households?.['0']?.financialSituation?.expenses?.maintenanceObligationsMonthly
+      )}
+      <Grid container spacing={4}>
+        {formik.values.maintenanceObligationsMonthly?.map((item, index) => {
+          return (
+            <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
+              <Grid container spacing={3}>
+                <Grid item xs={12}>
+                  <Stack direction="row" justifyContent="space-between">
+                    <Typography as="p" variant="body2">
+                      Maintenance obligations {index + 1}
+                    </Typography>
+                    {formik.values.maintenanceObligationsMonthly.length > 1 && (
+                      <IconButton onClick={() => removeinsurance(index)}>
+                        <Icon icon="carbon:trash-can" width={15} />
+                      </IconButton>
+                    )}
+                  </Stack>
+                </Grid>
+                <Grid item xs={12}>
+                  <Typography as="label" variant="label1" mb={1}>
+                    Amount
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    type="text"
+                    className="w-100 c_input"
+                    name={`maintenanceObligationsMonthly[${index}].amount`}
+                    value={formik.values.maintenanceObligationsMonthly[index].amount}
+                    onChange={formik.handleChange}
+                  />
+                  <Typography as="p" fontSize="13px" color="error.main">
+                    {formik.touched.amount && formik.errors.amount}
+                  </Typography>
+                </Grid>
+              </Grid>
+            </Grid>
+          );
+        })}
+        <Grid item xs={12}>
+          {!formik.values.length <= 3 && (
+            <Button
+              size="small"
+              variant="text"
+              sx={{ textTransform: 'initial' }}
+              onClick={addAnother}>
+              <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
+              Add another Maintenance
+            </Button>
+          )}
+        </Grid>
+        <Grid item xs={12}>
+          <Box textAlign="right" mt={4}>
+            <Button variant="contained" type="submit">
+              Save
+            </Button>
+          </Box>
+        </Grid>
+      </Grid>
+    </form>
+  );
+}
+
+export default MaintenanceObligations;

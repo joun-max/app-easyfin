@@ -2,27 +2,14 @@ import React from 'react';
 import { useFormik, FieldArray } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
-import { Grid, Stack, Typography, Box, Divider } from '@mui/material';
+import { Grid, Stack, Typography, Box, Divider, Button } from '@mui/material';
 import Basisangaben from '@/views/components/forms/applicantStep2/Basisangaben';
 import Nutzung from '@/views/components/forms/applicantStep2/Nutzung';
 import Additional from '@/views/components/forms/applicantStep2/Additional';
 
-function AdditionalPropertyDetails() {
-  const initialState = {};
-  // const Schema = yup.object({
-  //   amountSaved: yup.number().required("Field is required"),
-  //   savingscontribution: yup.number().required("Field is required"),
-
-  // })
-  const formik = useFormik({
-    initialValues: initialState,
-    //   validationSchema: Schema,
-    onSubmit: (values) => {
-      console.log('values', values);
-    }
-  });
+function AdditionalPropertyDetails({ editIndex }) {
   return (
-    <form>
+    <>
       <Stack direction="row" gap={4}>
         <Box flexBasis={'50%'}>
           <Typography as="p" variant="body1" mb={3}>
@@ -34,7 +21,7 @@ function AdditionalPropertyDetails() {
             marginLeft={0}
             width="100%"
             className="bg_main applicant_form">
-            <Basisangaben formik={formik} />
+            <Basisangaben type="existingProperty" editIndex={editIndex} />
           </Grid>
         </Box>
         <Box flexBasis={'50%'}>
@@ -47,7 +34,7 @@ function AdditionalPropertyDetails() {
             marginLeft={0}
             width="100%"
             className="bg_main applicant_form">
-            <Nutzung formik={formik} />
+            {/* <Nutzung type="existingProperty" editIndex={editIndex} /> */}
           </Grid>
 
           <Typography as="p" variant="body1" mt={3} mb={3}>
@@ -59,11 +46,20 @@ function AdditionalPropertyDetails() {
             marginLeft={0}
             width="100%"
             className="bg_main applicant_form">
-            <Additional formik={formik} />
+            {/* <Additional type="existingProperty" editIndex={editIndex} /> */}
           </Grid>
         </Box>
       </Stack>
-    </form>
+      <Stack
+        direction="row"
+        justifyContent="end"
+        gap={5}
+        mt={5}
+        sx={{ position: 'sticky', bottom: 0, padding: '1rem 0' }}>
+        <Button variant="outlined">Cancel</Button>
+        <Button variant="contained">Save</Button>
+      </Stack>
+    </>
   );
 }
 

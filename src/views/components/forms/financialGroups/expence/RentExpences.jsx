@@ -17,26 +17,33 @@ function RentExpences({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
-    amount: '',
-    eliminatedWithFinance: false
+    amountMonthly: '',
+    withFinancing: false
   };
   const Schema = yup.object({
-    amount: yup.number().required('Field is required'),
-    eliminatedWithFinance: yup.boolean()
+    amountMonthly: yup.number().required('Field is required'),
+    withFinancing: yup.boolean()
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.rentExpenses
-      ? applicantData.finance?.rentExpenses
+    initialValues: applicantData.households?.['0']?.financialSituation?.expenses
+      ?.totalRentalExpenses
+      ? applicantData.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['rentExpenses']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            expenses: {
+              ...household?.financialSituation?.expenses,
+              totalRentalExpenses: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -52,26 +59,22 @@ function RentExpences({ closeSideBar }) {
             size="small"
             type="text"
             className="w-100 c_input"
-            name="amount"
-            value={formik.values.amount}
+            name="amountMonthly"
+            value={formik.values.amountMonthly}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.amount && formik.errors.amount}
+            {formik.touched.amountMonthly && formik.errors.amountMonthly}
           </Typography>
         </Grid>
         <Grid item xs={12}>
           <FormGroup>
-            {console.log(
-              'formik.values.eliminatedWithFinance',
-              formik.values.eliminatedWithFinance
-            )}
             <FormControlLabel
               control={
                 <Checkbox
-                  name="eliminatedWithFinance"
+                  name="withFinancing"
                   onChange={formik.handleChange}
-                  checked={formik.values.eliminatedWithFinance ? true : false}
+                  checked={formik.values.withFinancing ? true : false}
                 />
               }
               label="Eliminated with financing"
@@ -79,7 +82,7 @@ function RentExpences({ closeSideBar }) {
           </FormGroup>
 
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.eliminatedWithFinance && formik.errors.eliminatedWithFinance}
+            {formik.touched.withFinancing && formik.errors.withFinancing}
           </Typography>
         </Grid>
         <Grid item xs={12}>

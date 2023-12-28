@@ -4,40 +4,46 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function InstallmentLoan({ closeSideBar }) {
+function OtherLiabilities({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
-    rate: '',
+    rateMonthly: '',
     creditor: '',
-    currentRemainingDebt: '',
+    residualDebt: '',
     endOfTerm: ''
   };
   const Schema = yup.object({
-    rate: yup.number().required('Field is required'),
-    creditor: yup.string(),
-    currentRemainingDebt: yup.number().typeError('Only numbers are allowed'),
+    rateMonthly: yup.number().required('Field is required'),
+    creditor: yup.string().required('Field is required'),
+    residualDebt: yup.number().required('Field is required'),
     endOfTerm: yup.string()
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.installmentLoad
-      ? applicantData.finance?.installmentLoad
+    initialValues: applicantData.finance?.otherLiablities
+      ? applicantData.finance?.otherLiablities
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['installmentLoad']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            liabilities: {
+              ...household?.financialSituation?.liabilities,
+              otherLiablities: values
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
   return (
     <form onSubmit={formik.handleSubmit}>
-      <Grid container spacing={4}>
+      <Grid container spacing={3}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
             Rate
@@ -47,12 +53,12 @@ function InstallmentLoan({ closeSideBar }) {
             size="small"
             type="text"
             className="w-100 c_input"
-            name="rate"
-            value={formik.values.rate}
+            name="rateMonthly"
+            value={formik.values.rateMonthly}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.rate && formik.errors.rate}
+            {formik.touched.rateMonthly && formik.errors.rateMonthly}
           </Typography>
         </Grid>
         <Grid item xs={12}>
@@ -81,12 +87,12 @@ function InstallmentLoan({ closeSideBar }) {
             size="small"
             type="text"
             className="w-100 c_input"
-            name="currentRemainingDebt"
-            value={formik.values.currentRemainingDebt}
+            name="residualDebt"
+            value={formik.values.residualDebt}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.currentRemainingDebt && formik.errors.currentRemainingDebt}
+            {formik.touched.residualDebt && formik.errors.residualDebt}
           </Typography>
         </Grid>
         <Grid item xs={12}>
@@ -118,4 +124,4 @@ function InstallmentLoan({ closeSideBar }) {
   );
 }
 
-export default InstallmentLoan;
+export default OtherLiabilities;

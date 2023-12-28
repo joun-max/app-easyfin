@@ -22,7 +22,8 @@ function ChildrenBlock({
       childBenefit: false,
       ismaintenance: false,
       maintenance: '',
-      referenceId: false
+      referenceId: false,
+      error: {}
     };
     addChildren(childDataObj, Object.keys(child).length);
   };

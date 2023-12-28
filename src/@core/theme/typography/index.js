@@ -63,13 +63,13 @@ const Typography = (theme) => {
     label1: {
       color: theme.palette.text.primary,
       fontSize: '15px',
-      fontWeight: 400,
+      fontWeight: 600,
       lineHeight: '16px !important'
     },
     label2: {
       color: theme.palette.text.primary,
       fontSize: '15px',
-      fontWeight: 500,
+      fontWeight: 400,
       lineHeight: '16px !important'
     },
     button: {

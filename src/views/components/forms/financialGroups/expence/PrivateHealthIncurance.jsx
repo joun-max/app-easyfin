@@ -4,7 +4,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 
-function PermanentPension({ closeSideBar }) {
+function PrivateHealthIncurance({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
@@ -14,18 +14,26 @@ function PermanentPension({ closeSideBar }) {
     amount: yup.number().required('Field is required')
   });
   const formik = useFormik({
-    initialValues: applicantData.finance?.permanentPension
-      ? applicantData.finance?.permanentPension
+    initialValues: applicantData.households?.['0']?.financialSituation?.expenses
+      ?.totalPrivateHealthInsurancesMonthly
+      ? applicantData.households?.['0']?.financialSituation?.expenses
+          ?.totalPrivateHealthInsurancesMonthly
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData({
-        ...applicantData,
-        finance: {
-          ...applicantData.finance,
-          ['permanentPension']: { ...values }
-        }
-      });
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            expenses: {
+              ...household?.financialSituation?.expenses,
+              totalPrivateHealthInsurancesMonthly: values.amount
+            }
+          }
+        }))
+      }));
       closeSideBar();
     }
   });
@@ -62,4 +70,4 @@ function PermanentPension({ closeSideBar }) {
   );
 }
 
-export default PermanentPension;
+export default PrivateHealthIncurance;
