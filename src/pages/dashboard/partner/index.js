@@ -1,7 +1,7 @@
-const Dashboard = () => {
-    return(
-        <h1>Dashboard</h1>
-    )
-}
+import KanbanBoard from '@/views/pages/kanban/KanbanBoard';
 
-export default Dashboard
+const Dashboard = () => {
+  return <KanbanBoard />;
+};
+
+export default Dashboard;
