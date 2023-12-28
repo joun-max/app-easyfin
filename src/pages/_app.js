@@ -116,7 +116,11 @@ const App = (props) => {
     ((page) => {
       if (path.includes('/dashboard') || path.includes('/settings')) {
         return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
-      } else if (path.includes('/') || path.includes('/login')) {
+      } else if (
+        path.includes('/') ||
+        path.includes('/login') ||
+        path.includes('/forgot-password')
+      ) {
         return <>{page}</>;
       } else {
         return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
