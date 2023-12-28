@@ -24,6 +24,7 @@ import Translations from '@/layouts/components/Translations';
 import { CreateLoanApplicationApi, InviteCustomerApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
+import LocalServices from '@/services/LocalServices';
 
 function LeadForm({ close, reload }) {
   const { user } = useAuth();
@@ -32,7 +33,6 @@ function LeadForm({ close, reload }) {
     validationSchema: BasicInfoSchema,
     onSubmit: (values) => {
       sendInvite(values);
-      
     }
   });
 
@@ -46,7 +46,7 @@ function LeadForm({ close, reload }) {
       employmentStatus: values.employmentStatus,
       monthlyIncome: values.monthlyIncome,
       nationality: 'DE',
-      residencyStatus: values.residencyStatus
+      residencyStatus: 'NIEDERLASSUNGSERLAUBNIS'
     };
 
     InviteCustomerApi(sendData)
@@ -283,7 +283,7 @@ function LeadForm({ close, reload }) {
           </Grid>
 
           <Grid item xs={6}>
-            <FormControl size="small" fullWidth>
+            {/* <FormControl size="small" fullWidth>
               <CsFormLabel className="required">
                 <Translations text="APPLICANT_FORM.RESIDENCY_STATUS" />
               </CsFormLabel>
@@ -300,7 +300,7 @@ function LeadForm({ close, reload }) {
                 <MenuItem value="NIEDERLASSUNGSERLAUBNIS">NIEDERLASSUNGSERLAUBNIS</MenuItem>
                 <MenuItem value="DAUERAUFENTHALT_EU">DAUERAUFENTHALT_EU</MenuItem>
               </Select>
-            </FormControl>
+            </FormControl> */}
           </Grid>
           {/* <Grid item xs={6}>
           <FormControl fullWidth>
@@ -327,7 +327,7 @@ function LeadForm({ close, reload }) {
               <FormControlLabel
                 name="doFillLoan"
                 control={<Checkbox onChange={formik.handleChange} />}
-                label={<Translations text="DO_FILL_LOAN_APPLICATION" />}
+                label={<Translations text="APPLICANT_FORM.DO_FILL_LOAN_APPLICATION" />}
               />
             </FormGroup>
           </Grid>
@@ -362,13 +362,16 @@ function LeadForm({ close, reload }) {
                     <Translations text="APPLICANT_FORM.ADVISOR" />
                   </CsFormLabel>
                   <Select
-                    defaultValue=""
+                    defaultValue={LocalServices.getServices('user').name}
                     name="advisor"
-                    value={formik.values.advisor}
+                    value={LocalServices.getServices('user').name}
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    error={formik.touched.advisor && Boolean(formik.errors.advisor)}
-                    helperText={formik.touched.advisor && formik.errors.advisor}></Select>
+                    error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
+                    <MenuItem value={LocalServices.getServices('user').name}>
+                      {LocalServices.getServices('user').name}
+                    </MenuItem>
+                  </Select>
                 </FormControl>
               </Grid>
               <Grid item xs={6}>

@@ -17,16 +17,16 @@ const AuthGuard = (props) => {
       if (!router.isReady) {
         return;
       }
-      console.log('JSGHFG', auth.user, localStorage.getItem('userData'));
+
       if (
         auth.user === null &&
         !localStorage.getItem('userData') &&
-        !path.includes('/account-switch') && 
-        !path.includes('/forgot-password') 
+        !path.includes('/account-switch') &&
+        !path.includes('/forgot-password')
       ) {
         if (router.asPath !== '/') {
           router.replace({
-            pathname: '/',
+            pathname: '/'
             // query: { returnUrl: router.asPath }
           });
         } else {

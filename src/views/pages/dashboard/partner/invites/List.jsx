@@ -31,16 +31,12 @@ const List = () => {
   const [page, setPage] = useState(0);
   const [sideDrawer, setSideDrawer] = useState(false);
 
-  const newPartner = (event) => {
-    if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-      return;
-    }
-
+  const newPartner = () => {
     setSideDrawer((prevState) => !prevState);
   };
   useEffect(() => {
     getInvitesListList();
-  }, [page]);
+  }, [page, reload]);
 
   const getInvitesListList = () => {
     partnerInvitesApi(page + 1)
@@ -75,11 +71,13 @@ const List = () => {
 
     sendPartnerInviteApi({ email })
       .then((res) => {
-        console.log('RESPON', res);
         if (res && res.success) {
           toast.success('Invite been sent successfully', {
             position: toast.POSITION.BOTTOM_LEFT
           });
+          formik.resetForm();
+          setSideDrawer(false);
+          setReload((prev) => !prev);
         } else if (res && res?.data?.error?.code === 'ALREADY_INVITED') {
           toast.error(res?.data?.error?.message, {
             position: toast.POSITION.BOTTOM_LEFT
@@ -90,7 +88,7 @@ const List = () => {
           });
         }
       })
-      .catch((error) => {
+      .catch(() => {
         toast.error('Send invite failed! Try again', {
           position: toast.POSITION.BOTTOM_LEFT
         });
@@ -135,7 +133,8 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <>
-            {row.accepted && <Chip label="Accepted" color="success" sx={{ borderRadius: '6px' }} />}{' '}
+            {row.accepted && <Chip label="Accepted" color="success" sx={{ borderRadius: '6px' }} />}
+            {!row.accepted && <Chip label="Pending" color="warning" sx={{ borderRadius: '6px' }} />}
             {row.declined && <Chip label="Declined" color="error" sx={{ borderRadius: '6px' }} />}
           </>
         );

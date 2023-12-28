@@ -31,7 +31,7 @@ import {
   Container
 } from '@mui/material';
 import styles from '@/styles/Auth.module.css';
-import AuthBanner from '@/images/AuthBanner.png';
+import AuthBanner from '@/images/AuthBanner.jpg';
 import Logo from '@/images/logo.svg';
 
 const Login = () => {
@@ -263,7 +263,6 @@ const Login = () => {
                             control={control}
                             render={({ field: { value, onChange, onBlur } }) => (
                               <FormControlLabel
-                            
                                 control={<Checkbox onChange={onChange} />}
                                 label=" Keep me logged in"
                               />
@@ -272,11 +271,11 @@ const Login = () => {
                         </FormGroup>
                       </Box>
                       <Box>
-                        <Link href="/forgot-password" className="no_styles">
+                        {/* <Link href="/forgot-password" className="no_styles">
                           <Typography as="span" color="primary.main">
                             Forget Password?
                           </Typography>
-                        </Link>
+                        </Link> */}
                       </Box>
                     </Stack>
                   </Grid>
@@ -298,7 +297,8 @@ const Login = () => {
           </Stack>
         </Grid>
         <Grid item xs={12} sm={12} md={6} position="relative">
-          <Image src={AuthBanner} fill={1} alt="banner" />
+          <Box className="auth_banner"></Box>
+          {/* <Image src={AuthBanner} fill={1} alt="banner" /> */}
         </Grid>
       </Grid>
 

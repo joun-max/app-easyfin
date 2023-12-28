@@ -11,7 +11,7 @@ export const FormInitialstate = {
     monthlyIncome: '',
     applyingAlone: '',
     nationality: '',
-    residencyStatus: '',
+    residencyStatus: 'NIEDERLASSUNGSERLAUBNIS',
     doFillLoan: false,
     source: '',
     advisor: '',

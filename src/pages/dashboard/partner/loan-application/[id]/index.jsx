@@ -193,7 +193,6 @@ function LoanApplication({ id }) {
 
     // console.log('changesData', applicantData, changesData1);
     if (submitForms && collectData && Object.keys(changesData).length > 0) {
-      console.log('submitFORMS', submitForms);
       setLoading(true);
       saveLoanApplicationApi(id, applicantData)
         .then((res) => {
@@ -201,7 +200,10 @@ function LoanApplication({ id }) {
           setLoading(false);
           setSubmitForms(false);
         })
-        .catch((err) => console.log(err));
+        .catch((err) => {
+          setLoading(false);
+          setSubmitForms(false);
+        });
     }
   }, [applicantData]);
 

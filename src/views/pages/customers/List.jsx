@@ -36,12 +36,11 @@ const List = () => {
   const getCustomers = async () => {
     //mock.restore()
     setLoading(true);
-    setLoading(true);
     try {
       customersListApi(page + 1)
         .then((res) => {
           if (res && res.success) {
-            console.log(res.data.customers.docs)
+            console.log(res.data.customers.docs);
             setRows(res.data.customers.docs);
             setTotalRow(res?.data?.customers?.totalDocs);
             setLoading(false);
@@ -53,7 +52,9 @@ const List = () => {
             });
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          setLoading(false);
+        });
     } catch (error) {
       setLoading(false);
       toast.error('Somthing went wrong', {
@@ -79,11 +80,11 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/lead/${row.id}`}>
+            {/* <Link href={`/lead/${row.id}`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>
-            </Link>
+            </Link> */}
           </Stack>
         );
       }
@@ -124,7 +125,7 @@ const List = () => {
             onPageChange={handlePageChange}
             pageSize={10}
             disableSelectionOnClick
-            loading={rows.length===0 ? true : false}
+            loading={rows.length === 0 ? true : false}
             rowsPerPageOptions={[10, 20, 30, 40, 80]}
           />
         </CardContent>

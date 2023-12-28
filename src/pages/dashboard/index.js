@@ -1,5 +1,7 @@
+import KanbanBoard from '@/views/pages/kanban/KanbanBoard';
+
 const Dashboard = () => {
-  return <h1>Dashboard</h1>;
+  return <KanbanBoard />;
 };
 
 export default Dashboard;
