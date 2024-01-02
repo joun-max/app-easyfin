@@ -44,6 +44,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
   return (
     <>
       <Typography as="p" fontWeight={600} mb={2}>
+        {console.log('ERRORS', formik.errors)}
         Antragsteller 1
       </Typography>
       <form>
@@ -154,8 +155,8 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     Date of birth
                   </Typography>
 
-                  <input
-                    // fullWidth
+                  <CsTextFieldSM
+                    fullWidth
                     type="date"
                     className="border_0 c_input"
                     name={`personData.dob`}
@@ -261,10 +262,10 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Typography>
               <CsTextFieldSM
                 fullWidth
-                type="number"
+                type="date"
                 className="border_0 c_input"
                 name="livingSituation.residenseSince"
-                value={formik.values.livingSituation?.residenseSince}
+                value={serverDateFormat(formik.values.livingSituation?.residenseSince)}
                 onChange={formik.handleChange}
               />
             </Grid>
@@ -401,7 +402,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 fullWidth
                 type="text"
                 className="border_0 c_input"
-                name="applicant1.taxId"
+                name="financialData.taxId"
+                value={formik.values.financialData?.taxId}
+                onChange={formik.handleChange}
               />
             </Grid>
             {!euCountry.includes(formik.values.personData?.nationality) && (
@@ -571,21 +574,23 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 <Typography as="label" variant="body1" mb={1}>
                   Number of salaries per year
                 </Typography>
-                <select
-                  className="border_0 c_input"
-                  name="financialData.occupation.noOfSalriesPerYear"
-                  value={
-                    formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
-                  }
-                  onChange={formik.handleChange}>
-                  <option value="12">12</option>
-                  <option value="12.5">12,5</option>
-                  <option value="13">13</option>
-                  <option value="14.5">13,5</option>
-                  <option value="14">14</option>
-                  <option value="14.5">14,5</option>
-                  <option value="15">15</option>
-                </select>
+                <FormControl fullWidth>
+                  <CsSelectSM
+                    className="border_0 c_input"
+                    name="financialData.occupation.noOfSalriesPerYear"
+                    value={
+                      formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
+                    }
+                    onChange={formik.handleChange}>
+                    <MenuItem value="12">12</MenuItem>
+                    <MenuItem value="12.5">12,5</MenuItem>
+                    <MenuItem value="13">13</MenuItem>
+                    <MenuItem value="14.5">13,5</MenuItem>
+                    <MenuItem value="14">14</MenuItem>
+                    <MenuItem value="14.5">14,5</MenuItem>
+                    <MenuItem value="15">15</MenuItem>
+                  </CsSelectSM>
+                </FormControl>
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(

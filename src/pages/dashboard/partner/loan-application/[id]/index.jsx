@@ -20,12 +20,9 @@ import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlo
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
 import FixedFooter from '@/views/includes/FixedFooter';
 import PropertyBlock from '@/views/pages/dashboard/partner/applicant/PropertyBolck';
-import { useFormik } from 'formik';
-import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Immobile from '@/views/pages/dashboard/partner/applicant/Immobile';
 import Vorhaban from '@/views/pages/dashboard/partner/applicant/Vorhaban';
-import { useRouter } from 'next/router';
 import { saveLoanApplicationApi, showLoanApplicationApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import diff from '@/utils/diff';
@@ -52,6 +49,7 @@ function LoanApplication({ id }) {
           localStorage.setItem('applicationData', JSON.stringify(res.data.application));
           console.log('asd', res.data.application);
           setApplicantData(res.data.application);
+          setChildren(res.data.application);
           setTimeout(() => {
             setLoading(false);
           }, 1500);
@@ -70,6 +68,20 @@ function LoanApplication({ id }) {
           position: toast.POSITION.BOTTOM_LEFT
         });
       });
+  };
+
+  // function to add child to sate from server
+  const setChildren = (data) => {
+    if (data.households?.['0'].childCapture?.children) {
+      console.log('lkj', data.households?.['0'].childCapture?.children);
+      data.households?.['0'].childCapture?.children.map((child, index) => {
+        setIsChild(true);
+        const childs = {
+          [index]: child
+        };
+        setChildNumber((prev) => ({ ...prev, ...childs }));
+      });
+    }
   };
 
   const addChildren = (item, i) => {
@@ -113,7 +125,6 @@ function LoanApplication({ id }) {
 
   const collectData = (type, values) => {
     if (type === 'firstApplicant') {
-      console.log('FIRSTAPPLICANT', values);
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -126,17 +137,7 @@ function LoanApplication({ id }) {
       }));
     }
 
-    if (!isChild) {
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          childCapture: {
-            '@type': 'KEINE_KINDER'
-          }
-        }))
-      }));
-    } else {
+    if (isChild) {
       let isValide = Object.values(childNumber).map((child, index) => {
         console.log('!child.name', !child.name);
         if (!child.name) {
@@ -170,6 +171,16 @@ function LoanApplication({ id }) {
           }
         }))
       }));
+    } else {
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          childCapture: {
+            '@type': 'KEINE_KINDER'
+          }
+        }))
+      }));
     }
   };
 
@@ -187,14 +198,17 @@ function LoanApplication({ id }) {
   useEffect(() => {
     if (submitForms) {
       let perConf = JSON.parse(localStorage.getItem('applicationData'));
-      var changesData = diff(perConf, applicantData);
+      var changesData = diff(applicantData, perConf);
+      // var changesData = diff(perConf, applicantData);
       // var changesData1 = getChangedValues(applicantData, perConf);
     }
 
-    // console.log('changesData', applicantData, changesData1);
-    if (submitForms && collectData && Object.keys(changesData).length > 0) {
+    console.log('changesData', applicantData, changesData);
+    if (submitForms && Object.keys(changesData).length > 0) {
       setLoading(true);
-      saveLoanApplicationApi(id, applicantData)
+      setLoading(false);
+      setSubmitForms(false);
+      saveLoanApplicationApi(id, changesData)
         .then((res) => {
           console.log(res);
           setLoading(false);
@@ -215,6 +229,7 @@ function LoanApplication({ id }) {
 
   return (
     <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
+      {console.log('isChild', submitForms, collectData)}
       <Box
         sx={{
           borderBottom: 1,

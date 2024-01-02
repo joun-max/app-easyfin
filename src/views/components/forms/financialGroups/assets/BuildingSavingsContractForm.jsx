@@ -145,7 +145,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
           );
         })}
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.buildingSavingContracts.length < 3 && (
             <Button
               size="small"
               variant="text"

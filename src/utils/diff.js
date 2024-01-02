@@ -6,7 +6,6 @@ import {
   makeObjectWithoutPrototype
 } from './hepler';
 
-
 const diff = (lhs, rhs) => {
   if (lhs === rhs) return {}; // equal return no diff
 
@@ -20,7 +19,7 @@ const diff = (lhs, rhs) => {
   }, makeObjectWithoutPrototype());
 
   if (isDate(lhs) || isDate(rhs)) {
-    if (lhs.valueOf() == rhs.valueOf()) return {};
+    if (lhs.valueOf() == rhs.valueOf()) return {};yar
     return rhs;
   }
 
@@ -59,14 +58,14 @@ const diff = (lhs, rhs) => {
     acc[key] = difference; // return updated key
     return acc; // return updated key
   }, deletedValues);
-};
 
-// Helper function to check deep equality
-const isEqual = (value1, value2) => {
-  if (isObject(value1) && isObject(value2)) {
-    return Object.keys(value1).every((key) => isEqual(value1[key], value2[key]));
+  // Helper function to check deep equality
+  function isEqual(value1, value2) {
+    if (isObject(value1) && isObject(value2)) {
+      return Object.keys(value1).every((key) => isEqual(value1[key], value2[key]));
+    }
+    return value1 === value2;
   }
-  return value1 === value2;
 };
 
 export default diff;

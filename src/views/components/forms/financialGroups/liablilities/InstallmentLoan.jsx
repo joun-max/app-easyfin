@@ -168,7 +168,7 @@ function InstallmentLoan({ closeSideBar }) {
           );
         })}
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.installmentLoans.length < 3 && (
             <Button
               size="small"
               variant="text"

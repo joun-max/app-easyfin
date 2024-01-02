@@ -6,6 +6,7 @@ import { Grid, Stack, Typography, Box, Divider, Button } from '@mui/material';
 import Basisangaben from '@/views/components/forms/applicantStep2/Basisangaben';
 import Nutzung from '@/views/components/forms/applicantStep2/Nutzung';
 import Additional from '@/views/components/forms/applicantStep2/Additional';
+import ParkingSpaces from '@/views/components/parkingBlock';
 
 function AdditionalPropertyDetails({ editIndex }) {
   return (
@@ -50,6 +51,7 @@ function AdditionalPropertyDetails({ editIndex }) {
           </Grid>
         </Box>
       </Stack>
+      <ParkingSpaces />
       <Stack
         direction="row"
         justifyContent="end"

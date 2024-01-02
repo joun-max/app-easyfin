@@ -111,7 +111,7 @@ function MaintenanceObligations({ closeSideBar }) {
           );
         })}
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.maintenanceObligationsMonthly.length < 3 && (
             <Button
               size="small"
               variant="text"
