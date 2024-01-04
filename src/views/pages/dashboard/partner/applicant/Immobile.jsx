@@ -274,7 +274,14 @@ function Immobile() {
           </Box>
         </Grid>
         <Grid item xs={12}>
-          <LandRegistration formik={formik} />
+          <Box mt={2}>
+            <Typography as="h4" variant="body2" fontSize={'15px'}>
+              <span style={{ fontWeight: 600 }}>Land register details:</span>
+            </Typography>
+          </Box>
+          <Box className="bg_main applicant_form" mt={2} p={3}>
+            <LandRegistration formik={formik} />
+          </Box>
         </Grid>
         <Grid item xs={12}>
           <Loans formik={formik} />

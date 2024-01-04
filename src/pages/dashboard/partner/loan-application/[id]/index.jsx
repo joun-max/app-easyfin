@@ -198,15 +198,14 @@ function LoanApplication({ id }) {
   useEffect(() => {
     if (submitForms) {
       let perConf = JSON.parse(localStorage.getItem('applicationData'));
-      var changesData = diff(applicantData, perConf);
-      // var changesData = diff(perConf, applicantData);
+      // var changesData = diff(applicantData, perConf);
+      var changesData = diff(perConf, applicantData);
       // var changesData1 = getChangedValues(applicantData, perConf);
     }
 
     console.log('changesData', applicantData, changesData);
     if (submitForms && Object.keys(changesData).length > 0) {
       setLoading(true);
-      setLoading(false);
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
@@ -218,6 +217,9 @@ function LoanApplication({ id }) {
           setLoading(false);
           setSubmitForms(false);
         });
+    } else {
+      setLoading(false);
+      setSubmitForms(false);
     }
   }, [applicantData]);
 
@@ -229,7 +231,7 @@ function LoanApplication({ id }) {
 
   return (
     <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
-      {console.log('isChild', submitForms, collectData)}
+      {console.log('submitForms', submitForms)}
       <Box
         sx={{
           borderBottom: 1,
@@ -260,6 +262,7 @@ function LoanApplication({ id }) {
           />
         </Tabs>
       </Box>
+      {console.log('LOADING.........', loading)}
       {!loading && Object.keys(applicantData).length > 0 && (
         <>
           <CustomTabPanel value={tabValue} index={0}>

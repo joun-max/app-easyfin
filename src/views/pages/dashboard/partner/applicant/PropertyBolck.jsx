@@ -4,6 +4,7 @@ import { Icon } from '@iconify/react';
 import PropertyForm from '@/views/components/forms/PropertyForm';
 import { useAuth } from '@/hooks/useAuth';
 import AdditionalPropertyDetails from './AdditionalPropertyDetails';
+import Loans from '@/views/components/forms/applicantStep2/Loans';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -25,6 +26,7 @@ function PropertyBlock() {
   const [mode, setMode] = useState('add');
   const [editIndex, setEditIndex] = useState(undefined);
   const [haveProperty, setHaveProperty] = useState(false);
+  const [loanCapture, setLoanCapture] = useState({});
 
   const handleHaveProperty = (is) => {
     setHaveProperty(is);
@@ -71,9 +73,18 @@ function PropertyBlock() {
 
     setApplicantData(() => ({ ...refApplicant }));
   };
+
+  const handleCaptureLoan = (i) => {
+    setLoanCapture((prev) => ({ ...prev, [i]: !prev[i] }));
+    setEditIndex(i);
+  };
+  const handleNoLoans = () => {
+    setLoanCapture({});
+    setEditIndex(null);
+  };
   return (
     <>
-      {console.log(editIndex)}
+      {console.log(editIndex, loanCapture)}
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>Other property:</span>{' '}
@@ -185,14 +196,28 @@ function PropertyBlock() {
                           </Typography>{' '}
                           Sind Rechte in Abteilung III im Grundbuch oder weitere Darlehen vorhanden?
                         </Typography>
-                        <Stack direction="row" gap={4}>
-                          <Button variant="outlined" sx={{ textTransform: 'initial' }} size="small">
-                            Keine Darlehen vorhanden
-                          </Button>
-                          <Button variant="outlined" sx={{ textTransform: 'initial' }} size="small">
-                            Erfassen
-                          </Button>
-                        </Stack>
+                        {!loanCapture[index] && (
+                          <Stack direction="row" gap={4}>
+                            <Button
+                              variant="outlined"
+                              sx={{ textTransform: 'initial' }}
+                              size="small">
+                              Keine Darlehen vorhanden
+                            </Button>
+                            <Button
+                              variant="outlined"
+                              sx={{ textTransform: 'initial' }}
+                              size="small"
+                              onClick={() => handleCaptureLoan(index)}>
+                              Erfassen
+                            </Button>
+                          </Stack>
+                        )}
+                        {loanCapture[index] && (
+                          <>
+                            <Loans handleNoLoans={handleNoLoans} />
+                          </>
+                        )}
                       </Grid>
                     </Grid>
                   </Box>
@@ -253,6 +278,23 @@ function PropertyBlock() {
             </IconButton>
           </Stack>
           <AdditionalPropertyDetails editIndex={editIndex} />
+          <Stack
+            direction="row"
+            justifyContent="end"
+            gap={5}
+            mt={5}
+            sx={{
+              position: 'sticky',
+              bottom: 0,
+              padding: '1rem 0',
+              background: '#fff',
+              zIndex: 1
+            }}>
+            <Button variant="outlined" onClick={closeModal}>
+              Cancel
+            </Button>
+            <Button variant="contained">Save</Button>
+          </Stack>
         </Box>
       </Modal>
     </>

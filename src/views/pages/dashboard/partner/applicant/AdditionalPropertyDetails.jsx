@@ -52,15 +52,7 @@ function AdditionalPropertyDetails({ editIndex }) {
         </Box>
       </Stack>
       <ParkingSpaces />
-      <Stack
-        direction="row"
-        justifyContent="end"
-        gap={5}
-        mt={5}
-        sx={{ position: 'sticky', bottom: 0, padding: '1rem 0' }}>
-        <Button variant="outlined">Cancel</Button>
-        <Button variant="contained">Save</Button>
-      </Stack>
+      
     </>
   );
 }

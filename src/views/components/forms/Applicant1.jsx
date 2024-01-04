@@ -24,6 +24,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
     initialValues: applicantData?.households[0].applicants.firstApplicant,
     validationSchema: applicantOneSchema,
     onSubmit: (values) => {
+      console.log('values', values);
       if (submitForms) collectData('firstApplicant', values);
     }
   });
@@ -147,7 +148,6 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 helperText={formik.touched.contactInfo?.email && formik.errors.contactInfo?.email}
               />
             </Grid>
-
             <Grid item xs={12} sm={6}>
               <Stack direction="row" gap={1}>
                 <Box flexBasis={'50%'}>
@@ -180,7 +180,6 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </Box>
               </Stack>
             </Grid>
-
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="body1" mb={1}>
                 Further contact option
@@ -195,7 +194,6 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
             </Grid>
@@ -430,8 +428,11 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     <CsSelectSM
                       className="border_0 c_input"
                       name="personData.notEUCitizen.residencePermit['@type']"
-                      value={formik.values.personData?.notEUCitizen?.residencePermit?.['@type']}
+                      value={
+                        formik.values.personData?.notEUCitizen?.residencePermit?.['@type'] || ''
+                      }
                       onChange={formik.handleChange}>
+                      <MenuItem value="">Select</MenuItem>
                       <MenuItem value="VISUM">Visa</MenuItem>
                       <MenuItem value="AUFENTHALTSERLAUBNIS">Residence permit</MenuItem>
                       <MenuItem value="NIEDERLASSUNGSERLAUBNIS">Settlement permit</MenuItem>
@@ -517,7 +518,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 <CsSelectSM
                   className="border_0 c_input"
                   name="financialData.occupation['@type']"
-                  value={formik.values.financialData?.occupation?.['@type']}
+                  value={formik.values.financialData?.occupation?.['@type'] || ''}
                   onChange={formik.handleChange}>
                   <MenuItem value="">--select--</MenuItem>
                   <MenuItem value="ANGESTELLTER">Employee</MenuItem>
@@ -539,12 +540,11 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 fullWidth
                 type="number"
                 className="border_0 c_input"
-                name={`financialData?.monthlyIncome`}
+                name={`financialData.monthlyIncome`}
                 value={formik.values.financialData?.monthlyIncome}
                 onChange={formik.handleChange}
               />
             </Grid>
-
             {[
               'ANGESTELLTER',
               'ARBEITER',
@@ -553,7 +553,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               'FREIBERUFLER',
               'HAUSHALTENDE_PERSON',
               'SELBSTSTAENDIGER'
-            ].includes(formik.values.financialData?.occupation['@type']) && (
+            ].includes(formik.values.financialData?.occupation?.['@type']) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
                   Profession
@@ -568,7 +568,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation['@type']
+              formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
@@ -594,7 +594,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation['@type']
+              formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
@@ -611,7 +611,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation['@type']
+              formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
@@ -626,14 +626,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       formik.values.financialData?.occupation?.employmentType?.employer?.inGermany
                     }
                     onChange={formik.handleChange}>
-                    <FormControlLabel value={true} control={<Radio ata />} label="Yes" />
+                    <FormControlLabel value={true} control={<Radio  />} label="Yes" />
                     <FormControlLabel value={false} control={<Radio />} label="No" />
                   </RadioGroup>
                 </FormControl>
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation['@type']
+              formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
@@ -652,7 +652,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
-              formik.values.financialData?.occupation['@type']
+              formik.values.financialData?.occupation?.['@type']
             ) && (
               <>
                 <Grid item xs={12} sm={6}>
@@ -701,7 +701,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation['@type']
+              formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
@@ -724,7 +724,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER'].includes(
-              formik.values.financialData?.occupation['@type']
+              formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
@@ -812,14 +812,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
               <Typography as="h4" mt={1} fontWeight={600}>
                 Riester information
               </Typography>
             </Grid>
-
             <Grid item xs={12} sm={5}>
               <Typography as="label" variant="body1" mb={1}>
                 Social Security Number

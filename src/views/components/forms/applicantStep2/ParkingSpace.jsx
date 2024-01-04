@@ -11,7 +11,7 @@ import {
   FormControlLabel
 } from '@mui/material';
 import { Icon } from '@iconify/react';
-import { CsTextAreaSM, CsTextFieldSM } from '@/@core/components/styledComponents';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
 
 function ParkingSpace({ formik }) {
   const removeSpace = (key, index) => {
@@ -74,6 +74,8 @@ function ParkingSpace({ formik }) {
                         fullWidth
                         name={`parkingSpace[${i}].amount`}
                         value={p.amount}
+                        type="number"
+                        onChange={formik.handleChange}
                         className="w_100 c_input border_0"
                       />
                     </>
@@ -143,6 +145,8 @@ function ParkingSpace({ formik }) {
                         fullWidth
                         name={`carport[${i}].amount`}
                         value={p.amount}
+                        type="number"
+                        onChange={formik.handleChange}
                         className="w_100 c_input border_0"
                       />
                     </>
@@ -212,6 +216,8 @@ function ParkingSpace({ formik }) {
                         fullWidth
                         name={`garage[${i}].amount`}
                         value={p.amount}
+                        type="number"
+                        onChange={formik.handleChange}
                         className="w_100 c_input border_0"
                       />
                     </>
@@ -281,6 +287,8 @@ function ParkingSpace({ formik }) {
                         fullWidth
                         name={`doubleGarage[${i}].amount`}
                         value={p.amount}
+                        type="number"
+                        onChange={formik.handleChange}
                         className="w_100 c_input border_0"
                       />
                     </>
@@ -350,6 +358,8 @@ function ParkingSpace({ formik }) {
                         fullWidth
                         name={`basementGarage[${i}].amount`}
                         value={p.amount}
+                        type="number"
+                        onChange={formik.handleChange}
                         className="w_100 c_input border_0"
                       />
                     </>
@@ -419,6 +429,8 @@ function ParkingSpace({ formik }) {
                         fullWidth
                         name={`undergroundParkingSpace[${i}].amount`}
                         value={p.amount}
+                        type="number"
+                        onChange={formik.handleChange}
                         className="w_100 c_input border_0"
                       />
                     </>
