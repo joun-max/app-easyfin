@@ -19,7 +19,7 @@ const style = {
   overflowY: 'auto'
 };
 
-function PropertyBlock() {
+function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData } = useAuth();
   const [sideBar, setSideBar] = useState(false);
   const [openPropertyModal, setOpenPropertyModal] = useState(false);

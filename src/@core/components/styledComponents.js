@@ -73,7 +73,6 @@ export const CsSelectSM = styled(Select)(({ theme }) => ({
   height: '30px',
   fontSize: '14px',
   borderRadius: '3px',
-  width:"100%",
   '&.large': {
     height: '55px !important',
     '& .MuiInputBAse-root': {

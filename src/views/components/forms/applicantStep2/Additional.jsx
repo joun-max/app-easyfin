@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Grid,
   Box,
@@ -12,8 +12,23 @@ import {
   FormControlLabel
 } from '@mui/material';
 import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
+import { useFormik } from 'formik';
 
-function Additional({ formik }) {
+function Additional({ destroy }) {
+  const initialState = {
+    condition: '',
+    furnishing: ''
+  };
+
+  const formik = useFormik({
+    initialValues: initialState,
+    onSubmit: (values) => {
+      console.log('values', values);
+    }
+  });
+  useEffect(() => {
+    if (destroy) formik.resetForm();
+  }, [destroy]);
   return (
     <>
       <Grid item xs={12} sm={4}>
@@ -23,10 +38,10 @@ function Additional({ formik }) {
         <FormControl fullWidth>
           <CsSelectSM className="w_100 border_0 c_input" onChange={formik.handleChange}>
             <MenuItem value="">--select--</MenuItem>
-            <MenuItem value="STRONG_SUPPORTED">STRONG SUPPORTED</MenuItem>
-            <MenuItem value="RAISED">RAISED</MenuItem>
-            <MenuItem value="MEDIUM">MEDIUM</MenuItem>
-            <MenuItem value="SIMPLY">SIMPLY</MenuItem>
+            <MenuItem value="STARK_GEHOBEN">STRONG SUPPORTED</MenuItem>
+            <MenuItem value="GEHOBEN">RAISED</MenuItem>
+            <MenuItem value="MITTEL">MEDIUM</MenuItem>
+            <MenuItem value="EINFACH">SIMPLE</MenuItem>
           </CsSelectSM>
         </FormControl>
       </Grid>
@@ -37,97 +52,14 @@ function Additional({ formik }) {
         <FormControl fullWidth>
           <CsSelectSM className="w_100 border_0 c_input" onChange={formik.handleChange}>
             <MenuItem value="">--select--</MenuItem>
-            <MenuItem value="VERY GOOD">VERY GOOD</MenuItem>
-            <MenuItem value="GOOD">GOOD</MenuItem>
-            <MenuItem value="MEDIUM">MEDIUM</MenuItem>
-            <MenuItem value="MODERATE">MODERATE</MenuItem>
-            <MenuItem value="BAD">BAD</MenuItem>
+            <MenuItem value="SEHR_GUT">VERY GOOD</MenuItem>
+            <MenuItem value="GUT">GOOD</MenuItem>
+            <MenuItem value="MITTEL">MEDIUM</MenuItem>
+            <MenuItem value="MAESSIG">MODERATE</MenuItem>
+            <MenuItem value="SCHLECHT">BAD</MenuItem>
           </CsSelectSM>
         </FormControl>
       </Grid>
-
-      <Grid item xs={12}>
-        <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
-      </Grid>
-      <Grid item xs={12} sm={6}>
-        <Typography as="label" variant="label1">
-          Leasehold building rights available?
-        </Typography>
-        <FormControl fullWidth>
-          <RadioGroup
-            row
-            onChange={formik.handleChange}
-            aria-labelledby="demo-row-radio-buttons-group-label"
-            name="leaseholdRights">
-            <FormControlLabel value="yes" control={<Radio />} label="Yes" />
-            <FormControlLabel value="no" control={<Radio />} label="No" />
-          </RadioGroup>
-        </FormControl>
-      </Grid>
-      {formik.values.leaseholdRights === 'yes' && (
-        <Grid item xs={12} sm={4}>
-          <Stack direction="column" gap={3}>
-            <Box>
-              <Typography as="label" variant="label1">
-                Ground rent annually
-              </Typography>
-              <Box position="relative">
-                <CsTextFieldSM
-                fullWidth
-                  type="number"
-                  className="w_100 c_input border_0"
-                  name="groundRentAnnually"
-                  value={formik.values.groundRentAnnually}
-                  onChange={formik.handleChange}
-                />
-                <span className="input-props">€</span>
-              </Box>
-            </Box>
-            <Box>
-              <Typography as="label" variant="label1">
-                Property owner
-              </Typography>
-              <Stack direction="column" gap={'5px'} mt={1}>
-                <Box>
-                  <label className="f15w400 flex_label">
-                    <input
-                      type="radio"
-                      value="public"
-                      name="propertyOwner"
-                      onChange={formik.handleChange}
-                    />
-                    Public
-                  </label>
-                </Box>
-                <Box>
-                  <label className="f15w400 flex_label">
-                    <input
-                      type="radio"
-                      value="other"
-                      name="propertyOwner"
-                      onChange={formik.handleChange}
-                    />
-                    Other
-                  </label>
-                </Box>
-              </Stack>
-            </Box>
-            <Typography as="label" variant="label1">
-              Duration until
-            </Typography>
-            <Box position="relative">
-            <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="w_100 c_input border_0"
-                name="groundRentAnnually"
-                value={formik.values.groundRentAnnually}
-                onChange={formik.handleChange}
-              />
-            </Box>
-          </Stack>
-        </Grid>
-      )}
     </>
   );
 }

@@ -348,7 +348,11 @@ function LoanApplication({ id }) {
               </Grid>
               <Grid item xs={12}>
                 <Box mt={2}>
-                  <PropertyBlock />
+                  <PropertyBlock
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                    collectData={collectData}
+                  />
                 </Box>
               </Grid>
             </Grid>

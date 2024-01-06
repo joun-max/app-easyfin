@@ -16,9 +16,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
     ]
   };
 
-  useEffect(() => {
-    console.log(applicantData.households?.['0']?.financialSituation?.assets);
-  }, []);
+
 
   const Schema = yup.object({
     buildingSavingContracts: yup.array().of(

@@ -1,4 +1,3 @@
-import { CsSelectSM, CsTextFieldSM, CsFomControlLabel } from '@/@core/components/styledComponents';
 import {
   Grid,
   Typography,
@@ -9,16 +8,17 @@ import {
   RadioGroup,
   Radio,
   InputAdornment,
-  FormLabel,
   FormControlLabel
 } from '@mui/material';
+import { CsSelectSM, CsTextFieldSM, CsFomControlLabel } from '@/@core/components/styledComponents';
+
 import React, { useState } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
 
-function Basisangaben({ type, editIndex }) {
+function Basisangaben({ type, editIndex, handleDestroyUse }) {
   const { applicantData, setApplicantData } = useAuth();
   const formik = useFormik({
     initialValues:
@@ -34,7 +34,6 @@ function Basisangaben({ type, editIndex }) {
 
   return (
     <>
-      {console.log('IMMOBILE', formik.values)}
       <Grid item xs={12} sm={4}>
         <Typography as="label" variant="label1" mb={1}>
           Street
@@ -96,16 +95,23 @@ function Basisangaben({ type, editIndex }) {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={6}>
+        <Typography as="label" variant="label1" mb={1}>
+          Type of property
+        </Typography>
         <FormControl fullwidth>
-          <Typography as="label" variant="label1" mb={1}>
-            Type of property
-          </Typography>
           <CsSelectSM
+            fullWidth
             name="immobilie.typ['@type']"
             value={formik.values.immobilie?.typ?.['@type']}
-            onChange={formik.handleChange}>
+            onChange={(e) => {
+              formik.handleChange(e);
+              if (e.target.value === 'BAUGRUNDSTUECK') {
+                handleDestroyUse(true);
+              } else {
+                handleDestroyUse(false);
+              }
+            }}>
             <MenuItem value="">--select--</MenuItem>
-            <MenuItem value="BAUGRUNDSTUECK">Building ground</MenuItem>
             <MenuItem value="DOPPELHAUSHAELFTE">Semi-detached house</MenuItem>
             <MenuItem value="EIGENTUMSWOHNUNG">condominium</MenuItem>
             <MenuItem value="EINFAMILIENHAUS">detached house</MenuItem>
@@ -113,6 +119,7 @@ function Basisangaben({ type, editIndex }) {
             <MenuItem value="MEHRFAMILIENHAUS">Apartment building</MenuItem>
             <MenuItem value="REIHENHAUS">Town house</MenuItem>
             <MenuItem value="ZWEIFAMILIENHAUS">Two-family house</MenuItem>
+            <MenuItem value="BAUGRUNDSTUECK">Building ground</MenuItem>
           </CsSelectSM>
         </FormControl>
         <Typography as="p" fontSize="13px" color="error.main">
@@ -239,107 +246,6 @@ function Basisangaben({ type, editIndex }) {
                 <MenuItem value="GLAS_STAHL">Glass and Steel </MenuItem>
                 <MenuItem value="FACHWERK_MIT_ZIEGELN">Timber Frame with Bricks</MenuItem>
                 <MenuItem value="FACHWERK_MIT_STROH_LEHM">imber Frame with Straw and Clay</MenuItem>
-              </CsSelectSM>
-            </FormControl>
-          </Grid>
-
-          <Grid item xs={12} sm={4}>
-            <FormControl fullwidth>
-              <Typography as="label" variant="label1" mb={1}>
-                Condition
-              </Typography>
-              <CsSelectSM
-                name="immobilie.typ.building.condition"
-                value={formik.values.immobilie?.typ?.building?.condition}
-                onChange={formik.handleChange}>
-                <MenuItem value="">--select--</MenuItem>
-                <MenuItem value="VERY SEHR_GUT">Very Good</MenuItem>
-                <MenuItem value="GUT">Good</MenuItem>
-                <MenuItem value="MITTEL">Average/Medium</MenuItem>
-                <MenuItem value="MAESSIG">Poor/Moderate</MenuItem>
-                <MenuItem value="SCHLECHT">Bad</MenuItem>
-              </CsSelectSM>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={4}>
-            <FormControl fullwidth>
-              <Typography as="label" variant="label1" mb={1}>
-                Equipment
-              </Typography>
-              <CsSelectSM
-                name="immobilie.typ.building.furnishing"
-                value={formik.values.immobilie?.typ?.building?.furnishing}
-                onChange={formik.handleChange}>
-                <MenuItem value="">--select--</MenuItem>
-                <MenuItem value="STARK_GEHOBEN">High-End</MenuItem>
-                <MenuItem value="GEHOBEN">Medium</MenuItem>
-                <MenuItem value="MITTEL">MEDIUM</MenuItem>
-                <MenuItem value="EINFACH">Simple</MenuItem>
-              </CsSelectSM>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
-              Total area
-            </Typography>
-
-            <CsTextFieldSM
-              fullWidth
-              type="text"
-              className="w_100 c_input border_0"
-              name="immobilie.typ.building.use.reside.totalArea"
-              value={formik.values.immobilie?.typ?.building?.use?.totalArea}
-              onChange={formik.handleChange}
-            />
-          </Grid>
-
-          <Grid item xs={12} sm={4}>
-            <FormControl fullwidth>
-              <Typography as="label" variant="label1" mb={1}>
-                Type of use
-              </Typography>
-              <CsSelectSM
-                name="immobilie.typ.building.use.reside.typeOfUse['@type']"
-                value={formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']}
-                onChange={formik.handleChange}>
-                <MenuItem value="">--select--</MenuItem>
-                <MenuItem value="EIGENGENUTZT">Owner-Occupied</MenuItem>
-                <MenuItem value="VERMIETET">Rented</MenuItem>
-                <MenuItem value="TEILVERMIETET">Partially Rented</MenuItem>
-              </CsSelectSM>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
-              Commercial entry
-            </Typography>
-            <FormControl fullwidth>
-              <CsSelectSM
-                name="immobilie.typ.building.use.businessCapture.typeOfUse['@type']"
-                value={formik.values.immobilie?.typ?.building?.use?.businessCapture?.['@type']}
-                onChange={formik.handleChange}>
-                <MenuItem value="">--select--</MenuItem>
-                <MenuItem value="Existing Business">Existing Business</MenuItem>
-                <MenuItem value="No Business">No Business</MenuItem>
-              </CsSelectSM>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
-              Modernization Capture
-            </Typography>
-            <FormControl fullwidth>
-              <CsSelectSM
-                name="immobilie.typ.building.modernizationCapture['@type']"
-                value={formik.values.immobilie?.typ?.building?.modernizationCapture?.['@type']}
-                onChange={formik.handleChange}>
-                <MenuItem value="">--select--</MenuItem>
-                <MenuItem value={ModernizationCaptureEnum.VORHANDENE_MODERNISIERUNG}>
-                  Existing Modernization
-                </MenuItem>
-                <MenuItem value={ModernizationCaptureEnum.KEINE_MODERNISIERUNG}>
-                  No Modernization
-                </MenuItem>
               </CsSelectSM>
             </FormControl>
           </Grid>
@@ -516,7 +422,7 @@ function Basisangaben({ type, editIndex }) {
       {['EIGENTUMSWOHNUNG'].includes(formik.values.immobilie?.typ?.['@type']) && (
         <>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+            <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
           </Grid>
           <Grid item xs={12}>
             <Typography as="p" variant="subtitle2">
@@ -552,7 +458,7 @@ function Basisangaben({ type, editIndex }) {
             />
           </Grid>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+            <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
           </Grid>
         </>
       )}

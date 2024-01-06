@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Stack, Typography, Box, Button } from '@mui/material';
 import { Icon } from '@iconify/react';
-import { useFormik, FieldArray } from 'formik';
-import * as yup from 'yup';
+
 import { useAuth } from '@/hooks/useAuth';
 import LandRegistration from '../forms/applicantStep2/LandRegistration';
 
@@ -16,16 +15,6 @@ function LandRegister() {
   const handleNoLandRegister = () => {
     setCaptureLandRegister(false);
   };
-
-  const initialState = () => {};
-
-  const formik = useFormik({
-    initialValues: initialState,
-    //   validationSchema: Schema,
-    onSubmit: (values) => {
-      console.log('values', values);
-    }
-  });
 
   return (
     <form>
@@ -50,7 +39,7 @@ function LandRegister() {
               </Box>
             </Stack>
 
-            <LandRegistration formik={formik} />
+            <LandRegistration />
           </>
         )}
       </Box>
