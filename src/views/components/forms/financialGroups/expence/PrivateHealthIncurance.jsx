@@ -16,8 +16,11 @@ function PrivateHealthIncurance({ closeSideBar }) {
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.expenses
       ?.totalPrivateHealthInsurancesMonthly
-      ? applicantData.households?.['0']?.financialSituation?.expenses
-          ?.totalPrivateHealthInsurancesMonthly
+      ? {
+          amount:
+            applicantData.households?.['0']?.financialSituation?.expenses
+              ?.totalPrivateHealthInsurancesMonthly
+        }
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {

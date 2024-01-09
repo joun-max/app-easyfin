@@ -105,10 +105,15 @@ function PrivateLoan({ closeSideBar }) {
                     name={`personalLoan[${index}].rateMonthly`}
                     value={formik.values.personalLoan[index].rateMonthly}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.personalLoan &&
+                      Boolean(formik.errors.personalLoan?.[index]?.rateMonthly)
+                    }
+                    helperText={
+                      formik.touched.personalLoan &&
+                      formik.errors.personalLoan?.[index]?.rateMonthly
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.rate && formik.errors.rate}
-                  </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
@@ -122,10 +127,14 @@ function PrivateLoan({ closeSideBar }) {
                     name={`personalLoan[${index}].creditor`}
                     value={formik.values.personalLoan[index].creditor}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.personalLoan &&
+                      Boolean(formik.errors.personalLoan?.[index]?.creditor)
+                    }
+                    helperText={
+                      formik.touched.personalLoan && formik.errors.personalLoan?.[index]?.creditor
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.creditor && formik.errors.creditor}
-                  </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
@@ -139,10 +148,15 @@ function PrivateLoan({ closeSideBar }) {
                     name={`personalLoan[${index}].residualDebt`}
                     value={formik.values.personalLoan[index].residualDebt}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.personalLoan &&
+                      Boolean(formik.errors.personalLoan?.[index]?.residualDebt)
+                    }
+                    helperText={
+                      formik.touched.personalLoan &&
+                      formik.errors.personalLoan?.[index]?.residualDebt
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.currentRemainingDebt && formik.errors.currentRemainingDebt}
-                  </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
@@ -151,15 +165,19 @@ function PrivateLoan({ closeSideBar }) {
                   <TextField
                     fullWidth
                     size="small"
-                    type="text"
+                    type="date"
                     className="w-100 c_input"
                     name={`personalLoan[${index}].endOfTerm`}
                     value={formik.values.personalLoan[index].endOfTerm}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.personalLoan &&
+                      Boolean(formik.errors.personalLoan?.[index]?.endOfTerm)
+                    }
+                    helperText={
+                      formik.touched.personalLoan && formik.errors.personalLoan?.[index]?.endOfTerm
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.endOfTerm && formik.errors.endOfTerm}
-                  </Typography>
                 </Grid>
               </Grid>
             </Grid>

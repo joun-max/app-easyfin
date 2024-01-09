@@ -588,7 +588,7 @@ function FinancialGroups() {
             </Grid>
           )}
 
-          {applicantData.households?.['0']?.financialSituation?.assets
+          {applicantData.households?.['0']?.financialSituation?.incomes
             ?.incomeFromSidelineActivities && (
             <Grid item xs={12} sm={6}>
               {applicantData.households?.[

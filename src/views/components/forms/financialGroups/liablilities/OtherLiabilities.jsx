@@ -17,7 +17,7 @@ function OtherLiabilities({ closeSideBar }) {
     rateMonthly: yup.number().required('Field is required'),
     creditor: yup.string().required('Field is required'),
     residualDebt: yup.number().required('Field is required'),
-    endOfTerm: yup.string()
+    endOfTerm: yup.string().required('Field is required')
   });
   const formik = useFormik({
     initialValues: applicantData.finance?.otherLiablities
@@ -33,7 +33,7 @@ function OtherLiabilities({ closeSideBar }) {
             ...household?.financialSituation,
             liabilities: {
               ...household?.financialSituation?.liabilities,
-              otherLiablities: values
+              otherLiabilities: values
             }
           }
         }))
@@ -56,10 +56,9 @@ function OtherLiabilities({ closeSideBar }) {
             name="rateMonthly"
             value={formik.values.rateMonthly}
             onChange={formik.handleChange}
+            error={formik.touched.rateMonthly && Boolean(formik.errors.rateMonthly)}
+            helperText={formik.touched.rateMonthly && formik.errors.rateMonthly}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.rateMonthly && formik.errors.rateMonthly}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
@@ -73,10 +72,9 @@ function OtherLiabilities({ closeSideBar }) {
             name="creditor"
             value={formik.values.creditor}
             onChange={formik.handleChange}
+            error={formik.touched.creditor && Boolean(formik.errors.creditor)}
+            helperText={formik.touched.creditor && formik.errors.creditor}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.creditor && formik.errors.creditor}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
@@ -90,10 +88,9 @@ function OtherLiabilities({ closeSideBar }) {
             name="residualDebt"
             value={formik.values.residualDebt}
             onChange={formik.handleChange}
+            error={formik.touched.residualDebt && Boolean(formik.errors.residualDebt)}
+            helperText={formik.touched.residualDebt && formik.errors.residualDebt}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.residualDebt && formik.errors.residualDebt}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
@@ -102,15 +99,14 @@ function OtherLiabilities({ closeSideBar }) {
           <TextField
             fullWidth
             size="small"
-            type="text"
+            type="date"
             className="w-100 c_input"
             name="endOfTerm"
             value={formik.values.endOfTerm}
             onChange={formik.handleChange}
+            error={formik.touched.endOfTerm && Boolean(formik.errors.endOfTerm)}
+            helperText={formik.touched.endOfTerm && formik.errors.endOfTerm}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.endOfTerm && formik.errors.endOfTerm}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>

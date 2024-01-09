@@ -10,7 +10,7 @@ import ParkingSpaces from '@/views/components/parkingBlock';
 import LandRegister from '@/views/components/landRegistration';
 import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
 
-function AdditionalPropertyDetails({ editIndex }) {
+function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSubmitForms }) {
   const [destroyUse, setDestroyUse] = useState(false);
 
   const handleDestroyUse = (e) => {
@@ -24,18 +24,15 @@ function AdditionalPropertyDetails({ editIndex }) {
           <Typography as="p" variant="body1" mb={3}>
             Basisangaben
           </Typography>
-          <Grid
-            container
-            spacing={4}
-            marginLeft={0}
-            width="100%"
-            className="bg_main applicant_form">
-            <Basisangaben
-              type="existingProperty"
-              editIndex={editIndex}
-              handleDestroyUse={handleDestroyUse}
-            />
-          </Grid>
+
+          <Basisangaben
+            type="existingProperty"
+            editIndex={editIndex}
+            submitForms={submitForms}
+            collectData={collectData}
+            setSubmitForms={setSubmitForms}
+            handleDestroyUse={handleDestroyUse}
+          />
         </Box>
         {!destroyUse && (
           <>

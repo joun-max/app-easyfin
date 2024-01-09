@@ -5,6 +5,7 @@ import PropertyForm from '@/views/components/forms/PropertyForm';
 import { useAuth } from '@/hooks/useAuth';
 import AdditionalPropertyDetails from './AdditionalPropertyDetails';
 import Loans from '@/views/components/forms/applicantStep2/Loans';
+import { ExistRealEstateRecEnum } from '@/utils/LoanAppEnums ';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -27,6 +28,32 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
   const [editIndex, setEditIndex] = useState(undefined);
   const [haveProperty, setHaveProperty] = useState(false);
   const [loanCapture, setLoanCapture] = useState({});
+  const [submitAdditional, setSubmitAdditional] = useState(false);
+
+  const collectAdditionalData = (type, data) => {
+    console.log('EXISTING IMMOBILE', type, data);
+    if (type === 'building') {
+      setApplicantData((prevData) => ({
+        ...prevData,
+        households: prevData.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household.financialSituation,
+            existingImmobilienCapture: {
+              '@type': ExistRealEstateRecEnum.VORHANDENE_BESTEHENDE_IMMOBILIEN,
+              existingImmobilien:
+                household.financialSituation.existingImmobilienCapture.existingImmobilien.map(
+                  (immo, index) => ({
+                    ...immo,
+                    ...data
+                  })
+                )
+            }
+          }
+        }))
+      }));
+    }
+  };
 
   const handleHaveProperty = (is) => {
     setHaveProperty(is);
@@ -65,6 +92,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
   const closeModal = () => {
     setOpenPropertyModal(false);
     setEditIndex(undefined);
+    setSubmitAdditional(false);
   };
 
   const removeProperty = () => {
@@ -82,9 +110,16 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
     setLoanCapture({});
     setEditIndex(null);
   };
+
+  const saveAdditionalData = () => {
+    if (!submitAdditional) {
+      setSubmitAdditional(true);
+    }
+  };
+
   return (
     <>
-      {console.log(editIndex, loanCapture)}
+      {console.log('applicant at immo', applicantData)}
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>Other property:</span>{' '}
@@ -215,7 +250,12 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                         )}
                         {loanCapture[index] && (
                           <>
-                            <Loans handleNoLoans={handleNoLoans} />
+                            <Loans
+                              handleNoLoans={handleNoLoans}
+                              collectData={collectAdditionalData}
+                              submitForms={submitAdditional}
+                              editIndex={editIndex}
+                            />
                           </>
                         )}
                       </Grid>
@@ -277,7 +317,12 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
               <Icon icon="carbon:close" />
             </IconButton>
           </Stack>
-          <AdditionalPropertyDetails editIndex={editIndex} />
+          <AdditionalPropertyDetails
+            collectData={collectAdditionalData}
+            submitForms={submitAdditional}
+            setSubmitForms={setSubmitAdditional}
+            editIndex={editIndex}
+          />
           <Stack
             direction="row"
             justifyContent="end"
@@ -293,7 +338,9 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
             <Button variant="outlined" onClick={closeModal}>
               Cancel
             </Button>
-            <Button variant="contained">Save</Button>
+            <Button variant="contained" onClick={saveAdditionalData}>
+              Save
+            </Button>
           </Stack>
         </Box>
       </Modal>

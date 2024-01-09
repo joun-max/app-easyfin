@@ -18,7 +18,10 @@ function VariableIncome({ closeSideBar }) {
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.incomes
       ?.totalVariableIncomeMonthly
-      ? applicantData.households?.['0']?.financialSituation?.incomes?.totalVariableIncomeMonthly
+      ? {
+          totalVariableIncomeMonthly:
+            applicantData.households?.['0']?.financialSituation?.incomes?.totalVariableIncomeMonthly
+        }
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
@@ -30,7 +33,7 @@ function VariableIncome({ closeSideBar }) {
             ...household?.financialSituation,
             incomes: {
               ...household?.financialSituation?.incomes,
-              totalVariableIncomeMonthly: values
+              totalVariableIncomeMonthly: values.totalVariableIncomeMonthly
             }
           }
         }))
@@ -54,10 +57,14 @@ function VariableIncome({ closeSideBar }) {
             name="totalVariableIncomeMonthly"
             value={formik.values.totalVariableIncomeMonthly}
             onChange={formik.handleChange}
+            error={
+              formik.touched.totalVariableIncomeMonthly &&
+              Boolean(formik.errors.totalVariableIncomeMonthly)
+            }
+            helperText={
+              formik.touched.totalVariableIncomeMonthly && formik.errors.totalVariableIncomeMonthly
+            }
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.totalVariableIncomeMonthly && formik.errors.totalVariableIncomeMonthly}
-          </Typography>
         </Grid>
 
         <Grid item xs={12}>
