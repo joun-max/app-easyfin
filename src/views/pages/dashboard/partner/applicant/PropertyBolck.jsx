@@ -1,5 +1,5 @@
 import { Box, Stack, Typography, Drawer, IconButton, Grid, Button, Modal } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import PropertyForm from '@/views/components/forms/PropertyForm';
 import { useAuth } from '@/hooks/useAuth';
@@ -30,9 +30,31 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
   const [loanCapture, setLoanCapture] = useState({});
   const [submitAdditional, setSubmitAdditional] = useState(false);
 
+  useEffect(() => {
+    let property =
+      applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+        ?.existingImmobilien;
+
+    if (property && Array.isArray(property)) {
+      property.map((item, index) => {
+        if (item.loanListCapture?.loanList) {
+          setLoanCapture((prev) => ({
+            ...prev,
+            [index]: true
+          }));
+        }
+      });
+    }
+  }, [applicantData]);
+
   const collectAdditionalData = (type, data) => {
-    console.log('EXISTING IMMOBILE', type, data);
+  
     if (type === 'building') {
+      let existeingProperty =
+        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien;
+
+      existeingProperty[editIndex] = { ...existeingProperty[editIndex], ...data };
       setApplicantData((prevData) => ({
         ...prevData,
         households: prevData.households.map((household) => ({
@@ -41,17 +63,27 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
             ...household.financialSituation,
             existingImmobilienCapture: {
               '@type': ExistRealEstateRecEnum.VORHANDENE_BESTEHENDE_IMMOBILIEN,
-              existingImmobilien:
-                household.financialSituation.existingImmobilienCapture.existingImmobilien.map(
-                  (immo, index) => ({
-                    ...immo,
-                    ...data
-                  })
-                )
+              existingImmobilien: existeingProperty
             }
           }
         }))
       }));
+    }
+
+    if (type === 'use') {
+      let existeingProperty =
+        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien;
+
+      existeingProperty[editIndex] = {
+        ...existeingProperty[editIndex],
+        building: {
+          ...existeingProperty[editIndex]?.building,
+          use: { ...existeingProperty[editIndex]?.building?.use, ...data }
+        }
+      };
+
+      console.log(existeingProperty);
     }
   };
 
@@ -251,9 +283,11 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                         {loanCapture[index] && (
                           <>
                             <Loans
+                              type="existingProperty"
+                              loanCapture={loanCapture}
                               handleNoLoans={handleNoLoans}
-                              collectData={collectAdditionalData}
-                              submitForms={submitAdditional}
+                              collectData={collectData}
+                              submitForms={submitForms}
                               editIndex={editIndex}
                             />
                           </>
@@ -276,6 +310,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
         </>
       )}
 
+      {/* Another property add form */}
       <Drawer
         open={sideBar}
         anchor="right"
@@ -299,6 +334,8 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
         </Stack>
         <PropertyForm closeSideBar={colseSideBar} mode={mode} editIndex={editIndex} />
       </Drawer>
+
+      {/* Additional data modal */}
       <Modal
         open={openPropertyModal}
         onClose={closeModal}

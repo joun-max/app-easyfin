@@ -10,16 +10,12 @@ import {
   Radio,
   RadioGroup
 } from '@mui/material';
-import React, { useState, useEffect } from 'react';
+import React, {  useEffect } from 'react';
 import { useFormik } from 'formik';
-import * as yup from 'yup';
+import { useAuth } from '@/hooks/useAuth';
 
-function Nutzung({ destroy }) {
-  const [isCommercial, setIsCommercial] = useState('no');
-
-  const handleIsCommercial = (e) => {
-    setIsCommercial(e.target.value);
-  };
+function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
     reside: {
@@ -29,140 +25,87 @@ function Nutzung({ destroy }) {
       }
     },
     businessCapture: {
-      '@type': ''
+      '@type': 'KEINE_BESTEHENDEN_IMMOBILIEN'
     }
   };
 
   const formik = useFormik({
-    initialValues: initialState,
-    //   validationSchema: Schema,
+    initialValues:
+      type === 'existingProperty'
+        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien?.[editIndex]?.immobilie?.typ?.building?.use
+          ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien?.[editIndex]?.immobilie?.typ?.building?.use
+          : initialState
+        : applicantData.financeObject.immobilie?.immobilie?.typ?.building?.use
+          ? applicantData.financeObject.immobilie?.immobilie?.typ?.building?.use
+          : initialState,
     onSubmit: (values) => {
-      console.log('values', values);
+      if (submitForms) {
+        let property =
+          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien;
+        property[editIndex] = {
+          ...property?.[editIndex],
+          immobilie: {
+            ...property?.[editIndex]?.immobilie,
+            typ: {
+              ...property?.[editIndex]?.immobilie?.typ,
+              building: {
+                ...property?.[editIndex]?.immobilie?.typ?.building,
+                use: values
+              }
+            }
+          }
+        };
+        console.log('property', property);
+
+        // setApplicantData((prevState) => ({
+        //   ...prevState,
+        //   households: prevState.households.map((household) => ({
+        //     ...household,
+        //     financialSituation:{
+        //       ...household.financialSituation,
+        //       existingImmobilienCapture:
+        //     }
+        //     }
+        //   }))
+        // }));
+      }
     }
   });
+
   useEffect(() => {
     if (destroy) formik.resetForm();
   }, [destroy]);
 
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    formik.submitForm();
+  };
+
   return (
-    <>
-      <Grid item xs={12} sm={3}>
-        <Typography as="label" variant="label1" mb={1}>
-          Total living space
-        </Typography>
-        <Box position="relative">
-          <CsTextFieldSM
-            fullWidth
-            type="text"
-            className="w_100 c_input border_0"
-            name="reside.totalArea"
-            value={formik.values.reside?.totalArea}
-            onChange={formik.handleChange}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="end">
-                  m<sup>2</sup>
-                </InputAdornment>
-              )
-            }}
-          />
-        </Box>
-      </Grid>
-      <Grid item xs={12}>
-        <Typography as="label" variant="label1" mt={1}>
-          How is the living space used?
-        </Typography>
-        <FormControl fullWidth>
-          <RadioGroup
-            row
-            name="reside.typeOfUse['@type']"
-            value={formik.values.reside?.typeOfUse?.['@type']}
-            onChange={formik.handleChange}
-            aria-labelledby="demo-row-radio-buttons-group-label">
-            <FormControlLabel value="TypeOfUseSelf" control={<Radio />} label="self used" />
-            <FormControlLabel value="TypeOfUseRented" control={<Radio />} label="Rented" />
-            <FormControlLabel value="TypeOfUsePartlyRented" control={<Radio />} label="Both" />
-          </RadioGroup>
-        </FormControl>
-      </Grid>
-      {['TypeOfUseRented', 'TypeOfUsePartlyRented'].includes(
-        formik.values.reside?.typeOfUse?.['@type']
-      ) && (
-        <Grid item xs={12} sm={6}>
+    <form>
+      <Grid container spacing={2} marginLeft={0} width="100%" className="bg_main applicant_form">
+        <Grid item xs={12} sm={3}>
           <Typography as="label" variant="label1" mb={1}>
-            Rental income
+            Total living space
           </Typography>
           <Box position="relative">
             <CsTextFieldSM
               fullWidth
               type="text"
               className="w_100 c_input border_0"
-              name="reside.typeOfUse.rentalIncomeNetColdMonthly"
-              value={formik.values.reside?.typeOfUse?.rentalIncomeNetColdMonthly}
-              onChange={formik.handleChange}
-              InputProps={{
-                endAdornment: <InputAdornment position="end">€</InputAdornment>
-              }}
-            />
-          </Box>
-        </Grid>
-      )}
-      <Grid item xs={12} sm={6}>
-        {['TypeOfUsePartlyRented'].includes(formik.values.reside?.typeOfUse?.['@type']) && (
-          <>
-            <Typography as="label" variant="label1" mb={1}>
-              Rented living space
-            </Typography>
-            <Box position="relative">
-              <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="w_100 c_input border_0"
-                name="reside.typeOfUse.rentedSpace"
-                value={formik.values.reside?.typeOfUse?.rentedSpace}
-                onChange={formik.handleChange}
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      m<sup>2</sup>
-                    </InputAdornment>
-                  )
-                }}
-              />
-            </Box>
-          </>
-        )}
-      </Grid>
-      <Grid item xs={12}>
-        <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
-      </Grid>
-      <Grid item xs={12}>
-        <Typography as="label" variant="label1" mt={1}>
-          Commercial space available
-        </Typography>
-        <FormControl fullWidth>
-          <RadioGroup
-            row
-            onChange={(e) => handleIsCommercial(e)}
-            value={isCommercial}
-            aria-labelledby="demo-row-radio-buttons-group-label">
-            <FormControlLabel value={'yes'} control={<Radio />} label="Yes" />
-            <FormControlLabel value={'no'} control={<Radio />} label="No" />
-          </RadioGroup>
-        </FormControl>
-      </Grid>
-      {isCommercial === 'yes' && (
-        <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1" mb={1}>
-            Enter commercial area
-          </Typography>
-          <Box position="relative">
-            <CsTextFieldSM
-              fullWidth
-              type="text"
-              className="w_100 c_input border_0"
-              name="commmercialArea"
-              value={formik.values.commmercialArea}
+              name="reside.totalArea"
+              value={formik.values.reside?.totalArea}
               onChange={formik.handleChange}
               InputProps={{
                 endAdornment: (
@@ -174,30 +117,26 @@ function Nutzung({ destroy }) {
             />
           </Box>
         </Grid>
-      )}
-      {isCommercial === 'yes' && (
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mt={1}>
-            How is the Commercial area used?
+            How is the living space used?
           </Typography>
           <FormControl fullWidth>
             <RadioGroup
               row
+              name="reside.typeOfUse['@type']"
+              value={formik.values.reside?.typeOfUse?.['@type']}
               onChange={formik.handleChange}
-              value={formik.values.businessCapture?.['@type']}
-              aria-labelledby="demo-row-radio-buttons-group-label"
-              name="businessCapture['@type']">
+              aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel value="TypeOfUseSelf" control={<Radio />} label="self used" />
               <FormControlLabel value="TypeOfUseRented" control={<Radio />} label="Rented" />
               <FormControlLabel value="TypeOfUsePartlyRented" control={<Radio />} label="Both" />
             </RadioGroup>
           </FormControl>
         </Grid>
-      )}
-      {['TypeOfUseRented', 'TypeOfUsePartlyRented'].includes(
-        formik.values.businessCapture?.['@type']
-      ) &&
-        isCommercial === 'yes' && (
+        {['TypeOfUseRented', 'TypeOfUsePartlyRented'].includes(
+          formik.values.reside?.typeOfUse?.['@type']
+        ) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
               Rental income
@@ -207,20 +146,18 @@ function Nutzung({ destroy }) {
                 fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="CommmercialrentalIncome"
-                value={formik.values.CommmercialrentalIncome}
+                name="reside.typeOfUse.rentalIncomeNetColdMonthly"
+                value={formik.values.reside?.typeOfUse?.rentalIncomeNetColdMonthly}
                 onChange={formik.handleChange}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
               />
-              <span className="input-props"></span>
             </Box>
           </Grid>
         )}
-      <Grid item xs={12} sm={6}>
-        {['TypeOfUsePartlyRented'].includes(formik.values.businessCapture?.['@type']) &&
-          isCommercial === 'yes' && (
+        <Grid item xs={12} sm={6}>
+          {['TypeOfUsePartlyRented'].includes(formik.values.reside?.typeOfUse?.['@type']) && (
             <>
               <Typography as="label" variant="label1" mb={1}>
                 Rented living space
@@ -230,8 +167,8 @@ function Nutzung({ destroy }) {
                   fullWidth
                   type="text"
                   className="w_100 c_input border_0"
-                  name="rentedCommercialSpace"
-                  value={formik.values.rentedCommercialSpace}
+                  name="reside.typeOfUse.rentedSpace"
+                  value={formik.values.reside?.typeOfUse?.rentedSpace}
                   onChange={formik.handleChange}
                   InputProps={{
                     endAdornment: (
@@ -244,8 +181,134 @@ function Nutzung({ destroy }) {
               </Box>
             </>
           )}
+        </Grid>
+        <Grid item xs={12}>
+          <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
+        </Grid>
+        <Grid item xs={12}>
+          <Typography as="label" variant="label1" mt={1}>
+            Commercial space available
+          </Typography>
+          <FormControl fullWidth>
+            <RadioGroup
+              row
+              name="businessCapture['@type']"
+              value={formik.values.businessCapture?.['@type']}
+              onChange={formik.handleChange}
+              aria-labelledby="demo-row-radio-buttons-group-label">
+              <FormControlLabel
+                value={'VORHANDENE_BESTEHENDE_IMMOBILIEN'}
+                control={<Radio />}
+                label="Yes"
+              />
+              <FormControlLabel
+                value={'KEINE_BESTEHENDEN_IMMOBILIEN'}
+                control={<Radio />}
+                label="No"
+              />
+            </RadioGroup>
+          </FormControl>
+        </Grid>
+        {formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
+          <Grid item xs={12} sm={4}>
+            <Typography as="label" variant="label1" mb={1}>
+              Enter commercial area
+            </Typography>
+            <Box position="relative">
+              <CsTextFieldSM
+                fullWidth
+                type="text"
+                className="w_100 c_input border_0"
+                name="businessCapture.business.totalArea"
+                value={formik.values.businessCapture?.business?.totalArea}
+                onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      m<sup>2</sup>
+                    </InputAdornment>
+                  )
+                }}
+              />
+            </Box>
+          </Grid>
+        )}
+        {formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
+          <Grid item xs={12}>
+            <Typography as="label" variant="label1" mt={1}>
+              How is the Commercial area used?
+            </Typography>
+            <FormControl fullWidth>
+              <RadioGroup
+                row
+                onChange={formik.handleChange}
+                value={formik.values.businessCapture?.business?.typeOfUse?.['@type']}
+                aria-labelledby="demo-row-radio-buttons-group-label"
+                name="businessCapture.business.typeOfUse['@type']">
+                <FormControlLabel value="TypeOfUseSelf" control={<Radio />} label="self used" />
+                <FormControlLabel value="TypeOfUseRented" control={<Radio />} label="Rented" />
+                <FormControlLabel value="TypeOfUsePartlyRented" control={<Radio />} label="Both" />
+              </RadioGroup>
+            </FormControl>
+          </Grid>
+        )}
+        {['TypeOfUseRented', 'TypeOfUsePartlyRented'].includes(
+          formik.values.businessCapture?.business?.typeOfUse?.['@type']
+        ) &&
+          formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
+            <Grid item xs={12} sm={6}>
+              <Typography as="label" variant="label1" mb={1}>
+                Rental income
+              </Typography>
+              <Box position="relative">
+                <CsTextFieldSM
+                  fullWidth
+                  type="text"
+                  className="w_100 c_input border_0"
+                  name="businessCapture.business.typeOfUse.rentedSpace"
+                  value={formik.values.businessCapture?.business?.typeOfUse?.rentedSpace}
+                  onChange={formik.handleChange}
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
+                />
+                <span className="input-props"></span>
+              </Box>
+            </Grid>
+          )}
+        <Grid item xs={12} sm={6}>
+          {['TypeOfUsePartlyRented'].includes(
+            formik.values.businessCapture?.business?.typeOfUse?.['@type']
+          ) &&
+            formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
+              <>
+                <Typography as="label" variant="label1" mb={1}>
+                  Rented living space
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="text"
+                    className="w_100 c_input border_0"
+                    name="businessCapture.business.typeOfUse.rentalIncomeNetColdMonthly"
+                    value={
+                      formik.values.businessCapture?.business?.typeOfUse?.rentalIncomeNetColdMonthly
+                    }
+                    onChange={formik.handleChange}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          m<sup>2</sup>
+                        </InputAdornment>
+                      )
+                    }}
+                  />
+                </Box>
+              </>
+            )}
+        </Grid>
       </Grid>
-    </>
+    </form>
   );
 }
 

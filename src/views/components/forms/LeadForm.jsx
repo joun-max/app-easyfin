@@ -421,18 +421,18 @@ function LeadForm({ close, reload }) {
                     <MenuItem value="KAUF">
                       <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
                     </MenuItem>
-                    {/* <MenuItem value="Own construction project">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-                  </MenuItem>
-                  <MenuItem value="Modernization">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-                  </MenuItem>
-                  <MenuItem value="Refinance">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-                  </MenuItem>
-                  <MenuItem value="Capital Raising">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-                  </MenuItem> */}
+                    <MenuItem value="NEUBAU">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                    </MenuItem>
+                    <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                    </MenuItem>
+                    <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                    </MenuItem>
+                    <MenuItem value="KAPITALBESCHAFFUNG">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                    </MenuItem>
                   </Select>
                 </FormControl>
               </Grid>

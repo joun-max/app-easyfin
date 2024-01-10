@@ -40,27 +40,36 @@ function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSub
               <Typography as="p" variant="body1" mb={3}>
                 Nutzung
               </Typography>
-              <Grid
-                container
-                spacing={2}
-                marginLeft={0}
-                width="100%"
-                className="bg_main applicant_form">
-                <Nutzung type="existingProperty" editIndex={editIndex} destroy={destroyUse} />
-              </Grid>
+
+              <Nutzung
+                type="existingProperty"
+                editIndex={editIndex}
+                destroy={destroyUse}
+                submitForms={submitForms}
+                collectData={collectData}
+                setSubmitForms={setSubmitForms}
+              />
 
               <Typography as="p" variant="body1" mt={3} mb={3}>
                 Additional information
               </Typography>
-              <Grid
-                container
-                spacing={2}
-                marginLeft={0}
-                width="100%"
-                className="bg_main applicant_form">
-                <Additional type="existingProperty" editIndex={editIndex} destroy={destroyUse} />
-                <LeaseHold type="existingProperty" editIndex={editIndex} destroy={destroyUse} />
-              </Grid>
+
+              <Additional
+                type="existingProperty"
+                editIndex={editIndex}
+                destroy={destroyUse}
+                submitForms={submitForms}
+                collectData={collectData}
+                setSubmitForms={setSubmitForms}
+              />
+              <LeaseHold
+                type="existingProperty"
+                editIndex={editIndex}
+                destroy={destroyUse}
+                submitForms={submitForms}
+                collectData={collectData}
+                setSubmitForms={setSubmitForms}
+              />
             </Box>
           </>
         )}

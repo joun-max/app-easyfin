@@ -12,9 +12,8 @@ import {
 } from '@mui/material';
 import { CsSelectSM, CsTextFieldSM, CsFomControlLabel } from '@/@core/components/styledComponents';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useFormik } from 'formik';
-import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
 
@@ -26,13 +25,13 @@ function Basisangaben({
   submitForms,
   setSubmitForms
 }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData } = useAuth();
   const formik = useFormik({
     initialValues:
       type === 'existingProperty'
         ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
             ?.existingImmobilien[editIndex]
-        : {},
+        : applicantData.financeObject.immobilie,
 
     onSubmit: (values) => {
       if (submitForms) {
@@ -57,7 +56,6 @@ function Basisangaben({
   return (
     <form>
       <Grid container spacing={4} marginLeft={0} width="100%" className="bg_main applicant_form">
-        {console.log('ERRORS', formik.values)}
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
             Street
@@ -288,7 +286,10 @@ function Basisangaben({
               house type
             </Typography>
             <FormControl fullwidth>
-              <CsSelectSM onChange={formik.handleChange} name="houseType">
+              <CsSelectSM
+                onChange={formik.handleChange}
+                name="immobilie.typ.houseType"
+                value={formik.values.immobilie?.typ?.houseType}>
                 <MenuItem value="FREISTEHEND">Detached House</MenuItem>
                 <MenuItem value="KOPFHAUS">End-of-Terrace House</MenuItem>
                 <MenuItem value="MITTELHAUS">Mid-Terrace House</MenuItem>
@@ -380,7 +381,7 @@ function Basisangaben({
               <FormControl fullWidth>
                 <RadioGroup
                   aria-labelledby="demo-controlled-radio-buttons-group"
-                  name="immobilie?.typ?.usableSpace?.topFloor"
+                  name="immobilie.typ.usableSpace.topFloor"
                   value={formik.values.immobilie?.typ?.usableSpace?.topFloor}
                   onChange={formik.handleChange}>
                   <CsFomControlLabel
@@ -417,7 +418,7 @@ function Basisangaben({
               <FormControl fullWidth>
                 <RadioGroup
                   aria-labelledby="demo-controlled-radio-buttons-group"
-                  name="immobilie?.typ?.usableSpace?.topFloor"
+                  name="immobilie.typ.usableSpace.basement"
                   value={formik.values.immobilie?.typ?.usableSpace?.basement}
                   onChange={formik.handleChange}>
                   <CsFomControlLabel
@@ -464,7 +465,7 @@ function Basisangaben({
                 fullWidth
                 type="number"
                 className="w_100 c_input border_0"
-                name="immobilie?.typ.coOwnershipShare.portion"
+                name="immobilie.typ.coOwnershipShare.portion"
                 value={formik.values.immobilie?.typ?.coOwnershipShare?.portion}
                 onChange={formik.handleChange}
               />
@@ -478,7 +479,7 @@ function Basisangaben({
                 fullWidth
                 type="number"
                 className="w_100 c_input border_0"
-                name="immobilie?.typ.coOwnershipShare.total"
+                name="immobilie.typ.coOwnershipShare.total"
                 value={formik.values.immobilie?.typ?.coOwnershipShare?.total}
                 onChange={formik.handleChange}
               />
@@ -502,7 +503,7 @@ function Basisangaben({
                 fullWidth
                 type="number"
                 className="w_100 c_input border_0"
-                name="immobilie?.typ.noOfResiUnitsInProperty"
+                name="immobilie.typ.noOfResiUnitsInProperty"
                 value={formik.values.immobilie?.typ?.noOfResiUnitsInProperty}
                 onChange={formik.handleChange}
               />
@@ -521,7 +522,7 @@ function Basisangaben({
               fullWidth
               type="number"
               className="w_100 c_input border_0"
-              name="immobilie?.typ.noOfCommUnitsInProperty"
+              name="immobilie.typ.noOfCommUnitsInProperty"
               value={formik.values.immobilie?.typ?.noOfCommUnitsInProperty}
               onChange={formik.handleChange}
             />
@@ -536,7 +537,7 @@ function Basisangaben({
               fullWidth
               type="text"
               className="w_100 c_input border_0"
-              name="immobilie?.typ.designationResiUnit"
+              name="immobilie.typ.designationResiUnit"
               value={formik.values.immobilie?.typ?.designationResiUnit}
               onChange={formik.handleChange}
             />

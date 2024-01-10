@@ -17,18 +17,132 @@ import {
   InputAdornment
 } from '@mui/material';
 import { Icon } from '@iconify/react';
-import { useFormik, FieldArray } from 'formik';
-import * as yup from 'yup';
+import { useFormik } from 'formik';
+// import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
-import { ProductProvidersEnum } from '@/utils/LoanAppEnums ';
+import {
+  ExisitingLoanEnum,
+  ExistLoanRecordObjectEnum,
+  ExistRealEstateRecEnum,
+  LenderEnum,
+  ProductProvidersEnum
+} from '@/utils/LoanAppEnums ';
 import { serverDateFormat } from '@/utils/hepler';
 
-function Loans({ handleNoLoans }) {
+function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, editIndex }) {
   const { applicantData, setApplicantData } = useAuth();
   const initialState = {
     loanList: [
       {
+        referenzId: '',
+        loan: {
+          '@type': '',
+          lender: {},
+          mortgage: '',
+          loanAmount: '',
+          monthlyRate: '',
+          targetInterest: '',
+          interestRateFixedUntil: '',
+          endOfTerm: '',
+          residualDebt: {
+            current: '',
+            forTheReplacementDate: ''
+          },
+          loanAccountNumber: '',
+          primaryDebtType: ''
+        }
+      }
+    ]
+  };
+
+  const formik = useFormik({
+    initialValues: applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+      ?.existingImmobilien?.loanListCapture?.loanList
+      ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien?.loanListCapture?.loanList
+      : initialState,
+    onSubmit: (values) => {
+      if (Object.keys(loanCapture).length === 0) {
+        let sendData = {
+          '@type': ExistLoanRecordObjectEnum.KEINE_BESTEHENDE_DARLEHEN_DES_FINANZIERUNGSOBJEKTES
+        };
+        if (submitForms) {
+          if (type) {
+            let property =
+              applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                ?.existingImmobilien;
+
+            property[editIndex] = { ...property?.[editIndex], loanListCapture: sendData };
+            setApplicantData((prevData) => ({
+              ...prevData,
+              households: prevData.households.map((household) => ({
+                ...household,
+                financialSituation: {
+                  ...household.financialSituation,
+                  existingImmobilienCapture: {
+                    '@type': ExistRealEstateRecEnum.VORHANDENE_BESTEHENDE_IMMOBILIEN,
+                    existingImmobilien: property
+                  }
+                }
+              }))
+            }));
+          } else {
+            setApplicantData((prevData) => ({
+              ...prevData,
+              financeObject: {
+                ...prevData.financeObject,
+                loanListCapture: sendData
+              }
+            }));
+          }
+        }
+      } else {
+        let sendData = {
+          '@type':
+            ExistLoanRecordObjectEnum.VORHANDENE_BESTEHENDE_DARLEHEN_DES_FINANZIERUNGSOBJEKTES,
+          loanList: values.loanList
+        };
+        if (submitForms) {
+          if (type) {
+            let property =
+              applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                ?.existingImmobilien;
+
+            property[editIndex] = { ...property?.[editIndex], loanListCapture: sendData };
+            setApplicantData((prevData) => ({
+              ...prevData,
+              households: prevData.households.map((household) => ({
+                ...household,
+                financialSituation: {
+                  ...household.financialSituation,
+                  existingImmobilienCapture: {
+                    '@type': ExistRealEstateRecEnum.VORHANDENE_BESTEHENDE_IMMOBILIEN,
+                    existingImmobilien: property
+                  }
+                }
+              }))
+            }));
+          } else {
+            setApplicantData((prevData) => ({
+              ...prevData,
+              financeObject: {
+                ...prevData.financeObject,
+                loanListCapture: sendData
+              }
+            }));
+          }
+        }
+      }
+    }
+  });
+
+  const addToFieldArray = () => {
+    let index = formik.values['loanList'].length;
+
+    formik.setFieldValue(`loanList[${index}].loan`, {
+      referenzId: '',
+      loan: {
         '@type': '',
         lender: {},
         mortgage: '',
@@ -44,36 +158,6 @@ function Loans({ handleNoLoans }) {
         loanAccountNumber: '',
         primaryDebtType: ''
       }
-    ]
-  };
-
-  const formik = useFormik({
-    initialValues: initialState,
-    //   validationSchema: Schema,
-    onSubmit: (values) => {
-      console.log('values', values);
-    }
-  });
-
-  const addToFieldArray = () => {
-    console.log('clicked');
-    let index = formik.values['loanList'].length;
-
-    formik.setFieldValue(`loanList[${index}]`, {
-      '@type': '',
-      lender: {},
-      mortgage: '',
-      loanAmount: '',
-      monthlyRate: '',
-      targetInterest: '',
-      interestRateFixedUntil: '',
-      endOfTerm: '',
-      residualDebt: {
-        current: '',
-        forTheReplacementDate: ''
-      },
-      loanAccountNumber: '',
-      primaryDebtType: ''
     });
   };
 
@@ -86,8 +170,18 @@ function Loans({ handleNoLoans }) {
     handleNoLoans();
   };
 
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    formik.submitForm();
+  };
   return (
     <>
+      {console.log('formik.values', formik.values)}
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Stack
@@ -106,24 +200,7 @@ function Loans({ handleNoLoans }) {
             </Box>
           </Stack>
         </Box>
-        <Box>
-          {/* <Stack
-            direction="row"
-            alignItems="center"
-            gap={2}
-            sx={{ cursor: 'pointer' }}
-            // onClick={() => addToFieldArray("parkingSpace")}
-          >
-            <Box>
-              <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-            </Box>
-            <Box>
-              <Typography as="p" color="primary.main" variant="body1">
-                Request loan details
-              </Typography>
-            </Box>
-          </Stack> */}
-        </Box>
+        <Box></Box>
         <Box marginLeft="auto">
           <Button variant="outlined" size="small" onClick={handleNoloans}>
             No loans available
@@ -131,8 +208,7 @@ function Loans({ handleNoLoans }) {
         </Box>
       </Stack>
       <form style={{ marginTop: '0.5rem' }}>
-        {console.log(formik.values.loanList)}
-        {formik.values.loanList.map((loan, index) => {
+        {formik.values.loanList.map((item, index) => {
           return (
             <Grid container spacing={2} key={index} mt={4}>
               <Grid item xs={12}>
@@ -144,15 +220,25 @@ function Loans({ handleNoLoans }) {
                 </Typography>
                 <FormControl>
                   <CsSelectSM
-                    name={`loanList[${index}]['@type']`}
-                    value={loan['@type']}
+                    name={`loanList[${index}].loan['@type']`}
+                    value={item.loan['@type']}
                     onChange={formik.handleChange}>
                     <MenuItem value="">--select--</MenuItem>
-                    <MenuItem value="Real Estate Loan">Real Estate Loan</MenuItem>
-                    <MenuItem value="Building savings loan">Building savings loan</MenuItem>
-                    <MenuItem value="Promotional loan">Promotional loan</MenuItem>
-                    <MenuItem value="Personal Loan">Personal Loan</MenuItem>
-                    <MenuItem value="Other">Other loans</MenuItem>
+                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
+                      {ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}
+                    </MenuItem>
+                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}>
+                      {ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}
+                    </MenuItem>
+                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}>
+                      {ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}
+                    </MenuItem>
+                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}>
+                      {ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}
+                    </MenuItem>
+                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}>
+                      {ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}
+                    </MenuItem>
                   </CsSelectSM>
                 </FormControl>
               </Grid>
@@ -164,8 +250,9 @@ function Loans({ handleNoLoans }) {
                   <Autocomplete
                     size="small"
                     onChange={(event, newValue) => {
-                      formik.setFieldValue(`loanList[${index}].lender`, {
-                        '@type': newValue
+                      formik.setFieldValue(`loanList[${index}].loan.lender`, {
+                        '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
+                        productProvider: newValue
                       });
                     }}
                     id="controllable-states-demo"
@@ -174,21 +261,21 @@ function Loans({ handleNoLoans }) {
                     renderInput={(params) => (
                       <TextField
                         sx={{ background: '#fff' }}
-                        name={`loanList[${index}].lender`}
+                        name={`loanList[${index}].loan.lender`}
                         {...params}
                         placeholder="Select bank"
                       />
                     )}
                   />
                 </FormControl>
-                {loan.lender['@type'] === 'other' && (
+                {item.loan.lender?.['@type'] === 'other' && (
                   <FormControl fullWidth>
                     <Typography as="p" variant="label1">
                       Name
                     </Typography>
                     <CsTextFieldSM
-                      name={`loanList[${index}].lender.name`}
-                      value={loan.lender?.name}
+                      name={`loanList[${index}].loan.lender.name`}
+                      value={item.loan.lender?.name}
                       onChange={formik.handleChange}
                     />
                   </FormControl>
@@ -205,8 +292,8 @@ function Loans({ handleNoLoans }) {
                           fullWidth
                           type="number"
                           className="w_100 c_input border_0"
-                          name={`loanList[${index}].mortgage`}
-                          value={loan.mortgage}
+                          name={`loanList[${index}].loan.mortgage`}
+                          value={item.loan.mortgage}
                           onChange={formik.handleChange}
                           InputProps={{
                             endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -223,8 +310,8 @@ function Loans({ handleNoLoans }) {
                           fullWidth
                           type="number"
                           className="w_100 c_input border_0"
-                          name={`loanList[${index}].loanAmount`}
-                          value={loan.loanAmount}
+                          name={`loanList[${index}].loan.loanAmount`}
+                          value={item.loan.loanAmount}
                           onChange={formik.handleChange}
                           InputProps={{
                             endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -240,8 +327,8 @@ function Loans({ handleNoLoans }) {
                         <CsTextFieldSM
                           fullWidthtype="number"
                           className="w_100 c_input border_0"
-                          name={`loanList[${index}].monthlyRate`}
-                          value={loan.monthlyRate}
+                          name={`loanList[${index}].loan.monthlyRate`}
+                          value={item.loan.monthlyRate}
                           onChange={formik.handleChange}
                           InputProps={{
                             endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -258,8 +345,8 @@ function Loans({ handleNoLoans }) {
                           fullWidth
                           type="number"
                           className="w_100 c_input border_0"
-                          name={`loanList[${index}].targetInterest`}
-                          value={loan.targetInterest}
+                          name={`loanList[${index}].loan.targetInterest`}
+                          value={item.loan.targetInterest}
                           onChange={formik.handleChange}
                           InputProps={{
                             endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -276,8 +363,8 @@ function Loans({ handleNoLoans }) {
                         fullWidth
                         type="date"
                         className="w_100 c_input border_0"
-                        name={`loanList[${index}].interestRateFixedUntil`}
-                        value={loan.interestRateFixedUntil}
+                        name={`loanList[${index}].loan.interestRateFixedUntil`}
+                        value={item.loan.interestRateFixedUntil}
                         onChange={formik.handleChange}
                       />
                     </Box>
@@ -290,8 +377,8 @@ function Loans({ handleNoLoans }) {
                         fullWidth
                         type="date"
                         className="w_100 c_input border_0"
-                        name={`loanList[${index}].endOfTerm`}
-                        value={loan.endOfTerm}
+                        name={`loanList[${index}].loan.endOfTerm`}
+                        value={item.loan.endOfTerm}
                         onChange={formik.handleChange}
                       />
                     </Box>
@@ -304,8 +391,8 @@ function Loans({ handleNoLoans }) {
                         fullWidth
                         type="text"
                         className="w_100 c_input border_0"
-                        name={`loanList[${index}].residualDebt.current`}
-                        value={loan.residualDebt?.current}
+                        name={`loanList[${index}].loan.residualDebt.current`}
+                        value={item.loan.residualDebt?.current}
                         onChange={formik.handleChange}
                       />
                     </Box>
@@ -318,8 +405,8 @@ function Loans({ handleNoLoans }) {
                         fullWidth
                         type="text"
                         className="w_100 c_input border_0"
-                        name={`loanList[${index}].residualDebt.forTheReplacementDate`}
-                        value={loan.residualDebt?.forTheReplacementDate}
+                        name={`loanList[${index}].loan.residualDebt.forTheReplacementDate`}
+                        value={item.loan.residualDebt?.forTheReplacementDate}
                         onChange={formik.handleChange}
                       />
                     </Box>
@@ -332,8 +419,8 @@ function Loans({ handleNoLoans }) {
                         fullWidth
                         type="text"
                         className="w_100 c_input border_0"
-                        name={`loanList[${index}].loanAccountNumber`}
-                        value={loan.loanAccountNumber}
+                        name={`loanList[${index}].loan.loanAccountNumber`}
+                        value={item.loan.loanAccountNumber}
                         onChange={formik.handleChange}
                       />
                     </Box>
@@ -344,8 +431,8 @@ function Loans({ handleNoLoans }) {
                       <FormControl>
                         <RadioGroup
                           row
-                          name={`loanList[${index}].primaryDebtType`}
-                          value={loan.primaryDebtType}
+                          name={`loanList[${index}].loan.primaryDebtType`}
+                          value={item.loan.primaryDebtType}
                           onChange={formik.handleChange}
                           aria-labelledby="demo-row-radio-buttons-group-label">
                           <FormControlLabel

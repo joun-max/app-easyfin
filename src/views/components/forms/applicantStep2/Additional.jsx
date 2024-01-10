@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Grid,
   Box,
@@ -13,54 +13,91 @@ import {
 } from '@mui/material';
 import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
+import { useAuth } from '@/hooks/useAuth';
 
-function Additional({ destroy }) {
+function Additional({ type, destroy, editIndex, collectData, submitForms, setSubmitForms }) {
+  const { applicantData } = useAuth();
   const initialState = {
     condition: '',
     furnishing: ''
   };
 
   const formik = useFormik({
-    initialValues: initialState,
+    initialValues:
+      type === 'existingProperty'
+        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien?.[editIndex]?.immobilie?.typ?.building
+          ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien?.[editIndex]?.immobilie?.typ?.building
+          : initialState
+        : applicantData.financeObject.immobilie?.immobilie?.typ?.building
+          ? applicantData.financeObject.immobilie?.immobilie?.typ?.building
+          : initialState,
     onSubmit: (values) => {
-      console.log('values', values);
+      if (submitForms) {
+        collectData('additional', values);
+      }
     }
   });
   useEffect(() => {
     if (destroy) formik.resetForm();
   }, [destroy]);
+
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    formik.submitForm();
+  };
+
   return (
-    <>
-      <Grid item xs={12} sm={4}>
-        <Typography as="label" variant="label1">
-          Furnishing
-        </Typography>
-        <FormControl fullWidth>
-          <CsSelectSM className="w_100 border_0 c_input" onChange={formik.handleChange}>
-            <MenuItem value="">--select--</MenuItem>
-            <MenuItem value="STARK_GEHOBEN">STRONG SUPPORTED</MenuItem>
-            <MenuItem value="GEHOBEN">RAISED</MenuItem>
-            <MenuItem value="MITTEL">MEDIUM</MenuItem>
-            <MenuItem value="EINFACH">SIMPLE</MenuItem>
-          </CsSelectSM>
-        </FormControl>
+    <form>
+      <Grid container spacing={2} marginLeft={0} width="100%" className="bg_main applicant_form">
+        <Grid item xs={12} sm={4}>
+          <Typography as="label" variant="label1">
+            Furnishing
+          </Typography>
+          <FormControl fullWidth>
+            <CsSelectSM
+              className="w_100 border_0 c_input"
+              onChange={formik.handleChange}
+              name="condition"
+              value={formik.values.condition}>
+              <MenuItem value="">--select--</MenuItem>
+              <MenuItem value="STARK_GEHOBEN">STRONG SUPPORTED</MenuItem>
+              <MenuItem value="GEHOBEN">RAISED</MenuItem>
+              <MenuItem value="MITTEL">MEDIUM</MenuItem>
+              <MenuItem value="EINFACH">SIMPLE</MenuItem>
+            </CsSelectSM>
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={4}>
+          <Typography as="label" variant="label1">
+            Condition
+          </Typography>
+          <FormControl fullWidth>
+            <CsSelectSM
+              className="w_100 border_0 c_input"
+              onChange={formik.handleChange}
+              name="furnishing"
+              value={formik.values.furnishing}>
+              <MenuItem value="">--select--</MenuItem>
+              <MenuItem value="SEHR_GUT">VERY GOOD</MenuItem>
+              <MenuItem value="GUT">GOOD</MenuItem>
+              <MenuItem value="MITTEL">MEDIUM</MenuItem>
+              <MenuItem value="MAESSIG">MODERATE</MenuItem>
+              <MenuItem value="SCHLECHT">BAD</MenuItem>
+            </CsSelectSM>
+          </FormControl>
+        </Grid>
       </Grid>
-      <Grid item xs={12} sm={4}>
-        <Typography as="label" variant="label1">
-          Condition
-        </Typography>
-        <FormControl fullWidth>
-          <CsSelectSM className="w_100 border_0 c_input" onChange={formik.handleChange}>
-            <MenuItem value="">--select--</MenuItem>
-            <MenuItem value="SEHR_GUT">VERY GOOD</MenuItem>
-            <MenuItem value="GUT">GOOD</MenuItem>
-            <MenuItem value="MITTEL">MEDIUM</MenuItem>
-            <MenuItem value="MAESSIG">MODERATE</MenuItem>
-            <MenuItem value="SCHLECHT">BAD</MenuItem>
-          </CsSelectSM>
-        </FormControl>
-      </Grid>
-    </>
+    </form>
   );
 }
 
