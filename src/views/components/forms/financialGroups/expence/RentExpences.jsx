@@ -21,7 +21,7 @@ function RentExpences({ closeSideBar }) {
     withFinancing: false
   };
   const Schema = yup.object({
-    amountMonthly: yup.number().required('Field is required'),
+    amountMonthly: yup.number().required('Field is required').typeError('Only number accepted'),
     withFinancing: yup.boolean()
   });
   const formik = useFormik({
@@ -57,15 +57,14 @@ function RentExpences({ closeSideBar }) {
           <TextField
             fullWidth
             size="small"
-            type="text"
+            type="number"
             className="w-100 c_input"
             name="amountMonthly"
             value={formik.values.amountMonthly}
             onChange={formik.handleChange}
+            error={formik.touched.amountMonthly && Boolean(formik.errors.amountMonthly)}
+            helperText={formik.touched.amountMonthly && formik.errors.amountMonthly}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.amountMonthly && formik.errors.amountMonthly}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <FormGroup>

@@ -10,7 +10,7 @@ import {
   Radio,
   RadioGroup
 } from '@mui/material';
-import React, {  useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -60,17 +60,16 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
         };
         console.log('property', property);
 
-        // setApplicantData((prevState) => ({
-        //   ...prevState,
-        //   households: prevState.households.map((household) => ({
-        //     ...household,
-        //     financialSituation:{
-        //       ...household.financialSituation,
-        //       existingImmobilienCapture:
-        //     }
-        //     }
-        //   }))
-        // }));
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            financialSituation: {
+              ...household.financialSituation,
+              existingImmobilienCapture: property
+            }
+          }))
+        }));
       }
     }
   });

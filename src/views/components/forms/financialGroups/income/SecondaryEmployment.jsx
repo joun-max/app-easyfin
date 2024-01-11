@@ -133,7 +133,6 @@ function SecondaryEmployment({ closeSideBar }) {
                       formik.errors.incomeFromSidelineActivities?.[index]?.startOfActivity
                     }
                   />
-                
                 </Grid>
               </Grid>
             </Grid>

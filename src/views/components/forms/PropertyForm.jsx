@@ -48,26 +48,29 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      setApplicantData((prevData) => ({
-        ...prevData,
-        households: prevData.households.map((household) => ({
-          ...household,
-          financialSituation: {
-            ...household.financialSituation,
-            existingImmobilienCapture: {
-              '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
-              existingImmobilien:
-                household?.financialSituation?.existingImmobilienCapture?.existingImmobilien
-                  .length > 0
-                  ? [
-                      ...household.financialSituation.existingImmobilienCapture.existingImmobilien,
-                      values
-                    ]
-                  : [values]
+      console.log('property', editIndex);
+      let property =
+        applicantData.households?.[0]?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien;
+      if (editIndex || editIndex === 0) {
+        property[editIndex] = { ...property?.[editIndex], ...values };
+        console.log(property);
+
+        setApplicantData((prevData) => ({
+          ...prevData,
+          households: prevData.households.map((household) => ({
+            ...household,
+            financialSituation: {
+              ...household.financialSituation,
+              existingImmobilienCapture: {
+                '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
+                existingImmobilien: property
+              }
             }
-          }
-        }))
-      }));
+          }))
+        }));
+      }
+
       closeSideBar(false);
     }
   });

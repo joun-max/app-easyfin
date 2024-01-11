@@ -2,44 +2,11 @@ import React, { useState } from 'react';
 import { Grid, Stack, Typography, Box, IconButton, Button, InputAdornment } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { CsTextArea, CsTextFieldSM } from '@/@core/components/styledComponents';
-import { useFormik, FieldArray } from 'formik';
-import * as yup from 'yup';
+import { RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
 
-function LandRegistration() {
+function LandRegistration({ formik }) {
   const [rightCapture, setRightCapture] = useState(false);
-  const [captureParcel, setCaptureParcel] = useState(false);
 
-  const initialState = {
-    '@type': '',
-    ort: '',
-    sheet: '',
-    districtCourt: '',
-    hallway: [
-      {
-        corridor: '',
-        hallway: '',
-        share: {
-          portion: '',
-          total: ''
-        },
-        size: ''
-      }
-    ],
-    rightsInDivision2Capture: {
-      '@type': '',
-      sum: '',
-      description: ''
-    },
-    notes: ''
-  };
-
-  const formik = useFormik({
-    initialValues: initialState,
-    //   validationSchema: Schema,
-    onSubmit: (values) => {
-      console.log('values', values);
-    }
-  });
   const addCaptureParcel = () => {
     let index = formik.values.hallway.length;
     let obj = {
@@ -224,14 +191,32 @@ function LandRegistration() {
           </Box>
           <Box>
             {!rightCapture && (
-              <Button variant="outlined" size="small" onClick={() => setRightCapture(true)}>
+              <Button
+                variant="outlined"
+                size="small"
+                onClick={() => {
+                  formik.setFieldValue(
+                    "rightsInDivision2Capture['@type']",
+                    RightsDepartment2RecordingEnum.VORHANDENE_RECHTE_ABTEILUNG_2
+                  );
+                  setRightCapture(true);
+                }}>
                 Capture
               </Button>
             )}
           </Box>
           <Box marginLeft="auto">
             {rightCapture && (
-              <Button variant="outlined" size="small" onClick={() => setRightCapture(false)}>
+              <Button
+                variant="outlined"
+                size="small"
+                onClick={() => {
+                  formik.setFieldValue(
+                    "rightsInDivision2Capture['@type']",
+                    RightsDepartment2RecordingEnum.KEINE_RECHTE_ABTEILUNG_2
+                  );
+                  setRightCapture(false);
+                }}>
                 No rights available
               </Button>
             )}
@@ -248,9 +233,9 @@ function LandRegistration() {
                   fullWidth
                   type="text"
                   className="w_100 c_input border_0"
-                  name={`rightsInDivision2Capture.amount`}
+                  name={`rightsInDivision2Capture.sum`}
                   onChange={formik.handleChange}
-                  value={formik.values.rightsInDivision2Capture?.amount}
+                  value={formik.values.rightsInDivision2Capture?.sum}
                   InputProps={{
                     endAdornment: <InputAdornment position="end">€</InputAdornment>
                   }}

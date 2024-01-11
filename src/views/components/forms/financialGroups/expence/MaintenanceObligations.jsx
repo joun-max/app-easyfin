@@ -33,6 +33,7 @@ function MaintenanceObligations({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
+      console.log(values, Object.values(values.maintenanceObligationsMonthly));
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -41,7 +42,9 @@ function MaintenanceObligations({ closeSideBar }) {
             ...household?.financialSituation,
             expenses: {
               ...household?.financialSituation?.expenses,
-              maintenanceObligationsMonthly: Object.values(values.maintenanceObligationsMonthly)
+              maintenanceObligationsMonthly: Object.values(
+                values.maintenanceObligationsMonthly
+              ).map((item) => Object.values(item)[0])
             }
           }
         }))
@@ -69,7 +72,6 @@ function MaintenanceObligations({ closeSideBar }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      
       <Grid container spacing={4}>
         {formik.values.maintenanceObligationsMonthly?.map((item, index) => {
           return (

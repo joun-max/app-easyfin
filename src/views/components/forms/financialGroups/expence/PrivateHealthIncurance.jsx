@@ -11,7 +11,7 @@ function PrivateHealthIncurance({ closeSideBar }) {
     amount: ''
   };
   const Schema = yup.object({
-    amount: yup.number().required('Field is required')
+    amount: yup.number().required('Field is required').typeError('Only number accepted')
   });
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.expenses
@@ -50,15 +50,14 @@ function PrivateHealthIncurance({ closeSideBar }) {
           <TextField
             fullWidth
             size="small"
-            type="text"
+            type="number"
             className="w-100 c_input"
             name="amount"
             value={formik.values.amount}
             onChange={formik.handleChange}
+            error={formik.touched.amount && Boolean(formik.errors.amount)}
+            helperText={formik.touched.amount && formik.errors.amount}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.amount && formik.errors.amount}
-          </Typography>
         </Grid>
 
         <Grid item xs={12}>

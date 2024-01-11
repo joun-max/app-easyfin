@@ -80,14 +80,14 @@ export const BasicInfoSchema = yup.object({
     if (showFinance) return schema.required('Field is required');
     return schema;
   }),
-  purchasePrice: yup.number().when('financingType', (showFinance, schema) => {
-    if (showFinance) return schema.required('Field is required');
-    return schema;
-  }),
-  maxDownPayment: yup.number().when('financingType', (showFinance, schema) => {
-    if (showFinance) return schema.required('Field is required');
-    return schema;
-  }),
+  // purchasePrice: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // maxDownPayment: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
   zip: yup.number().when('financingType', (showFinance, schema) => {
     if (showFinance) return schema.required('Field is required');
     return schema;
@@ -95,28 +95,42 @@ export const BasicInfoSchema = yup.object({
   city: yup.string().when('financingType', (showFinance, schema) => {
     if (showFinance) return schema.required('Field is required');
     return schema;
-  })
-  // capitalRaisingPrice: yup.number().required('Field is required'),
-  // currentPropertyValue: yup.number().required('Field is required'),
-  // modernizationCost: yup.number().required('Field is required'),
-  // landOwned: yup.number().required('Field is required'),
-  // landValue: yup.number().required('Field is required'),
-  // landPurchasePrice: yup.number().required('Field is required'),
-  // refinanceAmount: yup.number().required('Field is required')
+  }),
+  // capitalRaisingPrice: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // constructionCost: yup.number().when('financingType', (showFinance, schema) => {
+  //   console.log(showFinance);
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // currentPropertyValue: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // modernizationCost: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // refinanceAmount: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // })
 });
 
 export const createLoanSchema = yup.object({
   customer: yup.string().required('Field is required'),
   applyingAlone: yup.string().required('Field is required'),
   financingType: yup.string().required('Field is required'),
-  purchasePrice: yup.number().when('financingType', (showFinance, schema) => {
-    if (showFinance) return schema.required('Field is required');
-    return schema;
-  }),
-  maxDownPayment: yup.number().when('financingType', (showFinance, schema) => {
-    if (showFinance) return schema.required('Field is required');
-    return schema;
-  }),
+  // purchasePrice: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // maxDownPayment: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
   zip: yup.number().when('financingType', (showFinance, schema) => {
     if (showFinance) return schema.required('Field is required');
     return schema;
@@ -124,14 +138,39 @@ export const createLoanSchema = yup.object({
   city: yup.string().when('financingType', (showFinance, schema) => {
     if (showFinance) return schema.required('Field is required');
     return schema;
-  })
-  // capitalRaisingPrice: yup.number().required('Field is required'),
-  // currentPropertyValue: yup.number().required('Field is required'),
-  // modernizationCost: yup.number().required('Field is required'),
-  // landOwned: yup.number().required('Field is required'),
-  // landValue: yup.number().required('Field is required'),
-  // landPurchasePrice: yup.number().required('Field is required'),
-  // refinanceAmount: yup.number().required('Field is required')
+  }),
+  // capitalRaisingPrice: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // constructionCost: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // currentPropertyValue: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // modernizationCost: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // landOwned: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // landValue: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // landPurchasePrice: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // }),
+  // refinanceAmount: yup.number().when('financingType', (showFinance, schema) => {
+  //   if (showFinance) return schema.required('Field is required');
+  //   return schema;
+  // })
 });
 
 export const applicantOneSchema = yup.object({

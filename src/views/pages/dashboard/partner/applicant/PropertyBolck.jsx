@@ -48,7 +48,6 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
   }, [applicantData]);
 
   const collectAdditionalData = (type, data) => {
-  
     if (type === 'building') {
       let existeingProperty =
         applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
@@ -68,22 +67,6 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
           }
         }))
       }));
-    }
-
-    if (type === 'use') {
-      let existeingProperty =
-        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien;
-
-      existeingProperty[editIndex] = {
-        ...existeingProperty[editIndex],
-        building: {
-          ...existeingProperty[editIndex]?.building,
-          use: { ...existeingProperty[editIndex]?.building?.use, ...data }
-        }
-      };
-
-      console.log(existeingProperty);
     }
   };
 

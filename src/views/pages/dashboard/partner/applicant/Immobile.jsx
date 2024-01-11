@@ -13,6 +13,8 @@ import { Icon } from '@iconify/react';
 import FixedFooter from '@/views/includes/FixedFooter';
 import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
 import { CsSelectSM } from '@/@core/components/styledComponents';
+import LandRegister from '@/views/components/landRegistration';
+import ParkingSpaces from '@/views/components/parkingBlock';
 
 function Immobile() {
   const { applicantData, setApplicantData } = useAuth();
@@ -85,7 +87,7 @@ function Immobile() {
             marginLeft={0}
             width="100%"
             className="bg_main applicant_form">
-            <Basisangaben formik={formik} handleDestroyUse={handleDestroyUse} />
+            <Basisangaben handleDestroyUse={handleDestroyUse} />
           </Grid>
         </Box>
         {!destroyUse && (
@@ -137,130 +139,24 @@ function Immobile() {
         </Grid>
         <Grid item xs={12}></Grid>
         <Grid item xs={12}>
-          <Box mt={2}>
+          {/* <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
               <span style={{ fontWeight: 600 }}>Parking spaces:</span> Are there parking spaces or
               garages available?
             </Typography>
-          </Box>
+          </Box> */}
           <Box className="bg_main" mt={2} p={3}>
-            <Stack direction="row" alignItems="center" gap={5} flexWrap="wrap">
-              <Box>
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  gap={2}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => addToFieldArray('parkingSpace')}>
-                  <Box>
-                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-                  </Box>
-                  <Box>
-                    <Typography as="p" color="primary.main" variant="body1">
-                      Parking space
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  gap={2}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => addToFieldArray('carport')}>
-                  <Box>
-                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-                  </Box>
-                  <Box>
-                    <Typography as="p" color="primary.main" variant="body1">
-                      Carport
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  gap={2}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => addToFieldArray('garage')}>
-                  <Box>
-                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-                  </Box>
-                  <Box>
-                    <Typography as="p" color="primary.main" variant="body1">
-                      Garage
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  gap={2}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => addToFieldArray('doubleGarage')}>
-                  <Box>
-                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-                  </Box>
-                  <Box>
-                    <Typography as="p" color="primary.main" variant="body1">
-                      Double garage
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  gap={2}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => addToFieldArray('basementGarage')}>
-                  <Box>
-                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-                  </Box>
-                  <Box>
-                    <Typography as="p" color="primary.main" variant="body1">
-                      Basement garage
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  gap={2}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => addToFieldArray('undergroundParkingSpace')}>
-                  <Box>
-                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-                  </Box>
-                  <Box>
-                    <Typography as="p" color="primary.main" variant="body1">
-                      Underground parking space
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Box>
-            </Stack>
-
-            {/* Values components */}
-            <ParkingSpace formik={formik} />
+            <ParkingSpaces />
           </Box>
         </Grid>
         <Grid item xs={12}>
-          <Box mt={2}>
+          {/* <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
               <span style={{ fontWeight: 600 }}>Land register details:</span>
             </Typography>
-          </Box>
+          </Box> */}
           <Box className="bg_main applicant_form" mt={2} p={3}>
-            <LandRegistration />
+            <LandRegister />
           </Box>
         </Grid>
         <Grid item xs={12}>

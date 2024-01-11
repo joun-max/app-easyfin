@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   Grid,
   Box,
@@ -15,9 +15,8 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { LeaseRegiEnum } from '@/utils/LoanAppEnums ';
 
-function LeaseHold({ type, destroy, editIndex, collectData, submitForms, setSubmitForms }) {
-  const { applicantData } = useAuth();
-  const [haveLease, setHaveLease] = useState(false);
+function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData } = useAuth();
   const initialState = {
     '@type': '',
     groundRentAnnual: '',
@@ -38,7 +37,41 @@ function LeaseHold({ type, destroy, editIndex, collectData, submitForms, setSubm
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        collectData('additional', values);
+        if (type) {
+          let property =
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien;
+          property[editIndex] = {
+            ...property?.[editIndex],
+            immobilie: {
+              ...property?.[editIndex]?.immobilie,
+              leaseholdCapture: values
+            }
+          };
+          console.log('property', property);
+
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: property
+              }
+            }))
+          }));
+        } else {
+          setApplicantData((prevState) => ({
+            ...prevState,
+            financeObject: {
+              ...prevState.financeObject,
+              immobilie: {
+                ...prevState.financeObject.immobilie,
+                leaseholdCapture: values
+              }
+            }
+          }));
+        }
       }
     }
   });
@@ -135,8 +168,8 @@ function LeaseHold({ type, destroy, editIndex, collectData, submitForms, setSubm
                   fullWidth
                   type="text"
                   className="w_100 c_input border_0"
-                  name="groundRentAnnually"
-                  value={formik.values.groundRentAnnually}
+                  name="TermUntil"
+                  value={formik.values.TermUntil}
                   onChange={formik.handleChange}
                 />
               </Box>

@@ -30,7 +30,7 @@ function Basisangaben({
     initialValues:
       type === 'existingProperty'
         ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien[editIndex]
+            ?.existingImmobilien?.[editIndex]
         : applicantData.financeObject.immobilie,
 
     onSubmit: (values) => {
@@ -64,7 +64,7 @@ function Basisangaben({
             fullWidth
             type="text"
             name="immobilie.address.street"
-            value={formik.values.immobilie?.address?.street}
+            value={formik.values?.immobilie?.address?.street}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
@@ -79,7 +79,7 @@ function Basisangaben({
             fullWidth
             type="text"
             name="immobilie.address.houseNo"
-            value={formik.values.immobilie?.address?.houseNo}
+            value={formik.values?.immobilie?.address?.houseNo}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
@@ -94,7 +94,7 @@ function Basisangaben({
             fullWidth
             type="text"
             name="immobilie.address.plz"
-            value={formik.values.immobilie?.address?.plz}
+            value={formik.values?.immobilie?.address?.plz}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
@@ -109,7 +109,7 @@ function Basisangaben({
             fullWidth
             type="text"
             name="immobilie.address.ort"
-            value={formik.values.immobilie?.address?.ort}
+            value={formik.values?.immobilie?.address?.ort}
             onChange={formik.handleChange}
           />
           <Typography as="p" fontSize="13px" color="error.main">
@@ -124,7 +124,7 @@ function Basisangaben({
             <CsSelectSM
               fullWidth
               name="immobilie.typ['@type']"
-              value={formik.values.immobilie?.typ?.['@type']}
+              value={formik.values?.immobilie?.typ?.['@type']}
               onChange={(e) => {
                 formik.handleChange(e);
                 if (e.target.value === 'BAUGRUNDSTUECK') {
@@ -160,7 +160,7 @@ function Basisangaben({
               type="text"
               className="w_100 c_input border_0"
               name="immobilie.typ.plotSize"
-              value={formik.values.immobilie?.typ?.plotSize}
+              value={formik.values?.immobilie?.typ?.plotSize}
               onChange={formik.handleChange}
               inputProps={{
                 endAdornment: (
@@ -177,7 +177,7 @@ function Basisangaben({
         </Grid>
 
         {/* property type */}
-        {['BAUGRUNDSTUECK'].includes(formik.values.immobilie?.typ?.['@type']) && (
+        {['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
               Property Type
@@ -185,7 +185,7 @@ function Basisangaben({
             <FormControl>
               <RadioGroup
                 name="immobilie.typ.propertyType"
-                value={formik.values.immobilie?.typ?.propertyType}
+                value={formik.values?.immobilie?.typ?.propertyType}
                 onChange={formik.handleChange}>
                 <FormControlLabel
                   value="UNBEBAUTES_WOHNGRUNDSTUECK"
@@ -226,7 +226,7 @@ function Basisangaben({
           'MEHRFAMILIENHAUS',
           'REIHENHAUS',
           'ZWEIFAMILIENHAUS'
-        ].includes(formik.values.immobilie?.typ?.['@type']) && (
+        ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="label1" mb={1}>
@@ -236,7 +236,7 @@ function Basisangaben({
                 fullWidth
                 type="number"
                 name="immobilie.typ.building.constructionYear"
-                value={formik.values.immobilie?.typ?.building?.constructionYear}
+                value={formik.values?.immobilie?.typ?.building?.constructionYear}
                 onChange={formik.handleChange}
               />
             </Grid>
@@ -250,7 +250,7 @@ function Basisangaben({
                 type="text"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.building.numberOfFloors"
-                value={formik.values.immobilie?.typ?.building?.numberOfFloors}
+                value={formik.values?.immobilie?.typ?.building?.numberOfFloors}
                 onChange={formik.handleChange}
               />
             </Grid>
@@ -261,7 +261,7 @@ function Basisangaben({
               <FormControl fullwidth>
                 <CsSelectSM
                   name="immobilie.typ.building.constructionMethod"
-                  value={formik.values.immobilie?.typ?.building?.constructionMethod}
+                  value={formik.values?.immobilie?.typ?.building?.constructionMethod}
                   onChange={formik.handleChange}>
                   <MenuItem value="MASSIV">Solid</MenuItem>
                   <MenuItem value="HOLZ">Wood</MenuItem>
@@ -279,7 +279,7 @@ function Basisangaben({
 
         {/* house type */}
         {['MEHRFAMILIENHAUS', 'REIHENHAUS', 'ZWEIFAMILIENHAUS'].includes(
-          formik.values.immobilie?.typ?.['@type']
+          formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={4}>
             <Typography as="label" variant="label1" mb={1}>
@@ -289,7 +289,7 @@ function Basisangaben({
               <CsSelectSM
                 onChange={formik.handleChange}
                 name="immobilie.typ.houseType"
-                value={formik.values.immobilie?.typ?.houseType}>
+                value={formik.values?.immobilie?.typ?.houseType}>
                 <MenuItem value="FREISTEHEND">Detached House</MenuItem>
                 <MenuItem value="KOPFHAUS">End-of-Terrace House</MenuItem>
                 <MenuItem value="MITTELHAUS">Mid-Terrace House</MenuItem>
@@ -300,7 +300,7 @@ function Basisangaben({
 
         {/* Granny flat */}
         {['DOPPELHAUSHAELFTE', 'EINFAMILIENHAUS', 'REIHENHAUS'].includes(
-          formik.values.immobilie?.typ?.['@type']
+          formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
@@ -312,7 +312,7 @@ function Basisangaben({
                 onChange={formik.handleChange}
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="immobilie.typ.grannyFlatPresent"
-                value={formik.values.immobilie?.typ?.grannyFlatPresent}>
+                value={formik.values?.immobilie?.typ?.grannyFlatPresent}>
                 <CsFomControlLabel
                   sx={{ fontSize: '12px !important' }}
                   value={true}
@@ -332,7 +332,7 @@ function Basisangaben({
 
         {/* fabricated */}
         {['DOPPELHAUSHAELFTE', 'EINFAMILIENHAUS', 'ZWEIFAMILIENHAUS'].includes(
-          formik.values.immobilie?.typ?.['@type']
+          formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
@@ -344,7 +344,7 @@ function Basisangaben({
                 onChange={formik.handleChange}
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="immobilie.typ.prefabHouse"
-                value={formik.values.immobilie?.typ?.prefabHouse}>
+                value={formik.values?.immobilie?.typ?.prefabHouse}>
                 <CsFomControlLabel
                   sx={{ fontSize: '12px !important' }}
                   value="yes"
@@ -369,7 +369,7 @@ function Basisangaben({
           'MEHRFAMILIENHAUS',
           'REIHENHAUS',
           'ZWEIFAMILIENHAUS'
-        ].includes(formik.values.immobilie?.typ?.['@type']) && (
+        ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
             <Grid item xs={12}>
               &nbsp;
@@ -382,7 +382,7 @@ function Basisangaben({
                 <RadioGroup
                   aria-labelledby="demo-controlled-radio-buttons-group"
                   name="immobilie.typ.usableSpace.topFloor"
-                  value={formik.values.immobilie?.typ?.usableSpace?.topFloor}
+                  value={formik.values?.immobilie?.typ?.usableSpace?.topFloor}
                   onChange={formik.handleChange}>
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
@@ -419,7 +419,7 @@ function Basisangaben({
                 <RadioGroup
                   aria-labelledby="demo-controlled-radio-buttons-group"
                   name="immobilie.typ.usableSpace.basement"
-                  value={formik.values.immobilie?.typ?.usableSpace?.basement}
+                  value={formik.values?.immobilie?.typ?.usableSpace?.basement}
                   onChange={formik.handleChange}>
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
@@ -446,7 +446,7 @@ function Basisangaben({
         )}
 
         {/* co-owner share */}
-        {['EIGENTUMSWOHNUNG'].includes(formik.values.immobilie?.typ?.['@type']) && (
+        {['EIGENTUMSWOHNUNG'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
@@ -466,7 +466,7 @@ function Basisangaben({
                 type="number"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.coOwnershipShare.portion"
-                value={formik.values.immobilie?.typ?.coOwnershipShare?.portion}
+                value={formik.values?.immobilie?.typ?.coOwnershipShare?.portion}
                 onChange={formik.handleChange}
               />
             </Grid>
@@ -480,7 +480,7 @@ function Basisangaben({
                 type="number"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.coOwnershipShare.total"
-                value={formik.values.immobilie?.typ?.coOwnershipShare?.total}
+                value={formik.values?.immobilie?.typ?.coOwnershipShare?.total}
                 onChange={formik.handleChange}
               />
             </Grid>
@@ -491,7 +491,7 @@ function Basisangaben({
         )}
 
         {['EIGENTUMSWOHNUNG', 'MEHRFAMILIENHAUS'].includes(
-          formik.values.immobilie?.typ?.['@type']
+          formik.values?.immobilie?.typ?.['@type']
         ) && (
           <>
             <Grid item xs={12} sm={6}>
@@ -504,14 +504,14 @@ function Basisangaben({
                 type="number"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.noOfResiUnitsInProperty"
-                value={formik.values.immobilie?.typ?.noOfResiUnitsInProperty}
+                value={formik.values?.immobilie?.typ?.noOfResiUnitsInProperty}
                 onChange={formik.handleChange}
               />
             </Grid>
           </>
         )}
         {['EIGENTUMSWOHNUNG', 'MEHRFAMILIENHAUS'].includes(
-          formik.values.immobilie?.typ?.['@type']
+          formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
@@ -523,12 +523,12 @@ function Basisangaben({
               type="number"
               className="w_100 c_input border_0"
               name="immobilie.typ.noOfCommUnitsInProperty"
-              value={formik.values.immobilie?.typ?.noOfCommUnitsInProperty}
+              value={formik.values?.immobilie?.typ?.noOfCommUnitsInProperty}
               onChange={formik.handleChange}
             />
           </Grid>
         )}
-        {['EIGENTUMSWOHNUNG'].includes(formik.values.immobilie?.typ?.['@type']) && (
+        {['EIGENTUMSWOHNUNG'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
               designation housing unit
@@ -538,7 +538,7 @@ function Basisangaben({
               type="text"
               className="w_100 c_input border_0"
               name="immobilie.typ.designationResiUnit"
-              value={formik.values.immobilie?.typ?.designationResiUnit}
+              value={formik.values?.immobilie?.typ?.designationResiUnit}
               onChange={formik.handleChange}
             />
           </Grid>

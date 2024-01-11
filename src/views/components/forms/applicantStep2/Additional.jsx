@@ -1,22 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import {
-  Grid,
-  Box,
-  Typography,
-  Stack,
-  Divider,
-  FormControl,
-  MenuItem,
-  RadioGroup,
-  Radio,
-  FormControlLabel
-} from '@mui/material';
-import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
+import React, { useEffect } from 'react';
+import { Grid, Typography, FormControl, MenuItem } from '@mui/material';
+import { CsSelectSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 
-function Additional({ type, destroy, editIndex, collectData, submitForms, setSubmitForms }) {
-  const { applicantData } = useAuth();
+function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData } = useAuth();
   const initialState = {
     condition: '',
     furnishing: ''
@@ -35,7 +24,35 @@ function Additional({ type, destroy, editIndex, collectData, submitForms, setSub
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        collectData('additional', values);
+        let property =
+          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien;
+        property[editIndex] = {
+          ...property?.[editIndex],
+          immobilie: {
+            ...property?.[editIndex]?.immobilie,
+            typ: {
+              ...property?.[editIndex]?.immobilie?.typ,
+              building: {
+                ...property?.[editIndex]?.immobilie?.typ?.building,
+                condition: values.condition,
+                furnishing: values.furnishing
+              }
+            }
+          }
+        };
+        console.log('property', property);
+
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            financialSituation: {
+              ...household.financialSituation,
+              existingImmobilienCapture: property
+            }
+          }))
+        }));
       }
     }
   });

@@ -48,15 +48,14 @@ function SpouceSupport({ closeSideBar }) {
           <TextField
             fullWidth
             size="small"
-            type="text"
+            type="numer"
             className="w-100 c_input"
             name="totalSpousalSupport"
             value={formik.values.totalSpousalSupport}
             onChange={formik.handleChange}
+            error={formik.touched.totalSpousalSupport && Boolean(formik.errors.totalSpousalSupport)}
+            helperText={formik.touched.totalSpousalSupport && formik.errors.totalSpousalSupport}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.totalSpousalSupport && formik.errors.totalSpousalSupport}
-          </Typography>
         </Grid>
 
         <Grid item xs={12}>

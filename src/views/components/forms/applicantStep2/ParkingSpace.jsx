@@ -12,6 +12,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { ParkingSpaceRentalRecordEnum } from '@/utils/LoanAppEnums ';
 
 function ParkingSpace({ formik }) {
   const removeSpace = (key, index) => {
@@ -49,15 +50,15 @@ function ParkingSpace({ formik }) {
                       row
                       onChange={formik.handleChange}
                       aria-labelledby="demo-row-radio-buttons-group-label"
-                      name={`parkingSpace[${i}].rented`}
-                      value={p.rented || 'no'}>
+                      name={`parkingSpace[${i}].rentCapture['@type']`}
+                      value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
-                        value="yes"
+                        value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="Yes"
                       />
                       <FormControlLabel
-                        value="no"
+                        value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="No"
                       />
@@ -65,15 +66,16 @@ function ParkingSpace({ formik }) {
                   </FormControl>
                 </Box>
                 <Box>
-                  {p.rented === 'yes' && (
+                  {p?.rentCapture?.['@type'] ===
+                    ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
                         Amount
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
-                        name={`parkingSpace[${i}].amount`}
-                        value={p.amount}
+                        name={`parkingSpace[${i}].rentCapture.rentMonthly`}
+                        value={p?.rentCapture?.rentMonthly}
                         type="number"
                         onChange={formik.handleChange}
                         className="w_100 c_input border_0"
@@ -120,15 +122,15 @@ function ParkingSpace({ formik }) {
                       row
                       onChange={formik.handleChange}
                       aria-labelledby="demo-row-radio-buttons-group-label"
-                      name={`carport[${i}].rented`}
-                      value={p.rented || 'no'}>
+                      name={`carport[${i}].rentCapture['@type']`}
+                      value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
-                        value="yes"
+                        value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="Yes"
                       />
                       <FormControlLabel
-                        value="no"
+                        value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="No"
                       />
@@ -136,15 +138,16 @@ function ParkingSpace({ formik }) {
                   </FormControl>
                 </Box>
                 <Box>
-                  {p.rented === 'yes' && (
+                  {p?.rentCapture?.['@type'] ===
+                    ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
                         Amount
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
-                        name={`carport[${i}].amount`}
-                        value={p.amount}
+                        name={`carport[${i}].rentCapture.rentMonthly`}
+                        value={p?.rentCapture?.rentMonthly}
                         type="number"
                         onChange={formik.handleChange}
                         className="w_100 c_input border_0"
@@ -191,15 +194,15 @@ function ParkingSpace({ formik }) {
                       row
                       onChange={formik.handleChange}
                       aria-labelledby="demo-row-radio-buttons-group-label"
-                      name={`garage[${i}].rented`}
-                      value={p.rented || 'no'}>
+                      name={`garage[${i}].rentCapture['@type']`}
+                      value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
-                        value="yes"
+                        value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="Yes"
                       />
                       <FormControlLabel
-                        value="no"
+                        value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="No"
                       />
@@ -207,15 +210,16 @@ function ParkingSpace({ formik }) {
                   </FormControl>
                 </Box>
                 <Box>
-                  {p.rented === 'yes' && (
+                  {p?.rentCapture?.['@type'] ===
+                    ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
                         Amount
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
-                        name={`garage[${i}].amount`}
-                        value={p.amount}
+                        name={`garage[${i}].rentCapture.rentMonthly`}
+                        value={p?.rentCapture?.rentMonthly}
                         type="number"
                         onChange={formik.handleChange}
                         className="w_100 c_input border_0"
@@ -262,15 +266,15 @@ function ParkingSpace({ formik }) {
                       row
                       onChange={formik.handleChange}
                       aria-labelledby="demo-row-radio-buttons-group-label"
-                      name={`doubleGarage[${i}].rented`}
-                      value={p.rented || 'no'}>
+                      name={`doubleGarage[${i}].rentCapture['@type']`}
+                      value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
-                        value="yes"
+                        value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="Yes"
                       />
                       <FormControlLabel
-                        value="no"
+                        value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="No"
                       />
@@ -278,15 +282,16 @@ function ParkingSpace({ formik }) {
                   </FormControl>
                 </Box>
                 <Box>
-                  {p.rented === 'yes' && (
+                  {p?.rentCapture?.['@type'] ===
+                    ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
                         Amount
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
-                        name={`doubleGarage[${i}].amount`}
-                        value={p.amount}
+                        name={`doubleGarage[${i}].rentCapture.rentMonthly`}
+                        value={p?.rentCapture?.rentMonthly}
                         type="number"
                         onChange={formik.handleChange}
                         className="w_100 c_input border_0"
@@ -333,15 +338,15 @@ function ParkingSpace({ formik }) {
                       row
                       onChange={formik.handleChange}
                       aria-labelledby="demo-row-radio-buttons-group-label"
-                      name={`basementGarage[${i}].rented`}
-                      value={p.rented || 'no'}>
+                      name={`basementGarage[${i}].rentCapture['@type']`}
+                      value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
-                        value="yes"
+                        value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="Yes"
                       />
                       <FormControlLabel
-                        value="no"
+                        value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="No"
                       />
@@ -349,15 +354,16 @@ function ParkingSpace({ formik }) {
                   </FormControl>
                 </Box>
                 <Box>
-                  {p.rented === 'yes' && (
+                  {p?.rentCapture?.['@type'] ===
+                    ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
                         Amount
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
-                        name={`basementGarage[${i}].amount`}
-                        value={p.amount}
+                        name={`basementGarage[${i}].rentCapture.rentMonthly`}
+                        value={p?.rentCapture?.rentMonthly}
                         type="number"
                         onChange={formik.handleChange}
                         className="w_100 c_input border_0"
@@ -404,15 +410,15 @@ function ParkingSpace({ formik }) {
                       row
                       onChange={formik.handleChange}
                       aria-labelledby="demo-row-radio-buttons-group-label"
-                      name={`undergroundParkingSpace[${i}].rented`}
-                      value={p.rented || 'no'}>
+                      name={`undergroundParkingSpace[${i}].rentCapture['@type']`}
+                      value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
-                        value="yes"
+                        value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="Yes"
                       />
                       <FormControlLabel
-                        value="no"
+                        value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label="No"
                       />
@@ -420,15 +426,16 @@ function ParkingSpace({ formik }) {
                   </FormControl>
                 </Box>
                 <Box>
-                  {p.rented === 'yes' && (
+                  {p?.rentCapture?.['@type'] ===
+                    ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
                         Amount
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
-                        name={`undergroundParkingSpace[${i}].amount`}
-                        value={p.amount}
+                        name={`undergroundParkingSpace[${i}].rentCapture.rentMonthly`}
+                        value={p?.rentCapture?.rentMonthly}
                         type="number"
                         onChange={formik.handleChange}
                         className="w_100 c_input border_0"

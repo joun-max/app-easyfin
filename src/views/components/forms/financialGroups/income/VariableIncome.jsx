@@ -12,7 +12,10 @@ function VariableIncome({ closeSideBar }) {
   };
 
   const Schema = yup.object({
-    totalVariableIncomeMonthly: yup.number().required('Field is required')
+    totalVariableIncomeMonthly: yup
+      .number()
+      .required('Field is required')
+      .typeError('Only number accepted')
   });
 
   const formik = useFormik({
@@ -52,7 +55,7 @@ function VariableIncome({ closeSideBar }) {
           <TextField
             fullWidth
             size="small"
-            type="text"
+            type="number"
             className="w-100 c_input"
             name="totalVariableIncomeMonthly"
             value={formik.values.totalVariableIncomeMonthly}

@@ -74,8 +74,18 @@ function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSub
           </>
         )}
       </Stack>
-      <ParkingSpaces />
-      <LandRegister />
+      <ParkingSpaces
+        type="existingProperty"
+        editIndex={editIndex}
+        submitForms={submitForms}
+        setSubmitForms={setSubmitForms}
+      />
+      <LandRegister
+        type="existingProperty"
+        editIndex={editIndex}
+        submitForms={submitForms}
+        setSubmitForms={setSubmitForms}
+      />
     </>
   );
 }

@@ -50,10 +50,9 @@ function StocksForm({ closeSideBar }) {
             name="depositValue"
             value={formik.values.depositValue}
             onChange={formik.handleChange}
+            error={formik.touched.depositValue && Boolean(formik.errors.depositValue)}
+            helperText={formik.touched.depositValue && formik.errors.depositValue}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.depositValue && formik.errors.depositValue}
-          </Typography>
         </Grid>
         {/* <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>

@@ -1,19 +1,114 @@
 import React, { useState } from 'react';
 import { Stack, Typography, Box, Button } from '@mui/material';
-import { Icon } from '@iconify/react';
+import { useFormik } from 'formik';
 
 import { useAuth } from '@/hooks/useAuth';
-import LandRegistration from '../forms/applicantStep2/LandRegistration';
 
-function LandRegister() {
+import LandRegistration from '../forms/applicantStep2/LandRegistration';
+import { LandRegInfoRecordEnum } from '@/utils/LoanAppEnums ';
+
+function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
   const [captureLandRegister, setCaptureLandRegister] = useState(false);
+  const { applicantData, setApplicantData } = useAuth();
 
   const handlecaptureLandRegister = () => {
     setCaptureLandRegister(true);
+    formik.setFieldValue('@type', LandRegInfoRecordEnum.VORHANDENE_GRUNDBUCHANGABE);
   };
 
   const handleNoLandRegister = () => {
     setCaptureLandRegister(false);
+    formik.setFieldValue('@type', LandRegInfoRecordEnum.KEINE_GRUNDBUCHANGABE);
+  };
+
+  const initialState = {
+    '@type': '',
+    ort: '',
+    sheet: '',
+    districtCourt: '',
+    hallway: [
+      {
+        corridor: '',
+        hallway: '',
+        share: {
+          portion: '',
+          total: ''
+        },
+        size: ''
+      }
+    ],
+    rightsInDivision2Capture: {
+      '@type': '',
+      sum: '',
+      description: ''
+    },
+    notes: ''
+  };
+
+  const formik = useFormik({
+    initialValues:
+      type === 'existingProperty'
+        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien?.[editIndex]?.immobilie?.landRegInfoCapture
+          ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien?.[editIndex]?.immobilie?.landRegInfoCapture
+          : initialState
+        : applicantData.financeObject.immobilie?.immobilie?.landRegInfoCapture
+          ? applicantData.financeObject.immobilie?.immobilie?.landRegInfoCapture
+          : initialState,
+    //   validationSchema: Schema,
+    onSubmit: (values) => {
+      if (submitForms) {
+        if (type) {
+          let property =
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien;
+          property[editIndex] = {
+            ...property?.[editIndex],
+            immobilie: {
+              ...property?.[editIndex]?.immobilie,
+              landRegInfoCapture: values
+            }
+          };
+          console.log('property', property);
+
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: property
+              }
+            }))
+          }));
+        } else {
+          setApplicantData((prevState) => ({
+            ...prevState,
+            financeObject: {
+              ...prevState.financeObject,
+              immobilie: {
+                ...prevState.financeObject.immobilie,
+                landRegInfoCapture: values
+              }
+            }
+          }));
+        }
+      }
+    }
+  });
+
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    formik.submitForm();
   };
 
   return (
@@ -24,12 +119,14 @@ function LandRegister() {
         </Typography>
       </Box>
       <Box className="bg_main" mt={2} p={3}>
-        {!captureLandRegister && (
+        {(!captureLandRegister ||
+          formik.values['@type'] === LandRegInfoRecordEnum.KEINE_GRUNDBUCHANGABE) && (
           <Button variant="contained" siza="small" onClick={handlecaptureLandRegister}>
             Capture land register
           </Button>
         )}
-        {captureLandRegister && (
+        {(captureLandRegister ||
+          formik.values['@type'] === LandRegInfoRecordEnum.VORHANDENE_GRUNDBUCHANGABE) && (
           <>
             <Stack direction="row" alignItems="center" gap={5} flexWrap="wrap">
               <Box marginLeft="auto">
@@ -39,7 +136,12 @@ function LandRegister() {
               </Box>
             </Stack>
 
-            <LandRegistration />
+            <LandRegistration
+              formik={formik}
+              type="existingProperty"
+              editIndex={editIndex}
+              submitForms={submitForms}
+            />
           </>
         )}
       </Box>
