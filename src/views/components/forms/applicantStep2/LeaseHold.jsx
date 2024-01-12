@@ -94,7 +94,12 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
 
   return (
     <form>
-      <Grid container spacing={2} marginLeft={0} width="100%" className="bg_main applicant_form">
+      <Grid
+        container
+        spacing={2}
+        marginLeft={0}
+        width="100%"
+        className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={6} mt={4}>
           <Typography as="label" variant="label1">
             Leasehold building rights available?

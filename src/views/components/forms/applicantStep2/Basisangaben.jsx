@@ -25,17 +25,27 @@ function Basisangaben({
   submitForms,
   setSubmitForms
 }) {
-  const { applicantData } = useAuth();
+  const { applicantData, setApplicantData } = useAuth();
   const formik = useFormik({
     initialValues:
       type === 'existingProperty'
         ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
             ?.existingImmobilien?.[editIndex]
-        : applicantData.financeObject.immobilie,
+        : applicantData.financeObject,
 
     onSubmit: (values) => {
       if (submitForms) {
-        collectData('building', values);
+        if (type) {
+          collectData('building', values);
+        } else {
+          setApplicantData((prevState) => ({
+            ...prevState,
+            financeObject: {
+              ...prevState.financeObject,
+              immobilie: values
+            }
+          }));
+        }
       }
     }
   });
@@ -55,7 +65,12 @@ function Basisangaben({
 
   return (
     <form>
-      <Grid container spacing={4} marginLeft={0} width="100%" className="bg_main applicant_form">
+      <Grid
+        container
+        spacing={4}
+        marginLeft={0}
+        width="100%"
+        className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
             Street
@@ -126,7 +141,7 @@ function Basisangaben({
               name="immobilie.typ['@type']"
               value={formik.values?.immobilie?.typ?.['@type']}
               onChange={(e) => {
-                formik.handleChange(e);
+                formik.setFieldValue(`immobilie.typ['@type']`, e.target.value);
                 if (e.target.value === 'BAUGRUNDSTUECK') {
                   handleDestroyUse(true);
                 } else {

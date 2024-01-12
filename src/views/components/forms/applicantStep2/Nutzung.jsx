@@ -42,33 +42,51 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        let property =
-          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien;
-        property[editIndex] = {
-          ...property?.[editIndex],
-          immobilie: {
-            ...property?.[editIndex]?.immobilie,
-            typ: {
-              ...property?.[editIndex]?.immobilie?.typ,
-              building: {
-                ...property?.[editIndex]?.immobilie?.typ?.building,
-                use: values
+        if (type) {
+          let property =
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien;
+          property[editIndex] = {
+            ...property?.[editIndex],
+            immobilie: {
+              ...property?.[editIndex]?.immobilie,
+              typ: {
+                ...property?.[editIndex]?.immobilie?.typ,
+                building: {
+                  ...property?.[editIndex]?.immobilie?.typ?.building,
+                  use: values
+                }
+              }
+            }
+          };
+
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: property
+              }
+            }))
+          }));
+        }
+      } else {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          financeObject: {
+            ...prevState.financeObject,
+            immobilie: {
+              ...prevState.financeObject?.immobilie,
+              typ: {
+                ...prevState.financeObject?.immobilie?.typ,
+                building: {
+                  ...prevState.financeObject?.immobilie?.typ?.building,
+                  use: values
+                }
               }
             }
           }
-        };
-        console.log('property', property);
-
-        setApplicantData((prevState) => ({
-          ...prevState,
-          households: prevState.households.map((household) => ({
-            ...household,
-            financialSituation: {
-              ...household.financialSituation,
-              existingImmobilienCapture: property
-            }
-          }))
         }));
       }
     }
@@ -93,7 +111,12 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
 
   return (
     <form>
-      <Grid container spacing={2} marginLeft={0} width="100%" className="bg_main applicant_form">
+      <Grid
+        container
+        spacing={2}
+        marginLeft={0}
+        width="100%"
+        className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={3}>
           <Typography as="label" variant="label1" mb={1}>
             Total living space

@@ -118,7 +118,7 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
           <span style={{ fontWeight: 600 }}>Land register details:</span>
         </Typography>
       </Box>
-      <Box className="bg_main" mt={2} p={3}>
+      <Box className={type ? 'bg_main' : ''} mt={2} p={3}>
         {(!captureLandRegister ||
           formik.values['@type'] === LandRegInfoRecordEnum.KEINE_GRUNDBUCHANGABE) && (
           <Button variant="contained" siza="small" onClick={handlecaptureLandRegister}>

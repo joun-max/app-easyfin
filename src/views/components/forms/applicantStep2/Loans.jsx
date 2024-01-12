@@ -181,7 +181,6 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
   };
   return (
     <>
-      {console.log('formik.values', formik.values)}
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Stack

@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useFormik, FieldArray } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
-import { Grid, Stack, Typography, Box, Divider, FormControl, MenuItem } from '@mui/material';
+import { Grid, Stack, Typography, Box, Divider, Button, MenuItem } from '@mui/material';
 import Basisangaben from '@/views/components/forms/applicantStep2/Basisangaben';
 import Nutzung from '@/views/components/forms/applicantStep2/Nutzung';
 import Additional from '@/views/components/forms/applicantStep2/Additional';
@@ -19,6 +19,7 @@ import ParkingSpaces from '@/views/components/parkingBlock';
 function Immobile() {
   const { applicantData, setApplicantData } = useAuth();
   const [destroyUse, setDestroyUse] = React.useState(false);
+  const [haveLoans, setHaveLoans] = useState(false);
 
   const handleDestroyUse = (e) => {
     setDestroyUse(e);
@@ -72,7 +73,8 @@ function Immobile() {
     });
   };
 
-  const cancel = () => console.log('cancel');
+  const handleCaptureLoan = () => setHaveLoans(true);
+  const handleNoLoans = () => setHaveLoans(false);
 
   return (
     <>
@@ -101,10 +103,12 @@ function Immobile() {
               marginLeft={0}
               width="100%"
               className="bg_main applicant_form">
-              <Nutzung formik={formik} destroy={destroyUse} />
+              <Grid item xs={12}>
+                <Nutzung formik={formik} destroy={destroyUse} />
+              </Grid>
             </Grid>
 
-            <Typography as="p" variant="body1" mt={3}>
+            <Typography as="p" variant="body1" mt={3} mb={3}>
               Additional information
             </Typography>
             <Grid
@@ -113,13 +117,16 @@ function Immobile() {
               marginLeft={0}
               width="100%"
               className="bg_main applicant_form">
-              <Additional destroy={destroyUse} />
-
               <Grid item xs={12}>
-                <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+                <Additional destroy={destroyUse} />
               </Grid>
 
-              <LeaseHold destroy={destroyUse} />
+              <Grid item xs={12}>
+                <Divider sx={{ borderColor: '#000', borderWidth: '2px' }} />
+              </Grid>
+              <Grid item xs={12}>
+                <LeaseHold destroy={destroyUse} />
+              </Grid>
             </Grid>
           </Box>
         )}
@@ -160,7 +167,29 @@ function Immobile() {
           </Box>
         </Grid>
         <Grid item xs={12}>
-          <Loans formik={formik} />
+          <Typography as="p" variant="label1" mb={2}>
+            <Typography as="span" sx={{ fontWeight: 600 }}>
+              Darlehen:
+            </Typography>{' '}
+            Sind Rechte in Abteilung III im Grundbuch oder weitere Darlehen vorhanden?
+          </Typography>
+          {!haveLoans && (
+            <Stack direction="row" gap={4}>
+              <Button variant="outlined" sx={{ textTransform: 'initial' }} size="small">
+                Keine Darlehen vorhanden
+              </Button>
+              <Button
+                variant="outlined"
+                sx={{ textTransform: 'initial' }}
+                size="small"
+                onClick={() => handleCaptureLoan()}>
+                Erfassen
+              </Button>
+            </Stack>
+          )}
+          {haveLoans && (
+            <Loans formik={formik} loanCapture={haveLoans} handleNoLoans={handleNoLoans} />
+          )}
         </Grid>
       </Grid>
     </>

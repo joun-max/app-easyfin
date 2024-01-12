@@ -24,34 +24,53 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        let property =
-          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien;
-        property[editIndex] = {
-          ...property?.[editIndex],
-          immobilie: {
-            ...property?.[editIndex]?.immobilie,
-            typ: {
-              ...property?.[editIndex]?.immobilie?.typ,
-              building: {
-                ...property?.[editIndex]?.immobilie?.typ?.building,
-                condition: values.condition,
-                furnishing: values.furnishing
+        if (type) {
+          let property =
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien;
+          property[editIndex] = {
+            ...property?.[editIndex],
+            immobilie: {
+              ...property?.[editIndex]?.immobilie,
+              typ: {
+                ...property?.[editIndex]?.immobilie?.typ,
+                building: {
+                  ...property?.[editIndex]?.immobilie?.typ?.building,
+                  condition: values.condition,
+                  furnishing: values.furnishing
+                }
+              }
+            }
+          };
+
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: property
+              }
+            }))
+          }));
+        }
+      } else {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          financeObject: {
+            ...prevState.financeObject,
+            immobilie: {
+              ...prevState.financeObject?.immobilie,
+              typ: {
+                ...prevState.financeObject?.immobilie?.typ,
+                building: {
+                  ...prevState.financeObject?.immobilie?.typ?.building,
+                  condition: values.condition,
+                  furnishing: values.furnishing
+                }
               }
             }
           }
-        };
-        console.log('property', property);
-
-        setApplicantData((prevState) => ({
-          ...prevState,
-          households: prevState.households.map((household) => ({
-            ...household,
-            financialSituation: {
-              ...household.financialSituation,
-              existingImmobilienCapture: property
-            }
-          }))
         }));
       }
     }
@@ -75,7 +94,12 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
 
   return (
     <form>
-      <Grid container spacing={2} marginLeft={0} width="100%" className="bg_main applicant_form">
+      <Grid
+        container
+        spacing={2}
+        marginLeft={0}
+        width="100%"
+        className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1">
             Furnishing

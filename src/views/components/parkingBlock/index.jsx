@@ -38,20 +38,36 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
   }, []);
 
   const setFieldFirstTime = () => {
+    let space;
     if (type) {
-      let space =
+      space =
         applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
           ?.existingImmobilien?.[editIndex].immobilie?.parkingSpacesCapture;
-
-      if (space['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE) {
-        setCaptureParking(true);
-        space?.parkingSpaces.map((parking, index) => {
-          if (parking.typ === ParkingSpaceTypEnum.STELLPLATZ) {
-            // poi
-          }
-        });
-      }
     } else {
+      space = applicantData.financeObject?.immobilie?.parkingSpacesCapture;
+    }
+    if (space?.['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE) {
+      setCaptureParking(true);
+      space?.parkingSpaces.map((parking) => {
+        if (parking.typ === ParkingSpaceTypEnum.STELLPLATZ) {
+          formik.setFieldValue('parkingSpace', space?.parkingSpaces);
+        }
+        if (parking.typ === ParkingSpaceTypEnum.CARPORT) {
+          formik.setFieldValue('carport', space?.parkingSpaces);
+        }
+        if (parking.typ === ParkingSpaceTypEnum.GARAGE) {
+          formik.setFieldValue('garage', space?.parkingSpaces);
+        }
+        if (parking.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE) {
+          formik.setFieldValue('doubleGarage', space?.parkingSpaces);
+        }
+        if (parking.typ === ParkingSpaceTypEnum.KELLER_GARAGE) {
+          formik.setFieldValue('basementGarage', space?.parkingSpaces);
+        }
+        if (parking.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ) {
+          formik.setFieldValue('undergroundParkingSpace', space?.parkingSpaces);
+        }
+      });
     }
   };
 
@@ -179,7 +195,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
           garages available?
         </Typography>
       </Box>
-      <Box className="bg_main" mt={2} p={3}>
+      <Box className={type ? 'bg_main' : ''} mt={2} p={3}>
         {!captureParking && (
           <Button variant="contained" siza="small" onClick={handleCaptureParking}>
             Capture parking spaces
