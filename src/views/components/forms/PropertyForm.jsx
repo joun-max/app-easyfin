@@ -69,6 +69,28 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             }
           }))
         }));
+      } else {
+        setApplicantData((prevData) => ({
+          ...prevData,
+          households: prevData.households.map((household) => ({
+            ...household,
+            financialSituation: {
+              ...household.financialSituation,
+              existingImmobilienCapture: {
+                '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
+                existingImmobilien:
+                  household?.financialSituation?.existingImmobilienCapture?.existingImmobilien
+                    .length > 0
+                    ? [
+                        ...household.financialSituation.existingImmobilienCapture
+                          .existingImmobilien,
+                        values
+                      ]
+                    : [values]
+              }
+            }
+          }))
+        }));
       }
 
       closeSideBar(false);

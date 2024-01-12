@@ -35,7 +35,12 @@ export const accountName = () => {
 };
 
 export const serverDateFormat = (date) => {
-  return moment(date).format('yyyy-MM-dd') || '';
+  console.log('DATE', date);
+  if (date) {
+    return moment(date).format('YYYY-MM-DD');
+  } else {
+    return '';
+  }
 };
 
 export const dateFormat = (date) => {

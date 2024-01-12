@@ -1,5 +1,6 @@
 import { CsTextFieldSM, CsSelectSM, CsTextAreaSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
+import { NoOfSalariesPerYearEnum } from '@/utils/LoanAppEnums ';
 import { applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
 import {
@@ -577,18 +578,18 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 <FormControl fullWidth>
                   <CsSelectSM
                     className="border_0 c_input"
-                    name="financialData.occupation.noOfSalriesPerYear"
+                    name="financialData.occupation.employmentType.noOfSalriesPerYear"
                     value={
                       formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
                     }
                     onChange={formik.handleChange}>
-                    <MenuItem value="12">12</MenuItem>
-                    <MenuItem value="12.5">12,5</MenuItem>
-                    <MenuItem value="13">13</MenuItem>
-                    <MenuItem value="14.5">13,5</MenuItem>
-                    <MenuItem value="14">14</MenuItem>
-                    <MenuItem value="14.5">14,5</MenuItem>
-                    <MenuItem value="15">15</MenuItem>
+                    <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF}>12</MenuItem>
+                    <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF_EINHALB}>12,5</MenuItem>
+                    <MenuItem value={NoOfSalariesPerYearEnum.DREIZEHN}>13</MenuItem>
+                    <MenuItem value={NoOfSalariesPerYearEnum.DREIZEHN_EINHALB}>13,5</MenuItem>
+                    <MenuItem value={NoOfSalariesPerYearEnum.VIERZEHN}>14</MenuItem>
+                    <MenuItem value={NoOfSalariesPerYearEnum.VIERZEHN_EINHALB}>14,5</MenuItem>
+                    <MenuItem value={NoOfSalariesPerYearEnum.FUENFZEHN}>15</MenuItem>
                   </CsSelectSM>
                 </FormControl>
               </Grid>
@@ -626,7 +627,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       formik.values.financialData?.occupation?.employmentType?.employer?.inGermany
                     }
                     onChange={formik.handleChange}>
-                    <FormControlLabel value={true} control={<Radio  />} label="Yes" />
+                    <FormControlLabel value={true} control={<Radio />} label="Yes" />
                     <FormControlLabel value={false} control={<Radio />} label="No" />
                   </RadioGroup>
                 </FormControl>
@@ -643,7 +644,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   fullWidth
                   type="date"
                   className="border_0 c_input"
-                  name="financialData.occupation.employmentSince"
+                  name="financialData.occupation.employmentType.employmentSince"
                   value={serverDateFormat(
                     formik.values.financialData?.occupation?.employmentType?.employmentSince
                   )}
@@ -713,7 +714,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   }
                   name="financialData.occupation.employmentType.probationaryPeriod"
                   id="probationaryPeriod"
-                  onChange={formik.handleChange}
+                  onChange={(e) =>
+                    formik.setFieldValue(
+                      'financialData.occupation.employmentType.probationaryPeriod',
+                      e.target.checked
+                    )
+                  }
                 />
                 <label
                   className="f15w400"

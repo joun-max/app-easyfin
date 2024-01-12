@@ -8,7 +8,7 @@ function LandRegistration({ formik }) {
   const [rightCapture, setRightCapture] = useState(false);
 
   const addCaptureParcel = () => {
-    let index = formik.values.hallway.length;
+    let index = formik.values.hallway?.length;
     let obj = {
       corridor: '',
       hallway: '',
@@ -22,7 +22,7 @@ function LandRegistration({ formik }) {
   };
 
   const removeParcel = (i) => {
-    let rmv = formik.values.hallway.filter((item, index) => index !== i);
+    let rmv = formik.values.hallway?.filter((item, index) => index !== i);
     formik.setFieldValue('hallway', rmv);
   };
 
@@ -88,7 +88,8 @@ function LandRegistration({ formik }) {
           </Box>
         </Stack>
         <Box mt={2}>
-          {formik.values.hallway.map((hall, i) => {
+          {console.log('hallway', formik.values)}
+          {formik.values?.hallway?.map((hall, i) => {
             return (
               <Stack direction="row" gap={2} alignItems="center" key={i} mt={2}>
                 <Box flexBasis={'10%'}>

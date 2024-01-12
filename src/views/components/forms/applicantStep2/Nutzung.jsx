@@ -13,6 +13,7 @@ import {
 import React, { useEffect } from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
+import { CommercialRegEnum, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
 
 function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -66,7 +67,10 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
               ...household,
               financialSituation: {
                 ...household.financialSituation,
-                existingImmobilienCapture: property
+                existingImmobilienCapture: {
+                  ...household.financialSituation.existingImmobilienCapture,
+                  existingImmobilien: property
+                }
               }
             }))
           }));
@@ -117,7 +121,7 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
         marginLeft={0}
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
-        <Grid item xs={12} sm={3}>
+        <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
             Total living space
           </Typography>
@@ -150,16 +154,28 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
               value={formik.values.reside?.typeOfUse?.['@type']}
               onChange={formik.handleChange}
               aria-labelledby="demo-row-radio-buttons-group-label">
-              <FormControlLabel value="TypeOfUseSelf" control={<Radio />} label="self used" />
-              <FormControlLabel value="TypeOfUseRented" control={<Radio />} label="Rented" />
-              <FormControlLabel value="TypeOfUsePartlyRented" control={<Radio />} label="Both" />
+              <FormControlLabel
+                value={TypeOfUseEnum.EIGENGENUTZT}
+                control={<Radio />}
+                label="self used"
+              />
+              <FormControlLabel
+                value={TypeOfUseEnum.VERMIETET}
+                control={<Radio />}
+                label="Rented"
+              />
+              <FormControlLabel
+                value={TypeOfUseEnum.TEILVERMIETET}
+                control={<Radio />}
+                label="Both"
+              />
             </RadioGroup>
           </FormControl>
         </Grid>
-        {['TypeOfUseRented', 'TypeOfUsePartlyRented'].includes(
+        {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
           formik.values.reside?.typeOfUse?.['@type']
         ) && (
-          <Grid item xs={12} sm={6}>
+          <Grid item xs={12} sm={4}>
             <Typography as="label" variant="label1" mb={1}>
               Rental income
             </Typography>
@@ -178,8 +194,8 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
             </Box>
           </Grid>
         )}
-        <Grid item xs={12} sm={6}>
-          {['TypeOfUsePartlyRented'].includes(formik.values.reside?.typeOfUse?.['@type']) && (
+        <Grid item xs={12} sm={4}>
+          {[TypeOfUseEnum.TEILVERMIETET].includes(formik.values.reside?.typeOfUse?.['@type']) && (
             <>
               <Typography as="label" variant="label1" mb={1}>
                 Rented living space
@@ -219,19 +235,19 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
               onChange={formik.handleChange}
               aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel
-                value={'VORHANDENE_BESTEHENDE_IMMOBILIEN'}
+                value={CommercialRegEnum.VORHANDENES_GEWERBE}
                 control={<Radio />}
                 label="Yes"
               />
               <FormControlLabel
-                value={'KEINE_BESTEHENDEN_IMMOBILIEN'}
+                value={CommercialRegEnum.KEIN_GEWERBE}
                 control={<Radio />}
                 label="No"
               />
             </RadioGroup>
           </FormControl>
         </Grid>
-        {formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
+        {formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
           <Grid item xs={12} sm={4}>
             <Typography as="label" variant="label1" mb={1}>
               Enter commercial area
@@ -255,7 +271,7 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
             </Box>
           </Grid>
         )}
-        {formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
+        {formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
           <Grid item xs={12}>
             <Typography as="label" variant="label1" mt={1}>
               How is the Commercial area used?
@@ -267,18 +283,30 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
                 value={formik.values.businessCapture?.business?.typeOfUse?.['@type']}
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="businessCapture.business.typeOfUse['@type']">
-                <FormControlLabel value="TypeOfUseSelf" control={<Radio />} label="self used" />
-                <FormControlLabel value="TypeOfUseRented" control={<Radio />} label="Rented" />
-                <FormControlLabel value="TypeOfUsePartlyRented" control={<Radio />} label="Both" />
+                <FormControlLabel
+                  value={TypeOfUseEnum.EIGENGENUTZT}
+                  control={<Radio />}
+                  label="self used"
+                />
+                <FormControlLabel
+                  value={TypeOfUseEnum.VERMIETET}
+                  control={<Radio />}
+                  label="Rented"
+                />
+                <FormControlLabel
+                  value={TypeOfUseEnum.TEILVERMIETET}
+                  control={<Radio />}
+                  label="Both"
+                />
               </RadioGroup>
             </FormControl>
           </Grid>
         )}
-        {['TypeOfUseRented', 'TypeOfUsePartlyRented'].includes(
+        {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
           formik.values.businessCapture?.business?.typeOfUse?.['@type']
         ) &&
-          formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
-            <Grid item xs={12} sm={6}>
+          formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
+            <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label1" mb={1}>
                 Rental income
               </Typography>
@@ -298,11 +326,11 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
               </Box>
             </Grid>
           )}
-        <Grid item xs={12} sm={6}>
-          {['TypeOfUsePartlyRented'].includes(
+        <Grid item xs={12} sm={4}>
+          {[TypeOfUseEnum.TEILVERMIETET].includes(
             formik.values.businessCapture?.business?.typeOfUse?.['@type']
           ) &&
-            formik.values.businessCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_IMMOBILIEN' && (
+            formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
               <>
                 <Typography as="label" variant="label1" mb={1}>
                   Rented living space

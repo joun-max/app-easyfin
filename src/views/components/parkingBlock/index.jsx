@@ -113,7 +113,10 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
               ...household,
               financialSituation: {
                 ...household.financialSituation,
-                existingImmobilienCapture: property
+                existingImmobilienCapture: {
+                  ...household.financialSituation.existingImmobilienCapture,
+                  existingImmobilien: property
+                }
               }
             }))
           }));

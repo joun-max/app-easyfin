@@ -56,7 +56,10 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               ...household,
               financialSituation: {
                 ...household.financialSituation,
-                existingImmobilienCapture: property
+                existingImmobilienCapture: {
+                  ...household.financialSituation.existingImmobilienCapture,
+                  existingImmobilien: property
+                }
               }
             }))
           }));

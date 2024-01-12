@@ -5,7 +5,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 
 import LandRegistration from '../forms/applicantStep2/LandRegistration';
-import { LandRegInfoRecordEnum } from '@/utils/LoanAppEnums ';
+import { LandRegInfoRecordEnum, RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
 
 function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
   const [captureLandRegister, setCaptureLandRegister] = useState(false);
@@ -22,7 +22,7 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
   };
 
   const initialState = {
-    '@type': '',
+    '@type': LandRegInfoRecordEnum.KEINE_GRUNDBUCHANGABE,
     ort: '',
     sheet: '',
     districtCourt: '',
@@ -38,7 +38,7 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
       }
     ],
     rightsInDivision2Capture: {
-      '@type': '',
+      '@type': RightsDepartment2RecordingEnum.KEINE_RECHTE_ABTEILUNG_2,
       sum: '',
       description: ''
     },
@@ -70,7 +70,6 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
               landRegInfoCapture: values
             }
           };
-          console.log('property', property);
 
           setApplicantData((prevState) => ({
             ...prevState,
@@ -78,7 +77,10 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
               ...household,
               financialSituation: {
                 ...household.financialSituation,
-                existingImmobilienCapture: property
+                existingImmobilienCapture: {
+                  ...household.financialSituation.existingImmobilienCapture,
+                  existingImmobilien: property
+                }
               }
             }))
           }));

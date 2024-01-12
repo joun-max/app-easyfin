@@ -182,9 +182,6 @@ function LoanApplication({ id }) {
         }))
       }));
     }
-
-  
-   
   };
 
   const changeExpReactEstate = (e) => {

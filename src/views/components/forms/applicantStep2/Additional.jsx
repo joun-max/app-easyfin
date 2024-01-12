@@ -3,6 +3,7 @@ import { Grid, Typography, FormControl, MenuItem } from '@mui/material';
 import { CsSelectSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
+import { BuildingConditionEnum, BuildingFurnishingEnum } from '@/utils/LoanAppEnums ';
 
 function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -49,7 +50,10 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               ...household,
               financialSituation: {
                 ...household.financialSituation,
-                existingImmobilienCapture: property
+                existingImmobilienCapture: {
+                  ...household.financialSituation.existingImmobilienCapture,
+                  existingImmobilien: property
+                }
               }
             }))
           }));
@@ -108,13 +112,13 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
             <CsSelectSM
               className="w_100 border_0 c_input"
               onChange={formik.handleChange}
-              name="condition"
-              value={formik.values.condition}>
+              name="furnishing"
+              value={formik.values.furnishing}>
               <MenuItem value="">--select--</MenuItem>
-              <MenuItem value="STARK_GEHOBEN">STRONG SUPPORTED</MenuItem>
-              <MenuItem value="GEHOBEN">RAISED</MenuItem>
-              <MenuItem value="MITTEL">MEDIUM</MenuItem>
-              <MenuItem value="EINFACH">SIMPLE</MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.STARK_GEHOBEN}>STRONG SUPPORTED</MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.GEHOBEN}>RAISED</MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.MITTEL}>MEDIUM</MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.EINFACH}>SIMPLE</MenuItem>
             </CsSelectSM>
           </FormControl>
         </Grid>
@@ -126,14 +130,14 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
             <CsSelectSM
               className="w_100 border_0 c_input"
               onChange={formik.handleChange}
-              name="furnishing"
-              value={formik.values.furnishing}>
+              name="condition"
+              value={formik.values.condition}>
               <MenuItem value="">--select--</MenuItem>
-              <MenuItem value="SEHR_GUT">VERY GOOD</MenuItem>
-              <MenuItem value="GUT">GOOD</MenuItem>
-              <MenuItem value="MITTEL">MEDIUM</MenuItem>
-              <MenuItem value="MAESSIG">MODERATE</MenuItem>
-              <MenuItem value="SCHLECHT">BAD</MenuItem>
+              <MenuItem value={BuildingConditionEnum.SEHR_GUT}>VERY GOOD</MenuItem>
+              <MenuItem value={BuildingConditionEnum.GUT}>GOOD</MenuItem>
+              <MenuItem value={BuildingConditionEnum.MITTEL}>MEDIUM</MenuItem>
+              <MenuItem value={BuildingConditionEnum.MAESSIG}>MODERATE</MenuItem>
+              <MenuItem value={BuildingConditionEnum.SCHLECHT}>BAD</MenuItem>
             </CsSelectSM>
           </FormControl>
         </Grid>
