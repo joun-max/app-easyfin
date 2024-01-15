@@ -7,11 +7,10 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
   return (
     <>
       <Grid container spacing={4} mt={2}>
-        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' ||
-          value === 'KAUF') && (
+        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel className="required">
+              <CsFormLabel >
                 <Translations text="APPLICANT_FORM.PURCHASE_PRICE" />
               </CsFormLabel>
               <CsTextField
@@ -26,10 +25,10 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )}
-        {value === 'Capital Raising' && (
+        {value === 'KAPITALBESCHAFFUNG' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel className="required">
+              <CsFormLabel >
                 <Translations text="APPLICANT_FORM.CAPITAL_RAISING_AMOUNT" />
               </CsFormLabel>
               <CsTextField
@@ -49,10 +48,10 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )}
-        {value === 'Modernization' && (
+        {value === 'MODERNISIERUNG_UMBAU_ANBAU' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel className="required">
+              <CsFormLabel >
                 {' '}
                 <Translations text="APPLICANT_FORM.MODERNIZATION_COST" />
               </CsFormLabel>
@@ -71,10 +70,10 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )}
-        {value === 'Own construction project' && (
+        {value === 'NEUBAU' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel className="required">
+              <CsFormLabel >
                 {' '}
                 <Translations text="APPLICANT_FORM.CONSTRUCTION_COST" />
               </CsFormLabel>
@@ -93,10 +92,10 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )}
-        {value === 'Refinance' && (
+        {value === 'ANSCHLUSSFINANZIERUNG' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel className="required">
+              <CsFormLabel >
                 <Translations text="APPLICANT_FORM.REFINANCE_AMOUNT_NEEDS" />
               </CsFormLabel>
               <CsTextField
@@ -114,10 +113,10 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )}
-        {value && (
+        {value && value !== 'KAPITALBESCHAFFUNG' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel className="required">
+              <CsFormLabel >
                 <Translations text="APPLICANT_FORM.MAXDOWN_PAYMENT" />
               </CsFormLabel>
               <CsTextField
@@ -132,10 +131,12 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </FormControl>
           </Grid>
         )}
-        {/* {(value === 'Capital Raising' || value === 'Modernization' || value === 'Refinance') && (
+        {(value === 'KAPITALBESCHAFFUNG' ||
+          value === 'MODERNISIERUNG_UMBAU_ANBAU' ||
+          value === 'ANSCHLUSSFINANZIERUNG') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel className="required">Current property value</CsFormLabel>
+              <CsFormLabel>Current property value</CsFormLabel>
               <CsTextField
                 type="number"
                 InputProps={{
@@ -154,9 +155,8 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
               />
             </FormControl>
           </Grid>
-        )} */}
-        {/* {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' ||
-          value === 'KAUF') && (
+        )}
+        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
               <CsFormLabel>Found property</CsFormLabel>
@@ -173,8 +173,8 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
               </CsSelect>
             </FormControl>
           </Grid>
-        )} */}
-        {/* {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') &&
+        )}
+        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') &&
           foundProperty === 'Yes' && (
             <Grid item xs={6}>
               <FormControl fullWidth>
@@ -187,66 +187,19 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
                   onBlur={formik.handleBlur}
                   error={formik.touched.propertyType && Boolean(formik.errors.propertyType)}
                   helperText={formik.touched.propertyType && formik.errors.propertyType}>
-                  <MenuItem value="Yes">yes</MenuItem>
-                  <MenuItem value="No">No</MenuItem>
+                  <MenuItem value="DOPPELHAUSHAELFTE">Semi-detached house</MenuItem>
+                  <MenuItem value="EIGENTUMSWOHNUNG">condominium</MenuItem>
+                  <MenuItem value="EINFAMILIENHAUS">detached house</MenuItem>
+                  <MenuItem value="IMMOBILIE_OHNE_TYP">Property Without Type</MenuItem>
+                  <MenuItem value="MEHRFAMILIENHAUS">Apartment building</MenuItem>
+                  <MenuItem value="REIHENHAUS">Town house</MenuItem>
+                  <MenuItem value="ZWEIFAMILIENHAUS">Two-family house</MenuItem>
+                  <MenuItem value="BAUGRUNDSTUECK">Building ground</MenuItem>
                 </CsSelect>
               </FormControl>
             </Grid>
-          )} */}
-        {value === 'Own construction project' && (
-          <Grid item xs={6}>
-            <FormControl fullWidth>
-              <CsFormLabel>Land owned</CsFormLabel>
-              <CsSelect
-                defaultValue={'No'}
-                name="landOwned"
-                value={formik.values.landOwned}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.landOwned && Boolean(formik.errors.landOwned)}
-                helperText={formik.touched.landOwned && formik.errors.landOwned}>
-                <MenuItem value="Yes">yes</MenuItem>
-                <MenuItem value="No">No</MenuItem>
-              </CsSelect>
-            </FormControl>
-          </Grid>
-        )}
-        {value === 'Own construction project' && landOwned === 'Yes' && (
-          <Grid item xs={6}>
-            <FormControl fullWidth>
-              <CsFormLabel>Land value</CsFormLabel>
+          )}
 
-              <CsTextField
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
-                name="landValue"
-                value={formik.values.landValue}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-            </FormControl>
-          </Grid>
-        )}
-        {value === 'Own construction project' && landOwned === 'No' && (
-          <Grid item xs={6}>
-            <FormControl fullWidth>
-              <CsFormLabel>Land purchase price</CsFormLabel>
-
-              <CsTextField
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
-                name="landPurchasePrice"
-                value={formik.values.landPurchasePrice}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-            </FormControl>
-          </Grid>
-        )}
         {value && (
           <>
             <Grid item xs={6}>
@@ -285,9 +238,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
           </>
         )}
 
-        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' ||
-          value === 'KAUF' ||
-          value === 'Own construction project') && (
+        {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF' || value === 'NEUBAU') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
               <CsFormLabel>

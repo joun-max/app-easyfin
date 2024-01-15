@@ -44,6 +44,15 @@ export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   }
 }));
 
+export const CsAutoCompleteSM = styled(Autocomplete)(() => ({
+  height: '30px',
+  borderRadius: '3px',
+  '& .MuiInputBase-root': {
+    borderRadius: '3px',
+    height: '30px'
+  }
+}));
+
 export const CsTextAreaSM = styled(TextField)(({ theme }) => ({
   borderRadius: '3px',
   backgroundColor: theme.palette.common.white,
@@ -64,7 +73,6 @@ export const CsSelectSM = styled(Select)(({ theme }) => ({
   height: '30px',
   fontSize: '14px',
   borderRadius: '3px',
-
   '&.large': {
     height: '55px !important',
     '& .MuiInputBAse-root': {
@@ -73,6 +81,11 @@ export const CsSelectSM = styled(Select)(({ theme }) => ({
   },
   '& .MuiInputBase-root': {
     height: '30px'
+  },
+  '& .MuiMenuItem-root': {
+    margin: '0rem 0.5rem 0.3rem !important',
+    padding: '0rem 0.51rem !important',
+    fontSize: '14px'
   }
 }));
 

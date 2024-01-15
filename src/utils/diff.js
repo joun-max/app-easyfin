@@ -6,8 +6,8 @@ import {
   makeObjectWithoutPrototype
 } from './hepler';
 
-
 const diff = (lhs, rhs) => {
+  // debugger;
   if (lhs === rhs) return {}; // equal return no diff
 
   if (!isObject(lhs) || !isObject(rhs)) return rhs; // return updated rhs
@@ -24,20 +24,37 @@ const diff = (lhs, rhs) => {
     return rhs;
   }
 
+  // if (hasOwnProperty(lhs, '@type')) {
+  //   // If the parent object has the key '@type', check if any properties change
+  //   const propertiesChanged = Object.keys(lhs).some((key) => {
+  //     if (key !== '@type' && !hasOwnProperty(rhs, key)) {
+  //       return true; // Property is missing in rhs
+  //     }
+  //     return !isEqual(lhs[key], rhs[key]);
+  //   });
+
+  //   if (propertiesChanged) {
+  //     return { ...rhs }; // Include the entire parent object
+  //   }
+
+  //   return {}; // No changes in properties, so return no diff
+  // }
+
   if (hasOwnProperty(lhs, '@type')) {
-    // If the parent object has the key '@type', check if any properties change
+    // If the parent object has the key '@type', include the entire parent object if any properties change
     const propertiesChanged = Object.keys(lhs).some((key) => {
-      if (key !== '@type' && !hasOwnProperty(rhs, key)) {
-        return true; // Property is missing in rhs
-      }
       return !isEqual(lhs[key], rhs[key]);
     });
 
     if (propertiesChanged) {
-      return { ...lhs }; // Include the entire parent object
+      return { ...rhs }; // Include the entire parent object
     }
 
     return {}; // No changes in properties, so return no diff
+  }
+
+  if (hasOwnProperty(lhs, 'loanListCapture')) {
+    return { ...rhs };
   }
 
   return Object.keys(rhs).reduce((acc, key) => {
@@ -56,17 +73,23 @@ const diff = (lhs, rhs) => {
     )
       return acc; // return no diff
 
+    // Check if the property is an array and the length changes
+    if (Array.isArray(lhs[key]) && Array.isArray(rhs[key]) && lhs[key].length !== rhs[key].length) {
+      acc[key] = rhs[key]; // return updated array
+      return acc;
+    }
+
     acc[key] = difference; // return updated key
     return acc; // return updated key
   }, deletedValues);
-};
 
-// Helper function to check deep equality
-const isEqual = (value1, value2) => {
-  if (isObject(value1) && isObject(value2)) {
-    return Object.keys(value1).every((key) => isEqual(value1[key], value2[key]));
+  // Helper function to check deep equality
+  function isEqual(value1, value2) {
+    if (isObject(value1) && isObject(value2)) {
+      return Object.keys(value1).every((key) => isEqual(value1[key], value2[key]));
+    }
+    return value1 === value2;
   }
-  return value1 === value2;
 };
 
 export default diff;

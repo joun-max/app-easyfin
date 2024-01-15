@@ -43,7 +43,7 @@ export const validateToken = () => {
     }
   };
   return axios
-    .post(`${process.env.API_URL}/validate-token`, {}, options)
+    .post(`${process.env.API_URL_APP}/validate-token`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

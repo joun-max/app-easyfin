@@ -1,0 +1,357 @@
+import React, { useEffect, useState } from 'react';
+import { Stack, Typography, Box, Button } from '@mui/material';
+import { Icon } from '@iconify/react';
+import { useFormik, FieldArray } from 'formik';
+import * as yup from 'yup';
+import { useAuth } from '@/hooks/useAuth';
+import ParkingSpace from '@/views/components/forms/applicantStep2/ParkingSpace';
+import {
+  ParkingSpaceRecordEnum,
+  ParkingSpaceRentalRecordEnum,
+  ParkingSpaceTypEnum
+} from '@/utils/LoanAppEnums ';
+import { concat } from 'lodash';
+
+function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData } = useAuth();
+  const [captureParking, setCaptureParking] = useState(false);
+  const handleCaptureParking = () => {
+    setCaptureParking(true);
+  };
+
+  const initialState = {
+    parkingSpace: [],
+    carport: [],
+    garage: [],
+    doubleGarage: [],
+    basementGarage: [],
+    undergroundParkingSpace: []
+  };
+  // const Schema = yup.object({
+  //   amountSaved: yup.number().required("Field is required"),
+  //   savingscontribution: yup.number().required("Field is required"),
+
+  // })
+
+  useEffect(() => {
+    setFieldFirstTime();
+  }, []);
+
+  const setFieldFirstTime = () => {
+    let space;
+    if (type) {
+      space =
+        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien?.[editIndex].immobilie?.parkingSpacesCapture;
+    } else {
+      space = applicantData.financeObject?.immobilie?.parkingSpacesCapture;
+    }
+    if (space?.['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE) {
+      setCaptureParking(true);
+
+      space?.parkingSpaces.map((parking) => {
+        if (parking.typ === ParkingSpaceTypEnum.STELLPLATZ) {
+          formik.setFieldValue(
+            'parkingSpace',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.STELLPLATZ)
+          );
+        }
+        if (parking.typ === ParkingSpaceTypEnum.CARPORT) {
+          formik.setFieldValue(
+            'carport',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.CARPORT)
+          );
+        }
+        if (parking.typ === ParkingSpaceTypEnum.GARAGE) {
+          formik.setFieldValue(
+            'garage',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.GARAGE)
+          );
+        }
+        if (parking.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE) {
+          formik.setFieldValue(
+            'doubleGarage',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE)
+          );
+        }
+        if (parking.typ === ParkingSpaceTypEnum.KELLER_GARAGE) {
+          formik.setFieldValue(
+            'basementGarage',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.KELLER_GARAGE)
+          );
+        }
+        if (parking.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ) {
+          formik.setFieldValue(
+            'undergroundParkingSpace',
+            space?.parkingSpaces.filter(
+              (item) => item.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ
+            )
+          );
+        }
+      });
+    }
+  };
+
+  const formik = useFormik({
+    initialValues: initialState,
+    //   validationSchema: Schema,
+    onSubmit: (values) => {
+      if (submitForms) {
+        if (type) {
+          let sentData;
+          if (captureParking) {
+            let parkingSpaces = concat(
+              values.parkingSpace,
+              values.basementGarage,
+              values.carport,
+              values.doubleGarage,
+              values.garage,
+              values.undergroundParkingSpace
+            );
+            sentData = {
+              '@type': ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE,
+              parkingSpaces
+            };
+          } else {
+            sentData = {
+              '@type': ParkingSpaceRecordEnum.KEINE_STELLPLAETZE
+            };
+          }
+          let property =
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien;
+          property[editIndex] = {
+            ...property?.[editIndex],
+            immobilie: {
+              ...property?.[editIndex]?.immobilie,
+              parkingSpacesCapture: sentData
+            }
+          };
+
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: {
+                  ...household.financialSituation.existingImmobilienCapture,
+                  existingImmobilien: property
+                }
+              }
+            }))
+          }));
+        } else {
+          let sentData;
+          if (captureParking) {
+            let parkingSpaces = concat(
+              values.parkingSpace,
+              values.basementGarage,
+              values.carport,
+              values.doubleGarage,
+              values.garage,
+              values.undergroundParkingSpace
+            );
+            sentData = {
+              '@type': ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE,
+              parkingSpaces
+            };
+          } else {
+            sentData = {
+              '@type': ParkingSpaceRecordEnum.KEINE_STELLPLAETZE
+            };
+          }
+
+          setApplicantData((prevState) => ({
+            ...prevState,
+            financeObject: {
+              ...prevState.financeObject,
+              immobilie: {
+                ...prevState.financeObject.immobilie,
+                parkingSpacesCapture: sentData
+              }
+            }
+          }));
+        }
+      }
+    }
+  });
+  const resetCaptureParking = () => {
+    setCaptureParking(false);
+    formik.setFieldValue('parkingSpace', []);
+    formik.setFieldValue('carport', []);
+    formik.setFieldValue('garage', []);
+    formik.setFieldValue('doubleGarage', []);
+    formik.setFieldValue('basementGarage', []);
+    formik.setFieldValue('undergroundParkingSpace', []);
+  };
+
+  const addToFieldArray = (key, enumType) => {
+    let index = formik.values[key].length;
+
+    formik.setFieldValue(`${key}[${index}]`, {
+      typ: enumType,
+      rentCapture: {
+        '@type': ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG,
+        rentMonthly: ''
+      }
+    });
+  };
+
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    formik.submitForm();
+  };
+
+  return (
+    <form>
+      <Box mt={4}>
+        <Typography as="h4" variant="body2" fontSize={'15px'}>
+          <span style={{ fontWeight: 600 }}>Parking spaces:</span> Are there parking spaces or
+          garages available?
+        </Typography>
+      </Box>
+      <Box className={type ? 'bg_main' : ''} mt={2} p={3}>
+        {!captureParking && (
+          <Button variant="contained" siza="small" onClick={handleCaptureParking}>
+            Capture parking spaces
+          </Button>
+        )}
+        {captureParking && (
+          <>
+            <Stack direction="row" alignItems="center" gap={5} flexWrap="wrap">
+              <Box>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  gap={2}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => addToFieldArray('parkingSpace', ParkingSpaceTypEnum.STELLPLATZ)}>
+                  <Box>
+                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                  </Box>
+                  <Box>
+                    <Typography as="p" color="primary.main" variant="body1">
+                      Parking space
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+              <Box>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  gap={2}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => addToFieldArray('carport', ParkingSpaceTypEnum.CARPORT)}>
+                  <Box>
+                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                  </Box>
+                  <Box>
+                    <Typography as="p" color="primary.main" variant="body1">
+                      Carport
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+              <Box>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  gap={2}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => addToFieldArray('garage', ParkingSpaceTypEnum.GARAGE)}>
+                  <Box>
+                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                  </Box>
+                  <Box>
+                    <Typography as="p" color="primary.main" variant="body1">
+                      Garage
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+              <Box>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  gap={2}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() =>
+                    addToFieldArray('doubleGarage', ParkingSpaceTypEnum.DOPPEL_GARAGE)
+                  }>
+                  <Box>
+                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                  </Box>
+                  <Box>
+                    <Typography as="p" color="primary.main" variant="body1">
+                      Double garage
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+              <Box>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  gap={2}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() =>
+                    addToFieldArray('basementGarage', ParkingSpaceTypEnum.KELLER_GARAGE)
+                  }>
+                  <Box>
+                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                  </Box>
+                  <Box>
+                    <Typography as="p" color="primary.main" variant="body1">
+                      Basement garage
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+              <Box>
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  gap={2}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() =>
+                    addToFieldArray(
+                      'undergroundParkingSpace',
+                      ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ
+                    )
+                  }>
+                  <Box>
+                    <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                  </Box>
+                  <Box>
+                    <Typography as="p" color="primary.main" variant="body1">
+                      Underground parking space
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+              <Box marginLeft="auto">
+                <Button variant="outlined" size="small" onClick={resetCaptureParking}>
+                  No parking available
+                </Button>
+              </Box>
+            </Stack>
+
+            <ParkingSpace formik={formik} />
+          </>
+        )}
+      </Box>
+    </form>
+  );
+}
+
+export default ParkingSpaces;

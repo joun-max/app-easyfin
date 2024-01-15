@@ -343,7 +343,6 @@ function FinancialGroups() {
       {/* Data visiblity after save area */}
 
       <Box>
-        {console.log(applicantData)}
         <Grid container spacing={2}>
           {applicantData.households?.['0']?.financialSituation?.assets
             ?.totalBankAndSavingsBalance && (
@@ -429,8 +428,7 @@ function FinancialGroups() {
             </Grid>
           )}
 
-          {applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
-             && (
+          {applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts && (
             <Grid item xs={12} sm={6}>
               {applicantData.households?.[
                 '0'
@@ -473,8 +471,7 @@ function FinancialGroups() {
             </Grid>
           )}
 
-          {applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
-            && (
+          {applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance && (
             <Grid item xs={12} sm={6}>
               {applicantData.households?.[
                 '0'
@@ -591,8 +588,8 @@ function FinancialGroups() {
             </Grid>
           )}
 
-          {applicantData.households?.['0']?.financialSituation?.assets?.incomeFromSidelineActivities
-             && (
+          {applicantData.households?.['0']?.financialSituation?.incomes
+            ?.incomeFromSidelineActivities && (
             <Grid item xs={12} sm={6}>
               {applicantData.households?.[
                 '0'
@@ -943,8 +940,7 @@ function FinancialGroups() {
             </Grid>
           )}
 
-          {applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans
-             && (
+          {applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans && (
             <Grid item xs={12} sm={6}>
               {applicantData.households?.[
                 '0'

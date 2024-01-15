@@ -16,15 +16,14 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
     ]
   };
 
-  useEffect(() => {
-    console.log(applicantData.households?.['0']?.financialSituation?.assets);
-  }, []);
-
   const Schema = yup.object({
     buildingSavingContracts: yup.array().of(
       yup.object().shape({
-        savedAmount: yup.number().required('Field is required'),
-        contributionMonthly: yup.number().required('Field is required')
+        savedAmount: yup.number().required('Field is required').typeError('Only number accepted'),
+        contributionMonthly: yup
+          .number()
+          .required('Field is required')
+          .typeError('Only number accepted')
       })
     )
   });
@@ -100,14 +99,14 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                   <TextField
                     fullWidth
                     size="small"
-                    type="text"
+                    type="number"
                     className="w-100 c_input"
                     name={`buildingSavingContracts[${index}].savedAmount`}
                     value={formik.values.buildingSavingContracts[index].savedAmount}
                     onChange={formik.handleChange}
                     error={
                       formik.touched.buildingSavingContracts &&
-                      Boolean(formik.errors.buildingSavingContracts?.[0]?.savedAmount)
+                      Boolean(formik.errors.buildingSavingContracts?.[index]?.savedAmount)
                     }
                     helperText={
                       formik.touched.buildingSavingContracts &&
@@ -122,14 +121,14 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                   <TextField
                     fullWidth
                     size="small"
-                    type="text"
+                    type="number"
                     className="w-100 c_input"
                     name={`buildingSavingContracts[${index}].contributionMonthly`}
                     value={formik.values.buildingSavingContracts[index].contributionMonthly}
                     onChange={formik.handleChange}
                     error={
                       formik.touched.buildingSavingContracts &&
-                      Boolean(formik.errors.buildingSavingContracts?.[0]?.contributionMonthly)
+                      Boolean(formik.errors.buildingSavingContracts?.[index]?.contributionMonthly)
                     }
                     helperText={
                       formik.touched.buildingSavingContracts &&
@@ -145,7 +144,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
           );
         })}
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.buildingSavingContracts.length < 3 && (
             <Button
               size="small"
               variant="text"

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useFormik, FieldArray } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
@@ -6,8 +6,17 @@ import { Grid, Stack, Typography, Box, Divider, Button } from '@mui/material';
 import Basisangaben from '@/views/components/forms/applicantStep2/Basisangaben';
 import Nutzung from '@/views/components/forms/applicantStep2/Nutzung';
 import Additional from '@/views/components/forms/applicantStep2/Additional';
+import ParkingSpaces from '@/views/components/parkingBlock';
+import LandRegister from '@/views/components/landRegistration';
+import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
 
-function AdditionalPropertyDetails({ editIndex }) {
+function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSubmitForms }) {
+  const [destroyUse, setDestroyUse] = useState(false);
+
+  const handleDestroyUse = (e) => {
+    setDestroyUse(e);
+  };
+
   return (
     <>
       <Stack direction="row" gap={4}>
@@ -15,50 +24,68 @@ function AdditionalPropertyDetails({ editIndex }) {
           <Typography as="p" variant="body1" mb={3}>
             Basisangaben
           </Typography>
-          <Grid
-            container
-            spacing={2}
-            marginLeft={0}
-            width="100%"
-            className="bg_main applicant_form">
-            <Basisangaben type="existingProperty" editIndex={editIndex} />
-          </Grid>
-        </Box>
-        <Box flexBasis={'50%'}>
-          <Typography as="p" variant="body1" mb={3}>
-            Nutzung
-          </Typography>
-          <Grid
-            container
-            spacing={2}
-            marginLeft={0}
-            width="100%"
-            className="bg_main applicant_form">
-            {/* <Nutzung type="existingProperty" editIndex={editIndex} /> */}
-          </Grid>
 
-          <Typography as="p" variant="body1" mt={3} mb={3}>
-            Additional information
-          </Typography>
-          <Grid
-            container
-            spacing={2}
-            marginLeft={0}
-            width="100%"
-            className="bg_main applicant_form">
-            {/* <Additional type="existingProperty" editIndex={editIndex} /> */}
-          </Grid>
+          <Basisangaben
+            type="existingProperty"
+            editIndex={editIndex}
+            submitForms={submitForms}
+            collectData={collectData}
+            setSubmitForms={setSubmitForms}
+            handleDestroyUse={handleDestroyUse}
+          />
         </Box>
+        {!destroyUse && (
+          <>
+            <Box flexBasis={'50%'}>
+              <Typography as="p" variant="body1" mb={3}>
+                Nutzung
+              </Typography>
+
+              <Nutzung
+                type="existingProperty"
+                editIndex={editIndex}
+                destroy={destroyUse}
+                submitForms={submitForms}
+                collectData={collectData}
+                setSubmitForms={setSubmitForms}
+              />
+
+              <Typography as="p" variant="body1" mt={3} mb={3}>
+                Additional information
+              </Typography>
+
+              <Additional
+                type="existingProperty"
+                editIndex={editIndex}
+                destroy={destroyUse}
+                submitForms={submitForms}
+                collectData={collectData}
+                setSubmitForms={setSubmitForms}
+              />
+              <LeaseHold
+                type="existingProperty"
+                editIndex={editIndex}
+                destroy={destroyUse}
+                submitForms={submitForms}
+                collectData={collectData}
+                setSubmitForms={setSubmitForms}
+              />
+            </Box>
+          </>
+        )}
       </Stack>
-      <Stack
-        direction="row"
-        justifyContent="end"
-        gap={5}
-        mt={5}
-        sx={{ position: 'sticky', bottom: 0, padding: '1rem 0' }}>
-        <Button variant="outlined">Cancel</Button>
-        <Button variant="contained">Save</Button>
-      </Stack>
+      <ParkingSpaces
+        type="existingProperty"
+        editIndex={editIndex}
+        submitForms={submitForms}
+        setSubmitForms={setSubmitForms}
+      />
+      <LandRegister
+        type="existingProperty"
+        editIndex={editIndex}
+        submitForms={submitForms}
+        setSubmitForms={setSubmitForms}
+      />
     </>
   );
 }

@@ -52,10 +52,9 @@ function SavingsPlans({ closeSideBar }) {
             name="currentValue"
             value={formik.values.currentValue}
             onChange={formik.handleChange}
+            error={formik.touched.currentValue && Boolean(formik.errors.currentValue)}
+            helperText={formik.touched.currentValue && formik.errors.currentValue}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.currentValue && formik.errors.currentValue}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
@@ -69,10 +68,9 @@ function SavingsPlans({ closeSideBar }) {
             name="amountMonthly"
             value={formik.values.amountMonthly}
             onChange={formik.handleChange}
+            error={formik.touched.amountMonthly && Boolean(formik.errors.amountMonthly)}
+            helperText={formik.touched.amountMonthly && formik.errors.amountMonthly}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.amountMonthly && formik.errors.amountMonthly}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>

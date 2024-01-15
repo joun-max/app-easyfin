@@ -1,5 +1,5 @@
 import { Box, Button, Grid, Typography, TextField, Stack, IconButton } from '@mui/material';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
@@ -20,7 +20,10 @@ function LifeInsurance({ closeSideBar }) {
     lifeOrPensionInsurance: yup.array().of(
       yup.object().shape({
         repuchaseValue: yup.number().required('Field is required'),
-        premiumMonthly: yup.number().typeError('Only numbers are allowed')
+        premiumMonthly: yup
+          .number()
+          .required('Field is required')
+          .typeError('Only numbers are allowed')
       })
     )
   });
@@ -34,7 +37,6 @@ function LifeInsurance({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      console.log(values);
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -103,7 +105,7 @@ function LifeInsurance({ closeSideBar }) {
                     onChange={formik.handleChange}
                     error={
                       formik.touched.lifeOrPensionInsurance &&
-                      Boolean(formik.errors.lifeOrPensionInsurance?.[0]?.repuchaseValue)
+                      Boolean(formik.errors.lifeOrPensionInsurance?.[index]?.repuchaseValue)
                     }
                     helperText={
                       formik.touched.lifeOrPensionInsurance &&
@@ -125,7 +127,7 @@ function LifeInsurance({ closeSideBar }) {
                     onChange={formik.handleChange}
                     error={
                       formik.touched.lifeOrPensionInsurance &&
-                      Boolean(formik.errors.lifeOrPensionInsurance?.[0]?.premiumMonthly)
+                      Boolean(formik.errors.lifeOrPensionInsurance?.[index]?.premiumMonthly)
                     }
                     helperText={
                       formik.touched.lifeOrPensionInsurance &&
@@ -139,7 +141,7 @@ function LifeInsurance({ closeSideBar }) {
         })}
 
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.lifeOrPensionInsurance.length < 3 && (
             <Button
               size="small"
               variant="text"

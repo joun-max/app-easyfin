@@ -107,10 +107,15 @@ function InstallmentLoan({ closeSideBar }) {
                     name={`installmentLoans[${index}].rateMonthly`}
                     value={formik.values.installmentLoans[index].rateMonthly}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.installmentLoans &&
+                      Boolean(formik.errors.installmentLoans?.[index]?.rateMonthly)
+                    }
+                    helperText={
+                      formik.touched.installmentLoans &&
+                      formik.errors.installmentLoans?.[index]?.rateMonthly
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.rateMonthly && formik.errors.rateMonthly}
-                  </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
@@ -124,10 +129,15 @@ function InstallmentLoan({ closeSideBar }) {
                     name={`installmentLoans[${index}].creditor`}
                     value={formik.values.installmentLoans[index].creditor}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.installmentLoans &&
+                      Boolean(formik.errors.installmentLoans?.[index]?.creditor)
+                    }
+                    helperText={
+                      formik.touched.installmentLoans &&
+                      formik.errors.installmentLoans?.[index]?.creditor
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.creditor && formik.errors.creditor}
-                  </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
@@ -141,10 +151,15 @@ function InstallmentLoan({ closeSideBar }) {
                     name={`installmentLoans[${index}].residualDebt`}
                     value={formik.values.installmentLoans[index].residualDebt}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.installmentLoans &&
+                      Boolean(formik.errors.installmentLoans?.[index]?.residualDebt)
+                    }
+                    helperText={
+                      formik.touched.installmentLoans &&
+                      formik.errors.installmentLoans?.[index]?.residualDebt
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.residualDebt && formik.errors.residualDebt}
-                  </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
@@ -153,22 +168,27 @@ function InstallmentLoan({ closeSideBar }) {
                   <TextField
                     fullWidth
                     size="small"
-                    type="text"
+                    type="date"
                     className="w-100 c_input"
                     name={`installmentLoans[${index}].endOfTerm`}
                     value={formik.values.installmentLoans[index].endOfTerm}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.installmentLoans &&
+                      Boolean(formik.errors.installmentLoans?.[index]?.endOfTerm)
+                    }
+                    helperText={
+                      formik.touched.installmentLoans &&
+                      formik.errors.installmentLoans?.[index]?.endOfTerm
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.endOfTerm && formik.errors.endOfTerm}
-                  </Typography>
                 </Grid>
               </Grid>
             </Grid>
           );
         })}
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.installmentLoans.length < 3 && (
             <Button
               size="small"
               variant="text"

@@ -52,10 +52,9 @@ function SavingBalanceForm({ closeSideBar }) {
             name="creditBalance"
             value={formik.values.creditBalance}
             onChange={formik.handleChange}
+            error={formik.touched.creditBalance && Boolean(formik.errors.creditBalance)}
+            helperText={formik.touched.creditBalance && formik.errors.creditBalance}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.creditBalance && formik.errors.creditBalance}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
@@ -69,10 +68,9 @@ function SavingBalanceForm({ closeSideBar }) {
             name="intIncomeYearly"
             value={formik.values.intIncomeYearly}
             onChange={formik.handleChange}
+            error={formik.touched.intIncomeYearly && Boolean(formik.errors.intIncomeYearly)}
+            helperText={formik.touched.intIncomeYearly && formik.errors.intIncomeYearly}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.intIncomeYearly && formik.errors.intIncomeYearly}
-          </Typography>
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>

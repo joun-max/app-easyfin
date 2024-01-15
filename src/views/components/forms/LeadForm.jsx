@@ -25,6 +25,7 @@ import { CreateLoanApplicationApi, InviteCustomerApi } from '@/services/api/priv
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
+import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
 
 function LeadForm({ close, reload }) {
   const { user } = useAuth();
@@ -81,12 +82,47 @@ function LeadForm({ close, reload }) {
       advisorId: user.roleId,
       applyingAlone: values.applyingAlone,
       agentFee: values.reaseEstateAgentFee ?? 0,
-      plz: values.zip ?? '',
-      ort: values.city ?? '',
-      financePurpose: {
+      address: {
+        plz: values.zip ?? '',
+        ort: values.city ?? ''
+      },
+      propertyType: values.propertyType ?? undefined,
+      finPurpose: {
         '@type': values.financingType,
-        kaufpreis: values.purchasePrice ?? 0,
-        downPayment: values.maxDownPayment ?? 0
+        purchasePrice:
+          values.financingType === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || values.financingType === 'KAUF'
+            ? values.purchasePrice
+            : undefined,
+        otherCosts:
+          values.financingType !== 'ANSCHLUSSFINANZIERUNG'
+            ? {
+                settledCosts: values.maxDownPayment
+              }
+            : undefined,
+        incidentalConstructionCosts:
+          values.financingType === 'NEUBAU' ? values.purchasePrice : undefined,
+        capitalTobeRaisedCapture:
+          values.financingType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
+          values.financingType === 'ANSCHLUSSFINANZIERUNG'
+            ? {
+                '@type': CapTobeRaisedRecEnum.VORHANDENES_ZU_BESCHAFFENDES_KAPITAL,
+                capitalTobeRaised: {
+                  amount:
+                    values.financingType === 'MODERNISIERUNG_UMBAU_ANBAU'
+                      ? values.modernizationCost
+                      : values.refinanceAmount
+                }
+              }
+            : undefined,
+        marketValueFinancingObject: values.currentPropertyValue ?? undefined,
+        costsAlreadyPaid:
+          values.financingType === 'ANSCHLUSSFINANZIERUNG' ? values.maxDownPayment : undefined,
+        capitalTobeRaised:
+          values.financingType === 'ANSCHLUSSFINANZIERUNG'
+            ? {
+                amount: values.capitalRaisingPrice
+              }
+            : undefined
       }
     };
     CreateLoanApplicationApi(data.roleId, sentData)
@@ -421,18 +457,18 @@ function LeadForm({ close, reload }) {
                     <MenuItem value="KAUF">
                       <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
                     </MenuItem>
-                    {/* <MenuItem value="Own construction project">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-                  </MenuItem>
-                  <MenuItem value="Modernization">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-                  </MenuItem>
-                  <MenuItem value="Refinance">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-                  </MenuItem>
-                  <MenuItem value="Capital Raising">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-                  </MenuItem> */}
+                    <MenuItem value="NEUBAU">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                    </MenuItem>
+                    <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                    </MenuItem>
+                    <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                    </MenuItem>
+                    <MenuItem value="KAPITALBESCHAFFUNG">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                    </MenuItem>
                   </Select>
                 </FormControl>
               </Grid>

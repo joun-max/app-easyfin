@@ -44,13 +44,13 @@ const input = (theme) => {
           '&:hover': {
             '&  fieldset': {
               /* fieldset of TextField:hover when it's not error */
-              borderColor: `${theme.palette.primary.main} !important`,
+              borderColor: `rgba(${theme.palette.primary.main},.4) !important`,
               borderWidth: '2px'
             }
           }
         },
         notchedOutline: {
-          borderColor: `rgb(${theme.palette.customColors.main})`,
+          borderColor: `rgba(${theme.palette.customColors.main},.4)`,
           '&:hover': {
             borderColor: '#1C84CA'
           }

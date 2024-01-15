@@ -33,6 +33,7 @@ function MaintenanceObligations({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
+      console.log(values, Object.values(values.maintenanceObligationsMonthly));
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -41,7 +42,9 @@ function MaintenanceObligations({ closeSideBar }) {
             ...household?.financialSituation,
             expenses: {
               ...household?.financialSituation?.expenses,
-              maintenanceObligationsMonthly: values.maintenanceObligationsMonthly
+              maintenanceObligationsMonthly: Object.values(
+                values.maintenanceObligationsMonthly
+              ).map((item) => Object.values(item)[0])
             }
           }
         }))
@@ -69,9 +72,6 @@ function MaintenanceObligations({ closeSideBar }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(
-        applicantData.households?.['0']?.financialSituation?.expenses?.maintenanceObligationsMonthly
-      )}
       <Grid container spacing={4}>
         {formik.values.maintenanceObligationsMonthly?.map((item, index) => {
           return (
@@ -101,17 +101,22 @@ function MaintenanceObligations({ closeSideBar }) {
                     name={`maintenanceObligationsMonthly[${index}].amount`}
                     value={formik.values.maintenanceObligationsMonthly[index].amount}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.maintenanceObligationsMonthly &&
+                      Boolean(formik.errors.maintenanceObligationsMonthly?.[index]?.amount)
+                    }
+                    helperText={
+                      formik.touched.maintenanceObligationsMonthly &&
+                      formik.errors.maintenanceObligationsMonthly?.[index]?.amount
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.amount && formik.errors.amount}
-                  </Typography>
                 </Grid>
               </Grid>
             </Grid>
           );
         })}
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.maintenanceObligationsMonthly.length < 3 && (
             <Button
               size="small"
               variant="text"

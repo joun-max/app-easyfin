@@ -9,12 +9,13 @@ import {
   FormControlLabel,
   Radio
 } from '@mui/material';
-import { CsTextFieldSM, CsSelectSM, CsTextAreaSM } from '@/@core/components/styledComponents';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
+import { serverDateFormat } from '@/utils/hepler';
 
 function ChildrenForm({ item, setChildValue, i, removeChild }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData } = useAuth();
 
   return (
     <>
@@ -44,7 +45,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             type="date"
             className="border_0 c_input w-100"
             name="dateOfBirth"
-            value={item.dateOfBirth}
+            value={serverDateFormat(item.dateOfBirth)}
             onChange={(e) => {
               setChildValue(e, i, 'dateOfBirth');
             }}

@@ -1,9 +1,11 @@
 import { Box, Stack, Typography, Drawer, IconButton, Grid, Button, Modal } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import PropertyForm from '@/views/components/forms/PropertyForm';
 import { useAuth } from '@/hooks/useAuth';
 import AdditionalPropertyDetails from './AdditionalPropertyDetails';
+import Loans from '@/views/components/forms/applicantStep2/Loans';
+import { ExistRealEstateRecEnum } from '@/utils/LoanAppEnums ';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -18,13 +20,55 @@ const style = {
   overflowY: 'auto'
 };
 
-function PropertyBlock() {
+function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData } = useAuth();
   const [sideBar, setSideBar] = useState(false);
   const [openPropertyModal, setOpenPropertyModal] = useState(false);
   const [mode, setMode] = useState('add');
   const [editIndex, setEditIndex] = useState(undefined);
   const [haveProperty, setHaveProperty] = useState(false);
+  const [loanCapture, setLoanCapture] = useState({});
+  const [submitAdditional, setSubmitAdditional] = useState(false);
+
+  useEffect(() => {
+    let property =
+      applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+        ?.existingImmobilien;
+
+    if (property && Array.isArray(property)) {
+      property.map((item, index) => {
+        if (item.loanListCapture?.loanList) {
+          setLoanCapture((prev) => ({
+            ...prev,
+            [index]: true
+          }));
+        }
+      });
+    }
+  }, [applicantData]);
+
+  const collectAdditionalData = (type, data) => {
+    if (type === 'building') {
+      let existeingProperty =
+        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien;
+
+      existeingProperty[editIndex] = { ...existeingProperty[editIndex], ...data };
+      setApplicantData((prevData) => ({
+        ...prevData,
+        households: prevData.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household.financialSituation,
+            existingImmobilienCapture: {
+              '@type': ExistRealEstateRecEnum.VORHANDENE_BESTEHENDE_IMMOBILIEN,
+              existingImmobilien: existeingProperty
+            }
+          }
+        }))
+      }));
+    }
+  };
 
   const handleHaveProperty = (is) => {
     setHaveProperty(is);
@@ -63,6 +107,7 @@ function PropertyBlock() {
   const closeModal = () => {
     setOpenPropertyModal(false);
     setEditIndex(undefined);
+    setSubmitAdditional(false);
   };
 
   const removeProperty = () => {
@@ -71,9 +116,28 @@ function PropertyBlock() {
 
     setApplicantData(() => ({ ...refApplicant }));
   };
+
+  const handleCaptureLoan = (i) => {
+    setLoanCapture((prev) => ({ ...prev, [i]: !prev[i] }));
+    setEditIndex(i);
+  };
+  const handleNoLoans = () => {
+    setLoanCapture({});
+    setEditIndex(null);
+  };
+
+  const saveAdditionalData = () => {
+    if (!submitAdditional) {
+      setSubmitAdditional(true);
+      setTimeout(() => {
+        closeModal();
+      }, 1000);
+    }
+  };
+
   return (
     <>
-      {console.log(editIndex)}
+      {console.log('applicant at immo', applicantData)}
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>Other property:</span>{' '}
@@ -185,14 +249,36 @@ function PropertyBlock() {
                           </Typography>{' '}
                           Sind Rechte in Abteilung III im Grundbuch oder weitere Darlehen vorhanden?
                         </Typography>
-                        <Stack direction="row" gap={4}>
-                          <Button variant="outlined" sx={{ textTransform: 'initial' }} size="small">
-                            Keine Darlehen vorhanden
-                          </Button>
-                          <Button variant="outlined" sx={{ textTransform: 'initial' }} size="small">
-                            Erfassen
-                          </Button>
-                        </Stack>
+                        {!loanCapture[index] && (
+                          <Stack direction="row" gap={4}>
+                            <Button
+                              variant="outlined"
+                              sx={{ textTransform: 'initial' }}
+                              size="small">
+                              Keine Darlehen vorhanden
+                            </Button>
+                            <Button
+                              variant="outlined"
+                              sx={{ textTransform: 'initial' }}
+                              size="small"
+                              onClick={() => handleCaptureLoan(index)}>
+                              Erfassen
+                            </Button>
+                          </Stack>
+                        )}
+                        {loanCapture[index] && (
+                          <>
+                            <Loans
+                              type="existingProperty"
+                              loanCapture={loanCapture}
+                              handleNoLoans={handleNoLoans}
+                              collectData={collectData}
+                              submitForms={submitForms}
+                              editIndex={editIndex}
+                              loanIndex={index}
+                            />
+                          </>
+                        )}
                       </Grid>
                     </Grid>
                   </Box>
@@ -211,6 +297,7 @@ function PropertyBlock() {
         </>
       )}
 
+      {/* Another property add form */}
       <Drawer
         open={sideBar}
         anchor="right"
@@ -234,6 +321,8 @@ function PropertyBlock() {
         </Stack>
         <PropertyForm closeSideBar={colseSideBar} mode={mode} editIndex={editIndex} />
       </Drawer>
+
+      {/* Additional data modal */}
       <Modal
         open={openPropertyModal}
         onClose={closeModal}
@@ -252,7 +341,31 @@ function PropertyBlock() {
               <Icon icon="carbon:close" />
             </IconButton>
           </Stack>
-          <AdditionalPropertyDetails editIndex={editIndex} />
+          <AdditionalPropertyDetails
+            collectData={collectAdditionalData}
+            submitForms={submitAdditional}
+            setSubmitForms={setSubmitAdditional}
+            editIndex={editIndex}
+          />
+          <Stack
+            direction="row"
+            justifyContent="end"
+            gap={5}
+            mt={5}
+            sx={{
+              position: 'sticky',
+              bottom: 0,
+              padding: '1rem 0',
+              background: '#fff',
+              zIndex: 1
+            }}>
+            <Button variant="outlined" onClick={closeModal}>
+              Cancel
+            </Button>
+            <Button variant="contained" onClick={saveAdditionalData}>
+              Save
+            </Button>
+          </Stack>
         </Box>
       </Modal>
     </>

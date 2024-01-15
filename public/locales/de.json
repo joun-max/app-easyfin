@@ -37,8 +37,8 @@
         "NATIONALITY":"Nationalität",
         "FINANCING_TYPE_DATA":{
             "BUY_A_NEW_BUILDING_FROM_DEVELOPER":"KaufNeubauVomBautraeger",
-            "BUY_AN_EXISTING_PROPERTY":"Neubau",
-            "OWN_CONSTRUCTION_PROJECT":"Eigenes Bauprojekt",
+            "BUY_AN_EXISTING_PROPERTY":"KAUF",
+            "OWN_CONSTRUCTION_PROJECT":"NEUBAU",
             "MODERNIZATION":"ModernisierungUmbauAnbau",
             "REFINANCE":"Anschlussfinanzierung",
             "CAPITAL_RAISING":"Kapitalbeschaffung"

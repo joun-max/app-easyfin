@@ -38,7 +38,7 @@
         "FINANCING_TYPE_DATA": {
             "BUY_A_NEW_BUILDING_FROM_DEVELOPER":"Buy a new building from developer",
             "BUY_AN_EXISTING_PROPERTY":"Buy an existing property",
-            "OWN_CONSTRUCTION_PROJECT":"Own construction project",
+            "OWN_CONSTRUCTION_PROJECT":"New building",
             "MODERNIZATION":"Modernization",
             "REFINANCE":"Refinance",
             "CAPITAL_RAISING":"Capital Raising"

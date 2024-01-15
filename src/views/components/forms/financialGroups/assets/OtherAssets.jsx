@@ -50,10 +50,9 @@ function OtherAssets({ closeSideBar }) {
             name="currentValue"
             value={formik.values.currentValue}
             onChange={formik.handleChange}
+            error={formik.touched.currentValue && Boolean(formik.errors.currentValue)}
+            helperText={formik.touched.currentValue && formik.errors.currentValue}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.currentValue && formik.errors.currentValue}
-          </Typography>
         </Grid>
 
         <Grid item xs={12}>

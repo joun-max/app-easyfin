@@ -1,5 +1,6 @@
-import React from "react";
-import { Box, Button, Divider, Grid, Stack, Typography } from "@mui/material";
+import React from 'react';
+import { Box, Button, Checkbox, Divider, Grid, Stack, Typography } from '@mui/material';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
 
 function CostsNewBuilding({ formik }) {
   return (
@@ -11,12 +12,18 @@ function CostsNewBuilding({ formik }) {
       <Box className="bg_main applicant_form">
         <Grid container spacing={5}>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400">Property purchase cost</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Property purchase cost
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
+                size="small"
                 type="text"
                 className="w_100 c_input border_0"
-                name="propertyPurchaseCost"
+                name="finPurpose.propertyCosts.landPurchasePrice"
+                value={formik.values?.finPurpose?.propertyCosts?.landPurchasePrice}
+                onChange={formik.handleChange}
               />
               <span className="input-props">€</span>
             </Box>
@@ -24,62 +31,93 @@ function CostsNewBuilding({ formik }) {
           <Grid item xs={12} sm={3}>
             <label className="f15w400 label_block">&nbsp;</label>
             <label className="f15w400">
-              <input type="checkbox" name="alreadyPaid" /> Already paid
+              <Checkbox
+                type="checkbox"
+                name="alreadyPaid"
+                onChange={(e) =>
+                  formik.setFieldValue(
+                    'finPurpose.propertyCosts.propertyAlreadyPaid',
+                    e.target.checked
+                  )
+                }
+              />{' '}
+              <Typography as="span" variant="label1" sx={{ display: 'inline' }}>
+                Already paid
+              </Typography>
             </label>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Development cost</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Development cost
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="propertyPurchaseCost"
+                name="finPurpose.propertyCosts.developmentCosts"
+                value={formik.values?.finPurpose?.propertyCosts?.developmentCosts}
+                onChange={formik.handleChange}
               />
               <span className="input-props">€</span>
             </Box>
           </Grid>
-          <Grid item xs={{ display: { xs: "none" } }} sm={3}>
+          <Grid item xs={{ display: { xs: 'none' } }} sm={3}>
             &nbsp;
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Manufacturing cost</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Manufacturing cost
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="manufacturingCost"
+                name="finPurpose.productionCostsIncludingOwnServices"
+                value={formik.values?.finPurpose?.productionCostsIncludingOwnServices}
+                onChange={formik.handleChange}
               />
               <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">
+            <Typography as="label" variant="label1" mb={1}>
               Number of partial payments
-            </label>
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="partialPayments"
+                name="finPurpose.numberPartialPayments"
+                value={formik.values?.finPurpose?.numberPartialPayments}
+                onChange={formik.handleChange}
               />
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">
+            <Typography as="label" variant="label1" mb={1}>
               Real estate transfer tax
-            </label>
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="partialPayments"
+                name="finPurpose.incidentalCosts.realEstateTransferTax.worth"
+                value={formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth}
+                onChange={formik.handleChange}
               />
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">&nbsp;</label>
+            <Typography as="label" variant="label1" mb={1}>
+              &nbsp;
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="partialPaymentsApi"
@@ -88,39 +126,57 @@ function CostsNewBuilding({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Furniture Costs</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Furniture Costs
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="furnitureCosts"
+                name="finPurpose.otherCosts.furnitureCosts"
+                value={formik.values?.finPurpose?.otherCosts?.furnitureCosts}
+                onChange={formik.handleChange}
               />
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Outdoor facilities</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Outdoor facilities
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="outdoorFacilities"
+                name="finPurpose.outdoorFacilities"
+                value={formik.values?.finPurpose?.outdoorFacilities}
+                onChange={formik.handleChange}
               />
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Notary fees</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Notary fees
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="notaryFees"
+                name="finPurpose.incidentalCosts.notaryFee.worth"
+                value={formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth}
+                onChange={formik.handleChange}
               />
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">&nbsp;</label>
+            <Typography as="label" variant="label1" mb={1}>
+              &nbsp;
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="notaryFees"
@@ -129,44 +185,60 @@ function CostsNewBuilding({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Other costs</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Other costs
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="otherCosts"
+                name="finPurpose.otherCosts.otherCosts.amount"
+                value={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
+                onChange={formik.handleChange}
               />
               <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">
+            <Typography as="label" variant="label1" mb={1}>
               Additional construnction costs
-            </label>
+            </Typography>
             <Box position="relative">
-              <input
-                type="text"
+              <CsTextFieldSM
+                fullWidth
+                type="number"
                 className="w_100 c_input border_0"
-                name="additionalConstrctionCosts"
+                name="finPurpose.incidentalConstructionCosts"
+                value={formik.values?.finPurpose?.incidentalConstructionCosts}
+                onChange={formik.handleChange}
               />
               <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">Brokerage cost</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Brokerage cost
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="brokerageCost"
+                name="finPurpose.incidentalCosts.brokerageFee.worth"
+                value={formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth}
+                onChange={formik.handleChange}
               />
               <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">&nbsp;</label>
+            <Typography as="label" variant="label1" mb={1}>
+              &nbsp;
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="brokerageCostApi"
@@ -175,21 +247,24 @@ function CostsNewBuilding({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12}>
-            <Divider sx={{ borderColor: "#000" }} />
+            <Divider sx={{ borderColor: '#000' }} />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">total cost</label>
+            <Typography as="label" variant="label1" mb={1}>
+              total cost
+            </Typography>
 
             <Typography as="p" variant="sutitle1">
               €0
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <label className="f15w400 label_block">
+            <Typography as="label" variant="label1" mb={1}>
               Of these, costs already paid
-            </label>
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="paidOfTotal"

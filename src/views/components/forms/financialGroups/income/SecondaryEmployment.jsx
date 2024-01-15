@@ -19,8 +19,8 @@ function SecondaryEmployment({ closeSideBar }) {
   const Schema = yup.object({
     incomeFromSidelineActivities: yup.array().of(
       yup.object().shape({
-        repuchaseValue: yup.number().required('Field is required'),
-        premiumMonthly: yup.number().typeError('Only numbers are allowed')
+        amountMonthly: yup.number().required('Field is required'),
+        startOfActivity: yup.string().required('Field is required')
       })
     )
   });
@@ -28,7 +28,11 @@ function SecondaryEmployment({ closeSideBar }) {
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.incomes
       ?.incomeFromSidelineActivities
-      ? applicantData.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities
+      ? {
+          incomeFromSidelineActivities:
+            applicantData.households?.['0']?.financialSituation?.incomes
+              ?.incomeFromSidelineActivities
+        }
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
@@ -40,7 +44,7 @@ function SecondaryEmployment({ closeSideBar }) {
             ...household?.financialSituation,
             incomes: {
               ...household?.financialSituation?.incomes,
-              incomeFromSidelineActivities: values
+              incomeFromSidelineActivities: values.incomeFromSidelineActivities
             }
           }
         }))
@@ -98,10 +102,15 @@ function SecondaryEmployment({ closeSideBar }) {
                     name={`incomeFromSidelineActivities[${index}].amountMonthly`}
                     value={formik.values.incomeFromSidelineActivities[index].amountMonthly}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.incomeFromSidelineActivities &&
+                      Boolean(formik.errors.incomeFromSidelineActivities?.[index]?.amountMonthly)
+                    }
+                    helperText={
+                      formik.touched.incomeFromSidelineActivities &&
+                      formik.errors.incomeFromSidelineActivities?.[index]?.amountMonthly
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.amountMonthly && formik.errors.amountMonthly}
-                  </Typography>
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
@@ -115,17 +124,22 @@ function SecondaryEmployment({ closeSideBar }) {
                     name={`incomeFromSidelineActivities[${index}].startOfActivity`}
                     value={formik.values.incomeFromSidelineActivities[index].startOfActivity}
                     onChange={formik.handleChange}
+                    error={
+                      formik.touched.incomeFromSidelineActivities &&
+                      Boolean(formik.errors.incomeFromSidelineActivities?.[index]?.startOfActivity)
+                    }
+                    helperText={
+                      formik.touched.incomeFromSidelineActivities &&
+                      formik.errors.incomeFromSidelineActivities?.[index]?.startOfActivity
+                    }
                   />
-                  <Typography as="p" fontSize="13px" color="error.main">
-                    {formik.touched.startOfActivity && formik.errors.startOfActivity}
-                  </Typography>
                 </Grid>
               </Grid>
             </Grid>
           );
         })}
         <Grid item xs={12}>
-          {!formik.values.length <= 3 && (
+          {formik.values.incomeFromSidelineActivities.length < 3 && (
             <Button
               size="small"
               variant="text"
