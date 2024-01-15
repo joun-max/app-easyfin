@@ -15,7 +15,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { CommercialRegEnum, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
 
-function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
+function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
 
   const initialState = {
@@ -38,8 +38,8 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
           ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien?.[editIndex]?.immobilie?.typ?.building?.use
           : initialState
-        : applicantData.financeObject.immobilie?.immobilie?.typ?.building?.use
-          ? applicantData.financeObject.immobilie?.immobilie?.typ?.building?.use
+        : applicantData.financeObject.immobilie?.typ?.building?.use
+          ? applicantData.financeObject.immobilie?.typ?.building?.use
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
@@ -74,24 +74,25 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
               }
             }))
           }));
-        }
-      } else {
-        setApplicantData((prevState) => ({
-          ...prevState,
-          financeObject: {
-            ...prevState.financeObject,
-            immobilie: {
-              ...prevState.financeObject?.immobilie,
-              typ: {
-                ...prevState.financeObject?.immobilie?.typ,
-                building: {
-                  ...prevState.financeObject?.immobilie?.typ?.building,
-                  use: values
+        } else {
+          console.log('NUTZE VALUES', values);
+          setApplicantData((prevState) => ({
+            ...prevState,
+            financeObject: {
+              ...prevState.financeObject,
+              immobilie: {
+                ...prevState.financeObject?.immobilie,
+                typ: {
+                  ...prevState.financeObject?.immobilie?.typ,
+                  building: {
+                    ...prevState.financeObject?.immobilie?.typ?.building,
+                    use: values
+                  }
                 }
               }
             }
-          }
-        }));
+          }));
+        }
       }
     }
   });
@@ -114,7 +115,7 @@ function Nutzung({ type, editIndex, destroy, submitForms, setSubmitForms }) {
   };
 
   return (
-    <form>
+    <form>{console.log(formik.values)}
       <Grid
         container
         spacing={2}

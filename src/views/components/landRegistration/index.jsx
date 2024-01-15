@@ -7,7 +7,7 @@ import { useAuth } from '@/hooks/useAuth';
 import LandRegistration from '../forms/applicantStep2/LandRegistration';
 import { LandRegInfoRecordEnum, RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
 
-function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
+function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms }) {
   const [captureLandRegister, setCaptureLandRegister] = useState(false);
   const { applicantData, setApplicantData } = useAuth();
 
@@ -26,7 +26,7 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
     ort: '',
     sheet: '',
     districtCourt: '',
-    hallway: [
+    hallways: [
       {
         corridor: '',
         hallway: '',
@@ -53,8 +53,8 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
           ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien?.[editIndex]?.immobilie?.landRegInfoCapture
           : initialState
-        : applicantData.financeObject.immobilie?.immobilie?.landRegInfoCapture
-          ? applicantData.financeObject.immobilie?.immobilie?.landRegInfoCapture
+        : applicantData.financeObject?.immobilie?.landRegInfoCapture
+          ? { ...initialState, ...applicantData.financeObject?.immobilie?.landRegInfoCapture }
           : initialState,
     //   validationSchema: Schema,
     onSubmit: (values) => {
@@ -115,6 +115,7 @@ function LandRegister({ type, editIndex, submitForms, setSubmitForms }) {
 
   return (
     <form>
+      {console.log('LAND REGISTRA', formik.values)}
       <Box mt={4}>
         <Typography as="h4" variant="body2" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>Land register details:</span>

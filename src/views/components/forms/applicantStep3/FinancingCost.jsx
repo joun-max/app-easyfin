@@ -1,7 +1,10 @@
-import { Stack, Box } from "@mui/material";
-import React from "react";
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { useAuth } from '@/hooks/useAuth';
+import { Stack, Box, Typography } from '@mui/material';
+import React from 'react';
 
 function FinancingCost({ formik }) {
+  const { applicantData } = useAuth();
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
@@ -11,13 +14,16 @@ function FinancingCost({ formik }) {
       <Box className="bg_main applicant_form">
         <Stack direction="row" alignItems="center" gap={4}>
           <Box>
-            <label className="label_block f15w400">Consulting fee</label>
+            <Typography as="label" variant="label1" mb={1}>
+              Consulting fee
+            </Typography>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="consultingFee"
-                value={formik.values.consultingFee}
+                value={formik.values.agentFee}
                 onChange={formik.handleChange}
               />
               <span className="input-props">€</span>

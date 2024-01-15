@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Grid, Stack, Typography, Box, IconButton, Button, InputAdornment } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { CsTextArea, CsTextFieldSM } from '@/@core/components/styledComponents';
@@ -6,9 +6,17 @@ import { RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
 
 function LandRegistration({ formik }) {
   const [rightCapture, setRightCapture] = useState(false);
+  useEffect(() => {
+    if (
+      formik.values.rightsInDivision2Capture?.['@type'] ===
+      RightsDepartment2RecordingEnum.VORHANDENE_RECHTE_ABTEILUNG_2
+    ) {
+      setRightCapture(true);
+    }
+  }, []);
 
   const addCaptureParcel = () => {
-    let index = formik.values.hallway?.length;
+    let index = formik.values.hallways?.length;
     let obj = {
       corridor: '',
       hallway: '',
@@ -18,12 +26,12 @@ function LandRegistration({ formik }) {
       },
       size: ''
     };
-    formik.setFieldValue(`hallway[${index}]`, obj);
+    formik.setFieldValue(`hallways[${index}]`, obj);
   };
 
   const removeParcel = (i) => {
-    let rmv = formik.values.hallway?.filter((item, index) => index !== i);
-    formik.setFieldValue('hallway', rmv);
+    let rmv = formik.values.hallways?.filter((item, index) => index !== i);
+    formik.setFieldValue('hallways', rmv);
   };
 
   return (
@@ -88,8 +96,8 @@ function LandRegistration({ formik }) {
           </Box>
         </Stack>
         <Box mt={2}>
-          {console.log('hallway', formik.values)}
-          {formik.values?.hallway?.map((hall, i) => {
+          {console.log('LAND', formik.values)}
+          {formik.values?.hallways?.map((hall, i) => {
             return (
               <Stack direction="row" gap={2} alignItems="center" key={i} mt={2}>
                 <Box flexBasis={'10%'}>
@@ -100,7 +108,7 @@ function LandRegistration({ formik }) {
                     fullWidth
                     type="text"
                     className="w_100 c_input border_0"
-                    name={`hallway[${i}].corridor`}
+                    name={`hallways[${i}].corridor`}
                     value={hall?.corridor}
                     onChange={formik.handleChange}
                   />
@@ -113,7 +121,7 @@ function LandRegistration({ formik }) {
                     fullWidth
                     type="text"
                     className="w_100 c_input border_0"
-                    name={`hallway[${i}].hallway`}
+                    name={`hallways[${i}].hallway`}
                     value={hall?.hallway}
                     onChange={formik.handleChange}
                   />
@@ -126,7 +134,7 @@ function LandRegistration({ formik }) {
                     fullWidth
                     type="text"
                     className="w_100 c_input border_0"
-                    name={`hallway[${i}].share.portion`}
+                    name={`hallways[${i}].share.portion`}
                     value={hall?.share.portion}
                     onChange={formik.handleChange}
                   />
@@ -147,7 +155,7 @@ function LandRegistration({ formik }) {
                     fullWidth
                     type="text"
                     className="w_100 c_input border_0"
-                    name={`hallway[${i}].share.total`}
+                    name={`hallways[${i}].share.total`}
                     onChange={formik.handleChange}
                     value={hall?.share.total}
                   />
@@ -161,7 +169,7 @@ function LandRegistration({ formik }) {
                       fullWidth
                       type="text"
                       className="w_100 c_input border_0"
-                      name={`hallway[${i}].size`}
+                      name={`hallways[${i}].size`}
                       onChange={formik.handleChange}
                       value={hall?.size}
                     />

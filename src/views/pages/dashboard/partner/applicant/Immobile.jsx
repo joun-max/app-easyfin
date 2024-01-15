@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useFormik, FieldArray } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
@@ -16,10 +16,16 @@ import { CsSelectSM } from '@/@core/components/styledComponents';
 import LandRegister from '@/views/components/landRegistration';
 import ParkingSpaces from '@/views/components/parkingBlock';
 
-function Immobile() {
+function Immobile({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData } = useAuth();
   const [destroyUse, setDestroyUse] = React.useState(false);
   const [haveLoans, setHaveLoans] = useState(false);
+
+  useEffect(() => {
+    if (applicantData.financeObject?.loanListCapture?.loanList) {
+      setHaveLoans(true);
+    }
+  }, []);
 
   const handleDestroyUse = (e) => {
     setDestroyUse(e);
@@ -89,7 +95,12 @@ function Immobile() {
             marginLeft={0}
             width="100%"
             className="bg_main applicant_form">
-            <Basisangaben handleDestroyUse={handleDestroyUse} />
+            <Basisangaben
+              handleDestroyUse={handleDestroyUse}
+              collectData={collectData}
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+            />
           </Grid>
         </Box>
         {!destroyUse && (
@@ -104,7 +115,13 @@ function Immobile() {
               width="100%"
               className="bg_main applicant_form">
               <Grid item xs={12}>
-                <Nutzung formik={formik} destroy={destroyUse} />
+                <Nutzung
+                  formik={formik}
+                  destroy={destroyUse}
+                  collectData={collectData}
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                />
               </Grid>
             </Grid>
 
@@ -118,14 +135,24 @@ function Immobile() {
               width="100%"
               className="bg_main applicant_form">
               <Grid item xs={12}>
-                <Additional destroy={destroyUse} />
+                <Additional
+                  destroy={destroyUse}
+                  collectData={collectData}
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                />
               </Grid>
 
               <Grid item xs={12}>
                 <Divider sx={{ borderColor: '#000', borderWidth: '2px' }} />
               </Grid>
               <Grid item xs={12}>
-                <LeaseHold destroy={destroyUse} />
+                <LeaseHold
+                  destroy={destroyUse}
+                  collectData={collectData}
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                />
               </Grid>
             </Grid>
           </Box>
@@ -153,7 +180,11 @@ function Immobile() {
             </Typography>
           </Box> */}
           <Box className="bg_main" mt={2} p={3}>
-            <ParkingSpaces />
+            <ParkingSpaces
+              collectData={collectData}
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+            />
           </Box>
         </Grid>
         <Grid item xs={12}>
@@ -163,7 +194,11 @@ function Immobile() {
             </Typography>
           </Box> */}
           <Box className="bg_main applicant_form" mt={2} p={3}>
-            <LandRegister />
+            <LandRegister
+              collectData={collectData}
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+            />
           </Box>
         </Grid>
         <Grid item xs={12}>
@@ -188,7 +223,14 @@ function Immobile() {
             </Stack>
           )}
           {haveLoans && (
-            <Loans formik={formik} loanCapture={haveLoans} handleNoLoans={handleNoLoans} />
+            <Loans
+              formik={formik}
+              haveLoans={haveLoans}
+              handleNoLoans={handleNoLoans}
+              collectData={collectData}
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+            />
           )}
         </Grid>
       </Grid>

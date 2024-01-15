@@ -129,6 +129,9 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
   const saveAdditionalData = () => {
     if (!submitAdditional) {
       setSubmitAdditional(true);
+      setTimeout(() => {
+        closeModal();
+      }, 1000);
     }
   };
 
@@ -272,6 +275,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                               collectData={collectData}
                               submitForms={submitForms}
                               editIndex={editIndex}
+                              loanIndex={index}
                             />
                           </>
                         )}

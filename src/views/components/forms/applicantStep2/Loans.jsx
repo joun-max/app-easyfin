@@ -30,7 +30,16 @@ import {
 } from '@/utils/LoanAppEnums ';
 import { serverDateFormat } from '@/utils/hepler';
 
-function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, editIndex }) {
+function Loans({
+  type = undefined,
+  handleNoLoans,
+  loanCapture = {},
+  haveLoans = false,
+  collectData,
+  submitForms,
+  editIndex,
+  loanIndex
+}) {
   const { applicantData, setApplicantData } = useAuth();
   const initialState = {
     loanList: [
@@ -57,13 +66,21 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
   };
 
   const formik = useFormik({
-    initialValues: applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-      ?.existingImmobilien?.loanListCapture?.loanList
-      ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien?.loanListCapture?.loanList
-      : initialState,
+    initialValues:
+      type === 'existingProperty'
+        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
+          ? {
+              loanList:
+                applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                  ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
+            }
+          : initialState
+        : applicantData.financeObject?.loanListCapture?.loanList
+          ? { loanList: applicantData.financeObject?.loanListCapture?.loanList }
+          : initialState,
     onSubmit: (values) => {
-      if (Object.keys(loanCapture).length === 0) {
+      if (Object.keys(loanCapture).length === 0 && !haveLoans) {
         let sendData = {
           '@type': ExistLoanRecordObjectEnum.KEINE_BESTEHENDE_DARLEHEN_DES_FINANZIERUNGSOBJEKTES
         };
@@ -73,7 +90,7 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
               applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
                 ?.existingImmobilien;
 
-            property[editIndex] = { ...property?.[editIndex], loanListCapture: sendData };
+            property[loanIndex] = { ...property?.[loanIndex], loanListCapture: sendData };
             setApplicantData((prevData) => ({
               ...prevData,
               households: prevData.households.map((household) => ({
@@ -109,7 +126,9 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
               applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
                 ?.existingImmobilien;
 
-            property[editIndex] = { ...property?.[editIndex], loanListCapture: sendData };
+            property[loanIndex] = { ...property?.[loanIndex], loanListCapture: sendData };
+            console.log('LOAN PROPERTY', property);
+            console.log('LOAN PROPERTY 111', values.loanList);
             setApplicantData((prevData) => ({
               ...prevData,
               households: prevData.households.map((household) => ({
@@ -182,6 +201,7 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
   return (
     <>
       <Stack direction="row" alignItems="center" gap={5}>
+  
         <Box>
           <Stack
             direction="row"
@@ -213,11 +233,11 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
               <Grid item xs={12}>
                 <Divider sx={{ my: 2, borderColor: '#000', borderWidth: '2px' }} />
               </Grid>
-              <Grid item xs={12} sm={2}>
+              <Grid item xs={12} sm={3}>
                 <Typography as="label" variant="label1" mb={1}>
                   Loan type
                 </Typography>
-                <FormControl>
+                <FormControl sx={{ maxWidth: '200px' }}>
                   <CsSelectSM
                     name={`loanList[${index}].loan['@type']`}
                     value={item.loan['@type']}
@@ -241,13 +261,14 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
                   </CsSelectSM>
                 </FormControl>
               </Grid>
-              <Grid item xs={12} sm={9}>
+              <Grid item xs={12} sm={8}>
                 <Typography as="label" variant="label1" mb={1}>
                   Lender
                 </Typography>
                 <FormControl fullWidth>
                   <Autocomplete
                     size="small"
+                    value={item?.loan?.lender?.productProvider}
                     onChange={(event, newValue) => {
                       formik.setFieldValue(`loanList[${index}].loan.lender`, {
                         '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
@@ -324,7 +345,8 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
                       </Typography>
                       <Box position="relative">
                         <CsTextFieldSM
-                          fullWidthtype="number"
+                          fullWidth
+                          type="number"
                           className="w_100 c_input border_0"
                           name={`loanList[${index}].loan.monthlyRate`}
                           value={item.loan.monthlyRate}
@@ -388,7 +410,7 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
 
                       <CsTextFieldSM
                         fullWidth
-                        type="text"
+                        type="number"
                         className="w_100 c_input border_0"
                         name={`loanList[${index}].loan.residualDebt.current`}
                         value={item.loan.residualDebt?.current}
@@ -402,7 +424,7 @@ function Loans({ type, handleNoLoans, loanCapture, collectData, submitForms, edi
 
                       <CsTextFieldSM
                         fullWidth
-                        type="text"
+                        type="number"
                         className="w_100 c_input border_0"
                         name={`loanList[${index}].loan.residualDebt.forTheReplacementDate`}
                         value={item.loan.residualDebt?.forTheReplacementDate}

@@ -48,24 +48,45 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
     }
     if (space?.['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE) {
       setCaptureParking(true);
+
       space?.parkingSpaces.map((parking) => {
         if (parking.typ === ParkingSpaceTypEnum.STELLPLATZ) {
-          formik.setFieldValue('parkingSpace', space?.parkingSpaces);
+          formik.setFieldValue(
+            'parkingSpace',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.STELLPLATZ)
+          );
         }
         if (parking.typ === ParkingSpaceTypEnum.CARPORT) {
-          formik.setFieldValue('carport', space?.parkingSpaces);
+          formik.setFieldValue(
+            'carport',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.CARPORT)
+          );
         }
         if (parking.typ === ParkingSpaceTypEnum.GARAGE) {
-          formik.setFieldValue('garage', space?.parkingSpaces);
+          formik.setFieldValue(
+            'garage',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.GARAGE)
+          );
         }
         if (parking.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE) {
-          formik.setFieldValue('doubleGarage', space?.parkingSpaces);
+          formik.setFieldValue(
+            'doubleGarage',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE)
+          );
         }
         if (parking.typ === ParkingSpaceTypEnum.KELLER_GARAGE) {
-          formik.setFieldValue('basementGarage', space?.parkingSpaces);
+          formik.setFieldValue(
+            'basementGarage',
+            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.KELLER_GARAGE)
+          );
         }
         if (parking.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ) {
-          formik.setFieldValue('undergroundParkingSpace', space?.parkingSpaces);
+          formik.setFieldValue(
+            'undergroundParkingSpace',
+            space?.parkingSpaces.filter(
+              (item) => item.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ
+            )
+          );
         }
       });
     }

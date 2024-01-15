@@ -38,11 +38,12 @@ function Basisangaben({
         if (type) {
           collectData('building', values);
         } else {
+          console.log('VALUES', values);
           setApplicantData((prevState) => ({
             ...prevState,
             financeObject: {
               ...prevState.financeObject,
-              immobilie: values
+              immobilie: values.immobilie
             }
           }));
         }

@@ -209,7 +209,7 @@ function LoanApplication({ id }) {
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
-          console.log(res);
+          localStorage.setItem('applicationData', JSON.stringify(res.data.application));
           setLoading(false);
           setSubmitForms(false);
         })
@@ -377,14 +377,22 @@ function LoanApplication({ id }) {
                 </Typography>
               </Stack>
               <Box>
-                <Immobile />
+                <Immobile
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                  collectData={collectData}
+                />
               </Box>
             </Box>
           </CustomTabPanel>
           <CustomTabPanel value={tabValue} index={2}>
             <Box>
               <Box>
-                <Vorhaban />
+                <Vorhaban
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                  collectData={collectData}
+                />
               </Box>
             </Box>
           </CustomTabPanel>

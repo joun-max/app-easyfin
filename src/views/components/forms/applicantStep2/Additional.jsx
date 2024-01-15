@@ -5,7 +5,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { BuildingConditionEnum, BuildingFurnishingEnum } from '@/utils/LoanAppEnums ';
 
-function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
+function Additional({ type = undefined, destroy, editIndex, submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
   const initialState = {
     condition: '',
@@ -20,11 +20,12 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
           ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien?.[editIndex]?.immobilie?.typ?.building
           : initialState
-        : applicantData.financeObject.immobilie?.immobilie?.typ?.building
-          ? applicantData.financeObject.immobilie?.immobilie?.typ?.building
+        : applicantData.financeObject?.immobilie?.typ?.building
+          ? applicantData.financeObject?.immobilie?.typ?.building
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
+        console.log('HER', values);
         if (type) {
           let property =
             applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
@@ -57,25 +58,26 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               }
             }))
           }));
-        }
-      } else {
-        setApplicantData((prevState) => ({
-          ...prevState,
-          financeObject: {
-            ...prevState.financeObject,
-            immobilie: {
-              ...prevState.financeObject?.immobilie,
-              typ: {
-                ...prevState.financeObject?.immobilie?.typ,
-                building: {
-                  ...prevState.financeObject?.immobilie?.typ?.building,
-                  condition: values.condition,
-                  furnishing: values.furnishing
+        } else {
+          console.log('I AM HERE', values);
+          setApplicantData((prevState) => ({
+            ...prevState,
+            financeObject: {
+              ...prevState.financeObject,
+              immobilie: {
+                ...prevState.financeObject?.immobilie,
+                typ: {
+                  ...prevState.financeObject?.immobilie?.typ,
+                  building: {
+                    ...prevState.financeObject?.immobilie?.typ?.building,
+                    condition: values.condition,
+                    furnishing: values.furnishing
+                  }
                 }
               }
             }
-          }
-        }));
+          }));
+        }
       }
     }
   });
@@ -98,6 +100,7 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
 
   return (
     <form>
+      {console.log('lllll', formik.values, applicantData.financeObject?.immobilie?.typ?.building)}
       <Grid
         container
         spacing={2}
@@ -113,7 +116,7 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               className="w_100 border_0 c_input"
               onChange={formik.handleChange}
               name="furnishing"
-              value={formik.values.furnishing}>
+              value={formik.values.furnishing || ''}>
               <MenuItem value="">--select--</MenuItem>
               <MenuItem value={BuildingFurnishingEnum.STARK_GEHOBEN}>STRONG SUPPORTED</MenuItem>
               <MenuItem value={BuildingFurnishingEnum.GEHOBEN}>RAISED</MenuItem>
@@ -131,7 +134,7 @@ function Additional({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               className="w_100 border_0 c_input"
               onChange={formik.handleChange}
               name="condition"
-              value={formik.values.condition}>
+              value={formik.values.condition || ''}>
               <MenuItem value="">--select--</MenuItem>
               <MenuItem value={BuildingConditionEnum.SEHR_GUT}>VERY GOOD</MenuItem>
               <MenuItem value={BuildingConditionEnum.GUT}>GOOD</MenuItem>

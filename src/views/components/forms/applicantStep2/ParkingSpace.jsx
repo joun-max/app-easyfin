@@ -32,6 +32,7 @@ function ParkingSpace({ formik }) {
             }}
           />
         )}
+        {console.log(formik.values)}
         {formik.values.parkingSpace.map((p, i) => {
           return (
             <>

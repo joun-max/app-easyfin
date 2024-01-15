@@ -32,8 +32,8 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
           ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien?.[editIndex]?.immobilie?.leaseholdCapture
           : initialState
-        : applicantData.financeObject.immobilie?.immobilie?.leaseholdCapture
-          ? applicantData.financeObject.immobilie?.immobilie?.leaseholdCapture
+        : applicantData.financeObject.immobilie?.leaseholdCapture
+          ? applicantData.financeObject?.immobilie?.leaseholdCapture
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
@@ -112,7 +112,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               row
               onChange={formik.handleChange}
               name={'@type'}
-              value={formik.value?.['@type']}
+              value={formik.values?.['@type']}
               aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel
                 value={LeaseRegiEnum.VORHANDENES_ERBBAURECHT}
