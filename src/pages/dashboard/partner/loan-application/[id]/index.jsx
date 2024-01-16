@@ -27,6 +27,7 @@ import { saveLoanApplicationApi, showLoanApplicationApi } from '@/services/api/p
 import { ToastContainer, toast } from 'react-toastify';
 import diff from '@/utils/diff';
 import { getChangedValues } from '@/utils/hepler';
+import Translations from '@/layouts/components/Translations';
 
 function LoanApplication({ id }) {
   const [submitForms, setSubmitForms] = useState(false);
@@ -317,9 +318,11 @@ function LoanApplication({ id }) {
               <Grid item xs={12}>
                 <Box mt={2}>
                   <Typography as="h4" fontSize={'15px'}>
-                    <span style={{ fontWeight: 600 }}>Experience:</span>
+                    <span style={{ fontWeight: 600 }}>
+                      <Translations text="HOUSEHOLD.EXPERIENCE" />:
+                    </span>
                     <Typography as="span">
-                      Has any of the applicant already financed a property?
+                      <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
                     </Typography>
                   </Typography>
                 </Box>
@@ -330,8 +333,16 @@ function LoanApplication({ id }) {
                       aria-labelledby="demo-row-radio-buttons-group-label"
                       value={applicantData?.households?.['0']?.expRealEstateFin}
                       onChange={changeExpReactEstate}>
-                      <FormControlLabel value={true} control={<Radio />} label="Yes" />
-                      <FormControlLabel value={false} control={<Radio />} label="No" />
+                      <FormControlLabel
+                        value={true}
+                        control={<Radio />}
+                        label={<Translations text="COMMON.YES" />}
+                      />
+                      <FormControlLabel
+                        value={false}
+                        control={<Radio />}
+                        label={<Translations text="COMMON.NO" />}
+                      />
                     </RadioGroup>
                   </FormControl>
                 </Box>
@@ -339,7 +350,9 @@ function LoanApplication({ id }) {
               <Grid item xs={12}>
                 <Box mt={2}>
                   <Typography as="h4" fontSize={'15px'}>
-                    <span style={{ fontWeight: 600 }}>Assets,income,expences,liabilities:</span>
+                    <span style={{ fontWeight: 600 }}>
+                      <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
+                    </span>
                   </Typography>
                   <Box>
                     <FinancialGroups />

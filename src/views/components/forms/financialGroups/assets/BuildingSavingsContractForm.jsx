@@ -1,9 +1,10 @@
 import { Box, Button, Grid, TextField, Typography, Stack, IconButton } from '@mui/material';
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
+import Translations from '@/layouts/components/Translations';
 
 function buildingSavingContractsContractForm({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -83,7 +84,8 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="label" variant="body2">
-                      Saving contract {index + 1}
+                      <Translations text="APPLICATION_STEP_1.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
+                      {index + 1}
                     </Typography>
                     {formik.values.buildingSavingContracts.length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
@@ -94,7 +96,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Amount saved
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT_SAVED" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -116,7 +118,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Savings contribution
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -151,14 +153,14 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              Add another Contract
+              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_CONTRACT" />
             </Button>
           )}
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>

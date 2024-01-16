@@ -4,6 +4,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
+import Translations from '@/layouts/components/Translations';
 
 function PrivateLoan({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -84,7 +85,8 @@ function PrivateLoan({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="p" variant="body2">
-                      Private loan {index + 1}
+                      <Translations text="APPLICATION_STEP_1.LIABILITIES.PRIVATE_LOAN" />{' '}
+                      {index + 1}
                     </Typography>
                     {formik.values.personalLoan.length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
@@ -95,7 +97,7 @@ function PrivateLoan({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Rate
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.RATE" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -117,7 +119,7 @@ function PrivateLoan({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Creditor
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.CREDITOR" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -138,7 +140,7 @@ function PrivateLoan({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Current remaining debt
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -160,7 +162,7 @@ function PrivateLoan({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    End of term
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.END_OF_TERM" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -191,14 +193,14 @@ function PrivateLoan({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              Add another loans
+              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_LOANS" />
             </Button>
           )}
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>

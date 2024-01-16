@@ -2,6 +2,7 @@ import { Box, Button, Stack, Typography } from '@mui/material';
 import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
 import ChildrenForm from '../../../../components/forms/ChildrenForm';
+import Translations from '@/layouts/components/Translations';
 
 function ChildrenBlock({
   child,
@@ -32,8 +33,13 @@ function ChildrenBlock({
     <>
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
-          <span style={{ fontWeight: 600 }}>Children:</span>{' '}
-          <Typography as="span">Are there children in household?</Typography>
+          <span style={{ fontWeight: 600 }}>
+            {' '}
+            <Translations text="HOUSEHOLD.CHILDREN" />:
+          </span>{' '}
+          <Typography as="span">
+            <Translations text="HOUSEHOLD.ARE_THERE_CHILD" />
+          </Typography>
         </Typography>
       </Box>
       <Box className="bg_main" sx={{ cursor: 'pointer' }}>
@@ -52,7 +58,7 @@ function ChildrenBlock({
             </Box>
             <Box>
               <Typography as="p" color="primary.main">
-                Capture children
+                <Translations text="HOUSEHOLD.CAPTURE_CHILDREN" />
               </Typography>
             </Box>
           </Box>
@@ -63,7 +69,7 @@ function ChildrenBlock({
                 onClick={() => setIsChild()}
                 size="small"
                 sx={{ textTransform: 'initial' }}>
-                No children
+                <Translations text="HOUSEHOLD.NO_CHILDREN" />
               </Button>
             )}
           </Box>

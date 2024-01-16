@@ -3,6 +3,7 @@ import React from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 
 function OtherLiabilities({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -46,7 +47,7 @@ function OtherLiabilities({ closeSideBar }) {
       <Grid container spacing={3}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Rate
+            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.RATE" />
           </Typography>
           <TextField
             fullWidth
@@ -62,7 +63,7 @@ function OtherLiabilities({ closeSideBar }) {
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Creditor
+            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.CREDITOR" />
           </Typography>
           <TextField
             fullWidth
@@ -78,7 +79,7 @@ function OtherLiabilities({ closeSideBar }) {
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Current remaining debt
+            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
           </Typography>
           <TextField
             fullWidth
@@ -94,7 +95,7 @@ function OtherLiabilities({ closeSideBar }) {
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            End of term
+            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.END_OF_TERM" />
           </Typography>
           <TextField
             fullWidth
@@ -111,7 +112,7 @@ function OtherLiabilities({ closeSideBar }) {
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>
