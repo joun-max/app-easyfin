@@ -29,6 +29,7 @@ import {
   ProductProvidersEnum
 } from '@/utils/LoanAppEnums ';
 import { serverDateFormat } from '@/utils/hepler';
+import Translations from '@/layouts/components/Translations';
 
 function Loans({
   type = undefined,
@@ -201,7 +202,6 @@ function Loans({
   return (
     <>
       <Stack direction="row" alignItems="center" gap={5}>
-  
         <Box>
           <Stack
             direction="row"
@@ -214,7 +214,7 @@ function Loans({
             </Box>
             <Box>
               <Typography as="p" color="primary.main" variant="body1">
-                Capture another loan
+                <Translations text="REAL_ESTATE.CAPTURE_ANOTHER_LOAN" />
               </Typography>
             </Box>
           </Stack>
@@ -222,7 +222,7 @@ function Loans({
         <Box></Box>
         <Box marginLeft="auto">
           <Button variant="outlined" size="small" onClick={handleNoloans}>
-            No loans available
+            <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
           </Button>
         </Box>
       </Stack>
@@ -235,7 +235,7 @@ function Loans({
               </Grid>
               <Grid item xs={12} sm={3}>
                 <Typography as="label" variant="label1" mb={1}>
-                  Loan type
+                  <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_TYPE" />
                 </Typography>
                 <FormControl sx={{ maxWidth: '200px' }}>
                   <CsSelectSM
@@ -263,7 +263,7 @@ function Loans({
               </Grid>
               <Grid item xs={12} sm={8}>
                 <Typography as="label" variant="label1" mb={1}>
-                  Lender
+                  <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
                 </Typography>
                 <FormControl fullWidth>
                   <Autocomplete
@@ -305,7 +305,7 @@ function Loans({
                   <Stack direction="row" alignItems="center" gap={3} flexWrap="wrap">
                     <Box flexBasis="15%">
                       <Typography as="label" variant="label1" mb={1}>
-                        Mortgage
+                        <Translations text="REAL_ESTATE.LOAN_FORM.MORTGAGE" />
                       </Typography>
                       <Box position="relative">
                         <CsTextFieldSM
@@ -323,7 +323,7 @@ function Loans({
                     </Box>
                     <Box flexBasis="15%">
                       <Typography as="label" variant="label1" mb={1}>
-                        Loan amount
+                        <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_AMOUNT" />
                       </Typography>
                       <Box position="relative">
                         <CsTextFieldSM
@@ -341,7 +341,7 @@ function Loans({
                     </Box>
                     <Box flexBasis="15%">
                       <Typography as="label" variant="label1" mb={1}>
-                        Rate
+                        <Translations text="REAL_ESTATE.LOAN_FORM.RATE" />
                       </Typography>
                       <Box position="relative">
                         <CsTextFieldSM
@@ -359,7 +359,7 @@ function Loans({
                     </Box>
                     <Box flexBasis="15%">
                       <Typography as="label" variant="label1" mb={1}>
-                        Debit interest
+                        <Translations text="REAL_ESTATE.LOAN_FORM.DEBIT_INTEREST" />
                       </Typography>
                       <Box position="relative">
                         <CsTextFieldSM
@@ -377,7 +377,7 @@ function Loans({
                     </Box>
                     <Box flexBasis="15%">
                       <Typography as="label" variant="label1" mb={1}>
-                        Interest rate fixed until
+                        <Translations text="REAL_ESTATE.LOAN_FORM.INTEREST_RATE_FIXED_UNTIL" />
                       </Typography>
 
                       <CsTextFieldSM
@@ -391,7 +391,7 @@ function Loans({
                     </Box>
                     <Box flexBasis="15%">
                       <Typography as="label" variant="label1" mb={1}>
-                        End of term
+                        <Translations text="REAL_ESTATE.LOAN_FORM.END_OF_TERM" />
                       </Typography>
 
                       <CsTextFieldSM
@@ -405,7 +405,7 @@ function Loans({
                     </Box>
                     <Box flexBasis="15%">
                       <Typography as="label" variant="label1" mb={1}>
-                        Current remaining det
+                        <Translations text="REAL_ESTATE.LOAN_FORM.CURRENT_REMAINING_DET" />
                       </Typography>
 
                       <CsTextFieldSM
@@ -419,7 +419,7 @@ function Loans({
                     </Box>
                     <Box flexBasis="25%">
                       <Typography as="label" variant="label1" mb={1}>
-                        Remaining debt at the redemption date
+                        <Translations text="REAL_ESTATE.LOAN_FORM.REMAINING_DEBT_AT_REDEMPTION_DATE" />
                       </Typography>
 
                       <CsTextFieldSM
@@ -433,7 +433,7 @@ function Loans({
                     </Box>
                     <Box>
                       <Typography as="label" variant="label1" mb={1}>
-                        Loan account number/IBAN
+                        <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_ACCOUNT_NUMBER" />
                       </Typography>
 
                       <CsTextFieldSM
@@ -447,7 +447,7 @@ function Loans({
                     </Box>
                     <Box>
                       <Typography as="label" variant="label1" mb={1}>
-                        Primary school type
+                        <Translations text="REAL_ESTATE.LOAN_FORM.PRIMARY_SCHOOL_TYPE" />
                       </Typography>
                       <FormControl>
                         <RadioGroup
@@ -459,12 +459,14 @@ function Loans({
                           <FormControlLabel
                             value="BRIEF_GRUNDSCHULD"
                             control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                            label="Letter mortgage"
+                            label={<Translations text="REAL_ESTATE.LOAN_FORM.LETTER_MORTGAGE" />}
                           />
                           <FormControlLabel
                             value="BUCH_GRUNDSCHULD"
                             control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                            label="Registered mortgage"
+                            label={
+                              <Translations text="REAL_ESTATE.LOAN_FORM.REGISTERED_MORTGAGE" />
+                            }
                           />
                         </RadioGroup>
                       </FormControl>

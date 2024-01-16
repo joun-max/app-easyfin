@@ -13,17 +13,17 @@ import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { serverDateFormat } from '@/utils/hepler';
+import Translations from '@/layouts/components/Translations';
 
 function ChildrenForm({ item, setChildValue, i, removeChild }) {
   const { applicantData } = useAuth();
 
   return (
     <>
-      {console.log('item', item)}
       <Stack direction="row" alignItems="center" gap={2} mt={0.5} mb={'12px'}>
         <Box flexBasis={'20%'}>
           <Typography as="label" variant="body1" mb={1}>
-            Surname
+            <Translations text="HOUSEHOLD.NAME" />
           </Typography>
           <CsTextFieldSM
             type="text"
@@ -39,7 +39,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
         </Box>
         <Box flexBasis={'13%'}>
           <Typography as="label" variant="body1" mb={1}>
-            Date of birth
+            <Translations text="HOUSEHOLD.DOB" />
           </Typography>
           <CsTextFieldSM
             type="date"
@@ -53,7 +53,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
         </Box>
         <Box flexBasis={'15%'}>
           <Typography as="label" variant="body1" mb={1}>
-            Child benifit
+            <Translations text="HOUSEHOLD.CILD_BENIFIT" />
           </Typography>
           <FormControl fullWidth>
             <RadioGroup
@@ -64,14 +64,22 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               onChange={(e) => {
                 setChildValue(e, i, 'childBenefit');
               }}>
-              <FormControlLabel value={false} control={<Radio />} label="No" />
-              <FormControlLabel value={true} control={<Radio />} label="Yes" />
+              <FormControlLabel
+                value={false}
+                control={<Radio />}
+                label={<Translations text="COMMON.NO" />}
+              />
+              <FormControlLabel
+                value={true}
+                control={<Radio />}
+                label={<Translations text="COMMON.YES" />}
+              />
             </RadioGroup>
           </FormControl>
         </Box>
         <Box flexBasis={'15%'}>
           <Typography as="label" variant="body1" mb={1}>
-            Maintenaince Income
+            <Translations text="HOUSEHOLD.MAINTENAINCE_INCOME" />
           </Typography>
           <FormControl fullWidth>
             <RadioGroup
@@ -82,8 +90,16 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               onChange={(e) => {
                 setChildValue(e, i, 'ismaintenance');
               }}>
-              <FormControlLabel value={false} control={<Radio />} label="No" />
-              <FormControlLabel value={true} control={<Radio />} label="Yes" />
+              <FormControlLabel
+                value={false}
+                control={<Radio />}
+                label={<Translations text="COMMON.NO" />}
+              />
+              <FormControlLabel
+                value={true}
+                control={<Radio />}
+                label={<Translations text="COMMON.YES" />}
+              />
             </RadioGroup>
           </FormControl>
         </Box>
@@ -105,7 +121,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
         )}
         <Box flex={1} flexBasis={'18%'}>
           <Typography as="label" variant="body1" mb={1}>
-            Child allowance for Riester?
+            <Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />
           </Typography>
           <FormControl fullWidth>
             <RadioGroup
@@ -116,7 +132,11 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               onChange={(e) => {
                 setChildValue(e, i, 'referenceId');
               }}>
-              <FormControlLabel value={false} control={<Radio />} label="No" />
+              <FormControlLabel
+                value={false}
+                control={<Radio />}
+                label={<Translations text="COMMON.NO" />}
+              />
               <FormControlLabel value={'Applicant 1'} control={<Radio />} label="Applicant 1" />
               {Object.keys(applicantData.households?.['0'].applicants?.secondApplicant).length >
                 0 && (

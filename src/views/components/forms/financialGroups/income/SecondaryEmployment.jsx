@@ -4,6 +4,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
+import Translations from '@/layouts/components/Translations';
 
 function SecondaryEmployment({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -81,7 +82,8 @@ function SecondaryEmployment({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="p" variant="body2">
-                      Employment {index + 1}
+                      <Translations text="APPLICATION_STEP_1.FORM_FIELDS.EMPLOYMENT" />
+                      {index + 1}
                     </Typography>
                     {formik.values.incomeFromSidelineActivities.length > 1 && (
                       <IconButton onClick={() => removeItem(index)}>
@@ -92,7 +94,7 @@ function SecondaryEmployment({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Amount
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -114,7 +116,7 @@ function SecondaryEmployment({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Start of secondary activity
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -146,14 +148,14 @@ function SecondaryEmployment({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              Add another Employement
+              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_EMPLOYMENT" />
             </Button>
           )}
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>

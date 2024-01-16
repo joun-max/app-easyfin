@@ -16,6 +16,7 @@ import React from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 
 function Basisangaben({
   type,
@@ -74,7 +75,7 @@ function Basisangaben({
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
-            Street
+            <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
           <CsTextFieldSM
             fullWidth
@@ -89,7 +90,7 @@ function Basisangaben({
         </Grid>
         <Grid item xs={12} sm={2}>
           <Typography as="label" variant="label1" mb={1}>
-            house No
+            <Translations text="COMMON.ADDRESS.HOUSE_NO" />
           </Typography>
           <CsTextFieldSM
             fullWidth
@@ -104,7 +105,7 @@ function Basisangaben({
         </Grid>
         <Grid item xs={12} sm={2}>
           <Typography as="label" variant="label1" mb={1}>
-            zipcode
+            <Translations text="COMMON.ADDRESS.ZIP" />
           </Typography>
           <CsTextFieldSM
             fullWidth
@@ -119,7 +120,7 @@ function Basisangaben({
         </Grid>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
-            City
+            <Translations text="COMMON.ADDRESS.CITY" />
           </Typography>
           <CsTextFieldSM
             fullWidth
@@ -134,7 +135,7 @@ function Basisangaben({
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            Type of property
+            <Translations text="REAL_ESTATE.BASIC_INFO.TYPE_OF_PROPERTY" />
           </Typography>
           <FormControl fullwidth>
             <CsSelectSM
@@ -150,14 +151,31 @@ function Basisangaben({
                 }
               }}>
               <MenuItem value="">--select--</MenuItem>
-              <MenuItem value="DOPPELHAUSHAELFTE">Semi-detached house</MenuItem>
-              <MenuItem value="EIGENTUMSWOHNUNG">condominium</MenuItem>
-              <MenuItem value="EINFAMILIENHAUS">detached house</MenuItem>
-              <MenuItem value="IMMOBILIE_OHNE_TYP">Property Without Type</MenuItem>
-              <MenuItem value="MEHRFAMILIENHAUS">Apartment building</MenuItem>
-              <MenuItem value="REIHENHAUS">Town house</MenuItem>
-              <MenuItem value="ZWEIFAMILIENHAUS">Two-family house</MenuItem>
-              <MenuItem value="BAUGRUNDSTUECK">Building ground</MenuItem>
+              <MenuItem value="DOPPELHAUSHAELFTE">
+                {' '}
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
+              </MenuItem>
+              <MenuItem value="EIGENTUMSWOHNUNG">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
+              </MenuItem>
+              <MenuItem value="EINFAMILIENHAUS">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
+              </MenuItem>
+              <MenuItem value="IMMOBILIE_OHNE_TYP">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
+              </MenuItem>
+              <MenuItem value="MEHRFAMILIENHAUS">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
+              </MenuItem>
+              <MenuItem value="REIHENHAUS">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
+              </MenuItem>
+              <MenuItem value="ZWEIFAMILIENHAUS">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
+              </MenuItem>
+              <MenuItem value="BAUGRUNDSTUECK">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
+              </MenuItem>
             </CsSelectSM>
           </FormControl>
           <Typography as="p" fontSize="13px" color="error.main">
@@ -168,7 +186,7 @@ function Basisangaben({
         {/* plot size */}
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
-            plot size
+            <Translations text="REAL_ESTATE.BASIC_INFO.PLOT_SIZE" />
           </Typography>
           <Box position="relative">
             <CsTextFieldSM
@@ -196,7 +214,7 @@ function Basisangaben({
         {['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
-              Property Type
+              <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.PROPERTY_TYPE" />
             </Typography>
             <FormControl>
               <RadioGroup
@@ -206,27 +224,33 @@ function Basisangaben({
                 <FormControlLabel
                   value="UNBEBAUTES_WOHNGRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
-                  label="Unbuilt Residential Plot"
+                  label={
+                    <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_RESIDENCIAL_PLOT" />
+                  }
                 />
                 <FormControlLabel
                   value="UNBEBAUTES_MISCHGRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
-                  label="Unbuilt Mixed-Use Plot"
+                  label={
+                    <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_MIXED_PLOT" />
+                  }
                 />
                 <FormControlLabel
                   value="UNBEBAUTES_GEWERBEGRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
-                  label="Unbuilt Commercial Plot"
+                  label={
+                    <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_COMMERCIAL_PLOT" />
+                  }
                 />
                 <FormControlLabel
                   value="LANDWIRTSCHAFTLICHES_GRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
-                  label="Agricultural Land"
+                  label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.AGRICULTURAL_PLOT" />}
                 />
                 <FormControlLabel
                   value="SONSTIGES_GRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
-                  label="Other Type of Land"
+                  label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.OTHER_TYPE" />}
                 />
               </RadioGroup>
             </FormControl>
@@ -246,7 +270,7 @@ function Basisangaben({
           <>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="label1" mb={1}>
-                year of construction
+                <Translations text="REAL_ESTATE.BASIC_INFO.YEAR_OF_CONSTRUCTION" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -258,7 +282,7 @@ function Basisangaben({
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="label1" mb={1}>
-                Number of full floors
+                <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_FLOORS" />
               </Typography>
 
               <CsTextFieldSM
@@ -272,19 +296,27 @@ function Basisangaben({
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="label1" mb={1}>
-                Custruction method
+                <Translations text="REAL_ESTATE.BASIC_INFO.CONSTRUCTION_METHOD" />
               </Typography>
               <FormControl fullwidth>
                 <CsSelectSM
                   name="immobilie.typ.building.constructionMethod"
                   value={formik.values?.immobilie?.typ?.building?.constructionMethod}
                   onChange={formik.handleChange}>
-                  <MenuItem value="MASSIV">Solid</MenuItem>
-                  <MenuItem value="HOLZ">Wood</MenuItem>
-                  <MenuItem value="GLAS_STAHL">Glass and Steel </MenuItem>
-                  <MenuItem value="FACHWERK_MIT_ZIEGELN">Timber Frame with Bricks</MenuItem>
+                  <MenuItem value="MASSIV">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.SOLID" />
+                  </MenuItem>
+                  <MenuItem value="HOLZ">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.WOOD" />
+                  </MenuItem>
+                  <MenuItem value="GLAS_STAHL">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.GLASS_STEEL" />
+                  </MenuItem>
+                  <MenuItem value="FACHWERK_MIT_ZIEGELN">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.TIMBER_BRICKS" />
+                  </MenuItem>
                   <MenuItem value="FACHWERK_MIT_STROH_LEHM">
-                    imber Frame with Straw and Clay
+                    <Translations text="REAL_ESTATE.BASIC_INFO.TIMBER_STRAW_CLAY" />
                   </MenuItem>
                 </CsSelectSM>
               </FormControl>
@@ -299,16 +331,22 @@ function Basisangaben({
         ) && (
           <Grid item xs={12} sm={4}>
             <Typography as="label" variant="label1" mb={1}>
-              house type
+              <Translations text="REAL_ESTATE.BASIC_INFO.HOUSE_TYPE" />
             </Typography>
             <FormControl fullwidth>
               <CsSelectSM
                 onChange={formik.handleChange}
                 name="immobilie.typ.houseType"
                 value={formik.values?.immobilie?.typ?.houseType}>
-                <MenuItem value="FREISTEHEND">Detached House</MenuItem>
-                <MenuItem value="KOPFHAUS">End-of-Terrace House</MenuItem>
-                <MenuItem value="MITTELHAUS">Mid-Terrace House</MenuItem>
+                <MenuItem value="FREISTEHEND">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.DETACHED_HOUSE" />
+                </MenuItem>
+                <MenuItem value="KOPFHAUS">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.END_OF_TERRACE_HOUSE" />
+                </MenuItem>
+                <MenuItem value="MITTELHAUS">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.MID_TERRACE_HOUSE" />
+                </MenuItem>
               </CsSelectSM>
             </FormControl>
           </Grid>
@@ -320,7 +358,7 @@ function Basisangaben({
         ) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
-              Granny flat available
+              <Translations text="REAL_ESTATE.BASIC_INFO.GRANNY_FLAT" />
             </Typography>
             <FormControl>
               <RadioGroup
@@ -333,13 +371,13 @@ function Basisangaben({
                   sx={{ fontSize: '12px !important' }}
                   value={true}
                   control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label="Yes"
+                  label={<Translations text="COMMON.YES" />}
                 />
                 <CsFomControlLabel
                   sx={{ fontSize: '12px !important' }}
                   value={false}
                   control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label="No"
+                  label={<Translations text="COMMON.NO" />}
                 />
               </RadioGroup>
             </FormControl>
@@ -352,7 +390,7 @@ function Basisangaben({
         ) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
-              prefabricated house
+              <Translations text="REAL_ESTATE.BASIC_INFO.PREFABRICATED_HOUSE" />
             </Typography>
             <FormControl>
               <RadioGroup
@@ -365,13 +403,13 @@ function Basisangaben({
                   sx={{ fontSize: '12px !important' }}
                   value="yes"
                   control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label="Yes"
+                  label={<Translations text="COMMON.YES" />}
                 />
                 <CsFomControlLabel
                   sx={{ fontSize: '12px !important' }}
                   value="no"
                   control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label="No"
+                  label={<Translations text="COMMON.NO" />}
                 />
               </RadioGroup>
             </FormControl>
@@ -392,7 +430,7 @@ function Basisangaben({
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label1" mb={1}>
-                Attic
+                <Translations text="REAL_ESTATE.BASIC_INFO.ATTIC" />
               </Typography>
               <FormControl fullWidth>
                 <RadioGroup
@@ -404,32 +442,32 @@ function Basisangaben({
                     sx={{ fontSize: '12px !important' }}
                     value="VOLL_AUSGEBAUT"
                     control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label="Fully Developed"
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.FULLY_DEVELOPED" />}
                   />
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
                     value="TEILWEISE_AUSGEBAUT"
                     control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label="Partially Developed"
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.PARTIALLY_DEVELOPED" />}
                   />
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
                     value="NICHT_AUSGEBAUT"
                     control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label="Not Developed"
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.NOT_DEVELOPED" />}
                   />
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
                     value="FLACHDACH"
                     control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label="Flat Roof"
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.FLAT_ROOF" />}
                   />
                 </RadioGroup>
               </FormControl>
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label1" mb={1}>
-                Basement
+                <Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />
               </Typography>
               <FormControl fullWidth>
                 <RadioGroup
@@ -441,19 +479,19 @@ function Basisangaben({
                     sx={{ fontSize: '12px !important' }}
                     value="UNTERKELLERT"
                     control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label="Basement"
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />}
                   />
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
                     value="TEILWEISE_UNTERKELLERT"
                     control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label="Partially Basement"
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.PARTIALLY_BASEMENT" />}
                   />
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
                     value="NICHT_UNTERKELLERT"
                     control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label="No Basement"
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_BASEMENT" />}
                   />
                 </RadioGroup>
               </FormControl>
@@ -469,12 +507,12 @@ function Basisangaben({
             </Grid>
             <Grid item xs={12}>
               <Typography as="p" variant="subtitle2">
-                Co-ownership share
+                <Translations text="REAL_ESTATE.BASIC_INFO.CO_OWNERSHIP" />
               </Typography>
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label1" mb={1}>
-                Proportion
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPORTION" />
               </Typography>
 
               <CsTextFieldSM
@@ -488,7 +526,7 @@ function Basisangaben({
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label1" mb={1}>
-                Totally
+                <Translations text="REAL_ESTATE.BASIC_INFO.TOTALLY" />
               </Typography>
 
               <CsTextFieldSM

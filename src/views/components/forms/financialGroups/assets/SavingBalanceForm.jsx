@@ -3,6 +3,7 @@ import React from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 
 function SavingBalanceForm({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -42,7 +43,7 @@ function SavingBalanceForm({ closeSideBar }) {
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Credit
+            <Translations text="HOUSEHOLD.FORM_FIELDS.CREDIT" />
           </Typography>
           <TextField
             fullWidth
@@ -58,7 +59,7 @@ function SavingBalanceForm({ closeSideBar }) {
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Interest income
+            <Translations text="HOUSEHOLD.FORM_FIELDS.INTEREST_INCOME" />
           </Typography>
           <TextField
             fullWidth
@@ -75,7 +76,7 @@ function SavingBalanceForm({ closeSideBar }) {
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>

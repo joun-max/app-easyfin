@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import AdditionalPropertyDetails from './AdditionalPropertyDetails';
 import Loans from '@/views/components/forms/applicantStep2/Loans';
 import { ExistRealEstateRecEnum } from '@/utils/LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -20,7 +21,7 @@ const style = {
   overflowY: 'auto'
 };
 
-function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
+function PropertyBlock({ submitForms, collectData }) {
   const { applicantData, setApplicantData } = useAuth();
   const [sideBar, setSideBar] = useState(false);
   const [openPropertyModal, setOpenPropertyModal] = useState(false);
@@ -140,8 +141,12 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
       {console.log('applicant at immo', applicantData)}
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
-          <span style={{ fontWeight: 600 }}>Other property:</span>{' '}
-          <Typography as="span">Are there other property available?</Typography>
+          <span style={{ fontWeight: 600 }}>
+            <Translations text="HOUSEHOLD.PROPERTY.OTHER_PROPERTY" />:
+          </span>{' '}
+          <Typography as="span">
+            <Translations text="HOUSEHOLD.PROPERTY.ARE_THERE_OTHER_PROPERTY" />
+          </Typography>
         </Typography>
       </Box>
       <Box className="bg_main" sx={{ cursor: 'pointer' }} mb={3}>
@@ -157,7 +162,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
             </Box>
             <Box>
               <Typography as="p" color="primary.main">
-                Record Property
+                <Translations text="HOUSEHOLD.PROPERTY.RECORD_PROPERTY" />
               </Typography>
             </Box>
           </Box>
@@ -171,7 +176,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                   handleHaveProperty(false);
                   clearProperty();
                 }}>
-                No property available
+                <Translations text="HOUSEHOLD.PROPERTY.NO_PROPERTY_AVAILABLE" />
               </Button>
             )}
           </Box>
@@ -190,7 +195,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                     <Grid container spacing={2}>
                       <Grid item xs={12} sm={2}>
                         <Typography as="label" variant="label1" mb={1}>
-                          Street
+                          <Translations text="COMMON.ADDRESS.STREET" />
                         </Typography>
                         <Typography as="p" variant="label2">
                           {item?.immobilie?.address?.street}
@@ -198,7 +203,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                       </Grid>
                       <Grid item xs={12} sm={2}>
                         <Typography as="label" variant="label1" mb={1}>
-                          House no.
+                          <Translations text="COMMON.ADDRESS.HOUSE_NO" />
                         </Typography>
                         <Typography as="p" variant="label2">
                           {item?.immobilie?.address?.houseNo}
@@ -206,7 +211,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                       </Grid>
                       <Grid item xs={12} sm={2}>
                         <Typography as="label" variant="label1" mb={1}>
-                          Zip code
+                          <Translations text="COMMON.ADDRESS.ZIP" />
                         </Typography>
                         <Typography as="p" variant="label2">
                           {item?.immobilie?.address?.plz}
@@ -214,7 +219,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                       </Grid>
                       <Grid item xs={12} sm={2}>
                         <Typography as="label" variant="label1" mb={1}>
-                          Location
+                          <Translations text="COMMON.ADDRESS.LOCATION" />
                         </Typography>
                         <Typography as="p" variant="label2">
                           {item?.immobilie?.address?.ort}
@@ -222,7 +227,7 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                       </Grid>
                       <Grid item xs={12} sm={2}>
                         <Typography as="label" variant="label1" mb={1}>
-                          Market value
+                          <Translations text="HOUSEHOLD.FORM_FEILDS.MARKET_VALUE" />
                         </Typography>
                         <Typography as="p" variant="label2">
                           {item?.marketValue}
@@ -239,15 +244,15 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                       <Grid item xs={12} sm={4}>
                         <Button variant="text" size="small" onClick={() => openModal(index)}>
                           <Icon icon="carbon:document" width={16} />
-                          Collect additional data
+                          <Translations text="HOUSEHOLD.PROPERTY.COLLECT_ADDITIONAL_DATA" />
                         </Button>
                       </Grid>
                       <Grid item xs={12}>
                         <Typography as="p" variant="label1" mb={2}>
                           <Typography as="span" sx={{ fontWeight: 600 }}>
-                            Darlehen:
+                            <Translations text="REAL_ESTATE.LOANS" />:
                           </Typography>{' '}
-                          Sind Rechte in Abteilung III im Grundbuch oder weitere Darlehen vorhanden?
+                          <Translations text="REAL_ESTATE.ARE_THERE_ANY_LOANS" />:
                         </Typography>
                         {!loanCapture[index] && (
                           <Stack direction="row" gap={4}>
@@ -255,14 +260,14 @@ function PropertyBlock({ submitForms, setSubmitForms, collectData }) {
                               variant="outlined"
                               sx={{ textTransform: 'initial' }}
                               size="small">
-                              Keine Darlehen vorhanden
+                              <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
                             </Button>
                             <Button
                               variant="outlined"
                               sx={{ textTransform: 'initial' }}
                               size="small"
                               onClick={() => handleCaptureLoan(index)}>
-                              Erfassen
+                              <Translations text="REAL_ESTATE.CAPTURE" />
                             </Button>
                           </Stack>
                         )}

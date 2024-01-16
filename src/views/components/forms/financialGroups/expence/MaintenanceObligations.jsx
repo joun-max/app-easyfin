@@ -4,6 +4,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
+import Translations from '@/layouts/components/Translations';
 
 function MaintenanceObligations({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -80,7 +81,8 @@ function MaintenanceObligations({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="p" variant="body2">
-                      Maintenance obligations {index + 1}
+                      <Translations text="APPLICATION_STEP_1.EXPENSE.MAINTENANCE_OBLIGATION" />{' '}
+                      {index + 1}
                     </Typography>
                     {formik.values.maintenanceObligationsMonthly.length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
@@ -91,7 +93,7 @@ function MaintenanceObligations({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Amount
+                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -123,14 +125,14 @@ function MaintenanceObligations({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              Add another Maintenance
+              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_MAINTENANCE" />
             </Button>
           )}
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>

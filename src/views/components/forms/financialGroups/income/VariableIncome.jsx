@@ -3,6 +3,7 @@ import React from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 
 function VariableIncome({ closeSideBar }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -50,7 +51,7 @@ function VariableIncome({ closeSideBar }) {
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            Total Amount
+            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT" />
           </Typography>
           <TextField
             fullWidth
@@ -73,7 +74,7 @@ function VariableIncome({ closeSideBar }) {
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>

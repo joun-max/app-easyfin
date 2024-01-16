@@ -64,12 +64,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   <FormControlLabel
                     value="HERR"
                     control={<Radio />}
-                    label={<Translations text="APPLICATION_STEP_1.GENDER.HERR" />}
+                    label={<Translations text="HOUSEHOLD.GENDER.HERR" />}
                   />
                   <FormControlLabel
                     value="FRAU"
                     control={<Radio />}
-                    label={<Translations text="APPLICATION_STEP_1.GENDER.FRAU" />}
+                    label={<Translations text="HOUSEHOLD.GENDER.FRAU" />}
                   />
                 </RadioGroup>
               </FormControl>
@@ -162,7 +162,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               <Stack direction="row" gap={1}>
                 <Box flexBasis={'50%'}>
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.DOB" />
+                    <Translations text="HOUSEHOLD.DOB" />
                   </Typography>
 
                   <CsTextFieldSM
@@ -176,7 +176,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </Box>
                 <Box flexBasis="50%">
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.BIRTH_PLACE" />
+                    <Translations text="HOUSEHOLD.BIRTH_PLACE" />
                   </Typography>
 
                   <CsTextFieldSM
@@ -192,7 +192,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.FURTHER_CONTACT_OPTION" />
+                <Translations text="HOUSEHOLD.FURTHER_CONTACT_OPTION" />
               </Typography>
               <CsTextAreaSM
                 fullWidth
@@ -266,7 +266,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={4}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.RESIDENCE_SINCE" />
+                <Translations text="HOUSEHOLD.RESIDENCE_SINCE" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -342,7 +342,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.MARITAL_STATUS" />
+                <Translations text="HOUSEHOLD.MARITAL_STATUS" />
               </Typography>
               <FormControl fullWidth>
                 <CsSelectSM
@@ -366,7 +366,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               ) && (
                 <>
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.SEPERATION_AGREED" />
+                    <Translations text="HOUSEHOLD.SEPERATION_AGREED" />
                   </Typography>
                   <FormControl fullWidth>
                     <RadioGroup
@@ -404,7 +404,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.TAX_ID" />
+                <Translations text="HOUSEHOLD.TAX_ID" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -419,7 +419,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               <>
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.IN_GERMANY_SINCE" />
+                    <Translations text="HOUSEHOLD.IN_GERMANY_SINCE" />
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -432,7 +432,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.RESIDENCE_PERMIT" />
+                    <Translations text="HOUSEHOLD.RESIDENCE_PERMIT" />
                   </Typography>
                   <FormControl fullWidth>
                     <CsSelectSM
@@ -458,7 +458,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   <>
                     <Grid item xs={12} sm={6}>
                       <Typography as="label" variant="body1" mb={1}>
-                        <Translations text="APPLICATION_STEP_1.LIMITED_UNTILL" />
+                        <Translations text="HOUSEHOLD.LIMITED_UNTILL" />
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
@@ -473,7 +473,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     </Grid>
                     <Grid item xs={12} sm={6}>
                       <Typography as="label" variant="body1" mb={1}>
-                        <Translations text="APPLICATION_STEP_1.WORK_PERMIT" />
+                        <Translations text="HOUSEHOLD.WORK_PERMIT" />
                       </Typography>
                       <FormControl fullWidth>
                         <CsSelectSM
@@ -497,7 +497,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     ] === 'ARBEITSERLAUBNIS_VORHANDEN' && (
                       <Grid item xs={12} sm={6}>
                         <Typography as="label" variant="body1" mb={1}>
-                          <Translations text="APPLICATION_STEP_1.WORK_PERMIT_LIMITED_UNTILL" />
+                          <Translations text="HOUSEHOLD.WORK_PERMIT_LIMITED_UNTILL" />
                         </Typography>
                         <CsTextFieldSM
                           fullWidth
@@ -522,7 +522,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.TYPE_OF_EMPLOYMENT" />
+                <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT" />
               </Typography>
               <FormControl fullWidth>
                 <CsSelectSM
@@ -544,7 +544,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.NET_INCOME" />
+                <Translations text="HOUSEHOLD.NET_INCOME" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -566,7 +566,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ].includes(formik.values.financialData?.occupation?.['@type']) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
-                  <Translations text="APPLICATION_STEP_1.PROFESSION" />
+                  <Translations text="HOUSEHOLD.PROFESSION" />
                 </Typography>
                 <CsTextFieldSM
                   fullWidth
@@ -582,7 +582,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
-                  <Translations text="APPLICATION_STEP_1.NO_SALRIES_PER_YEAR" />
+                  <Translations text="HOUSEHOLD.NO_SALRIES_PER_YEAR" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsSelectSM
@@ -608,7 +608,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
-                  <Translations text="APPLICATION_STEP_1.EMPLOYER" />
+                  <Translations text="HOUSEHOLD.EMPLOYER" />
                 </Typography>
                 <CsTextFieldSM
                   fullWidth
@@ -625,7 +625,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
-                  <Translations text="APPLICATION_STEP_1.IS_EMPLOYER_BASED_GERMANY" />
+                  <Translations text="HOUSEHOLD.IS_EMPLOYER_BASED_GERMANY" />
                 </Typography>
                 <FormControl>
                   <RadioGroup
@@ -655,7 +655,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
-                  <Translations text="APPLICATION_STEP_1.EMPLOYED_SINCE" />
+                  <Translations text="HOUSEHOLD.EMPLOYED_SINCE" />
                 </Typography>
                 <CsTextFieldSM
                   fullWidth
@@ -675,7 +675,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               <>
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.ACTIVE_SINCE" />
+                    <Translations text="HOUSEHOLD.ACTIVE_SINCE" />
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -690,7 +690,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.JOB_TITLE" />
+                    <Translations text="HOUSEHOLD.JOB_TITLE" />
                   </Typography>
                   <FormControl fullWidth>
                     <CsSelectSM
@@ -705,7 +705,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="body1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.COMPANY" />
+                    <Translations text="HOUSEHOLD.COMPANY" />
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -742,7 +742,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   className="f15w400"
                   style={{ marginLeft: '5px' }}
                   htmlFor="probationaryPeriod">
-                  <Translations text="APPLICATION_STEP_1.PROBATION_PERIOD" />
+                  <Translations text="HOUSEHOLD.PROBATION_PERIOD" />
                 </label>
               </Grid>
             )}
@@ -751,7 +751,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="body1" mb={1}>
-                  <Translations text="APPLICATION_STEP_1.EMPLOYMENT_STATUS" />
+                  <Translations text="HOUSEHOLD.EMPLOYMENT_STATUS" />
                 </Typography>
                 <FormControl>
                   <RadioGroup
@@ -763,12 +763,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     <FormControlLabel
                       value={'UNBEFRISTET'}
                       control={<Radio />}
-                      label={<Translations text="APPLICATION_STEP_1.PERMANENT" />}
+                      label={<Translations text="HOUSEHOLD.PERMANENT" />}
                     />
                     <FormControlLabel
                       value={'BEFRISTET'}
                       control={<Radio />}
-                      label={<Translations text="APPLICATION_STEP_1.LIMITED" />}
+                      label={<Translations text="HOUSEHOLD.LIMITED" />}
                     />
                   </RadioGroup>
                 </FormControl>
@@ -777,12 +777,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
               <Typography as="h4" mt={1} fontWeight={600}>
-                <Translations text="APPLICATION_STEP_1.SITUATION_AFTER_RETIREMENT" />
+                <Translations text="HOUSEHOLD.SITUATION_AFTER_RETIREMENT" />
               </Typography>
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.START_OF_RETIREMENT" />
+                <Translations text="HOUSEHOLD.START_OF_RETIREMENT" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -797,7 +797,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.STATTUTORY_PENSION" />
+                <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -813,7 +813,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.PRIVATE_RENT" />
+                <Translations text="HOUSEHOLD.PRIVATE_RENT" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -829,7 +829,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.OTHER_INCOME" />
+                <Translations text="HOUSEHOLD.OTHER_INCOME" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -846,12 +846,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
               <Typography as="h4" mt={1} fontWeight={600}>
-                <Translations text="APPLICATION_STEP_1.RIESTER_INFORMATION" />
+                <Translations text="HOUSEHOLD.RIESTER_INFORMATION" />
               </Typography>
             </Grid>
             <Grid item xs={12} sm={5}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.SOCIAL_SECURITY_NO" />
+                <Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -864,7 +864,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={4}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.INCOME_PREVIOUS_YEAR" />
+                <Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -877,7 +877,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="APPLICATION_STEP_1.INCOME_ACT_YEAR" />
+                <Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />
               </Typography>
               <CsTextFieldSM
                 fullWidth
