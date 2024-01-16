@@ -73,11 +73,11 @@ const diff = (lhs, rhs) => {
     )
       return acc; // return no diff
 
-    // Check if the property is an array and the length changes
-    if (Array.isArray(lhs[key]) && Array.isArray(rhs[key]) && lhs[key].length !== rhs[key].length) {
-      acc[key] = rhs[key]; // return updated array
-      return acc;
-    }
+    // // Check if the property is an array and the length changes
+    // if (Array.isArray(lhs[key]) && Array.isArray(rhs[key]) && lhs[key].length !== rhs[key].length) {
+    //   acc[key] = rhs[key]; // return updated array
+    //   return acc;
+    // }
 
     acc[key] = difference; // return updated key
     return acc; // return updated key

@@ -370,7 +370,7 @@ function Loans({
                           value={item.loan.targetInterest}
                           onChange={formik.handleChange}
                           InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            endAdornment: <InputAdornment position="end">%</InputAdornment>
                           }}
                         />
                       </Box>

@@ -6,6 +6,23 @@
     "List": "Liste",
     "Add partner": "Partner hinzufügen",
     "ADD_NEW":"neue hinzufügen",
+    "COMMON":{
+        "FIRST_NAME":"Vorname",
+        "LAST_NAME":"Nachname",
+        "EMAIL":"E-Mail",
+        "PHONE":"Telefon",
+        "ADDRESS":{
+        "ADDRESS":"Adresse",
+        "PREVIOUS_ADDRESS": "Vorherige Adresse",
+        "STREET":"Straße",
+        "HOUSE_NO":"Hausnummer",
+        "CITY":"Stadt",
+        "ZIP":"PLZ",
+        "NATIONALITY":"Nationalität"
+        },
+        "YES":"Ja",
+        "NO":"Nein"
+    },
     "APPLICANT_FORM":{
         "BASIC_INFORMATION":"Grundinformationen",
         "SALUTATION":"Anrede",
@@ -43,5 +60,59 @@
             "REFINANCE":"Anschlussfinanzierung",
             "CAPITAL_RAISING":"Kapitalbeschaffung"
         }
+    },
+    "APPLICATION_STEP_1": {
+        "GENDER": {
+            "HERR": "Herr",
+            "FRAU": "Frau"
+        },
+        "DOB": "Geburtsdatum",
+        "BIRTH_PLACE": "Geburtsort",
+        "FURTHER_CONTACT_OPTION": "Weitere Kontaktmöglichkeit",
+        "RESIDENCE_SINCE": "Wohnort seit",
+        "MARITAL_STATUS": "Familienstand",
+        "SEPERATION_AGREED": "Trennung der Güter vereinbart",
+        "TAX_ID": "Steueridentifikationsnummer",
+        "IN_GERMANY_SINCE": "In Deutschland seit",
+        "RESIDENCE_PERMIT": "Aufenthaltsgenehmigung",
+        "LIMITED_UNTILL": "Beschränkt bis",
+        "WORK_PERMIT": "Arbeitserlaubnis",
+        "WORK_PERMIT_LIMITED_UNTILL":"Arbeitserlaubnis Befristet bis",
+        "TYPE_OF_EMPLOYMENT": "Art der Beschäftigung",
+        "NET_INCOME": "Nettoeinkommen",
+        "PROFESSION": "Beruf",
+        "NO_SALRIES_PER_YEAR": "Anzahl der Gehaltszahlungen pro Jahr",
+        "EMPLOYER": "Arbeitgeber",
+        "IS_EMPLOYER_BASED_GERMANY": "Ist der Arbeitgeber in Deutschland ansässig?",
+        "EMPLOYED_SINCE": "Beschäftigt seit",
+        "PROBATION_PERIOD": "Probezeit",
+        "EMPLOYMENT_STATUS": "Beschäftigungsstatus",
+        "PERMANENT": "Unbefristet",
+        "LIMITED": "Befristet",
+        "ACTIVE_SINCE": "Aktiv seit",
+        "JOB_TITLE": "Berufsbezeichnung",
+        "COMPANY": "Unternehmen",
+        "SITUATION_AFTER_RETIREMENT": "Situation nach der Rente",
+        "START_OF_RETIREMENT": "Beginn der Rente",
+        "STATTUTORY_PENSION": "Gesetzliche Rente",
+        "PRIVATE_RENT": "Private Miete",
+        "OTHER_INCOME": "Andere Einkünfte",
+        "RIESTER_INFORMATION": "Riester-Informationen",
+        "SOCIAL_SECURITY_NO": "Sozialversicherungsnummer",
+        "INCOME_PREVIOUS_YEAR": "Einkommen Vorjahr",
+        "INCOME_ACT_YEAR": "Einkommen aktuelles Jahr",
+        "CHILDREN": "Kinder",
+        "ARE_THERE_CHILD": "Gibt es Kinder im Haushalt?",
+        "CAPTURE_CHILDREN": "Kinder erfassen",
+        "NO_CHILDREN": "Keine Kinder",
+        "NAME": "Name",
+        "CILD_BENIFIT": "Kindergeld",
+        "MAINTENAINCE_INCOME": "Unterhaltseinkommen",
+        "CHILD_ALLOWNACE": "Kindzulage für Riester?",
+        "EXPERIENCE": "Erfahrung",
+        "HAVE_ANY_APPLICANT_ALREADY_FINANCED": "Hat einer der Antragsteller bereits eine Immobilie finanziert?",
+        "ASSETS_INCOME_EXPENCE_LIABILITIES": "Vermögen, Einkommen, Ausgaben, Verbindlichkeiten",
+        "BANKING_AND_SAVINGS": ""
     }
+    
 }
