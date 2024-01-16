@@ -94,7 +94,7 @@ function CreateLoan({ close, customers, reload }) {
             reload((prev) => !prev);
           }, 1200);
         } else {
-          toast.success('Loan application creatation failed.', {
+          toast.error('Loan application creatation failed.', {
             position: toast.POSITION.BOTTOM_LEFT
           });
         }

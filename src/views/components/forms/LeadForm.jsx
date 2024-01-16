@@ -132,7 +132,7 @@ function LeadForm({ close, reload }) {
             position: toast.POSITION.BOTTOM_LEFT
           });
         } else {
-          toast.success('Loan application creatation failed.', {
+          toast.error('Loan application creatation failed.', {
             position: toast.POSITION.BOTTOM_LEFT
           });
         }
