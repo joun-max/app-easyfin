@@ -205,6 +205,7 @@
       "REGISTERED_MORTGAGE": "Grundschuld"
     },
     "BASIC_INFO": {
+      "BASIC_INFO": "Basisangaben",
       "TYPE_OF_PROPERTY": "Art der Immobilie",
       "PROPERTY_TYPE": {
         "SEMI_DETACHED_HOUSE": "Doppelhaushälfte",
@@ -242,6 +243,9 @@
       "DETACHED_HOUSE": "Einfamilienhaus",
       "END_OF_TERRACE_HOUSE": "Reihenendhaus",
       "MID_TERRACE_HOUSE": "Reihenhaus",
+      "NO_OF_RESIDENTIAL_UNITS": "Anzahl der Wohneinheiten in der Immobilie",
+      "NO_OF_COMMERCIAL_UNITS": "Anzahl der Gewerbeeinheiten im Objekt",
+      "DESIGNATION_HOUSING_UNIT": "Bezeichnung der Wohneinheit",
       "LAND_TYPE": {
         "PROPERTY_TYPE": "Immobilientyp",
         "UNBUILD_RESIDENCIAL_PLOT": "Unbebautes Wohngrundstück",
@@ -250,6 +254,70 @@
         "AGRICULTURAL_PLOT": "Agrarland",
         "OTHER_TYPE": "Andere Art von Grundstück"
       }
+    },
+    "USE": {
+      "USE": "Nutzung",
+      "TOTAL_LIVING_SPACE": "Gesamtwohnfläche",
+      "HOW_LIVING_SPACE_USED": "Wie wird die Wohnfläche genutzt?",
+      "RENTAL_INCOME": "Mieteinnahmen",
+      "RENTED_LIVING_AVAILABLE": "Vermietbare Wohnfläche",
+      "COMMERCIAL_SPACE_AVAILABLE": "Verfügbare Gewerbefläche",
+      "ENTER_COMMERCIAL_AREA": "Geben Sie die Gewerbefläche ein",
+      "HOW_COMMMERCIAL_AREA_USED": "Wie wird die Gewerbefläche genutzt?"
+    },
+    "ADDITIONAL_INFORMATION": {
+      "ADDITIONAL_INFORMATION": "Zusätzliche Informationen",
+      "FURNISHING": "Ausstattung",
+      "STRONG_SUPPORTED": "Stark unterstützt",
+      "RAISED": "Erhöht",
+      "MEDIUM": "Mittel",
+      "SIMPLE": "Einfach",
+      "CONDITION": "Zustand",
+      "VERY_GOOD": "Sehr gut",
+      "GOOD": "Gut",
+      "MODERATE": "Mäßig",
+      "BAD": "Schlecht",
+      "LEASEHOLD": "Erbbaurecht vorhanden?",
+      "GROUND_RENT_ANNULY": "Erbpacht jährlich",
+      "PROPERTY_OWNER": "Eigentümer",
+      "PUBLIC_CHURCH": "Öffentliche Kirche",
+      "MALE": "Männlich",
+      "DURATION_UNTILL": "Dauer bis"
+    },
+    "VALUE_INDICATION": "Wertangabe",
+    "DETERMINE_VALUE_INDICATION": "Wertangabe bestimmen",
+    "PARKING": {
+      "PARKING_SPACES": "Parkplätze",
+      "ARE_THERE_PARKING_SPACES": "Gibt es Parkplätze oder Garagen?",
+      "CAPTURE_PARKING_SPACE": "Parkplatz erfassen",
+      "NO_PARKING_AVAILABLE": "Keine Parkplätze verfügbar",
+      "CARPORT": "Carport",
+      "GARAGE": "Garage",
+      "DOUBLE_GARAGE": "Doppelgarage",
+      "BASEMENT_GARAGE": "Tiefgarage",
+      "UNDERGROUND_PARKING_SPACE": "Tiefgaragenstellplatz",
+      "RENTED": "Vermietet",
+      "RENT": "Miete"
+    },
+    "LAND_REGISTER": {
+      "LAND_REGISTER_DETAILS": "Grundbuchdetails",
+      "CAPTURE_LAND_REGISTER": "Grundbuch erfassen",
+      "NO_LAND_REGISTER_AVAILABLE": "Kein Grundbuch verfügbar",
+      "LAND_REGISTER_OF": "Grundbuch von (Ort)",
+      "SHEET": "Blatt (Band: optional)",
+      "DISTRICT_COURT": "Amtsgericht",
+      "PARCEL": "Flurstücke",
+      "WHICH_PARCEL": "Welche Flurstücke sind verfügbar?",
+      "CAPTURE_ANOTHER_PARCEL": "Ein weiteres Flurstück erfassen",
+      "CORRIDOR": "Flur",
+      "HALLWAY": "Diele",
+      "SHARE_OF_PARCEL": "Anteil am Flurstück",
+      "TOTAL": "Gesamt",
+      "SIZE_OF_PARCEL": "Größe des Flurstücks",
+      "RIGHTS_AVAILABLE_DEPRT_2": "Rechte vorhanden in Abteilung II?",
+      "NO_RIGHTS_AVAILABLE": "Keine Rechte vorhanden",
+      "CAPTURE": "Erfassen",
+      "FURTHER_COMMMENTS_ON_LAND_REGISTER": "Weitere Kommentare zum Grundbuch"
     }
   }
 }

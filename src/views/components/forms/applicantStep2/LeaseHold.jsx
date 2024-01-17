@@ -14,6 +14,7 @@ import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { LeaseRegiEnum } from '@/utils/LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 
 function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -105,7 +106,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={6} mt={4}>
           <Typography as="label" variant="label1">
-            Leasehold building rights available?
+            <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.LEASEHOLD" />
           </Typography>
           <FormControl fullWidth>
             <RadioGroup
@@ -117,12 +118,12 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               <FormControlLabel
                 value={LeaseRegiEnum.VORHANDENES_ERBBAURECHT}
                 control={<Radio />}
-                label="Yes"
+                label={<Translations text="COMMON.YES" />}
               />
               <FormControlLabel
                 value={LeaseRegiEnum.KEIN_ERBBAURECHT}
                 control={<Radio />}
-                label="No"
+                label={<Translations text="COMMON.NO" />}
               />
             </RadioGroup>
           </FormControl>
@@ -132,7 +133,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
             <Stack direction="column" gap={3}>
               <Box>
                 <Typography as="label" variant="label1">
-                  Ground rent annually
+                  <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.GROUND_RENT_ANNULY" />
                 </Typography>
                 <Box position="relative">
                   <CsTextFieldSM
@@ -150,7 +151,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               </Box>
               <Box>
                 <Typography as="label" variant="label1">
-                  Property owner
+                  <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.PROPERTY_OWNER" />
                 </Typography>
                 <FormControl>
                   <RadioGroup
@@ -162,14 +163,20 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                     <FormControlLabel
                       value="OEFFENTLICH_KIRCHLICH"
                       control={<Radio />}
-                      label="Public church"
+                      label={
+                        <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.PUBLIC_CHURCH" />
+                      }
                     />
-                    <FormControlLabel value="ANDERE" control={<Radio />} label="Male" />
+                    <FormControlLabel
+                      value="ANDERE"
+                      control={<Radio />}
+                      label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.MALE" />}
+                    />
                   </RadioGroup>
                 </FormControl>
               </Box>
               <Typography as="label" variant="label1">
-                Duration until
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.DURATION_UNTILL" />
               </Typography>
               <Box position="relative">
                 <CsTextFieldSM
