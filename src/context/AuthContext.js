@@ -73,35 +73,27 @@ const AuthProvider = ({ children }) => {
         //mock.restore()
         validateToken(storedToken)
           .then((res) => {
-            console.log('RESPONSE', res);
-            if (res.status === 401) {
-              console.log('RESPONSE 1');
-              LocalServices.setService('token', res.response?.data.accessToken);
-            }
-            if (res.status === 403) {
-              LocalServices.setService('token', res.response?.data.accessToken);
+            if (res.success) {
+              setLoading(false);
+              setUser(res.data.user);
+              localStorage.setItem('userData', JSON.stringify(res.data.user));
+            } else {
+              setLoading(false);
               setUser(null);
-              router.push('/signin');
+              localStorage.removeItem('userData');
+              router.push('/');
             }
           })
-          .catch((res) => {
-            console.log('RESPONSE err', res);
-            if (res.response?.status === 401) {
-              console.log('RESPONSE 2');
-
-              LocalServices.setService('token', res.response?.data.accessToken);
-            }
-            if (res.response?.status === 403) {
-              console.log('RESPONSE 3');
-
-              router.push('/signin');
-            }
+          .catch(() => {
+            setLoading(false);
+            setUser(null);
+            router.push('/');
           });
       } else {
         setLoading(false);
         setUser(null);
         localStorage.removeItem('userData');
-        router.push('/signin');
+        router.push('/');
       }
     };
 

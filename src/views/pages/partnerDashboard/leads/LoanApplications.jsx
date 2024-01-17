@@ -142,8 +142,8 @@ const LoanApplications = ({ customers }) => {
     },
     {
       field: 'phone',
-      headerName: <Translations text="COMMON.PHONE" />,
       width: 200,
+      headerName: <Translations text="COMMON.PHONE" />,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
@@ -207,9 +207,22 @@ const LoanApplications = ({ customers }) => {
       }
     },
     {
+      field: 'createdAt',
+      headerName: <Translations text="COMMON.ADDRESS.CREATED_AT" />,
+      width: 100,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.createdAt) return '-';
+        return dateFormat(row?.createdAt);
+      }
+    },
+    {
       field: 'action',
-      headerName: 'Action',
+      headerName: <Translations text="COMMON.ACTION" />,
       width: 200,
+      disableColumnMenu: true,
+      sortable: false,
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">

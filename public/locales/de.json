@@ -45,7 +45,8 @@
     "BACK": "Zurück",
     "ADD_NEW": "Neu hinzufügen",
     "SUBMIT": "Einreichen",
-    "CREATE_LOAN_APPLICATION":"Kreditantrag erstellen"
+    "CREATE_LOAN_APPLICATION":"Kreditantrag erstellen",
+    "ACTION":"Aktion"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Grundinformationen",

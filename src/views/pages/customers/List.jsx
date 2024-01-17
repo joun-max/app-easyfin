@@ -19,6 +19,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { dateFormat } from '@/utils/hepler';
 import LeadForm from '@/views/components/forms/LeadForm';
 import { customersListApi } from '@/services/api/private';
+import Translations from '@/layouts/components/Translations';
 
 const List = () => {
   const { user } = useAuth();
@@ -67,15 +68,37 @@ const List = () => {
     {
       field: 'id',
       headerName: 'S.No',
+      disableColumnMenu: true,
+      sortable: false,
       width: 70,
       renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
     },
-    { field: 'name', headerName: 'Name', width: 250 },
-    { field: 'email', headerName: 'Email', width: 350 },
-    { field: 'phoneNumber', headerName: 'Phone', width: 200 },
+    {
+      field: 'name',
+      headerName: 'Name',
+      disableColumnMenu: true,
+      sortable: false,
+      width: 250
+    },
+    {
+      field: 'email',
+      headerName: <Translations text="COMMON.EMAIL" />,
+      disableColumnMenu: true,
+      sortable: false,
+      width: 300
+    },
+    {
+      field: 'phoneNumber',
+      headerName: <Translations text="COMMON.PHONE" />,
+      disableColumnMenu: true,
+      sortable: false,
+      width: 200
+    },
     {
       field: 'action',
-      headerName: 'Action',
+      headerName: <Translations text="COMMON.ACTION" />,
+      disableColumnMenu: true,
+      sortable: false,
       width: 200,
       renderCell: ({ row }) => {
         return (
@@ -103,13 +126,14 @@ const List = () => {
     <>
       <Card>
         <CardHeader
-          title="All customer"
+          title={<Translations text="MENU.CUSTOMERS" />}
           action={
             <Button
               variant="contained"
               onClick={newApplicantForm}
               sx={{ textTransform: 'initial' }}>
-              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} /> Add new
+              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
+              <Translations text="COMMON.ADD_NEW" />
             </Button>
           }
         />
@@ -125,7 +149,7 @@ const List = () => {
             onPageChange={handlePageChange}
             pageSize={10}
             disableSelectionOnClick
-            loading={rows.length === 0 ? true : false}
+            loading={loading}
             rowsPerPageOptions={[10, 20, 30, 40, 80]}
           />
         </CardContent>

@@ -43,7 +43,8 @@
     "BACK": "Back",
     "ADD_NEW":"Add new",
     "SUBMIT":"Submit",
-    "CREATE_LOAN_APPLICATION":"Create loan application"
+    "CREATE_LOAN_APPLICATION":"Create loan application",
+    "ACTION":"Action"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basic information",
