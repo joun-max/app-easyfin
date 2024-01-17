@@ -27,8 +27,7 @@ const navigation = () => {
         {
           title: 'MENU.REQUEST_LIST',
           path: '/dashboard/partner/request'
-        },
-
+        }
       ]
     },
     {
