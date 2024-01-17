@@ -6,11 +6,11 @@
   "List": "Liste",
   "Add partner": "Partner hinzufügen",
   "ADD_NEW": "neue hinzufügen",
-  "APPLICANT":"Antragsteller",
-  "REAL_ESTATE_TAB":"Immobilie",
-  "PLAN":"Vorhaben",
-  "PROPERTY_OBJECT_DATA":"Immobilie objektdaten",
-  "MENU":{
+  "APPLICANT": "Antragsteller",
+  "REAL_ESTATE_TAB": "Immobilie",
+  "PLAN": "Vorhaben",
+  "PROPERTY_OBJECT_DATA": "Immobilie objektdaten",
+  "MENU": {
     "HOME": "Heim",
     "LOAN_APPLICATION": "Kreditantrag",
     "PARTNER": "Partner",
@@ -25,6 +25,9 @@
     "LAST_NAME": "Nachname",
     "EMAIL": "E-Mail",
     "PHONE": "Telefon",
+    "PURPOSE": "Zweck",
+    "UPDATED_AT": "Aktualisiert am",
+    "CREATED_AT": "Erstellt am",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -39,7 +42,10 @@
     "NO": "Nein",
     "SAVE": "Speichern",
     "CANCEL": "Abbrechen",
-    "BACK": "Zurück"
+    "BACK": "Zurück",
+    "ADD_NEW": "Neu hinzufügen",
+    "SUBMIT": "Einreichen",
+    "CREATE_LOAN_APPLICATION":"Kreditantrag erstellen"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Grundinformationen",

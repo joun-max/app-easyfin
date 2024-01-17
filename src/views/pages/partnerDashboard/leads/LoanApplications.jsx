@@ -24,10 +24,11 @@ import { dateFormat } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
 import { exportToEuropaceApi, loanApplicationApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
+import Translations from '@/layouts/components/Translations';
 
 const LoanApplications = ({ customers }) => {
   const { user } = useAuth();
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState([]);
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
@@ -101,16 +102,110 @@ const LoanApplications = ({ customers }) => {
     {
       field: 'id',
       headerName: 'S.No',
-      width: 70,
+      width: 80,
+      disableColumnMenu: true,
+      sortable: false,
       renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
     },
     {
-      field: 'name',
-      headerName: 'Name',
-      width: 200
+      field: 'firstName',
+      headerName: <Translations text="COMMON.FIRST_NAME" />,
+      width: 150,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.firstName) return '-';
+        return row?.firstName;
+      }
     },
-    { field: 'email', headerName: 'Email', width: 350 },
-    { field: 'phoneNumber', headerName: 'Phone', width: 200 },
+    {
+      field: 'lastName',
+      headerName: <Translations text="COMMON.LAST_NAME" />,
+      width: 150,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.lastName) return '-';
+        return row?.lastName;
+      }
+    },
+    {
+      field: 'email',
+      headerName: <Translations text="COMMON.EMAIL" />,
+      width: 300,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.email) return '-';
+        return row?.email;
+      }
+    },
+    {
+      field: 'phone',
+      headerName: <Translations text="COMMON.PHONE" />,
+      width: 200,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.phone) return '-';
+        return row?.phone;
+      }
+    },
+    {
+      field: 'purpose',
+      headerName: <Translations text="COMMON.PURPOSE" />,
+      width: 280,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.purpose) return '-';
+        return row?.purpose;
+      }
+    },
+    {
+      field: 'address.street',
+      headerName: <Translations text="COMMON.ADDRESS.STREET" />,
+      width: 100,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.address?.street) return '-';
+        return row?.address?.street;
+      }
+    },
+    {
+      field: 'address.houseNo',
+      headerName: <Translations text="COMMON.ADDRESS.HOUSE_NO" />,
+      width: 140,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.address?.houseNo) return '-';
+        return row?.address?.houseNo;
+      }
+    },
+    {
+      field: 'address.plz',
+      headerName: <Translations text="COMMON.ADDRESS.ZIP" />,
+      width: 100,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.address?.plz) return '-';
+        return row?.address?.plz;
+      }
+    },
+    {
+      field: 'address.ort',
+      headerName: <Translations text="COMMON.ADDRESS.CITY" />,
+      width: 100,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.address?.ort) return '-';
+        return row?.address?.ort;
+      }
+    },
     {
       field: 'action',
       headerName: 'Action',
@@ -149,7 +244,6 @@ const LoanApplications = ({ customers }) => {
   ];
 
   const newApplicantForm = () => {
-    console.log('CLOSE');
     setSideDrawer((prevState) => !prevState);
   };
 
@@ -157,19 +251,21 @@ const LoanApplications = ({ customers }) => {
     <>
       <Card>
         <CardHeader
-          title="Applications"
+          title={<Translations text="MENU.LOAN_APPLICATION" />}
           action={
             <Button
               variant="contained"
               onClick={newApplicantForm}
               sx={{ textTransform: 'initial' }}>
-              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} /> Add new
+              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
+              <Translations text="COMMON.ADD_NEW" />
             </Button>
           }
         />
         <CardContent>
           <AllLeadHeader />
           <DataGrid
+            loading={loading}
             getRowId={(row) => row.id}
             autoHeight
             rowHeight={62}
@@ -204,7 +300,7 @@ const LoanApplications = ({ customers }) => {
           marginBottom="1rem">
           <Box>
             <Typography as="p" variant="body2">
-              Create loan application
+              <Translations text="COMMON.CREATE_LOAN_APPLICATION" />
             </Typography>
           </Box>
           <Box>
