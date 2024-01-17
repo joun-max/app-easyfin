@@ -14,6 +14,7 @@ import React from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 
 function PropertyForm({ closeSideBar, mode, editIndex }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -99,11 +100,10 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(formik.values)}
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            Street
+            <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
           <TextField
             fullWidth
@@ -120,7 +120,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            House no.
+            <Translations text="COMMON.ADDRESS.HOUSE_NO" />
           </Typography>
           <TextField
             fullWidth
@@ -137,7 +137,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            Zipcode
+            <Translations text="COMMON.ADDRESS.ZIP" />
           </Typography>
           <TextField
             fullWidth
@@ -154,7 +154,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            Location
+            <Translations text="COMMON.ADDRESS.LOCATION" />
           </Typography>
           <TextField
             fullWidth
@@ -171,7 +171,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            Market value
+            <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
           </Typography>
           <TextField
             fullWidth
@@ -188,7 +188,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
-            Total living space
+            <Translations text="HOUSEHOLD.FORM_FIELDS.TOTAL_LIVING_SPACE" />
           </Typography>
           <Box position="relative">
             <TextField
@@ -211,7 +211,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         </Grid>
         <Grid item xs={12} sm={12}>
           <Typography as="label" variant="label1" mb={1}>
-            How is the property used
+            <Translations text="HOUSEHOLD.FORM_FIELDS.HOW_IS_THE_PROPERTY_USES" />
           </Typography>
           <FormControl>
             <RadioGroup
@@ -219,16 +219,28 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
               name="propertyUses"
               onChange={formik.handleChange}
               aria-labelledby="demo-row-radio-buttons-group-label">
-              <FormControlLabel value="selfUsed" control={<Radio />} label="Self-used" />
-              <FormControlLabel value="Rented" control={<Radio />} label="Rented" />
-              <FormControlLabel value="Both" control={<Radio />} label="Both" />
+              <FormControlLabel
+                value="selfUsed"
+                control={<Radio />}
+                label={<Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />}
+              />
+              <FormControlLabel
+                value="Rented"
+                control={<Radio />}
+                label={<Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />}
+              />
+              <FormControlLabel
+                value="Both"
+                control={<Radio />}
+                label={<Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />}
+              />
             </RadioGroup>
           </FormControl>
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Box>
         </Grid>

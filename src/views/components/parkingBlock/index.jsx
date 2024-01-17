@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Stack, Typography, Box, Button } from '@mui/material';
 import { Icon } from '@iconify/react';
-import { useFormik, FieldArray } from 'formik';
-import * as yup from 'yup';
+import { useFormik } from 'formik';
+
 import { useAuth } from '@/hooks/useAuth';
 import ParkingSpace from '@/views/components/forms/applicantStep2/ParkingSpace';
 import {
@@ -11,6 +11,7 @@ import {
   ParkingSpaceTypEnum
 } from '@/utils/LoanAppEnums ';
 import { concat } from 'lodash';
+import Translations from '@/layouts/components/Translations';
 
 function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -215,14 +216,16 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
     <form>
       <Box mt={4}>
         <Typography as="h4" variant="body2" fontSize={'15px'}>
-          <span style={{ fontWeight: 600 }}>Parking spaces:</span> Are there parking spaces or
-          garages available?
+          <span style={{ fontWeight: 600 }}>
+            <Translations text="REAL_ESTATE.PARKING.PARKING_SPACES" />:
+          </span>
+          <Translations text="REAL_ESTATE.PARKING.ARE_THERE_PARKING_SPACES" />
         </Typography>
       </Box>
       <Box className={type ? 'bg_main' : ''} mt={2} p={3}>
         {!captureParking && (
           <Button variant="contained" siza="small" onClick={handleCaptureParking}>
-            Capture parking spaces
+            <Translations text="REAL_ESTATE.PARKING.CAPTURE_PARKING_SPACE" />
           </Button>
         )}
         {captureParking && (
@@ -240,7 +243,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
                   </Box>
                   <Box>
                     <Typography as="p" color="primary.main" variant="body1">
-                      Parking space
+                      <Translations text="REAL_ESTATE.PARKING.PARKING_SPACES" />
                     </Typography>
                   </Box>
                 </Stack>
@@ -257,7 +260,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
                   </Box>
                   <Box>
                     <Typography as="p" color="primary.main" variant="body1">
-                      Carport
+                      <Translations text="REAL_ESTATE.PARKING.CARPORT" />
                     </Typography>
                   </Box>
                 </Stack>
@@ -274,7 +277,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
                   </Box>
                   <Box>
                     <Typography as="p" color="primary.main" variant="body1">
-                      Garage
+                      <Translations text="REAL_ESTATE.PARKING.GARAGE" />
                     </Typography>
                   </Box>
                 </Stack>
@@ -293,7 +296,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
                   </Box>
                   <Box>
                     <Typography as="p" color="primary.main" variant="body1">
-                      Double garage
+                      <Translations text="REAL_ESTATE.PARKING.DOUBLE_GARAGE" />
                     </Typography>
                   </Box>
                 </Stack>
@@ -312,7 +315,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
                   </Box>
                   <Box>
                     <Typography as="p" color="primary.main" variant="body1">
-                      Basement garage
+                      <Translations text="REAL_ESTATE.PARKING.BASEMENT_GARAGE" />
                     </Typography>
                   </Box>
                 </Stack>
@@ -334,14 +337,14 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
                   </Box>
                   <Box>
                     <Typography as="p" color="primary.main" variant="body1">
-                      Underground parking space
+                      <Translations text="REAL_ESTATE.PARKING.UNDERGROUND_PARKING_SPACE" />
                     </Typography>
                   </Box>
                 </Stack>
               </Box>
               <Box marginLeft="auto">
                 <Button variant="outlined" size="small" onClick={resetCaptureParking}>
-                  No parking available
+                  <Translations text="REAL_ESTATE.PARKING.NO_PARKING_AVAILABLE" />
                 </Button>
               </Box>
             </Stack>

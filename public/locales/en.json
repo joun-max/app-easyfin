@@ -6,6 +6,20 @@
   "List": "List",
   "Add partner": "Add partner",
   "ADD_NEW": "Add new",
+  "APPLICANT":"Applicant",
+  "REAL_ESTATE_TAB":"Real estate",
+  "PLAN":"Plan",
+  "PROPERTY_OBJECT_DATA":"Property object data",
+  "MENU":{
+    "HOME": "Home",
+    "LOAN_APPLICATION":"Loan application",
+    "PARTNER":"Partner",
+    "CUSTOMERS":"Customers",
+    "SETTINGS":"Settings",
+    "INVITES":"Invites",
+    "ACTIVE_LIST":"Active list",
+    "REQUEST_LIST":"Request list"
+  },
   "COMMON": {
     "FIRST_NAME": "First name",
     "LAST_NAME": "Last name",
@@ -140,7 +154,7 @@
       "PRIVATE_LOAN": "Private loan",
       "OTHER_LIABILITIES": "Other liabilities"
     },
-    "FORM_FEILDS": {
+    "FORM_FIELDS": {
       "CRIDIT": "Credit",
       "INTEREST_INCOME": "Interest income",
       "MARKET_VALUE": "Market value",
@@ -176,6 +190,7 @@
       "ARE_THERE_OTHER_PROPERTY": "Are there other property available?",
       "RECORD_PROPERTY": "Record property",
       "NO_PROPERTY_AVAILABLE": "No property available",
+      "ADDITIONAL_PROPERTY_DETAILS":"Additional property details",
       "COLLECT_ADDITIONAL_DATA": "Collect additional data"
     }
   },
@@ -187,7 +202,7 @@
     "CAPTURE_ANOTHER_LOAN": "Capture another loan",
     "LOAN_FORM": {
       "LOAN_TYPE": "Loan type",
-      "LENDER": "LendeR",
+      "LENDER": "Lender",
       "MORTGAGE": "Mortgage",
       "LOAN_AMOUNT": "Loan amount",
       "RATE": "Rate",
@@ -202,6 +217,7 @@
       "REGISTERED_MORTGAGE": "Registered mortgage"
     },
     "BASIC_INFO": {
+      "BASIC_INFO":"Basic information",
       "TYPE_OF_PROPERTY": "Type of property",
       "PROPERTY_TYPE": {
         "SEMI_DETACHED_HOUSE": "Semi-detached house",
@@ -250,6 +266,72 @@
         "AGRICULTURAL_PLOT": "Agricultural Land",
         "OTHER_TYPE": "Other Type of Land"
       }
+    },
+    "USE":{
+      "USE":"Use",
+      "TOTAL_LIVING_SPACE":"Total living space",
+      "HOW_LIVING_SPACE_USED":"How is the living space used?",
+      "RENTAL_INCOME":"Rental income",
+      "RENTED_LIVING_AVAILABLE":"Rented living space",
+      "COMMERCIAL_SPACE_AVAILABLE":"Commercial space available",
+      "ENTER_COMMERCIAL_AREA":"Enter commercial area",
+      "HOW_COMMMERCIAL_AREA_USED":"How is the Commercial area used?"
+    },
+    "ADDITIONAL_INFORMATION":{
+      "ADDITIONAL_INFORMATION":"Additional information",
+      "FURNISHING":"Furnishing",
+      "STRONG_SUPPORTED":"Strong supported",
+      "RAISED":"Raised",
+      "MEDIUM":"Medium",
+      "SIMPLE":"Simple",
+      "CONDITION":"Condition",
+      "VERY_GOOD":"Very good",
+      "GOOD":"Good",
+      "MODERATE":"Moderate",
+      "BAD":"Bad",
+      "LEASEHOLD":"Leasehold building rights available?",
+      "GROUND_RENT_ANNULY":"Ground rent annually",
+      "PROPERTY_OWNER":"Property owner",
+      "PUBLIC_CHURCH":"Public church",
+      "MALE":"Male",
+      "DURATION_UNTILL":"Duration until"
+    },
+    "VALUE_INDICATION":"Value indication",
+    "DETERMINE_VALUE_INDICATION":"Determine value indication",
+    "PARKING":{
+      "PARKING_SPACES":"Parking spaces",
+      "ARE_THERE_PARKING_SPACES":"Are there parking spaces or garages available?",
+      "CAPTURE_PARKING_SPACE":"Capture parking space",
+      "NO_PARKING_AVAILABLE":"No parking available",
+      "CARPORT":"Carport",
+      "GARAGE":"Garage",
+      "DOUBLE_GARAGE":"Double garage",
+      "BASEMENT_GARAGE":"Basement garage",
+      "UNDERGROUND_PARKING_SPACE":"Underground parking space",
+      "RENTED":"RENTED",
+      "RENT":"Rent"
+      
+    },
+    "LAND_REGISTER":{
+      "LAND_REGISTER_DETAILS":"Land register details",
+      "CAPTURE_LAND_REGISTER":"Capture land register",
+      "NO_LAND_REGISTER_AVAILABLE":"No land register available",
+      "LAND_REGISTER_OF":"Land register of (place)s",
+      "SHEET":"Sheet (Band: optional)",
+      "DISTRICT_COURT":"District Court",
+      "PARCEL":"Parcels",
+      "WHICH_PARCEL":" Which parcels are available?",
+      "CAPTURE_ANOTHER_PARCEL":"Capture another parcel",
+      "CORRIDOR":"Corridor",
+      "HALLWAY":"Hallway",
+      "SHARE_OF_PARCEL":"Share of parcel",
+      "TOTAL":"total",
+      "SIZE_OF_PARCEL":"Size of parcel",
+      "RIGHTS_AVAILABLE_DEPRT_2":"Rights available in Department II?",
+      "NO_RIGHTS_AVAILABLE":"No rights available",
+      "CAPTURE":"Capture",
+      "DESCRIPTION": "Description",
+      "FURTHER_COMMMENTS_ON_LAND_REGISTER":"Further comments on land register"
     }
   }
 }

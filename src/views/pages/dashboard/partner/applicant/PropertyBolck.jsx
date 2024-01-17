@@ -227,7 +227,7 @@ function PropertyBlock({ submitForms, collectData }) {
                       </Grid>
                       <Grid item xs={12} sm={2}>
                         <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FEILDS.MARKET_VALUE" />
+                          <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
                         </Typography>
                         <Typography as="p" variant="label2">
                           {item?.marketValue}
@@ -315,7 +315,7 @@ function PropertyBlock({ submitForms, collectData }) {
         <Stack direction={'row'} justifyContent="space-between" mb={5} alignItems="center">
           <Box>
             <Typography as="h6" variant="h6" fontWeight={600}>
-              Other property
+              <Translations text="HOUSEHOLD.PROPERTY.OTHER_PROPERTY" />
             </Typography>
           </Box>
           <Box>
@@ -340,7 +340,7 @@ function PropertyBlock({ submitForms, collectData }) {
             alignItems="center"
             sx={{ position: 'sticky', top: 0, background: '#fff', zIndex: 1, paddingTop: '12px' }}>
             <Typography as="p" variant="body2">
-              Additional property details
+              <Translations text="HOUSEHOLD.PROPERTY.ADDITIONAL_PROPERTY_DETAILS" />
             </Typography>
             <IconButton onClick={closeModal}>
               <Icon icon="carbon:close" />
@@ -365,10 +365,10 @@ function PropertyBlock({ submitForms, collectData }) {
               zIndex: 1
             }}>
             <Button variant="outlined" onClick={closeModal}>
-              Cancel
+              <Translations text="COMMON.CANCEL" />
             </Button>
             <Button variant="contained" onClick={saveAdditionalData}>
-              Save
+              <Translations text="COMMON.SAVE" />
             </Button>
           </Stack>
         </Box>

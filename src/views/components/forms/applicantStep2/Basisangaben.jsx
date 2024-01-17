@@ -506,7 +506,7 @@ function Basisangaben({
               <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
             </Grid>
             <Grid item xs={12}>
-              <Typography as="p" variant="subtitle2">
+              <Typography as="p" variant="label1">
                 <Translations text="REAL_ESTATE.BASIC_INFO.CO_OWNERSHIP" />
               </Typography>
             </Grid>
@@ -550,7 +550,7 @@ function Basisangaben({
           <>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label1" mb={1}>
-                Number of residential units in the property
+                <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_RESIDENTIAL_UNITS" />
               </Typography>
 
               <CsTextFieldSM
@@ -569,7 +569,7 @@ function Basisangaben({
         ) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
-              Number of commercial units in the object
+              <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_COMMERCIAL_UNITS" />
             </Typography>
 
             <CsTextFieldSM
@@ -585,7 +585,7 @@ function Basisangaben({
         {['EIGENTUMSWOHNUNG'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
-              designation housing unit
+              <Translations text="REAL_ESTATE.BASIC_INFO.DESIGNATION_HOUSING_UNIT" />
             </Typography>
             <CsTextFieldSM
               fullWidth

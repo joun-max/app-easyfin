@@ -82,7 +82,7 @@ function SecondaryEmployment({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="p" variant="body2">
-                      <Translations text="APPLICATION_STEP_1.FORM_FIELDS.EMPLOYMENT" />
+                      <Translations text="HOUSEHOLD.FORM_FIELDS.EMPLOYMENT" />
                       {index + 1}
                     </Typography>
                     {formik.values.incomeFromSidelineActivities.length > 1 && (
@@ -94,7 +94,7 @@ function SecondaryEmployment({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT" />
+                    <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -116,7 +116,7 @@ function SecondaryEmployment({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
+                    <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -148,7 +148,7 @@ function SecondaryEmployment({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_EMPLOYMENT" />
+              <Translations text="HOUSEHOLD.FORM_FIELDS.ADD_ANOTHER_EMPLOYMENT" />
             </Button>
           )}
         </Grid>

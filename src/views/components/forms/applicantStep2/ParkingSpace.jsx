@@ -13,6 +13,7 @@ import {
 import { Icon } from '@iconify/react';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { ParkingSpaceRentalRecordEnum } from '@/utils/LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 
 function ParkingSpace({ formik }) {
   const removeSpace = (key, index) => {
@@ -39,12 +40,12 @@ function ParkingSpace({ formik }) {
               <Stack direction="row" gap={'3rem'} key={i} m={3}>
                 <Box flexBasis={'20%'}>
                   <Typography as="p" variant="body1">
-                    Parking space
+                    <Translations text="REAL_ESTATE.PARKING.PARKING_SPACES" />
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" mb={1}>
-                    Rented?
+                    <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
                     <RadioGroup
@@ -56,12 +57,12 @@ function ParkingSpace({ formik }) {
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="Yes"
+                        label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="No"
+                        label={<Translations text="COMMON.NO" />}
                       />
                     </RadioGroup>
                   </FormControl>
@@ -71,7 +72,7 @@ function ParkingSpace({ formik }) {
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
-                        Amount
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
@@ -111,12 +112,12 @@ function ParkingSpace({ formik }) {
               <Stack direction="row" gap={'3rem'} key={i} m={3}>
                 <Box flexBasis={'20%'}>
                   <Typography as="p" variant="body1">
-                    Carport
+                    <Translations text="REAL_ESTATE.PARKING.CARPORT" />
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" mb={1}>
-                    Rented?
+                    <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
                     <RadioGroup
@@ -128,12 +129,12 @@ function ParkingSpace({ formik }) {
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="Yes"
+                        label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="No"
+                        label={<Translations text="COMMON.NO" />}
                       />
                     </RadioGroup>
                   </FormControl>
@@ -143,7 +144,7 @@ function ParkingSpace({ formik }) {
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
-                        Amount
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
@@ -183,12 +184,12 @@ function ParkingSpace({ formik }) {
               <Stack direction="row" gap={'3rem'} key={i} m={3}>
                 <Box flexBasis={'20%'}>
                   <Typography as="p" variant="body1">
-                    Garage
+                    <Translations text="REAL_ESTATE.PARKING.GARAGE" />
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" mb={1}>
-                    Rented?
+                    <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
                     <RadioGroup
@@ -200,12 +201,12 @@ function ParkingSpace({ formik }) {
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="Yes"
+                        label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="No"
+                        label={<Translations text="COMMON.NO" />}
                       />
                     </RadioGroup>
                   </FormControl>
@@ -215,7 +216,7 @@ function ParkingSpace({ formik }) {
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
-                        Amount
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
@@ -255,12 +256,12 @@ function ParkingSpace({ formik }) {
               <Stack direction="row" gap={'3rem'} key={i} m={3}>
                 <Box flexBasis={'20%'}>
                   <Typography as="p" variant="body1">
-                    Double garage
+                    <Translations text="REAL_ESTATE.PARKING.DOUBLE_GARAGE" />
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" mb={1}>
-                    Rented?
+                    <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
                     <RadioGroup
@@ -272,12 +273,12 @@ function ParkingSpace({ formik }) {
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="Yes"
+                        label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="No"
+                        label={<Translations text="COMMON.NO" />}
                       />
                     </RadioGroup>
                   </FormControl>
@@ -287,7 +288,7 @@ function ParkingSpace({ formik }) {
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
-                        Amount
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
@@ -327,12 +328,12 @@ function ParkingSpace({ formik }) {
               <Stack direction="row" gap={'3rem'} key={i} m={3}>
                 <Box flexBasis={'20%'}>
                   <Typography as="p" variant="body1">
-                    Basement garage
+                    <Translations text="REAL_ESTATE.PARKING.BASEMENT_GARAGE" />
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" mb={1}>
-                    Rented?
+                    <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
                     <RadioGroup
@@ -344,12 +345,12 @@ function ParkingSpace({ formik }) {
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="Yes"
+                        label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="No"
+                        label={<Translations text="COMMON.NO" />}
                       />
                     </RadioGroup>
                   </FormControl>
@@ -359,7 +360,7 @@ function ParkingSpace({ formik }) {
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
-                        Amount
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
                         fullWidth
@@ -399,12 +400,12 @@ function ParkingSpace({ formik }) {
               <Stack direction="row" gap={'3rem'} key={i} m={3}>
                 <Box flexBasis={'20%'}>
                   <Typography as="p" variant="body1">
-                    Underground Parking Space
+                    <Translations text="REAL_ESTATE.PARKING.UNDERGROUND_PARKING_SPACE" />
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" mb={1}>
-                    Rented?
+                    <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
                     <RadioGroup
@@ -416,12 +417,12 @@ function ParkingSpace({ formik }) {
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="Yes"
+                        label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                        label="No"
+                        label={<Translations text="COMMON.NO" />}
                       />
                     </RadioGroup>
                   </FormControl>
@@ -431,7 +432,7 @@ function ParkingSpace({ formik }) {
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
                       <Typography as="label" variant="label1" mb={1}>
-                        Amount
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
                         fullWidth

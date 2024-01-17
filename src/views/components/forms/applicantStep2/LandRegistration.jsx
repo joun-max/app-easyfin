@@ -3,6 +3,7 @@ import { Grid, Stack, Typography, Box, IconButton, Button, InputAdornment } from
 import { Icon } from '@iconify/react';
 import { CsTextArea, CsTextFieldSM } from '@/@core/components/styledComponents';
 import { RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 
 function LandRegistration({ formik }) {
   const [rightCapture, setRightCapture] = useState(false);
@@ -39,7 +40,7 @@ function LandRegistration({ formik }) {
       <Grid container spacing={2}>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
-            Land register of (place)
+            <Translations text="REAL_ESTATE.LAND_REGISTER.LAND_REGISTER_OF" />
           </Typography>
           <CsTextFieldSM
             fullWidth
@@ -51,7 +52,7 @@ function LandRegistration({ formik }) {
         </Grid>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
-            Sheet (Band: optional)
+            <Translations text="REAL_ESTATE.LAND_REGISTER.SHEET" />
           </Typography>
           <CsTextFieldSM
             fullWidth
@@ -63,7 +64,7 @@ function LandRegistration({ formik }) {
         </Grid>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1" mb={1}>
-            District Court
+            <Translations text="REAL_ESTATE.LAND_REGISTER.DISTRICT_COURT" />
           </Typography>
           <CsTextFieldSM
             fullWidth
@@ -76,7 +77,11 @@ function LandRegistration({ formik }) {
       </Grid>
       <Box mt={5}>
         <Typography as="h4" variant="body1">
-          <span style={{ fontWeight: 600 }}>Parcels: </span>Which parcels are available?
+          <span style={{ fontWeight: 600 }}>
+            {' '}
+            <Translations text="REAL_ESTATE.LAND_REGISTER.PARCEL" />:{' '}
+          </span>
+          <Translations text="REAL_ESTATE.LAND_REGISTER.WHICH_PARCEL" />
         </Typography>
 
         <Stack
@@ -91,18 +96,17 @@ function LandRegistration({ formik }) {
           </Box>
           <Box>
             <Typography as="p" color="primary.main" variant="body1">
-              Capture another parcel
+              <Translations text="REAL_ESTATE.LAND_REGISTER.CAPTURE_ANOTHER_PARCEL" />
             </Typography>
           </Box>
         </Stack>
         <Box mt={2}>
-          {console.log('LAND', formik.values)}
           {formik.values?.hallways?.map((hall, i) => {
             return (
               <Stack direction="row" gap={2} alignItems="center" key={i} mt={2}>
                 <Box flexBasis={'10%'}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Corridor
+                    <Translations text="REAL_ESTATE.LAND_REGISTER.CORRIDOR" />
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -115,7 +119,7 @@ function LandRegistration({ formik }) {
                 </Box>
                 <Box flexBasis={'10%'}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Hallway
+                    <Translations text="REAL_ESTATE.LAND_REGISTER.HALLWAY" />
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -128,7 +132,7 @@ function LandRegistration({ formik }) {
                 </Box>
                 <Box flexBasis={'10%'}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Share of parcel
+                    <Translations text="REAL_ESTATE.LAND_REGISTER.SHARE_OF_PARCEL" />
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -149,7 +153,7 @@ function LandRegistration({ formik }) {
                 </Box>
                 <Box flexBasis={'10%'}>
                   <Typography as="label" variant="label1" mb={1}>
-                    total
+                    <Translations text="REAL_ESTATE.LAND_REGISTER.TOTAL" />
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -162,7 +166,7 @@ function LandRegistration({ formik }) {
                 </Box>
                 <Box flexBasis={'10%'}>
                   <Typography as="label" variant="label1" mb={1}>
-                    Size of parcel
+                    <Translations text="REAL_ESTATE.LAND_REGISTER.SHARE_OF_PARCEL" />
                   </Typography>
                   <Box position="relative">
                     <CsTextFieldSM
@@ -188,13 +192,16 @@ function LandRegistration({ formik }) {
 
       <Box mt={5}>
         <Typography as="h4" variant="body1">
-          <span style={{ fontWeight: 600 }}>Rights available in Department II?: </span>
+          <span style={{ fontWeight: 600 }}>
+            {' '}
+            <Translations text="REAL_ESTATE.LAND_REGISTER.RIGHTS_AVAILABLE_DEPRT_2" />:{' '}
+          </span>
         </Typography>
         <Stack direction="row" alignItems="center" mt={1} gap={3}>
           <Box>
             {!rightCapture && (
               <Typography as="p" variant="subtitl1">
-                No rights available{' '}
+                <Translations text="REAL_ESTATE.LAND_REGISTER.NO_RIGHTS_AVAILABLE" />
               </Typography>
             )}
           </Box>
@@ -210,7 +217,7 @@ function LandRegistration({ formik }) {
                   );
                   setRightCapture(true);
                 }}>
-                Capture
+                <Translations text="REAL_ESTATE.LAND_REGISTER.CAPTURE" />
               </Button>
             )}
           </Box>
@@ -226,7 +233,7 @@ function LandRegistration({ formik }) {
                   );
                   setRightCapture(false);
                 }}>
-                No rights available
+                <Translations text="REAL_ESTATE.LAND_REGISTER.NO_RIGHTS_AVAILABLE" />
               </Button>
             )}
           </Box>
@@ -235,7 +242,7 @@ function LandRegistration({ formik }) {
           <Grid container columnSpacing={2}>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="label1" mb={1}>
-                Amount
+                <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
               </Typography>
               <Box position="relative">
                 <CsTextFieldSM
@@ -253,7 +260,7 @@ function LandRegistration({ formik }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label1" mb={1}>
-                Description
+                <Translations text="REAL_ESTATE.LAND_REGISTER.DESCRIPTION" />
               </Typography>
 
               <CsTextFieldSM
@@ -270,7 +277,7 @@ function LandRegistration({ formik }) {
         <Grid container columnSpacing={2} mt={4}>
           <Grid item xs={12} sm={6}>
             <Typography as="label" variant="label1" mb={1}>
-              Further comments on land register
+              <Translations text="REAL_ESTATE.LAND_REGISTER.FURTHER_COMMMENTS_ON_LAND_REGISTER" />
             </Typography>
 
             <CsTextArea

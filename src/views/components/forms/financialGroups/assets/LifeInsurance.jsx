@@ -83,7 +83,7 @@ function LifeInsurance({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="p" variant="body2">
-                      <Translations text="APPLICATION_STEP_1.FORM_FIELDS.INSURANCE" />
+                      <Translations text="HOUSEHOLD.FORM_FIELDS.INSURANCE" />
                       {index + 1}
                     </Typography>
                     {formik.values.lifeOrPensionInsurance.length > 1 && (
@@ -95,7 +95,7 @@ function LifeInsurance({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.REDEMPTION_VALUE" />
+                    <Translations text="HOUSEHOLD.FORM_FIELDS.REDEMPTION_VALUE" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -117,7 +117,7 @@ function LifeInsurance({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.BONUS" />
+                    <Translations text="HOUSEHOLD.FORM_FIELDS.BONUS" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -150,7 +150,7 @@ function LifeInsurance({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_INSURANCE" />
+              <Translations text="HOUSEHOLD.FORM_FIELDS.ADD_ANOTHER_INSURANCE" />
             </Button>
           )}
         </Grid>

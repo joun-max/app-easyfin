@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 
 import LandRegistration from '../forms/applicantStep2/LandRegistration';
 import { LandRegInfoRecordEnum, RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 
 function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms }) {
   const [captureLandRegister, setCaptureLandRegister] = useState(false);
@@ -115,17 +116,18 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
 
   return (
     <form>
-      {console.log('LAND REGISTRA', formik.values)}
       <Box mt={4}>
         <Typography as="h4" variant="body2" fontSize={'15px'}>
-          <span style={{ fontWeight: 600 }}>Land register details:</span>
+          <span style={{ fontWeight: 600 }}>
+            <Translations text="REAL_ESTATE.LAND_REGISTER.LAND_REGISTER_DETAILS" />:
+          </span>
         </Typography>
       </Box>
       <Box className={type ? 'bg_main' : ''} mt={2} p={3}>
         {(!captureLandRegister ||
           formik.values['@type'] === LandRegInfoRecordEnum.KEINE_GRUNDBUCHANGABE) && (
           <Button variant="contained" siza="small" onClick={handlecaptureLandRegister}>
-            Capture land register
+            <Translations text="REAL_ESTATE.LAND_REGISTER.CAPTURE_LAND_REGISTER" />:
           </Button>
         )}
         {(captureLandRegister ||
@@ -134,7 +136,7 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
             <Stack direction="row" alignItems="center" gap={5} flexWrap="wrap">
               <Box marginLeft="auto">
                 <Button variant="outlined" size="small" onClick={handleNoLandRegister}>
-                  No land register available
+                  <Translations text="REAL_ESTATE.LAND_REGISTER.NO_LAND_REGISTER_AVAILABLE" />
                 </Button>
               </Box>
             </Stack>

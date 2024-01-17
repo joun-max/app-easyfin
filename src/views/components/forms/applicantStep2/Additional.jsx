@@ -4,6 +4,7 @@ import { CsSelectSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { BuildingConditionEnum, BuildingFurnishingEnum } from '@/utils/LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 
 function Additional({ type = undefined, destroy, editIndex, submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -25,7 +26,6 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        console.log('HER', values);
         if (type) {
           let property =
             applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
@@ -59,7 +59,6 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
             }))
           }));
         } else {
-          console.log('I AM HERE', values);
           setApplicantData((prevState) => ({
             ...prevState,
             financeObject: {
@@ -100,7 +99,6 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
 
   return (
     <form>
-      {console.log('lllll', formik.values, applicantData.financeObject?.immobilie?.typ?.building)}
       <Grid
         container
         spacing={2}
@@ -109,7 +107,7 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1">
-            Furnishing
+            <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.FURNISHING" />
           </Typography>
           <FormControl fullWidth>
             <CsSelectSM
@@ -118,16 +116,24 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
               name="furnishing"
               value={formik.values.furnishing || ''}>
               <MenuItem value="">--select--</MenuItem>
-              <MenuItem value={BuildingFurnishingEnum.STARK_GEHOBEN}>STRONG SUPPORTED</MenuItem>
-              <MenuItem value={BuildingFurnishingEnum.GEHOBEN}>RAISED</MenuItem>
-              <MenuItem value={BuildingFurnishingEnum.MITTEL}>MEDIUM</MenuItem>
-              <MenuItem value={BuildingFurnishingEnum.EINFACH}>SIMPLE</MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.STARK_GEHOBEN}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.STRONG_SUPPORTED" />
+              </MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.GEHOBEN}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.Raised" />
+              </MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.MITTEL}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.Medium" />
+              </MenuItem>
+              <MenuItem value={BuildingFurnishingEnum.EINFACH}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.SIMPLE" />
+              </MenuItem>
             </CsSelectSM>
           </FormControl>
         </Grid>
         <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label1">
-            Condition
+            <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.CONDITION" />
           </Typography>
           <FormControl fullWidth>
             <CsSelectSM
@@ -136,11 +142,21 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
               name="condition"
               value={formik.values.condition || ''}>
               <MenuItem value="">--select--</MenuItem>
-              <MenuItem value={BuildingConditionEnum.SEHR_GUT}>VERY GOOD</MenuItem>
-              <MenuItem value={BuildingConditionEnum.GUT}>GOOD</MenuItem>
-              <MenuItem value={BuildingConditionEnum.MITTEL}>MEDIUM</MenuItem>
-              <MenuItem value={BuildingConditionEnum.MAESSIG}>MODERATE</MenuItem>
-              <MenuItem value={BuildingConditionEnum.SCHLECHT}>BAD</MenuItem>
+              <MenuItem value={BuildingConditionEnum.SEHR_GUT}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.VERY_GOOD" />
+              </MenuItem>
+              <MenuItem value={BuildingConditionEnum.GUT}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.GOOD" />
+              </MenuItem>
+              <MenuItem value={BuildingConditionEnum.MITTEL}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.MEDIUM" />
+              </MenuItem>
+              <MenuItem value={BuildingConditionEnum.MAESSIG}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.MODERATE" />
+              </MenuItem>
+              <MenuItem value={BuildingConditionEnum.SCHLECHT}>
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.BAD" />
+              </MenuItem>
             </CsSelectSM>
           </FormControl>
         </Grid>
