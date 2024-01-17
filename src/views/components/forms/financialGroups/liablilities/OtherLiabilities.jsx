@@ -47,7 +47,7 @@ function OtherLiabilities({ closeSideBar }) {
       <Grid container spacing={3}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.RATE" />
+            <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
           </Typography>
           <TextField
             fullWidth
@@ -63,7 +63,7 @@ function OtherLiabilities({ closeSideBar }) {
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.CREDITOR" />
+            <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
           </Typography>
           <TextField
             fullWidth
@@ -79,7 +79,7 @@ function OtherLiabilities({ closeSideBar }) {
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
+            <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
           </Typography>
           <TextField
             fullWidth
@@ -95,7 +95,7 @@ function OtherLiabilities({ closeSideBar }) {
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.END_OF_TERM" />
+            <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
           </Typography>
           <TextField
             fullWidth

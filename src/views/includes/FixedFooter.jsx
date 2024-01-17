@@ -1,4 +1,5 @@
-import { Box, Button, Stack } from '@mui/material';
+import Translations from '@/layouts/components/Translations';
+import { Button, Stack } from '@mui/material';
 import React from 'react';
 
 function FixedFooter({ cancel, save }) {
@@ -18,10 +19,10 @@ function FixedFooter({ cancel, save }) {
         marginTop: '2rem'
       }}>
       <Button variant="outlined" size="small" onClick={cancel} sx={{ marginRight: '1rem' }}>
-        Back
+        <Translations text="COMMON.BACK" />
       </Button>
       <Button variant="contained" size="small" onClick={save}>
-        Save
+        <Translations text="COMMON.SAVE" />
       </Button>
     </Stack>
   );

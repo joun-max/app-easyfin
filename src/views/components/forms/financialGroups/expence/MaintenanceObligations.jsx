@@ -81,8 +81,7 @@ function MaintenanceObligations({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="p" variant="body2">
-                      <Translations text="APPLICATION_STEP_1.EXPENSE.MAINTENANCE_OBLIGATION" />{' '}
-                      {index + 1}
+                      <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" /> {index + 1}
                     </Typography>
                     {formik.values.maintenanceObligationsMonthly.length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
@@ -93,7 +92,7 @@ function MaintenanceObligations({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT" />
+                    <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -125,7 +124,7 @@ function MaintenanceObligations({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_MAINTENANCE" />
+              <Translations text="HOUSEHOLD.FORM_FIELDS.ADD_ANOTHER_MAINTENANCE" />
             </Button>
           )}
         </Grid>

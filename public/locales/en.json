@@ -6,6 +6,20 @@
   "List": "List",
   "Add partner": "Add partner",
   "ADD_NEW": "Add new",
+  "APPLICANT":"Applicant",
+  "REAL_ESTATE_TAB":"Real estate",
+  "PLAN":"Plan",
+  "PROPERTY_OBJECT_DATA":"Property object data",
+  "MENU":{
+    "HOME": "Home",
+    "LOAN_APPLICATION":"Loan application",
+    "PARTNER":"Partner",
+    "CUSTOMERS":"Customers",
+    "SETTINGS":"Settings",
+    "INVITES":"Invites",
+    "ACTIVE_LIST":"Active list",
+    "REQUEST_LIST":"Request list"
+  },
   "COMMON": {
     "FIRST_NAME": "First name",
     "LAST_NAME": "Last name",
@@ -176,6 +190,7 @@
       "ARE_THERE_OTHER_PROPERTY": "Are there other property available?",
       "RECORD_PROPERTY": "Record property",
       "NO_PROPERTY_AVAILABLE": "No property available",
+      "ADDITIONAL_PROPERTY_DETAILS":"Additional property details",
       "COLLECT_ADDITIONAL_DATA": "Collect additional data"
     }
   },
@@ -187,7 +202,7 @@
     "CAPTURE_ANOTHER_LOAN": "Capture another loan",
     "LOAN_FORM": {
       "LOAN_TYPE": "Loan type",
-      "LENDER": "LendeR",
+      "LENDER": "Lender",
       "MORTGAGE": "Mortgage",
       "LOAN_AMOUNT": "Loan amount",
       "RATE": "Rate",
@@ -284,7 +299,7 @@
     "VALUE_INDICATION":"Value indication",
     "DETERMINE_VALUE_INDICATION":"Determine value indication",
     "PARKING":{
-      "PARKING SPACES":"Parking spaces",
+      "PARKING_SPACES":"Parking spaces",
       "ARE_THERE_PARKING_SPACES":"Are there parking spaces or garages available?",
       "CAPTURE_PARKING_SPACE":"Capture parking space",
       "NO_PARKING_AVAILABLE":"No parking available",
@@ -295,7 +310,7 @@
       "UNDERGROUND_PARKING_SPACE":"Underground parking space",
       "RENTED":"RENTED",
       "RENT":"Rent"
-
+      
     },
     "LAND_REGISTER":{
       "LAND_REGISTER_DETAILS":"Land register details",
@@ -315,6 +330,7 @@
       "RIGHTS_AVAILABLE_DEPRT_2":"Rights available in Department II?",
       "NO_RIGHTS_AVAILABLE":"No rights available",
       "CAPTURE":"Capture",
+      "DESCRIPTION": "Description",
       "FURTHER_COMMMENTS_ON_LAND_REGISTER":"Further comments on land register"
     }
   }

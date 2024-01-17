@@ -1,43 +1,43 @@
 const navigation = () => {
   return [
     {
-      title: 'Home',
+      title: 'MENU.HOME',
       path: '/dashboard',
       icon: 'tabler:smart-home'
     },
     {
-      title: 'Loan application',
+      title: 'MENU.LOAN_APPLICATION',
       path: '/dashboard/partner/applicants',
       icon: 'tabler:clipboard-list'
     },
     {
-      title: 'Partner',
+      title: 'MENU.PARTNER',
       path: '/partner',
       icon: 'carbon:user',
       badgeColor: 'primary',
       children: [
         {
-          title: 'Invites',
+          title: 'MENU.INVITES',
           path: '/dashboard/partner/invites'
         },
         {
-          title: 'Active List',
+          title: 'MENU.ACTIVE_LIST',
           path: '/dashboard/partner/active'
         },
         {
-          title: 'Request List',
+          title: 'MENU.REQUEST_LIST',
           path: '/dashboard/partner/request'
         },
 
       ]
     },
     {
-      title: 'Customers',
+      title: 'MENU.CUSTOMERS',
       path: '/dashboard/customers',
       icon: 'icon-park-outline:customer'
     },
     {
-      title: 'Settings',
+      title: 'MENU.SETTINGS',
       path: '/settings',
       icon: 'lets-icons:setting-line-light'
     }

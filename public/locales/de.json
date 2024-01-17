@@ -6,6 +6,20 @@
   "List": "Liste",
   "Add partner": "Partner hinzufügen",
   "ADD_NEW": "neue hinzufügen",
+  "APPLICANT":"Antragsteller",
+  "REAL_ESTATE_TAB":"Immobilie",
+  "PLAN":"Vorhaben",
+  "PROPERTY_OBJECT_DATA":"Immobilie objektdaten",
+  "MENU":{
+    "HOME": "Heim",
+    "LOAN_APPLICATION": "Kreditantrag",
+    "PARTNER": "Partner",
+    "CUSTOMERS": "Kunden",
+    "SETTINGS": "Einstellungen",
+    "INVITES": "Einladungen",
+    "ACTIVE_LIST": "Aktive Liste",
+    "REQUEST_LIST": "Anforderungsliste"
+  },
   "COMMON": {
     "FIRST_NAME": "Vorname",
     "LAST_NAME": "Nachname",
@@ -179,6 +193,7 @@
       "ARE_THERE_OTHER_PROPERTY": "Gibt es weitere Immobilien?",
       "RECORD_PROPERTY": "Immobilie erfassen",
       "NO_PROPERTY_AVAILABLE": "Keine Immobilie verfügbar",
+      "ADDITIONAL_PROPERTY_DETAILS": "Zusätzliche Angaben zur Immobilie",
       "COLLECT_ADDITIONAL_DATA": "Zusätzliche Daten sammeln"
     }
   },
@@ -317,6 +332,7 @@
       "RIGHTS_AVAILABLE_DEPRT_2": "Rechte vorhanden in Abteilung II?",
       "NO_RIGHTS_AVAILABLE": "Keine Rechte vorhanden",
       "CAPTURE": "Erfassen",
+      "DESCRIPTION": "Beschreibung",
       "FURTHER_COMMMENTS_ON_LAND_REGISTER": "Weitere Kommentare zum Grundbuch"
     }
   }

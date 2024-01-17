@@ -84,7 +84,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                 <Grid item xs={12}>
                   <Stack direction="row" justifyContent="space-between">
                     <Typography as="label" variant="body2">
-                      <Translations text="APPLICATION_STEP_1.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
+                      <Translations text="HOUSEHOLD.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
                       {index + 1}
                     </Typography>
                     {formik.values.buildingSavingContracts.length > 1 && (
@@ -96,7 +96,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT_SAVED" />
+                    <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT_SAVED" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -118,7 +118,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="APPLICATION_STEP_1.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
+                    <Translations text="HOUSEHOLD.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
                   </Typography>
                   <TextField
                     fullWidth
@@ -153,7 +153,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
               sx={{ textTransform: 'initial' }}
               onClick={addAnother}>
               <Icon icon="carbon:add-large" style={{ marginRight: '8px' }} />
-              <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ADD_ANOTHER_CONTRACT" />
+              <Translations text="HOUSEHOLD.FORM_FIELDS.ADD_ANOTHER_CONTRACT" />
             </Button>
           )}
         </Grid>

@@ -15,6 +15,7 @@ import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
 import { CsSelectSM } from '@/@core/components/styledComponents';
 import LandRegister from '@/views/components/landRegistration';
 import ParkingSpaces from '@/views/components/parkingBlock';
+import Translations from '@/layouts/components/Translations';
 
 function Immobile({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -87,7 +88,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
       <Stack direction="row" gap={4}>
         <Box flexBasis={'50%'}>
           <Typography as="p" variant="body1" mb={3}>
-            Basisangaben
+            <Translations text="REAL_ESTATE.BASIC_INFO.BASIC_INFO" />
           </Typography>
           <Grid
             container
@@ -106,7 +107,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
         {!destroyUse && (
           <Box flexBasis={'50%'}>
             <Typography as="p" variant="body1" mb={3}>
-              Nutzung
+              <Translations text="REAL_ESTATE.USE.USE" />
             </Typography>
             <Grid
               container
@@ -126,7 +127,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             </Grid>
 
             <Typography as="p" variant="body1" mt={3} mb={3}>
-              Additional information
+              <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_INFORMATION" />
             </Typography>
             <Grid
               container
@@ -162,12 +163,14 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
         <Grid item xs={12}>
           <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
-              <span style={{ fontWeight: 600 }}>Value indication</span>
+              <span style={{ fontWeight: 600 }}>
+                <Translations text="REAL_ESTATE.VALUE_INDICATION" />
+              </span>
             </Typography>
           </Box>
           <Box className="bg_main" mt={2} p={3}>
             <Typography as="p" variant="subtitle1">
-              Determine value indication
+              <Translations text="REAL_ESTATE.DETERMINE_VALUE_INDICATION" />
             </Typography>
           </Box>
         </Grid>
@@ -204,21 +207,21 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
         <Grid item xs={12}>
           <Typography as="p" variant="label1" mb={2}>
             <Typography as="span" sx={{ fontWeight: 600 }}>
-              Darlehen:
+              <Translations text="REAL_ESTATE.LOANS" />:
             </Typography>{' '}
-            Sind Rechte in Abteilung III im Grundbuch oder weitere Darlehen vorhanden?
+            <Translations text="REAL_ESTATE.ARE_THERE_ANY_LOANS" />
           </Typography>
           {!haveLoans && (
             <Stack direction="row" gap={4}>
               <Button variant="outlined" sx={{ textTransform: 'initial' }} size="small">
-                Keine Darlehen vorhanden
+                <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
               </Button>
               <Button
                 variant="outlined"
                 sx={{ textTransform: 'initial' }}
                 size="small"
                 onClick={() => handleCaptureLoan()}>
-                Erfassen
+                <Translations text="REAL_ESTATE.CAPTURE" />
               </Button>
             </Stack>
           )}

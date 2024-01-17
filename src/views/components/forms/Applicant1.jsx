@@ -48,7 +48,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
     <>
       <Typography as="p" fontWeight={600} mb={2}>
         {console.log('ERRORS', formik.errors)}
-        Antragsteller 1
+        <Translations text="APPLICANT" /> 1
       </Typography>
       <form>
         <Box className="applicant_form" mt={-0.5}>

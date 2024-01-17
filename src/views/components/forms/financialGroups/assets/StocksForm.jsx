@@ -41,7 +41,7 @@ function StocksForm({ closeSideBar }) {
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.MARKET_VALUE" />
+            <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
           </Typography>
           <TextField
             fullWidth

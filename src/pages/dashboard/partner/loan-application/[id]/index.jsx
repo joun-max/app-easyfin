@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Container,
   Tab,
   Tabs,
   Box,
@@ -15,7 +14,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
-import Applicant2 from '@/views/components/forms/Applicant2';
+
 import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
 import FixedFooter from '@/views/includes/FixedFooter';
@@ -26,7 +25,7 @@ import Vorhaban from '@/views/pages/dashboard/partner/applicant/Vorhaban';
 import { saveLoanApplicationApi, showLoanApplicationApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import diff from '@/utils/diff';
-import { getChangedValues } from '@/utils/hepler';
+
 import Translations from '@/layouts/components/Translations';
 
 function LoanApplication({ id }) {
@@ -214,7 +213,7 @@ function LoanApplication({ id }) {
           setLoading(false);
           setSubmitForms(false);
         })
-        .catch((err) => {
+        .catch(() => {
           setLoading(false);
           setSubmitForms(false);
         });
@@ -244,26 +243,25 @@ function LoanApplication({ id }) {
         }}>
         <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
           <Tab
-            label="Antragsteller"
+            label={<Translations text="APPLICANT" />}
             icon={<Icon icon="carbon:user" />}
             iconPosition="start"
             {...a11yProps(0)}
           />
           <Tab
-            label="Immobilie"
+            label={<Translations text="PLAN" />}
             icon={<Icon icon="carbon:home" />}
             iconPosition="start"
             {...a11yProps(1)}
           />
           <Tab
-            label="Vorhaben"
+            label={<Translations text="REAL_ESTATE_TAB" />}
             icon={<Icon icon="mdi:home-clock-outline" />}
             iconPosition="start"
             {...a11yProps(2)}
           />
         </Tabs>
       </Box>
-      {console.log('LOADING.........', loading)}
       {!loading && Object.keys(applicantData).length > 0 && (
         <>
           <CustomTabPanel value={tabValue} index={0}>
@@ -386,7 +384,7 @@ function LoanApplication({ id }) {
                 }}>
                 <Icon icon="tabler:chevron-down" width={22} />
                 <Typography as="h4" color="inherit">
-                  Immobilie object data
+                  <Translations text="PROPERTY_OBJECT_DATA" />
                 </Typography>
               </Stack>
               <Box>

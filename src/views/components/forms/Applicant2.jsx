@@ -14,6 +14,7 @@ import React from 'react';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { CsTextFieldSM, CsSelectSM, CsTextAreaSM } from '@/@core/components/styledComponents';
+import Translations from '@/layouts/components/Translations';
 
 function applicant2({ formik }) {
   // eslint
@@ -37,7 +38,7 @@ function applicant2({ formik }) {
     <>
       <Stack direction="row" justifyContent="space-between" mb={2}>
         <Typography as="p" fontWeight={600}>
-          Antragsteller 2
+          <Translations text="APPLICANT" /> 2
         </Typography>
         <Icon icon="carbon:trash-can" width={16} />
       </Stack>

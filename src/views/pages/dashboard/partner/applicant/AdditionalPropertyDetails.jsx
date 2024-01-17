@@ -9,6 +9,7 @@ import Additional from '@/views/components/forms/applicantStep2/Additional';
 import ParkingSpaces from '@/views/components/parkingBlock';
 import LandRegister from '@/views/components/landRegistration';
 import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
+import Translations from '@/layouts/components/Translations';
 
 function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSubmitForms }) {
   const [destroyUse, setDestroyUse] = useState(false);
@@ -22,7 +23,7 @@ function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSub
       <Stack direction="row" gap={4}>
         <Box flexBasis={'50%'}>
           <Typography as="p" variant="body1" mb={3}>
-            Basisangaben
+            <Translations text="REAL_ESTATE.BASIC_INFO.BASIC_INFO" />
           </Typography>
 
           <Basisangaben
@@ -38,7 +39,7 @@ function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSub
           <>
             <Box flexBasis={'50%'}>
               <Typography as="p" variant="body1" mb={3}>
-                Nutzung
+                <Translations text="REAL_ESTATE.USE.USE" />
               </Typography>
 
               <Nutzung
@@ -51,7 +52,7 @@ function AdditionalPropertyDetails({ editIndex, collectData, submitForms, setSub
               />
 
               <Typography as="p" variant="body1" mt={3} mb={3}>
-                Additional information
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_INFORMATION" />
               </Typography>
 
               <Additional

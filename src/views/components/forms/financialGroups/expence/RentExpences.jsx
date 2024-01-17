@@ -53,7 +53,7 @@ function RentExpences({ closeSideBar }) {
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>
-            <Translations text="APPLICATION_STEP_1.FORM_FIELDS.AMOUNT" />
+            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
           </Typography>
           <TextField
             fullWidth
@@ -77,9 +77,7 @@ function RentExpences({ closeSideBar }) {
                   checked={formik.values.withFinancing ? true : false}
                 />
               }
-              label={
-                <Translations text="APPLICATION_STEP_1.FORM_FIELDS.ELIMINATED_WITH_FINANCING" />
-              }
+              label={<Translations text="HOUSEHOLD.FORM_FIELDS.ELIMINATED_WITH_FINANCING" />}
             />
           </FormGroup>
 

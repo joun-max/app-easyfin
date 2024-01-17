@@ -161,7 +161,7 @@ const VerticalNavLink = ({
               {...((themeConfig.menuTextTruncate || (!themeConfig.menuTextTruncate && navCollapsed && !navHover)) && {
                 noWrap: true
               })}
-            >
+            >{console.log("LALAAAA",item,item.title)}
               <Translations text={item.title} />
             </Typography>
             {item.badgeContent ? (
