@@ -28,14 +28,13 @@ export const accountName = () => {
     let nameArry = nameTitle.split(' ');
     let FirtChar = nameArry[0].charAt(0);
     let lastChar = nameArry[1].charAt(0);
-    console.log(lastChar);
+
     return `${FirtChar}${lastChar}`;
   }
   return 'E';
 };
 
 export const serverDateFormat = (date) => {
-  console.log('DATE', date);
   if (date) {
     return moment(date).format('YYYY-MM-DD');
   } else {

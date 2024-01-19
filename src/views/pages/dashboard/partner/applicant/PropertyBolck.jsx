@@ -7,6 +7,7 @@ import AdditionalPropertyDetails from './AdditionalPropertyDetails';
 import Loans from '@/views/components/forms/applicantStep2/Loans';
 import { ExistRealEstateRecEnum } from '@/utils/LoanAppEnums ';
 import Translations from '@/layouts/components/Translations';
+import ExistingPropertyLoans from '@/views/components/forms/applicantStep2/ExistingPropertyLoans';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -111,11 +112,25 @@ function PropertyBlock({ submitForms, collectData }) {
     setSubmitAdditional(false);
   };
 
-  const removeProperty = () => {
-    let refApplicant = applicantData;
-    delete refApplicant.finance.otherProperty;
+  const removeProperty = (index) => {
+    let refApplicant =
+      applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+        ?.existingImmobilien;
+    let remainImobile = refApplicant.filter((immo, i) => i !== index);
 
-    setApplicantData(() => ({ ...refApplicant }));
+    setApplicantData((prevState) => ({
+      ...prevState,
+      households: prevState.households.map((household) => ({
+        ...household,
+        financialSituation: {
+          ...household.financialSituation,
+          existingImmobilienCapture: {
+            ...household.financialSituation.existingImmobilienCapture,
+            existingImmobilien: remainImobile
+          }
+        }
+      }))
+    }));
   };
 
   const handleCaptureLoan = (i) => {
@@ -273,7 +288,7 @@ function PropertyBlock({ submitForms, collectData }) {
                         )}
                         {loanCapture[index] && (
                           <>
-                            <Loans
+                            <ExistingPropertyLoans
                               type="existingProperty"
                               loanCapture={loanCapture}
                               handleNoLoans={handleNoLoans}
@@ -291,7 +306,7 @@ function PropertyBlock({ submitForms, collectData }) {
                     <IconButton onClick={() => handleSideBar('edit', index)}>
                       <Icon icon="carbon:edit" />
                     </IconButton>
-                    <IconButton onClick={() => removeProperty()}>
+                    <IconButton onClick={() => removeProperty(index)}>
                       <Icon icon="carbon:trash-can" />
                     </IconButton>
                   </Box>

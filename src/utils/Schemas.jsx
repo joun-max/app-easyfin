@@ -1,6 +1,61 @@
 import * as yup from 'yup';
 
 export const FormInitialstate = {
+  applicant: {
+    refId: '',
+    personData: {
+      person: {
+        title: {
+          prof: false,
+          dr: false
+        },
+        gender: '',
+        firstName: '',
+        lastName: ''
+      },
+      dob: '',
+      birthPlace: '',
+      nationality: '',
+      notEUCitizen: {
+        inGermanySince: '',
+        residencePermit: {}
+      },
+      maritalStatus: {}
+    },
+    livingSituation: {
+      residenseSince: '',
+      address: {
+        street: '',
+        houseNo: '',
+        plz: '',
+        ort: ''
+      },
+      previousAddress: {
+        street: '',
+        houseNo: '',
+        plz: '',
+        ort: ''
+      }
+    },
+    financialData: {
+      taxId: '',
+      occupation: {},
+      monthlyIncome: '',
+      otherInfo: {
+        grossAnnualIncomeExpected: '',
+        prevGrossAnnualIncome: '',
+        socialSecurityNumber: ''
+      }
+    },
+    contactInfo: {
+      telephone: {
+        phonePrefix: '',
+        phoneNumber: ''
+      },
+      email: '',
+      additionalInfo: ''
+    }
+  },
   basicDetails: {
     salutation: '',
     firstName: '',
@@ -95,7 +150,7 @@ export const BasicInfoSchema = yup.object({
   city: yup.string().when('financingType', (showFinance, schema) => {
     if (showFinance) return schema.required('Field is required');
     return schema;
-  }),
+  })
   // capitalRaisingPrice: yup.number().when('financingType', (showFinance, schema) => {
   //   if (showFinance) return schema.required('Field is required');
   //   return schema;
@@ -138,7 +193,7 @@ export const createLoanSchema = yup.object({
   city: yup.string().when('financingType', (showFinance, schema) => {
     if (showFinance) return schema.required('Field is required');
     return schema;
-  }),
+  })
   // capitalRaisingPrice: yup.number().when('financingType', (showFinance, schema) => {
   //   if (showFinance) return schema.required('Field is required');
   //   return schema;

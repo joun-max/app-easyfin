@@ -15,13 +15,16 @@ import {
   Typography,
   FormControl,
   MenuItem,
-  Checkbox
+  Checkbox,
+  FormGroup
 } from '@mui/material';
 import { useFormik } from 'formik';
 import React, { useEffect } from 'react';
+import ShortUniqueId from 'short-unique-id';
 
 function Applicant1({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData } = useAuth();
+  const { applicantData, setApplicantData } = useAuth({ length: 10 });
+  const uid = new ShortUniqueId();
   const formik = useFormik({
     initialValues: applicantData?.households[0].applicants.firstApplicant,
     validationSchema: applicantOneSchema,
@@ -32,6 +35,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
   });
 
   useEffect(() => {
+    firstApplicantRefId();
     if (submitForms) {
       submit();
     }
@@ -44,35 +48,74 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
     formik.submitForm();
   };
 
+  const firstApplicantRefId = () => {
+    let ranDomId = uid.rnd();
+    formik.setFieldValue('refId', ranDomId);
+    setApplicantData((prevState) => ({
+      ...prevState,
+      households: prevState.households.map((houshold) => ({
+        ...houshold,
+        applicants: {
+          ...houshold.applicants,
+          firstApplicant: {
+            ...houshold.applicants.firstApplicant,
+            refId: ranDomId
+          }
+        }
+      }))
+    }));
+  };
+
   return (
     <>
       <Typography as="p" fontWeight={600} mb={2}>
-        {console.log('ERRORS', formik.errors)}
         <Translations text="APPLICANT" /> 1
       </Typography>
       <form>
-        <Box className="applicant_form" mt={-0.5}>
+        <Box className="applicant_form bg_main " mt={-0.5}>
           <Grid container columnSpacing={4} rowSpacing={2}>
             <Grid item xs={12}>
-              <FormControl>
-                <RadioGroup
-                  row
-                  aria-labelledby="demo-row-radio-buttons-group-label"
-                  name={`personData.person.gender`}
-                  value={formik.values.personData?.person?.gender}
-                  onChange={formik.handleChange}>
+              <Stack direction="row">
+                <FormControl>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name={`personData.person.gender`}
+                    value={formik.values.personData?.person?.gender}
+                    onChange={formik.handleChange}>
+                    <FormControlLabel
+                      value="HERR"
+                      control={<Radio />}
+                      label={<Translations text="HOUSEHOLD.GENDER.HERR" />}
+                    />
+                    <FormControlLabel
+                      value="FRAU"
+                      control={<Radio />}
+                      label={<Translations text="HOUSEHOLD.GENDER.FRAU" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+                <FormGroup row>
                   <FormControlLabel
-                    value="HERR"
-                    control={<Radio />}
-                    label={<Translations text="HOUSEHOLD.GENDER.HERR" />}
+                    onChange={(e) =>
+                      formik.setFieldValue('personData.person.title.prof', e.target.checked)
+                    }
+                    name="personData.person.title.prof"
+                    checked={formik.values.personData?.person?.title?.prof}
+                    control={<Checkbox />}
+                    label="Prof."
                   />
                   <FormControlLabel
-                    value="FRAU"
-                    control={<Radio />}
-                    label={<Translations text="HOUSEHOLD.GENDER.FRAU" />}
+                    onChange={(e) =>
+                      formik.setFieldValue('personData.person.title.dr', e.target.checked)
+                    }
+                    name="personData.person.title.dr"
+                    checked={formik.values.personData?.person?.title?.dr}
+                    control={<Checkbox />}
+                    label="Dr."
                   />
-                </RadioGroup>
-              </FormControl>
+                </FormGroup>
+              </Stack>
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="body1" mb={1}>
@@ -384,7 +427,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="body1" mb={1}>
-                <Translations text="COMMON.NATIONALITY" />
+                <Translations text="COMMON.ADDRESS.NATIONALITY" />
               </Typography>
               <FormControl fullWidth>
                 <CsSelectSM

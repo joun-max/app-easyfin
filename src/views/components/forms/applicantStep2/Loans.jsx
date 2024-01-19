@@ -128,8 +128,7 @@ function Loans({
                 ?.existingImmobilien;
 
             property[loanIndex] = { ...property?.[loanIndex], loanListCapture: sendData };
-            console.log('LOAN PROPERTY', property);
-            console.log('LOAN PROPERTY 111', values.loanList);
+
             setApplicantData((prevData) => ({
               ...prevData,
               households: prevData.households.map((household) => ({

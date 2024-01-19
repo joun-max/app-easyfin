@@ -1,5 +1,5 @@
 import { Box, Button, Grid, Typography, TextField, Stack, IconButton } from '@mui/material';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
@@ -34,7 +34,6 @@ function MaintenanceObligations({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      console.log(values, Object.values(values.maintenanceObligationsMonthly));
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -53,6 +52,25 @@ function MaintenanceObligations({ closeSideBar }) {
       closeSideBar();
     }
   });
+
+  useEffect(() => {
+    if (
+      Array.isArray(
+        applicantData.households?.['0']?.financialSituation?.expenses?.maintenanceObligationsMonthly
+      )
+    ) {
+      let maintenanceObligationsMonthly = [];
+      applicantData.households?.[
+        '0'
+      ]?.financialSituation?.expenses?.maintenanceObligationsMonthly.map((maintaince) => {
+        let mi = {
+          amount: maintaince
+        };
+        maintenanceObligationsMonthly.push(mi);
+      });
+      formik.setFieldValue('maintenanceObligationsMonthly', maintenanceObligationsMonthly);
+    }
+  }, []);
 
   const addAnother = () => {
     formik.setTouched({});

@@ -91,11 +91,13 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 setChildValue(e, i, 'ismaintenance');
               }}>
               <FormControlLabel
+                checked={!item.maintenance ? true : false}
                 value={false}
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
+                checked={item.maintenance ? true : false}
                 value={true}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
@@ -103,18 +105,18 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             </RadioGroup>
           </FormControl>
         </Box>
-        {item.maintenance && (
+        {(item.ismaintenance || item.maintenance) && (
           <Box flexBasis={'10%'}>
             <Typography as="label" variant="body1" mb={1}>
-              Maintenaince amount
+              <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
             </Typography>
             <CsTextFieldSM
               type="number"
               className="border_0 c_input"
-              name="ismaintenance"
-              value={item.ismaintenance}
+              name="maintenance"
+              value={item.maintenance}
               onChange={(e) => {
-                setChildValue(e, i, 'ismaintenance');
+                setChildValue(e, i, 'maintenance');
               }}
             />
           </Box>
@@ -137,10 +139,18 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
-              <FormControlLabel value={'Applicant 1'} control={<Radio />} label="Applicant 1" />
-              {Object.keys(applicantData.households?.['0'].applicants?.secondApplicant).length >
-                0 && (
-                <FormControlLabel value={'Applicant 2'} control={<Radio />} label="Applicant 2" />
+              <FormControlLabel
+                value={applicantData.households?.['0'].applicants?.firstApplicant?.refId}
+                control={<Radio />}
+                label="Applicant 1"
+              />
+             
+              {applicantData.households?.['0'].applicants?.secondApplicant?.refId && (
+                <FormControlLabel
+                  value={applicantData.households?.['0'].applicants?.secondApplicant?.refId}
+                  control={<Radio />}
+                  label="Applicant 2"
+                />
               )}
             </RadioGroup>
           </FormControl>

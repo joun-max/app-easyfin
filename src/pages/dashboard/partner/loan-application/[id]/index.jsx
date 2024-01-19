@@ -10,10 +10,12 @@ import {
   FormControl,
   RadioGroup,
   Radio,
-  FormControlLabel
+  FormControlLabel,
+  Backdrop
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
+import Applicant2 from '@/views/components/forms/Applicant2';
 
 import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
@@ -29,10 +31,14 @@ import diff from '@/utils/diff';
 import Translations from '@/layouts/components/Translations';
 
 function LoanApplication({ id }) {
+  const [accordian, setAccordian] = useState({
+    household: true,
+    banking: true
+  });
   const [submitForms, setSubmitForms] = useState(false);
 
   const { applicantData, setApplicantData } = useAuth();
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
   const [childNumber, setChildNumber] = useState({});
   const [tabValue, setTabValue] = React.useState(0);
@@ -47,7 +53,7 @@ function LoanApplication({ id }) {
       .then((res) => {
         if (res && res.success) {
           localStorage.setItem('applicationData', JSON.stringify(res.data.application));
-          console.log('asd', res.data.application);
+
           setApplicantData(res.data.application);
           setChildren(res.data.application);
           setTimeout(() => {
@@ -73,7 +79,6 @@ function LoanApplication({ id }) {
   // function to add child to sate from server
   const setChildren = (data) => {
     if (data.households?.['0'].childCapture?.children) {
-      console.log('lkj', data.households?.['0'].childCapture?.children);
       data.households?.['0'].childCapture?.children.map((child, index) => {
         setIsChild(true);
         const childs = {
@@ -100,7 +105,7 @@ function LoanApplication({ id }) {
   const removeChild = (i) => {
     let filterChild = childNumber;
     delete filterChild[i];
-    console.log(filterChild);
+
     setChildNumber(() => ({ ...filterChild }));
   };
 
@@ -136,10 +141,34 @@ function LoanApplication({ id }) {
         }))
       }));
     }
+    if (type === 'secondApplicant') {
+      if (values?.personData?.person?.firstName) {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            applicants: {
+              ...household.applicants,
+              secondApplicant: values
+            }
+          }))
+        }));
+      } else {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            applicants: {
+              ...household.applicants,
+              secondApplicant: null
+            }
+          }))
+        }));
+      }
+    }
 
     if (isChild) {
       let isValide = Object.values(childNumber).map((child, index) => {
-        console.log('!child.name', !child.name);
         if (!child.name) {
           setChildNumber((prevState) => ({
             ...prevState,
@@ -209,16 +238,21 @@ function LoanApplication({ id }) {
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
-          localStorage.setItem('applicationData', JSON.stringify(res.data.application));
-          setLoading(false);
-          setSubmitForms(false);
+          if (res.success) {
+            localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            setLoading(false);
+            setSubmitForms(false);
+          } else {
+            // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            setLoading(false);
+            setSubmitForms(false);
+          }
         })
         .catch(() => {
           setLoading(false);
           setSubmitForms(false);
         });
-    } else {
-      setLoading(false);
+      // setLoading(false);
       setSubmitForms(false);
     }
   }, [applicantData]);
@@ -230,43 +264,43 @@ function LoanApplication({ id }) {
   };
 
   return (
-    <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
-      {console.log('submitForms', submitForms)}
-      <Box
-        sx={{
-          borderBottom: 1,
-          borderColor: 'divider',
-          position: 'sticky',
-          top: '0',
-          zIndex: 1,
-          background: '#fff'
-        }}>
-        <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
-          <Tab
-            label={<Translations text="APPLICANT" />}
-            icon={<Icon icon="carbon:user" />}
-            iconPosition="start"
-            {...a11yProps(0)}
-          />
-          <Tab
-            label={<Translations text="PLAN" />}
-            icon={<Icon icon="carbon:home" />}
-            iconPosition="start"
-            {...a11yProps(1)}
-          />
-          <Tab
-            label={<Translations text="REAL_ESTATE_TAB" />}
-            icon={<Icon icon="mdi:home-clock-outline" />}
-            iconPosition="start"
-            {...a11yProps(2)}
-          />
-        </Tabs>
-      </Box>
-      {!loading && Object.keys(applicantData).length > 0 && (
-        <>
-          <CustomTabPanel value={tabValue} index={0}>
-            <Grid container columnSpacing={2} rowSpacing={2}>
-              <Grid item xs={12}>
+    <>
+      <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
+        {console.log('submitForms', submitForms)}
+        <Box
+          sx={{
+            borderBottom: 1,
+            borderColor: 'divider',
+            position: 'sticky',
+            top: '0',
+            zIndex: 1,
+            background: '#fff'
+          }}>
+          <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+            <Tab
+              label={<Translations text="APPLICANT" />}
+              icon={<Icon icon="carbon:user" />}
+              iconPosition="start"
+              {...a11yProps(0)}
+            />
+            <Tab
+              label={<Translations text="REAL_ESTATE_TAB" />}
+              icon={<Icon icon="carbon:home" />}
+              iconPosition="start"
+              {...a11yProps(1)}
+            />
+            <Tab
+              label={<Translations text="PLAN" />}
+              icon={<Icon icon="mdi:home-clock-outline" />}
+              iconPosition="start"
+              {...a11yProps(2)}
+            />
+          </Tabs>
+        </Box>
+        {!loading && Object.keys(applicantData).length > 0 ? (
+          <>
+            <CustomTabPanel value={tabValue} index={0}>
+              <Box>
                 <Stack
                   direction="row"
                   className="acc-head"
@@ -284,141 +318,170 @@ function LoanApplication({ id }) {
                     Household
                   </Typography>
                 </Stack>
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <Applicant1
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                  collectData={collectData}
-                />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                {/* <Applicant2  
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                  collectData={collectData}
-                  /> */}
-              </Grid>
-              <Grid item xs={12}>
-                <ChildrenBlock
-                  child={childNumber}
-                  addChildren={addChildren}
-                  setChildValue={setChildValue}
-                  removeChild={removeChild}
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                  collectData={collectData}
-                  isChild={isChild}
-                  setIsChild={clearChild}
-                  addIsChild={addIsChild}
-                />
-              </Grid>
-              <Grid item xs={12}>
-                <Box mt={2}>
-                  <Typography as="h4" fontSize={'15px'}>
-                    <span style={{ fontWeight: 600 }}>
-                      <Translations text="HOUSEHOLD.EXPERIENCE" />:
-                    </span>
-                    <Typography as="span">
-                      <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
+              </Box>
+              <Grid container columnSpacing={2} rowSpacing={2}>
+                <Grid item xs={12} sm={6}>
+                  <Applicant1
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                    collectData={collectData}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <Applicant2
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                    collectData={collectData}
+                  />
+                </Grid>
+                <Grid item xs={12}>
+                  <ChildrenBlock
+                    child={childNumber}
+                    addChildren={addChildren}
+                    setChildValue={setChildValue}
+                    removeChild={removeChild}
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                    collectData={collectData}
+                    isChild={isChild}
+                    setIsChild={clearChild}
+                    addIsChild={addIsChild}
+                  />
+                </Grid>
+                <Grid item xs={12}>
+                  <Box mt={2}>
+                    <Typography as="h4" fontSize={'15px'}>
+                      <span style={{ fontWeight: 600 }}>
+                        <Translations text="HOUSEHOLD.EXPERIENCE" />:
+                      </span>
+                      <Typography as="span">
+                        <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
+                      </Typography>
                     </Typography>
-                  </Typography>
-                </Box>
-                <Box className="bg_main">
-                  <FormControl>
-                    <RadioGroup
-                      row
-                      aria-labelledby="demo-row-radio-buttons-group-label"
-                      value={applicantData?.households?.['0']?.expRealEstateFin}
-                      onChange={changeExpReactEstate}>
-                      <FormControlLabel
-                        value={true}
-                        control={<Radio />}
-                        label={<Translations text="COMMON.YES" />}
-                      />
-                      <FormControlLabel
-                        value={false}
-                        control={<Radio />}
-                        label={<Translations text="COMMON.NO" />}
-                      />
-                    </RadioGroup>
-                  </FormControl>
-                </Box>
-              </Grid>
-              <Grid item xs={12}>
-                <Box mt={2}>
-                  <Typography as="h4" fontSize={'15px'}>
-                    <span style={{ fontWeight: 600 }}>
-                      <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
-                    </span>
-                  </Typography>
-                  <Box>
-                    <FinancialGroups />
                   </Box>
-                </Box>
+                  <Box className="bg_main">
+                    <FormControl>
+                      <RadioGroup
+                        row
+                        aria-labelledby="demo-row-radio-buttons-group-label"
+                        value={applicantData?.households?.['0']?.expRealEstateFin}
+                        onChange={changeExpReactEstate}>
+                        <FormControlLabel
+                          value={true}
+                          control={<Radio />}
+                          label={<Translations text="COMMON.YES" />}
+                        />
+                        <FormControlLabel
+                          value={false}
+                          control={<Radio />}
+                          label={<Translations text="COMMON.NO" />}
+                        />
+                      </RadioGroup>
+                    </FormControl>
+                  </Box>
+                </Grid>
+                <Grid item xs={12}>
+                  <Box mt={2}>
+                    <Typography as="h4" fontSize={'15px'}>
+                      <span style={{ fontWeight: 600 }}>
+                        <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
+                      </span>
+                    </Typography>
+                    <Box>
+                      <FinancialGroups />
+                    </Box>
+                  </Box>
+                </Grid>
+                <Grid item xs={12}>
+                  <Box mt={2}>
+                    <PropertyBlock
+                      submitForms={submitForms}
+                      setSubmitForms={setSubmitForms}
+                      collectData={collectData}
+                    />
+                  </Box>
+                </Grid>
               </Grid>
-              <Grid item xs={12}>
-                <Box mt={2}>
-                  <PropertyBlock
+              <Box>
+                <Stack
+                  direction="row"
+                  className="acc-head"
+                  mb={3}
+                  borderRadius={0.5}
+                  alignItems="center"
+                  color="#fff"
+                  p={2}
+                  sx={{
+                    backgroundColor: 'primary.main',
+                    cursor: 'pointer'
+                  }}>
+                  <Icon icon="tabler:chevron-down" width={22} />
+                  <Typography as="h4" color="inherit">
+                    <Translations text="BANK_DETAILS" />
+                  </Typography>
+                </Stack>
+                <Grid container spacing={4}>
+                  <Grid item xs={12} sm={4}></Grid>
+                  <Grid item xs={12} sm={4}></Grid>
+                  <Grid item xs={12} sm={4}></Grid>
+                  <Grid item xs={12} sm={4}></Grid>
+                </Grid>
+              </Box>
+            </CustomTabPanel>
+            <CustomTabPanel value={tabValue} index={1}>
+              <Box>
+                <Stack
+                  direction="row"
+                  className="acc-head"
+                  mb={3}
+                  borderRadius={0.5}
+                  alignItems="center"
+                  color="#fff"
+                  p={2}
+                  sx={{
+                    backgroundColor: 'primary.main',
+                    cursor: 'pointer'
+                  }}>
+                  <Icon icon="tabler:chevron-down" width={22} />
+                  <Typography as="h4" color="inherit">
+                    <Translations text="PROPERTY_OBJECT_DATA" />
+                  </Typography>
+                </Stack>
+                <Box>
+                  <Immobile
                     submitForms={submitForms}
                     setSubmitForms={setSubmitForms}
                     collectData={collectData}
                   />
                 </Box>
-              </Grid>
-            </Grid>
-          </CustomTabPanel>
-          <CustomTabPanel value={tabValue} index={1}>
-            <Box>
-              <Stack
-                direction="row"
-                className="acc-head"
-                mb={3}
-                borderRadius={0.5}
-                alignItems="center"
-                color="#fff"
-                p={2}
-                sx={{
-                  backgroundColor: 'primary.main',
-                  cursor: 'pointer'
-                }}>
-                <Icon icon="tabler:chevron-down" width={22} />
-                <Typography as="h4" color="inherit">
-                  <Translations text="PROPERTY_OBJECT_DATA" />
-                </Typography>
-              </Stack>
-              <Box>
-                <Immobile
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                  collectData={collectData}
-                />
               </Box>
-            </Box>
-          </CustomTabPanel>
-          <CustomTabPanel value={tabValue} index={2}>
-            <Box>
+            </CustomTabPanel>
+            <CustomTabPanel value={tabValue} index={2}>
               <Box>
-                <Vorhaban
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                  collectData={collectData}
-                />
+                <Box>
+                  <Vorhaban
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                    collectData={collectData}
+                  />
+                </Box>
               </Box>
-            </Box>
-          </CustomTabPanel>
-          <FixedFooter cancel={cancel} save={handleSave} />
-        </>
-      )}
-
-      {loading && (
-        <Stack justifyContent="center" alignItems="center" sx={{ minHeight: '50vh' }}>
-          <CircularProgress />
-        </Stack>
-      )}
+            </CustomTabPanel>
+            <FixedFooter cancel={cancel} save={handleSave} />
+          </>
+        ) : (
+          <Stack
+            direction="column"
+            sx={{ height: '80vh' }}
+            justifyContent={'center'}
+            alignItems="center">
+            <CircularProgress />
+          </Stack>
+        )}
+      </Box>
 
       <ToastContainer />
-    </Box>
+    </>
   );
 }
 

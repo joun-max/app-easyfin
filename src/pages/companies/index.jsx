@@ -102,7 +102,8 @@ function Companies() {
                       <TableRow key={index}>
                         <TableCell as="td">{index + 1}</TableCell>
                         <TableCell as="td">
-                          <Link href={`/partner/onboarding/${item.profileId}/intro`}>
+                          <Link
+                            href={`https://demo.easyfin.io/partner/onboarding/${item.profileId}/intro`}>
                             <Button variant="conatined">Start Onboarding</Button>
                           </Link>
                         </TableCell>
