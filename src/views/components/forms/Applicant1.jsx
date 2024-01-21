@@ -35,7 +35,6 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
   });
 
   useEffect(() => {
-    firstApplicantRefId();
     if (submitForms) {
       submit();
     }
@@ -44,26 +43,37 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
     }
   }, [submitForms]);
 
+  useEffect(() => {
+    // firstApplicantRefId();
+  }, []);
+
   const submit = () => {
     formik.submitForm();
   };
 
   const firstApplicantRefId = () => {
-    let ranDomId = uid.rnd();
-    formik.setFieldValue('refId', ranDomId);
-    setApplicantData((prevState) => ({
-      ...prevState,
-      households: prevState.households.map((houshold) => ({
-        ...houshold,
-        applicants: {
-          ...houshold.applicants,
-          firstApplicant: {
-            ...houshold.applicants.firstApplicant,
-            refId: ranDomId
+    let ranDomId;
+    if (applicantData.households?.['0']?.applicantData?.firstApplicant?.refId) {
+      ranDomId = applicantData.households?.['0']?.applicantData?.firstApplicant?.refId;
+      formik.setFieldValue('refId', ranDomId);
+    } else {
+      ranDomId = uid.rnd();
+      formik.setFieldValue('refId', ranDomId);
+
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((houshold) => ({
+          ...houshold,
+          applicants: {
+            ...houshold.applicants,
+            firstApplicant: {
+              ...houshold.applicants.firstApplicant,
+              refId: ranDomId
+            }
           }
-        }
-      }))
-    }));
+        }))
+      }));
+    }
   };
 
   return (

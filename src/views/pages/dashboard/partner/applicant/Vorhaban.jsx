@@ -63,7 +63,7 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
     //   validationSchema: Schema,
     onSubmit: (values) => {
       if (submitForms) {
-        console.log('asd');
+        console.log('asd', values);
         setApplicantData((prevState) => ({
           ...prevState,
           financeRequirement: values

@@ -168,6 +168,7 @@ function LoanApplication({ id }) {
     }
 
     if (isChild) {
+    
       let isValide = Object.values(childNumber).map((child, index) => {
         if (!child.name) {
           setChildNumber((prevState) => ({

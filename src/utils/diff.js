@@ -24,25 +24,12 @@ const diff = (lhs, rhs) => {
     return rhs;
   }
 
-  // if (hasOwnProperty(lhs, '@type')) {
-  //   // If the parent object has the key '@type', check if any properties change
-  //   const propertiesChanged = Object.keys(lhs).some((key) => {
-  //     if (key !== '@type' && !hasOwnProperty(rhs, key)) {
-  //       return true; // Property is missing in rhs
-  //     }
-  //     return !isEqual(lhs[key], rhs[key]);
-  //   });
-
-  //   if (propertiesChanged) {
-  //     return { ...rhs }; // Include the entire parent object
-  //   }
-
-  //   return {}; // No changes in properties, so return no diff
-  // }
-
   if (hasOwnProperty(lhs, '@type')) {
-    // If the parent object has the key '@type', include the entire parent object if any properties change
+    // If the parent object has the key '@type', check if any properties change
     const propertiesChanged = Object.keys(lhs).some((key) => {
+      if (key !== '@type' && !hasOwnProperty(rhs, key)) {
+        return true; // Property is missing in rhs
+      }
       return !isEqual(lhs[key], rhs[key]);
     });
 
@@ -52,6 +39,20 @@ const diff = (lhs, rhs) => {
 
     return {}; // No changes in properties, so return no diff
   }
+
+  // if (hasOwnProperty(lhs, '@type')) {
+  //   // If the parent object has the key '@type', include the entire parent object if any properties change
+  //   const propertiesChanged = Object.keys(lhs).some((key) => {
+  //     console.log("wwwwwwwwwww",key)
+  //     return key !== '@type' && !isEqual(lhs[key], rhs[key]);
+  //   });
+
+  //   if (propertiesChanged) {
+  //     return { ...rhs }; // Include the entire parent object
+  //   }
+
+  //   return {}; // No changes in properties, so return no diff
+  // }
 
   if (hasOwnProperty(lhs, 'loanListCapture')) {
     return { ...rhs };
