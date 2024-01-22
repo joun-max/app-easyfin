@@ -10,7 +10,7 @@
   "REAL_ESTATE_TAB": "Immobilie",
   "PLAN": "Vorhaben",
   "PROPERTY_OBJECT_DATA": "Immobilie objektdaten",
-  "BANK_DETAILS":"Bankverbindung",
+  "BANK_DETAILS": "Bankverbindung",
   "MENU": {
     "HOME": "Heim",
     "LOAN_APPLICATION": "Kreditantrag",
@@ -46,8 +46,8 @@
     "BACK": "Zurück",
     "ADD_NEW": "Neu hinzufügen",
     "SUBMIT": "Einreichen",
-    "CREATE_LOAN_APPLICATION":"Kreditantrag erstellen",
-    "ACTION":"Aktion"
+    "CREATE_LOAN_APPLICATION": "Kreditantrag erstellen",
+    "ACTION": "Aktion"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Grundinformationen",
@@ -343,5 +343,36 @@
       "DESCRIPTION": "Beschreibung",
       "FURTHER_COMMMENTS_ON_LAND_REGISTER": "Weitere Kommentare zum Grundbuch"
     }
+  },
+  "PLAN_OBJECT_DATA": {
+    "FINANCIAL_NEEDS":"Finanzbedarf",
+    "TOTAL_CAPITAL_REQUIREMENT":"Gesamtkapitalbedarf",
+    "EQUITY_USED_THIRD_PATY_LOANS":"Eingesetztes Eigenkapital, Vermögen und Drittdarlehen",
+    "CAPITAL_EMPLOYED":"Eingesetztes Kapital",
+    "UNSECURED_TITILE": "Ungesicherte externe Darlehen für dieses Projekt",
+    "EXTERNAL_LOAN": "Externes Darlehen",
+    "CAPTURE_EXTERNAL_LOAN": "Externes Darlehen erfassen",
+    "NO_EXTERNAL_LOAN": "Keine externen Darlehen",
+    "WHAT_WILL_BE_LOAN_USED_FOR":" Wofür soll das Darlehen verwendet werden?",
+    "UNSECURED_LOANS": {
+      "ARBEITGEBERDARLEHEN": "Arbeitgeberdarlehen",
+      "OEFFENTLICHES_DARLEHEN": "Öffentliches Darlehen",
+      "BAUSPARDARLEHEN": "Bauspardarlehen",
+      "RATENKREDIT": "Ratenkredit"
+    },
+    "LENDER": "Kreditgeber",
+    "LOAN_AMOUNT": "Darlehensbetrag",
+    "LOAN_INSTALLMENT": "Darlehensrate",
+    "INTEREST_RATE_TILL": "Zinssatz fest bis",
+    "DURATION_UNTIL": "Laufzeit bis",
+    "ASSETS_TO_BE_USED": "Zu verwendende Vermögenswerte im Haushalt",
+    "ASSETS_USED": "Verwendete Vermögenswerte",
+    "ASSIGNED_ASSETS": "Zugewiesene Vermögenswerte",
+    "VALUE": "Wert",
+    "HOW_SHOULD_THE_ASSETS_USED": "Wie sollen die Vermögenswerte verwendet werden",
+    "NOT_AT_ALL": "Überhaupt nicht",
+    "DISSOLVED": "Auflösen",
+    "ASSIGNED_REPAYMENT": "Zuweisung/Ersetzung der Rückzahlung",
+    "MAX_AMOUNT_USED": "Maximalbetrag zur Verwendung"
   }
 }

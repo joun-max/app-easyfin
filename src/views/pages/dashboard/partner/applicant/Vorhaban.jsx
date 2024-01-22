@@ -44,12 +44,12 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
   const initialState = {
     finPurpose: {
       '@type': ''
-    }
-    // employerLoan: [],
-    // publicLoan: [],
-    // installmentLoan: [],
-    // buildingSavingsLoan: [],
-    // preferences: {}
+    },
+    employerLoan: [],
+    publicLoan: [],
+    installmentLoan: [],
+    buildingSavingsLoan: [],
+    preferences: {}
   };
   // const Schema = yup.object({
   //   amountSaved: yup.number().required("Field is required"),
@@ -66,7 +66,10 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
         console.log('asd', values);
         setApplicantData((prevState) => ({
           ...prevState,
-          financeRequirement: values
+          financeRequirement: {
+            ...prevState.financeRequirement,
+            finPurpose: values.finPurpose
+          }
         }));
       }
     }
@@ -113,84 +116,94 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
   };
 
   return (
-    <form>
-      <Box className="bg_main">
-        <Typography as="label" variant="label1" mb={1}>
-          What will the loan be used for?
-        </Typography>
-        <FormControl sx={{ minWidth: '300px' }}>
-          <CsSelectSM
-            className="border_0"
-            value={formik.values.finPurpose?.['@type']}
-            onChange={loanTypeHandler}>
-            <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
-              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
-            </MenuItem>
-            <MenuItem value="KAUF">
-              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
-            </MenuItem>
-            <MenuItem value="NEUBAU">
-              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-            </MenuItem>
-            <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
-              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-            </MenuItem>
-            <MenuItem value="ANSCHLUSSFINANZIERUNG">
-              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-            </MenuItem>
-            <MenuItem value="KAPITALBESCHAFFUNG">
-              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-            </MenuItem>
-          </CsSelectSM>
-        </FormControl>
-      </Box>
-      {/* Accrodian 1 */}
-      <Box mt={4}>
-        <Stack
-          direction="row"
-          gap={2}
-          mb={4}
-          alignItems="center"
-          color="#fff"
-          p={2}
-          borderRadius={0.5}
-          sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
-          onClick={() =>
-            setAccordian((prevState) => ({ ...prevState, financialNeed: !prevState.financialNeed }))
-          }>
-          <Box>
-            <Icon
-              icon="tabler:chevron-down"
-              width={22}
-              style={!accordian.financialNeed ? { rotate: '360deg' } : { rotate: '180deg' }}
-            />
-          </Box>
-          <Box>Financial needs</Box>
-          <Box marginLeft="auto">Total capital requirement: 0 €</Box>
-        </Stack>
-        <Box sx={accordian.financialNeed ? { display: 'block' } : { display: 'none' }}>
-          <Box mt={4}>
-            {getLoanTypeForm()}
+    <>
+      <form>
+        <Box className="bg_main">
+          <Typography as="label" variant="label1" mb={1}>
+            <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
+          </Typography>
+          <FormControl sx={{ minWidth: '300px' }}>
+            <CsSelectSM
+              className="border_0"
+              value={formik.values.finPurpose?.['@type']}
+              onChange={loanTypeHandler}>
+              <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+              </MenuItem>
+              <MenuItem value="KAUF">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+              </MenuItem>
+              <MenuItem value="NEUBAU">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+              </MenuItem>
+              <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+              </MenuItem>
+              <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+              </MenuItem>
+              <MenuItem value="KAPITALBESCHAFFUNG">
+                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+              </MenuItem>
+            </CsSelectSM>
+          </FormControl>
+        </Box>
+        {/* Accrodian 1 */}
+        <Box mt={4}>
+          <Stack
+            direction="row"
+            gap={2}
+            mb={4}
+            alignItems="center"
+            color="#fff"
+            p={2}
+            borderRadius={0.5}
+            sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+            onClick={() =>
+              setAccordian((prevState) => ({
+                ...prevState,
+                financialNeed: !prevState.financialNeed
+              }))
+            }>
+            <Box>
+              <Icon
+                icon="tabler:chevron-down"
+                width={22}
+                style={!accordian.financialNeed ? { rotate: '360deg' } : { rotate: '180deg' }}
+              />
+            </Box>
+            <Box>
+              <Typography as="p" color="#fff">
+                <Translations text="PLAN_OBJECT_DATA.FINANCIAL_NEEDS" />
+              </Typography>
+            </Box>
+            <Box marginLeft="auto">
+              <Typography as="p" color="#fff">
+                <Translations text="PLAN_OBJECT_DATA.TOTAL_CAPITAL_REQUIREMENT" />: 0 €
+              </Typography>
+            </Box>
+          </Stack>
+          <Box sx={accordian.financialNeed ? { display: 'block' } : { display: 'none' }}>
+            <Box mt={4}>
+              {getLoanTypeForm()}
 
-            {/* <FollowUpFinance formik={formik}/> */}
-          </Box>
+              {/* <FollowUpFinance formik={formik}/> */}
+            </Box>
 
-          {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
-            (loanType === 'KAPITALBESCHAFFUNG' && (
-              <Box mt={4}>
-                <Capital formik={formik} />
-              </Box>
-            ))}
+            {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
+              (loanType === 'KAPITALBESCHAFFUNG' && (
+                <Box mt={4}>
+                  <Capital formik={formik} />
+                </Box>
+              ))}
 
-          <Box mt={4}>
-            <LoanFinanceObject formik={formik} />
-          </Box>
-          <Box mt={4}>
-            <FinancingCost formik={formik} />
+            <Box mt={4}>{/* <LoanFinanceObject formik={formik} /> */}</Box>
+            <Box mt={4}>
+              <FinancingCost formik={formik} />
+            </Box>
           </Box>
         </Box>
-      </Box>
-
+      </form>
       {/* Accrodian 2*/}
 
       <Box mt={4}>
@@ -213,20 +226,32 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
               style={!accordian.assets ? { rotate: '360deg' } : { rotate: '180deg' }}
             />
           </Box>
-          <Box>Equity used, assets and third-party loans</Box>
-          <Box marginLeft="auto">Capital employed: €0</Box>
+          <Box>
+            <Typography as="p" color="#fff">
+              <Translations text="PLAN_OBJECT_DATA.EQUITY_USED_THIRD_PATY_LOANS" />
+            </Typography>
+          </Box>
+          <Box marginLeft="auto">
+            <Typography as="p" color="#fff">
+              <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />: €0
+            </Typography>
+          </Box>
         </Stack>
         <Box sx={accordian.assets ? { display: 'block' } : { display: 'none' }}>
           <Box mt={4}>{/* <PersonContribution formik={formik} /> */}</Box>
 
-          <Box mt={4}>{/* <AssetsUsedHousehold formik={formik} /> */}</Box>
-          <Box mt={4}>{/* <PropertyUsedHousehold formik={formik} /> */}</Box>
-          <Box mt={4}>{/* <ExternalLoans formik={formik} /> */}</Box>
+          <Box mt={4}>
+            <AssetsUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} />
+          </Box>
+          {/* <Box mt={4}><PropertyUsedHousehold formik={formik} /></Box> */}
+          <Box mt={4}>
+            <ExternalLoans submitForms={submitForms} setSubmitForms={setSubmitForms} />
+          </Box>
         </Box>
       </Box>
       {/* Accrodian 3 */}
 
-      <Box mt={4}>
+      {/* <Box mt={4}>
         <Stack
           direction="row"
           gap={2}
@@ -253,13 +278,13 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
         <Box
           marginLeft="auto"
           sx={accordian.preferences ? { display: 'block' } : { display: 'none' }}>
-          {/* <Preference formik={formik} /> */}
+          <Preference formik={formik} />
         </Box>
-      </Box>
+      </Box> */}
 
       {/* Accrodian 4 */}
 
-      <Box mt={4}>
+      {/* <Box mt={4}>
         <Stack
           direction="row"
           gap={2}
@@ -286,10 +311,10 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
           <Box marginLeft="auto">Overfinancing : €0</Box>
         </Stack>
         <Box sx={accordian.financingRequest ? { display: 'block' } : { display: 'none' }}>
-          {/* <FinanceRequest formik={formik} /> */}
+          <FinanceRequest formik={formik} />
         </Box>
-      </Box>
-    </form>
+      </Box> */}
+    </>
   );
 }
 

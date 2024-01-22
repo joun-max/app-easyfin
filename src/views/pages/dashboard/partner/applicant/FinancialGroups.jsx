@@ -150,7 +150,7 @@ function FinancialGroups() {
     }
   ];
   const showComponent = (item, index) => {
-    console.log('INDEX', 1, index);
+    console.log('INDEX', item, index);
     if (index) {
       console.log('INDEX', 987, editIndex);
       setEditIndex(index);
@@ -161,7 +161,6 @@ function FinancialGroups() {
 
   const getComponent = useCallback(
     (component, index = undefined) => {
-      console.log('INDEX', 2, index, editIndex);
       switch (component.key) {
         case 'bankSavingBalance':
           return <SavingBalanceForm closeSideBar={closeSideBar} index={index} />;
@@ -402,6 +401,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="assets"
                       keyId="totalBankAndSavingsBalance"
+                      Akey="bankSavingBalance"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -443,6 +443,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="assets"
                       keyId="totalPortfolioAssets"
+                      Akey="securitiesStocks"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -485,6 +486,7 @@ function FinancialGroups() {
                           actions={actions}
                           group="assets"
                           keyId="buildingSavingContracts"
+                          Akey="buildingSavingContract"
                           index={index}
                           showComponent={showComponent}
                           removeFinanceData={removeFinanceData}
@@ -529,6 +531,7 @@ function FinancialGroups() {
                           actions={actions}
                           group="assets"
                           keyId="lifeOrPensionInsurance"
+                          Akey="lifeInsurance"
                           index={index}
                           showComponent={showComponent}
                           removeFinanceData={removeFinanceData}
@@ -575,6 +578,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="assets"
                       keyId="totalSavingsPlans"
+                      Akey="savingsPlans"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -608,6 +612,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="assets"
                       keyId="totalOtherAssets"
+                      Akey="otherAssets"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -650,6 +655,7 @@ function FinancialGroups() {
                           actions={actions}
                           group="incomes"
                           keyId="incomeFromSidelineActivities"
+                          Akey="secondaryEmplyment"
                           index={index}
                           showComponent={showComponent}
                           removeFinanceData={removeFinanceData}
@@ -687,6 +693,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="incomes"
                       keyId="totalUnlimitedSupplementaryPensionsMonthly"
+                      Akey="permanentPension"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -720,6 +727,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="incomes"
                       keyId="totalSpousalSupport"
+                      Akey="spousalSupport"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -754,6 +762,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="incomes"
                       keyId="totalVariableIncomeMonthly"
+                      Akey="variableIncome"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -788,6 +797,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="incomes"
                       keyId="totalOtherIncomeMonthly"
+                      Akey="otherRevenue"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -832,6 +842,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="expenses"
                       keyId="totalRentalExpenses"
+                      Akey="rentExpenses"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -867,6 +878,7 @@ function FinancialGroups() {
                           actions={actions}
                           group="expenses"
                           keyId="maintenanceObligationsMonthly"
+                          Akey="maintenanceObligations"
                           index={index}
                           showComponent={showComponent}
                           removeFinanceData={removeFinanceData}
@@ -904,6 +916,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="expenses"
                       keyId="totalPrivateHealthInsurancesMonthly"
+                      Akey="privateHealthInsurance"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -938,6 +951,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="expenses"
                       keyId="totalOtherExpensesMonthly"
+                      Akey="otherExpenses"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -972,6 +986,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="expenses"
                       keyId="totalOtherInsuranceExpensesMonthly"
+                      Akey="otherInsuranceExpenses"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -1034,6 +1049,7 @@ function FinancialGroups() {
                           actions={actions}
                           group="liabilities"
                           keyId="installmentLoans"
+                          Akey="installmentLoad"
                           index={index}
                           showComponent={showComponent}
                           removeFinanceData={removeFinanceData}
@@ -1097,6 +1113,7 @@ function FinancialGroups() {
                             actions={actions}
                             group="liabilities"
                             keyId="personalLoan"
+                            Akey="privateLoan"
                             index={index}
                             showComponent={showComponent}
                             removeFinanceData={removeFinanceData}
@@ -1171,6 +1188,7 @@ function FinancialGroups() {
                       actions={actions}
                       group="liabilities"
                       keyId="otherLiablities"
+                      Akey="otherLiablities"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />
@@ -1216,6 +1234,7 @@ export default FinancialGroups;
 
 function ActionBUtton({
   keyId,
+  Akey,
   showComponent,
   removeFinanceData,
   group,
@@ -1224,7 +1243,7 @@ function ActionBUtton({
 }) {
   return (
     <>
-      <IconButton onClick={() => showComponent(actions.find((item) => item.key === keyId, index))}>
+      <IconButton onClick={() => showComponent(actions.find((item) => item.key === Akey, index))}>
         <Icon icon="carbon:edit" />
       </IconButton>
       <IconButton onClick={() => removeFinanceData(group, keyId, index)}>

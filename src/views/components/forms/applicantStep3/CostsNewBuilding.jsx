@@ -32,6 +32,7 @@ function CostsNewBuilding({ formik }) {
             <label className="f15w400 label_block">&nbsp;</label>
             <label className="f15w400">
               <Checkbox
+                checked={formik.values.finPurpose?.propertyCosts?.propertyAlreadyPaid}
                 type="checkbox"
                 name="alreadyPaid"
                 onChange={(e) =>

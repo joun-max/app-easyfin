@@ -1,181 +1,806 @@
-import { Box, Divider, IconButton, Stack, Typography } from '@mui/material';
-import React from 'react';
+import {
+  Box,
+  Divider,
+  FormControl,
+  FormControlLabel,
+  IconButton,
+  Radio,
+  RadioGroup,
+  Stack,
+  Typography,
+  InputAdornment
+} from '@mui/material';
+import React, { useState } from 'react';
 import { Icon } from '@iconify/react';
+import { useAuth } from '@/hooks/useAuth';
+import { useFormik } from 'formik';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import Translations from '@/layouts/components/Translations';
+import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums ';
 
-function AssetsUsedHousehold({ formik }) {
+function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData } = useAuth();
+
+  // const usage = {
+  //   '@type': '',
+  //   maxAmountToBeDeposited: '',
+  //   comment: ''
+  // };
+
+  const initialState = {
+    totalBankAndSavingsBalance: {
+      creditBalance: '',
+      intIncomeYearly: '',
+      usage: {}
+    },
+    totalSavingsPlans: {
+      currentValue: '',
+      amountMonthly: '',
+      usage: {}
+    },
+    totalPortfolioAssets: {
+      depositValue: '',
+      usage: {}
+    },
+    buildingSavingContracts: [],
+    lifeOrPensionInsurance: [],
+    totalOtherAssets: {
+      currentValue: '',
+      usage: {}
+    }
+  };
+  const formik = useFormik({
+    initialValues: applicantData.households?.['0']?.financialSituation?.assets
+      ? applicantData.households?.['0']?.financialSituation?.assets
+      : initialState,
+    onSubmit: (values) => {
+      if (submitForms) {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            financialSituation: {
+              ...household.financialSituation,
+              assets: values
+            }
+          }))
+        }));
+      }
+    }
+  });
+
+  const addToFieldArray = (key) => {
+    if (key === 'buildingContract') {
+      formik.setFieldValue(`buildingSavingContracts[0]`, {
+        savedAmount: '',
+        contributionMonthly: '',
+        usage: {}
+      });
+    }
+    if (key === 'LifeInsurance') {
+      formik.setFieldValue(`lifeOrPensionInsurance[0]`, {
+        repuchaseValue: '',
+        premiumMonthly: '',
+        usage: {}
+      });
+    }
+  };
+
+  const removeField = (key, index = undefined) => {
+    if (index) {
+      let rwv = applicantData.households?.['0']?.financialSituation?.assets?.[key];
+      rwv.splice(index, 1);
+      formik.setFieldValue(`${key}`, rwv.length > 0 ? rwv : null);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household.financialSituation,
+            assets: {
+              ...household.financialSituation.assets,
+              [key]: rwv.length > 0 ? rwv : null
+            }
+          }
+        }))
+      }));
+    } else {
+      formik.setFieldValue(`${key}`, null);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household.financialSituation,
+            assets: {
+              ...household.financialSituation.assets,
+              [key]: null
+            }
+          }
+        }))
+      }));
+    }
+  };
+
+  const savingToLocalContaxt = (key, insideKey, index, value) => {
+    if (index >= 0) {
+      let curr = applicantData.households?.['0']?.financialSituation?.assets?.[key];
+      curr[index] = { ...curr?.[index], [insideKey]: value };
+
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household.financialSituation,
+            assets: {
+              ...household.financialSituation.assets,
+              [key]: curr
+            }
+          }
+        }))
+      }));
+    } else {
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household.financialSituation,
+            assets: {
+              ...household.financialSituation.assets,
+              [key]: {
+                ...household.financialSituation.assets[key],
+                [insideKey]: value
+              }
+            }
+          }
+        }))
+      }));
+    }
+  };
+
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    console.log('SUBMITed');
+    formik.submitForm();
+  };
+
   return (
-    <>
+    <form>
       <Stack direction="row" alignItems="center" gap={5}>
-        <Box>Assets to be used Household 1: Mustermann</Box>
-        <Box marginLeft="auto">Assigned assets: 0 €</Box>
-        <Box>Assets used: 0 €</Box>
+        <Box>
+          <Translations text="PLAN_OBJECT_DATA.ASSETS_TO_BE_USED" /> :{' '}
+          {
+            applicantData.households?.['']?.applicants?.firstApplicant?.personData?.person
+              ?.firstName
+          }
+        </Box>
+        <Box marginLeft="auto">
+          <Translations text="PLAN_OBJECT_DATA.ASSIGNED_ASSETS" />: 0 €
+        </Box>
+        <Box>
+          {' '}
+          <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />: 0 €
+        </Box>
       </Stack>
       <Box className="bg_main applicant_form" mt={1}>
-        <Stack
-          direction="row"
-          alignItems="center"
-          gap={2}
-          sx={{ cursor: 'pointer' }}
-          // onClick={() => addToFieldArray("parkingSpace")}
-        >
-          <Box>
-            <Icon icon="typcn:plus" className="plus_icon" width={12} height={12} />
-          </Box>
-          <Box>
-            <Typography as="p" color="primary.main" variant="subtitle1">
-              Building savings contract
-            </Typography>
-          </Box>
+        <Stack direction="row" alignItems="center" gap="1rem">
+          {formik.values?.buildingSavingContracts?.length === 0 && (
+            <Stack
+              direction="row"
+              alignItems="center"
+              gap={2}
+              sx={{ cursor: 'pointer' }}
+              onClick={() => addToFieldArray('buildingContract')}>
+              <Box>
+                <Icon icon="typcn:plus" className="plus_icon" width={16} height={16} />
+              </Box>
+              <Box>
+                <Typography as="p" color="primary.main" variant="label2">
+                  <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
+                </Typography>
+              </Box>
+            </Stack>
+          )}
+          {formik.values?.lifeOrPensionInsurance?.length === 0 && (
+            <Stack
+              direction="row"
+              alignItems="center"
+              gap={2}
+              sx={{ cursor: 'pointer' }}
+              onClick={() => addToFieldArray('LifeInsurance')}>
+              <Box>
+                <Icon icon="typcn:plus" className="plus_icon" width={16} height={16} />
+              </Box>
+              <Box>
+                <Typography as="p" color="primary.main" variant="label2">
+                  <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
+                </Typography>
+              </Box>
+            </Stack>
+          )}
         </Stack>
 
-        <Divider sx={{ borderColor: '#fff', margin: '12px 0' }} />
-        <Stack
-          direction="row"
-          alignItems="start"
-          //   justifyContent="space-between"
-          gap={5}>
-          <Box flexBasis={'20%'}>
-            <Typography as="p" variant="subtitle1" fontWeight={600}>
-              Life/pension insurance
-            </Typography>
-          </Box>
-          <Box flexBasis={'10%'}>
-            <label className="f15w400 label_block">Value</label>
-            <Box position="relative">
-              <input
-                type="number"
-                className="w_100 c_input border_0"
-                name="value"
-                value={formik.values.value}
-                onChange={formik.handleChange}
-              />
-              <span className="input-props">€</span>
-            </Box>
-          </Box>
-          <Box flexBasis={'30%'}>
-            <label className="f15w400 label_block">How should the assets be used?</label>
-            <Stack direction="row" gap={3} alignItems="center">
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="not at all"
-                  name="howAssetsUsed"
-                  onChange={formik.handleChange}
-                  style={{ marginRight: '5px' }}
-                />
-                <span>Not at all</span>
-              </label>
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="dissolve"
-                  name="howAssetsUsed"
-                  onChange={formik.handleChange}
-                  style={{ margiRight: '5px' }}
-                />
-                <span> Dissolve</span>
-              </label>
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="assign repayment"
-                  name="howAssetsUsed"
-                  onChange={formik.handleChange}
-                  style={{ marginRight: '5px' }}
-                />
-                <span>Assign/substitue repayment</span>
-              </label>
+        {formik.values?.lifeOrPensionInsurance?.length > 0 && (
+          <>
+            <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
+
+            {formik.values?.lifeOrPensionInsurance?.map((insurance, index) => {
+              return (
+                <Stack
+                  key={index}
+                  direction="row"
+                  alignItems="start"
+                  //   justifyContent="space-between"
+                  gap={5}>
+                  <Box flexBasis={'20%'}>
+                    <Typography as="p" variant="label1" fontWeight={600}>
+                      <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
+                    </Typography>
+                  </Box>
+                  <Box flexBasis={'10%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.VALUE" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name={`lifeOrPensionInsurance[${index}].repuchaseValue`}
+                        value={insurance?.repuchaseValue}
+                        onChange={formik.handleChange}
+                        onBlur={(e) =>
+                          savingToLocalContaxt(
+                            'lifeOrPensionInsurance',
+                            'repuchaseValue',
+                            index,
+                            e.target.value
+                          )
+                        }
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                  <Box flexBasis={'30%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.HOW_SHOULD_THE_ASSETS_USED" />
+                    </Typography>
+                    <FormControl>
+                      <RadioGroup
+                        row
+                        aria-labelledby="demo-row-radio-buttons-group-label"
+                        name={`lifeOrPensionInsurance[${index}].usage['@type']`}
+                        value={insurance?.usage?.['@type']}
+                        onChange={formik.handleChange}>
+                        <FormControlLabel
+                          value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
+                          control={<Radio />}
+                          label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
+                        />
+                        <FormControlLabel
+                          value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
+                          control={<Radio />}
+                          label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
+                        />
+                        <FormControlLabel
+                          value={LiquidableAddSecUseEnum.ABTRETEN_ALS_VERWENDUNG}
+                          control={<Radio />}
+                          label={<Translations text="PLAN_OBJECT_DATA.ASSIGNED_REPAYMENT" />}
+                        />
+                      </RadioGroup>
+                    </FormControl>
+                  </Box>
+                  <Box flexBasis={'15%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name={`lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`}
+                        value={insurance?.usage?.maxAmountToBeDeposited}
+                        onChange={formik.handleChange}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                  <Box marginLeft="auto">
+                    <IconButton onClick={() => removeField('lifeOrPensionInsurance', index)}>
+                      <Icon icon="carbon:trash-can" width={15} height={15} />
+                    </IconButton>
+                  </Box>
+                </Stack>
+              );
+            })}
+          </>
+        )}
+
+        {formik.values?.totalBankAndSavingsBalance && (
+          <>
+            <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
+
+            <Stack
+              direction="row"
+              alignItems="start"
+              //   justifyContent="space-between"
+              gap={5}>
+              <Box flexBasis={'20%'}>
+                <Typography as="p" variant="label1" fontWeight={600}>
+                  <Translations text="HOUSEHOLD.ASSETS.BANKING_AND_SAVINGS" />
+                </Typography>
+              </Box>
+              <Box flexBasis={'10%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.VALUE" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalBankAndSavingsBalance.creditBalance"
+                    value={formik.values?.totalBankAndSavingsBalance?.creditBalance}
+                    onChange={formik.handleChange}
+                    onBlur={(e) =>
+                      savingToLocalContaxt(
+                        'totalBankAndSavingsBalance',
+                        'creditBalance',
+                        undefined,
+                        e.target.value
+                      )
+                    }
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box flexBasis={'30%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
+                </Typography>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name={`totalBankAndSavingsBalance.usage['@type']`}
+                    value={formik.values?.totalBankAndSavingsBalance?.usage?.['@type']}
+                    onChange={formik.handleChange}>
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
+                    />
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </Box>
+              <Box flexBasis={'15%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalBankAndSavingsBalance.usage.maxAmountToBeDeposited"
+                    value={formik.values?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited}
+                    onChange={formik.handleChange}
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box marginLeft="auto">
+                <IconButton onClick={() => removeField('totalBankAndSavingsBalance', undefined)}>
+                  <Icon icon="carbon:trash-can" width={15} height={15} />
+                </IconButton>
+              </Box>
             </Stack>
-          </Box>
-          <Box flexBasis={'15%'}>
-            <label className="f15w400 label_block">Maximum amount to be used</label>
-            <Box position="relative">
-              <input
-                type="number"
-                className="w_100 c_input border_0"
-                name="maxAmount"
-                value={formik.values.maxAmount}
-                onChange={formik.handleChange}
-              />
-              <span className="input-props">€</span>
-            </Box>
-          </Box>
-          <Box marginLeft="auto">
-            <IconButton>
-              <Icon icon="carbon:trash-can" width={15} height={15} />
-            </IconButton>
-          </Box>
-        </Stack>
-        <Divider sx={{ borderColor: '#fff', margin: '12px 0' }} />
-        <Stack
-          direction="row"
-          alignItems="start"
-          //   justifyContent="space-between"
-          gap={5}>
-          <Box flexBasis={'20%'}>
-            <Typography as="p" variant="subtitle1" fontWeight={600}>
-              Bank and savings balances
-            </Typography>
-          </Box>
-          <Box flexBasis={'10%'}>
-            <label className="f15w400 label_block">Value</label>
-            <Box position="relative">
-              <input
-                type="number"
-                className="w_100 c_input border_0"
-                name="value"
-                value={formik.values.value}
-                onChange={formik.handleChange}
-              />
-              <span className="input-props">€</span>
-            </Box>
-          </Box>
-          <Box flexBasis={'30%'}>
-            <label className="f15w400 label_block">How should the assets be used?</label>
-            <Stack direction="row" gap={3} alignItems="center">
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="not at all"
-                  name="howAssetsUsed"
-                  onChange={formik.handleChange}
-                  style={{ marginRight: '5px' }}
-                />
-                <span>Not at all</span>
-              </label>
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="dissolve"
-                  name="howAssetsUsed"
-                  onChange={formik.handleChange}
-                  style={{ margiRight: '5px' }}
-                />
-                <span> Dissolve</span>
-              </label>
+          </>
+        )}
+
+        {formik.values?.totalPortfolioAssets && (
+          <>
+            <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
+
+            <Stack
+              direction="row"
+              alignItems="start"
+              //   justifyContent="space-between"
+              gap={5}>
+              <Box flexBasis={'20%'}>
+                <Typography as="p" variant="label1" fontWeight={600}>
+                  <Translations text="HOUSEHOLD.ASSETS.SECURITY_STOCKS" />
+                </Typography>
+              </Box>
+              <Box flexBasis={'10%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.VALUE" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalPortfolioAssets.depositValue"
+                    value={formik.values?.totalPortfolioAssets?.depositValue}
+                    onChange={formik.handleChange}
+                    onBlur={(e) =>
+                      savingToLocalContaxt(
+                        'totalPortfolioAssets',
+                        'depositValue',
+                        undefined,
+                        e.target.value
+                      )
+                    }
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box flexBasis={'30%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
+                </Typography>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name={`totalPortfolioAssets.usage['@type']`}
+                    value={formik.values?.totalPortfolioAssets?.usage?.['@type']}
+                    onChange={formik.handleChange}>
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
+                    />
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </Box>
+              <Box flexBasis={'15%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalPortfolioAssets.usage.maxAmountToBeDeposited"
+                    value={formik.values?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
+                    onChange={formik.handleChange}
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box marginLeft="auto">
+                <IconButton onClick={() => removeField('totalPortfolioAssets', undefined)}>
+                  <Icon icon="carbon:trash-can" width={15} height={15} />
+                </IconButton>
+              </Box>
             </Stack>
-          </Box>
-          <Box flexBasis={'15%'}>
-            <label className="f15w400 label_block">Maximum amount to be used</label>
-            <Box position="relative">
-              <input
-                type="number"
-                className="w_100 c_input border_0"
-                name="maxAmount"
-                value={formik.values.maxAmount}
-                onChange={formik.handleChange}
-              />
-              <span className="input-props">€</span>
-            </Box>
-          </Box>
-          <Box marginLeft="auto">
-            <IconButton>
-              <Icon icon="carbon:trash-can" width={15} height={15} />
-            </IconButton>
-          </Box>
-        </Stack>
+          </>
+        )}
+
+        {formik.values?.totalOtherAssets && (
+          <>
+            <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
+
+            <Stack
+              direction="row"
+              alignItems="start"
+              //   justifyContent="space-between"
+              gap={5}>
+              <Box flexBasis={'20%'}>
+                <Typography as="p" variant="label1" fontWeight={600}>
+                  <Translations text="HOUSEHOLD.ASSETS.OTHER_ASSETS" />
+                </Typography>
+              </Box>
+              <Box flexBasis={'10%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.VALUE" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalOtherAssets.depositValue"
+                    value={formik.values?.totalOtherAssets?.currentValue}
+                    onChange={formik.handleChange}
+                    onBlur={(e) =>
+                      savingToLocalContaxt(
+                        'totalOtherAssets',
+                        'currentValue',
+                        undefined,
+                        e.target.value
+                      )
+                    }
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box flexBasis={'30%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
+                </Typography>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name={`totalOtherAssets.usage['@type']`}
+                    value={formik.values?.totalOtherAssets?.usage?.['@type']}
+                    onChange={formik.handleChange}>
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
+                    />
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </Box>
+              <Box flexBasis={'15%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalOtherAssets.usage.maxAmountToBeDeposited"
+                    value={formik.values?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
+                    onChange={formik.handleChange}
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box marginLeft="auto">
+                <IconButton onClick={() => removeField('totalOtherAssets', undefined)}>
+                  <Icon icon="carbon:trash-can" width={15} height={15} />
+                </IconButton>
+              </Box>
+            </Stack>
+          </>
+        )}
+
+        {formik.values?.totalSavingsPlans && (
+          <>
+            <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
+
+            <Stack
+              direction="row"
+              alignItems="start"
+              //   justifyContent="space-between"
+              gap={5}>
+              <Box flexBasis={'20%'}>
+                <Typography as="p" variant="label1" fontWeight={600}>
+                  <Translations text="HOUSEHOLD.ASSETS.SAVINGS_PLANS" />
+                </Typography>
+              </Box>
+              <Box flexBasis={'10%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.VALUE" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalSavingsPlans.depositValue"
+                    value={formik.values?.totalSavingsPlans?.currentValue}
+                    onChange={formik.handleChange}
+                    onBlur={(e) =>
+                      savingToLocalContaxt(
+                        'totalSavingsPlans',
+                        'currentValue',
+                        undefined,
+                        e.target.value
+                      )
+                    }
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box flexBasis={'30%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
+                </Typography>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name={`totalSavingsPlans.usage['@type']`}
+                    value={formik.values?.totalSavingsPlans?.usage?.['@type']}
+                    onChange={formik.handleChange}>
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
+                    />
+                    <FormControlLabel
+                      value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
+                      control={<Radio />}
+                      label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </Box>
+              <Box flexBasis={'15%'}>
+                <Typography as="label" variant="label1" mb={1}>
+                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                </Typography>
+                <Box position="relative">
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="w_100 c_input border_0"
+                    name="totalSavingsPlans.usage.maxAmountToBeDeposited"
+                    value={formik.values?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
+                    onChange={formik.handleChange}
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </Box>
+              </Box>
+              <Box marginLeft="auto">
+                <IconButton onClick={() => removeField('totalSavingsPlans', undefined)}>
+                  <Icon icon="carbon:trash-can" width={15} height={15} />
+                </IconButton>
+              </Box>
+            </Stack>
+          </>
+        )}
+
+        {formik.values?.buildingSavingContracts?.length > 0 && (
+          <>
+            <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
+
+            {formik.values?.buildingSavingContracts?.map((building, index) => {
+              return (
+                <Stack
+                  key={index}
+                  direction="row"
+                  alignItems="start"
+                  //   justifyContent="space-between"
+                  gap={5}>
+                  <Box flexBasis={'20%'}>
+                    {console.log('BUILDING', building)}
+                    <Typography as="p" variant="label1" fontWeight={600}>
+                      <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
+                    </Typography>
+                  </Box>
+                  <Box flexBasis={'10%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.VALUE" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name={`buildingSavingContracts[${index}].savedAmount`}
+                        value={building?.savedAmount}
+                        onChange={formik.handleChange}
+                        onBlur={(e) =>
+                          savingToLocalContaxt(
+                            'buildingSavingContracts',
+                            'savedAmount',
+                            index,
+                            e.target.value
+                          )
+                        }
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                  <Box flexBasis={'30%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
+                    </Typography>
+                    <FormControl>
+                      <RadioGroup
+                        row
+                        aria-labelledby="demo-row-radio-buttons-group-label"
+                        defaultChecked={`${LiquidableAddSecUseEnum.KEINE_VERWENDUNG}`}
+                        name={`buildingSavingContracts[${index}].usage['@type']`}
+                        value={building?.usage?.['@type']}
+                        onChange={formik.handleChange}>
+                        <FormControlLabel
+                          value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
+                          control={<Radio />}
+                          label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
+                        />
+                        <FormControlLabel
+                          value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
+                          control={<Radio />}
+                          label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
+                        />
+                        <FormControlLabel
+                          value={LiquidableAddSecUseEnum.ABTRETEN_ALS_VERWENDUNG}
+                          control={<Radio />}
+                          label={<Translations text="PLAN_OBJECT_DATA.ASSIGNED_REPAYMENT" />}
+                        />
+                      </RadioGroup>
+                    </FormControl>
+                  </Box>
+                  <Box flexBasis={'15%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        min={0}
+                        max={formik.values.buildingSavingContracts?.[index]?.savedAmount}
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name={`buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`}
+                        value={building?.usage?.maxAmountToBeDeposited}
+                        onChange={formik.handleChange}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                  <Box marginLeft="auto">
+                    <IconButton onClick={() => removeField('buildingSavingContracts', index)}>
+                      <Icon icon="carbon:trash-can" width={15} height={15} />
+                    </IconButton>
+                  </Box>
+                </Stack>
+              );
+            })}
+          </>
+        )}
       </Box>
-    </>
+    </form>
   );
 }
 

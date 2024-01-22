@@ -229,7 +229,8 @@ function LoanApplication({ id }) {
     if (submitForms) {
       let perConf = JSON.parse(localStorage.getItem('applicationData'));
       // var changesData = diff(applicantData, perConf);
-      var changesData = diff(perConf, applicantData);
+      // var changesData = diff(perConf, applicantData);
+      var changesData = applicantData
       // var changesData1 = getChangedValues(applicantData, perConf);
     }
 

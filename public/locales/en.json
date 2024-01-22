@@ -10,7 +10,7 @@
   "REAL_ESTATE_TAB": "Real estate",
   "PLAN": "Plan",
   "PROPERTY_OBJECT_DATA": "Property object data",
-  "BANK_DETAILS":"Bank details",
+  "BANK_DETAILS": "Bank details",
   "MENU": {
     "HOME": "Home",
     "LOAN_APPLICATION": "Loan application",
@@ -42,10 +42,10 @@
     "SAVE": "Save",
     "CANCEL": "Cancel",
     "BACK": "Back",
-    "ADD_NEW":"Add new",
-    "SUBMIT":"Submit",
-    "CREATE_LOAN_APPLICATION":"Create loan application",
-    "ACTION":"Action"
+    "ADD_NEW": "Add new",
+    "SUBMIT": "Submit",
+    "CREATE_LOAN_APPLICATION": "Create loan application",
+    "ACTION": "Action"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basic information",
@@ -340,5 +340,36 @@
       "DESCRIPTION": "Description",
       "FURTHER_COMMMENTS_ON_LAND_REGISTER": "Further comments on land register"
     }
+  },
+  "PLAN_OBJECT_DATA": {
+    "FINANCIAL_NEEDS":"Financial needs",
+    "TOTAL_CAPITAL_REQUIREMENT":"Total capital requirement",
+    "EQUITY_USED_THIRD_PATY_LOANS":"Equity used, assets and third-party loans",
+    "CAPITAL_EMPLOYED":"Capital employed",
+    "UNSECURED_TITILE":"Unsecured external loans for this project",
+    "EXTERNAL_LOAN":"External loan",
+    "CAPTURE_EXTERNAL_LOAN":"Capture external loans",
+    "NO_EXTERNAL_LOAN":" No external loans",
+    "WHAT_WILL_BE_LOAN_USED_FOR":"What will the loan be used for?",
+    "UNSECURED_LOANS": {
+      "ARBEITGEBERDARLEHEN": "Employer loan",
+      "OEFFENTLICHES_DARLEHEN": "Public loan",
+      "BAUSPARDARLEHEN": "Building savings loan",
+      "RATENKREDIT": "Installment loan"
+    },
+    "LENDER": "Lender",
+    "LOAN_AMOUNT": "Amount of loan",
+    "LOAN_INSTALLMENT": "Loan installment",
+    "INTEREST_RATE_TILL": "Interest rate fixed untill",
+    "DURATION_UNTIL": "Duration untill",
+    "ASSETS_TO_BE_USED":"Assets to be used household",
+    "ASSETS USED":"Assets used",
+    "ASSIGNED_ASSETS": "Assigned assets",
+    "VALUE":"Value",
+    "HOW_SHOULD_THE_ASSETS_USED":"How should the assets be used",
+    "NOT_AT_ALL":"Not at all",
+    "DISSOLVED":"Dissolve",
+    "ASSIGNED_REPAYMENT":"Assign/substitute repayment",
+    "MAX_AMOUNT_USED":" Maximum amount to be used"
   }
 }
