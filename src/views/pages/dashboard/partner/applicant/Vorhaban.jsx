@@ -23,7 +23,7 @@ import { CsSelectSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 
 function Vorhaban({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const [loanType, setLoanType] = useState('KAUF_NEUBAU_VOM_BAUTRAEGER');
   const [accordian, setAccordian] = useState({
     financialNeed: true,
@@ -100,6 +100,9 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
         break;
     }
   };
+  useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   React.useEffect(() => {
     if (submitForms) {

@@ -1,5 +1,5 @@
-import { Button, Stack, Box, Divider, Typography, IconButton } from '@mui/material';
-import React, { useState } from 'react';
+import { Button, Stack, Box, Divider, Typography, IconButton, InputAdornment } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,6 +8,12 @@ import Translations from '@/layouts/components/Translations';
 
 function ExternalLoans({ submitForms, setSubmitForms }) {
   const [showCapture, setShowCapture] = useState(false);
+  const [loansBtnShow, setLoansBtnShow] = useState({
+    ARBEITGEBERDARLEHEN: true,
+    OEFFENTLICHES_DARLEHEN: true,
+    RATENKREDIT: true,
+    BAUSPARDARLEHEN: true
+  });
   const { applicantData, setApplicantData } = useAuth();
   const initialState = {
     unsecuredExternalLoans: []
@@ -33,6 +39,26 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
     }
   });
 
+  useEffect(() => {
+    if (applicantData?.financeRequirement?.unsecuredExternalLoans?.length > 0) {
+      setShowCapture(true);
+      applicantData?.financeRequirement?.unsecuredExternalLoans.map((item) => {
+        if (item.typ === 'ARBEITGEBERDARLEHEN') {
+          setLoansBtnShow((prevState) => ({ ...prevState, ARBEITGEBERDARLEHEN: false }));
+        }
+        if (item.typ === 'BAUSPARDARLEHEN') {
+          setLoansBtnShow((prevState) => ({ ...prevState, BAUSPARDARLEHEN: false }));
+        }
+        if (item.typ === 'OEFFENTLICHES_DARLEHEN') {
+          setLoansBtnShow((prevState) => ({ ...prevState, OEFFENTLICHES_DARLEHEN: false }));
+        }
+        if (item.typ === 'RATENKREDIT') {
+          setLoansBtnShow((prevState) => ({ ...prevState, RATENKREDIT: false }));
+        }
+      });
+    }
+  }, []);
+
   const addToFieldArray = (typ) => {
     let index = formik.values.unsecuredExternalLoans.length;
 
@@ -50,6 +76,8 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
   const removeExternalLoans = (typ, index) => {
     let rwv = formik.values.unsecuredExternalLoans.filter((item, i) => i !== index);
     formik.setFieldValue(`unsecuredExternalLoans`, rwv);
+
+    setLoansBtnShow((prevState) => ({ ...prevState, [typ]: true }));
   };
 
   const resetUnsecuredLoans = () => {
@@ -63,8 +91,6 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
       }
     }));
   };
-
-
 
   return (
     <form>
@@ -92,66 +118,89 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
         </Stack>
         {showCapture && (
           <Stack direction="row" gap={3} alignItems="center">
-            <Stack
-              direction="row"
-              alignItems="center"
-              gap={2}
-              sx={{ cursor: 'pointer' }}
-              onClick={() => addToFieldArray('ARBEITGEBERDARLEHEN')}>
-              <Box>
-                <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-              </Box>
-              <Box>
-                <Typography as="p" color="primary.main" variant="label2">
-                  <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.ARBEITGEBERDARLEHEN`} />
-                </Typography>
-              </Box>
-            </Stack>
-            <Stack
-              direction="row"
-              alignItems="center"
-              gap={2}
-              sx={{ cursor: 'pointer' }}
-              onClick={() => addToFieldArray('OEFFENTLICHES_DARLEHEN')}>
-              <Box>
-                <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-              </Box>
-              <Box>
-                <Typography as="p" color="primary.main" variant="label2">
-                  <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.OEFFENTLICHES_DARLEHEN`} />
-                </Typography>
-              </Box>
-            </Stack>
-            <Stack
-              direction="row"
-              alignItems="center"
-              gap={2}
-              sx={{ cursor: 'pointer' }}
-              onClick={() => addToFieldArray('RATENKREDIT')}>
-              <Box>
-                <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-              </Box>
-              <Box>
-                <Typography as="p" color="primary.main" variant="label2">
-                  <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.RATENKREDIT`} />
-                </Typography>
-              </Box>
-            </Stack>
-            <Stack
-              direction="row"
-              alignItems="center"
-              gap={2}
-              sx={{ cursor: 'pointer' }}
-              onClick={() => addToFieldArray('BAUSPARDARLEHEN')}>
-              <Box>
-                <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-              </Box>
-              <Box>
-                <Typography as="p" color="primary.main" variant="label2">
-                  <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.BAUSPARDARLEHEN`} />
-                </Typography>
-              </Box>
-            </Stack>
+            {loansBtnShow.ARBEITGEBERDARLEHEN && (
+              <Stack
+                direction="row"
+                alignItems="center"
+                gap={2}
+                sx={{ cursor: 'pointer' }}
+                onClick={() => {
+                  addToFieldArray('ARBEITGEBERDARLEHEN');
+                  setLoansBtnShow((prevState) => ({ ...prevState, ARBEITGEBERDARLEHEN: false }));
+                }}>
+                <Box>
+                  <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                </Box>
+                <Box>
+                  <Typography as="p" color="primary.main" variant="label2">
+                    <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.ARBEITGEBERDARLEHEN`} />
+                  </Typography>
+                </Box>
+              </Stack>
+            )}
+            {loansBtnShow.OEFFENTLICHES_DARLEHEN && (
+              <Stack
+                direction="row"
+                alignItems="center"
+                gap={2}
+                sx={{ cursor: 'pointer' }}
+                onClick={() => {
+                  addToFieldArray('OEFFENTLICHES_DARLEHEN');
+                  setLoansBtnShow((prevState) => ({ ...prevState, OEFFENTLICHES_DARLEHEN: false }));
+                }}>
+                <Box>
+                  <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                </Box>
+                <Box>
+                  <Typography as="p" color="primary.main" variant="label2">
+                    <Translations
+                      text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.OEFFENTLICHES_DARLEHEN`}
+                    />
+                  </Typography>
+                </Box>
+              </Stack>
+            )}
+            {loansBtnShow.RATENKREDIT && (
+              <Stack
+                direction="row"
+                alignItems="center"
+                gap={2}
+                sx={{ cursor: 'pointer' }}
+                onClick={() => {
+                  addToFieldArray('RATENKREDIT');
+                  setLoansBtnShow((prevState) => ({ ...prevState, RATENKREDIT: false }));
+                }}>
+                <Box>
+                  <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                </Box>
+                <Box>
+                  <Typography as="p" color="primary.main" variant="label2">
+                    <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.RATENKREDIT`} />
+                  </Typography>
+                </Box>
+              </Stack>
+            )}
+            {loansBtnShow.BAUSPARDARLEHEN && (
+              <Stack
+                direction="row"
+                alignItems="center"
+                gap={2}
+                sx={{ cursor: 'pointer' }}
+                onClick={() => {
+                  addToFieldArray('BAUSPARDARLEHEN');
+                  setLoansBtnShow((prevState) => ({ ...prevState, BAUSPARDARLEHEN: false }));
+                }}>
+                <Box>
+                  <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+                </Box>
+                <Box>
+                  <Typography as="p" color="primary.main" variant="label2">
+                    <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.BAUSPARDARLEHEN`} />
+                  </Typography>
+                </Box>
+              </Stack>
+            )}
+
             <Box marginLeft="auto">
               {showCapture && (
                 <Button
@@ -208,8 +257,10 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                       name={`unsecuredExternalLoans[${i}].amount`}
                       value={p.amount}
                       onChange={formik.handleChange}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">€</InputAdornment>
+                      }}
                     />
-                    <span className="input-props">€</span>
                   </Box>
                 </Box>
                 <Box>
@@ -224,8 +275,10 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                       name={`unsecuredExternalLoans[${i}].rateMonthly`}
                       value={p.rateMonthly}
                       onChange={formik.handleChange}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">€</InputAdornment>
+                      }}
                     />
-                    <span className="input-props">€</span>
                   </Box>
                 </Box>
                 <Box>

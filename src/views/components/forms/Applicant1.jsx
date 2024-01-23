@@ -23,7 +23,7 @@ import React, { useEffect } from 'react';
 import ShortUniqueId from 'short-unique-id';
 
 function Applicant1({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData, setApplicantData } = useAuth({ length: 10 });
+  const { applicantData, setApplicantData, setFormDirty } = useAuth({ length: 10 });
   const uid = new ShortUniqueId();
   const formik = useFormik({
     initialValues: applicantData?.households[0].applicants.firstApplicant,
@@ -33,6 +33,10 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
       if (submitForms) collectData('firstApplicant', values);
     }
   });
+
+  useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   useEffect(() => {
     if (submitForms) {
@@ -68,7 +72,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ...houshold.applicants,
             firstApplicant: {
               ...houshold.applicants.firstApplicant,
-              refId: ranDomId
+              referenceId: ranDomId
             }
           }
         }))

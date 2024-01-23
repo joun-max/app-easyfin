@@ -1,5 +1,6 @@
-import { Grid, Box, Stack } from "@mui/material";
-import React from "react";
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { Grid, Box, Stack, InputAdornment } from '@mui/material';
+import React from 'react';
 
 function FollowUpFinance({ formik }) {
   return (
@@ -8,25 +9,26 @@ function FollowUpFinance({ formik }) {
         <Grid item xs={12} sm={3}>
           <label className="f15w400 label_block">Aready paid cost</label>
           <Box position="relative">
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="text"
               className="w_100 c_input border_0"
               name="alreadyPaidCost"
+              InputProps={{
+                endAdornment: <InputAdornment position="end">€</InputAdornment>
+              }}
             />
-            <span className="input-props">€</span>
           </Box>
         </Grid>
         <Grid item xs={12} sm={2}>
-          <label className="f15w400 label_block">
-            Modernization cost recording
-          </label>
+          <label className="f15w400 label_block">Modernization cost recording</label>
           <Stack direction="row" gap={5} alignItems="center">
             <label className="f15w400 label_block">
               <input
                 type="radio"
                 value="yes"
                 name="modernizationCost"
-                style={{ marginRight: "6px" }}
+                style={{ marginRight: '6px' }}
                 onChange={formik.handleChange}
               />
               Yes
@@ -36,7 +38,7 @@ function FollowUpFinance({ formik }) {
                 type="radio"
                 value="no"
                 name="modernizationCost"
-                style={{ marginRight: "6px" }}
+                style={{ marginRight: '6px' }}
                 onChange={formik.handleChange}
               />
               NO
@@ -45,42 +47,46 @@ function FollowUpFinance({ formik }) {
         </Grid>
 
         <Grid item xs={12} sm={4}>
-          {formik.values.modernizationCost === "yes" && (
+          {formik.values.modernizationCost === 'yes' && (
             <>
               <label className="f15w400 label_block">
                 Modernization costs including personal contributions
               </label>
               <Box position="relative">
-                <input
+                <CsTextFieldSM
+                  fullWidth
                   type="text"
                   className="w_100 c_input border_0"
                   name="modernizationCosts"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
                 />
-                <span className="input-props">€</span>
               </Box>
             </>
           )}
         </Grid>
         <Grid item xs={12} sm={3}>
-          {formik.values.modernizationCost === "yes" && (
+          {formik.values.modernizationCost === 'yes' && (
             <>
               <label className="f15w400 label_block">Renovation costs</label>
               <Box position="relative">
-                <input
+                <CsTextFieldSM
+                  fullWidth
                   type="text"
                   className="w_100 c_input border_0"
                   name="renovationCosts"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
                 />
-                <span className="input-props">€</span>
               </Box>
             </>
           )}
         </Grid>
 
         <Grid item xs={12} sm={3}>
-          <label className="f15w400 label_block">
-            Capital to be raised recording
-          </label>
+          <label className="f15w400 label_block">Capital to be raised recording</label>
           <Stack direction="row" gap={5} alignItems="center">
             <label className="f15w400 label_block">
               <input
@@ -88,7 +94,7 @@ function FollowUpFinance({ formik }) {
                 value="yes"
                 name="capitalRaised"
                 onChange={formik.handleChange}
-                style={{ marginRight: "6px" }}
+                style={{ marginRight: '6px' }}
               />
               Yes
             </label>
@@ -98,35 +104,41 @@ function FollowUpFinance({ formik }) {
                 value="no"
                 name="capitalRaised"
                 onChange={formik.handleChange}
-                style={{ marginRight: "6px" }}
+                style={{ marginRight: '6px' }}
               />
               NO
             </label>
           </Stack>
         </Grid>
-        {formik.values.capitalRaised === "yes" && (
+        {formik.values.capitalRaised === 'yes' && (
           <Grid item xs={12} sm={3}>
             <label className="f15w400 label_block">Amount</label>
             <Box position="relative">
-              <input
+              <CsTextFieldSM
+                fullWidth
                 type="number"
                 className="w_100 c_input border_0"
                 name="capitalRaisedAmount"
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
         )}
         <Grid item xs={12} sm={3}>
           <label className="f15w400 label_block">Market value</label>
           <Box position="relative">
-            <input
+            <CsTextFieldSM
+              fullWidth
               type="number"
               className="w_100 c_input border_0"
               name="marketValueFinancingObject"
               onChange={formik.handleChange}
+              InputProps={{
+                endAdornment: <InputAdornment position="end">€</InputAdornment>
+              }}
             />
-            <span className="input-props">€</span>
           </Box>
         </Grid>
         <Grid item xs={12} sm={3}></Grid>

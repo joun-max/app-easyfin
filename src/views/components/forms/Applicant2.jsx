@@ -25,20 +25,21 @@ import ShortUniqueId from 'short-unique-id';
 
 function applicant2({ submitForms, setSubmitForms, collectData }) {
   // eslint
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const uid = new ShortUniqueId();
 
   const formik = useFormik({
-    initialValues:
-      applicantData?.households[0].applicants.secondApplicant
-        ? applicantData?.households[0].applicants.secondApplicant
-        : FormInitialstate.applicant,
+    initialValues: applicantData?.households[0].applicants.secondApplicant
+      ? applicantData?.households[0].applicants.secondApplicant
+      : FormInitialstate.applicant,
     onSubmit: (values) => {
       console.log('values', values);
       if (submitForms) collectData('secondApplicant', values);
     }
   });
-
+  useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
   useEffect(() => {
     if (submitForms) {
       submit();
@@ -77,7 +78,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
           ...houshold.applicants,
           secondApplicant: {
             ...houshold.applicants.secondApplicant,
-            refId: ranDomId
+            referenceId: ranDomId
           }
         }
       }))

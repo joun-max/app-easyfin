@@ -1,19 +1,37 @@
 import React from 'react';
-import { Box, Button, Checkbox, Divider, Grid, Stack, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Checkbox,
+  Divider,
+  Grid,
+  Stack,
+  Typography,
+  InputAdornment
+} from '@mui/material';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import Translations from '@/layouts/components/Translations';
 
 function CostsNewBuilding({ formik }) {
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
-        <Box>Cost</Box>
-        <Box>Cost: 0 €</Box>
+        <Box>
+          <Typography as="p">
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />
+          </Typography>
+        </Box>
+        <Box>
+          <Typography as="p">
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: 0 €
+          </Typography>
+        </Box>
       </Stack>
       <Box className="bg_main applicant_form">
         <Grid container spacing={5}>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Property purchase cost
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.PROPERTY_PURCHASE_COST" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -24,8 +42,10 @@ function CostsNewBuilding({ formik }) {
                 name="finPurpose.propertyCosts.landPurchasePrice"
                 value={formik.values?.finPurpose?.propertyCosts?.landPurchasePrice}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
@@ -43,13 +63,13 @@ function CostsNewBuilding({ formik }) {
                 }
               />{' '}
               <Typography as="span" variant="label1" sx={{ display: 'inline' }}>
-                Already paid
+                <Translations text="PLAN_OBJECT_DATA.FINANCE.ALREADY_PAID" />
               </Typography>
             </label>
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Development cost
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.DEVELOPMENT_COST" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -59,8 +79,10 @@ function CostsNewBuilding({ formik }) {
                 name="finPurpose.propertyCosts.developmentCosts"
                 value={formik.values?.finPurpose?.propertyCosts?.developmentCosts}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={{ display: { xs: 'none' } }} sm={3}>
@@ -68,7 +90,7 @@ function CostsNewBuilding({ formik }) {
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Manufacturing cost
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.MANUFACTURING_COST" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -78,13 +100,15 @@ function CostsNewBuilding({ formik }) {
                 name="finPurpose.productionCostsIncludingOwnServices"
                 value={formik.values?.finPurpose?.productionCostsIncludingOwnServices}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Number of partial payments
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.NO_OF_PARTIAL_PAYEMNT" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -99,7 +123,7 @@ function CostsNewBuilding({ formik }) {
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Real estate transfer tax
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.REACT_ESTATE_TRANFER_TAX" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -122,13 +146,15 @@ function CostsNewBuilding({ formik }) {
                 type="text"
                 className="w_100 c_input border_0"
                 name="partialPaymentsApi"
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Furniture Costs
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.FURNITURE_COST" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -143,7 +169,7 @@ function CostsNewBuilding({ formik }) {
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Outdoor facilities
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.OUTDOOR_FACILITIES" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -158,7 +184,7 @@ function CostsNewBuilding({ formik }) {
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Notary fees
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.NOTARY_FEE" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -181,13 +207,15 @@ function CostsNewBuilding({ formik }) {
                 type="text"
                 className="w_100 c_input border_0"
                 name="notaryFees"
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Other costs
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.OTHER_COSTS" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -197,13 +225,15 @@ function CostsNewBuilding({ formik }) {
                 name="finPurpose.otherCosts.otherCosts.amount"
                 value={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Additional construnction costs
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.ADDITIONAL_CONSTRUCTION_COST" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -213,13 +243,15 @@ function CostsNewBuilding({ formik }) {
                 name="finPurpose.incidentalConstructionCosts"
                 value={formik.values?.finPurpose?.incidentalConstructionCosts}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Brokerage cost
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.BROKERAGE_FEE" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -229,8 +261,10 @@ function CostsNewBuilding({ formik }) {
                 name="finPurpose.incidentalCosts.brokerageFee.worth"
                 value={formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">%</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
@@ -243,8 +277,10 @@ function CostsNewBuilding({ formik }) {
                 type="text"
                 className="w_100 c_input border_0"
                 name="brokerageCostApi"
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
           <Grid item xs={12}>
@@ -252,7 +288,7 @@ function CostsNewBuilding({ formik }) {
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              total cost
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.TOTAL_COSTS" />
             </Typography>
 
             <Typography as="p" variant="sutitle1">
@@ -261,7 +297,7 @@ function CostsNewBuilding({ formik }) {
           </Grid>
           <Grid item xs={12} sm={3}>
             <Typography as="label" variant="label1" mb={1}>
-              Of these, costs already paid
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.OF_THESE_COSTS_PAID" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -269,15 +305,17 @@ function CostsNewBuilding({ formik }) {
                 type="text"
                 className="w_100 c_input border_0"
                 name="paidOfTotal"
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Grid>
-          <Grid item xs={12} sm={6} alignSelf="center" textAlign="right">
+          {/* <Grid item xs={12} sm={6} alignSelf="center" textAlign="right">
             <Button variant="text" size="small">
               Get an installment loan
             </Button>
-          </Grid>
+          </Grid> */}
         </Grid>
       </Box>
     </>

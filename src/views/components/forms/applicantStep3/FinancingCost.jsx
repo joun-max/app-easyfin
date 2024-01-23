@@ -1,6 +1,7 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
-import { Stack, Box, Typography } from '@mui/material';
+import Translations from '@/layouts/components/Translations';
+import { Stack, Box, Typography, InputAdornment } from '@mui/material';
 import React from 'react';
 
 function FinancingCost({ formik }) {
@@ -8,14 +9,22 @@ function FinancingCost({ formik }) {
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
-        <Box>Financing cost</Box>
-        <Box>Consulting fee: 0 €</Box>
+        <Box>
+          <Typography as="p">
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />
+          </Typography>
+        </Box>
+        <Box>
+          <Typography as="p">
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />: 0 €
+          </Typography>
+        </Box>
       </Stack>
       <Box className="bg_main applicant_form">
         <Stack direction="row" alignItems="center" gap={4}>
           <Box>
             <Typography as="label" variant="label1" mb={1}>
-              Consulting fee
+              <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM
@@ -25,8 +34,10 @@ function FinancingCost({ formik }) {
                 name="consultingFee"
                 value={formik.values.agentFee}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
-              <span className="input-props">€</span>
             </Box>
           </Box>
         </Stack>

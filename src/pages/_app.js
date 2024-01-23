@@ -1,4 +1,3 @@
-import Layout from '@/views/layouts/Layout';
 import 'react-rangeslider/lib/index.css';
 import '@/styles/globals.css';
 import '@/styles/app.scss';

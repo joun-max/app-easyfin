@@ -194,7 +194,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       </Stack>
       <Box className="bg_main applicant_form" mt={1}>
         <Stack direction="row" alignItems="center" gap="1rem">
-          {formik.values?.buildingSavingContracts?.length === 0 && (
+          {!formik.values?.buildingSavingContracts && (
             <Stack
               direction="row"
               alignItems="center"
@@ -211,7 +211,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
               </Box>
             </Stack>
           )}
-          {formik.values?.lifeOrPensionInsurance?.length === 0 && (
+          {!formik.values?.lifeOrPensionInsurance && (
             <Stack
               direction="row"
               alignItems="center"

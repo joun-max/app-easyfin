@@ -29,15 +29,18 @@ import { ToastContainer, toast } from 'react-toastify';
 import diff from '@/utils/diff';
 
 import Translations from '@/layouts/components/Translations';
+import BankDetails from '@/views/components/forms/BankDetails';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
     household: true,
     banking: true
   });
+  const [saving, setSaving] = useState(false);
   const [submitForms, setSubmitForms] = useState(false);
+  const [goToTab, setGoToTab] = useState(undefined);
 
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, formDirty, setFormDirty } = useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
   const [childNumber, setChildNumber] = useState({});
@@ -118,11 +121,20 @@ function LoanApplication({ id }) {
   };
 
   const handleTabChange = (event, newValue) => {
-    setTabValue(newValue);
+    if (formDirty) {
+      handleSave(newValue);
+    } else {
+      setTabValue(newValue);
+    }
+    // setTabValue(newValue);
   };
 
-  const handleSave = () => {
+  const handleSave = (tab) => {
+    setSaving(true);
     setSubmitForms(true);
+    if (tab !== undefined) {
+      setGoToTab(tab);
+    }
     // if (tabValue !== 2) {
     //   setTabValue((prev) => prev + 1);
     // }
@@ -168,7 +180,6 @@ function LoanApplication({ id }) {
     }
 
     if (isChild) {
-    
       let isValide = Object.values(childNumber).map((child, index) => {
         if (!child.name) {
           setChildNumber((prevState) => ({
@@ -230,29 +241,35 @@ function LoanApplication({ id }) {
       let perConf = JSON.parse(localStorage.getItem('applicationData'));
       // var changesData = diff(applicantData, perConf);
       // var changesData = diff(perConf, applicantData);
-      var changesData = applicantData
+      var changesData = applicantData;
       // var changesData1 = getChangedValues(applicantData, perConf);
     }
 
     console.log('changesData', applicantData, changesData);
     if (submitForms && Object.keys(changesData).length > 0) {
-      setLoading(true);
+      setSaving(true);
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
           if (res.success) {
             localStorage.setItem('applicationData', JSON.stringify(res.data.application));
-            setLoading(false);
+            setSaving(false);
             setSubmitForms(false);
+            if (goToTab !== undefined) {
+              setTabValue(goToTab);
+            }
+            setFormDirty(false);
           } else {
             // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
-            setLoading(false);
+            setSaving(false);
             setSubmitForms(false);
+            toast.error('Failed to save the changed data. Please try again');
           }
         })
         .catch(() => {
-          setLoading(false);
+          setSaving(false);
           setSubmitForms(false);
+          toast.error('Failed to save the changed data. Please try again');
         });
       // setLoading(false);
       setSubmitForms(false);
@@ -260,9 +277,7 @@ function LoanApplication({ id }) {
   }, [applicantData]);
 
   const cancel = () => {
-    if (tabValue !== 0) {
-      setTabValue((prev) => prev - 1);
-    }
+    window.location.reload();
   };
 
   return (
@@ -303,107 +318,121 @@ function LoanApplication({ id }) {
           <>
             <CustomTabPanel value={tabValue} index={0}>
               <Box>
-                <Stack
-                  direction="row"
-                  className="acc-head"
-                  mb={3}
-                  borderRadius={0.5}
-                  alignItems="center"
-                  color="#fff"
-                  p={2}
-                  sx={{
-                    backgroundColor: 'primary.main',
-                    cursor: 'pointer'
-                  }}>
-                  <Icon icon="tabler:chevron-down" width={22} />
-                  <Typography as="h4" color="inherit">
-                    Household
-                  </Typography>
-                </Stack>
-              </Box>
-              <Grid container columnSpacing={2} rowSpacing={2}>
-                <Grid item xs={12} sm={6}>
-                  <Applicant1
-                    submitForms={submitForms}
-                    setSubmitForms={setSubmitForms}
-                    collectData={collectData}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <Applicant2
-                    submitForms={submitForms}
-                    setSubmitForms={setSubmitForms}
-                    collectData={collectData}
-                  />
-                </Grid>
-                <Grid item xs={12}>
-                  <ChildrenBlock
-                    child={childNumber}
-                    addChildren={addChildren}
-                    setChildValue={setChildValue}
-                    removeChild={removeChild}
-                    submitForms={submitForms}
-                    setSubmitForms={setSubmitForms}
-                    collectData={collectData}
-                    isChild={isChild}
-                    setIsChild={clearChild}
-                    addIsChild={addIsChild}
-                  />
-                </Grid>
-                <Grid item xs={12}>
-                  <Box mt={2}>
-                    <Typography as="h4" fontSize={'15px'}>
-                      <span style={{ fontWeight: 600 }}>
-                        <Translations text="HOUSEHOLD.EXPERIENCE" />:
-                      </span>
-                      <Typography as="span">
-                        <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
-                      </Typography>
-                    </Typography>
-                  </Box>
-                  <Box className="bg_main">
-                    <FormControl>
-                      <RadioGroup
-                        row
-                        aria-labelledby="demo-row-radio-buttons-group-label"
-                        value={applicantData?.households?.['0']?.expRealEstateFin}
-                        onChange={changeExpReactEstate}>
-                        <FormControlLabel
-                          value={true}
-                          control={<Radio />}
-                          label={<Translations text="COMMON.YES" />}
-                        />
-                        <FormControlLabel
-                          value={false}
-                          control={<Radio />}
-                          label={<Translations text="COMMON.NO" />}
-                        />
-                      </RadioGroup>
-                    </FormControl>
-                  </Box>
-                </Grid>
-                <Grid item xs={12}>
-                  <Box mt={2}>
-                    <Typography as="h4" fontSize={'15px'}>
-                      <span style={{ fontWeight: 600 }}>
-                        <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
-                      </span>
-                    </Typography>
-                    <Box>
-                      <FinancialGroups />
-                    </Box>
-                  </Box>
-                </Grid>
-                <Grid item xs={12}>
-                  <Box mt={2}>
-                    <PropertyBlock
-                      submitForms={submitForms}
-                      setSubmitForms={setSubmitForms}
-                      collectData={collectData}
+                <Box>
+                  <Stack
+                    direction="row"
+                    className="acc-head"
+                    mb={3}
+                    borderRadius={0.5}
+                    alignItems="center"
+                    color="#fff"
+                    p={2}
+                    sx={{
+                      backgroundColor: 'primary.main',
+                      cursor: 'pointer'
+                    }}
+                    onClick={() =>
+                      setAccordian((prevState) => ({
+                        ...prevState,
+                        household: !prevState.household
+                      }))
+                    }>
+                    <Icon
+                      icon="tabler:chevron-down"
+                      width={22}
+                      style={!accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }}
                     />
-                  </Box>
-                </Grid>
-              </Grid>
+                    <Typography as="h4" color="inherit">
+                      Household
+                    </Typography>
+                  </Stack>
+                </Box>
+                <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
+                  <Grid container columnSpacing={2} rowSpacing={2}>
+                    <Grid item xs={12} sm={6}>
+                      <Applicant1
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Applicant2
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
+                    </Grid>
+                    <Grid item xs={12}>
+                      <ChildrenBlock
+                        child={childNumber}
+                        addChildren={addChildren}
+                        setChildValue={setChildValue}
+                        removeChild={removeChild}
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                        isChild={isChild}
+                        setIsChild={clearChild}
+                        addIsChild={addIsChild}
+                      />
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Box mt={2}>
+                        <Typography as="h4" fontSize={'15px'}>
+                          <span style={{ fontWeight: 600 }}>
+                            <Translations text="HOUSEHOLD.EXPERIENCE" />:
+                          </span>
+                          <Typography as="span">
+                            <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
+                          </Typography>
+                        </Typography>
+                      </Box>
+                      <Box className="bg_main">
+                        <FormControl>
+                          <RadioGroup
+                            row
+                            aria-labelledby="demo-row-radio-buttons-group-label"
+                            value={applicantData?.households?.['0']?.expRealEstateFin}
+                            onChange={changeExpReactEstate}>
+                            <FormControlLabel
+                              value={true}
+                              control={<Radio />}
+                              label={<Translations text="COMMON.YES" />}
+                            />
+                            <FormControlLabel
+                              value={false}
+                              control={<Radio />}
+                              label={<Translations text="COMMON.NO" />}
+                            />
+                          </RadioGroup>
+                        </FormControl>
+                      </Box>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Box mt={2}>
+                        <Typography as="h4" fontSize={'15px'}>
+                          <span style={{ fontWeight: 600 }}>
+                            <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
+                          </span>
+                        </Typography>
+                        <Box>
+                          <FinancialGroups />
+                        </Box>
+                      </Box>
+                    </Grid>
+                    <Grid item xs={12}>
+                      <Box mt={2}>
+                        <PropertyBlock
+                          submitForms={submitForms}
+                          setSubmitForms={setSubmitForms}
+                          collectData={collectData}
+                        />
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </Box>
+              </Box>
               <Box>
                 <Stack
                   direction="row"
@@ -416,18 +445,25 @@ function LoanApplication({ id }) {
                   sx={{
                     backgroundColor: 'primary.main',
                     cursor: 'pointer'
-                  }}>
-                  <Icon icon="tabler:chevron-down" width={22} />
+                  }}
+                  onClick={() =>
+                    setAccordian((prevState) => ({
+                      ...prevState,
+                      banking: !prevState.banking
+                    }))
+                  }>
+                  <Icon
+                    icon="tabler:chevron-down"
+                    width={22}
+                    style={!accordian.banking ? { rotate: '360deg' } : { rotate: '180deg' }}
+                  />
                   <Typography as="h4" color="inherit">
                     <Translations text="BANK_DETAILS" />
                   </Typography>
                 </Stack>
-                <Grid container spacing={4}>
-                  <Grid item xs={12} sm={4}></Grid>
-                  <Grid item xs={12} sm={4}></Grid>
-                  <Grid item xs={12} sm={4}></Grid>
-                  <Grid item xs={12} sm={4}></Grid>
-                </Grid>
+                <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
+                  <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                </Box>
               </Box>
             </CustomTabPanel>
             <CustomTabPanel value={tabValue} index={1}>
@@ -469,7 +505,7 @@ function LoanApplication({ id }) {
                 </Box>
               </Box>
             </CustomTabPanel>
-            <FixedFooter cancel={cancel} save={handleSave} />
+            <FixedFooter cancel={cancel} save={handleSave} saving={saving} />
           </>
         ) : (
           <Stack

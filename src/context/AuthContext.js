@@ -15,11 +15,12 @@ import LocalServices from '@/services/LocalServices';
 
 // ** Defaults
 const defaultProvider = {
+  serverApplicantData: {},
+  setServerApllicantData: () => null,
   setPartnerOnboarding: () => null,
   applicantData: {},
-  // application:{
-  //   houseHolds
-  // },
+  formDirty: false,
+  setFormDirty: () => null,
   setApplicantData: () => null,
   user: null,
   loading: true,
@@ -33,7 +34,10 @@ const AuthContext = createContext(defaultProvider);
 
 const AuthProvider = ({ children }) => {
   // ** States
-
+  const [serverApplicantData, setServerApllicantData] = useState(
+    defaultProvider.serverApplicantData
+  );
+  const [formDirty, setFormDirty] = useState(defaultProvider.formDirty);
   const [applicantData, setApplicantData] = useState(defaultProvider.applicantData);
   const [user, setUser] = useState(defaultProvider.user);
   const [loading, setLoading] = useState(defaultProvider.loading);
@@ -149,6 +153,10 @@ const AuthProvider = ({ children }) => {
   };
 
   const values = {
+    serverApplicantData,
+    setServerApllicantData,
+    formDirty,
+    setFormDirty,
     applicantData,
     setApplicantData,
     user,

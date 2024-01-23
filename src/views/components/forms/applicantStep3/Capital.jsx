@@ -1,13 +1,22 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
-import { Stack, Box, Typography } from '@mui/material';
+import Translations from '@/layouts/components/Translations';
+import { Stack, Box, Typography, InputAdornment } from '@mui/material';
 import React from 'react';
 
 function Capital({ formik }) {
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
-        <Box>Capital to be raised</Box>
-        <Box>Capital to be raised: 0 €</Box>
+        <Box>
+          <Typography as="p">
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.CAPITAL_TO_BE_RAISED" />
+          </Typography>
+        </Box>
+        <Box>
+          <Typography as="p">
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.CAPITAL_TO_BE_RAISED" />: 0 €
+          </Typography>
+        </Box>
       </Stack>
       <Box className="bg_main applicant_form">
         <Stack direction="row" alignItems="center" gap={4}>
@@ -21,7 +30,7 @@ function Capital({ formik }) {
                   onChange={formik.handleChange}
                   style={{ marginRight: '5px' }}
                 />{' '}
-                Yes
+                <Translations text="COMMON.YES" />
               </label>
               <label className="f15w400 label_block">
                 <input
@@ -31,7 +40,7 @@ function Capital({ formik }) {
                   onChange={formik.handleChange}
                   style={{ marginRight: '5px' }}
                 />{' '}
-                No
+                <Translations text="COMMON.NO" />
               </label>
             </Stack>
           </Box>
@@ -39,7 +48,7 @@ function Capital({ formik }) {
             {formik.values.CapitalToBeRaised === 'yes' && (
               <>
                 <Typography as="label" variant="label1" mb={1}>
-                  Amount
+                  <Translations text="PLAN_OBJECT_DATA.FINANCE.AMOUNT" />
                 </Typography>
                 <Box position="relative">
                   <CsTextFieldSM
@@ -49,8 +58,10 @@ function Capital({ formik }) {
                     name="finPurpose.capitalTobeRaised.amount"
                     value={formik.values?.finPurpose?.capitalTobeRaised?.amount}
                     onChange={formik.handleChange}
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
                   />
-                  <span className="input-props">€</span>
                 </Box>
               </>
             )}
