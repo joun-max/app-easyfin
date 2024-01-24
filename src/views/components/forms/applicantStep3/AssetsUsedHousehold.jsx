@@ -17,6 +17,7 @@ import { useFormik } from 'formik';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums ';
+import * as yup from 'yup';
 
 function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -170,8 +171,9 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   }, [submitForms]);
 
   const submit = () => {
-    console.log('SUBMITed');
-    formik.submitForm();
+    if (Object.keys(formik.errors).length === 0) {
+      formik.submitForm();
+    }
   };
 
   return (
@@ -313,7 +315,30 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         className="w_100 c_input border_0"
                         name={`lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`}
                         value={insurance?.usage?.maxAmountToBeDeposited}
-                        onChange={formik.handleChange}
+                        onChange={(e) => {
+                          formik.handleChange(e);
+                        }}
+                        onBlur={(e) => {
+                          if (e.target.value < insurance?.repuchaseValue) {
+                            formik.setFieldError(
+                              `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
+                              undefined
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
+                              'Cannot enter more than Amount value'
+                            );
+                          }
+                        }}
+                        error={Boolean(
+                          formik.errors.lifeOrPensionInsurance?.[index]?.usage
+                            ?.maxAmountToBeDeposited
+                        )}
+                        helperText={
+                          formik.errors.lifeOrPensionInsurance?.[index]?.usage
+                            ?.maxAmountToBeDeposited
+                        }
                         InputProps={{
                           endAdornment: <InputAdornment position="end">€</InputAdornment>
                         }}
@@ -407,6 +432,27 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     name="totalBankAndSavingsBalance.usage.maxAmountToBeDeposited"
                     value={formik.values?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited}
                     onChange={formik.handleChange}
+                    onBlur={(e) => {
+                      if (
+                        e.target.value < formik.values?.totalBankAndSavingsBalance?.creditBalance
+                      ) {
+                        formik.setFieldError(
+                          `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
+                          undefined
+                        );
+                      } else {
+                        formik.setFieldError(
+                          `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
+                          'Cannot enter more than Amount value'
+                        );
+                      }
+                    }}
+                    error={Boolean(
+                      formik.errors?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited
+                    )}
+                    helperText={
+                      formik.errors?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited
+                    }
                     InputProps={{
                       endAdornment: <InputAdornment position="end">€</InputAdornment>
                     }}
@@ -498,6 +544,23 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     name="totalPortfolioAssets.usage.maxAmountToBeDeposited"
                     value={formik.values?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
                     onChange={formik.handleChange}
+                    onBlur={(e) => {
+                      if (e.target.value < formik.values?.totalPortfolioAssets?.depositValue) {
+                        formik.setFieldError(
+                          `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
+                          undefined
+                        );
+                      } else {
+                        formik.setFieldError(
+                          `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
+                          'Cannot enter more than Amount value'
+                        );
+                      }
+                    }}
+                    error={Boolean(
+                      formik.errors?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited
+                    )}
+                    helperText={formik.errors?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
                     InputProps={{
                       endAdornment: <InputAdornment position="end">€</InputAdornment>
                     }}
@@ -589,6 +652,21 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     name="totalOtherAssets.usage.maxAmountToBeDeposited"
                     value={formik.values?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
                     onChange={formik.handleChange}
+                    onBlur={(e) => {
+                      if (e.target.value < formik.values?.totalOtherAssets?.currentValue) {
+                        formik.setFieldError(
+                          `totalOtherAssets.usage.maxAmountToBeDeposited`,
+                          undefined
+                        );
+                      } else {
+                        formik.setFieldError(
+                          `totalOtherAssets.usage.maxAmountToBeDeposited`,
+                          'Cannot enter more than Amount value'
+                        );
+                      }
+                    }}
+                    error={Boolean(formik.errors?.totalOtherAssets?.usage?.maxAmountToBeDeposited)}
+                    helperText={formik.errors?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
                     InputProps={{
                       endAdornment: <InputAdornment position="end">€</InputAdornment>
                     }}
@@ -680,6 +758,21 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     name="totalSavingsPlans.usage.maxAmountToBeDeposited"
                     value={formik.values?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
                     onChange={formik.handleChange}
+                    onBlur={(e) => {
+                      if (e.target.value < formik.values?.totalSavingsPlans?.currentValue) {
+                        formik.setFieldError(
+                          `totalSavingsPlans.usage.maxAmountToBeDeposited`,
+                          undefined
+                        );
+                      } else {
+                        formik.setFieldError(
+                          `totalSavingsPlans.usage.maxAmountToBeDeposited`,
+                          'Cannot enter more than Amount value'
+                        );
+                      }
+                    }}
+                    error={Boolean(formik.errors?.totalSavingsPlans?.usage?.maxAmountToBeDeposited)}
+                    helperText={formik.errors?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
                     InputProps={{
                       endAdornment: <InputAdornment position="end">€</InputAdornment>
                     }}
@@ -708,7 +801,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   //   justifyContent="space-between"
                   gap={5}>
                   <Box flexBasis={'20%'}>
-                    {console.log('BUILDING', building)}
+                    {console.log('BUILDING', formik.errors)}
                     <Typography as="p" variant="label1" fontWeight={600}>
                       <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
                     </Typography>
@@ -783,6 +876,27 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         name={`buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`}
                         value={building?.usage?.maxAmountToBeDeposited}
                         onChange={formik.handleChange}
+                        onBlur={(e) => {
+                          if (e.target.value < building?.savedAmount) {
+                            formik.setFieldError(
+                              `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                              undefined
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                              'Cannot enter more than Amount value'
+                            );
+                          }
+                        }}
+                        error={Boolean(
+                          formik.errors.buildingSavingContracts?.[index]?.usage
+                            ?.maxAmountToBeDeposited
+                        )}
+                        helperText={
+                          formik.errors.buildingSavingContracts?.[index]?.usage
+                            ?.maxAmountToBeDeposited
+                        }
                         InputProps={{
                           endAdornment: <InputAdornment position="end">€</InputAdornment>
                         }}

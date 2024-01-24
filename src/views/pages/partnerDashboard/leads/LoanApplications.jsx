@@ -208,8 +208,8 @@ const LoanApplications = ({ customers }) => {
     },
     {
       field: 'createdAt',
-      headerName: <Translations text="COMMON.ADDRESS.CREATED_AT" />,
-      width: 100,
+      headerName: <Translations text="COMMON.CREATED_AT" />,
+      width: 150,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {

@@ -29,9 +29,11 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   const uid = new ShortUniqueId();
 
   const formik = useFormik({
-    initialValues: applicantData?.households[0].applicants.secondApplicant
-      ? applicantData?.households[0].applicants.secondApplicant
-      : FormInitialstate.applicant,
+    initialValues:
+      Object.keys(applicantData?.households[0].applicants.secondApplicant).length > 0
+        ? applicantData?.households[0].applicants.secondApplicant
+        : FormInitialstate.applicant,
+    enableReinitialize: true,
     onSubmit: (values) => {
       console.log('values', values);
       if (submitForms) collectData('secondApplicant', values);
@@ -54,7 +56,8 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   };
 
   const resetSecondApplicant = () => {
-    formik.resetForm();
+    console.log('CLICKED');
+    formik.resetForm(FormInitialstate.applicant);
     setApplicantData((prevState) => ({
       ...prevState,
       households: prevState.households.map((houshold) => ({
@@ -87,6 +90,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
 
   return (
     <>
+      {console.log('second applican', formik.values)}
       <Stack direction="row" justifyContent="space-between" mb={2}>
         <Typography as="p" fontWeight={600}>
           <Translations text="APPLICANT" /> 2

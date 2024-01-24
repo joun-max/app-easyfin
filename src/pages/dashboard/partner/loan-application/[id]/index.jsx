@@ -122,22 +122,18 @@ function LoanApplication({ id }) {
 
   const handleTabChange = (event, newValue) => {
     if (formDirty) {
-      handleSave(newValue);
+      handleSave();
+      setGoToTab(newValue);
     } else {
       setTabValue(newValue);
+      setGoToTab(newValue);
     }
     // setTabValue(newValue);
   };
 
-  const handleSave = (tab) => {
+  const handleSave = () => {
     setSaving(true);
     setSubmitForms(true);
-    if (tab !== undefined) {
-      setGoToTab(tab);
-    }
-    // if (tabValue !== 2) {
-    //   setTabValue((prev) => prev + 1);
-    // }
   };
 
   const collectData = (type, values) => {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Box, Divider, Grid, Stack, Typography, InputAdornment } from '@mui/material';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
@@ -62,12 +62,29 @@ function CostsPurchase({ formik }) {
             <Box position="relative">
               <CsTextFieldSM
                 fullWidth
-                type="text"
+                type="number"
                 className="w_100 c_input border_0"
-                name="finPurpose.incidentalCosts.realEstateTransferTax.worth"
-                value={formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth}
-                onChange={formik.handleChange}
+                name="realEstateTransferTax_worthPercentage"
+                value={
+                  formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit ===
+                  'PROZENT'
+                    ? formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+                    : ''
+                }
+                onChange={(e) => {
+                  formik.setFieldValue('realEstateTransferTax_worthEuro', undefined);
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.realEstateTransferTax.worth',
+                    e.target.value
+                  );
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.realEstateTransferTax.unit',
+                    'PROZENT'
+                  );
+                }}
                 InputProps={{
+                  min: 0,
+                  max: 100,
                   endAdornment: <InputAdornment position="end">%</InputAdornment>
                 }}
               />
@@ -80,9 +97,25 @@ function CostsPurchase({ formik }) {
             <Box position="relative">
               <CsTextFieldSM
                 fullWidth
-                type="text"
+                type="number"
                 className="w_100 c_input border_0"
-                name="realEstateTax.unit"
+                name="realEstateTransferTax_worthEuro"
+                value={
+                  formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
+                    ? formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+                    : ''
+                }
+                onChange={(e) => {
+                  formik.setFieldValue('realEstateTransferTax_worthPercentage', undefined);
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.realEstateTransferTax.worth',
+                    e.target.value
+                  );
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.realEstateTransferTax.unit',
+                    'EURO'
+                  );
+                }}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -116,12 +149,25 @@ function CostsPurchase({ formik }) {
             <Box position="relative">
               <CsTextFieldSM
                 fullWidth
-                type="text"
+                type="number"
                 className="w_100 c_input border_0"
-                name="finPurpose.incidentalCosts.notaryFee.worth"
-                value={formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth}
-                onChange={formik.handleChange}
+                name="notaryFee_percentage"
+                value={
+                  formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'PROZENT'
+                    ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
+                    : ''
+                }
+                onChange={(e) => {
+                  formik.setFieldValue('notaryFee_euro', undefined);
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.notaryFee.worth',
+                    e.target.value
+                  );
+                  formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
+                }}
                 InputProps={{
+                  min: '0',
+                  max: '100',
                   endAdornment: <InputAdornment position="end">%</InputAdornment>
                 }}
               />
@@ -134,9 +180,22 @@ function CostsPurchase({ formik }) {
             <Box position="relative">
               <CsTextFieldSM
                 fullWidth
-                type="text"
+                type="number"
                 className="w_100 c_input border_0"
-                name="notaryFee.unit"
+                name="notaryFee_euro"
+                value={
+                  formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
+                    ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
+                    : ''
+                }
+                onChange={(e) => {
+                  formik.setFieldValue('notaryFee_percentage', undefined);
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.notaryFee.worth',
+                    e.target.value
+                  );
+                  formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'EURO');
+                }}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -175,9 +234,20 @@ function CostsPurchase({ formik }) {
                 fullWidth
                 type="number"
                 className="w_100 c_input border_0"
-                name="finPurpose.incidentalCosts.brokerageFee.worth"
-                value={formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth}
-                onChange={formik.handleChange}
+                name="brokerageFee_percentage"
+                value={
+                  formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'PROZENT'
+                    ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
+                    : ''
+                }
+                onChange={(e) => {
+                  formik.setFieldValue('brokerageFee_EURO', undefined);
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.brokerageFee.worth',
+                    e.target.value
+                  );
+                  formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'PROZENT');
+                }}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">%</InputAdornment>
                 }}
@@ -193,7 +263,20 @@ function CostsPurchase({ formik }) {
                 fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="brokerageFee.unit"
+                name="brokerageFee_EURO"
+                value={
+                  formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
+                    ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
+                    : ''
+                }
+                onChange={(e) => {
+                  formik.setFieldValue('brokerageFee_percentage', undefined);
+                  formik.setFieldValue(
+                    'finPurpose.incidentalCosts.brokerageFee.worth',
+                    e.target.value
+                  );
+                  formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'EURO');
+                }}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
