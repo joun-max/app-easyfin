@@ -238,7 +238,7 @@ const LoanApplications = ({ customers }) => {
               id={`b-${row.id}`}
               anchorEl={anchorEl[row.id]}
               open={Boolean(anchorEl[row.id])}
-              onClose={(e) => handleActionClose(row.id, e)}
+              // onClose={(e) => handleActionClose(row.id, e)}
               MenuListProps={{
                 'aria-labelledby': 'basic-button'
               }}>
