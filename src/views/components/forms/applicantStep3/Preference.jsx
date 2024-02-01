@@ -1,728 +1,910 @@
-import { Box, Grid, Stack, Typography } from '@mui/material';
+import { CsTextAreaSM, CsTextFieldXS } from '@/@core/components/styledComponents';
+import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
+import {
+  CommitmentInterestFreeTimeReferenceEnum,
+  ComponentsofFinPrefEnum,
+  FixedInterestRateReferenceEnum,
+  InstallmentReferenceEnum,
+  RepaymentRateChangeReferenceEnum,
+  SpecialRepaymentPreferenceEnum,
+  TermReferenceEnum,
+  TimeframeReferenceEnum
+} from '@/utils/LoanAppEnums ';
+import { Typography, Grid, Stack, Radio, RadioGroup, InputAdornment } from '@mui/material';
+import { useFormik } from 'formik';
 import React from 'react';
 
-function Preference() {
-    return (
-        <Box>
-            <Typography as='p' variant='body1'>
-                Financing details
-            </Typography>
-            <Grid container spacing={5}>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Fixed interest rates
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        Interest rates are variable. Depending on the product,
-                        the interest rate can be variable or fixed over a
-                        certain period of time (fixed interest rate). The
-                        duration of the fixed interest rate should match the
-                        planned lifestyle during the financing period.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        What interest rate commitment did the customer imagine?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.fixedinterestRate.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Interest rate fixation of{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.fixedinterestRate.years'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />{' '}
-                                years
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.interestRateFixation.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Between{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.interestRateFixation.startYear'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />{' '}
-                                until{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.interestRateFixation.endYear'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.flexable.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Flexible, able to act at short notice
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.fixedinterestRate.isFixed'
-                            />{' '}
-                            <label className='f15w400'>
-                                Long interest rate security
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.fixedinterestRate.isFixed'
-                            />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.fixedinterestRate.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Duration
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        The amount of the monthly repayment influences the time
-                        until full repayment (term). The appropriate term should
-                        take into account important events in the
-                        customer&apos;s life, such as retirement.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        By when should the loan be repaid in full?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.duration.ASAP.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                As soon as possible{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.fixedinterestRate.years'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />{' '}
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.duration.inYears.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                In{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.duration.inYear.content'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />{' '}
-                                years
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.duration.untilYear.isActive'
-                            />{' '}
-                            <label className='f15w400'>Until the year</label>{' '}
-                            <input
-                                type='number'
-                                name='preferences.duration.untilYear.content'
-                                className='c_input border_light'
-                                style={{
-                                    width: '100px',
-                                    textAlign: 'right',
-                                }}
-                            />
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.duration.untilRetirementYear.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Until retirement in the year
-                            </label>{' '}
-                            <input
-                                type='number'
-                                name='preferences.duration.untilRetirementYear.content'
-                                className='c_input border_light'
-                                style={{
-                                    width: '100px',
-                                    textAlign: 'right',
-                                }}
-                            />
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.duration.noPreference.isActive'
-                            />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.duration.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Rate amount
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        A low monthly rate increases your financial flexibility.
-                        A higher rate reduces the term of the loan and the
-                        interest costs for the customer
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        What amount has the customer budgeted for financing each
-                        month?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateAmount.warnRent.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Today&apos;s rental expenses (warm rent).{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.rateAmount.warRent.content'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />{' '}
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateAmount.warnRent.content'
-                            />{' '}
-                            <label className='f15w400'>
-                                Between{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.rateAmount.rateRange.startAmount'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />{' '}
-                                until{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.rateAmount.rateRange.endAmount'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateAmount.lowestPossibleRate'
-                            />{' '}
-                            <label className='f15w400'>
-                                Lowest possible rate
-                            </label>{' '}
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateAmount.maximumAvailableIncome'
-                            />{' '}
-                            <label className='f15w400'>
-                                Maximize available income
-                            </label>{' '}
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateAmount.noPreference.isActive'
-                            />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.rateAmount.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Repayment rate change
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        The monthly financing burden can be adjusted by changing
-                        the repayment rate. This can be useful if your life
-                        situation changes or you want to consciously influence
-                        the rate.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        How frequently should the repayment be changed?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateChange.min.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                min.{' '}
-                                <input
-                                    type='number'
-                                    name='preferences.rateChange.min.amount'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                />{' '}
-                                Repayment rate changes are required
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateChange.foreseeable.iActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Not currently planned or foreseeable{' '}
-                            </label>
-                        </Box>
+function Preference({ submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData } = useAuth();
+  const initialState = {
+    financingDetailsReferences: {
+      fixedInterestRate: '',
+      term: '',
+      installmentAmount: '',
+      repaymentRateChange: '',
+      specialRepayment: '',
+      interestFreePeriod: ''
+    },
+    componentsOfFinancing: {
+      preference: '',
+      comment: ''
+    },
+    protectionAndprovision: {
+      preference: '',
+      comment: ''
+    },
+    timeframe: {},
+    currentAccount: {
+      existingCurrentAccountsWithBanks: [],
+      readyToChangeLender: ''
+    },
+    furtherReference: ''
+  };
 
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.rateAmount.noPreference.isActive'
-                            />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.rateAmount.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Special repayment
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        A special repayment makes sense if, in addition to the
-                        monthly income, there is additional capital available
-                        that can be used for repayment. This can reduce the
-                        customer&apos;s term and interest costs.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        How much capital is available for unscheduled repayment?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.specialRepayment.yearly.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                <Box as='span' position='relative'>
-                                    <input
-                                        type='number'
-                                        className='c_input border_light'
-                                        style={{
-                                            width: '100px',
-                                            textAlign: 'right',
-                                        }}
-                                        name='preferences.specialRepayment.yearly.amount'
-                                    />
-                                    <span className='input-props basis'>€</span>
-                                </Box>{' '}
-                                yearly
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.specialRepayment.yearlyPercent.iActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                <Box as='span' position='relative'>
-                                    <input
-                                        type='number'
-                                        className='c_input border_light'
-                                        style={{
-                                            width: '100px',
-                                            textAlign: 'right',
-                                        }}
-                                        name='preferences.specialRepayment.yearlyPercent.percent'
-                                    />
-                                    <span className='input-props basis'>%</span>
-                                </Box>{' '}
-                                yearly
-                            </label>
-                        </Box>
+  const formik = useFormik({
+    initialValues: applicantData?.financeRequirement?.preferences
+      ? applicantData?.financeRequirement?.preferences
+      : initialState,
+    onSubmit: (values) => {
+      console.log('values', values);
+      if (submitForms) {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          financeRequirement: {
+            ...prevState.financeRequirement,
+            preferences: values
+          }
+        }));
+      }
+    }
+  });
 
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.specialRepayment.unique.iActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                <Box as='span' position='relative'>
-                                    <input
-                                        type='number'
-                                        className='c_input border_light'
-                                        style={{
-                                            width: '100px',
-                                            textAlign: 'right',
-                                        }}
-                                        name='preferences.specialRepayment.unique.amount'
-                                    />
-                                    <span className='input-props basis'>€</span>
-                                </Box>{' '}
-                                yearly
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.specialRepayment.notPlanned.iActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Not currently planned
-                            </label>
-                        </Box>
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
 
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.specialRepayment.noPreference.isActive'
-                            />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.specialRepayment.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Commitment interest-free period
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        The bank demands a fee (commitment interest) for the
-                        unclaimed loan amount. The time without commitment
-                        interest should be based on the payment agreements for
-                        the project.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        When is the majority of the loan needed?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.interestFreePeriod.shortAterLoan.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Shortly after the loan agreement
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.interestFreePeriod.inMonths.iActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                In
-                                <input
-                                    type='number'
-                                    className='c_input border_light'
-                                    style={{
-                                        width: '100px',
-                                        textAlign: 'right',
-                                    }}
-                                    name='preferences.interestFreePeriod.inMonths.amount'
-                                />
-                                months
-                            </label>
-                        </Box>
+  const submit = () => {
+    if (Object.keys(formik.errors).length === 0) {
+      formik.submitForm();
+    }
+  };
 
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.interestFreePeriod.notYetDetermined.iActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                Not yet determined
-                            </label>
-                        </Box>
+  return (
+    <form>
+      <Typography as="p" variant="body1">
+        <Translations text="PREFERENCE.FINANCING_DETAILS" />
+      </Typography>
+      <Grid container spacing={5}>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.FIXED_INTEREST_RATES" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.FIXED_INTEREST_RATES_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.FIXED_RATE_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            value={formik.values?.financingDetailsReferences?.fixedInterestRate?.['@type']}
+            name="financingDetailsReferences.fixedInterestRate['@type']"
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label" variant="label1">
+                <Radio
+                  size="small"
+                  value={FixedInterestRateReferenceEnum.ZINSBINDUNG_IN_JAHREN}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.FIXED_RATE_QUESTION.RADIO1" />
 
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.interestFreePeriod.noPreference.isActive'
-                            />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.interestFreePeriod.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12}>
-                    <Typography as='p' variant='body1'>
-                        Overall view of financing
-                    </Typography>
-                </Grid>
-                <Grid item xs={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Components of financing
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        The financing can consist of various components and
-                        lenders with flexible payment structures.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        How specific is the customer&apos;s idea of ​​the
-                        financing structure?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.componentsFinancing.isActive'
-                            />
-                            <label className='f15w400'>
-                                The customer wants to concentrate on the
-                                project. That&apos;s why he&apos;s looking for
-                                an uncomplicated solution.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.componentsFinancing.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                The financing can include public funding such as
-                                KfW as additional products.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.componentsFinancing.isActive'
-                            />{' '}
-                            <label className='f15w400'>
-                                The financing can include other products such as
-                                subsidies or building savings products.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.componentsFinancing.isFixed'
-                            />{' '}
-                            <label className='f15w400'>
-                                The customer has specific ideas about the
-                                products to be used in the financing.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.componentsFinancing.isFixed'
-                            />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.componentsFinancing.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12}>
-                    <Typography as='p' variant='body1'>
-                        Overall view of the consultation
-                    </Typography>
-                </Grid>
-                <Grid item xs={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Timeframe
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        The time it takes to get financing approved is
-                        influenced by various factors: time for advice,
-                        selection of the offer, processing time by the bank.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        What time leeway does the customer have until the
-                        financing is approved?
-                    </Typography>
-                    <Stack ml={5} justifyContent={'center'} gap={1}>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.timeframe'
-                                value='1'
-                            />
-                            <label className='f15w400'>
-                                There is no concrete financing situation yet.
-                                The customer just wants to find out about his
-                                financing framework.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input
-                                type='radio'
-                                name='preferences.timeframe'
-                                value='2'
-                            />{' '}
-                            <label className='f15w400'>
-                                The financing can include public funding such as
-                                KfW as additional products.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input type='radio' name='preferences.timeframe' />{' '}
-                            <label className='f15w400'>
-                                The financing can include other products such as
-                                subsidies or building savings products.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input type='radio' name='preferences.timeframe' />{' '}
-                            <label className='f15w400'>
-                                The customer has specific ideas about the
-                                products to be used in the financing.
-                            </label>
-                        </Box>
-                        <Box>
-                            <input type='radio' name='preferences.timeframe' />{' '}
-                            <label className='f15w400'>no preference</label>
-                        </Box>
-                    </Stack>
-                    <Box mt={4}>
-                        <textarea
-                            name='preferences.timeframe.comment'
-                            className='w_100'
-                        ></textarea>
-                    </Box>
-                </Grid>
-                <Grid item xs={12}>
-                    Special conditions for current accounts
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Existing checking accounts
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        Some lenders offer interest rate advantages if you
-                        already have a checking account.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        Which banks have a checking account?
-                    </Typography>
-                    <input
-                        name='preferences.checkingBank'
-                        className='c_input border_light w_100'
-                        style={{height:"30px"}}
+                  <CsTextFieldXS
+                    type="number"
+                    InputProps={{
+                      min: 1990,
+                      max: 2099,
+                      step: 1
+                    }}
+                    name="financingDetailsReferences.fixedInterestRate.years"
+                    value={formik.values?.financingDetailsReferences?.fixedInterestRate?.years}
+                    onChange={formik.handleChange}
+                    className="c_input border_light"
+                  />
+                  <Translations text="PREFERENCE.YEARS" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={FixedInterestRateReferenceEnum.ZINSBINDUNGSSPANNE}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.BETWEEN" />
+
+                  <CsTextFieldXS
+                    type="number"
+                    InputProps={{
+                      min: 1990,
+                      max: 2099,
+                      step: 1
+                    }}
+                    name="financingDetailsReferences.fixedInterestRate.fromYears"
+                    value={formik.values?.financingDetailsReferences?.fixedInterestRate?.fromYears}
+                    onChange={formik.handleChange}
+                    className="c_input border_light"
+                  />
+                  <Translations text="PREFERENCE.TO" />
+
+                  <CsTextFieldXS
+                    type="number"
+                    InputProps={{
+                      min: 1990,
+                      max: 2099,
+                      step: 1
+                    }}
+                    name="financingDetailsReferences.fixedInterestRate.toYears"
+                    value={formik.values?.financingDetailsReferences?.fixedInterestRate?.toYears}
+                    onChange={formik.handleChange}
+                    className="c_input border_light"
+                  />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={FixedInterestRateReferenceEnum.FLEXIBEL_KURZFRISTIG_HANDLUNGSFAEHIG}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.FIXED_RATE_QUESTION.RADIO2" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={FixedInterestRateReferenceEnum.LANGE_ZINSSICHERHEIT}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.FIXED_RATE_QUESTION.RADIO3" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={FixedInterestRateReferenceEnum.KEINE_ZINSBINDUNG_PRAEFERENZ}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              name="financingDetailsReferences.fixedInterestRate.comment"
+              value={formik.values?.financingDetailsReferences?.fixedInterestRate?.comment}
+              onChange={formik.handleChange}
+              placeholder="comment"
+              multiline
+              rows={1.5}
+              className="w_100"
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.DURATION" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.DURATION_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.DURATION_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            value={formik.values?.financingDetailsReferences?.term?.['@type']}
+            name="financingDetailsReferences.term['@type']"
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TermReferenceEnum.MOEGLICHST_SCHNELL}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.DURATION_QUESTION.RADIO1" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio size="small" sx={{ padding: '0px' }} value={TermReferenceEnum.IN_JAHREN} />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.IN" />
+                  <CsTextFieldXS
+                    type="number"
+                    name="financingDetailsReferences.term.years"
+                    onChange={formik.handleChange}
+                    value={formik.values?.financingDetailsReferences?.term?.years}
+                    className="c_input border_light"
+                  />
+                  <Translations text="PREFERENCE.YEARS" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TermReferenceEnum.BIS_ZUM_JAHR}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.DURATION_QUESTION.RADIO2" />
+                </Typography>
+                <CsTextFieldXS
+                  type="number"
+                  name="financingDetailsReferences.term.year"
+                  value={formik.values?.financingDetailsReferences?.term?.year}
+                  className="c_input border_light"
+                />
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TermReferenceEnum.BIS_ZUR_RENTE_IM_JAHR}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.DURATION_QUESTION.RADIO3" />
+                </Typography>
+                <CsTextFieldXS
+                  type="number"
+                  name="financingDetailsReferences.term.year"
+                  onChange={formik.handleChange}
+                  value={formik.values?.financingDetailsReferences?.term?.year}
+                  className="c_input border_light"
+                  style={{
+                    width: '100px',
+                    textAlign: 'right'
+                  }}
+                />
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TermReferenceEnum.KEINE_LAUFZEIT_PRAEFERENZ}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              name="financingDetailsReferences.term.comment"
+              onChange={formik.handleChange}
+              value={formik.values?.financingDetailsReferences?.term?.comment}
+              placeholder="comment"
+              multiline
+              rows={1.5}
+              className="w_100"
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.RATE_AMOUNT" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.RATE_AMOUNT_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            value={formik.values?.financingDetailsReferences?.installmentAmount?.['@type']}
+            name="financingDetailsReferences.installmentAmount['@type']"
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={InstallmentReferenceEnum.WARMMIETE_VON_HEUTE}
+                  onChange={formik.handleChange}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.RADIO1" />
+
+                  <CsTextFieldXS
+                    type="number"
+                    name="financingDetailsReferences.installmentAmount.amount"
+                    value={formik.values?.financingDetailsReferences?.installmentAmount?.amount}
+                    onChange={formik.handleChange}
+                    className="c_input border_light"
+                  />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={InstallmentReferenceEnum.RATE_ALS_BETRAG}
+                  onChange={formik.handleChange}
+                  sx={{ padding: '0px' }}
+                  name="preferences.rateAmount.warnRent.content"
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.BETWEEN" />
+
+                  <CsTextFieldXS
+                    type="number"
+                    name="financingDetailsReferences.installmentAmount.from"
+                    value={formik.values?.financingDetailsReferences?.installmentAmountamount}
+                    onChange={formik.handleChange}
+                    className="c_input border_light"
+                  />
+                  <Translations text="PREFERENCE.TO" />
+
+                  <CsTextFieldXS
+                    type="number"
+                    name="financingDetailsReferences.installmentAmount.upto"
+                    value={formik.values?.financingDetailsReferences?.installmentAmount?.upto}
+                    className="c_input border_light"
+                  />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={InstallmentReferenceEnum.RATENSPANNE}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.RADIO2" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={InstallmentReferenceEnum.MOEGLICHST_NIEDRIGE_RATE}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.RADIO3" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={InstallmentReferenceEnum.KEINE_RATE_PRAEFERENZ}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              placeholder="comment"
+              multiline
+              rows={1.5}
+              name="financingDetailsReferences.installmentAmount.comment"
+              onChange={formik.handleChange}
+              value={formik.values?.financingDetailsReferences?.installmentAmount?.comment}
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.REPAYMENT_RATE_CHANGE" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.REPAYMENT_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.REPAYMENT_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            value={formik.values?.financingDetailsReferences?.repaymentRateChange?.['@type']}
+            name="financingDetailsReferences.repaymentRateChange['@type']"
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={RepaymentRateChangeReferenceEnum.MINDESTENS}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.REPAYMENT_QUESTION.RADIO3" />
+
+                  <CsTextFieldXS
+                    type="number"
+                    name="financingDetailsReferences.repaymentRateChange.quantity"
+                    value={formik.values?.financingDetailsReferences?.repaymentRateChange?.quantity}
+                    onChange={formik.handleChange}
+                    className="c_input border_light"
+                  />
+                  <Translations text="PREFERENCE.REPAYMENT_QUESTION.RADIO1" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={RepaymentRateChangeReferenceEnum.NICHT_EINGEPLANT_ODER_ABSEHBAR}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.REPAYMENT_QUESTION.RADIO2" />
+                </Typography>
+              </Typography>
+
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={RepaymentRateChangeReferenceEnum.KEINE_TILGUNGSSATZWECHSEL_PRAEFERENZ}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              name="financingDetailsReferences.repaymentRateChange.comment"
+              value={formik.values?.financingDetailsReferences?.repaymentRateChange?.comment}
+              onChange={formik.handleChange}
+              placeholder="comment"
+              multiline
+              rows={1.5}
+              className="w_100"
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.SPECIAL_REPAYMENT" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.SPECIAL_REPAYMENT_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.SPECIAL_REPAYMENT_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            name="financingDetailsReferences.specialRepayment['@type']"
+            value={formik.values?.financingDetailsReferences?.specialRepayment?.['@type']}
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={SpecialRepaymentPreferenceEnum.EURO_JAEHRLICH}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Typography as="span" position="relative">
+                    <CsTextFieldXS
+                      type="number"
+                      className="c_input border_light"
+                      name="financingDetailsReferences.specialRepayment.amount"
+                      value={formik.values?.financingDetailsReferences?.specialRepayment?.amount}
+                      onChange={formik.handleChange}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">€</InputAdornment>
+                      }}
                     />
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as='p' variant='subtitle2' my={3}>
-                        Willingness to change
-                    </Typography>
-                    <Typography as='p' variant='subtitle1'>
-                        Some lenders offer interest rate advantages if a
-                        checking account is set up when the financing is
-                        completed.
-                    </Typography>
-                    <Typography as='p' variant='subtitle1' my={2}>
-                        Would the customer transfer his checking account to the
-                        lender? Exact conditions can be found here .
-                    </Typography>
-                    <Stack direction='row' gap={3}>
-                        <Box>
-                            <label className='f15w400'>
-                                <input type="radio" name='willingnessChange' value='yes' />{' '}
-                                Yes
-                            </label>
-                        </Box>
-                        <Box>
-                            <label className='f15w400'>
-                                <input type="radio" name='willingnessChange' value='no' /> No
-                            </label>
-                        </Box>
-                    </Stack>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                    <Typography as="p" variant='body1' mb={2}>
-                        Other preferences
-                    </Typography>
-                    <textarea name="preferences.otherPreferences" className='w_100'></textarea>
-                </Grid>
-            </Grid>
-        </Box>
-    );
+                  </Typography>
+                  <Translations text="PREFERENCE.YEARLY" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={SpecialRepaymentPreferenceEnum.PROZENT_JAEHRLICH}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Typography as="span" position="relative">
+                    <CsTextFieldXS
+                      type="number"
+                      className="c_input border_light"
+                      name="financingDetailsReferences.specialRepayment.percentage"
+                      value={
+                        formik.values?.financingDetailsReferences?.specialRepayment?.percentage
+                      }
+                      onChange={formik.handleChange}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">%</InputAdornment>
+                      }}
+                    />
+                  </Typography>
+                  <Translations text="PREFERENCE.UNIQUE" />
+                </Typography>
+              </Typography>
+
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={SpecialRepaymentPreferenceEnum.EURO_EINMALIG}
+                  onChange={formik.handleChange}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Typography as="span" position="relative">
+                    <CsTextFieldXS
+                      type="number"
+                      className="c_input border_light"
+                      name="financingDetailsReferences.specialRepayment.amount"
+                      value={formik.values?.financingDetailsReferences?.specialRepayment?.amount}
+                      onChange={formik.handleChange}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">€</InputAdornment>
+                      }}
+                    />
+                  </Typography>
+                  <Translations text="PREFERENCE.YEARLY" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={SpecialRepaymentPreferenceEnum.DERZEIT_NICHT_GEPLANT}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.SPECIAL_REPAYMENT_QUESTION.RADIO1" />
+                </Typography>
+              </Typography>
+
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={SpecialRepaymentPreferenceEnum.KEINE_SONDERTILGUNG_PRAEFERENZ}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              name="financingDetailsReferences.specialRepayment.comment"
+              value={formik.values?.financingDetailsReferences?.specialRepayment?.comment}
+              onChange={formik.handleChange}
+              placeholder="commet"
+              multiline
+              rows={1.5}
+              className="w_100"
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.COMMITMENT_INTEREST_FREE_PERIOD" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.COMMITMENT_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.COMMITMENT_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            name="financingDetailsReferences.interestFreePeriod['@type']"
+            value={formik.values?.financingDetailsReferences?.interestFreePeriod?.['@type']}
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={
+                    CommitmentInterestFreeTimeReferenceEnum.DARLEHENSBETRAG_BENOETIGT_KURZ_NACH_DARLEHENSVERTRAG
+                  }
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.COMMITMENT_QUESTION.RADIO1" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={CommitmentInterestFreeTimeReferenceEnum.IN_MONATEN}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.IN" />
+
+                  <CsTextFieldXS
+                    type="number"
+                    className="c_input border_light"
+                    name="financingDetailsReferences.interestFreePeriod.months"
+                    value={formik.values?.financingDetailsReferences?.interestFreePeriod?.months}
+                    onChange={formik.handleChange}
+                  />
+                  <Translations text="PREFERENCE.MONTHS" />
+                </Typography>
+              </Typography>
+
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={CommitmentInterestFreeTimeReferenceEnum.NOCH_NICHT_FESTGELEGT}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.COMMITMENT_QUESTION.RADIO2" />
+                </Typography>
+              </Typography>
+
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={
+                    CommitmentInterestFreeTimeReferenceEnum.KEINE_BEREITSTELLUNGSZINSFREIE_ZEIT_PRAEFERENZ
+                  }
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              name="financingDetailsReferences.interestFreePeriod.comment"
+              value={formik.values?.financingDetailsReferences?.interestFreePeriod?.comment}
+              onChange={formik.handleChange}
+              placeholder="commet"
+              multiline
+              rows={1.5}
+              className="w_100"
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography as="p" variant="body1">
+            <Translations text="PREFERENCE.OVER_VIEW_FINANCING" />
+          </Typography>
+        </Grid>
+        <Grid item xs={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.COMPONENTS_FINANCING" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.COMPONENTS_FINANCING_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.COMPONENTS_FINANCING_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            name="componentsOfFinancing.preference"
+            value={formik.values?.componentsOfFinancing?.preference}
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label">
+                <Radio size="small" value="" sx={{ padding: '0px' }} />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.COMPONENTS_FINANCING_QUESTION.RADIO1" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={ComponentsofFinPrefEnum.UNKOMPLIZIERTE_FINANZIERUNG}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.COMPONENTS_FINANCING_QUESTION.RADIO2" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={ComponentsofFinPrefEnum.WEITERE_PRODUKTE_WILLKOMMEN}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.COMPONENTS_FINANCING_QUESTION.RADIO3" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={ComponentsofFinPrefEnum.OEFFENTLICHE_FOERDERUNGEN}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.COMPONENTS_FINANCING_QUESTION.RADIO4" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={ComponentsofFinPrefEnum.KEINE_PRAEFERENZ}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              placeholder="commet"
+              multiline
+              rows={1.5}
+              className="w_100"
+              name="componentsOfFinancing.comment"
+              value={formik.values?.componentsOfFinancing?.comment}
+              onChange={formik.handleChange}
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography as="p" variant="body1">
+            <Translations text="PREFERENCE.OVERALL_VIEW_CONSULTATION" />
+          </Typography>
+        </Grid>
+        <Grid item xs={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.TIMEFRAME" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.TIMEFRATE_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.TIMEFRAME_QUESTION.QUESTION" />
+          </Typography>
+          <RadioGroup
+            name="timeframe['@type']"
+            value={formik.values?.timeframe?.['@type']}
+            onChange={formik.handleChange}>
+            <Stack ml={5} justifyContent={'center'} gap={1}>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TimeframeReferenceEnum.DEADLINE}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.TIMEFRAME_QUESTION.RADIO1" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TimeframeReferenceEnum.KEIN_ZEITDRUCK}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.TIMEFRAME_QUESTION.RADIO2" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TimeframeReferenceEnum.SO_SCHNELL_WIE_MOEGLICH}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.TIMEFRAME_QUESTION.RADIO3" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Radio
+                  size="small"
+                  value={TimeframeReferenceEnum.KEINE_ZEITLICHER_RAHMEN_PRAEFERENZ}
+                  sx={{ padding: '0px' }}
+                />
+                <Typography as="span" variant="subtitle2">
+                  <Translations text="PREFERENCE.NO_PREFERENCE" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+          <Typography mt={4}>
+            <CsTextAreaSM
+              placeholder="comment"
+              multiline
+              rows={1.5}
+              name="timeframe.comment"
+              value={formik.values?.timeframe?.comment}
+              onChange={formik.handleChange}
+              className="w_100"
+            />
+          </Typography>
+        </Grid>
+        <Grid item xs={12}>
+          <Translations text="PREFERENCE.SPECIAL_CONDITIONS_CHECKING_AMOUNT" />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.EXISTING_CHECKING_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.EXISTING_CHECKING_DETAILS" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.EXISTING_CHECKING_QUESTION.QUESTION" />
+          </Typography>
+          <CsTextAreaSM
+            fullWidth
+            className="c_input border_light w_100"
+            name="currentAccount.existingCurrentAccountsWithBanks"
+            value={formik.values?.currentAccount.existingCurrentAccountsWithBanks?.[0]}
+            onChange={(e) =>
+              formik.setFieldValue('currentAccount.existingCurrentAccountsWithBanks', [
+                e.target.value
+              ])
+            }
+          />
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="label1" my={3}>
+            <Translations text="PREFERENCE.WILLINGNESS_CHANGE" />
+          </Typography>
+          <Typography as="p" variant="label2">
+            <Translations text="PREFERENCE.WILLINGNESS_QUESTION" />
+          </Typography>
+          <Typography as="p" variant="label3" my={2}>
+            <Translations text="PREFERENCE.QUESTION" />
+          </Typography>
+          <RadioGroup
+            name="currentAccount.readyToChangeLender"
+            value={formik.values?.currentAccount?.readyToChangeLender}
+            onChange={formik.handleChange}>
+            <Stack direction="row" gap={3}>
+              <Typography as="label">
+                <Typography as="span" variant="subtitle2">
+                  <Radio size="small" sx={{ padding: '0px' }} value={true} />
+                  <Translations text="COMMON.YES" />
+                </Typography>
+              </Typography>
+              <Typography as="label">
+                <Typography as="span" variant="subtitle2">
+                  <Radio size="small" value={false} sx={{ padding: '0px' }} />
+                  <Translations text="COMMON.NO" />
+                </Typography>
+              </Typography>
+            </Stack>
+          </RadioGroup>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="p" variant="body1" mb={2}>
+            <Translations text="PREFERENCE.OTHER_PREFENCE" />
+          </Typography>
+          <CsTextAreaSM
+            fullWidth
+            placeholder="comment"
+            multiline
+            rows={1}
+            name="furtherReference"
+            value={formik.values?.furtherReference}
+            onChange={formik.handleChange}
+          />
+        </Grid>
+      </Grid>
+    </form>
+  );
 }
 
 export default Preference;

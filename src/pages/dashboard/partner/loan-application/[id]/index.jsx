@@ -11,7 +11,7 @@ import {
   RadioGroup,
   Radio,
   FormControlLabel,
-  Backdrop
+  Card
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
@@ -278,241 +278,282 @@ function LoanApplication({ id }) {
 
   return (
     <>
-      <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
-        {console.log('submitForms', submitForms)}
-        <Box
-          sx={{
-            borderBottom: 1,
-            borderColor: 'divider',
-            position: 'sticky',
-            top: '0',
-            zIndex: 1,
-            background: '#fff'
-          }}>
-          <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
-            <Tab
-              label={<Translations text="APPLICANT" />}
-              icon={<Icon icon="carbon:user" />}
-              iconPosition="start"
-              {...a11yProps(0)}
-            />
-            <Tab
-              label={<Translations text="REAL_ESTATE_TAB" />}
-              icon={<Icon icon="carbon:home" />}
-              iconPosition="start"
-              {...a11yProps(1)}
-            />
-            <Tab
-              label={<Translations text="PLAN" />}
-              icon={<Icon icon="mdi:home-clock-outline" />}
-              iconPosition="start"
-              {...a11yProps(2)}
-            />
-          </Tabs>
-        </Box>
-        {!loading && Object.keys(applicantData).length > 0 ? (
-          <>
-            <CustomTabPanel value={tabValue} index={0}>
-              <Box>
-                <Box>
-                  <Stack
-                    direction="row"
-                    className="acc-head"
-                    mb={3}
-                    borderRadius={0.5}
-                    alignItems="center"
-                    color="#fff"
-                    p={2}
-                    sx={{
-                      backgroundColor: 'primary.main',
-                      cursor: 'pointer'
-                    }}
-                    onClick={() =>
-                      setAccordian((prevState) => ({
-                        ...prevState,
-                        household: !prevState.household
-                      }))
-                    }>
-                    <Icon
-                      icon="tabler:chevron-down"
-                      width={22}
-                      style={!accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }}
-                    />
-                    <Typography as="h4" color="inherit">
-                      Household
-                    </Typography>
-                  </Stack>
-                </Box>
-                <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
-                  <Grid container columnSpacing={2} rowSpacing={2}>
-                    <Grid item xs={12} sm={6}>
-                      <Applicant1
-                        submitForms={submitForms}
-                        setSubmitForms={setSubmitForms}
-                        collectData={collectData}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <Applicant2
-                        submitForms={submitForms}
-                        setSubmitForms={setSubmitForms}
-                        collectData={collectData}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <ChildrenBlock
-                        child={childNumber}
-                        addChildren={addChildren}
-                        setChildValue={setChildValue}
-                        removeChild={removeChild}
-                        submitForms={submitForms}
-                        setSubmitForms={setSubmitForms}
-                        collectData={collectData}
-                        isChild={isChild}
-                        setIsChild={clearChild}
-                        addIsChild={addIsChild}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Box mt={2}>
-                        <Typography as="h4" fontSize={'15px'}>
-                          <span style={{ fontWeight: 600 }}>
-                            <Translations text="HOUSEHOLD.EXPERIENCE" />:
-                          </span>
-                          <Typography as="span">
-                            <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
-                          </Typography>
-                        </Typography>
-                      </Box>
-                      <Box className="bg_main">
-                        <FormControl>
-                          <RadioGroup
-                            row
-                            aria-labelledby="demo-row-radio-buttons-group-label"
-                            value={applicantData?.households?.['0']?.expRealEstateFin}
-                            onChange={changeExpReactEstate}>
-                            <FormControlLabel
-                              value={true}
-                              control={<Radio />}
-                              label={<Translations text="COMMON.YES" />}
-                            />
-                            <FormControlLabel
-                              value={false}
-                              control={<Radio />}
-                              label={<Translations text="COMMON.NO" />}
-                            />
-                          </RadioGroup>
-                        </FormControl>
-                      </Box>
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Box mt={2}>
-                        <Typography as="h4" fontSize={'15px'}>
-                          <span style={{ fontWeight: 600 }}>
-                            <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
-                          </span>
-                        </Typography>
-                        <Box>
-                          <FinancialGroups />
-                        </Box>
-                      </Box>
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Box mt={2}>
-                        <PropertyBlock
-                          submitForms={submitForms}
-                          setSubmitForms={setSubmitForms}
-                          collectData={collectData}
+      <Grid container spacing={4}>
+        <Grid item xs={12} sm={12} md={12} lg={9}>
+          <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
+            {console.log('submitForms', submitForms)}
+            <Box
+              sx={{
+                borderBottom: 1,
+                borderColor: 'divider',
+                position: 'sticky',
+                top: '0',
+                zIndex: 1,
+                background: '#fff'
+              }}>
+              <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+                <Tab
+                  label={<Translations text="APPLICANT" />}
+                  icon={<Icon icon="carbon:user" />}
+                  iconPosition="start"
+                  {...a11yProps(0)}
+                />
+                <Tab
+                  label={<Translations text="REAL_ESTATE_TAB" />}
+                  icon={<Icon icon="carbon:home" />}
+                  iconPosition="start"
+                  {...a11yProps(1)}
+                />
+                <Tab
+                  label={<Translations text="PLAN" />}
+                  icon={<Icon icon="mdi:home-clock-outline" />}
+                  iconPosition="start"
+                  {...a11yProps(2)}
+                />
+              </Tabs>
+            </Box>
+            {!loading && Object.keys(applicantData).length > 0 ? (
+              <>
+                <CustomTabPanel value={tabValue} index={0}>
+                  <Box>
+                    <Box>
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{
+                          backgroundColor: 'primary.main',
+                          cursor: 'pointer'
+                        }}
+                        onClick={() =>
+                          setAccordian((prevState) => ({
+                            ...prevState,
+                            household: !prevState.household
+                          }))
+                        }>
+                        <Icon
+                          icon="tabler:chevron-down"
+                          width={22}
+                          style={!accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }}
                         />
-                      </Box>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Box>
-              <Box>
-                <Stack
-                  direction="row"
-                  className="acc-head"
-                  mb={3}
-                  borderRadius={0.5}
-                  alignItems="center"
-                  color="#fff"
-                  p={2}
-                  sx={{
-                    backgroundColor: 'primary.main',
-                    cursor: 'pointer'
-                  }}
-                  onClick={() =>
-                    setAccordian((prevState) => ({
-                      ...prevState,
-                      banking: !prevState.banking
-                    }))
-                  }>
-                  <Icon
-                    icon="tabler:chevron-down"
-                    width={22}
-                    style={!accordian.banking ? { rotate: '360deg' } : { rotate: '180deg' }}
-                  />
-                  <Typography as="h4" color="inherit">
-                    <Translations text="BANK_DETAILS" />
+                        <Typography as="h4" color="inherit">
+                          Household
+                        </Typography>
+                      </Stack>
+                    </Box>
+                    <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
+                      <Grid container columnSpacing={2} rowSpacing={2}>
+                        <Grid item xs={12} sm={6}>
+                          <Applicant1
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                          />
+                        </Grid>
+                        <Grid item xs={12} sm={6}>
+                          <Applicant2
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                          />
+                        </Grid>
+                        <Grid item xs={12}>
+                          <ChildrenBlock
+                            child={childNumber}
+                            addChildren={addChildren}
+                            setChildValue={setChildValue}
+                            removeChild={removeChild}
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                            isChild={isChild}
+                            setIsChild={clearChild}
+                            addIsChild={addIsChild}
+                          />
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <Typography as="h4" fontSize={'15px'}>
+                              <span style={{ fontWeight: 600 }}>
+                                <Translations text="HOUSEHOLD.EXPERIENCE" />:
+                              </span>
+                              <Typography as="span">
+                                <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
+                              </Typography>
+                            </Typography>
+                          </Box>
+                          <Box className="bg_main">
+                            <FormControl>
+                              <RadioGroup
+                                row
+                                aria-labelledby="demo-row-radio-buttons-group-label"
+                                value={applicantData?.households?.['0']?.expRealEstateFin}
+                                onChange={changeExpReactEstate}>
+                                <FormControlLabel
+                                  value={true}
+                                  control={<Radio />}
+                                  label={<Translations text="COMMON.YES" />}
+                                />
+                                <FormControlLabel
+                                  value={false}
+                                  control={<Radio />}
+                                  label={<Translations text="COMMON.NO" />}
+                                />
+                              </RadioGroup>
+                            </FormControl>
+                          </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <Typography as="h4" fontSize={'15px'}>
+                              <span style={{ fontWeight: 600 }}>
+                                <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
+                              </span>
+                            </Typography>
+                            <Box>
+                              <FinancialGroups />
+                            </Box>
+                          </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <PropertyBlock
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </Box>
+                        </Grid>
+                      </Grid>
+                    </Box>
+                  </Box>
+                  <Box>
+                    <Stack
+                      direction="row"
+                      className="acc-head"
+                      mb={3}
+                      borderRadius={0.5}
+                      alignItems="center"
+                      color="#fff"
+                      p={2}
+                      sx={{
+                        backgroundColor: 'primary.main',
+                        cursor: 'pointer'
+                      }}
+                      onClick={() =>
+                        setAccordian((prevState) => ({
+                          ...prevState,
+                          banking: !prevState.banking
+                        }))
+                      }>
+                      <Icon
+                        icon="tabler:chevron-down"
+                        width={22}
+                        style={!accordian.banking ? { rotate: '360deg' } : { rotate: '180deg' }}
+                      />
+                      <Typography as="h4" color="inherit">
+                        <Translations text="BANK_DETAILS" />
+                      </Typography>
+                    </Stack>
+                    <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
+                      <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                    </Box>
+                  </Box>
+                </CustomTabPanel>
+                <CustomTabPanel value={tabValue} index={1}>
+                  <Box>
+                    <Stack
+                      direction="row"
+                      className="acc-head"
+                      mb={3}
+                      borderRadius={0.5}
+                      alignItems="center"
+                      color="#fff"
+                      p={2}
+                      sx={{
+                        backgroundColor: 'primary.main',
+                        cursor: 'pointer'
+                      }}>
+                      <Icon icon="tabler:chevron-down" width={22} />
+                      <Typography as="h4" color="inherit">
+                        <Translations text="PROPERTY_OBJECT_DATA" />
+                      </Typography>
+                    </Stack>
+                    <Box>
+                      <Immobile
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
+                    </Box>
+                  </Box>
+                </CustomTabPanel>
+                <CustomTabPanel value={tabValue} index={2}>
+                  <Box>
+                    <Box>
+                      <Vorhaban
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
+                    </Box>
+                  </Box>
+                </CustomTabPanel>
+                <FixedFooter cancel={cancel} save={handleSave} saving={saving} />
+              </>
+            ) : (
+              <Stack
+                direction="column"
+                sx={{ height: '80vh' }}
+                justifyContent={'center'}
+                alignItems="center">
+                <CircularProgress />
+              </Stack>
+            )}
+          </Box>
+        </Grid>
+        <Grid item xs={12} lg={3} sx={{ display: { md: 'none', lg: 'block' } }}>
+          <Box
+            as={Card}
+            boxShadow={4}
+            padding={4}
+            sx={{
+              marginBottom: '2rem',
+              position: { sm: 'relative', md: 'sticky' },
+              top: 0,
+              minHeight: '500px',
+              boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
+
+              marginTop: '2rem',
+              zIndex: -1
+            }}>
+            <Box textAlign="center">
+              <Icon icon="ri:customer-service-2-line" width={80} style={{ marginBottom: '1rem' }} />
+            </Box>
+            <Typography as="h4" variant="h4" fontWeight={600} textAlign={'center'} mb={'1.5rem'}>
+              <Translations text={'Note'} />
+            </Typography>
+            <Box>
+              <ul style={{ listStyle: 'circle' }}>
+                <li style={{ listStyle: 'circle', marginBottom: '1rem' }}>
+                  <Typography as="p">
+                    <Translations text="side_li_one" />
                   </Typography>
-                </Stack>
-                <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
-                  <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
-                </Box>
-              </Box>
-            </CustomTabPanel>
-            <CustomTabPanel value={tabValue} index={1}>
-              <Box>
-                <Stack
-                  direction="row"
-                  className="acc-head"
-                  mb={3}
-                  borderRadius={0.5}
-                  alignItems="center"
-                  color="#fff"
-                  p={2}
-                  sx={{
-                    backgroundColor: 'primary.main',
-                    cursor: 'pointer'
-                  }}>
-                  <Icon icon="tabler:chevron-down" width={22} />
-                  <Typography as="h4" color="inherit">
-                    <Translations text="PROPERTY_OBJECT_DATA" />
+                </li>
+                <li style={{ listStyle: 'circle' }}>
+                  <Typography as="p">
+                    <Translations text="side_li_two" />
                   </Typography>
-                </Stack>
-                <Box>
-                  <Immobile
-                    submitForms={submitForms}
-                    setSubmitForms={setSubmitForms}
-                    collectData={collectData}
-                  />
-                </Box>
-              </Box>
-            </CustomTabPanel>
-            <CustomTabPanel value={tabValue} index={2}>
-              <Box>
-                <Box>
-                  <Vorhaban
-                    submitForms={submitForms}
-                    setSubmitForms={setSubmitForms}
-                    collectData={collectData}
-                  />
-                </Box>
-              </Box>
-            </CustomTabPanel>
-            <FixedFooter cancel={cancel} save={handleSave} saving={saving} />
-          </>
-        ) : (
-          <Stack
-            direction="column"
-            sx={{ height: '80vh' }}
-            justifyContent={'center'}
-            alignItems="center">
-            <CircularProgress />
-          </Stack>
-        )}
-      </Box>
+                </li>
+              </ul>
+            </Box>
+          </Box>
+        </Grid>
+      </Grid>
 
       <ToastContainer />
     </>

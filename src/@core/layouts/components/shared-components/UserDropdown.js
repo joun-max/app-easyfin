@@ -169,6 +169,17 @@ const UserDropdown = (props) => {
             Workflow
           </Box>
         </MenuItemStyled>
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            router.push('/companies');
+            handleDropdownClose();
+          }}>
+          <Box sx={styles}>
+            <Icon icon="carbon:network-3" />
+            Companies
+          </Box>
+        </MenuItemStyled>
 
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
         <MenuItemStyled sx={{ p: 0 }} onClick={() => handleDropdownClose()}>

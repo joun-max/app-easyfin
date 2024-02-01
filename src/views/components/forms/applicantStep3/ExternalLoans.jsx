@@ -27,7 +27,6 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
     //   validationSchema: Schema,
     onSubmit: (values) => {
       if (submitForms) {
-        console.log('asd', values);
         setApplicantData((prevState) => ({
           ...prevState,
           financeRequirement: {
@@ -90,6 +89,21 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
         unsecuredExternalLoans: []
       }
     }));
+  };
+
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    if (Object.keys(formik.errors).length === 0) {
+      formik.submitForm();
+    }
   };
 
   return (

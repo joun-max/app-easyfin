@@ -14,6 +14,9 @@
   "ACCOUNT_OWNER": "Kontoinhaber",
   "RESTORE": "wiederherstellen",
   "FEW_DATA_CHANGED": "Einige Daten wurden geändert",
+  "Note": "Hast du eine eigene Marke?",
+  "side_li_one": "Unter +49 160 4815921 können Sie Ihr Anliegen mit einem unserer Experten besprechen.",
+  "side_li_two": "Gern rufen wir Sie zur gewünschten Zeit zurück und nehmen Ihre Anfrage entgegen.",
   "MENU": {
     "HOME": "Heim",
     "LOAN_APPLICATION": "Kreditantrag",
@@ -50,7 +53,8 @@
     "ADD_NEW": "Neu hinzufügen",
     "SUBMIT": "Einreichen",
     "CREATE_LOAN_APPLICATION": "Kreditantrag erstellen",
-    "ACTION": "Aktion"
+    "ACTION": "Aktion",
+    "YEARS": "Jahre"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Grundinformationen",
@@ -404,6 +408,121 @@
     "NOT_AT_ALL": "Überhaupt nicht",
     "DISSOLVED": "Auflösen",
     "ASSIGNED_REPAYMENT": "Zuweisung/Ersetzung der Rückzahlung",
-    "MAX_AMOUNT_USED": "Maximalbetrag zur Verwendung"
+    "MAX_AMOUNT_USED": "Maximalbetrag zur Verwendung",
+    "FINANCING_MODULE": "Finanzierungsbaustein hinzufügen",
+    "FINANCING_MODULE_OPTIONS": {
+      "BUILDING_LOAN": "Baudarlehen",
+      "ANNUITY_LOAN": "Annuitätendarlehen",
+      "KWF": "KfW",
+      "FORWARD_LOAN": "Forwarddarlehen",
+      "PERSONAL_LOAN": "Privatdarlehen",
+      "VARIABLE_LOAN": "Variables Darlehen"
+    },
+    "FINANCING_REQUEST":"Finanzierungswunsch",
+    "OVERFINANCING":"Überfinanzierung",
+    "FINANCE_REQUEST": {
+      "LOAN_AMOUNT": "Darlehensbetrag",
+      "FIXED_INTEREST_RATE": "Zinsbindung",
+      "REPAYMENT_REQUEST": "Tilgungswunsch",
+      "SPECIAL_REPAYMENT": "Sondertilgung",
+      "PAYOUT_TIME": "Auszahlungszeitpunkt",
+      "COMMITMENT_INTEREST_FREE_PERIOD": "Bereitstellungszinsfreie Zeit",
+      "INITIAL_REPAYMENTS": "Anfängliche Tilgung",
+      "ALTERNATIVE": "Alternativ",
+      "MONTHS":"Monat(e)",
+      "START_OF_REPAYMENT":"Tilgungsbeginn",
+      "DURATION":"Laufzeit",
+      "FULL_PAYMENT":"Volltilger",
+      "OTHER":"Andere"
+     
+
+
+    }
+  },
+  "PREFERENCE": {
+    "PREFERENCE": "Präferenzen",
+    "YEARS": "Jahren",
+    "BETWEEN": "Zwischen",
+    "TO": "bis",
+    "IN": "In",
+    "NO_PREFERENCE": "Keine Präferenz",
+    "YEARLY": "jährlich",
+    "UNIQUE": "einmalig",
+    "MONTHS": "Monaten",
+    "FINANCING_DETAILS": "Finanzierungsdetails",
+    "FIXED_INTEREST_RATES": "Zinsbindung",
+    "FIXED_INTEREST_RATES_DETAILS": "Zinsen sind veränderlich. Je nach Produkt kann der Zinssatz variabel sein oder über einen bestimmten Zeitraum festgeschrieben werden (Zinsbindung).Die Dauer der Zinsbindung sollte zur geplanten Lebensgestaltung im Finanzierungszeitraum passen.",
+    "FIXED_RATE_QUESTION": {
+      "QUESTION": "Welche Zinsbindung hat der Kunde sich vorgestellt?",
+      "RADIO1": "Zinsbindung von",
+      "RADIO2": "Flexibel, kurzfristig handlungsfähig",
+      "RADIO3": "Lange Zinssicherhei"
+    },
+    "DURATION": "Laufzeit",
+    "DURATION_DETAILS": "Die Höhe der monatlichen Rückzahlung beeinflusst die Zeit bis zur vollständigen Rückzahlung (Laufzeit). Die passende Laufzeit sollte wichtige Ereignisse im Leben des Kunden wie z.B. den Renteneintritt berücksichtigen.",
+    "DURATION_QUESTION": {
+      "QUESTION": "Bis wann soll das Darlehen komplett zurückgezahlt sein?",
+      "RADIO1": "Möglichst schnell",
+      "RADIO2": "Bis zum Jahr",
+      "RADIO3": "Bis zur Rente im Jahr"
+    },
+    "RATE_AMOUNT": "Höhe der Rate",
+    "RATE_AMOUNT_DETAILS": "Eine niedrige monatliche Rate vergrößert den finanziellen Spielraum. Mit einer höheren Rate verringern sich die Laufzeit des Darlehens und die Zinskosten für den Kunden.",
+    "RATE__AMOUNT_QUESTION": {
+      "QUESTION": "Welchen Betrag hat der Kunde für die Finanzierung monatlich eingeplant?",
+      "RADIO1": "Die Mietausgaben (Warmmiete) von heute",
+      "RADIO2": "Möglichst niedrige Rate",
+      "RADIO3": "Verfügbares Einkommen ausschöpfen"
+    },
+    "REPAYMENT_RATE_CHANGE": "Tilgungssatzwechsel",
+    "REPAYMENT_DETAILS": "Über einen Tilgungssatzwechsel kann die monatliche Belastung der Finanzierung gestaltet werden. Dies kann sinnvoll sein, wenn sich die Lebenssituation verändert oder bewusst die Höhe der Rate beeinflusst werden soll.",
+    "REPAYMENT_QUESTION": {
+      "QUESTION": "Wie häufig soll die Tilgung gewechselt werden?",
+      "RADIO1": "Tilgungssatzwechsel werden benötigt",
+      "RADIO2": "Derzeit nicht eingeplant oder absehbar",
+      "RADIO3": "Mind."
+    },
+    "SPECIAL_REPAYMENT": "Sondertilgung",
+    "SPECIAL_REPAYMENT_DETAILS": "Eine Sondertilgung ist sinnvoll, wenn zusätzlich zum monatlichen Einkommen weiteres Kapital zur Verfügung steht, das zur Tilgung verwendet werden kann. Damit können die Laufzeit und die Zinskosten des Kunden verringert werden.",
+    "SPECIAL_REPAYMENT_QUESTION": {
+      "QUESTION": "In welcher Höhe steht Kapital zur außerplanmäßigen Rückzahlung zur Verfügung?",
+      "RADIO1": "Derzeit nicht geplant"
+    },
+    "COMMITMENT_INTEREST_FREE_PERIOD": "Bereitstellungszinsfreie Zeit",
+    "COMMITMENT_DETAILS": "Die Bank fordert für den nicht abgerufenen Darlehensbetrag ein Entgelt (Bereitstellungszins). Die Zeit ohne Bereitstellungszins soll sich an den Zahlungsvereinbarungen für das Vorhaben orientieren.",
+    "COMMITMENT_QUESTION": {
+      "QUESTION": "Wann wird der größte Teil des Darlehens benötigt?",
+      "RADIO1": "Kurz nach Darlehensvertrag",
+      "RADIO2": "Noch nicht festgelegt"
+    },
+    "OVER_VIEW_FINANCING": "Gesamtbetrachtung der Finanzierung",
+    "COMPONENTS_FINANCING": "Bestandteile der Finanzierung",
+    "COMPONENTS_FINANCING_DETAILS": "Die Finanzierung kann aus verschiedenen Bausteinen und Darlehensgebern mit flexiblen Zahlungsstrukturen bestehen.",
+    "COMPONENTS_FINANCING_QUESTION": {
+      "QUESTION": "Wie konkret ist die Vorstellung des Kunden vom Finanzierungsaufbau?",
+      "RADIO1": "Der Kunde möchte sich auf das Vorhaben konzentrieren. Deshalb sucht er eine unkomplizierte Lösung.",
+      "RADIO2": "Die Finanzierung kann Öffentliche Förderungen wie KfW als weitere Produkte enthalten.",
+      "RADIO3": "Die Finanzierung kann weitere Produkte wie Fördermittel oder auch Bausparprodukte enthalten.",
+      "RADIO4": "Der Kunde hat konkrete Vorstellungen von den Produkten, die in der Finanzierung zu verwenden sind."
+    },
+    "OVERALL_VIEW_CONSULTATION": "Gesamtbetrachtung der Beratung",
+    "TIMEFRAME": "Zeitlicher Rahmen",
+    "TIMEFRATE_DETAILS": "Die Dauer bis zur Finanzierungszusage wird von verschiedenen Faktoren beeinflusst: Zeit für die Beratung, Auswahl des Angebots, Bearbeitungszeit der Bank.",
+    "TIMEFRAME_QUESTION": {
+      "QUESTION": "Welchen zeitlichen Spielraum hat der Kunde bis zur Finanzierungszusage?",
+      "RADIO1": "Es besteht noch keine konkrete Finanzierungssituation. Der Kunde möchte sich nur über seinen Finanzierungsrahmen informieren.",
+      "RADIO2": "Der Kunde braucht die Finanzierungszusage bis zum",
+      "RADIO3": "Der Kunde braucht die Finanzierungszusage so schnell wie möglich."
+    },
+    "SPECIAL_CONDITIONS_CHECKING_AMOUNT": "Sonderkonditionen für Girokonten",
+    "EXISTING_CHECKING_AMOUNTS": "Bestehende Girokonten",
+    "EXISTING_CHECKING_DETAILS": "Einige Darlehensgeber geben Zinsvorteile, wenn bereits ein Girokonto besteht.",
+    "EXISTING_CHECKING_QUESTION": {
+      "QUESTION": "Bei welchen Banken besteht ein Girokonto?"
+    },
+    "WILLINGNESS_CHANGE":"Wechselbereitschaft",
+    "WILLINGNESS_QUESTION":"Einige Darlehensgeber geben Zinsvorteile, wenn mit Abschluss der Finanzierung auch ein Girokonto eingerichtet wird.",
+    "QUESTION":"Würde der Kunde sein Girokonto zum Darlehensgeber übertragen? Genaue Bedingungen gibt es hier.",
+    "OTHER_PREFENCE":"Weitere Präferenzen"
   }
 }

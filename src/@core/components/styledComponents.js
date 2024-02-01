@@ -44,6 +44,30 @@ export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   }
 }));
 
+export const CsTextFieldXS = styled(TextField)(({ theme }) => ({
+  borderRadius: '3px',
+  backgroundColor: theme.palette.common.white,
+  height: '20px',
+  width: '100px',
+  margin: '0 5px',
+  fontSize: '13px',
+  '& .text_area': {
+    height: 'auto !important',
+    '& .MuiInputBase-root': {
+      height: 'auto !important'
+    }
+  },
+  '& .MuiInputBase-root': {
+    borderRadius: '3px',
+    height: '20px',
+    width: '100px',
+    fontSize: '13px'
+  },
+  '& .MuiInputBase-input': {
+    padding: '4px 8px'
+  }
+}));
+
 export const CsAutoCompleteSM = styled(Autocomplete)(() => ({
   height: '30px',
   borderRadius: '3px',

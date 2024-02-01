@@ -1,91 +1,373 @@
-import React from 'react';
-import { Box, IconButton, Stack, Typography } from '@mui/material';
+import React, { useState } from 'react';
+
 import { Icon } from '@iconify/react';
+import {
+  Box,
+  Popper,
+  Typography,
+  Button,
+  Fade,
+  Drawer,
+  Stack,
+  IconButton,
+  Divider
+} from '@mui/material';
+import Translations from '@/layouts/components/Translations';
+import AnnuityLoan from './financing-modules/annuity-loan';
+import ForwardLoan from './financing-modules/forward-loan';
+import PersonalLoan from './financing-modules/personal-loan';
+import VariableLoan from './financing-modules/variable-loan';
+import { useAuth } from '@/hooks/useAuth';
+import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
 function FinanceRequest() {
+  const { applicantData, setApplicantData } = useAuth();
+  const [editKey, setEditKey] = useState(undefined);
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [sideBar, setSideBar] = React.useState(false);
+  const [activeComponent, setActiveComponent] = React.useState(undefined);
+  const components = ['AnnuityLoan', 'ForwardLoan', 'PersonalLoan', 'VariableLoan'];
+  const handlePoper = (event) => {
+    setAnchorEl(event.currentTarget);
+    setOpen((previousOpen) => !previousOpen);
+  };
+
+  const canBeOpen = open && Boolean(anchorEl);
+  const id = canBeOpen ? 'transition-popper' : undefined;
+
+  const handleSideBar = (comp) => {
+    setSideBar(true);
+    setActiveComponent(comp);
+    setOpen(false);
+  };
+
+  const closeSideBar = () => {
+    setActiveComponent(undefined);
+    setSideBar(false);
+    setEditKey(undefined);
+  };
+
+  const getComponent = () => {
+    if (activeComponent === components[0]) {
+      return <AnnuityLoan close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[1]) {
+      return <ForwardLoan close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[2]) {
+      return <PersonalLoan close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[3]) {
+      return <VariableLoan close={closeSideBar} editKey={editKey} />;
+    }
+  };
+
+  const handleModulesEdit = (modul, i) => {
+    setEditKey(i);
+    if (modul === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
+      handleSideBar(components[0]);
+    } else if (modul === FinancingModulesEnum.FORWARDDARLEHEN) {
+      handleSideBar(components[1]);
+    } else if (modul === FinancingModulesEnum.PRIVATDARLEHEN) {
+      handleSideBar(components[2]);
+    } else if (modul === FinancingModulesEnum.VARIABLES_DARLEHEN) {
+      handleSideBar(components[3]);
+    }
+  };
+
+  const removeModules = (i) => {
+    let rmv = applicantData?.financeRequirement.financingModules.filter(
+      (item, index) => i !== index
+    );
+    setApplicantData((prevState) => ({
+      ...prevState,
+      financeRequirement: {
+        ...prevState.financeRequirement,
+        financingModules: rmv
+      }
+    }));
+  };
+
+  const getTitle = (finModule) => {
+    if (finModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
+      return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />;
+    } else if (finModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) {
+      return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.FORWARD_LOAN" />;
+    } else if (finModule?.['@type'] === FinancingModulesEnum.PRIVATDARLEHEN) {
+      return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.PERSONAL_LOAN" />;
+    } else if (finModule?.['@type'] === FinancingModulesEnum.VARIABLES_DARLEHEN) {
+      return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />;
+    } else {
+      return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />;
+    }
+  };
+
+  const showRepaymentRequestValue = (finModule) => {
+    if (
+      finModule?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
+    ) {
+      return <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FULL_PAYMENT" />;
+    } else if (
+      finModule?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE
+    ) {
+      return finModule?.annuityDetails?.repaymentRequest?.rate + ' Rate';
+    }
+    if (
+      finModule?.annuityDetails?.repaymentRequest?.['@type'] ===
+      RepaymentRequestEnum.VARIABLES_DARLEHEN
+    ) {
+      return finModule?.annuityDetails
+        ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %'
+        : finModule.repaymentRequest.RepaymentRateInPercent + '%';
+    } else {
+      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %';
+    }
+  };
+
   return (
-    <Stack direction="row" justifyContent="space-between" className="bg_main applicant_form">
-      <Box flexBasis="10%">
-        <Typography as="p" variant="subtitle2">
-          Annuity loan
-        </Typography>
-      </Box>
-      <Box flexBasis="85%">
-        <Stack direction="row" justifyContent="space-between" gap={2}>
-          <Box>
-            <Typography as="label" variant="subtitle1">
-              Loan amount
-            </Typography>
-            <Box position="relative">
-              <input
-                type="text"
-                className="w_100 c_input border_0"
-                name="financeRequest.loanAmount"
-              />
-              <span className="input-props">€</span>
-            </Box>
-          </Box>
-          <Box>
-            <Typography as="label" variant="subtitle1">
-              Fixed interest rate
-            </Typography>
+    <>
+      <Box>
+        <Box mb={5}>
+          {applicantData?.financeRequirement?.financingModules.length > 0 && (
+            <>
+              {applicantData?.financeRequirement?.financingModules.map((financingModule, index) => {
+                return (
+                  <>
+                    <Box key={index} className="bg_main">
+                      <Typography as="h6" variant="h6" mb={3}>
+                        {getTitle(financingModule)}
+                      </Typography>
 
-            <input type="text" className="w_100 c_input border_0" name="financeRequest.years" />
-          </Box>
-          <Box>
-            <Typography as="label" variant="subtitle1">
-              Repayment request
-            </Typography>
+                      <Stack direction="row" gap={5}>
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
+                          </Typography>
+                          <Typography as="p" variant="label2" mb={1}>
+                            {financingModule?.loanAmount}
+                          </Typography>
+                        </Box>
+                        {financingModule?.['@type'] === FinancingModulesEnum.PRIVATDARLEHEN && (
+                          <Box>
+                            <Typography as="p" variant="label1" mb={1}>
+                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.DURATION" />
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {financingModule?.termInMonths}
+                            </Typography>
+                          </Box>
+                        )}
+                        {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
+                          financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
+                          <Box>
+                            <Typography as="p" variant="label1" mb={1}>
+                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {financingModule?.annuityDetails?.fixedInterestInyears}
+                            </Typography>
+                          </Box>
+                        )}
+                        {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
+                          financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN ||
+                          financingModule?.['@type'] ===
+                            FinancingModulesEnum.VARIABLES_DARLEHEN) && (
+                          <Box>
+                            <Typography as="p" variant="label1" mb={1}>
+                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.REPAYMENT_REQUEST" />
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {showRepaymentRequestValue(financingModule)}
+                            </Typography>
+                          </Box>
+                        )}
+                        {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
+                          financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
+                          <>
+                            <Box>
+                              <Typography as="p" variant="label1" mb={1}>
+                                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />
+                              </Typography>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {financingModule?.annuityDetails?.payoutDate}
+                              </Typography>
+                            </Box>
+                            <Box>
+                              <Typography as="p" variant="label1" mb={1}>
+                                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
+                              </Typography>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {financingModule?.interestFreePeriodInmonths}
+                              </Typography>
+                            </Box>
+                          </>
+                        )}
 
-            <input
-              type="text"
-              className="w_100 c_input border_0"
-              name="financeRequest.repaymentRequest"
-            />
-          </Box>
-          <Box>
-            <Typography as="label" variant="subtitle1">
-              Special repayment
-            </Typography>
-
-            <Box position="relative">
-              <input
-                type="text"
-                className="w_100 c_input border_0"
-                name="financeRequest.specialRepayment"
-              />
-              <span className="input-props">%</span>
-            </Box>
-          </Box>
-          <Box>
-            <Typography as="label" variant="subtitle1">
-              Payout time
-            </Typography>
-            <input
-              type="text"
-              className="w_100 c_input border_0"
-              name="financeRequest.payoutTime"
-            />
-          </Box>
-          <Box>
-            <Typography as="label" variant="subtitle1">
-              Commitment interest-free period
-            </Typography>
-            <input
-              type="text"
-              className="w_100 c_input border_0"
-              name="financeRequest.payoutTime"
-              placeholder="months"
-            />
-          </Box>
-        </Stack>
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            Provision
+                          </Typography>
+                          <Typography as="p" variant="label2" mb={1}>
+                            {financingModule?.provision}
+                          </Typography>
+                        </Box>
+                        <Box ml="auto">
+                          <Stack direction="row" alignItems="center" gap={1}>
+                            <IconButton
+                              onClick={() => handleModulesEdit(financingModule?.['@type'], index)}>
+                              <Icon icon="carbon:edit" />
+                            </IconButton>
+                            <IconButton onClick={() => removeModules(index)}>
+                              <Icon icon="carbon:trash-can" />
+                            </IconButton>
+                          </Stack>
+                        </Box>
+                      </Stack>
+                    </Box>
+                    <Divider sx={{ borderColor: '#000' }} />
+                  </>
+                );
+              })}
+            </>
+          )}
+        </Box>
+        <Box>
+          <Button aria-describedby={id} variant="outlined" size="small" onClick={handlePoper}>
+            <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE" />
+            <Icon icon="uil:angle-down" width={25} />
+          </Button>
+          <Popper
+            id={id}
+            open={open}
+            anchorEl={anchorEl}
+            transition
+            sx={{ zIndex: 999 }}
+            placement="bottom-start">
+            {({ TransitionProps }) => (
+              <Fade {...TransitionProps} timeout={350}>
+                <Box
+                  sx={{
+                    border: '1px solid #cbcbcb',
+                    borderRadius: 1,
+                    boxShadow: 8,
+                    minWidth: '300px',
+                    p: 1,
+                    bgcolor: 'background.paper'
+                  }}>
+                  <ul
+                    className="no_styles"
+                    style={{ listStyle: 'none', margin: '4px', padding: 0 }}>
+                    <li style={{ marginBottom: '8px' }}>
+                      <Button
+                        variant="text"
+                        fullWidth
+                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                        onClick={() => handleSideBar(components[0])}>
+                        <Icon
+                          icon="typcn:plus"
+                          className="plus_icon"
+                          width={13}
+                          height={13}
+                          color="#222"
+                          style={{ marginRight: '8px' }}
+                        />
+                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />
+                      </Button>
+                    </li>
+                    <li style={{ marginBottom: '8px' }}>
+                      <Button
+                        variant="text"
+                        fullWidth
+                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                        onClick={() => handleSideBar(components[1])}>
+                        <Icon
+                          icon="typcn:plus"
+                          className="plus_icon"
+                          width={13}
+                          height={13}
+                          color="#222"
+                          style={{ marginRight: '8px' }}
+                        />
+                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.FORWARD_LOAN" />
+                      </Button>
+                    </li>
+                    <li style={{ marginBottom: '8px' }}>
+                      <Button
+                        variant="text"
+                        fullWidth
+                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                        onClick={() => handleSideBar(components[2])}>
+                        <Icon
+                          icon="typcn:plus"
+                          className="plus_icon"
+                          width={13}
+                          height={13}
+                          color="#222"
+                          style={{ marginRight: '8px' }}
+                        />
+                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.PERSONAL_LOAN" />
+                      </Button>
+                    </li>
+                    <li style={{ marginBottom: '8px' }}>
+                      <Button
+                        variant="text"
+                        fullWidth
+                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                        onClick={() => handleSideBar(components[3])}>
+                        <Icon
+                          icon="typcn:plus"
+                          className="plus_icon"
+                          width={13}
+                          height={13}
+                          color="#222"
+                          style={{ marginRight: '8px' }}
+                        />
+                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
+                      </Button>
+                    </li>
+                    {/* <li style={{ marginBottom: '8px' }}>
+                      <Typography as="p" variant="subtitle2">
+                        KWF
+                      </Typography>
+                      <ul
+                        className="no_styles"
+                        style={{ listStyle: 'none', margin: '4px', padding: 0 }}>
+                        <li>
+                          <Button
+                            variant="text"
+                            fullWidth
+                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}>
+                            <Icon
+                              icon="typcn:plus"
+                              className="plus_icon"
+                              width={13}
+                              height={13}
+                              color="#222"
+                              style={{ marginRight: '8px' }}
+                            />
+                            <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
+                          </Button>
+                        </li>
+                      </ul>
+                    </li> */}
+                  </ul>
+                </Box>
+              </Fade>
+            )}
+          </Popper>
+        </Box>
       </Box>
-      <Box flexBasis="5%" marginLeft="auto" textAlign="right">
-        <IconButton>
-          <Icon icon="carbon:trash-can" width={15} height={15} />
-        </IconButton>
-      </Box>
-    </Stack>
+      <Drawer
+        open={sideBar}
+        onClose={closeSideBar}
+        anchor="right"
+        sx={{
+          '& .MuiDrawer-paper': {
+            width: { xs: '100%', sm: 480 },
+            padding: '1rem 1rem 2rem 1rem'
+          }
+        }}>
+        {activeComponent && getComponent()}
+      </Drawer>
+    </>
   );
 }
 

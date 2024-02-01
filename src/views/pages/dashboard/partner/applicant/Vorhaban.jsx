@@ -26,10 +26,10 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const [loanType, setLoanType] = useState('KAUF_NEUBAU_VOM_BAUTRAEGER');
   const [accordian, setAccordian] = useState({
-    financialNeed: true,
+    financialNeed: false,
     assets: false,
     preferences: false,
-    financingRequest: false
+    financingRequest: true
   });
 
   useEffect(() => {
@@ -254,7 +254,7 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
       </Box>
       {/* Accrodian 3 */}
 
-      {/* <Box mt={4}>
+      <Box mt={4}>
         <Stack
           direction="row"
           gap={2}
@@ -275,19 +275,21 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
             />
           </Box>
 
-          <Box>preferences</Box>
+          <Box>
+            <Translations text="PREFERENCE.PREFERENCE" />
+          </Box>
           <Box marginLeft="auto">0 of 10 </Box>
         </Stack>
         <Box
           marginLeft="auto"
           sx={accordian.preferences ? { display: 'block' } : { display: 'none' }}>
-          <Preference formik={formik} />
+          <Preference submitForms={submitForms} setSubmitForms={setSubmitForms} />
         </Box>
-      </Box> */}
+      </Box>
 
       {/* Accrodian 4 */}
 
-      {/* <Box mt={4}>
+      <Box mt={4}>
         <Stack
           direction="row"
           gap={2}
@@ -310,13 +312,18 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
               style={!accordian.financingRequest ? { rotate: '360deg' } : { rotate: '180deg' }}
             />
           </Box>
-          <Box>Financing request</Box>
-          <Box marginLeft="auto">Overfinancing : €0</Box>
+          <Box>
+            <Translations text="PLAN_OBJECT_DATA.FINANCING_REQUEST" />
+          </Box>
+          <Box marginLeft="auto">
+            {' '}
+            <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €0
+          </Box>
         </Stack>
         <Box sx={accordian.financingRequest ? { display: 'block' } : { display: 'none' }}>
-          <FinanceRequest formik={formik} />
+          <FinanceRequest submitForms={submitForms} setSubmitForms={setSubmitForms} />
         </Box>
-      </Box> */}
+      </Box>
     </>
   );
 }

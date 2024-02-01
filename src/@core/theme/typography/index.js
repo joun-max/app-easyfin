@@ -43,7 +43,7 @@ const Typography = (theme) => {
     },
     subtitle2: {
       color: theme.palette.text.primary,
-      fontSize: '11px',
+      fontSize: '13px',
       fontWeight: '600 !important',
       lineHeight: '14px !important'
     },
@@ -56,7 +56,7 @@ const Typography = (theme) => {
     },
     body2: {
       color: theme.palette.text.primary,
-      fontSize: '15px',
+      fontSize: '14px',
       fontWeight: 600,
       lineHeight: '16px !important'
     },
@@ -71,6 +71,13 @@ const Typography = (theme) => {
       color: theme.palette.text.primary,
       fontSize: '15px',
       fontWeight: 400,
+      lineHeight: '16px !important',
+      display: 'block !important'
+    },
+    label3: {
+      color: theme.palette.text.primary,
+      fontSize: '14px',
+      fontWeight: 600,
       lineHeight: '16px !important',
       display: 'block !important'
     },

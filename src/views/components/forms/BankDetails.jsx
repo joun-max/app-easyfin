@@ -30,7 +30,10 @@ function BankDetails({ submitForms, setSubmitForms }) {
     onSubmit: (values) => {
       console.log('values', values);
       if (submitForms) {
-        console.log('values');
+        setApplicantData((prevState) => ({
+          ...prevState,
+          bankDetails: values
+        }));
       }
     }
   });

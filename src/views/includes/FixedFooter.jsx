@@ -59,7 +59,7 @@ function FixedFooter({ cancel, save, saving }) {
           </Box>
         )}
 
-        <Button variant="contained" size="small" onClick={save} sx={{ marginLeft: 'auto' }} disabled={saving}>
+        <Button variant="contained" onClick={save} sx={{ marginLeft: 'auto' }} disabled={saving}>
           <Translations text="COMMON.SAVE" />
         </Button>
       </Box>
