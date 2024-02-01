@@ -12,6 +12,9 @@ module.exports = {
     APP_URL: 'https://app.demo.easyfin.io',
     PUBLIC_URL: 'https://demo.easyfin.io'
   },
+  compiler: {
+    removeConsole: true
+  },
   eslint: {
     ignoreDuringBuilds: true
   }
