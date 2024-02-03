@@ -121,7 +121,8 @@ const App = (props) => {
         path.includes('/forgot-password')
       ) {
         return <>{page}</>;
-      } else {
+      } 
+      else {
         return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
 
         // return <Layout>{page}</Layout>;

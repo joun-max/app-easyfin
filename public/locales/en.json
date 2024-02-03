@@ -429,8 +429,26 @@
       "MONTHS": "Months",
       "START_OF_REPAYMENT": "Start of repayment",
       "DURATION": "Duration",
-      "FULL_PAYMENT":"Full payment",
-      "OTHER":"Other"
+      "FULL_PAYMENT": "Full payment",
+      "OTHER": "Other"
+    },
+    "KFW": {
+      "CREATE_HOME_OWNERSHIP": "Creating home ownership",
+      "CREATE_HOME_PROGRAM": "KfW owner-occupied property (124)",
+      "TERM_RATE_FIXATION": "Term/interest rate fixation/repayment-free",
+      "ENERGY_EFFICIENT": "Energy-efficient construction and renovation",
+      "ENERGY_EFFICIENT_PROGRAM": "KfW renovation or purchase of renovated home (261)",
+      "ENERGY_EFFICIENCY_HOUSE": "Energy efficiency house class",
+      "SERIAL_RENOVATION": "serial renovation",
+      "ENERGY_EFFICIENT_CONSTRUCTION":"Energy efficient construction",
+      "PROGRAM_297":"KfW residential buildings – private owner-occupation (297)",
+      "QNG_AVAILABLE":"QNG available",
+      "PROGRAM_298":"KfW residential buildings - investors / rentals (298)",
+      "PROGRAM_300":"KfW home ownership for families (300)",
+      "PROGRAM_159":"KfW age-appropriate conversion (159)",
+      "MODERNIZE_YOUR_LIVING":"Modernize your living space"
+
+
     }
   },
   "PREFERENCE": {
@@ -521,3 +539,4 @@
     "OTHER_PREFENCE": "Other preferences"
   }
 }
+

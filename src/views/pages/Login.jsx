@@ -68,9 +68,7 @@ const Login = () => {
           setLoading(false);
           localStorage.setItem('userData', JSON.stringify(res.data.user));
           localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
-          toast.success('Logged in successfully', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
+
           setUser({
             ...res.data.user,
             accessToken: res.data.accessToken,
@@ -78,10 +76,13 @@ const Login = () => {
           });
 
           if (!res.data.user.emailVerified) {
-            toast.success('Email is not verified', {
+            toast.error('Email is not verified', {
               position: toast.POSITION.BOTTOM_LEFT
             });
           } else {
+            toast.success('Logged in successfully', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
             if (res.data.user.roleId) {
               router.push('/dashboard');
             } else {
