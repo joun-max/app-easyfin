@@ -437,6 +437,22 @@
      
 
 
+    },
+    "KFW": {
+      "CREATE_HOME_OWNERSHIP": "Wohneigentum Schaffen",
+      "CREATE_HOME_PROGRAM": "KfW Selbstgenutztes Eigentum (124) ",
+      "TERM_RATE_FIXATION": "Laufzeit/Zinsbindung/Tilgungsfrei",
+      "ENERGY_EFFICIENT": "Energieeffizient Bauen und Sanieren",
+      "ENERGY_EFFICIENT_PROGRAM": "KfW Sanierung oder Kauf saniertes Eigenheim (261) ",
+      "ENERGY_EFFICIENCY_HOUSE": "Energieeffizienzhausklasse",
+      "SERIAL_RENOVATION": "serielle Sanierung",
+      "ENERGY_EFFICIENT_CONSTRUCTION":"Energieeffizient Bauen",
+      "PROGRAM_297":"KfW Wohngebäude – private Selbstnutzung (297)",
+      "QNG_AVAILABLE":"QNG vorhanden",
+      "PROGRAM_298":"KfW Wohngebäude - Kapitalanleger / Vermietung (298)",
+      "PROGRAM_300":"KfW Wohneigentum für Familien (300)",
+      "PROGRAM_159":" KfW Altersgerecht Umbauen (159)",
+      "MODERNIZE_YOUR_LIVING":"Wohnraum Modernisieren"
     }
   },
   "PREFERENCE": {

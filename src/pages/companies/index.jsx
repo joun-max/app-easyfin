@@ -1,26 +1,35 @@
 import { useAuth } from '@/hooks/useAuth';
 import Auth from '@/services/api/auth';
 import {
+  AppBar,
   Backdrop,
   Box,
   Button,
+  Chip,
   CircularProgress,
   Container,
   Grid,
+  Menu,
+  MenuItem,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
+  Toolbar,
   Typography
 } from '@mui/material';
 import Link from 'next/link';
 import { Router, useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
-
+import React, { useEffect, useState, useRef } from 'react';
+import { Icon } from '@iconify/react';
+import Logo from '@/images/logo.svg';
 import { rolesApi, invitesApi, partnerOnboardingList } from '@/services/api/private/index';
+import Image from 'next/image';
+import Translations from '@/layouts/components/Translations';
 
 function Companies() {
+  const refFramce = useRef(null);
   const { user, setUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [roles, setRoles] = useState([]);
@@ -28,6 +37,15 @@ function Companies() {
   const [onboardings, setOnboardings] = useState([]);
   const route = useRouter();
   const query = route.query;
+  const [anchorElSupport, setAnchorElSupport] = React.useState(null);
+  const openSupport = Boolean(anchorElSupport);
+
+  const handleSupportClick = (event) => {
+    setAnchorElSupport(event.currentTarget);
+  };
+  const handleSupportClose = () => {
+    setAnchorElSupport(null);
+  };
 
   useEffect(() => {
     preApis();
@@ -58,140 +76,264 @@ function Companies() {
       setLoading(false);
     }
   };
+  const sendMessageToChild = (item) => {
+    // Send a message to the child iframe
+    const message = {
+      userData: localStorage.getItem('userData'),
+      accessToken: localStorage.getItem('accessToken')
+    };
+    console.log('refFramce', refFramce, message);
+    // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
+    refFramce.current.contentWindow.postMessage(message, `${process.env.PUBLIC_URL}`);
+    window.location.href = `https://demo.easyfin.io/partner/onboarding/${item.profileId}/intro`;
+  };
+
+  const logout = () => {
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('userData');
+    route.push('/');
+  };
 
   return (
-    <Container maxWidth="lg">
-      <Grid container spacing={4} mt={'2rem'} mb={5}>
-        <Grid item xs={12}>
-          {query?.onboarding === 'saved' && (
-            <Box
-              sx={{
-                width: { xs: '100%', sm: '80%', md: '60%' },
-                backgroundColor: '#dbeddb',
-                borderRadius: '4px'
-              }}
-              p={4}
-              m={'auto'}>
-              <Typography as="h4" variant="h4" textAlign="center">
-                Onboarding process in complete. your profile is in review mode.
-              </Typography>
+    <>
+      <iframe
+        ref={(ref) => (refFramce.current = ref)}
+        src={`${process.env.PUBLIC_URL}`}
+        style={{ display: 'none', width: '100%', height: '450px' }}></iframe>
+      <AppBar
+        position="static"
+        sx={{
+          backgroundColor: '#fff',
+          boxShadow:
+            '0px 2px 4px -1px rgba(0,0,0,0.1), 0px 0px 2px 0px rgba(0,0,0,0.1), 0px 0px 3px 0px rgba(0,0,0,.1)',
+          padding: '5px 0 0 0'
+        }}>
+        <Container maxWidth="xl">
+          <Toolbar disableGutters sx={{ gap: '15px' }}>
+            <Box>
+              <Image src={Logo} width={300} height={60} alt="logo" />
             </Box>
-          )}
-        </Grid>
-        <Grid
-          item
-          xs={12}
-          sm={6}
-          sx={{ borderRight: '1px solid #222', borderBottom: '1px solid #222' }}>
-          <Typography as="h2" variant="h2">
-            Onboardings
-          </Typography>
+            <Box
+              marginLeft="auto"
+              justifyContent="end"
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '15px'
+              }}>
+              <Box
+                borderRight={'1px solid #bbb'}
+                sx={{ padding: { xs: '0 10px', sm: '0 15px', md: '0 32px' } }}>
+                <Typography
+                  as="p"
+                  color="text.primary"
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    cursor: 'pointer'
+                  }}
+                  onClick={handleSupportClick}
+                  aria-controls={openSupport ? 'basic-menu-support' : undefined}
+                  aria-haspopup="true"
+                  aria-expanded={openSupport ? 'true' : undefined}>
+                  <Icon
+                    icon="carbon:phone-filled"
+                    color="#1C84CA"
+                    width={20}
+                    style={{ marginRight: '8px' }}
+                  />
+                  <Typography as="span" sx={{ display: { xs: 'none', sm: 'block' } }}>
+                    <Translations text="Support" />
+                  </Typography>
+                </Typography>
 
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell as="th">S No.</TableCell>
-                <TableCell as="th">Action</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {onboardings.length > 0 && (
-                <>
-                  {onboardings.map((item, index) => {
-                    return (
-                      <TableRow key={index}>
-                        <TableCell as="td">{index + 1}</TableCell>
-                        <TableCell as="td">
-                          <Link
-                            href={`https://demo.easyfin.io/partner/onboarding/${item.profileId}/intro`}>
-                            <Button variant="conatined">Start Onboarding</Button>
-                          </Link>
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </>
-              )}
-            </TableBody>
-          </Table>
-        </Grid>
-        <Grid item xs={12} sm={6} sx={{ borderBottom: '1px solid #222' }}>
-          <Typography as="h2" variant="h2">
-            Roles
-          </Typography>
+                <Menu
+                  id="basic-menu-support"
+                  anchorEl={anchorElSupport}
+                  open={openSupport}
+                  onClose={handleSupportClose}
+                  MenuListProps={{
+                    'aria-labelledby': 'basic-button'
+                  }}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right'
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'right'
+                  }}>
+                  <MenuItem>0987-987-765</MenuItem>
+                </Menu>
+              </Box>
+              <Box sx={{ padding: { xs: '0 10px', sm: '0 15px', md: '0 32px' } }}>
+                <Button variant="text" onClick={logout}>
+                  Logout
+                </Button>
+              </Box>
+            </Box>
+          </Toolbar>
+        </Container>
+      </AppBar>
+      <Container maxWidth="lg">
+        <Box></Box>
+        <Grid container spacing={4} mt={'2rem'} mb={5} minHeight="80vh">
+          <Grid item xs={12}>
+            {query?.onboarding === 'saved' && (
+              <Box
+                sx={{
+                  width: { xs: '100%', sm: '80%', md: '60%' },
+                  backgroundColor: '#dbeddb',
+                  borderRadius: '4px'
+                }}
+                p={4}
+                m={'auto'}>
+                <Typography as="h4" variant="h4" textAlign="center">
+                  Onboarding process in complete. your profile is in review mode.
+                </Typography>
+              </Box>
+            )}
+          </Grid>
+          <Grid
+            item
+            xs={12}
+            sm={6}
+            sx={{ borderRight: '1px solid #222', borderBottom: '1px solid #222' }}>
+            <Typography as="h2" variant="h2">
+              Onboardings
+            </Typography>
 
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell as="th">S No.</TableCell>
-                <TableCell as="th">Role</TableCell>
-                <TableCell as="th">Action</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {roles.length > 0 && (
-                <>
-                  {roles.map((item, index) => {
-                    return (
-                      <TableRow key={index}>
-                        <TableCell as="td">{index + 1}</TableCell>
-                        <TableCell as="td">{item.role}</TableCell>
-                        <TableCell as="td">
-                          <Link href={'/dashboard/partner'}>
-                            <Button variant="contained">start</Button>
-                          </Link>
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </>
-              )}
-            </TableBody>
-          </Table>
-        </Grid>
-        <Grid item xs={12} sm={6} sx={{ borderRight: '1px solid #222' }}>
-          <Typography as="h2" variant="h2">
-            Invites
-          </Typography>
-
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableCell as="th">S No.</TableCell>
-                <TableCell as="th">Action</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {invites.length > 0 && (
-                <>
-                  {invites.map((item, index) => {
-                    return (
-                      <TableRow key={index}>
-                        <TableCell as="td">{index + 1}</TableCell>
-                        <TableCell as="td"></TableCell>
-                      </TableRow>
-                    );
-                  })}
-                </>
-              )}
-              {invites.length === 0 && (
+            <Table>
+              <TableHead>
                 <TableRow>
-                  <TableCell as="td" colSpan={2}>
-                    <Typography as="p" textAlign={'center'}>
-                      No Invites
-                    </Typography>
-                  </TableCell>
+                  <TableCell as="th">S No.</TableCell>
+                  <TableCell as="th">Action</TableCell>
                 </TableRow>
-              )}
-            </TableBody>
-          </Table>
+              </TableHead>
+              <TableBody>
+                {onboardings.length > 0 && (
+                  <>
+                    {onboardings.map((item, index) => {
+                      return (
+                        <TableRow key={index}>
+                          <TableCell as="td">{index + 1}</TableCell>
+                          <TableCell as="td">
+                            <Button variant="contained" onClick={() => sendMessageToChild(item)}>
+                              Start Onboarding
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </>
+                )}
+                {onboardings.length === 0 && (
+                  <TableRow>
+                    <TableCell as="td" colSpan={2}>
+                      <Typography as="p" textAlign={'center'}>
+                        No onboardings
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </Grid>
+          <Grid item xs={12} sm={6} sx={{ borderBottom: '1px solid #222' }}>
+            <Typography as="h2" variant="h2">
+              Roles
+            </Typography>
+
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell as="th">S No.</TableCell>
+                  <TableCell as="th">Role</TableCell>
+                  <TableCell as="th">Action</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {roles.length > 0 && (
+                  <>
+                    {roles.map((item, index) => {
+                      return (
+                        <TableRow key={index}>
+                          <TableCell as="td">{index + 1}</TableCell>
+                          <TableCell as="td">{item.role}</TableCell>
+                          <TableCell as="td">
+                            {item.active && (
+                              <Link href={'/dashboard/partner'}>
+                                <Button variant="contained">start</Button>
+                              </Link>
+                            )}
+
+                            {!item.active && <Chip color="error" label="In-active" />}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </>
+                )}
+                {roles.length === 0 && (
+                  <TableRow>
+                    <TableCell as="td" colSpan={2}>
+                      <Typography as="p" textAlign={'center'}>
+                        No roles
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </Grid>
+          <Grid item xs={12} sm={6} sx={{ borderRight: '1px solid #222' }}>
+            <Typography as="h2" variant="h2">
+              Invites
+            </Typography>
+
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell as="th">S No.</TableCell>
+                  <TableCell as="th">Action</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {invites.length > 0 && (
+                  <>
+                    {invites.map((item, index) => {
+                      return (
+                        <TableRow key={index}>
+                          <TableCell as="td">{index + 1}</TableCell>
+                          <TableCell as="td">
+                            {item.accepted && <Chip size="small" label="Accpted" color="success" />}
+                            {item.declined && <Chip size="small" label="Declined" color="error" />}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </>
+                )}
+                {invites.length === 0 && (
+                  <TableRow>
+                    <TableCell as="td" colSpan={2}>
+                      <Typography as="p" textAlign={'center'}>
+                        No Invites
+                      </Typography>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </Grid>
+          <Grid item xs={12} sm={6}></Grid>
         </Grid>
-        <Grid item xs={12} sm={6}></Grid>
-      </Grid>
-      <Backdrop open={loading}>
-        <CircularProgress />
-      </Backdrop>
-    </Container>
+        <Backdrop open={loading}>
+          <CircularProgress />
+        </Backdrop>
+      </Container>
+    </>
   );
 }
 

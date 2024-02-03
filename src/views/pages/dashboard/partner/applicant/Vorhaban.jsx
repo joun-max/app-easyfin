@@ -26,10 +26,10 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const [loanType, setLoanType] = useState('KAUF_NEUBAU_VOM_BAUTRAEGER');
   const [accordian, setAccordian] = useState({
-    financialNeed: false,
+    financialNeed: true,
     assets: false,
     preferences: false,
-    financingRequest: true
+    financingRequest: false
   });
 
   useEffect(() => {

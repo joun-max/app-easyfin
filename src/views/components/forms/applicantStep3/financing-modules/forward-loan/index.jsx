@@ -115,7 +115,7 @@ function ForwardLoan({ close, editKey = undefined }) {
   };
 
   return (
-    <>{console.log("EDITKEY",editKey)}
+    <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography as="p" variant="h5">
           <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.FORWARD_LOAN" />

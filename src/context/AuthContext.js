@@ -81,6 +81,9 @@ const AuthProvider = ({ children }) => {
               setLoading(false);
               setUser(res.data.user);
               localStorage.setItem('userData', JSON.stringify(res.data.user));
+              if (!res.data.user.roleId) {
+                router.push('/companies');
+              }
             } else {
               setLoading(false);
               setUser(null);

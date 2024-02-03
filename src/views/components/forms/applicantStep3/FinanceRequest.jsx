@@ -18,7 +18,13 @@ import ForwardLoan from './financing-modules/forward-loan';
 import PersonalLoan from './financing-modules/personal-loan';
 import VariableLoan from './financing-modules/variable-loan';
 import { useAuth } from '@/hooks/useAuth';
-import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
+import { FinancingModulesEnum, KfwProgramEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
+import KfwHomeOwnership from './financing-modules/kfw-home-ownership';
+import KfwEnergy from './financing-modules/kfw-energy';
+import Kfw297 from './financing-modules/kfw-297';
+import Kfw298 from './financing-modules/kfw-298';
+import Kfw300 from './financing-modules/kfw-300';
+import Kfw159 from './financing-modules/kfw159';
 
 function FinanceRequest() {
   const { applicantData, setApplicantData } = useAuth();
@@ -27,7 +33,18 @@ function FinanceRequest() {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [sideBar, setSideBar] = React.useState(false);
   const [activeComponent, setActiveComponent] = React.useState(undefined);
-  const components = ['AnnuityLoan', 'ForwardLoan', 'PersonalLoan', 'VariableLoan'];
+  const components = [
+    'AnnuityLoan',
+    'ForwardLoan',
+    'PersonalLoan',
+    'VariableLoan',
+    'Creating home ownership',
+    'Energy-efficient construction and renovation',
+    'Kfw-297',
+    'Kfw-298',
+    'Kfw-300',
+    'Kfw-159'
+  ];
   const handlePoper = (event) => {
     setAnchorEl(event.currentTarget);
     setOpen((previousOpen) => !previousOpen);
@@ -36,10 +53,16 @@ function FinanceRequest() {
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
-  const handleSideBar = (comp) => {
-    setSideBar(true);
-    setActiveComponent(comp);
-    setOpen(false);
+  const handleSideBar = (comp, mode = undefined) => {
+    if (applicantData?.financeRequirement?.financingModules?.length < 5 && mode === undefined) {
+      setSideBar(true);
+      setActiveComponent(comp);
+      setOpen(false);
+    } else {
+      setSideBar(true);
+      setActiveComponent(comp);
+      setOpen(false);
+    }
   };
 
   const closeSideBar = () => {
@@ -57,19 +80,46 @@ function FinanceRequest() {
       return <PersonalLoan close={closeSideBar} editKey={editKey} />;
     } else if (activeComponent === components[3]) {
       return <VariableLoan close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[4]) {
+      return <KfwHomeOwnership close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[5]) {
+      return <KfwEnergy close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[6]) {
+      return <Kfw297 close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[7]) {
+      return <Kfw298 close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[8]) {
+      return <Kfw300 close={closeSideBar} editKey={editKey} />;
+    } else if (activeComponent === components[9]) {
+      return <Kfw159 close={closeSideBar} editKey={editKey} />;
     }
   };
 
   const handleModulesEdit = (modul, i) => {
+    console.log(modul);
     setEditKey(i);
-    if (modul === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
-      handleSideBar(components[0]);
-    } else if (modul === FinancingModulesEnum.FORWARDDARLEHEN) {
-      handleSideBar(components[1]);
-    } else if (modul === FinancingModulesEnum.PRIVATDARLEHEN) {
-      handleSideBar(components[2]);
-    } else if (modul === FinancingModulesEnum.VARIABLES_DARLEHEN) {
-      handleSideBar(components[3]);
+    if (modul?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
+      handleSideBar(components[0], 'edit');
+    } else if (modul?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) {
+      handleSideBar(components[1], 'edit');
+    } else if (modul?.['@type'] === FinancingModulesEnum.PRIVATDARLEHEN) {
+      handleSideBar(components[2], 'edit');
+    } else if (modul?.['@type'] === FinancingModulesEnum.VARIABLES_DARLEHEN) {
+      handleSideBar(components[3], 'edit');
+    } else if (modul?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN) {
+      if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_124) {
+        handleSideBar(components[4], 'edit');
+      } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG) {
+        handleSideBar(components[5], 'edit');
+      } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_297) {
+        handleSideBar(components[6], 'edit');
+      } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_298) {
+        handleSideBar(components[7], 'edit');
+      } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_300) {
+        handleSideBar(components[8], 'edit');
+      } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_159) {
+        handleSideBar(components[9], 'edit');
+      }
     }
   };
 
@@ -95,6 +145,68 @@ function FinanceRequest() {
       return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.PERSONAL_LOAN" />;
     } else if (finModule?.['@type'] === FinancingModulesEnum.VARIABLES_DARLEHEN) {
       return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />;
+    } else if (finModule?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN) {
+      if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_124) {
+        return (
+          <>
+            <Translations text="PLAN_OBJECT_DATA.KFW.CREATE_HOME_OWNERSHIP" />
+            <br />
+            <Typography as="p" variant="subtitle2">
+              <Translations text="PLAN_OBJECT_DATA.KFW.CREATE_HOME_PROGRAM" />
+            </Typography>
+          </>
+        );
+      } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG) {
+        return (
+          <>
+            <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT" />
+            <br />
+            <Typography as="p" variant="subtitle2">
+              <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_PROGRAM" />
+            </Typography>
+          </>
+        );
+      } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_297) {
+        return (
+          <>
+            <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_CONSTRUCTION" />
+            <br />
+            <Typography as="p" variant="subtitle2">
+              <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_297" />
+            </Typography>
+          </>
+        );
+      } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_298) {
+        return (
+          <>
+            <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_CONSTRUCTION" />
+            <br />
+            <Typography as="p" variant="subtitle2">
+              <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_298" />
+            </Typography>
+          </>
+        );
+      } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_300) {
+        return (
+          <>
+            <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_CONSTRUCTION" />
+            <br />
+            <Typography as="p" variant="subtitle2">
+              <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_300" />
+            </Typography>
+          </>
+        );
+      } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_159) {
+        return (
+          <>
+            <Translations text="PLAN_OBJECT_DATA.KFW.MODERNIZE_YOUR_LIVING" />
+            <br />
+            <Typography as="p" variant="subtitle2">
+              <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_159" />
+            </Typography>
+          </>
+        );
+      }
     } else {
       return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />;
     }
@@ -200,19 +312,80 @@ function FinanceRequest() {
                             </Box>
                           </>
                         )}
+                        {financingModule?.['@type'] !== FinancingModulesEnum.KFW_DARLEHEN && (
+                          <Box>
+                            <Typography as="p" variant="label1" mb={1}>
+                              Provision
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {financingModule?.provision}
+                            </Typography>
+                          </Box>
+                        )}
+                        {financingModule?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN && (
+                          <>
+                            <Box>
+                              <Typography as="p" variant="label1" mb={1}>
+                                <Translations text="PLAN_OBJECT_DATA.KFW.TERM_RATE_FIXATION" />
+                              </Typography>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {financingModule?.program?.termInyears
+                                  ? financingModule?.program?.termInyears + 'LZ /'
+                                  : ''}
+                                {financingModule?.program?.fixedInterestInyears
+                                  ? financingModule?.program?.fixedInterestInyears + 'ZB /'
+                                  : ''}
+                                {financingModule?.program?.repaymentFreeStartupYears
+                                  ? financingModule?.program?.repaymentFreeStartupYears + 'TA'
+                                  : ''}
+                              </Typography>
+                            </Box>
+                            {financingModule?.program?.['@type'] ===
+                              KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG && (
+                              <>
+                                <Box>
+                                  <Typography as="p" variant="label1" mb={1}>
+                                    <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENCY_HOUSE" />
+                                  </Typography>
+                                  <Typography as="p" variant="label2" mb={1}>
+                                    {financingModule?.program?.kfwEnergyEfficiencyStandard}
+                                  </Typography>
+                                </Box>
+                                <Box>
+                                  <Typography as="p" variant="label1" mb={1}>
+                                    <Translations text="PLAN_OBJECT_DATA.KFW.SERIAL_RENOVATION" />
+                                  </Typography>
+                                  <Typography as="p" variant="label2" mb={1}>
+                                    {financingModule?.program?.kfwRenovationRoadmapAhead
+                                      ? 'true'
+                                      : 'false'}
+                                  </Typography>
+                                </Box>
+                              </>
+                            )}
 
-                        <Box>
-                          <Typography as="p" variant="label1" mb={1}>
-                            Provision
-                          </Typography>
-                          <Typography as="p" variant="label2" mb={1}>
-                            {financingModule?.provision}
-                          </Typography>
-                        </Box>
+                            {financingModule?.program?.['@type'] ===
+                              KfwProgramEnum.KFW_PROGRAMM_297 ||
+                              financingModule?.program?.['@type'] ===
+                                KfwProgramEnum.KFW_PROGRAMM_298 ||
+                              (financingModule?.program?.['@type'] ===
+                                KfwProgramEnum.KFW_PROGRAMM_300 && (
+                                <Box>
+                                  <Typography as="p" variant="label1" mb={1}>
+                                    <Translations text="PLAN_OBJECT_DATA.KFW.QNG_AVAILABLE" />
+                                  </Typography>
+                                  <Typography as="p" variant="label2" mb={1}>
+                                    {financingModule?.program?.kfwEnergieEffizienzStandard
+                                      ? 'KLIMAFREUNDLICH_QNG'
+                                      : 'KLIMAFREUNDLICH_STANDARD'}
+                                  </Typography>
+                                </Box>
+                              ))}
+                          </>
+                        )}
                         <Box ml="auto">
                           <Stack direction="row" alignItems="center" gap={1}>
-                            <IconButton
-                              onClick={() => handleModulesEdit(financingModule?.['@type'], index)}>
+                            <IconButton onClick={() => handleModulesEdit(financingModule, index)}>
                               <Icon icon="carbon:edit" />
                             </IconButton>
                             <IconButton onClick={() => removeModules(index)}>
@@ -323,7 +496,7 @@ function FinanceRequest() {
                         <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
                       </Button>
                     </li>
-                    {/* <li style={{ marginBottom: '8px' }}>
+                    <li style={{ marginBottom: '8px' }}>
                       <Typography as="p" variant="subtitle2">
                         KWF
                       </Typography>
@@ -334,7 +507,8 @@ function FinanceRequest() {
                           <Button
                             variant="text"
                             fullWidth
-                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}>
+                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                            onClick={() => handleSideBar(components[4])}>
                             <Icon
                               icon="typcn:plus"
                               className="plus_icon"
@@ -343,11 +517,102 @@ function FinanceRequest() {
                               color="#222"
                               style={{ marginRight: '8px' }}
                             />
-                            <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
+
+                            <Translations text="PLAN_OBJECT_DATA.KFW.CREATE_HOME_PROGRAM" />
+                          </Button>
+                        </li>
+                        <li>
+                          <Button
+                            variant="text"
+                            fullWidth
+                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                            onClick={() => handleSideBar(components[5])}>
+                            <Icon
+                              icon="typcn:plus"
+                              className="plus_icon"
+                              width={13}
+                              height={13}
+                              color="#222"
+                              style={{ marginRight: '8px' }}
+                            />
+
+                            <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_PROGRAM" />
+                          </Button>
+                        </li>
+                        <li>
+                          <Button
+                            variant="text"
+                            fullWidth
+                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                            onClick={() => handleSideBar(components[6])}>
+                            <Icon
+                              icon="typcn:plus"
+                              className="plus_icon"
+                              width={13}
+                              height={13}
+                              color="#222"
+                              style={{ marginRight: '8px' }}
+                            />
+
+                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_297" />
+                          </Button>
+                        </li>
+                        <li>
+                          <Button
+                            variant="text"
+                            fullWidth
+                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                            onClick={() => handleSideBar(components[7])}>
+                            <Icon
+                              icon="typcn:plus"
+                              className="plus_icon"
+                              width={13}
+                              height={13}
+                              color="#222"
+                              style={{ marginRight: '8px' }}
+                            />
+
+                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_298" />
+                          </Button>
+                        </li>
+                        <li>
+                          <Button
+                            variant="text"
+                            fullWidth
+                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                            onClick={() => handleSideBar(components[8])}>
+                            <Icon
+                              icon="typcn:plus"
+                              className="plus_icon"
+                              width={13}
+                              height={13}
+                              color="#222"
+                              style={{ marginRight: '8px' }}
+                            />
+
+                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_300" />
+                          </Button>
+                        </li>
+                        <li>
+                          <Button
+                            variant="text"
+                            fullWidth
+                            sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                            onClick={() => handleSideBar(components[9])}>
+                            <Icon
+                              icon="typcn:plus"
+                              className="plus_icon"
+                              width={13}
+                              height={13}
+                              color="#222"
+                              style={{ marginRight: '8px' }}
+                            />
+
+                            <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_159" />
                           </Button>
                         </li>
                       </ul>
-                    </li> */}
+                    </li>
                   </ul>
                 </Box>
               </Fade>
