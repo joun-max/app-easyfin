@@ -37,7 +37,7 @@ import { LoadingButton } from '@mui/lab';
 
 const Login = () => {
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [loging, setLoging] = useState(false);
   const [showPassword, setShowPassword] = useState(true);
   const { setUser } = useAuth();
@@ -125,202 +125,198 @@ const Login = () => {
 
   return (
     <Container maxWidth="lg">
-      {!loading && (
-        <Grid container overflow={'hidden'}>
-          <Grid item xs={12} sm={12} md={6}>
-            <Stack
-              direction="row"
-              className={`${styles.user_data_section}`}
-              sx={{ position: 'relative', overflow: 'hidden' }}>
-              <Box
-                sx={{ margin: 'auto', position: 'relative' }}
-                className={`${styles.form_wrapper}`}>
-                <Box textAlign="center">
-                  <Image src={Logo} alt="logo" width={300} height={70} style={{ width: '100%' }} />
-                </Box>
+      <Grid container overflow={'hidden'}>
+        <Grid item xs={12} sm={12} md={6}>
+          <Stack
+            direction="row"
+            className={`${styles.user_data_section}`}
+            sx={{ position: 'relative', overflow: 'hidden' }}>
+            <Box sx={{ margin: 'auto', position: 'relative' }} className={`${styles.form_wrapper}`}>
+              <Box textAlign="center">
+                <Image src={Logo} alt="logo" width={300} height={70} style={{ width: '100%' }} />
+              </Box>
 
-                <form
-                  noValidate
-                  onSubmit={handleSubmit(submit)}
-                  className="user-data-form mt-40 lg-mt-30">
-                  <Grid container spacing={3}>
-                    <Grid item xs={12}>
-                      <FormControl fullWidth className="input-group-meta mb-25">
-                        <Typography as="label" className={styles.required}>
-                          Email
-                        </Typography>
-                        <Controller
-                          name="email"
-                          control={control}
-                          render={({ field: { value, onChange, onBlur } }) => (
-                            <TextField
-                              size="small"
-                              type="email"
-                              value={value}
-                              onChange={onChange}
-                              onBlur={onBlur}
-                              error={errors.email}
-                              helperText={errors.email && errors.email.message}
-                            />
-                          )}
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={12}>
-                      <FormControl fullWidth className="input-group-meta mb-25">
-                        <Typography
-                          as="label"
-                          className={styles.required}
-                          sx={{ position: 'relative' }}>
-                          Password
-                          <Tooltip
-                            position="top"
-                            title={
-                              <>
-                                Your password must meet following criteria:
-                                <ul
+              <form
+                noValidate
+                onSubmit={handleSubmit(submit)}
+                className="user-data-form mt-40 lg-mt-30">
+                <Grid container spacing={3}>
+                  <Grid item xs={12}>
+                    <FormControl fullWidth className="input-group-meta mb-25">
+                      <Typography as="label" className={styles.required}>
+                        Email
+                      </Typography>
+                      <Controller
+                        name="email"
+                        control={control}
+                        render={({ field: { value, onChange, onBlur } }) => (
+                          <TextField
+                            size="small"
+                            type="email"
+                            value={value}
+                            onChange={onChange}
+                            onBlur={onBlur}
+                            error={errors.email}
+                            helperText={errors.email && errors.email.message}
+                          />
+                        )}
+                      />
+                    </FormControl>
+                  </Grid>
+                  <Grid item xs={12}>
+                    <FormControl fullWidth className="input-group-meta mb-25">
+                      <Typography
+                        as="label"
+                        className={styles.required}
+                        sx={{ position: 'relative' }}>
+                        Password
+                        <Tooltip
+                          position="top"
+                          title={
+                            <>
+                              Your password must meet following criteria:
+                              <ul
+                                style={{
+                                  listStyle: 'disc',
+                                  marginLeft: '1rem'
+                                }}>
+                                <li
                                   style={{
-                                    listStyle: 'disc',
-                                    marginLeft: '1rem'
+                                    padding: '3px 0'
                                   }}>
-                                  <li
-                                    style={{
-                                      padding: '3px 0'
-                                    }}>
-                                    Atleast 8 characters long.
-                                  </li>
-                                  <li
-                                    style={{
-                                      paddingBottom: '3px'
-                                    }}>
-                                    Atleast one capital letter(AZ).
-                                  </li>
-                                  <li
-                                    style={{
-                                      paddingBottom: '3px'
-                                    }}>
-                                    Atleast one lowercase letter(az).
-                                  </li>
-                                  <li
-                                    style={{
-                                      paddingBottom: '3px'
-                                    }}>
-                                    Atleast one digit(0-9).
-                                  </li>
-                                  <li
-                                    style={{
-                                      paddingBottom: '3px'
-                                    }}>
-                                    Atleast one special characters(@#$%^*!).
-                                  </li>
-                                </ul>
-                              </>
-                            }>
-                            <Box
-                              sx={{
-                                position: 'absolute',
-                                left: '75px',
-                                top: 0
-                              }}>
-                              <Icon icon="charm:info" />
-                            </Box>
-                          </Tooltip>
-                        </Typography>
-                        <Controller
-                          name="password"
-                          control={control}
-                          render={({ field: { value, onChange, onBlur } }) => (
-                            <TextField
-                              size="small"
-                              type={showPassword ? 'password' : 'text'}
-                              value={value}
-                              onChange={onChange}
-                              onBlur={onBlur}
-                              InputProps={{
-                                endAdornment: (
-                                  <InputAdornment position="end">
-                                    <IconButton
-                                      aria-label="toggle password visibility"
-                                      onClick={() => setShowPassword((prevState) => !prevState)}>
-                                      {showPassword ? (
-                                        <Icon icon="mdi:eye-off-outline" />
-                                      ) : (
-                                        <Icon icon="mdi:eye-outline" />
-                                      )}
-                                    </IconButton>
-                                  </InputAdornment>
-                                )
-                              }}
-                              error={errors.password}
-                              helperText={errors.password && errors.password.message}
-                            />
-                          )}
-                        />
-                        {/* {errors.password && (
+                                  Atleast 8 characters long.
+                                </li>
+                                <li
+                                  style={{
+                                    paddingBottom: '3px'
+                                  }}>
+                                  Atleast one capital letter(AZ).
+                                </li>
+                                <li
+                                  style={{
+                                    paddingBottom: '3px'
+                                  }}>
+                                  Atleast one lowercase letter(az).
+                                </li>
+                                <li
+                                  style={{
+                                    paddingBottom: '3px'
+                                  }}>
+                                  Atleast one digit(0-9).
+                                </li>
+                                <li
+                                  style={{
+                                    paddingBottom: '3px'
+                                  }}>
+                                  Atleast one special characters(@#$%^*!).
+                                </li>
+                              </ul>
+                            </>
+                          }>
+                          <Box
+                            sx={{
+                              position: 'absolute',
+                              left: '75px',
+                              top: 0
+                            }}>
+                            <Icon icon="charm:info" />
+                          </Box>
+                        </Tooltip>
+                      </Typography>
+                      <Controller
+                        name="password"
+                        control={control}
+                        render={({ field: { value, onChange, onBlur } }) => (
+                          <TextField
+                            size="small"
+                            type={showPassword ? 'password' : 'text'}
+                            value={value}
+                            onChange={onChange}
+                            onBlur={onBlur}
+                            InputProps={{
+                              endAdornment: (
+                                <InputAdornment position="end">
+                                  <IconButton
+                                    aria-label="toggle password visibility"
+                                    onClick={() => setShowPassword((prevState) => !prevState)}>
+                                    {showPassword ? (
+                                      <Icon icon="mdi:eye-off-outline" />
+                                    ) : (
+                                      <Icon icon="mdi:eye-outline" />
+                                    )}
+                                  </IconButton>
+                                </InputAdornment>
+                              )
+                            }}
+                            error={errors.password}
+                            helperText={errors.password && errors.password.message}
+                          />
+                        )}
+                      />
+                      {/* {errors.password && (
                                           <small className='text-danger'>
                                               {errors.password.message}
                                           </small>
                                       )} */}
-                      </FormControl>
-                    </Grid>
-
-                    <Grid item xs={12}>
-                      <Stack direction="row" justifyContent="space-between" alignItems="center">
-                        <Box className="">
-                          <FormGroup>
-                            <Controller
-                              name="keepLogedIn"
-                              control={control}
-                              render={({ field: { value, onChange, onBlur } }) => (
-                                <FormControlLabel
-                                  control={<Checkbox onChange={onChange} />}
-                                  label=" Keep me logged in"
-                                />
-                              )}
-                            />
-                          </FormGroup>
-                        </Box>
-                        <Box>
-                          <Link
-                            href={`${process.env.PUBLIC_URL}/forgot-password`}
-                            className="no_styles">
-                            <Typography as="span" color="primary.main">
-                              Forget Password?
-                            </Typography>
-                          </Link>
-                        </Box>
-                      </Stack>
-                    </Grid>
-                    <Grid item xs={12}>
-                      {loging && (
-                        <LoadingButton
-                          loading
-                          variant="outlined"
-                          sx={{ textTransform: 'initial', width: '100%' }}>
-                          Login
-                        </LoadingButton>
-                      )}
-                      {!loging && (
-                        <Button
-                          fullWidth
-                          variant="contained"
-                          sx={{ textTransform: 'initial' }}
-                          type="submit">
-                          Login
-                        </Button>
-                      )}
-                    </Grid>
+                    </FormControl>
                   </Grid>
-                </form>
-              </Box>
-            </Stack>
-          </Grid>
-          <Grid item xs={12} sm={12} md={6} position="relative">
-            <Box className="auth_banner"></Box>
-            {/* <Image src={AuthBanner} fill={1} alt="banner" /> */}
-          </Grid>
+
+                  <Grid item xs={12}>
+                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                      <Box className="">
+                        <FormGroup>
+                          <Controller
+                            name="keepLogedIn"
+                            control={control}
+                            render={({ field: { value, onChange, onBlur } }) => (
+                              <FormControlLabel
+                                control={<Checkbox onChange={onChange} />}
+                                label=" Keep me logged in"
+                              />
+                            )}
+                          />
+                        </FormGroup>
+                      </Box>
+                      <Box>
+                        <Link
+                          href={`${process.env.PUBLIC_URL}/forgot-password`}
+                          className="no_styles">
+                          <Typography as="span" color="primary.main">
+                            Forget Password?
+                          </Typography>
+                        </Link>
+                      </Box>
+                    </Stack>
+                  </Grid>
+                  <Grid item xs={12}>
+                    {loging && (
+                      <LoadingButton
+                        loading
+                        variant="outlined"
+                        sx={{ textTransform: 'initial', width: '100%' }}>
+                        Login
+                      </LoadingButton>
+                    )}
+                    {!loging && (
+                      <Button
+                        fullWidth
+                        variant="contained"
+                        sx={{ textTransform: 'initial' }}
+                        type="submit">
+                        Login
+                      </Button>
+                    )}
+                  </Grid>
+                </Grid>
+              </form>
+            </Box>
+          </Stack>
         </Grid>
-      )}
+        <Grid item xs={12} sm={12} md={6} position="relative">
+          <Box className="auth_banner"></Box>
+          {/* <Image src={AuthBanner} fill={1} alt="banner" /> */}
+        </Grid>
+      </Grid>
 
       {loading && (
         <Backdrop open={loading}>
