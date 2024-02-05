@@ -69,28 +69,35 @@ const Login = () => {
       .then((res) => {
         if (res && res.success) {
           setLoging(false);
-          localStorage.setItem('userData', JSON.stringify(res.data.user));
-          localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
+          if (res.data.user.accountType === 'PARTNER') {
+            localStorage.setItem('userData', JSON.stringify(res.data.user));
+            localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
 
-          setUser({
-            ...res.data.user,
-            accessToken: res.data.accessToken,
-            role: 'admin'
-          });
+            setUser({
+              ...res.data.user,
+              accessToken: res.data.accessToken,
+              role: 'admin'
+            });
 
-          if (!res.data.user.emailVerified) {
-            toast.error('Email is not verified', {
-              position: toast.POSITION.BOTTOM_LEFT
-            });
-          } else {
-            toast.success('Logged in successfully', {
-              position: toast.POSITION.BOTTOM_LEFT
-            });
-            if (res.data.user.roleId) {
-              router.push('/dashboard');
+            if (!res.data.user.emailVerified) {
+              toast.error('Email is not verified', {
+                position: toast.POSITION.BOTTOM_LEFT
+              });
             } else {
-              router.push(`/companies`);
+              toast.success('Logged in successfully', {
+                position: toast.POSITION.BOTTOM_LEFT
+              });
+              if (res.data.user.roleId) {
+                router.push('/dashboard');
+              } else {
+                router.push(`/companies`);
+              }
             }
+          } else {
+            toast.error('Unauthorized login', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+            router.push('/signin');
           }
         } else if (res && !res.success) {
           setLoging(false);
@@ -114,7 +121,7 @@ const Login = () => {
           });
         }
       })
-      .catch((err) => {
+      .catch(() => {
         setLoging(false);
 
         toast.error('Login failed !', {

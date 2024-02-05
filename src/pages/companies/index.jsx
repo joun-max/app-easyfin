@@ -27,6 +27,7 @@ import Logo from '@/images/logo.svg';
 import { rolesApi, invitesApi, partnerOnboardingList } from '@/services/api/private/index';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
+import BlankLayout from '@/@core/layouts/BlankLayout';
 
 function Companies() {
   const refFramce = useRef(null);
@@ -100,7 +101,7 @@ function Companies() {
         ref={(ref) => (refFramce.current = ref)}
         src={`${process.env.PUBLIC_URL}`}
         style={{ display: 'none', width: '100%', height: '450px' }}></iframe>
-      <AppBar
+      {/* <AppBar
         position="static"
         sx={{
           backgroundColor: '#fff',
@@ -175,7 +176,7 @@ function Companies() {
             </Box>
           </Toolbar>
         </Container>
-      </AppBar>
+      </AppBar> */}
       <Container maxWidth="lg">
         <Box></Box>
         <Grid container spacing={4} mt={'2rem'} mb={5} minHeight="80vh">
@@ -336,5 +337,8 @@ function Companies() {
     </>
   );
 }
+
+Companies.getLayout = (page) => <BlankLayout>{page}</BlankLayout>;
+Companies.guestGuard = false;
 
 export default Companies;
