@@ -65,16 +65,26 @@ const AuthProvider = ({ children }) => {
         validateToken(storedToken)
           .then((res) => {
             if (res.success) {
-              setLoading(false);
-              setUser({ ...res.data.user, role: 'admin' });
-              localStorage.setItem('userData', JSON.stringify({ ...res.data.user, role: 'admin' }));
-              if (!res.data.user.roleId) {
-                router.push('/companies');
+              if (res.data.user.accountType === 'PARTNER') {
+                setLoading(false);
+                setUser({ ...res.data.user, role: 'admin' });
+                localStorage.setItem(
+                  'userData',
+                  JSON.stringify({ ...res.data.user, role: 'admin' })
+                );
+                if (!res.data.user.roleId) {
+                  router.push('/companies');
+                }
+              } else {
+                setLoading(false);
+                setUser(null);
+                window.localStorage.removeItem('userData');
+                router.replace('/signin');
               }
             } else {
               setLoading(false);
               setUser(null);
-              localStorage.removeItem('userData');
+              window.localStorage.removeItem('userData');
               router.replace('/signin');
             }
           })
