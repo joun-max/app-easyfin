@@ -196,7 +196,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       </Stack>
       <Box className="bg_main applicant_form" mt={1}>
         <Stack direction="row" alignItems="center" gap="1rem">
-          {!formik.values?.buildingSavingContracts && (
+          {!formik.values?.buildingSavingContracts.length && (
             <Stack
               direction="row"
               alignItems="center"
@@ -213,7 +213,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
               </Box>
             </Stack>
           )}
-          {!formik.values?.lifeOrPensionInsurance && (
+          {!formik.values?.lifeOrPensionInsurance.length && (
             <Stack
               direction="row"
               alignItems="center"
@@ -356,7 +356,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalBankAndSavingsBalance && (
+        {formik.values?.totalBankAndSavingsBalance?.creditBalance && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
@@ -468,7 +468,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalPortfolioAssets && (
+        {formik.values?.totalPortfolioAssets?.depositValue && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
@@ -576,7 +576,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalOtherAssets && (
+        {formik.values?.totalOtherAssets?.currentValue && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
@@ -599,7 +599,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     fullWidth
                     type="number"
                     className="w_100 c_input border_0"
-                    name="totalOtherAssets.depositValue"
+                    name="totalOtherAssets.currentValue"
                     value={formik.values?.totalOtherAssets?.currentValue}
                     onChange={formik.handleChange}
                     onBlur={(e) =>
@@ -682,7 +682,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalSavingsPlans && (
+        {formik.values?.totalSavingsPlans?.currentValue && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
@@ -705,7 +705,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     fullWidth
                     type="number"
                     className="w_100 c_input border_0"
-                    name="totalSavingsPlans.depositValue"
+                    name="totalSavingsPlans.currentValue"
                     value={formik.values?.totalSavingsPlans?.currentValue}
                     onChange={formik.handleChange}
                     onBlur={(e) =>
