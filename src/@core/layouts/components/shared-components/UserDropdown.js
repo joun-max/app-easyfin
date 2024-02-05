@@ -182,7 +182,12 @@ const UserDropdown = (props) => {
         </MenuItemStyled>
 
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
-        <MenuItemStyled sx={{ p: 0 }} onClick={() => handleDropdownClose()}>
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            router.push('/settings');
+            handleDropdownClose();
+          }}>
           <Box sx={styles}>
             <Icon icon="tabler:settings" />
             Settings
