@@ -12,35 +12,29 @@ const AuthGuard = (props) => {
   const auth = useAuth();
   const router = useRouter();
   const path = router.pathname;
-  useEffect(
-    () => {
-      if (!router.isReady) {
-        return;
-      }
+  useEffect(() => {
+    if (!router.isReady) {
+      return;
+    }
 
-      if (
-        auth.user === null &&
-        !localStorage.getItem('userData') &&
-        !path.includes('/account-switch') &&
-        !path.includes('/forgot-password')
-      ) {
-        if (router.asPath !== '/') {
-          router.replace({
-            pathname: '/'
-            // query: { returnUrl: router.asPath }
-          });
-        } else {
-          router.replace('/');
-        }
+    if (
+      auth.user === null &&
+      !window.localStorage.getItem('userData') &&
+      !path.includes('/account-switch')
+    ) {
+      if (router.asPath !== '/') {
+        router.replace({
+          pathname: '/signin'
+        });
+      } else {
+        router.replace('/signin');
       }
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [router.route]
-  );
+    }
+  }, [router.route]);
 
-  // if (auth.loading || auth.user === null) {
-  //   return fallback;
-  // }
+  if (auth.loading || auth.user === null) {
+    return fallback;
+  }
 
   return <>{children}</>;
 };

@@ -30,12 +30,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
 
   const formik = useFormik({
     initialValues:
-      Object.keys(applicantData?.households[0].applicants.secondApplicant).length > 0
-        ? applicantData?.households[0].applicants.secondApplicant
+      applicantData?.households?.[0]?.applicants?.secondApplicant &&
+      Object.keys(applicantData?.households?.[0]?.applicants?.secondApplicant).length > 0
+        ? applicantData?.households?.[0]?.applicants?.secondApplicant
         : FormInitialstate.applicant,
     enableReinitialize: true,
     onSubmit: (values) => {
-      console.log('values', values);
+      console.log('second applicant values', values);
       if (submitForms) collectData('secondApplicant', values);
     }
   });
@@ -56,7 +57,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   };
 
   const resetSecondApplicant = () => {
-    console.log('CLICKED');
     formik.resetForm(FormInitialstate.applicant);
     setApplicantData((prevState) => ({
       ...prevState,
@@ -72,7 +72,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
 
   const secApplicantRefId = () => {
     let ranDomId = uid.rnd();
-    formik.setFieldValue('refId', ranDomId);
+    // formik.setFieldValue('refId', ranDomId);
     setApplicantData((prevState) => ({
       ...prevState,
       households: prevState.households.map((houshold) => ({
@@ -161,7 +161,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 name={`personData.person.firstName`}
                 value={formik.values.personData?.person?.firstName}
                 onChange={formik.handleChange}
-                onBlur={() => secApplicantRefId()}
+                // onBlur={() => secApplicantRefId()}
                 error={
                   formik.touched.personData?.person?.firstName &&
                   Boolean(formik.errors.personData?.person?.firstName)

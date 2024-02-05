@@ -5,7 +5,7 @@ import '@/styles/app.scss';
 
 // ** Next Imports
 import Head from 'next/head';
-import { Router, useRouter } from 'next/router';
+import { Router } from 'next/router';
 // ** Loader Import
 import NProgress from 'nprogress';
 
@@ -56,7 +56,7 @@ import 'src/iconify-bundle/icons-bundle-react';
 // import BlankLayout from '@/@core/layouts/BlankLayout';
 import 'react-toastify/dist/ReactToastify.css';
 import { useEffect } from 'react';
-import Script from 'next/script';
+
 // ** Global css styles
 // import '../../styles/globals.css'
 
@@ -88,7 +88,6 @@ const Guard = ({ children, authGuard, guestGuard }) => {
 // ** Configure JSS & ClassName
 const App = (props) => {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
-  const router = useRouter();
 
   useEffect(() => {
     const handleAppMessage = (event) => {
@@ -109,24 +108,10 @@ const App = (props) => {
   // Variables
   const contentHeightFixed = Component.contentHeightFixed ?? false;
 
-  let path = router.pathname;
   const getLayout =
     Component.getLayout ??
     ((page) => {
-      if (path.includes('/dashboard') || path.includes('/settings')) {
-        return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
-      } else if (
-        path.includes('/') ||
-        path.includes('/login') ||
-        path.includes('/forgot-password')
-      ) {
-        return <>{page}</>;
-      } 
-      else {
-        return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
-
-        // return <Layout>{page}</Layout>;
-      }
+      return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
     });
   const setConfig = Component.setConfig ?? undefined;
   const authGuard = Component.authGuard ?? true;
@@ -149,18 +134,13 @@ const App = (props) => {
                 return (
                   <ThemeComponent settings={settings}>
                     <WindowWrapper>
+                      {console.log(guestGuard, authGuard)}
                       <Guard authGuard={authGuard} guestGuard={guestGuard}>
                         <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
                           {getLayout(<Component {...pageProps} />)}
                         </AclGuard>
                       </Guard>
                     </WindowWrapper>
-                    {/* <ReactHotToast>
-                      <Toaster
-                        position={settings.toastPosition}
-                        toastOptions={{ className: 'react-hot-toast', duration: 5000 }}
-                      />
-                    </ReactHotToast> */}
                   </ThemeComponent>
                 );
               }}
@@ -168,12 +148,6 @@ const App = (props) => {
           </SettingsProvider>
         </AuthProvider>
       </CacheProvider>
-      {/* ) : (       
-        <>
-         <AuthProvider>{getLayout(<Component {...pageProps} />)}</AuthProvider>
-        
-      </>
-      )} */}
     </>
   );
 };

@@ -57,21 +57,8 @@ const AuthProvider = ({ children }) => {
 
     window.addEventListener('message', handleAppMessage, false);
 
-    console.log('AUTHHH');
-
-    let user = localStorage.getItem('userData') ? JSON.parse(localStorage.getItem('userData')) : '';
-    if (user) {
-      user['role'] = 'admin';
-      setUser(user);
-    }
-
-    // if (user && (path.includes('/') || path.includes('/forgot-password'))) {
-    //   router.push('/companies');
-    // }
-
     const initAuth = async () => {
-      //  debugger
-      const storedToken = localStorage.getItem('accessToken');
+      const storedToken = window.localStorage.getItem('accessToken');
       if (storedToken) {
         setLoading(true);
         //mock.restore()
@@ -79,8 +66,8 @@ const AuthProvider = ({ children }) => {
           .then((res) => {
             if (res.success) {
               setLoading(false);
-              setUser(res.data.user);
-              localStorage.setItem('userData', JSON.stringify(res.data.user));
+              setUser({ ...res.data.user, role: 'admin' });
+              localStorage.setItem('userData', JSON.stringify({ ...res.data.user, role: 'admin' }));
               if (!res.data.user.roleId) {
                 router.push('/companies');
               }
@@ -88,26 +75,27 @@ const AuthProvider = ({ children }) => {
               setLoading(false);
               setUser(null);
               localStorage.removeItem('userData');
-              router.push('/');
+              router.replace('/signin');
             }
           })
           .catch(() => {
             setLoading(false);
             setUser(null);
-            router.push('/');
+            router.replace('/signin');
           });
       } else {
         setLoading(false);
-        setUser(null);
-        localStorage.removeItem('userData');
-        router.push('/');
+        // setUser(null);
+        // localStorage.removeItem('userData');
+        // router.push('/');
       }
     };
 
-    if (path.includes('/dashboard') || path.includes('/companies')) {
-      initAuth();
-    }
-    setLoading(false);
+    // if (path.includes('/dashboard') || path.includes('/companies')) {
+    //   initAuth();
+    // }
+    initAuth();
+    // setLoading(false);
     return () => {
       window.removeEventListener('message', handleAppMessage);
     };
@@ -139,7 +127,7 @@ const AuthProvider = ({ children }) => {
     setUser(null);
     window.localStorage.removeItem('userData');
     window.localStorage.removeItem(authConfig.storageTokenKeyName);
-    router.push('/');
+    router.push('/signin');
   };
 
   const handleRegister = (params, errorCallback) => {
