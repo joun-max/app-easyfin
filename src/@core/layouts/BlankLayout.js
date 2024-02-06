@@ -5,7 +5,7 @@ import BlankHeader from '../../views/includes/BlankHeader';
 // Styled component for Blank Layout component
 const BlankLayoutWrapper = styled(Box)(({ theme }) => ({
   // height: '100vh',
-  backgroundColor: '#F8F7FA',
+  backgroundColor: '#FFFFFF',
   // For V1 Blank layout pages
   '& .content-center': {
     display: 'flex',
@@ -27,7 +27,7 @@ const BlankLayoutWrapper = styled(Box)(({ theme }) => ({
 const BlankLayout = ({ children }) => {
   return (
     <BlankLayoutWrapper className="layout-wrapper">
-      <BlankHeader />
+      {/* <BlankHeader /> */}
       <Box
         pb={8}
         className="app-content"

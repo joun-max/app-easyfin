@@ -31,7 +31,7 @@ import {
   Container
 } from '@mui/material';
 import styles from '@/styles/Auth.module.css';
-import AuthBanner from '@/images/AuthBanner.jpg';
+import AuthBanner from '@/images/finance-image.jpg';
 import Logo from '@/images/logo.svg';
 import { LoadingButton } from '@mui/lab';
 
@@ -132,7 +132,7 @@ const Login = () => {
 
   return (
     <Container maxWidth="lg">
-      <Grid container overflow={'hidden'}>
+      <Grid container overflow={'hidden'} spacing={4}>
         <Grid item xs={12} sm={12} md={6}>
           <Stack
             direction="row"
@@ -319,9 +319,15 @@ const Login = () => {
             </Box>
           </Stack>
         </Grid>
-        <Grid item xs={12} sm={12} md={6} position="relative">
-          <Box className="auth_banner"></Box>
-          {/* <Image src={AuthBanner} fill={1} alt="banner" /> */}
+        <Grid item xs={12} sm={12} md={6} position="relative" sx={{ margin: 'auto' }}>
+          {/* <Box className='auth_banner'></Box> */}
+          <Image
+            src={AuthBanner}
+            width={400}
+            height={750}
+            alt="banner"
+            style={{ height: 'auto', width: '100%' }}
+          />
         </Grid>
       </Grid>
 

@@ -101,7 +101,7 @@ function Companies() {
         ref={(ref) => (refFramce.current = ref)}
         src={`${process.env.PUBLIC_URL}`}
         style={{ display: 'none', width: '100%', height: '450px' }}></iframe>
-      {/* <AppBar
+      <AppBar
         position="static"
         sx={{
           backgroundColor: '#fff',
@@ -112,7 +112,9 @@ function Companies() {
         <Container maxWidth="xl">
           <Toolbar disableGutters sx={{ gap: '15px' }}>
             <Box>
-              <Image src={Logo} width={300} height={60} alt="logo" />
+              <Link href="/dashboard">
+                <Image src={Logo} width={300} height={60} alt="logo" />
+              </Link>
             </Box>
             <Box
               marginLeft="auto"
@@ -176,7 +178,7 @@ function Companies() {
             </Box>
           </Toolbar>
         </Container>
-      </AppBar> */}
+      </AppBar>
       <Container maxWidth="lg">
         <Box></Box>
         <Grid container spacing={4} mt={'2rem'} mb={5} minHeight="80vh">

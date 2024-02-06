@@ -23,7 +23,7 @@ const DefaultPalette = (mode, skin) => {
       light: lightColor,
       lightPaperBg: whiteColor,
       darkPaperBg: darkPaperBgColor,
-      bodyBg: mode === 'light' ? '#F8F7FA' : '#25293C',
+      bodyBg: mode === 'light' ? '#FFFFFF' : '#25293C',
       trackBg: mode === 'light' ? '#F1F0F2' : '#3B405B',
       avatarBg: mode === 'light' ? '#F6F6F7' : '#4A5072',
       tableHeaderBg: mode === 'light' ? '#F6F6F7' : '#4A5072'
