@@ -291,7 +291,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 <Translations text="COMMON.ADDRESS.ADDRESS" />
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
                 <Translations text="COMMON.ADDRESS.STREET" />
               </Typography>
@@ -304,7 +304,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-            <Grid item xs={12} sm={2}>
+            <Grid item xs={12} sm={4}>
               <Typography as="label" variant="body1" mb={1}>
                 <Translations text="COMMON.ADDRESS.HOUSE_NO" />
               </Typography>
@@ -330,7 +330,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
                 <Translations text="COMMON.ADDRESS.CITY" />
               </Typography>
@@ -364,7 +364,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 <Translations text="COMMON.ADDRESS.PREVIOUS_ADDRESS" />
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
                 <Translations text="COMMON.ADDRESS.STREET" />
               </Typography>
@@ -377,7 +377,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-            <Grid item xs={12} sm={2}>
+            <Grid item xs={12} sm={4}>
               <Typography as="label" variant="body1" mb={1}>
                 <Translations text="COMMON.ADDRESS.HOUSE_NO" />
               </Typography>
@@ -403,7 +403,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={12} sm={3}>
               <Typography as="label" variant="body1" mb={1}>
                 <Translations text="COMMON.ADDRESS.CITY" />
               </Typography>

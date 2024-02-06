@@ -21,6 +21,7 @@ import Preference from '@/views/components/forms/applicantStep3/Preference';
 import FinanceRequest from '@/views/components/forms/applicantStep3/FinanceRequest';
 import { CsSelectSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 function Vorhaban({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
@@ -196,13 +197,17 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
             {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
               (loanType === 'KAPITALBESCHAFFUNG' && (
                 <Box mt={4}>
-                  <Capital formik={formik} />
+                  <ErrorBoundary>
+                    <Capital formik={formik} />
+                  </ErrorBoundary>
                 </Box>
               ))}
 
             <Box mt={4}>{/* <LoanFinanceObject formik={formik} /> */}</Box>
             <Box mt={4}>
-              <FinancingCost formik={formik} />
+              <ErrorBoundary>
+                <FinancingCost formik={formik} />
+              </ErrorBoundary>
             </Box>
           </Box>
         </Box>
@@ -244,11 +249,15 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
           <Box mt={4}>{/* <PersonContribution formik={formik} /> */}</Box>
 
           <Box mt={4}>
-            <AssetsUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} />
+            <ErrorBoundary>
+              <AssetsUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} />
+            </ErrorBoundary>
           </Box>
           {/* <Box mt={4}><PropertyUsedHousehold formik={formik} /></Box> */}
           <Box mt={4}>
-            <ExternalLoans submitForms={submitForms} setSubmitForms={setSubmitForms} />
+            <ErrorBoundary>
+              <ExternalLoans submitForms={submitForms} setSubmitForms={setSubmitForms} />
+            </ErrorBoundary>
           </Box>
         </Box>
       </Box>

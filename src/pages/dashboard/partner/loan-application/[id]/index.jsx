@@ -279,7 +279,7 @@ function LoanApplication({ id }) {
   return (
     <>
       <Grid container spacing={4}>
-        <Grid item xs={12} sm={12} md={12} lg={9}>
+        <Grid item xs={12} sm={12} md={12} lg={9} xl={10}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
             {console.log('submitForms', submitForms)}
             <Box
@@ -516,7 +516,14 @@ function LoanApplication({ id }) {
             )}
           </Box>
         </Grid>
-        <Grid item xs={12} lg={3} sx={{ display: { md: 'none', lg: 'block' } }}>
+        <Grid
+          item
+          xs={12}
+          lg={3}
+          xl={2}
+          justifySelf={'end'}
+          margin="0 auto"
+          sx={{ display: { md: 'none', lg: 'block' } }}>
           <Box
             as={Card}
             boxShadow={4}
@@ -529,7 +536,8 @@ function LoanApplication({ id }) {
               boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
 
               marginTop: '2rem',
-              zIndex: -1
+              zIndex: -1,
+              maxWidth: '300px'
             }}>
             <Box textAlign="center">
               <Icon icon="ri:customer-service-2-line" width={80} style={{ marginBottom: '1rem' }} />

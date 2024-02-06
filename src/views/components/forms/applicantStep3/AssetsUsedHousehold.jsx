@@ -10,14 +10,13 @@ import {
   Typography,
   InputAdornment
 } from '@mui/material';
-import React, { useState } from 'react';
+import React from 'react';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { useFormik } from 'formik';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums ';
-import * as yup from 'yup';
 
 function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData } = useAuth();
@@ -29,26 +28,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   // };
 
   const initialState = {
-    totalBankAndSavingsBalance: {
-      creditBalance: '',
-      intIncomeYearly: '',
-      usage: {}
-    },
-    totalSavingsPlans: {
-      currentValue: '',
-      amountMonthly: '',
-      usage: {}
-    },
-    totalPortfolioAssets: {
-      depositValue: '',
-      usage: {}
-    },
+    totalBankAndSavingsBalance: '',
+    totalSavingsPlans: '',
+    totalPortfolioAssets: '',
     buildingSavingContracts: [],
     lifeOrPensionInsurance: [],
-    totalOtherAssets: {
-      currentValue: '',
-      usage: {}
-    }
+    totalOtherAssets: ''
   };
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.assets
@@ -85,6 +70,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
         usage: {}
       });
     }
+    if (key === 'BANKING_AND_SAVINGS') {
+      formik.setFieldValue(`totalBankAndSavingsBalance`, {
+        creditBalance: '',
+        intIncomeYearly: '',
+        usage: {}
+      });
+    }
   };
 
   const removeField = (key, index = undefined) => {
@@ -94,12 +86,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       formik.setFieldValue(`${key}`, rwv.length > 0 ? rwv : null);
       setApplicantData((prevState) => ({
         ...prevState,
-        households: prevState.households.map((household) => ({
+        households: prevState?.households.map((household) => ({
           ...household,
           financialSituation: {
-            ...household.financialSituation,
+            ...household?.financialSituation,
             assets: {
-              ...household.financialSituation.assets,
+              ...household?.financialSituation?.assets,
               [key]: rwv.length > 0 ? rwv : null
             }
           }
@@ -109,12 +101,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       formik.setFieldValue(`${key}`, null);
       setApplicantData((prevState) => ({
         ...prevState,
-        households: prevState.households.map((household) => ({
+        households: prevState?.households.map((household) => ({
           ...household,
           financialSituation: {
-            ...household.financialSituation,
+            ...household?.financialSituation,
             assets: {
-              ...household.financialSituation.assets,
+              ...household?.financialSituation?.assets,
               [key]: null
             }
           }
@@ -180,7 +172,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
     <form>
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
-          <Translations text="PLAN_OBJECT_DATA.ASSETS_TO_BE_USED" /> :{' '}
+          <Translations text="PLAN_OBJECT_DATA.ASSETS_TO_BE_USED" /> :
           {
             applicantData.households?.['']?.applicants?.firstApplicant?.personData?.person
               ?.firstName
@@ -190,13 +182,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           <Translations text="PLAN_OBJECT_DATA.ASSIGNED_ASSETS" />: 0 €
         </Box>
         <Box>
-          {' '}
           <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />: 0 €
         </Box>
       </Stack>
       <Box className="bg_main applicant_form" mt={1}>
         <Stack direction="row" alignItems="center" gap="1rem">
-          {!formik.values?.buildingSavingContracts.length && (
+          {!formik.values?.buildingSavingContracts?.length && (
             <Stack
               direction="row"
               alignItems="center"
@@ -213,7 +204,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
               </Box>
             </Stack>
           )}
-          {!formik.values?.lifeOrPensionInsurance.length && (
+          {!formik.values?.lifeOrPensionInsurance?.length && (
             <Stack
               direction="row"
               alignItems="center"
@@ -226,6 +217,23 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
               <Box>
                 <Typography as="p" color="primary.main" variant="label2">
                   <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
+                </Typography>
+              </Box>
+            </Stack>
+          )}
+          {!formik.values?.totalBankAndSavingsBalance && (
+            <Stack
+              direction="row"
+              alignItems="center"
+              gap={2}
+              sx={{ cursor: 'pointer' }}
+              onClick={() => addToFieldArray('BANKING_AND_SAVINGS')}>
+              <Box>
+                <Icon icon="typcn:plus" className="plus_icon" width={16} height={16} />
+              </Box>
+              <Box>
+                <Typography as="p" color="primary.main" variant="label2">
+                  <Translations text="HOUSEHOLD.ASSETS.BANKING_AND_SAVINGS" />
                 </Typography>
               </Box>
             </Stack>
@@ -356,7 +364,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalBankAndSavingsBalance?.creditBalance && (
+        {formik.values?.totalBankAndSavingsBalance && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
@@ -468,7 +476,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalPortfolioAssets?.depositValue && (
+        {formik.values?.totalPortfolioAssets && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
@@ -576,7 +584,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalOtherAssets?.currentValue && (
+        {formik.values?.totalOtherAssets && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
@@ -682,7 +690,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           </>
         )}
 
-        {formik.values?.totalSavingsPlans?.currentValue && (
+        {formik.values?.totalSavingsPlans && (
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 

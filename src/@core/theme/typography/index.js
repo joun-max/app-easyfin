@@ -50,7 +50,7 @@ const Typography = (theme) => {
     body1: {
       color: theme.palette.text.primary,
       fontFamily: "'Roboto', sans-serif",
-      fontSize: '1rem',
+      fontSize: '15px',
       fontWeight: 500,
       verticalAlign: 'inherit'
     },
