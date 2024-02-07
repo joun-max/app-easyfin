@@ -25,6 +25,7 @@ import CreateLoan from '@/views/components/forms/CreateLoan';
 import { exportToEuropaceApi, loanApplicationApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
+import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
 
 const LoanApplications = ({ customers }) => {
   const { user } = useAuth();
@@ -32,15 +33,15 @@ const LoanApplications = ({ customers }) => {
   const [rows, setRows] = useState([]);
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
-  const [anchorEl, setAnchorEl] = React.useState([]);
+  const [anchorEl, setAnchorEl] = React.useState({});
+  const [activeRow, setActiveRow] = useState(null);
+  const [exportSideBar, setExportSideBar] = useState(null);
 
   const handleActionClick = (id, event) => {
-    let anch = anchorEl;
-    anch[id] = event.target;
-    setAnchorEl(anch);
+    setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
   };
   const handleActionClose = (id) => {
-    setAnchorEl((prev) => prev.map((item) => item !== id));
+    setAnchorEl((prev) => ({ ...prev, [id]: null }));
   };
 
   useEffect(() => {
@@ -225,32 +226,37 @@ const LoanApplications = ({ customers }) => {
       sortable: false,
       renderCell: ({ row }) => {
         return (
-          <Stack direction="row" alignItems="center">
-            <Link href={`/dashboard/partner/loan-application/${row.id}`}>
-              <IconButton>
-                <Icon icon="tabler:eye" />
-              </IconButton>
-            </Link>
-            <IconButton id="basic-button" onClick={(e) => handleActionClick(row.id, e)}>
-              <Icon icon="bi:three-dots-vertical" />
-            </IconButton>
-            <Menu
-              id={`b-${row.id}`}
-              anchorEl={anchorEl[row.id]}
-              open={Boolean(anchorEl[row.id])}
-              // onClose={(e) => handleActionClose(row.id, e)}
-              MenuListProps={{
-                'aria-labelledby': 'basic-button'
-              }}>
-              <MenuItem
-                onClick={(e) => {
-                  exportToEuropace(row.id);
-                  handleActionClose(row.id, e);
-                }}>
-                Export to europace
-              </MenuItem>
-            </Menu>
-          </Stack>
+          <>
+            <Stack direction="row" alignItems="center">
+              <Link href={`/dashboard/partner/loan-application/${row.id}`}>
+                <IconButton>
+                  <Icon icon="tabler:eye" />
+                </IconButton>
+              </Link>
+              <Box>
+                <IconButton id="basic-button" onClick={(e) => handleActionClick(row.id, e)}>
+                  <Icon icon="bi:three-dots-vertical" />
+                </IconButton>{' '}
+                <Menu
+                  id={`b-${row.id}`}
+                  anchorEl={anchorEl[row.id]}
+                  open={Boolean(anchorEl[row.id])}
+                  onClose={(e) => handleActionClose(row.id, e)}
+                  MenuListProps={{
+                    'aria-labelledby': 'basic-button'
+                  }}>
+                  <MenuItem
+                    onClick={(e) => {
+                      setActiveRow(row);
+                      setExportSideBar(true);
+                      handleActionClose(row.id, e);
+                    }}>
+                    Export to europace
+                  </MenuItem>
+                </Menu>
+              </Box>
+            </Stack>
+          </>
         );
       }
     }
@@ -258,6 +264,10 @@ const LoanApplications = ({ customers }) => {
 
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
+  };
+  const closeExportSideBAr = () => {
+    setExportSideBar((prevState) => !prevState);
+    setActiveRow(null);
   };
 
   return (
@@ -299,6 +309,7 @@ const LoanApplications = ({ customers }) => {
         </CardContent>
       </Card>
 
+      {/* New application  */}
       <Drawer
         anchor="right"
         open={sideDrawer}
@@ -323,6 +334,17 @@ const LoanApplications = ({ customers }) => {
           </Box>
         </Stack>
         <CreateLoan close={newApplicantForm} reload={setReload} customers={customers} />
+      </Drawer>
+
+      {/* Export to europase */}
+      <Drawer
+        anchor="right"
+        open={exportSideBar}
+        onClose={closeExportSideBAr}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 2rem' }
+        }}>
+        <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
       </Drawer>
       <ToastContainer />
     </>

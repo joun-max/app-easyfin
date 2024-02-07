@@ -9,14 +9,24 @@ import {
   Typography,
   Modal,
   Box,
-  TextField
+  TextField,
+  Backdrop,
+  CircularProgress
 } from '@mui/material';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import EuropaceLogo from '@/images/europace_logo.svg';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { Icon } from '@iconify/react';
+import {
+  EurospaceAccountAdd,
+  EurospaceAccountCallBack,
+  EurospaceAccountDelete,
+  EurospaceIntigrationLists
+} from '@/services/api/private/Intigrations';
+import { ToastContainer, toast } from 'react-toastify';
+import { useRouter } from 'next/router';
 
 const style = {
   position: 'absolute',
@@ -30,10 +40,12 @@ const style = {
   p: 4
 };
 
-function Intigrations() {
-  const [companies, setCompanies] = useState([]);
+function Intigrations(props) {
+  const [intigrationAccounts, setIntigrationAccounts] = useState([]);
   const [accountModal, setAccountModal] = useState(false);
-
+  const [loading, setLoading] = useState(true);
+  const [reload, setReload] = useState(false);
+  const router = useRouter();
   const schema = yup.object({
     name: yup.string().required('Feild is required')
   });
@@ -43,10 +55,76 @@ function Intigrations() {
     validationSchema: schema,
     onSubmit: (values) => {
       console.log('valuesErors', values);
-      setCompanies((prev) => [...prev, values]);
-      setAccountModal(false);
+      addEuropaceAccount(values);
     }
   });
+
+  const addEuropaceAccount = (value) => {
+    setLoading(true);
+    EurospaceAccountAdd(value)
+      .then((res) => {
+        if (res && res.success) {
+          setIntigrationAccounts((prev) => [...prev, value]);
+          setAccountModal(false);
+          formik.resetForm();
+          let link = res.data.redirectUrl;
+          window.location.href = link;
+        } else {
+          toast.error('Somthing went wrong', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => console.log('CATCH ERROR'));
+  };
+
+  const getEuropaceAccountList = () => {
+    setLoading(true);
+    setTimeout(() => {
+      EurospaceIntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            setIntigrationAccounts(res.data?.integrations);
+            console.log('EURPPASE ACCOUNTS LISTS');
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoading(false);
+        });
+    }, 500);
+  };
+
+  const getCallBack = () => {
+    setLoading(true);
+    setTimeout(() => {
+      EurospaceAccountCallBack({ code: props?.code, state: props?.stet })
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            router.replace('/settings', undefined, { shallow: true });
+          } else {
+            setLoading(false);
+            router.replace('/settings', undefined, { shallow: true });
+            toast.error('Somthing went wrong', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        })
+        .catch(() => setLoading(false));
+    }, 500);
+  };
+
+  useEffect(() => {
+    getEuropaceAccountList();
+  }, [reload]);
+
+  useEffect(() => {
+    if (props?.code && props?.stet) {
+      getCallBack();
+    }
+  }, [props]);
 
   const handleOpen = () => {
     setAccountModal(true);
@@ -55,9 +133,27 @@ function Intigrations() {
     setAccountModal(false);
   };
 
-  const removeCompanies = (name) => {
-    const flt = companies.filter((item) => item.name !== name);
-    setCompanies([...flt]);
+  const removeintigrationAccounts = (id) => {
+    setLoading(true);
+    EurospaceAccountDelete(id)
+      .then((res) => {
+        if (res & res.success) {
+          const flt = intigrationAccounts.filter((item) => item._id !== id);
+          setIntigrationAccounts([...flt]);
+        } else {
+          setLoading(false);
+
+          toast.error('Account deletion failed', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => {
+        toast.error('Somthing went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setLoading(false);
+      });
   };
 
   return (
@@ -107,29 +203,57 @@ function Intigrations() {
           </Stack>
 
           <Box>
-            {companies.length > 0 && (
+            {intigrationAccounts.length > 0 && (
               <>
-                {companies.map((item, index) => {
+                {intigrationAccounts.map((item, index) => {
                   return (
                     <Stack
                       direction="row"
-                      justifyContent="space-between"
+                      // justifyContent="space-between"
+                      gap={2}
                       alignItems="center"
                       key={index}
                       mb={3}
+                      flexWrap="wrap"
                       borderBottom="1px solid #999"
                       pb={3}>
                       <Box>
                         <Typography as="p" variant="label2">
-                          {item.name}
+                          {item?.settings?.label}
                         </Typography>
                       </Box>
-                      <Box>
+                      {item?.settings.services?.baufismart && (
+                        <Box marginLeft="auto">
+                          <Chip
+                            color="warning"
+                            label="Baufismart"
+                            size="small"
+                            sx={{ borderRadius: '5px', fontSize: '13px' }}
+                          />
+                        </Box>
+                      )}
+                      {item?.settings.services?.kreditsmart && (
+                        <Box marginLeft="auto">
+                          <Chip
+                            color="info"
+                            label="Kreditsmart"
+                            size="small"
+                            sx={{ borderRadius: '5px', fontSize: '13px' }}
+                          />
+                        </Box>
+                      )}
+
+                      <Box marginLeft="auto">
+                        <Typography as="p" variant="subtitle1">
+                          {item?.settings?.partnerId}
+                        </Typography>
+                      </Box>
+                      <Box marginLeft="auto">
                         <Icon
                           icon="tabler:trash"
                           color="#F00"
                           style={{ cursor: 'pointer' }}
-                          onClick={() => removeCompanies(item.name)}
+                          onClick={() => removeintigrationAccounts(item._id)}
                         />
                       </Box>
                     </Stack>
@@ -186,6 +310,10 @@ function Intigrations() {
           </form>
         </Box>
       </Modal>
+      <Backdrop sx={{ zIndex: '99999' }} open={loading}>
+        <CircularProgress />
+      </Backdrop>
+      <ToastContainer />
     </>
   );
 }

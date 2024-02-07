@@ -155,6 +155,9 @@ export const CsSelect = styled(Select)(() => ({
   },
   '& .MuiInputBase-root': {
     height: '40px'
+  },
+  '& .Mui-selected': {
+    backgroundColor: 'rgba(26, 131, 203, 0.08) !important'
   }
 }));
 

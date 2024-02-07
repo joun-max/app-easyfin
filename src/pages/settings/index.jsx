@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Tabs, Tab, Typography, Box, Card, CardHeader } from '@mui/material';
 import Intigrations from '@/views/pages/settings/Intigrations';
 
-function Settings() {
+function Settings(props) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -24,7 +24,7 @@ function Settings() {
           <Tab label="Intigrations" {...a11yProps(0)} />
         </Tabs>
         <TabPanel value={value} index={0}>
-          <Intigrations />
+          <Intigrations {...props} />
         </TabPanel>
       </Box>
     </>
@@ -32,6 +32,14 @@ function Settings() {
 }
 
 export default Settings;
+
+export async function getServerSideProps(context) {
+  if (context?.query?.code) {
+    return { props: { code: context?.query?.code, stet: context?.query?.state } };
+  } else {
+    return { props: {} };
+  }
+}
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;

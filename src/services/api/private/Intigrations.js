@@ -1,0 +1,96 @@
+import LocalServices from '@/services/LocalServices';
+import axios from 'axios';
+
+axios.interceptors.response.use(
+  (response) => {
+    console.log('RESPONSE', response);
+    return response;
+  },
+  function (error) {
+    const originalRequest = error.config;
+    console.log(
+      'INTERPERTOR',
+      error.response.status === 401,
+      error.response.data?.error?.code === 'TOKEN_EXPIRED'
+    );
+    if (error.response.status === 401 && error.response.data?.error?.code === 'TOKEN_EXPIRED') {
+      console.log('INSIDE INTERSEPTOR');
+      originalRequest._retry = true;
+      const access_token = error.response.data.data.accessToken;
+      LocalServices.setService('token', access_token);
+      axios.options.headers.Authorization = `Bearer ${access_token}`;
+      return axios(originalRequest);
+    }
+    if (error.response.status === 403 && error.response.data?.error?.code === 'TOKEN_REVOKED') {
+      // redirectToLoginPage();
+    }
+    return Promise.reject(error);
+  }
+);
+
+// function redirectToLoginPage() {
+
+//   localStorage.removeItem('userData');
+//   localStorage.removeItem('accessToken');
+//   window.location.href = '/';
+// }
+
+export const EurospaceIntigrationLists = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${process.env.API_URL_APP}/integrations/europace/list`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
+export const EurospaceAccountAdd = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${process.env.API_URL_APP}/integrations/europace/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
+export const EurospaceAccountCallBack = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${process.env.API_URL_APP}/integrations/europace/callback`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
+export const EurospaceAccountDelete = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${process.env.API_URL_APP}/integrations/${id}/deactivate`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};

@@ -22,18 +22,18 @@ axios.interceptors.response.use(
       return axios(originalRequest);
     }
     if (error.response.status === 403 && error.response.data?.error?.code === 'TOKEN_REVOKED') {
-      redirectToLoginPage();
+      // redirectToLoginPage();
     }
     return Promise.reject(error);
   }
 );
 
-function redirectToLoginPage() {
-  // Replace with your logic to redirect to the login page
-  localStorage.removeItem('userData');
-  localStorage.removeItem('accessToken');
-  window.location.href = '/';
-}
+// function redirectToLoginPage() {
+//   // Replace with your logic to redirect to the login page
+//   localStorage.removeItem('userData');
+//   localStorage.removeItem('accessToken');
+//   window.location.href = '/';
+// }
 
 export const validateToken = () => {
   const options = {
