@@ -147,7 +147,6 @@ function LeadForm({ close, reload }) {
   return (
     <>
       <form onSubmit={formik.handleSubmit}>
-        {console.log('error', formik.errors)}
         <Grid container spacing={3}>
           <Grid item xs={6}>
             <FormControl size="small" fullWidth>
@@ -161,8 +160,12 @@ function LeadForm({ close, reload }) {
                 onBlur={formik.handleBlur}
                 error={formik.touched.salutation && Boolean(formik.errors.salutation)}
                 helperText={formik.touched.salutation && formik.errors.salutation}>
-                <MenuItem value="HERR">Mr.</MenuItem>
-                <MenuItem value="FRAU">Mrs.</MenuItem>
+                <MenuItem value="HERR">
+                  <Translations text="COMMON.HERR" />
+                </MenuItem>
+                <MenuItem value="FRAU">
+                  <Translations text="COMMON.FRAU" />
+                </MenuItem>
               </Select>
             </FormControl>
           </Grid>

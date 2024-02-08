@@ -28,6 +28,8 @@
     "REQUEST_LIST": "Anforderungsliste"
   },
   "COMMON": {
+    "HERR": "Herr",
+    "FRAU": "Frau",
     "FIRST_NAME": "Vorname",
     "LAST_NAME": "Nachname",
     "EMAIL": "E-Mail",
@@ -54,7 +56,8 @@
     "SUBMIT": "Einreichen",
     "CREATE_LOAN_APPLICATION": "Kreditantrag erstellen",
     "ACTION": "Aktion",
-    "YEARS": "Jahre"
+    "YEARS": "Jahre",
+    "WITH_SOMEONE": "Mit jemandem"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Grundinformationen",
@@ -67,7 +70,7 @@
     "EMPLOYMENT_STATUS": "Beschäftigungsstatus",
     "MONTHLY_INCOME": "Monatliches Einkommen",
     "RESIDENCY_STATUS": "Aufenthaltsstatus",
-    "DO_FILL_LOAN_APPLICATION": "Antrag hinzufügenclose",
+    "DO_FILL_LOAN_APPLICATION": "Antrag hinzufügen",
     "LOAN_APPLICATION_DETAILS": "Kreditantragsdetails",
     "APPLYING_ALONE": "Alleine bewerben",
     "ADVISOR": "Berater",
@@ -81,7 +84,7 @@
     "MAXDOWN_PAYMENT": "Maximale Anzahlung",
     "CITY": "Stadt",
     "ZIP": "PLZ",
-    "REAL_ESTATE_FEES": "Immobiliengebühren",
+    "REAL_ESTATE_FEES": "Immobilienmaklerprovision",
     "CUSTOMERS": "Kunde",
     "SELECT_CUSTOMER": "Kunde auswählen",
     "NATIONALITY": "Nationalität",
@@ -418,8 +421,8 @@
       "PERSONAL_LOAN": "Privatdarlehen",
       "VARIABLE_LOAN": "Variables Darlehen"
     },
-    "FINANCING_REQUEST":"Finanzierungswunsch",
-    "OVERFINANCING":"Überfinanzierung",
+    "FINANCING_REQUEST": "Finanzierungswunsch",
+    "OVERFINANCING": "Überfinanzierung",
     "FINANCE_REQUEST": {
       "LOAN_AMOUNT": "Darlehensbetrag",
       "FIXED_INTEREST_RATE": "Zinsbindung",
@@ -429,14 +432,11 @@
       "COMMITMENT_INTEREST_FREE_PERIOD": "Bereitstellungszinsfreie Zeit",
       "INITIAL_REPAYMENTS": "Anfängliche Tilgung",
       "ALTERNATIVE": "Alternativ",
-      "MONTHS":"Monat(e)",
-      "START_OF_REPAYMENT":"Tilgungsbeginn",
-      "DURATION":"Laufzeit",
-      "FULL_PAYMENT":"Volltilger",
-      "OTHER":"Andere"
-     
-
-
+      "MONTHS": "Monat(e)",
+      "START_OF_REPAYMENT": "Tilgungsbeginn",
+      "DURATION": "Laufzeit",
+      "FULL_PAYMENT": "Volltilger",
+      "OTHER": "Andere"
     },
     "KFW": {
       "CREATE_HOME_OWNERSHIP": "Wohneigentum Schaffen",
@@ -446,13 +446,13 @@
       "ENERGY_EFFICIENT_PROGRAM": "KfW Sanierung oder Kauf saniertes Eigenheim (261) ",
       "ENERGY_EFFICIENCY_HOUSE": "Energieeffizienzhausklasse",
       "SERIAL_RENOVATION": "serielle Sanierung",
-      "ENERGY_EFFICIENT_CONSTRUCTION":"Energieeffizient Bauen",
-      "PROGRAM_297":"KfW Wohngebäude – private Selbstnutzung (297)",
-      "QNG_AVAILABLE":"QNG vorhanden",
-      "PROGRAM_298":"KfW Wohngebäude - Kapitalanleger / Vermietung (298)",
-      "PROGRAM_300":"KfW Wohneigentum für Familien (300)",
-      "PROGRAM_159":" KfW Altersgerecht Umbauen (159)",
-      "MODERNIZE_YOUR_LIVING":"Wohnraum Modernisieren"
+      "ENERGY_EFFICIENT_CONSTRUCTION": "Energieeffizient Bauen",
+      "PROGRAM_297": "KfW Wohngebäude – private Selbstnutzung (297)",
+      "QNG_AVAILABLE": "QNG vorhanden",
+      "PROGRAM_298": "KfW Wohngebäude - Kapitalanleger / Vermietung (298)",
+      "PROGRAM_300": "KfW Wohneigentum für Familien (300)",
+      "PROGRAM_159": " KfW Altersgerecht Umbauen (159)",
+      "MODERNIZE_YOUR_LIVING": "Wohnraum Modernisieren"
     }
   },
   "PREFERENCE": {
@@ -536,9 +536,9 @@
     "EXISTING_CHECKING_QUESTION": {
       "QUESTION": "Bei welchen Banken besteht ein Girokonto?"
     },
-    "WILLINGNESS_CHANGE":"Wechselbereitschaft",
-    "WILLINGNESS_QUESTION":"Einige Darlehensgeber geben Zinsvorteile, wenn mit Abschluss der Finanzierung auch ein Girokonto eingerichtet wird.",
-    "QUESTION":"Würde der Kunde sein Girokonto zum Darlehensgeber übertragen? Genaue Bedingungen gibt es hier.",
-    "OTHER_PREFENCE":"Weitere Präferenzen"
+    "WILLINGNESS_CHANGE": "Wechselbereitschaft",
+    "WILLINGNESS_QUESTION": "Einige Darlehensgeber geben Zinsvorteile, wenn mit Abschluss der Finanzierung auch ein Girokonto eingerichtet wird.",
+    "QUESTION": "Würde der Kunde sein Girokonto zum Darlehensgeber übertragen? Genaue Bedingungen gibt es hier.",
+    "OTHER_PREFENCE": "Weitere Präferenzen"
   }
 }

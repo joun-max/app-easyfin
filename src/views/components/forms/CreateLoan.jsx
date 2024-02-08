@@ -22,7 +22,7 @@ import { CreateLoanApplicationApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
-import { CapTobeRaisedRecEnum, ImmobilientypEnum } from '@/utils/LoanAppEnums ';
+import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
 
 function CreateLoan({ close, customers, reload }) {
   const { user } = useAuth();
@@ -163,8 +163,12 @@ function CreateLoan({ close, customers, reload }) {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
                 error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}>
-                <MenuItem value="yes">Yes</MenuItem>
-                <MenuItem value="with-someone">With someone</MenuItem>
+                <MenuItem value="yes">
+                  <Translations text="COMMON.YES" />
+                </MenuItem>
+                <MenuItem value="with-someone">
+                  <Translations text="COMMON.WITH_SOMEONE" />
+                </MenuItem>
               </Select>
               <FormHelperText error={true}>
                 {formik.touched.applyingAlone && formik.errors.applyingAlone}
