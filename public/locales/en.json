@@ -28,6 +28,8 @@
     "REQUEST_LIST": "Request list"
   },
   "COMMON": {
+    "HERR": "Mr.",
+    "FRAU": "Mrs.",
     "FIRST_NAME": "First name",
     "LAST_NAME": "Last name",
     "EMAIL": "Email",
@@ -52,7 +54,8 @@
     "SUBMIT": "Submit",
     "CREATE_LOAN_APPLICATION": "Create loan application",
     "ACTION": "Action",
-    "YEARS": "Years"
+    "YEARS": "Years",
+    "WITH_SOMEONE": "With someone"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basic information",
@@ -440,15 +443,13 @@
       "ENERGY_EFFICIENT_PROGRAM": "KfW renovation or purchase of renovated home (261)",
       "ENERGY_EFFICIENCY_HOUSE": "Energy efficiency house class",
       "SERIAL_RENOVATION": "serial renovation",
-      "ENERGY_EFFICIENT_CONSTRUCTION":"Energy efficient construction",
-      "PROGRAM_297":"KfW residential buildings – private owner-occupation (297)",
-      "QNG_AVAILABLE":"QNG available",
-      "PROGRAM_298":"KfW residential buildings - investors / rentals (298)",
-      "PROGRAM_300":"KfW home ownership for families (300)",
-      "PROGRAM_159":"KfW age-appropriate conversion (159)",
-      "MODERNIZE_YOUR_LIVING":"Modernize your living space"
-
-
+      "ENERGY_EFFICIENT_CONSTRUCTION": "Energy efficient construction",
+      "PROGRAM_297": "KfW residential buildings – private owner-occupation (297)",
+      "QNG_AVAILABLE": "QNG available",
+      "PROGRAM_298": "KfW residential buildings - investors / rentals (298)",
+      "PROGRAM_300": "KfW home ownership for families (300)",
+      "PROGRAM_159": "KfW age-appropriate conversion (159)",
+      "MODERNIZE_YOUR_LIVING": "Modernize your living space"
     }
   },
   "PREFERENCE": {
@@ -539,4 +540,3 @@
     "OTHER_PREFENCE": "Other preferences"
   }
 }
-
