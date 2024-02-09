@@ -109,7 +109,7 @@ function EuropaceIntigrations() {
     setLoading(true);
     EurospaceAccountDelete(id)
       .then((res) => {
-        if (res & res.success) {
+        if (res && res.success) {
           const flt = intigrationAccounts.filter((item) => item._id !== id);
           setIntigrationAccounts([...flt]);
         } else {
