@@ -88,7 +88,7 @@ export const EurospaceAccountDelete = (id) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/integrations/${id}/deactivate`, {}, options)
+    .post(`${process.env.API_URL_APP}/integrations/europace/${id}/deactivate`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
