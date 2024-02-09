@@ -15,10 +15,20 @@ const GuestGuard = (props) => {
     if (!router.isReady) {
       return;
     }
+
     if (window.localStorage.getItem('userData')) {
       router.replace('/');
     }
   }, [router.route]);
+  console.log(
+    'aaaaaaaaaa',
+    auth.user,
+    auth.loading,
+    auth.loading || (!auth.loading && auth.user !== null)
+  );
+  if (window.localStorage.getItem('userData')) {
+    router.replace('/');
+  }
   if (auth.loading || (!auth.loading && auth.user !== null)) {
     return fallback;
   }

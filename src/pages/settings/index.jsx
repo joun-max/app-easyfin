@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Tabs, Tab, Typography, Box, Card, CardHeader } from '@mui/material';
 import Intigrations from '@/views/pages/settings/Intigrations';
+import Link from 'next/link';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
@@ -10,9 +11,6 @@ function Settings(props) {
   };
   return (
     <>
-      {/* <Card sx={{ background: 'transparent', boxShadow: 'unset', padding: '1rem 0' }}>
-        <CardHeader title="Settings" />
-      </Card> */}
       <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', height: '80vh' }}>
         <Tabs
           orientation="vertical"
@@ -22,9 +20,12 @@ function Settings(props) {
           aria-label="Vertical tabs example"
           sx={{ borderRight: 1, borderColor: 'divider' }}>
           <Tab label="Intigrations" {...a11yProps(0)} />
+          {/* <Link href="/settings/imports">
+            <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
+          </Link> */}
         </Tabs>
         <TabPanel value={value} index={0}>
-          <Intigrations {...props} />
+          <Intigrations />
         </TabPanel>
       </Box>
     </>
@@ -32,14 +33,6 @@ function Settings(props) {
 }
 
 export default Settings;
-
-export async function getServerSideProps(context) {
-  if (context?.query?.code) {
-    return { props: { code: context?.query?.code, stet: context?.query?.state } };
-  } else {
-    return { props: {} };
-  }
-}
 
 function TabPanel(props) {
   const { children, value, index, ...other } = props;
