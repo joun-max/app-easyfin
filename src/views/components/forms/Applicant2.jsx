@@ -161,7 +161,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 name={`personData.person.firstName`}
                 value={formik.values.personData?.person?.firstName}
                 onChange={formik.handleChange}
-                // onBlur={() => secApplicantRefId()}
+                onBlur={() => secApplicantRefId()}
                 error={
                   formik.touched.personData?.person?.firstName &&
                   Boolean(formik.errors.personData?.person?.firstName)

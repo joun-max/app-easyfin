@@ -10,7 +10,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
         {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel >
+              <CsFormLabel>
                 <Translations text="APPLICANT_FORM.PURCHASE_PRICE" />
               </CsFormLabel>
               <CsTextField
@@ -28,7 +28,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
         {value === 'KAPITALBESCHAFFUNG' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel >
+              <CsFormLabel>
                 <Translations text="APPLICANT_FORM.CAPITAL_RAISING_AMOUNT" />
               </CsFormLabel>
               <CsTextField
@@ -51,7 +51,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
         {value === 'MODERNISIERUNG_UMBAU_ANBAU' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel >
+              <CsFormLabel>
                 {' '}
                 <Translations text="APPLICANT_FORM.MODERNIZATION_COST" />
               </CsFormLabel>
@@ -73,7 +73,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
         {value === 'NEUBAU' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel >
+              <CsFormLabel>
                 {' '}
                 <Translations text="APPLICANT_FORM.CONSTRUCTION_COST" />
               </CsFormLabel>
@@ -95,7 +95,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
         {value === 'ANSCHLUSSFINANZIERUNG' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel >
+              <CsFormLabel>
                 <Translations text="APPLICANT_FORM.REFINANCE_AMOUNT_NEEDS" />
               </CsFormLabel>
               <CsTextField
@@ -116,7 +116,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
         {value && value !== 'KAPITALBESCHAFFUNG' && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel >
+              <CsFormLabel>
                 <Translations text="APPLICANT_FORM.MAXDOWN_PAYMENT" />
               </CsFormLabel>
               <CsTextField
@@ -168,8 +168,12 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
                 onBlur={formik.handleBlur}
                 error={formik.touched.foundProperty && Boolean(formik.errors.foundProperty)}
                 helperText={formik.touched.foundProperty && formik.errors.foundProperty}>
-                <MenuItem value="Yes">yes</MenuItem>
-                <MenuItem value="No">No</MenuItem>
+                <MenuItem value="Yes">
+                  <Translations text="COMMON.YES" />
+                </MenuItem>
+                <MenuItem value="No">
+                  <Translations text="COMMON.NO" />
+                </MenuItem>
               </CsSelect>
             </FormControl>
           </Grid>

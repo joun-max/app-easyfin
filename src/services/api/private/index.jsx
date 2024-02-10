@@ -429,7 +429,7 @@ export const customerLoansApi = (id) => {
  * Export application to europase
  *
  */
-export const exportToEuropaceApi = (id) => {
+export const exportToEuropaceApi = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -437,7 +437,7 @@ export const exportToEuropaceApi = (id) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/loan-applications/${id}/export-europace`, {}, options)
+    .post(`${process.env.API_URL_APP}/loan-applications/${id}/export-europace`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

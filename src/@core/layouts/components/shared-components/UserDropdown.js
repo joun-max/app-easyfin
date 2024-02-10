@@ -37,6 +37,7 @@ const MenuItemStyled = styled(MenuItem)(({ theme }) => ({
 }));
 
 const UserDropdown = (props) => {
+  const { user } = useAuth();
   const route = useRouter();
   // ** Props
   const { settings } = props;
@@ -122,16 +123,24 @@ const UserDropdown = (props) => {
                 vertical: 'bottom',
                 horizontal: 'right'
               }}>
-              <Avatar
-                alt="John Doe"
-                src="/images/avatars/1.png"
-                sx={{ width: '2.5rem', height: '2.5rem' }}
-              />
+              <Box
+                sx={{
+                  textTransform: 'uppercase',
+                  background: '#f7f7f7',
+                  width: '40px',
+                  height: '40px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderRadius: '50%'
+                }}>
+                {accountName()}
+              </Box>
             </Badge>
             <Box
               sx={{ display: 'flex', ml: 2.5, alignItems: 'flex-start', flexDirection: 'column' }}>
-              <Typography sx={{ fontWeight: 500 }}>John Doe</Typography>
-              <Typography variant="body2">Admin</Typography>
+              <Typography sx={{ fontWeight: 500 }}>{user?.name}</Typography>
+              <Typography variant="body2">Owner</Typography>
             </Box>
           </Box>
         </Box>
@@ -176,7 +185,7 @@ const UserDropdown = (props) => {
             handleDropdownClose();
           }}>
           <Box sx={styles}>
-            <Icon icon="carbon:network-3" />
+          <Icon icon="codicon:organization" />
             Companies
           </Box>
         </MenuItemStyled>

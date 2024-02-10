@@ -312,7 +312,7 @@ function LeadForm({ close, reload }) {
                   <TextField
                     {...params}
                     name="nationality"
-                    placeholder="Select nationality"
+                    
                     error={formik.touched.nationality && Boolean(formik.errors.nationality)}
                     helperText={formik.touched.nationality && formik.errors.nationality}
                   />
@@ -390,8 +390,13 @@ function LeadForm({ close, reload }) {
                     onBlur={formik.handleBlur}
                     error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}
                     helperText={formik.touched.applyingAlone && formik.errors.applyingAlone}>
-                    <MenuItem value="yes">Yes</MenuItem>
-                    <MenuItem value="with-someone">With someone</MenuItem>
+                    <MenuItem value="yes">
+                      <Translations text="COMMON.YES" />
+                    </MenuItem>
+                    <MenuItem value="with-someone">
+                      {' '}
+                      <Translations text="COMMON.WITH_SOMEONE" />
+                    </MenuItem>
                   </Select>
                 </FormControl>
               </Grid>

@@ -22,6 +22,7 @@ import toast from 'react-hot-toast';
 import BasicForm from '@/views/components/forms/profile/BasicForm';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import Translations from '@/layouts/components/Translations';
 
 function Profile() {
   const [loading, setLoading] = useState(false);
@@ -65,7 +66,7 @@ function Profile() {
           <Card>
             <CardHeader
               sx={{ padding: '20px 25px' }}
-              title="Basic information"
+              title={<Translations text="APPLICANT_FORM.BASIC_INFORMATION" />}
               action={
                 <Button
                   variant="text"
@@ -84,7 +85,7 @@ function Profile() {
                   <Stack gap={3}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        First name
+                        <Translations text="COMMON.FIRST_NAME" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -95,7 +96,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Last name
+                        <Translations text="COMMON.LAST_NAME" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -106,7 +107,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        E-mail
+                        <Translations text="COMMON.EMAIL" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -117,7 +118,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Phone number
+                        <Translations text="COMMON.PHONE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -139,7 +140,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Date of birth
+                        <Translations text="COMMON.PHONE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -158,7 +159,7 @@ function Profile() {
                   <Stack gap={3} mt={2}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        House no
+                        <Translations text="COMMON.ADDRESS.HOUSE_NO" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -169,7 +170,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Street
+                        <Translations text="COMMON.ADDRESS.STREET" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -180,7 +181,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        City
+                        <Translations text="COMMON.ADDRESS.CITY" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -191,7 +192,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        State
+                        <Translations text="COMMON.ADDRESS.LOCATION" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -202,7 +203,7 @@ function Profile() {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Country
+                        <Translations text="COMMON.ADDRESS.NATIONALITY" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -217,7 +218,7 @@ function Profile() {
             </CardContent>
           </Card>
 
-          <Card sx={{ marginTop: '2rem' }}>
+          {/* <Card sx={{ marginTop: '2rem' }}>
             <CardHeader sx={{ padding: '20px 25px' }} title="Makler information" />
             <CardContent>
               <Grid container spacing={4}>
@@ -319,9 +320,9 @@ function Profile() {
                 </Grid>
               </Grid>
             </CardContent>
-          </Card>
+          </Card> */}
 
-          <Card sx={{ marginTop: '2rem' }}>
+          {/* <Card sx={{ marginTop: '2rem' }}>
             <CardHeader sx={{ padding: '20px 25px' }} title="steuerinformation" />
             <CardContent>
               <Grid container spacing={4}>
@@ -375,9 +376,9 @@ function Profile() {
                 </Grid>
               </Grid>
             </CardContent>
-          </Card>
+          </Card> */}
 
-          <Card sx={{ marginTop: '2rem' }}>
+          {/* <Card sx={{ marginTop: '2rem' }}>
             <CardHeader sx={{ padding: '20px 25px' }} title="Document" />
             <CardContent>
               <Grid container spacing={4}>
@@ -592,185 +593,9 @@ function Profile() {
                 </Grid>
               </Grid>
             </CardContent>
-          </Card>
+          </Card> */}
 
-          <Card sx={{ marginTop: '2rem' }}>
-            <CardHeader sx={{ padding: '20px 25px' }} title="Provision" />
-            <CardContent>
-              <Grid container spacing={4}>
-                {/* {!!data?.workingFinAgent.length && ( */}
-                <Grid item xs={12} sm={6}>
-                  {/* {data?.workingFinAgent.map((item, index) => { */}
-                  return (
-                  <Stack gap={3} key={1}>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Bank
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Typography as="p" fontWeight={500}>
-                        {/* {item?.providerName} */}
-                      </Typography>
-                    </Stack>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Wunsch in %
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Typography as="p" fontWeight={500}>
-                        {/* {item?.currentProvision} */}
-                      </Typography>
-                    </Stack>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Istsituation in %
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Typography as="p" fontWeight={500}>
-                        {/* {item?.expectations} */}
-                      </Typography>
-                    </Stack>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Provision document
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Box>
-                        {/* {item?.currentProvisionProof?.id && ( */}
-                        {/* // <Tooltip title={item?.currentProvisionProof?.name}> */}
-                        <Typography
-                          as="span"
-                          sx={{
-                            maxWidth: '150px',
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis'
-                          }}>
-                          {/* <Link */}
-                            {/* // href={item?.currentProvisionProof?.downloadUrl ?? '/'} */}
-                            {/* target="_blank"> */}
-                            {/* {item?.currentProvisionProof?.name} */}
-                            <Icon icon="tabler:download" />
-                          {/* </Link> */}
-                        </Typography>
-                        {/* </Tooltip> */}
-                        {/* )} */}
-                      </Box>
-                    </Stack>
-                  </Stack>
-                  {/* ); */}
-                  {/* })} */}
-                </Grid>
-                {/* )} */}
-
-                <Grid item xs={12} sm={6}>
-                  <Stack gap={3}>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Welchen Baufinex Status haben Sie
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Typography as="p" fontWeight={500}>
-                        {data?.baufinexStatus}
-                      </Typography>
-                    </Stack>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Status Bild
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Box>
-                        {data?.baufinexStatusProof?.id && (
-                          <Tooltip title={data?.baufinexStatusProof?.name}>
-                            <Typography
-                              as="span"
-                              sx={{
-                                maxWidth: '150px',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis'
-                              }}>
-                              <Link
-                                href={data?.baufinexStatusProof?.downloadUrl ?? '/'}
-                                target="_blank">
-                                {data?.baufinexStatusProof?.name}
-                                <Icon icon="tabler:download" />
-                              </Link>
-                            </Typography>
-                          </Tooltip>
-                        )}
-                      </Box>
-                    </Stack>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Welchen Forum Status haben Sie?
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Typography as="p" fontWeight={500}>
-                        {data?.forumStatus}
-                      </Typography>
-                    </Stack>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Status Bild
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Box>
-                        {data?.forumStatusProof?.id && (
-                          <Tooltip title={data?.forumStatusProof?.name}>
-                            <Typography
-                              as="span"
-                              sx={{
-                                maxWidth: '150px',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis'
-                              }}>
-                              <Link
-                                href={data?.forumStatusProof?.downloadUrl ?? '/'}
-                                target="_blank">
-                                {data?.forumStatusProof?.name}
-                                <Icon icon="tabler:download" />
-                              </Link>
-                            </Typography>
-                          </Tooltip>
-                        )}
-                      </Box>
-                    </Stack>
-                    <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Provisionsvereinbarung in %
-                      </Typography>
-                      <Typography as="p" fontWeight={600}>
-                        :
-                      </Typography>
-                      <Typography as="p" fontWeight={500}>
-                        {data?.insurencePercent}
-                      </Typography>
-                    </Stack>
-                  </Stack>
-                </Grid>
-              </Grid>
-            </CardContent>
-          </Card>
-
-          <Card sx={{ marginTop: '2rem', marginBottom: '4rem' }}>
+          {/* <Card sx={{ marginTop: '2rem', marginBottom: '4rem' }}>
             <CardHeader sx={{ padding: '20px 25px' }} title="Organization" />
             <CardContent>
               <Grid container spacing={4}>
@@ -961,7 +786,7 @@ function Profile() {
                 </Grid>
               </Grid>
             </CardContent>
-          </Card>
+          </Card> */}
         </Box>
         {/* )} */}
       </>

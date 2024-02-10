@@ -169,7 +169,7 @@ const List = () => {
           marginBottom="1rem">
           <Box>
             <Typography as="p" variant="body2">
-              Basic Information
+              <Translations text="APPLICANT_FORM.BASIC_INFORMATION" />
             </Typography>
           </Box>
           <Box>

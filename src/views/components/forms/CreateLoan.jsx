@@ -138,7 +138,6 @@ function CreateLoan({ close, customers, reload }) {
                   <TextField
                     {...params}
                     name="customer"
-                    placeholder="Select customer"
                     error={formik.touched.customer && Boolean(formik.errors.customer)}
                     helperText={formik.touched.customer && formik.errors.customer}
                   />

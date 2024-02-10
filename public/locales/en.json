@@ -55,7 +55,7 @@
     "CREATE_LOAN_APPLICATION": "Create loan application",
     "ACTION": "Action",
     "YEARS": "Years",
-    "WITH_SOMEONE": "With someone"
+    "WITH_SOMEONE": "With someone",
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basic information",

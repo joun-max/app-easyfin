@@ -15,7 +15,8 @@ import {
   Typography,
   Checkbox,
   ListItemText,
-  Button
+  Button,
+  FormHelperText
 } from '@mui/material';
 import { CsAutoComplete, CsSelect, CsTextField } from '@/@core/components/styledComponents';
 import { EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
@@ -23,107 +24,92 @@ import { ToastContainer, toast } from 'react-toastify';
 import { useFormik } from 'formik';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
+import { exportToEuropaceApi } from '@/services/api/private';
+import { LoadingButton } from '@mui/lab';
 
 function ExportToEuropace({ application, close }) {
   const [europaseAllAccounts, setEuropaceAllAccounts] = useState([]);
-  const [europaseAccounts, setEuropaceAccounts] = useState([
-    {
-      _id: '65c33f01396662f6f80df9cb',
-      expiresAt: '2024-02-07T05:14:56.949Z',
-      settings: {
-        services: {
-          baufismart: false,
-          kreditsmart: false
-        },
-        label: 'joun 0'
-      }
-    },
-    {
-      _id: '65c33f01396662f6f80qf9cb',
-      expiresAt: '2024-02-07T05:14:56.949Z',
-      settings: {
-        services: {
-          baufismart: false,
-          kreditsmart: false
-        },
-        label: 'joun 1'
-      }
-    },
-    {
-      _id: '65c33f01396662f6w80df9cb',
-      expiresAt: '2024-02-07T05:14:56.949Z',
-      settings: {
-        services: {
-          baufismart: false,
-          kreditsmart: false
-        },
-        label: 'joun 2'
-      }
-    },
-    {
-      _id: '65c33f01396662ftf80df9cb',
-      expiresAt: '2024-02-07T05:14:56.949Z',
-      settings: {
-        services: {
-          baufismart: false,
-          kreditsmart: false
-        },
-        label: 'joun 3'
-      }
-    }
-  ]);
+  const [europaseAccounts, setEuropaceAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [saveLoading, setSaveLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState([application]);
   const loadApplicant = open && options.length === 0;
 
   const initialState = {
+    service: 'BAUFI_SMART',
     account: [],
     applicant: ''
   };
 
   const schema = yup.object({
-    account: yup.array().of(
-      yup.object({
-        _id: yup.string().required('Feild is required'),
-        settings: yup.object({
-          label: yup.string()
-        })
-      })
-    ),
-    applicant: yup.string().required('feild is required')
+    account: yup.array().of(yup.string()).min(1, 'Feild is required').required('Feild is required'),
+    applicant: yup.object()
   });
-
   const formik = useFormik({
     initialValues: initialState,
     validationSchema: schema,
     onSubmit: (values) => {
-      console.log(values);
+      exportToEuropace(values);
     }
   });
 
+  const exportToEuropace = async (data) => {
+    let noItration = data.account;
+    console.log(data);
+    for (let index = 0; index < noItration.length; index++) {
+      setSaveLoading(true);
+      let sentData = {
+        service: data.service,
+        integration: data.account[index]
+      };
+      try {
+        let res = await exportToEuropaceApi(data.applicant.id, sentData);
+        if (res && res.success) {
+          setSaveLoading(false);
+          toast.success('Successfully Exported to europace', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        } else {
+          setSaveLoading(false);
+
+          toast.error('Exported to europace failed', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      } catch (error) {
+        setSaveLoading(false);
+
+        toast.error(JSON.stringify(error), {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+    }
+    close();
+  };
+
   useEffect(() => {
     if (application.email) {
-      formik.setFieldValue('applicant', application.email);
+      formik.setFieldValue('applicant', application);
     }
     getEuropaceAccounts();
   }, []);
 
   const getEuropaceAccounts = () => {
     setLoading(false);
-    // EurospaceIntigrationLists()
-    //   .then((res) => {
-    //     if (res && res.success) {
-    //       setEuropaceAccounts(res.data.integrations);
-    //       setEuropaceAllAccounts(res.data.integrations);
-    //       setLoading(false);
-    //     }
-    //   })
-    //   .catch(() => {
-    //     toast.error('Failed to fetch europase accounts', {
-    //       position: toast.POSITION.BOTTOM_LEFT
-    //     });
-    //   });
+    EurospaceIntigrationLists()
+      .then((res) => {
+        if (res && res.success) {
+          setEuropaceAccounts(res.data.integrations);
+          setEuropaceAllAccounts(res.data.integrations);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        toast.error('Failed to fetch europase accounts', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      });
   };
 
   const filterAccount = (e) => {
@@ -154,7 +140,7 @@ function ExportToEuropace({ application, close }) {
   return (
     <>
       <SideBarHeader title="Export to europace" close={close} />
-
+      {console.log('errors', formik.errors)}
       {!loading ? (
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={5} mt={4}>
@@ -166,10 +152,11 @@ function ExportToEuropace({ application, close }) {
                 <RadioGroup
                   row
                   aria-labelledby="demo-row-radio-buttons-group-label"
-                  name="row-radio-buttons-group"
-                  onChange={filterAccount}>
-                  <FormControlLabel value="baufismart" control={<Radio />} label="Baufismart" />
-                  <FormControlLabel value="kreditsmart" control={<Radio />} label="Kreditsmart" />
+                  name="service"
+                  onChange={formik.handleChange}
+                  defaultValue={'BAUFI_SMART'}>
+                  <FormControlLabel value="BAUFI_SMART" control={<Radio />} label="Baufismart" />
+                  <FormControlLabel value="KREDIT_SMART" control={<Radio />} label="Kreditsmart" />
                   <FormControlLabel value="all" control={<Radio />} label="All" />
                 </RadioGroup>
               </FormControl>
@@ -178,7 +165,9 @@ function ExportToEuropace({ application, close }) {
               <Typography as="label" variant="label1" mb={1} className="required">
                 Accounts
               </Typography>
-              <FormControl fullWidth>
+              <FormControl
+                fullWidth
+                error={formik.touched.account && Boolean(formik.errors.account)}>
                 <CsSelect
                   labelId="europase-accounts"
                   id="europase-accounts"
@@ -186,7 +175,8 @@ function ExportToEuropace({ application, close }) {
                   name="account"
                   value={formik.values.account}
                   onChange={formik.handleChange}
-                  renderValue={() => selectedCategories}>
+                  renderValue={() => selectedCategories}
+                  helperText={formik.touched.account && formik.errors.account}>
                   {europaseAccounts.map((account) => {
                     return (
                       <MenuItem value={account._id} key={account._id}>
@@ -196,17 +186,22 @@ function ExportToEuropace({ application, close }) {
                     );
                   })}
                 </CsSelect>
+                <FormHelperText color="error">
+                  {formik.touched.account && formik.errors.account}
+                </FormHelperText>
               </FormControl>
             </Grid>
             <Grid item xs={12}>
               <Typography as="label" variant="label1" mb={1} className="required">
                 Kunde
               </Typography>
-              <FormControl fullWidth>
+              <FormControl
+                fullWidth
+                error={formik.touched.applicant && Boolean(formik.errors.applicant)}>
                 <Autocomplete
                   name="applicant"
-                  value={formik.values.applicant}
-                  inputValue={formik.values.applicant}
+                  value={formik.values.applicant.id}
+                  inputValue={formik.values.applicant.email}
                   size="small"
                   id="asynchronous-demo"
                   open={open}
@@ -248,6 +243,9 @@ function ExportToEuropace({ application, close }) {
                     />
                   )}
                 />
+                {/* <FormHelperText color="error">
+                  {formik.touched.applicant && formik.errors.applicant}
+                </FormHelperText> */}
               </FormControl>
             </Grid>
             <Grid item xs={12}>
@@ -255,9 +253,19 @@ function ExportToEuropace({ application, close }) {
                 <Button variant="outlined" onClick={close}>
                   <Translations text="COMMON.CANCEL" />
                 </Button>
-                <Button variant="contained" type="submit">
-                  <Translations text="COMMON.SAVE" />
-                </Button>
+                {saveLoading ? (
+                  <LoadingButton
+                    loading
+                    loadingPosition="start"
+                    variant="outlined"
+                    sx={{ width: '105.7px', color: '#222' }}>
+                    Save
+                  </LoadingButton>
+                ) : (
+                  <Button variant="contained" type="submit">
+                    <Translations text="COMMON.SAVE" />
+                  </Button>
+                )}
               </Stack>
             </Grid>
           </Grid>

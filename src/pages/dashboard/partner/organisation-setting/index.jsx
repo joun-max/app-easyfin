@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from 'react';
 import {
   Box,
   Button,
@@ -11,23 +11,23 @@ import {
   Grid,
   Stack,
   Tooltip,
-  Typography,
-} from "@mui/material";
-import { Icon } from "@iconify/react";
-import { useAuth } from "@/hooks/useAuth";
+  Typography
+} from '@mui/material';
+import { Icon } from '@iconify/react';
+import { useAuth } from '@/hooks/useAuth';
 // import { ApiOnboarding } from "@/services/api/ApiOnboarding";
-import { useDropzone } from "react-dropzone";
-import { DropBox } from "@/@core/components/styledComponents";
+import { useDropzone } from 'react-dropzone';
+import { DropBox } from '@/@core/components/styledComponents';
 
-import moment from "moment";
-import toast from "react-hot-toast";
-import BasicForm from "@/views/components/forms/profile/BasicForm";
-import LicanceForm from "@/views/components/forms/profile/LicanceForm";
-import TaxInfoForm from "@/views/components/forms/profile/TaxInfoForm";
-import LegalForm from "@/views/components/forms/profile/LegalForm";
-import Link from "next/link";
-import { useRouter } from "next/router";
-import Image from "next/image";
+import moment from 'moment';
+import toast from 'react-hot-toast';
+import BasicForm from '@/views/components/forms/profile/BasicForm';
+import LicanceForm from '@/views/components/forms/profile/LicanceForm';
+import TaxInfoForm from '@/views/components/forms/profile/TaxInfoForm';
+import LegalForm from '@/views/components/forms/profile/LegalForm';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import Image from 'next/image';
 
 function OrganisationSetting({ partnerOnboarding = {} }) {
   const router = useRouter();
@@ -36,7 +36,6 @@ function OrganisationSetting({ partnerOnboarding = {} }) {
   const [showSideBar, setShowSideBar] = useState(false);
   const [data, setData] = useState({});
   const [files, setFiles] = useState([]);
-  
 
   const toggleSideBar = () => {
     setShowSideBar((prevState) => !prevState);
@@ -47,57 +46,36 @@ function OrganisationSetting({ partnerOnboarding = {} }) {
   const { getRootProps, getInputProps } = useDropzone({
     multiple: false,
     accept: {
-      "image/*": [".png", ".jpg", ".jpeg"],
+      'image/*': ['.png', '.jpg', '.jpeg']
     },
     onDrop: (acceptedFiles) => {
-
       setFiles(acceptedFiles.map((file) => Object.assign(file)));
-    },
+    }
   });
 
   const getEditForm = () => {
     switch (formEdit) {
-      case "basicInfo":
-        return (
-          <BasicForm
-            partnerOnboarding={partnerOnboarding}
-            toggleSideBar={toggleSideBar}
-          />
-        );
-      case "agentInfo":
-        return (
-          <LicanceForm
-            partnerOnboarding={partnerOnboarding}
-            toggleSideBar={toggleSideBar}
-          />
-        );
-      case "taxInfo":
-        return (
-          <TaxInfoForm
-            partnerOnboarding={partnerOnboarding}
-            toggleSideBar={toggleSideBar}
-          />
-        );
-      case "legal":
-        return (
-          <LegalForm
-            partnerOnboarding={partnerOnboarding}
-            toggleSideBar={toggleSideBar}
-          />
-        );
+      case 'basicInfo':
+        return <BasicForm partnerOnboarding={partnerOnboarding} toggleSideBar={toggleSideBar} />;
+      case 'agentInfo':
+        return <LicanceForm partnerOnboarding={partnerOnboarding} toggleSideBar={toggleSideBar} />;
+      case 'taxInfo':
+        return <TaxInfoForm partnerOnboarding={partnerOnboarding} toggleSideBar={toggleSideBar} />;
+      case 'legal':
+        return <LegalForm partnerOnboarding={partnerOnboarding} toggleSideBar={toggleSideBar} />;
 
       default:
-        return "Nothing to edit";
+        return 'Nothing to edit';
         break;
     }
   };
 
   return (
     <Container>
-      <Card sx={{ marginBottom: "1px" }}>
+      <Card sx={{ marginBottom: '1px' }}>
         <CardHeader title="Organisation Details" />
       </Card>
-      <Card id="contactDetails" sx={{ marginBottom: "1px" }}>
+      {/* <Card id="contactDetails" sx={{ marginBottom: "1px" }}>
         <CardHeader
           title="Contact details"
           action={
@@ -339,22 +317,23 @@ function OrganisationSetting({ partnerOnboarding = {} }) {
             </Grid>
         
         </CardContent>
-      </Card>
+      </Card> */}
 
-    <Box mt={4}>
-        <Button variant="contained" size="large" width="30%">Save</Button>
-    </Box>
+      <Box mt={4}>
+        <Button variant="contained" size="large" width="30%">
+          Save
+        </Button>
+      </Box>
 
       <Drawer
         open={showSideBar}
         anchor="right"
         sx={{
-          "& .MuiDrawer-paper": {
-            width: { xs: "100%", sm: 480 },
-            padding: "1rem 1rem 2rem 1rem",
-          },
-        }}
-      >
+          '& .MuiDrawer-paper': {
+            width: { xs: '100%', sm: 480 },
+            padding: '1rem 1rem 2rem 1rem'
+          }
+        }}>
         {getEditForm()}
       </Drawer>
     </Container>
