@@ -134,7 +134,6 @@ const App = (props) => {
                 return (
                   <ThemeComponent settings={settings}>
                     <WindowWrapper>
-                      {console.log(guestGuard, authGuard)}
                       <Guard authGuard={authGuard} guestGuard={guestGuard}>
                         <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
                           {getLayout(<Component {...pageProps} />)}
