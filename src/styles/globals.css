@@ -26,8 +26,8 @@ label.required {
 }
 label.required::after {
   content: ' * ';
-  color: #F00;
-  font-size: .8rem;
+  color: #f00;
+  font-size: 0.8rem;
   position: absolute;
   bottom: 5px;
   margin-left: 3px;
@@ -82,10 +82,16 @@ label.required::after {
   margin-bottom: 0;
   margin-left: 0px !important;
 }
-.auth_banner{
+.auth_banner {
   background-image: url('../images/AuthBanner.jpg');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
   height: 100%;
+}
+
+.form_error_absolute {
+  position: absolute;
+  bottom: -18px;
+  left: 1px;
 }

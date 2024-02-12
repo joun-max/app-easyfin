@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import Link from 'next/link';
-import Auth, { login } from '@/services/api/auth';
+import { login } from '@/services/api/auth';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 // ** Third Party Imports
@@ -10,11 +10,9 @@ import { useForm, Controller } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/router';
 import {
-  Backdrop,
-  CircularProgress,
   Stack,
   Box,
   Typography,
@@ -34,16 +32,20 @@ import styles from '@/styles/Auth.module.css';
 import AuthBanner from '@/images/finance-image.jpg';
 import Logo from '@/images/logo.svg';
 import { LoadingButton } from '@mui/lab';
+import Translations from '@/layouts/components/Translations';
 
 const Login = () => {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
+
   const [loging, setLoging] = useState(false);
   const [showPassword, setShowPassword] = useState(true);
   const { setUser } = useAuth();
   const schema = yup.object().shape({
-    email: yup.string().email('Invalid email').required('Email field is required'),
-    password: yup.string().required('Password field is required')
+    email: yup
+      .string()
+      .email(<Translations text="ERRORS.INVALID_EMAIL" />)
+      .required(<Translations text="ERRORS.EMAIL_REQUIRED" />),
+    password: yup.string().required(<Translations text="ERRORS.PASSWORD_REQUIRED" />)
   });
   const defaultValues = {
     password: '',
@@ -80,11 +82,11 @@ const Login = () => {
             });
 
             if (!res.data.user.emailVerified) {
-              toast.error('Email is not verified', {
+              toast.error(<Translations text="TOAST_MSG.EMAIL_NOT_VERIFIED" />, {
                 position: toast.POSITION.BOTTOM_LEFT
               });
             } else {
-              toast.success('Logged in successfully', {
+              toast.success(<Translations text="TOAST_MSG.LOGIN_SUCCESSFULL" />, {
                 position: toast.POSITION.BOTTOM_LEFT
               });
               if (res.data.user.roleId) {
@@ -102,15 +104,15 @@ const Login = () => {
         } else if (res && !res.success) {
           setLoging(false);
           if (res.error.code === 'NOT_FOUND') {
-            toast.error('Email is not registered with us.', {
+            toast.error(<Translations text="TOAST_MSG.EMAIL_NOT_REGISTER" />, {
               position: toast.POSITION.BOTTOM_LEFT
             });
           } else if (res.error.code === 'INCORRECT_PASSWORD') {
-            toast.error('Incorrect Password ', {
+            toast.error(<Translations text="TOAST_MSG.INCORRECT_PASSWORD" />, {
               position: toast.POSITION.BOTTOM_LEFT
             });
           } else {
-            toast.error('Somthing went wrong ', {
+            toast.error(<Translations text="TOAST_MSG.SOMTHING_WENT_WRONG" />, {
               position: toast.POSITION.BOTTOM_LEFT
             });
           }
@@ -124,7 +126,7 @@ const Login = () => {
       .catch(() => {
         setLoging(false);
 
-        toast.error('Login failed !', {
+        toast.error(<Translations text="TOAST_MSG.LOGIN_FALIED" />, {
           position: toast.POSITION.BOTTOM_LEFT
         });
       });
@@ -275,7 +277,7 @@ const Login = () => {
                           <Controller
                             name="keepLogedIn"
                             control={control}
-                            render={({ field: { value, onChange, onBlur } }) => (
+                            render={({ field: { onChange } }) => (
                               <FormControlLabel
                                 control={<Checkbox onChange={onChange} />}
                                 label=" Keep me logged in"
@@ -330,12 +332,6 @@ const Login = () => {
           />
         </Grid>
       </Grid>
-
-      {loading && (
-        <Backdrop open={loading}>
-          <CircularProgress />
-        </Backdrop>
-      )}
 
       <ToastContainer theme="colored" />
     </Container>

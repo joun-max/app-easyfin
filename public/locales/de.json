@@ -17,6 +17,7 @@
   "Note": "Hast du eine eigene Marke?",
   "side_li_one": "Unter +49 160 4815921 können Sie Ihr Anliegen mit einem unserer Experten besprechen.",
   "side_li_two": "Gern rufen wir Sie zur gewünschten Zeit zurück und nehmen Ihre Anfrage entgegen.",
+  "DESCRIPTION": "Beschreibung",
   "MENU": {
     "HOME": "Heim",
     "LOAN_APPLICATION": "Kreditantrag",
@@ -58,6 +59,34 @@
     "ACTION": "Aktion",
     "YEARS": "Jahre",
     "WITH_SOMEONE": "Mit jemandem"
+  },
+  "ERRORS": {
+    "INVALID_EMAIL": "Ungültige E-Mail",
+    "EMAIL_REQUIRED": "E-Mail-Feld ist erforderlich",
+    "PASSWORD_REQUIRED": "Passwort-Feld ist erforderlich",
+    "PASSWORD_CRITERIA": "Muss 8 Zeichen, einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten",
+    "PASSWORD_MATCH": "Passwörter müssen übereinstimmen",
+    "FEILD_REQUIRED": "Feld ist erforderlich",
+    "PHONE_10": "Die Telefonnummer muss 10 Zeichen haben",
+    "PLZ_ONLY_NUMBER": "PLZ darf nur Zahlen enthalten",
+    "PHONE_ONLY_NUMBER": "Telefonnummer darf nur Zahlen enthalten",
+    "MIN_5": "PLZ muss 5 Zeichen haben",
+    "PROVIDE_FILE": "Sie müssen eine Datei bereitstellen",
+    "UPLOAD_FILE": "Bitte laden Sie die Datei hoch",
+    "ONLY_0_TO_100": "muss zwischen 0 und 100 liegen",
+    "BANK_UNNIQUE": "Banken sollten eindeutig sein"
+  },
+  "TOAST_MSG": {
+    "MAIL_SENT": "E-Mail erfolgreich gesendet",
+    "EMAIL_ALREADY_REGISTERED": "E-Mail existiert bereits",
+    "SOMTHING_WENT_WRONG": "Etwas ist schiefgelaufen",
+    "RGISTRATION_SUCCESSFULL": "Registrierung erfolgreich",
+    "EMAIL_NOT_REGISTER": "E-Mail nicht bei uns registriert",
+    "REGISTRATION_FALIED": "Registrierung fehlgeschlagen! Bitte versuchen Sie es erneut",
+    "LOGIN_SUCCESSFULL": "Erfolgreich eingeloggt",
+    "INCORRECT_PASSWORD": "Falsches Passwort",
+    "LOGIN_FALIED": "Anmeldung fehlgeschlagen!",
+    "EMAIL_NOT_VERIFIED": "E-Mail ist nicht verifiziert"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basis Informationen",

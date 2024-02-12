@@ -1,3 +1,4 @@
+import Translations from '@/layouts/components/Translations';
 import BlauDirectIntigrations from '@/views/components/Intigrations/blau-direct';
 import EuropaceIntigrations from '@/views/components/Intigrations/europace';
 import FincompareIntigrations from '@/views/components/Intigrations/fincompare';
@@ -12,7 +13,7 @@ function Intigrations() {
           EasyFin integrations
         </Typography>
         <Typography as="p" color="text.secondary" fontSize={'1rem'} mt={7}>
-          Description
+          <Translations text="DESCRIPTION"/>
         </Typography>
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>

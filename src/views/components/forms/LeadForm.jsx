@@ -11,7 +11,8 @@ import {
   FormGroup,
   FormControlLabel,
   Checkbox,
-  Autocomplete
+  Autocomplete,
+  FormHelperText
 } from '@mui/material';
 import React from 'react';
 import { CsFormLabel } from '@/@core/components/styledComponents';
@@ -149,17 +150,19 @@ function LeadForm({ close, reload }) {
       <form onSubmit={formik.handleSubmit}>
         <Grid container spacing={3}>
           <Grid item xs={6}>
-            <FormControl size="small" fullWidth>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.SALUTATION" />
-              </CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.SALUTATION" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              position="relative"
+              error={formik.touched.salutation && Boolean(formik.errors.salutation)}>
               <Select
                 name="salutation"
                 value={formik.values.salutation}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.salutation && Boolean(formik.errors.salutation)}
-                helperText={formik.touched.salutation && formik.errors.salutation}>
+                onBlur={formik.handleBlur}>
                 <MenuItem value="HERR">
                   <Translations text="COMMON.HERR" />
                 </MenuItem>
@@ -167,6 +170,9 @@ function LeadForm({ close, reload }) {
                   <Translations text="COMMON.FRAU" />
                 </MenuItem>
               </Select>
+              <FormHelperText>
+                {formik.touched.salutation && formik.errors.salutation}
+              </FormHelperText>
             </FormControl>
           </Grid>
           <Grid item xs={6}></Grid>
@@ -246,17 +252,18 @@ function LeadForm({ close, reload }) {
           </Grid>
 
           <Grid item xs={6}>
-            <FormControl size="small" fullWidth>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.EMPLOYMENT_STATUS" />
-              </CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.EMPLOYMENT_STATUS" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              error={formik.touched.employmentStatus && Boolean(formik.errors.employmentStatus)}>
               <Select
                 name="employmentStatus"
                 value={formik.values.employmentStatus}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.employmentStatus && Boolean(formik.errors.employmentStatus)}
-                helperText={formik.touched.employmentStatus && formik.errors.employmentStatus}>
+                onBlur={formik.handleBlur}>
                 <MenuItem value="ANGESTELLTER">ANGESTELLTER</MenuItem>
                 <MenuItem value="ARBEITSLOSER">ARBEITSLOSER</MenuItem>
                 <MenuItem value="HAUSHALTENDE_PERSON">HAUSHALTENDE_PERSON</MenuItem>
@@ -266,6 +273,9 @@ function LeadForm({ close, reload }) {
                 <MenuItem value="FREIBERUFLER">FREIBERUFLER</MenuItem>
                 <MenuItem value="RENTNER">RENTNER</MenuItem>
               </Select>
+              <FormHelperText>
+                {formik.touched.employmentStatus && formik.errors.employmentStatus}
+              </FormHelperText>
             </FormControl>
           </Grid>
           <Grid item xs={6}>
@@ -312,7 +322,6 @@ function LeadForm({ close, reload }) {
                   <TextField
                     {...params}
                     name="nationality"
-                    
                     error={formik.touched.nationality && Boolean(formik.errors.nationality)}
                     helperText={formik.touched.nationality && formik.errors.nationality}
                   />
@@ -321,46 +330,8 @@ function LeadForm({ close, reload }) {
             </FormControl>
           </Grid>
 
-          <Grid item xs={6}>
-            {/* <FormControl size="small" fullWidth>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.RESIDENCY_STATUS" />
-              </CsFormLabel>
-              <Select
-                defaultValue="national"
-                name="residencyStatus"
-                value={formik.values.residencyStatus}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.residencyStatus && Boolean(formik.errors.residencyStatus)}
-                helperText={formik.touched.residencyStatus && formik.errors.residencyStatus}>
-                <MenuItem value="VISUM">VISUM</MenuItem>
-                <MenuItem value="AUFENTHALTSERLAUBNIS">AUFENTHALTSERLAUBNIS</MenuItem>
-                <MenuItem value="NIEDERLASSUNGSERLAUBNIS">NIEDERLASSUNGSERLAUBNIS</MenuItem>
-                <MenuItem value="DAUERAUFENTHALT_EU">DAUERAUFENTHALT_EU</MenuItem>
-              </Select>
-            </FormControl> */}
-          </Grid>
-          {/* <Grid item xs={6}>
-          <FormControl fullWidth>
-            <CsFormLabel>Source</CsFormLabel>
-            <TextField
-            size='small'
-              type="text"
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <Icon icon="tabler:search" />
-                  </InputAdornment>
-                )
-              }}
-              name="source"
-              value={formik.values.source}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-            />
-          </FormControl>
-        </Grid> */}
+          <Grid item xs={6}></Grid>
+
           <Grid item xs={12}>
             <FormGroup>
               <FormControlLabel
@@ -378,18 +349,19 @@ function LeadForm({ close, reload }) {
                 </Typography>
               </Grid>
               <Grid item xs={6}>
-                <FormControl size="small" fullWidth>
-                  <CsFormLabel className="required">
-                    <Translations text="APPLICANT_FORM.APPLYING_ALONE" />
-                  </CsFormLabel>
+                <CsFormLabel className="required">
+                  <Translations text="APPLICANT_FORM.APPLYING_ALONE" />
+                </CsFormLabel>
+                <FormControl
+                  size="small"
+                  fullWidth
+                  error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}>
                   <Select
                     defaultValue="yes"
                     name="applyingAlone"
                     value={formik.values.applyingAlone}
                     onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}
-                    helperText={formik.touched.applyingAlone && formik.errors.applyingAlone}>
+                    onBlur={formik.handleBlur}>
                     <MenuItem value="yes">
                       <Translations text="COMMON.YES" />
                     </MenuItem>
@@ -398,24 +370,30 @@ function LeadForm({ close, reload }) {
                       <Translations text="COMMON.WITH_SOMEONE" />
                     </MenuItem>
                   </Select>
+                  <FormHelperText>
+                    {formik.touched.applyingAlone && formik.errors.applyingAlone}
+                  </FormHelperText>
                 </FormControl>
               </Grid>
               <Grid item xs={6}>
-                <FormControl size="small" fullWidth>
-                  <CsFormLabel className="required">
-                    <Translations text="APPLICANT_FORM.ADVISOR" />
-                  </CsFormLabel>
+                <CsFormLabel className="required">
+                  <Translations text="APPLICANT_FORM.ADVISOR" />
+                </CsFormLabel>
+                <FormControl
+                  size="small"
+                  fullWidth
+                  error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
                   <Select
                     defaultValue={LocalServices.getServices('user').name}
                     name="advisor"
                     value={LocalServices.getServices('user').name}
                     onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
+                    onBlur={formik.handleBlur}>
                     <MenuItem value={LocalServices.getServices('user').name}>
                       {LocalServices.getServices('user').name}
                     </MenuItem>
                   </Select>
+                  <FormHelperText>{formik.touched.advisor && formik.errors.advisor}</FormHelperText>
                 </FormControl>
               </Grid>
               <Grid item xs={6}>
@@ -447,18 +425,19 @@ function LeadForm({ close, reload }) {
           </FormControl>
         </Grid> */}
               <Grid item xs={6}>
-                <FormControl size="small" fullWidth>
-                  <CsFormLabel className="required">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE" />
-                  </CsFormLabel>
+                <CsFormLabel className="required">
+                  <Translations text="APPLICANT_FORM.FINANCING_TYPE" />
+                </CsFormLabel>
+                <FormControl
+                  size="small"
+                  fullWidth
+                  error={formik.touched.financingType && Boolean(formik.errors.financingType)}>
                   <Select
                     defaultValue=""
                     name="financingType"
                     value={formik.values.financingType}
                     onChange={formik.handleChange}
-                    onBlur={formik.handleBlur}
-                    error={formik.touched.financingType && Boolean(formik.errors.financingType)}
-                    helperText={formik.touched.financingType && formik.errors.financingType}>
+                    onBlur={formik.handleBlur}>
                     <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
                       <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
                     </MenuItem>
@@ -478,6 +457,9 @@ function LeadForm({ close, reload }) {
                       <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
                     </MenuItem>
                   </Select>
+                  <FormHelperText>
+                    {formik.touched.financingType && formik.errors.financingType}
+                  </FormHelperText>
                 </FormControl>
               </Grid>
             </>

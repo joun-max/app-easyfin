@@ -150,6 +150,7 @@ function LoanApplication({ id }) {
       }));
     }
     if (type === 'secondApplicant') {
+      console.log("SECOND APPLICANT",values)
       if (values?.personData?.person?.firstName) {
         setApplicantData((prevState) => ({
           ...prevState,

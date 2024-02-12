@@ -23,14 +23,23 @@ import React, { useEffect } from 'react';
 import ShortUniqueId from 'short-unique-id';
 
 function Applicant1({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth({ length: 10 });
+  const { applicantData, setFormDirty } = useAuth();
   const uid = new ShortUniqueId();
   const formik = useFormik({
     initialValues: applicantData?.households[0].applicants.firstApplicant,
     validationSchema: applicantOneSchema,
     onSubmit: (values) => {
       console.log('values', values);
-      if (submitForms) collectData('firstApplicant', values);
+      let ranDomId;
+      if (
+        !applicantData?.households?.[0]?.applicants?.firstApplicant?.referenceId ||
+        applicantData?.households?.[0]?.applicants?.firstApplicant?.referenceId === '#Ref1'
+      ) {
+        ranDomId = uid.rnd();
+      } else {
+        ranDomId = applicantData?.households?.[0]?.applicants?.firstApplicant?.referenceId;
+      }
+      if (submitForms) collectData('firstApplicant', { ...values, referenceId: ranDomId });
     }
   });
 
@@ -47,37 +56,8 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
     }
   }, [submitForms]);
 
-  useEffect(() => {
-    // firstApplicantRefId();
-  }, []);
-
   const submit = () => {
     formik.submitForm();
-  };
-
-  const firstApplicantRefId = () => {
-    let ranDomId;
-    if (applicantData.households?.['0']?.applicantData?.firstApplicant?.refId) {
-      ranDomId = applicantData.households?.['0']?.applicantData?.firstApplicant?.refId;
-      formik.setFieldValue('refId', ranDomId);
-    } else {
-      ranDomId = uid.rnd();
-      formik.setFieldValue('refId', ranDomId);
-
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((houshold) => ({
-          ...houshold,
-          applicants: {
-            ...houshold.applicants,
-            firstApplicant: {
-              ...houshold.applicants.firstApplicant,
-              referenceId: ranDomId
-            }
-          }
-        }))
-      }));
-    }
   };
 
   return (

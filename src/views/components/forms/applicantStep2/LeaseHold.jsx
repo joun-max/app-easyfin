@@ -17,7 +17,7 @@ import { LeaseRegiEnum } from '@/utils/LoanAppEnums ';
 import Translations from '@/layouts/components/Translations';
 
 function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initialState = {
     '@type': '',
     groundRentAnnual: '',
@@ -79,6 +79,10 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
       }
     }
   });
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
   useEffect(() => {
     if (destroy) formik.resetForm();
   }, [destroy]);

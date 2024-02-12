@@ -19,7 +19,7 @@ import Translations from '@/layouts/components/Translations';
 import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums ';
 
 function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
 
   // const usage = {
   //   '@type': '',
@@ -152,6 +152,10 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       }));
     }
   };
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   React.useEffect(() => {
     if (submitForms) {

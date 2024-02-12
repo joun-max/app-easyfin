@@ -17,6 +17,7 @@
   "Note": "Do you need help?",
   "side_li_one": "You can discuss your concerns with one of our experts at +49 160 4815921.",
   "side_li_two": "We will be happy to call you back at the desired time and accept your request.",
+  "DESCRIPTION":"Description",
   "MENU": {
     "HOME": "Home",
     "LOAN_APPLICATION": "Loan application",
@@ -55,7 +56,35 @@
     "CREATE_LOAN_APPLICATION": "Create loan application",
     "ACTION": "Action",
     "YEARS": "Years",
-    "WITH_SOMEONE": "With someone",
+    "WITH_SOMEONE": "With someone"
+  },
+  "ERRORS": {
+    "INVALID_EMAIL": "Invalid email",
+    "EMAIL_REQUIRED": "Email field is required",
+    "PASSWORD_REQUIRED": "Password field is required",
+    "PASSWORD_CRITERIA": "Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character",
+    "PASSWORD_MATCH": "Passwords must match",
+    "FEILD_REQUIRED": "Field is required",
+    "PHONE_10": "Phone must be 10 characters",
+    "PLZ_ONLY_NUMBER": "PLZ is use only number",
+    "PHONE_ONLY_NUMBER": "Phone is use only number",
+    "MIN_5": "PLZ must be 5 characters",
+    "PROVIDE_FILE": "You need to provide a file",
+    "UPLOAD_FILE": "please upload the file",
+    "ONLY_0_TO_100": "must be between 0 to 100",
+    "BANK_UNNIQUE": "Banks should be unique"
+  },
+  "TOAST_MSG":{
+    "MAIL_SENT":"Mail sent successfully",
+    "EMAIL_ALREADY_REGISTERED":"Email already exists",
+    "SOMTHING_WENT_WRONG":"Somthing went wrong",
+    "RGISTRATION_SUCCESSFULL":"Registration successsfull",
+    "EMAIL_NOT_REGISTER":"Email not registed with us",
+    "REGISTRATION_FALIED":"Registration failed! please try again",
+    "LOGIN_SUCCESSFULL":"Logged in successfully",
+    "INCORRECT_PASSWORD":"Incorrect Password",
+    "LOGIN_FALIED":"Login failed !",
+    "EMAIL_NOT_VERIFIED":"Email is not verified"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basic information",

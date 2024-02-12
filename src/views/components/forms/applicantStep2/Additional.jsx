@@ -7,7 +7,7 @@ import { BuildingConditionEnum, BuildingFurnishingEnum } from '@/utils/LoanAppEn
 import Translations from '@/layouts/components/Translations';
 
 function Additional({ type = undefined, destroy, editIndex, submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initialState = {
     condition: '',
     furnishing: ''
@@ -80,6 +80,9 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
       }
     }
   });
+  useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
   useEffect(() => {
     if (destroy) formik.resetForm();
   }, [destroy]);

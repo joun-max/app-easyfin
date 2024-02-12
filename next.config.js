@@ -13,7 +13,7 @@ module.exports = {
     PUBLIC_URL: 'https://demo.easyfin.io'
   },
   compiler: {
-    removeConsole: true
+    removeConsole: process.env.NODE_ENV === 'production' ? false : true
   },
   eslint: {
     ignoreDuringBuilds: true

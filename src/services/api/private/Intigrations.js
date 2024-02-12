@@ -1,3 +1,4 @@
+import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
 import axios from 'axios';
 
@@ -43,7 +44,7 @@ export const EurospaceIntigrationLists = () => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/integrations/europace/list`, options)
+    .get(`${configs.api}/integrations/europace/list`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -58,7 +59,7 @@ export const EurospaceAccountAdd = (data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/integrations/europace/add`, data, options)
+    .post(`${configs.api}/integrations/europace/add`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -73,7 +74,7 @@ export const EurospaceAccountCallBack = (data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/integrations/europace/callback`, data, options)
+    .post(`${configs.api}/integrations/europace/callback`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -88,7 +89,7 @@ export const EurospaceAccountDelete = (id) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/integrations/europace/${id}/deactivate`, {}, options)
+    .post(`${configs.api}/integrations/europace/${id}/deactivate`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

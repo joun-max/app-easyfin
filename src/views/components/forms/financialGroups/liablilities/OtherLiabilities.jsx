@@ -6,7 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 
 function OtherLiabilities({ closeSideBar }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
 
   const initialState = {
     rateMonthly: '',
@@ -26,6 +26,8 @@ function OtherLiabilities({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
+      setFormDirty(!!formik.dirty);
+
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({

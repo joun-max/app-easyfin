@@ -130,7 +130,7 @@ function EuropaceIntigrations() {
 
   return (
     <>
-      <Card sx={{ minWidth: '280px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
+      <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
         <CardHeader
           sx={{ padding: '.31rem 0 1rem' }}
           action={<Chip color="success" label="Active" size="small" sx={{ borderRadius: '5px' }} />}

@@ -1,9 +1,7 @@
-import { Stack, Box, Typography,IconButton } from "@mui/material";
-import React from "react";
-import { Icon } from "@iconify/react";
+import { Stack, Box, Typography } from '@mui/material';
+import React from 'react';
 
-
-function PropertyUsedHousehold({formik}) {
+function PropertyUsedHousehold({ formik }) {
   return (
     <>
       <Stack direction="row" alignItems="center" gap={5}>
@@ -12,18 +10,17 @@ function PropertyUsedHousehold({formik}) {
         <Box>Additional security: 0 €</Box>
       </Stack>
       <Box className="bg_main applicant_form">
-      <Stack
+        <Stack
           direction="row"
           alignItems="start"
-        //   justifyContent="space-between"
-          gap={5}
-        >
-          <Box  flexBasis={"20%"}>
+          //   justifyContent="space-between"
+          gap={5}>
+          <Box flexBasis={'20%'}>
             <Typography as="p" variant="subtitle1" fontWeight={600}>
-            Mortgage charge: 0€
+              Mortgage charge: 0€
             </Typography>
           </Box>
-          <Box flexBasis={"10%"}>
+          <Box flexBasis={'10%'}>
             <label className="f15w400 label_block">Market value</label>
             <Box position="relative">
               <input
@@ -36,10 +33,8 @@ function PropertyUsedHousehold({formik}) {
               <span className="input-props">€</span>
             </Box>
           </Box>
-          <Box  flexBasis={"30%"}>
-            <label className="f15w400 label_block">
-              How should the property be used?
-            </label>
+          <Box flexBasis={'30%'}>
+            <label className="f15w400 label_block">How should the property be used?</label>
             <Stack direction="row" gap={3} alignItems="center">
               <label className="f15w400 label_block">
                 <input
@@ -47,7 +42,7 @@ function PropertyUsedHousehold({formik}) {
                   value="not at all"
                   name="howAssetsUsed"
                   onChange={formik.handleChange}
-                  style={{ marginRight: "5px" }}
+                  style={{ marginRight: '5px' }}
                 />
                 <span>Not at all</span>
               </label>
@@ -57,7 +52,7 @@ function PropertyUsedHousehold({formik}) {
                   value="sell"
                   name="howAssetsUsed"
                   onChange={formik.handleChange}
-                  style={{ margiRight: "5px" }}
+                  style={{ margiRight: '5px' }}
                 />
                 <span> Sell</span>
               </label>
@@ -67,13 +62,12 @@ function PropertyUsedHousehold({formik}) {
                   value="assign repayment"
                   name="additionalSecurity"
                   onChange={formik.handleChange}
-                  style={{ marginRight: "5px" }}
+                  style={{ marginRight: '5px' }}
                 />
                 <span>As additional security</span>
               </label>
             </Stack>
           </Box>
-        
         </Stack>
       </Box>
     </>

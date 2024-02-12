@@ -1,24 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { useFormik, FieldArray } from 'formik';
-import * as yup from 'yup';
+import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { Grid, Stack, Typography, Box, Divider, Button, MenuItem } from '@mui/material';
+import { Grid, Stack, Typography, Box, Divider, Button } from '@mui/material';
 import Basisangaben from '@/views/components/forms/applicantStep2/Basisangaben';
 import Nutzung from '@/views/components/forms/applicantStep2/Nutzung';
 import Additional from '@/views/components/forms/applicantStep2/Additional';
-import ParkingSpace from '@/views/components/forms/applicantStep2/ParkingSpace';
-import LandRegistration from '@/views/components/forms/applicantStep2/LandRegistration';
+
 import Loans from '@/views/components/forms/applicantStep2/Loans';
-import { Icon } from '@iconify/react';
-import FixedFooter from '@/views/includes/FixedFooter';
 import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
-import { CsSelectSM } from '@/@core/components/styledComponents';
 import LandRegister from '@/views/components/landRegistration';
 import ParkingSpaces from '@/views/components/parkingBlock';
 import Translations from '@/layouts/components/Translations';
 
 function Immobile({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData } = useAuth();
   const [destroyUse, setDestroyUse] = React.useState(false);
   const [haveLoans, setHaveLoans] = useState(false);
 
@@ -70,15 +65,6 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
       console.log('values', values);
     }
   });
-
-  const addToFieldArray = (key) => {
-    let index = formik.values[key].length;
-
-    formik.setFieldValue(`${key}[${index}]`, {
-      rented: '',
-      amount: ''
-    });
-  };
 
   const handleCaptureLoan = () => setHaveLoans(true);
   const handleNoLoans = () => setHaveLoans(false);

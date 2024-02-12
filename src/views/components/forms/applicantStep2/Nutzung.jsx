@@ -17,7 +17,7 @@ import { CommercialRegEnum, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
 import Translations from '@/layouts/components/Translations';
 
 function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
 
   const initialState = {
     reside: {
@@ -97,6 +97,10 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
       }
     }
   });
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   useEffect(() => {
     if (destroy) formik.resetForm();

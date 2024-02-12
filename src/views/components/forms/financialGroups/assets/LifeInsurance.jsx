@@ -7,7 +7,7 @@ import { Icon } from '@iconify/react';
 import Translations from '@/layouts/components/Translations';
 
 function LifeInsurance({ closeSideBar }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
 
   const initialState = {
     lifeOrPensionInsurance: [
@@ -38,6 +38,8 @@ function LifeInsurance({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
+      setFormDirty(!!formik.dirty);
+
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({

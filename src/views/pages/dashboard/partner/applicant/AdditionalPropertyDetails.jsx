@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { useFormik, FieldArray } from 'formik';
-import * as yup from 'yup';
-import { useAuth } from '@/hooks/useAuth';
-import { Grid, Stack, Typography, Box, Divider, Button } from '@mui/material';
+
+import { Stack, Typography, Box } from '@mui/material';
 import Basisangaben from '@/views/components/forms/applicantStep2/Basisangaben';
 import Nutzung from '@/views/components/forms/applicantStep2/Nutzung';
 import Additional from '@/views/components/forms/applicantStep2/Additional';

@@ -1,3 +1,4 @@
+import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
 import axios from 'axios';
 
@@ -43,7 +44,7 @@ export const validateToken = () => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/validate-token`, {}, options)
+    .post(`${configs.api}/validate-token`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -58,7 +59,7 @@ export const rolesApi = () => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/partner/roles`, options)
+    .get(`${configs.api}/partner/roles`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -71,7 +72,7 @@ export const invitesApi = () => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/partner/invites`, options)
+    .get(`${configs.api}/partner/invites`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -84,7 +85,7 @@ export const acceptInvite = (data) => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/partner/acceptInvite/${data.inviteId}`, options)
+    .get(`${configs.api}/partner/acceptInvite/${data.inviteId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -97,7 +98,7 @@ export const rejectInvite = (data) => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/partner/rejectInvite/${data.inviteId}`, options)
+    .get(`${configs.api}/partner/rejectInvite/${data.inviteId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -110,7 +111,7 @@ export const partnerOnboardingList = () => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/partner/onboardings`, options)
+    .get(`${configs.api}/partner/onboardings`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -123,7 +124,7 @@ export const sendPartnerInviteApi = (data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/partners/invite`, data, options)
+    .post(`${configs.api}/partners/invite`, data, options)
     .then((res) => {
       return res.data;
     })
@@ -139,7 +140,7 @@ export const partnerInvitesApi = (page) => {
   };
 
   return axios
-    .get(`${process.env.API_URL_APP}/partners/list-invited?page=${page}`, options)
+    .get(`${configs.api}/partners/list-invited?page=${page}`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -154,7 +155,7 @@ export const deleteInvitesApi = (id) => {
   };
 
   return axios
-    .post(`${process.env.API_URL_APP}/partners/invite/${id}/delete`, options)
+    .post(`${configs.api}/partners/invite/${id}/delete`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -170,7 +171,7 @@ export const partnerActiveApi = (page) => {
   };
 
   return axios
-    .get(`${process.env.API_URL_APP}/partners/list?page=${page}`, options)
+    .get(`${configs.api}/partners/list?page=${page}`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -186,7 +187,7 @@ export const partnerRequestApi = (page) => {
   };
 
   return axios
-    .get(`${process.env.API_URL_APP}/partners/requests?page=${page}`, options)
+    .get(`${configs.api}/partners/requests?page=${page}`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -202,7 +203,7 @@ export const showPartnerApi = (id) => {
   };
 
   return axios
-    .get(`${process.env.API_URL_APP}/partners/${id}/show`, options)
+    .get(`${configs.api}/partners/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => {
       console.log('ERRRRR', err);
@@ -223,7 +224,7 @@ export const PartnerStatusApi = (id, status) => {
   };
 
   return axios
-    .post(`${process.env.API_URL_APP}/partners/${id}/statusUpdate`, status, options)
+    .post(`${configs.api}/partners/${id}/statusUpdate`, status, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {
@@ -248,7 +249,7 @@ export const switchAccount = (id) => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/switch-dashboard/${id}`, options)
+    .get(`${configs.api}/switch-dashboard/${id}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -267,7 +268,7 @@ export const InviteCustomerApi = (data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/customers/invite`, data, options)
+    .post(`${configs.api}/customers/invite`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -287,7 +288,7 @@ export const CreateLoanApplicationApi = (id, data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/customers/${id}/create-loan-application`, data, options)
+    .post(`${configs.api}/customers/${id}/create-loan-application`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -306,7 +307,7 @@ export const loanApplicationApi = () => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/loan-applications/list`, options)
+    .get(`${configs.api}/loan-applications/list`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -324,7 +325,7 @@ export const showLoanApplicationApi = (id) => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/loan-applications/${id}/show`, options)
+    .get(`${configs.api}/loan-applications/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -342,7 +343,7 @@ export const saveLoanApplicationApi = (id, data) => {
     }
   };
   return axios
-    .patch(`${process.env.API_URL_APP}/loan-applications/${id}/save`, data, options)
+    .patch(`${configs.api}/loan-applications/${id}/save`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -361,7 +362,7 @@ export const allCustomerApi = () => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/customers/all`, options)
+    .get(`${configs.api}/customers/all`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -380,7 +381,7 @@ export const customersListApi = (page) => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/customers/list?page=${page}`, options)
+    .get(`${configs.api}/customers/list?page=${page}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -399,7 +400,7 @@ export const customerShowApi = (id) => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/customers/${id}/show`, options)
+    .get(`${configs.api}/customers/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -418,7 +419,7 @@ export const customerLoansApi = (id) => {
     }
   };
   return axios
-    .get(`${process.env.API_URL_APP}/customers/${id}/loan-applications`, options)
+    .get(`${configs.api}/customers/${id}/loan-applications`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -437,7 +438,7 @@ export const exportToEuropaceApi = (id, data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/loan-applications/${id}/export-europace`, data, options)
+    .post(`${configs.api}/loan-applications/${id}/export-europace`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

@@ -6,7 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 
 function StocksForm({ closeSideBar }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
 
   const initialState = {
     depositValue: ''
@@ -20,6 +20,8 @@ function StocksForm({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
+      setFormDirty(!!formik.dirty);
+
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -36,6 +38,7 @@ function StocksForm({ closeSideBar }) {
       closeSideBar();
     }
   });
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>

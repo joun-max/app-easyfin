@@ -6,7 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 
 function OtherIncome({ closeSideBar }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
 
   const initialState = {
     amount: ''
@@ -21,6 +21,8 @@ function OtherIncome({ closeSideBar }) {
       : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
+      setFormDirty(!!formik.dirty);
+
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({

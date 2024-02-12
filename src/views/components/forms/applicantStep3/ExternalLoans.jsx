@@ -14,7 +14,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
     RATENKREDIT: true,
     BAUSPARDARLEHEN: true
   });
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initialState = {
     unsecuredExternalLoans: []
   };
@@ -90,6 +90,10 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
       }
     }));
   };
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   React.useEffect(() => {
     if (submitForms) {

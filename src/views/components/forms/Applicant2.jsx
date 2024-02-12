@@ -37,7 +37,14 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     enableReinitialize: true,
     onSubmit: (values) => {
       console.log('second applicant values', values);
-      if (submitForms) collectData('secondApplicant', values);
+      // debugger
+      let ranDomId;
+      if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
+        ranDomId = uid.rnd();
+      } else {
+        ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
+      }
+      if (submitForms) collectData('secondApplicant', { ...values, referenceId: ranDomId });
     }
   });
   useEffect(() => {
@@ -65,24 +72,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
         applicants: {
           ...houshold.applicants,
           secondApplicant: {}
-        }
-      }))
-    }));
-  };
-
-  const secApplicantRefId = () => {
-    let ranDomId = uid.rnd();
-    // formik.setFieldValue('refId', ranDomId);
-    setApplicantData((prevState) => ({
-      ...prevState,
-      households: prevState.households.map((houshold) => ({
-        ...houshold,
-        applicants: {
-          ...houshold.applicants,
-          secondApplicant: {
-            ...houshold.applicants.secondApplicant,
-            referenceId: ranDomId
-          }
         }
       }))
     }));
@@ -161,7 +150,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 name={`personData.person.firstName`}
                 value={formik.values.personData?.person?.firstName}
                 onChange={formik.handleChange}
-                onBlur={() => secApplicantRefId()}
                 error={
                   formik.touched.personData?.person?.firstName &&
                   Boolean(formik.errors.personData?.person?.firstName)

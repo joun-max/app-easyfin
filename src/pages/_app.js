@@ -56,6 +56,7 @@ import 'src/iconify-bundle/icons-bundle-react';
 // import BlankLayout from '@/@core/layouts/BlankLayout';
 import 'react-toastify/dist/ReactToastify.css';
 import { useEffect } from 'react';
+import configs from '@/configs/config';
 
 // ** Global css styles
 // import '../../styles/globals.css'
@@ -91,7 +92,7 @@ const App = (props) => {
 
   useEffect(() => {
     const handleAppMessage = (event) => {
-      if (event.origin === `${process.env.PUBLIC_URL}`) {
+      if (event.origin === `${configs.publicURL}`) {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
         console.log('Received message from parent:', event.data);

@@ -28,6 +28,7 @@ import { rolesApi, invitesApi, partnerOnboardingList } from '@/services/api/priv
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
 import BlankLayout from '@/@core/layouts/BlankLayout';
+import configs from '@/configs/config';
 
 function Companies() {
   const refFramce = useRef(null);
@@ -85,8 +86,8 @@ function Companies() {
     };
     console.log('refFramce', refFramce, message);
     // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
-    refFramce.current.contentWindow.postMessage(message, `${process.env.PUBLIC_URL}`);
-    window.location.href = `https://demo.easyfin.io/partner/onboarding/${item.profileId}/intro`;
+    refFramce.current.contentWindow.postMessage(message, `${configs.publicURL}`);
+    window.location.href = `${configs.publicURL}/partner/onboarding/${item.profileId}/intro`;
   };
 
   const logout = () => {
@@ -99,7 +100,7 @@ function Companies() {
     <>
       <iframe
         ref={(ref) => (refFramce.current = ref)}
-        src={`${process.env.PUBLIC_URL}`}
+        src={`${configs.publicURL}`}
         style={{ display: 'none', width: '100%', height: '450px' }}></iframe>
       <AppBar
         position="static"

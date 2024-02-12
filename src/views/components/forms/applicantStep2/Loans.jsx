@@ -28,7 +28,7 @@ import {
   LenderEnum,
   ProductProvidersEnum
 } from '@/utils/LoanAppEnums ';
-import { serverDateFormat } from '@/utils/hepler';
+
 import Translations from '@/layouts/components/Translations';
 
 function Loans({
@@ -36,12 +36,10 @@ function Loans({
   handleNoLoans,
   loanCapture = {},
   haveLoans = false,
-  collectData,
   submitForms,
-  editIndex,
   loanIndex
 }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initialState = {
     loanList: [
       {
@@ -188,6 +186,10 @@ function Loans({
   const handleNoloans = () => {
     handleNoLoans();
   };
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   React.useEffect(() => {
     if (submitForms) {

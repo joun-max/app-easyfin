@@ -15,7 +15,7 @@ import { CsSelectSM, CsTextFieldSM, CsFomControlLabel } from '@/@core/components
 import React from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
+
 import Translations from '@/layouts/components/Translations';
 
 function Basisangaben({
@@ -26,7 +26,7 @@ function Basisangaben({
   submitForms,
   setSubmitForms
 }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const formik = useFormik({
     initialValues:
       type === 'existingProperty'
@@ -51,7 +51,9 @@ function Basisangaben({
       }
     }
   });
-
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
   React.useEffect(() => {
     if (submitForms) {
       submit();

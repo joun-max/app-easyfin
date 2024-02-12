@@ -23,13 +23,12 @@ import { useAuth } from '@/hooks/useAuth';
 import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
 import {
   ExisitingLoanEnum,
-  ExistLoanRecordObjectEnum,
   ExistRealEstateRecEnum,
   LenderEnum,
   ProductProvidersEnum,
   ExistLoanRecordDARLEnum
 } from '@/utils/LoanAppEnums ';
-import { serverDateFormat } from '@/utils/hepler';
+
 import Translations from '@/layouts/components/Translations';
 
 function ExistingPropertyLoans({
@@ -37,12 +36,12 @@ function ExistingPropertyLoans({
   handleNoLoans,
   loanCapture = {},
   haveLoans = false,
-  collectData,
+
   submitForms,
-  editIndex,
+
   loanIndex
 }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initialState = {
     loanList: [
       {
@@ -182,7 +181,9 @@ function ExistingPropertyLoans({
   const handleNoloans = () => {
     handleNoLoans();
   };
-
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
   React.useEffect(() => {
     if (submitForms) {
       submit();

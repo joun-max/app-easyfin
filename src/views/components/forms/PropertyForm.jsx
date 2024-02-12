@@ -17,7 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 
 function PropertyForm({ closeSideBar, mode, editIndex }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
 
   const initialState = {
     immobilie: {
@@ -97,6 +97,10 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
       closeSideBar(false);
     }
   });
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   return (
     <form onSubmit={formik.handleSubmit}>

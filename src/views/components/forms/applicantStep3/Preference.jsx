@@ -16,7 +16,7 @@ import { useFormik } from 'formik';
 import React from 'react';
 
 function Preference({ submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initialState = {
     financingDetailsReferences: {
       fixedInterestRate: '',
@@ -59,6 +59,10 @@ function Preference({ submitForms, setSubmitForms }) {
       }
     }
   });
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   React.useEffect(() => {
     if (submitForms) {

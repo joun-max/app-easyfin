@@ -6,7 +6,7 @@ import Translations from '@/layouts/components/Translations';
 function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
   return (
     <>
-      <Grid container spacing={4} mt={2}>
+      <Grid container spacing={5} mt={2}>
         {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') && (
           <Grid item xs={6}>
             <FormControl fullWidth>

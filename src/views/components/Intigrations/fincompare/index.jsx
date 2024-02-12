@@ -131,7 +131,7 @@ function FincompareIntigrations() {
 
   return (
     <>
-      <Card sx={{ minWidth: '280px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
+      <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
         <CardHeader
           sx={{ padding: '.31rem 0 1rem' }}
           action={<Chip color="success" label="Active" size="small" sx={{ borderRadius: '5px' }} />}
@@ -139,9 +139,9 @@ function FincompareIntigrations() {
         <CardContent sx={{ marginTop: '.41rem', padding: 'unset' }}>
           <Image src={FinCompare} width={320} alt="europace logo" />
           <Typography as="p" variant="body1" mt={4}>
-            Der Kunde ist sehr wichtig, dem Kunden wird der Kunde folgen. Es ist eine Kreuzigung am
-            Ende der Trauer. In den Grenzen des medizinischen Systems gilt die Weisheit von Lacinia,
-            Eu Accumsan Massa Tincidunt.
+            Zeit ist kostbar – besonders für Sie als Unternehmer. Wir führen Sie durch den
+            Finanzdschungel und finden schnell & unabhängig die besten Finanzierungslösungen. So
+            können Sie sich voll und ganz auf Ihr Geschäft konzentrieren.
           </Typography>
           <Stack direction="row" alignItems="center" gap={4} mt={4} mb={5}>
             <Button

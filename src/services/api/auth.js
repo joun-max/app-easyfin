@@ -1,3 +1,4 @@
+import configs from '@/configs/config';
 import axios from 'axios';
 
 export const login = (data) => {
@@ -7,7 +8,7 @@ export const login = (data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL_APP}/signin`, data, options)
+    .post(`${configs.api}/signin`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       console.log(err.response);
@@ -26,7 +27,7 @@ export const forgotPassword = (data) => {
     }
   };
   return axios
-    .post(`${process.env.API_URL}/password/forgot`, data, options)
+    .post(`${configs.api}/password/forgot`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

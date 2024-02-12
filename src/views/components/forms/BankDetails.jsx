@@ -57,6 +57,10 @@ function BankDetails({ submitForms, setSubmitForms }) {
     setOwners(owr);
   }, []);
 
+  useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
+
   React.useEffect(() => {
     if (submitForms) {
       submit();

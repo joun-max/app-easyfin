@@ -108,14 +108,16 @@ function CreateLoan({ close, customers, reload }) {
 
   return (
     <>
-      {console.log(formik.errors)}
       <form onSubmit={formik.handleSubmit}>
         <Grid container spacing={3}>
           <Grid item xs={12}>
             <CsFormLabel className="required">
               <Translations text="APPLICANT_FORM.CUSTOMERS" />
             </CsFormLabel>
-            <FormControl size="small" fullWidth>
+            <FormControl
+              size="small"
+              fullWidth
+              error={formik.touched.customer && Boolean(formik.errors.customer)}>
               <Autocomplete
                 name="customer"
                 onChange={(event, newValue) => {
@@ -139,10 +141,12 @@ function CreateLoan({ close, customers, reload }) {
                     {...params}
                     name="customer"
                     error={formik.touched.customer && Boolean(formik.errors.customer)}
-                    helperText={formik.touched.customer && formik.errors.customer}
                   />
                 )}
               />
+              <FormHelperText className="form_error_absolute">
+                {formik.touched.customer && formik.errors.customer}
+              </FormHelperText>
             </FormControl>
           </Grid>
           <Grid item xs={12}>
@@ -151,17 +155,20 @@ function CreateLoan({ close, customers, reload }) {
             </Typography>
           </Grid>
           <Grid item xs={6}>
-            <FormControl size="small" fullWidth>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.APPLYING_ALONE" />
-              </CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.APPLYING_ALONE" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              position="relative"
+              error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}>
               <Select
                 defaultValue="yes"
                 name="applyingAlone"
                 value={formik.values.applyingAlone}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}>
+                onBlur={formik.handleBlur}>
                 <MenuItem value="yes">
                   <Translations text="COMMON.YES" />
                 </MenuItem>
@@ -169,28 +176,31 @@ function CreateLoan({ close, customers, reload }) {
                   <Translations text="COMMON.WITH_SOMEONE" />
                 </MenuItem>
               </Select>
-              <FormHelperText error={true}>
+              <FormHelperText className="form_error_absolute">
                 {formik.touched.applyingAlone && formik.errors.applyingAlone}
               </FormHelperText>
             </FormControl>
           </Grid>
           <Grid item xs={6}>
-            <FormControl size="small" fullWidth>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.ADVISOR" />
-              </CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.ADVISOR" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              position="relative"
+              error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
               <Select
                 defaultValue={LocalServices.getServices('user').name}
                 name="advisor"
                 value={LocalServices.getServices('user').name}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
+                onBlur={formik.handleBlur}>
                 <MenuItem value={LocalServices.getServices('user').name}>
                   {LocalServices.getServices('user').name}
                 </MenuItem>
               </Select>
-              <FormHelperText error={true}>
+              <FormHelperText className="form_error_absolute">
                 {formik.touched.advisor && formik.errors.advisor}
               </FormHelperText>
             </FormControl>
@@ -210,31 +220,21 @@ function CreateLoan({ close, customers, reload }) {
               />
             </FormControl>
           </Grid>
-          {/* <Grid item xs={6}>
-            <FormControl fullWidth>
-              <CsFormLabel>Note</CsFormLabel>
-              <TextField
-              size='small'
-                type="text"
-                name="note"
-                value={formik.values.note}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-              />
-            </FormControl>
-          </Grid> */}
           <Grid item xs={6}>
-            <FormControl size="small" fullWidth>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE" />
-              </CsFormLabel>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              position="relative"
+              error={formik.touched.financingType && Boolean(formik.errors.financingType)}>
               <Select
                 defaultValue=""
                 name="financingType"
                 value={formik.values.financingType}
                 onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                error={formik.touched.financingType && Boolean(formik.errors.financingType)}>
+                onBlur={formik.handleBlur}>
                 <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
                   <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
                 </MenuItem>
@@ -254,7 +254,8 @@ function CreateLoan({ close, customers, reload }) {
                   <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
                 </MenuItem>
               </Select>
-              <FormHelperText error={true}>
+
+              <FormHelperText className="form_error_absolute">
                 {formik.touched.financingType && formik.errors.financingType}
               </FormHelperText>
             </FormControl>

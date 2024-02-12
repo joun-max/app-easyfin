@@ -12,6 +12,7 @@ import authConfig from 'src/configs/auth';
 //import mock from 'src/@fake-db/mock'
 import { validateToken } from '@/services/api/private';
 import LocalServices from '@/services/LocalServices';
+import configs from '@/configs/config';
 
 // ** Defaults
 const defaultProvider = {
@@ -48,7 +49,7 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const handleAppMessage = (event) => {
-      if (event.origin === `${process.env.PUBLIC_URL}`) {
+      if (event.origin === `${configs.publicURL}`) {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
         console.log('Received message from parent:', event.data);
@@ -114,7 +115,7 @@ const AuthProvider = ({ children }) => {
   const handleLogin = (params, errorCallback) => {
     //mock.restore()
     axios
-      .post(`${process.env.API_URL}/auth/login`, params)
+      .post(`${configs.api}/auth/login`, params)
       .then((response) => {
         params.rememberMe
           ? localStorage.setItem(authConfig.storageTokenKeyName, response.data.accessToken)
