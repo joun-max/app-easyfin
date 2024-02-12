@@ -109,6 +109,7 @@ function Details({ id }) {
           PartnerStatusApi(id, { status: 'APPROVE' })
             .then((res) => {
               if (res && res.success) {
+                setLoading(false);
                 Swal.fire({
                   title: 'Company Approved',
                   text: 'You have successfully approved the compartnerpany',
