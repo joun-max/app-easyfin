@@ -30,7 +30,6 @@ function verify({ id }) {
 
   return (
     <Backdrop open={loading}>
-      {console.log('ID', id)}
       <CircularProgress />
     </Backdrop>
   );
