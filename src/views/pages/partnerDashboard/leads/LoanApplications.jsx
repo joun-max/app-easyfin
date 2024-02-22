@@ -307,6 +307,7 @@ const LoanApplications = ({ customers }) => {
           <DataGrid
             loading={loading}
             getRowId={(row) => row.id}
+            autoHeight
             rowHeight={62}
             rows={rows}
             columns={columns}
