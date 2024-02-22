@@ -14,35 +14,66 @@ import {
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
-import Link from 'next/link';
-import { useAuth } from '@/hooks/useAuth';
-import { dateFormat } from '@/utils/hepler';
+
 import LeadForm from '@/views/components/forms/LeadForm';
 import { customersListApi } from '@/services/api/private';
 import Translations from '@/layouts/components/Translations';
 
 const List = () => {
-  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
   const [totalRow, setTotalRow] = useState(0);
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [page, setPage] = useState(0);
+  const [lastpage, setLastPage] = useState(0);
+
+  // useEffect(() => {
+  //   console.log(page, lastpage);
+  //   if (page > lastpage) fetchCustomers();
+  // }, [page, reload, lastpage]);
 
   useEffect(() => {
     getCustomers();
-  }, [page, reload]);
+  }, []);
 
   const getCustomers = async () => {
     //mock.restore()
     setLoading(true);
     try {
-      customersListApi(page + 1)
+      customersListApi(1)
         .then((res) => {
           if (res && res.success) {
-            console.log(res.data.customers.docs);
             setRows(res.data.customers.docs);
+            setTotalRow(res?.data?.customers?.totalDocs);
+            setLoading(false);
+          } else {
+            setLoading(false);
+
+            toast.error('Failed to fetch customers', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        })
+        .catch(() => {
+          setLoading(false);
+        });
+    } catch (error) {
+      setLoading(false);
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
+  };
+
+  const fetchCustomers = async (p) => {
+    //mock.restore()
+    setLoading(true);
+    try {
+      customersListApi(p)
+        .then((res) => {
+          if (res && res.success) {
+            setRows((prevData) => [...prevData, ...res.data.customers.docs]);
             setTotalRow(res?.data?.customers?.totalDocs);
             setLoading(false);
           } else {
@@ -119,7 +150,14 @@ const List = () => {
   };
 
   const handlePageChange = (params) => {
+    console.log(params);
     setPage(params);
+
+    if (params > lastpage) {
+      console.log('paramsaaaaaaaas', params + 1);
+      setLastPage(params);
+      fetchCustomers(params + 1);
+    }
   };
 
   return (
@@ -150,7 +188,7 @@ const List = () => {
             pageSize={10}
             disableSelectionOnClick
             loading={loading}
-            rowsPerPageOptions={[10, 20, 30, 40, 80]}
+            rowsPerPageOptions={[]}
           />
         </CardContent>
       </Card>

@@ -14,8 +14,6 @@ import {
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useAuth } from '@/hooks/useAuth';
-import axios from 'axios';
 import { dateFormat } from '../../../../utils/hepler';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
@@ -25,22 +23,33 @@ import { toast, ToastContainer } from 'react-toastify';
 const AllPartners = () => {
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
-  const [reload, setReload] = useState(false);
+
   const [sideDrawer, setSideDrawer] = useState(false);
   const [page, setPage] = useState(0);
+  const [totalRow, setTotalRow] = useState(0);
+  const [lastpage, setLastPage] = useState(0);
 
   useEffect(() => {
-    getActiveList();
-  }, [page]);
+    getActiveList(0);
+  }, []);
 
-  const getActiveList = () => {
-    partnerActiveApi(page + 1)
+  const getActiveList = (p) => {
+    setLoading(true);
+    partnerActiveApi(p + 1)
       .then((res) => {
         if (res && res.success) {
-          setRows(res.data.partners.docs);
+          setRows((prevData) => [...prevData, ...res.data.partners.docs]);
+          setTotalRow(res?.data?.partners?.totalDocs);
+          setLoading(false);
+        } else {
+          setLoading(false);
+
+          toast.error('Failed to fetch data', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
         }
       })
-      .catch((err) => console.log(err));
+      .catch(() => setLoading(false));
   };
 
   const Schema = yup.object({
@@ -88,7 +97,7 @@ const AllPartners = () => {
           });
         }
       })
-      .catch((error) => {
+      .catch(() => {
         toast.error('Send invite failed! Try again', {
           position: toast.POSITION.BOTTOM_LEFT
         });
@@ -103,7 +112,6 @@ const AllPartners = () => {
       renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
     },
     { field: 'name', headerName: 'Name', width: 200 },
-
 
     { field: 'email', headerName: 'Email', width: 200 },
     { field: 'phoneNumber', headerName: 'Phone', width: 200 },
@@ -141,6 +149,14 @@ const AllPartners = () => {
     setSideDrawer((prevState) => !prevState);
   };
 
+  const handlePageChange = (params) => {
+    setPage(params);
+    if (params > lastpage) {
+      setLastPage(params);
+      getActiveList(params);
+    }
+  };
+
   return (
     <>
       <Card>
@@ -159,8 +175,12 @@ const AllPartners = () => {
             rowHeight={62}
             rows={rows}
             columns={columns}
+            rowCount={totalRow}
+            pagination
+            onPageChange={handlePageChange}
             pageSize={10}
             disableSelectionOnClick
+            loading={loading}
             rowsPerPageOptions={[10, 25, 50]}
           />
         </CardContent>

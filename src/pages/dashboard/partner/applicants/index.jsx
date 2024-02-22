@@ -39,8 +39,8 @@ const Applicants = () => {
 
   return (
     <>
-      {!loading && <LoanApplications customers={customers} />}
-      {loading && (
+      <LoanApplications customers={customers} />
+      {/* {loading && (
         <Card sx={{ minHeight: '450px', padding: '1rem' }}>
           <Skeleton animation="wave" height={'40px'} />
           <Skeleton animation="wave" height={'40px'} />
@@ -53,7 +53,7 @@ const Applicants = () => {
           <Skeleton animation="wave" height={'40px'} />
           <Skeleton animation="wave" height={'40px'} />
         </Card>
-      )}
+      )} */}
     </>
   );
 };

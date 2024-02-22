@@ -1,14 +1,10 @@
 import { Icon } from '@iconify/react';
 import {
-  Box,
-  Button,
   Card,
   CardContent,
   CardHeader,
-  Drawer,
   Stack,
   IconButton,
-  Typography,
   Backdrop,
   Chip,
   CircularProgress
@@ -17,27 +13,53 @@ import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';
-import dayjs from 'dayjs';
-import { RequestCompanyApi, partnerRequestApi } from '@/services/api/private';
+
+import { partnerRequestApi } from '@/services/api/private';
 
 const List = () => {
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
-  const [reload, setReload] = useState(false);
+  const [totalRow, setTotalRow] = useState(0);
   const [page, setPage] = useState(0);
+  const [lastpage, setLastPage] = useState(0);
 
   useEffect(() => {
     getRequestList();
-  }, [page]);
+  }, []);
 
   const getRequestList = () => {
-    partnerRequestApi(page + 1)
+    setLoading(false);
+    partnerRequestApi(1)
       .then((res) => {
         if (res && res.success) {
           setRows(res.data.partnerRequests.docs);
+          setTotalRow(res?.data?.partnerRequests?.totalDocs);
+          setLoading(false);
+        } else {
+          setLoading(false);
+          toast.error('Failed to show data', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
         }
       })
-      .catch((err) => console.log(err));
+      .catch(() => setLoading(false));
+  };
+  const fetchRequestList = (p) => {
+    setLoading(false);
+    partnerRequestApi(p + 1)
+      .then((res) => {
+        if (res && res.success) {
+          setRows(res.data.partnerRequests.docs);
+          setTotalRow(res?.data?.partnerRequests?.totalDocs);
+          setLoading(false);
+        } else {
+          setLoading(false);
+          toast.error('Failed to show data', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => setLoading(false));
   };
 
   const columns = [
@@ -96,6 +118,14 @@ const List = () => {
     }
   ];
 
+  const handlePageChange = (params) => {
+    setPage(params);
+    if (params > lastpage) {
+      setLastPage(params);
+      fetchRequestList(params + 1);
+    }
+  };
+
   return (
     <>
       <Card>
@@ -106,10 +136,14 @@ const List = () => {
             autoHeight
             rowHeight={62}
             rows={rows}
+            rowCount={totalRow}
+            pagination
+            onPageChange={handlePageChange}
             columns={columns}
             pageSize={10}
             disableSelectionOnClick
-            rowsPerPageOptions={[10, 25, 50]}
+            loading={loading}
+            rowsPerPageOptions={[]}
           />
         </CardContent>
       </Card>

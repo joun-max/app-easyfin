@@ -299,7 +299,7 @@ export const CreateLoanApplicationApi = (id, data) => {
  * Loan aplication list
  *
  */
-export const loanApplicationApi = () => {
+export const loanApplicationApi = (page) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -307,7 +307,7 @@ export const loanApplicationApi = () => {
     }
   };
   return axios
-    .get(`${configs.api}/loan-applications/list`, options)
+    .get(`${configs.api}/loan-applications/list?page=${page}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

@@ -30,22 +30,47 @@ const List = () => {
   const [reload, setReload] = useState(false);
   const [page, setPage] = useState(0);
   const [sideDrawer, setSideDrawer] = useState(false);
+  const [totalRow, setTotalRow] = useState(0);
+  const [lastpage, setLastPage] = useState(0);
 
   const newPartner = () => {
     setSideDrawer((prevState) => !prevState);
   };
   useEffect(() => {
     getInvitesListList();
-  }, [page, reload]);
+  }, [reload]);
 
   const getInvitesListList = () => {
-    partnerInvitesApi(page + 1)
+    setLoading(true);
+    partnerInvitesApi(1)
       .then((res) => {
         if (res && res.success) {
+          setTotalRow(res?.data?.invitedPartners?.totalDocs);
           setRows(res.data.invitedPartners.docs);
+          setLoading(false);
+        } else {
+          setLoading(false);
         }
       })
-      .catch((err) => console.log(err));
+      .catch(() => {
+        setLoading(false);
+      });
+  };
+  const fetchInvitesListList = (p) => {
+    setLoading(true);
+    partnerInvitesApi(p)
+      .then((res) => {
+        if (res && res.success) {
+          setTotalRow(res?.data?.invitedPartners?.totalDocs);
+          setRows((prevData) => [...prevData, ...res.data.invitedPartners.docs]);
+          setLoading(false);
+        } else {
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        setLoading(false);
+      });
   };
 
   const Schema = yup.object({
@@ -106,7 +131,7 @@ const List = () => {
           });
         }
       })
-      .catch((err) => {
+      .catch(() => {
         Swal.fire({
           title: 'Error',
           icon: 'error'
@@ -158,6 +183,14 @@ const List = () => {
     }
   ];
 
+  const handlePageChange = (params) => {
+    setPage(params);
+    if (params > lastpage) {
+      setLastPage(params);
+      fetchInvitesListList(params + 1);
+    }
+  };
+
   return (
     <>
       <Card>
@@ -176,9 +209,13 @@ const List = () => {
             rowHeight={62}
             rows={rows}
             columns={columns}
+            rowCount={totalRow}
+            pagination
+            onPageChange={handlePageChange}
             pageSize={10}
             disableSelectionOnClick
-            rowsPerPageOptions={[10, 25, 50]}
+            loading={loading}
+            rowsPerPageOptions={[]}
           />
         </CardContent>
       </Card>
@@ -221,9 +258,9 @@ const List = () => {
           </form>
         </Box>
       </Drawer>
-      <Backdrop open={loading}>
+      {/* <Backdrop open={loading}>
         <CircularProgress />
-      </Backdrop>
+      </Backdrop> */}
       <ToastContainer />
     </>
   );

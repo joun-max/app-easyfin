@@ -31,6 +31,10 @@ const LoanApplications = ({ customers }) => {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState([]);
+  const [totalRow, setTotalRow] = useState(0);
+  const [page, setPage] = useState(0);
+  const [lastpage, setLastPage] = useState(0);
+
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
@@ -45,19 +49,21 @@ const LoanApplications = ({ customers }) => {
   };
 
   useEffect(() => {
-    getApplications();
+    getApplications(0);
   }, [reload]);
 
-  const getApplications = async () => {
+  const getApplications = async (p) => {
     console.log('CALLED');
     //mock.restore()
     setLoading(true);
     try {
-      loanApplicationApi()
+      loanApplicationApi(p + 1)
         .then((res) => {
           if (res && res.success) {
-            setRows(res?.data?.applications?.docs);
             setLoading(false);
+
+            setRows((prevData) => [...prevData, ...res?.data?.applications?.docs]);
+            setTotalRow(res?.data?.applications?.totalDocs);
           }
         })
         .catch(() => {
@@ -270,6 +276,16 @@ const LoanApplications = ({ customers }) => {
     setActiveRow(null);
   };
 
+  const handlePageChange = (params) => {
+    setLoading(true);
+    setPage(params);
+    if (params > lastpage) {
+      setLastPage(params);
+      getApplications(params);
+    }
+    setLoading(false);
+  };
+
   return (
     <>
       <Card>
@@ -287,21 +303,16 @@ const LoanApplications = ({ customers }) => {
         />
         <CardContent>
           <AllLeadHeader />
+
           <DataGrid
             loading={loading}
             getRowId={(row) => row.id}
-            autoHeight
             rowHeight={62}
             rows={rows}
             columns={columns}
-            initialState={{
-              pagination: {
-                paginationModel: {
-                  pageSize: 10
-                }
-              }
-            }}
-            pageSizeOptions={[10, 20, 30, 40, 80]}
+            rowCount={totalRow}
+            pagination
+            onPageChange={handlePageChange}
             pageSize={10}
             disableSelectionOnClick
             rowsPerPageOptions={[10, 20, 30, 40, 80]}

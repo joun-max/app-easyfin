@@ -17,11 +17,7 @@ const AuthGuard = (props) => {
       return;
     }
 
-    if (
-      auth.user === null &&
-      !window.localStorage.getItem('userData') &&
-      !path.includes('/account-switch')
-    ) {
+    if (auth.user === null && !window.localStorage.getItem('userData')) {
       if (router.asPath !== '/') {
         router.replace({
           pathname: '/signin'
