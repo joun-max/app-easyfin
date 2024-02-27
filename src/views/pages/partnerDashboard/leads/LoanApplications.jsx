@@ -62,7 +62,7 @@ const LoanApplications = ({ customers }) => {
           if (res && res.success) {
             setLoading(false);
 
-            setRows((prevData) => [...prevData, ...res?.data?.applications?.docs]);
+            setRows(res?.data?.applications?.docs);
             setTotalRow(res?.data?.applications?.totalDocs);
           }
         })
@@ -81,28 +81,32 @@ const LoanApplications = ({ customers }) => {
     }
   };
 
-  const exportToEuropace = (id) => {
+  const fetchApplications = async (p) => {
+    //mock.restore()
     setLoading(true);
-    exportToEuropaceApi(id)
-      .then((res) => {
-        if (res && res.success) {
+    try {
+      loanApplicationApi(p + 1)
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+
+            setRows((prevData) => [...prevData, ...res?.data?.applications?.docs]);
+            setTotalRow(res?.data?.applications?.totalDocs);
+          }
+        })
+        .catch(() => {
           setLoading(false);
-          toast.success('Data successfully exported to europace', {
+
+          toast.error('Failed to fetch applications', {
             position: toast.POSITION.BOTTOM_LEFT
           });
-        } else {
-          setLoading(false);
-          toast.error('Failed to export application data', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
-        }
-      })
-      .catch(() => {
-        setLoading(false);
-        toast.error('Somthing went wrong', {
-          position: toast.POSITION.BOTTOM_LEFT
         });
+    } catch (error) {
+      setLoading(false);
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
       });
+    }
   };
 
   const columns = [
@@ -281,7 +285,7 @@ const LoanApplications = ({ customers }) => {
     setPage(params);
     if (params > lastpage) {
       setLastPage(params);
-      getApplications(params);
+      fetchApplications(params);
     }
     setLoading(false);
   };

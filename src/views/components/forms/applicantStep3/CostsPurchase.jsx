@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Button, Divider, Grid, Stack, Typography, InputAdornment } from '@mui/material';
+import { Box, Divider, Grid, Stack, Typography, InputAdornment } from '@mui/material';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 
@@ -147,7 +147,6 @@ function CostsPurchase({ formik }) {
                   endAdornment: <InputAdornment position="end">%</InputAdornment>
                 }}
               />
-          
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>

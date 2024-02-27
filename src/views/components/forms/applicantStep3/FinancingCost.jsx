@@ -16,7 +16,8 @@ function FinancingCost({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />: 0 €
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />:{' '}
+            {formik.values.agentFee} €
           </Typography>
         </Box>
       </Stack>
@@ -31,7 +32,7 @@ function FinancingCost({ formik }) {
                 fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="consultingFee"
+                name="agentFee"
                 value={formik.values.agentFee}
                 onChange={formik.handleChange}
                 InputProps={{

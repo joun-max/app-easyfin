@@ -10,12 +10,12 @@ import {
   InputAdornment,
   FormControlLabel
 } from '@mui/material';
-import { CsSelectSM, CsTextFieldSM, CsFomControlLabel } from '@/@core/components/styledComponents';
+import { CsSelectSM, CsTextFieldSM, CsFomControlLabel,CsAutoCompleteSM } from '@/@core/components/styledComponents';
 
 import React from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-
+import { zipCity } from '@/data/zipCity';
 import Translations from '@/layouts/components/Translations';
 
 function Basisangaben({
@@ -27,6 +27,8 @@ function Basisangaben({
   setSubmitForms
 }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const [findCity, setFindCity] = React.useState(false);
+  const [cities, setCities] = React.useState([]);
   const formik = useFormik({
     initialValues:
       type === 'existingProperty'
@@ -51,6 +53,11 @@ function Basisangaben({
       }
     }
   });
+  React.useEffect(() => {
+    if (formik.values?.immobilie?.address?.plz) {
+      setCities(zipCity.filter((item) => item.PLZ === formik.values?.immobilie?.address?.plz));
+    }
+  }, [findCity]);
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
   }, [formik.dirty]);
@@ -114,7 +121,10 @@ function Basisangaben({
             type="text"
             name="immobilie.address.plz"
             value={formik.values?.immobilie?.address?.plz}
-            onChange={formik.handleChange}
+            onChange={(e) =>
+              e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
+            }
+            onBlur={() => setFindCity((prev) => !prev)}
           />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.zipcode && formik.errors.zipcode}
@@ -124,13 +134,44 @@ function Basisangaben({
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="COMMON.ADDRESS.CITY" />
           </Typography>
-          <CsTextFieldSM
-            fullWidth
-            type="text"
-            name="immobilie.address.ort"
-            value={formik.values?.immobilie?.address?.ort}
-            onChange={formik.handleChange}
-          />
+          
+           <CsAutoCompleteSM
+                    freeSolo
+                    name="immobilie.address.ort"
+                    onChange={(event, newValue) => {
+                      let city = newValue.Ortstteil
+                        ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                        : newValue.Ort;
+                      formik.setFieldValue('immobilie.address.ort', city || '');
+                    }}
+                    inputValue={formik.values?.immobilie?.address?.ort}
+                    onInputChange={(event, newInputValue) => {
+                      formik.setFieldValue(
+                        'immobilie.address.ort',
+                        newInputValue || ''
+                      );
+                    }}
+                    size="small"
+                    disablePortal
+                    id="city-old"
+                    options={cities}
+                    getOptionLabel={(option) =>
+                      option.Ortstteil
+                        ? option.Ort + '(' + option.Ortstteil + ')'
+                        : option.Ort || ''
+                    }
+                    renderOption={(props, option) => (
+                      <Box component="li" {...props}>
+                        <Typography as="p">
+                          {option.Ort}
+                          {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                        </Typography>
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <CsTextFieldSM {...params} name="immobilie.address.ort" />
+                    )}
+                  />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.city && formik.errors.city}
           </Typography>
@@ -154,7 +195,6 @@ function Basisangaben({
               }}>
               <MenuItem value="">--select--</MenuItem>
               <MenuItem value="DOPPELHAUSHAELFTE">
-                {' '}
                 <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
               </MenuItem>
               <MenuItem value="EIGENTUMSWOHNUNG">

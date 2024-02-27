@@ -71,6 +71,10 @@ export const CsTextFieldXS = styled(TextField)(({ theme }) => ({
 export const CsAutoCompleteSM = styled(Autocomplete)(() => ({
   height: '30px',
   borderRadius: '3px',
+  "& .MuiInputBase-sizeSmall":{
+    paddingTop:"2px !important",
+    
+  },
   '& .MuiInputBase-root': {
     borderRadius: '3px',
     height: '30px'

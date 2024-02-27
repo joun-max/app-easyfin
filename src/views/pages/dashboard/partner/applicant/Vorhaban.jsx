@@ -1,21 +1,20 @@
-import { Box, FormControl, Grid, MenuItem, Stack, Typography } from '@mui/material';
+import { Box, FormControl, MenuItem, Stack, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import { useFormik, FieldArray } from 'formik';
-import * as yup from 'yup';
+import { useFormik } from 'formik';
+
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
-import FixedFooter from '@/views/includes/FixedFooter';
 import CostsNewBuilding from '@/views/components/forms/applicantStep3/CostsNewBuilding';
 import CostsPurchase from '@/views/components/forms/applicantStep3/CostsPurchase';
 import CostsPurchaseDeveloper from '@/views/components/forms/applicantStep3/CostsPurchaseDeveloper';
 import CostsModernization from '@/views/components/forms/applicantStep3/CostsModernization';
-import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFinance';
+
 import FinancingCost from '@/views/components/forms/applicantStep3/FinancingCost';
-import PersonContribution from '@/views/components/forms/applicantStep3/PersonContribution';
+
 import Capital from '@/views/components/forms/applicantStep3/Capital';
-import LoanFinanceObject from '@/views/components/forms/applicantStep3/LoanFinanceObject';
+
 import AssetsUsedHousehold from '@/views/components/forms/applicantStep3/AssetsUsedHousehold';
-import PropertyUsedHousehold from '@/views/components/forms/applicantStep3/PropertyUsedHousehold';
+
 import ExternalLoans from '@/views/components/forms/applicantStep3/ExternalLoans';
 import Preference from '@/views/components/forms/applicantStep3/Preference';
 import FinanceRequest from '@/views/components/forms/applicantStep3/FinanceRequest';
@@ -23,8 +22,9 @@ import { CsSelectSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import ErrorBoundary from '@/services/ErrorBoundary';
 
-function Vorhaban({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+function Vorhaban({ submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData, setFormDirty, financialNeedsCalculation } = useAuth();
+
   const [loanType, setLoanType] = useState('KAUF_NEUBAU_VOM_BAUTRAEGER');
   const [accordian, setAccordian] = useState({
     financialNeed: true,
@@ -40,6 +40,7 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
         'finPurpose["@type"]',
         applicantData?.financeRequirement?.finPurpose?.['@type']
       );
+      financialNeedsCalculation(formik);
     }
   }, []);
   const initialState = {
@@ -80,6 +81,7 @@ function Vorhaban({ submitForms, setSubmitForms, collectData }) {
     let val = e.target.value;
     setLoanType(val);
     formik.setFieldValue('finPurpose["@type"]', val);
+    financialNeedsCalculation(formik, val);
   };
 
   const getLoanTypeForm = () => {

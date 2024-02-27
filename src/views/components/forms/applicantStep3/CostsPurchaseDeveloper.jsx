@@ -1,9 +1,12 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Box, Divider, Grid, Stack, Typography, InputAdornment } from '@mui/material';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
+import { useAuth } from '@/hooks/useAuth';
 
 function CostsPurchase({ formik }) {
+  const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
+
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
@@ -14,9 +17,9 @@ function CostsPurchase({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" /> :{' '}
+            {calculationResults.financialNeeds} €
           </Typography>
-          : 0 €
         </Box>
       </Stack>
       <Box className="bg_main applicant_form">
@@ -33,6 +36,7 @@ function CostsPurchase({ formik }) {
                 name="finPurpose.purchasePrice"
                 value={formik.values?.finPurpose?.purchasePrice}
                 onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -99,11 +103,11 @@ function CostsPurchase({ formik }) {
                 fullWidth
                 type="number"
                 className="w_100 c_input border_0"
-                name="realEstateTransferTax_worthEuro"
+                name="finPurpose.realEstateTransferTax_worthEuro"
                 value={
                   formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
-                    ? formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
-                    : ''
+                    ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+                    : getPrice('realEstateTransferTax_worthEuro', formik)
                 }
                 onChange={(e) => {
                   formik.setFieldValue('realEstateTransferTax_worthPercentage', undefined);
@@ -132,8 +136,9 @@ function CostsPurchase({ formik }) {
                 type="text"
                 className="w_100 c_input border_0"
                 name="finPurpose.otherCosts.furnitureCosts"
-                values={formik.values?.finPurpose?.otherCosts?.furnitureCosts}
+                value={formik.values?.finPurpose?.otherCosts?.furnitureCosts}
                 onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
               />
             </Box>
           </Grid>
@@ -186,7 +191,7 @@ function CostsPurchase({ formik }) {
                 value={
                   formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
                     ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
-                    : ''
+                    : getPrice('notaryFee_euro', formik)
                 }
                 onChange={(e) => {
                   formik.setFieldValue('notaryFee_percentage', undefined);
@@ -214,6 +219,7 @@ function CostsPurchase({ formik }) {
                 name="finPurpose.otherCosts.otherCosts.amount"
                 values={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
                 onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -267,7 +273,7 @@ function CostsPurchase({ formik }) {
                 value={
                   formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
                     ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
-                    : ''
+                    : getPrice('brokerageFee_EURO', formik)
                 }
                 onChange={(e) => {
                   formik.setFieldValue('brokerageFee_percentage', undefined);

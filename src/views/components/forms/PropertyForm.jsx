@@ -8,17 +8,21 @@ import {
   Radio,
   RadioGroup,
   TextField,
-  Typography
+  Typography,
+  Autocomplete
 } from '@mui/material';
 import React from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import { zipCity } from '@/data/zipCity';
+
 
 function PropertyForm({ closeSideBar, mode, editIndex }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
-
+  const [cities, setCities] = React.useState([]);
+  const [findCity, setFindCity] = React.useState(false);
   const initialState = {
     immobilie: {
       address: {
@@ -97,7 +101,11 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
       closeSideBar(false);
     }
   });
-
+  React.useEffect(() => {
+    if (formik.values.immobilie?.address?.plz) {
+      setCities(zipCity.filter((item) => item.PLZ === formik.values.immobilie?.address?.plz));
+    }
+  }, [findCity]);
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
   }, [formik.dirty]);
@@ -150,7 +158,8 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             // className="w-100 c_input"
             name="immobilie.address.plz"
             value={formik.values.immobilie?.address?.plz}
-            onChange={formik.handleChange}
+            onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
+                onBlur={() => setFindCity((prev) => !prev)}
           />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.zipCode && formik.errors.zipCode}
@@ -160,15 +169,38 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="COMMON.ADDRESS.LOCATION" />
           </Typography>
-          <TextField
-            fullWidth
-            size="small"
-            type="text"
-            // className="w-100 c_input"
-            name="immobilie.address.ort"
-            value={formik.values.immobilie?.address?.ort}
-            onChange={formik.handleChange}
-          />
+          <Autocomplete
+                freeSolo
+                name="immobilie.address.ort"
+                onChange={(event, newValue) => {
+                  let city = newValue.Ortstteil
+                    ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                    : newValue.Ort;
+                  formik.setFieldValue('immobilie.address.ort', city || '');
+                }}
+                inputValue={formik.values.immobilie?.address?.ort}
+                onInputChange={(event, newInputValue) => {
+                  formik.setFieldValue('immobilie.address.ort', newInputValue || '');
+                }}
+                size="small"
+                disablePortal
+                id="city-old"
+                options={cities}
+                getOptionLabel={(option) =>
+                  option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
+                }
+                renderOption={(props, option) => (
+                  <Box component="li" {...props}>
+                    <Typography as="p">
+                      {option.Ort}
+                      {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                    </Typography>
+                  </Box>
+                )}
+                renderInput={(params) => (
+                  <TextField {...params} name="immobilie.address.ort" />
+                )}
+              />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.ort && formik.errors.ort}
           </Typography>

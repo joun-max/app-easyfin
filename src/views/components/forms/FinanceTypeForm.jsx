@@ -1,9 +1,34 @@
-import React from 'react';
-import { FormControl, Grid, MenuItem, InputAdornment } from '@mui/material';
-import { CsFormLabel, CsSelect, CsTextField } from '../../../@core/components/styledComponents';
+import React, { useState, useEffect } from 'react';
+import {
+  FormControl,
+  Grid,
+  MenuItem,
+  InputAdornment,
+  Autocomplete,
+  TextField,
+  Box,
+  Typography
+} from '@mui/material';
+import {
+  CsFormLabel,
+  CsSelect,
+  CsTextField,
+  CsAutocomplete
+} from '../../../@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
+import { FormHelperText } from '@mui/material';
+import { zipCity } from '@/data/zipCity';
 
 function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
+  const [cities, setCities] = useState([]);
+  const [findCity, setFindCity] = useState(false);
+  useEffect(() => {
+    if (formik.values.zip) {
+      console.log('formik.values', formik.values.zip);
+      setCities(zipCity.filter((item) => item.PLZ === formik.values.zip));
+    }
+  }, [findCity]);
+
   return (
     <>
       <Grid container spacing={5} mt={2}>
@@ -159,7 +184,9 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
         {(value === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || value === 'KAUF') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel>Found property</CsFormLabel>
+              <CsFormLabel>
+                <Translations text="APPLICANT_FORM.PROPERTY_FOUND" />
+              </CsFormLabel>
               <CsSelect
                 defaultValue={'No'}
                 name="foundProperty"
@@ -182,7 +209,9 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
           foundProperty === 'Yes' && (
             <Grid item xs={6}>
               <FormControl fullWidth>
-                <CsFormLabel>Property type</CsFormLabel>
+                <CsFormLabel>
+                  <Translations text="APPLICANT_FORM.PROPERTY_TYPE" />
+                </CsFormLabel>
                 <CsSelect
                   defaultValue={'No'}
                   name="propertyType"
@@ -191,14 +220,30 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
                   onBlur={formik.handleBlur}
                   error={formik.touched.propertyType && Boolean(formik.errors.propertyType)}
                   helperText={formik.touched.propertyType && formik.errors.propertyType}>
-                  <MenuItem value="DOPPELHAUSHAELFTE">Semi-detached house</MenuItem>
-                  <MenuItem value="EIGENTUMSWOHNUNG">condominium</MenuItem>
-                  <MenuItem value="EINFAMILIENHAUS">detached house</MenuItem>
-                  <MenuItem value="IMMOBILIE_OHNE_TYP">Property Without Type</MenuItem>
-                  <MenuItem value="MEHRFAMILIENHAUS">Apartment building</MenuItem>
-                  <MenuItem value="REIHENHAUS">Town house</MenuItem>
-                  <MenuItem value="ZWEIFAMILIENHAUS">Two-family house</MenuItem>
-                  <MenuItem value="BAUGRUNDSTUECK">Building ground</MenuItem>
+                  <MenuItem value="DOPPELHAUSHAELFTE">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
+                  </MenuItem>
+                  <MenuItem value="EIGENTUMSWOHNUNG">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
+                  </MenuItem>
+                  <MenuItem value="EINFAMILIENHAUS">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
+                  </MenuItem>
+                  <MenuItem value="IMMOBILIE_OHNE_TYP">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
+                  </MenuItem>
+                  <MenuItem value="MEHRFAMILIENHAUS">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
+                  </MenuItem>
+                  <MenuItem value="REIHENHAUS">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
+                  </MenuItem>
+                  <MenuItem value="ZWEIFAMILIENHAUS">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
+                  </MenuItem>
+                  <MenuItem value="BAUGRUNDSTUECK">
+                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
+                  </MenuItem>
                 </CsSelect>
               </FormControl>
             </Grid>
@@ -212,11 +257,14 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
                   <Translations text="APPLICANT_FORM.ZIP" />
                 </CsFormLabel>
                 <CsTextField
-                  type="number"
+                  type="text"
                   name="zip"
                   value={formik.values.zip}
                   onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
+                  onBlur={(e) => {
+                    formik.handleBlur(e);
+                    setFindCity((prev) => !prev);
+                  }}
                   error={formik.touched.zip && Boolean(formik.errors.zip)}
                   helperText={formik.touched.zip && formik.errors.zip}
                 />
@@ -224,19 +272,66 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
             </Grid>
 
             <Grid item xs={6}>
-              <FormControl fullWidth>
-                <CsFormLabel className="required">
-                  <Translations text="APPLICANT_FORM.CITY" />
-                </CsFormLabel>
-                <CsTextField
-                  type="text"
+              <CsFormLabel className="required">
+                <Translations text="APPLICANT_FORM.CITY" />
+              </CsFormLabel>
+
+              {/* <CsSelect
                   name="city"
                   value={formik.values.city}
                   onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  error={formik.touched.city && Boolean(formik.errors.city)}
-                  helperText={formik.touched.city && formik.errors.city}
+                  onBlur={formik.handleBlur}>
+                  {cities.map((item, index) => {
+                    return (
+                      <MenuItem
+                        key={item.PLZ + '_' + index}
+                        value={item.Ortstteil ? item.Ortstteil : item.Ort}>
+                        {item.Ort}
+                        {item.Ortstteil ? `(${item.Ortstteil})` : ''}
+                      </MenuItem>
+                    );
+                  })}
+                </CsSelect> */}
+              <FormControl
+                size="small"
+                fullWidth
+                error={formik.touched.city && Boolean(formik.errors.city)}>
+                <Autocomplete
+                  freeSolo
+                  name="city"
+                  onChange={(event, newValue) => {
+                    let city = newValue.Ortstteil
+                      ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                      : newValue.Ort;
+                    formik.setFieldValue('city', city || '');
+                  }}
+                  onInputChange={(event, newInputValue) => {
+                    formik.setFieldValue('city', newInputValue || '');
+                  }}
+                  size="small"
+                  disablePortal
+                  id="city"
+                  options={cities}
+                  getOptionLabel={(option) => option.Ort || ''}
+                  renderOption={(props, option) => (
+                    <Box component="li" {...props}>
+                      <Typography as="p">
+                        {option.Ort}
+                        {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                      </Typography>
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      name="city"
+                      error={formik.touched.city && Boolean(formik.errors.city)}
+                    />
+                  )}
                 />
+                <FormHelperText className="form_error_absolute">
+                  {formik.touched.city && formik.errors.city}
+                </FormHelperText>
               </FormControl>
             </Grid>
           </>

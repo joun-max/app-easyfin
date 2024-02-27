@@ -120,16 +120,16 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
               value={formik.values.furnishing || ''}>
               <MenuItem value="">--select--</MenuItem>
               <MenuItem value={BuildingFurnishingEnum.STARK_GEHOBEN}>
-                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.STRONG_SUPPORTED" />
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_OPTIONS.OPTION_1" />
               </MenuItem>
               <MenuItem value={BuildingFurnishingEnum.GEHOBEN}>
-                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.Raised" />
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_OPTIONS.OPTION_2" />
               </MenuItem>
               <MenuItem value={BuildingFurnishingEnum.MITTEL}>
-                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.Medium" />
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_OPTIONS.OPTION_3" />
               </MenuItem>
               <MenuItem value={BuildingFurnishingEnum.EINFACH}>
-                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.SIMPLE" />
+                <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_OPTIONS.OPTION_4" />
               </MenuItem>
             </CsSelectSM>
           </FormControl>

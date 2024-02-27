@@ -35,7 +35,7 @@ const List = () => {
 
   useEffect(() => {
     getCustomers();
-  }, []);
+  }, [reload]);
 
   const getCustomers = async () => {
     //mock.restore()

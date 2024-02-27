@@ -42,7 +42,9 @@ const AuthProvider = ({ children }) => {
   const [applicantData, setApplicantData] = useState(defaultProvider.applicantData);
   const [user, setUser] = useState(defaultProvider.user);
   const [loading, setLoading] = useState(defaultProvider.loading);
-
+  const [calculationResults, setCaculationResults] = useState({
+    financialNeeds: 0
+  });
   // ** Hooks
   const router = useRouter();
   const path = router.pathname;
@@ -112,6 +114,88 @@ const AuthProvider = ({ children }) => {
     };
   }, []);
 
+  const financialNeedsCalculation = (formik, val = undefined) => {
+    let loanType = val ? val : formik.values.finPurpose?.['@type'];
+    let total = 0;
+    switch (loanType) {
+      case 'KAUF_NEUBAU_VOM_BAUTRAEGER': {
+        const purchasePrice = formik.values?.finPurpose?.purchasePrice
+          ? parseFloat(formik.values?.finPurpose?.purchasePrice)
+          : 0;
+        let furnitureCost = formik.values?.finPurpose?.otherCosts?.furnitureCosts
+          ? parseFloat(formik.values?.finPurpose?.otherCosts?.furnitureCosts)
+          : 0;
+        let otherCosts = formik.values?.finPurpose?.otherCosts?.otherCosts?.amount
+          ? parseFloat(formik.values?.finPurpose?.otherCosts?.otherCosts?.amount)
+          : 0;
+
+        total = purchasePrice + furnitureCost + otherCosts;
+
+        console.log('CALCULATION RESULT', purchasePrice, furnitureCost, otherCosts, total);
+
+        setCaculationResults((prevState) => ({
+          ...prevState,
+          financialNeeds: total
+        }));
+        break;
+      }
+      case 'KAUF':
+        break;
+      case 'NEUBAU':
+        break;
+      case 'MODERNISIERUNG_UMBAU_ANBAU':
+        break;
+      case 'ANSCHLUSSFINANZIERUNG':
+        break;
+      case 'KAPITALBESCHAFFUNG':
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  const getPrice = (name, formik) => {
+    if (formik.values?.finPurpose?.purchasePrice) {
+      if (name === 'realEstateTransferTax_worthEuro') {
+        if (formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) {
+          let rate =
+            (parseFloat(formik.values?.finPurpose?.purchasePrice) *
+              formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) /
+            100;
+
+          return rate;
+        } else {
+          return '';
+        }
+      } else if (name === 'notaryFee_euro') {
+        if (formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth) {
+          let rate =
+            (parseFloat(formik.values?.finPurpose?.purchasePrice) *
+              formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth) /
+            100;
+
+          return rate;
+        } else {
+          return '';
+        }
+      } else if (name === 'brokerageFee_EURO') {
+        if (formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth) {
+          let rate =
+            (parseFloat(formik.values?.finPurpose?.purchasePrice) *
+              formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth) /
+            100;
+
+          return rate;
+        } else {
+          return '';
+        }
+      }
+    } else {
+      return '';
+    }
+  };
+
   const handleLogin = (params, errorCallback) => {
     //mock.restore()
     axios
@@ -167,7 +251,11 @@ const AuthProvider = ({ children }) => {
     setLoading,
     login: handleLogin,
     logout: handleLogout,
-    register: handleRegister
+    register: handleRegister,
+    calculationResults,
+    setCaculationResults,
+    financialNeedsCalculation,
+    getPrice
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;

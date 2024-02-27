@@ -264,14 +264,31 @@ function LeadForm({ close, reload }) {
                 value={formik.values.employmentStatus}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}>
-                <MenuItem value="ANGESTELLTER">ANGESTELLTER</MenuItem>
-                <MenuItem value="ARBEITSLOSER">ARBEITSLOSER</MenuItem>
-                <MenuItem value="HAUSHALTENDE_PERSON">HAUSHALTENDE_PERSON</MenuItem>
-                <MenuItem value="ARBEITER">ARBEITER</MenuItem>
-                <MenuItem value="BEAMTER">BEAMTER</MenuItem>
-                <MenuItem value="SELBSTSTAENDIGER">SELBSTSTAENDIGER</MenuItem>
-                <MenuItem value="FREIBERUFLER">FREIBERUFLER</MenuItem>
-                <MenuItem value="RENTNER">RENTNER</MenuItem>
+                <MenuItem value="ANGESTELLTER">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_1" />
+                  </MenuItem>
+                  <MenuItem value="ARBEITER">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_2" />
+                  </MenuItem>
+                  <MenuItem value="ARBEITSLOSER">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_3" />
+                  </MenuItem>
+                  <MenuItem value="BEAMTER">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_4" />
+                  </MenuItem>
+                  <MenuItem value="FREIBERUFLER">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_5" />
+                  </MenuItem>
+                  <MenuItem value="HAUSHALTENDE_PERSON">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_6" />
+                  </MenuItem>
+                  <MenuItem value="RENTNER">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_7" />
+                  </MenuItem>
+                  <MenuItem value="SELBSTSTAENDIGER">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_8" />
+                  </MenuItem>
+                
               </Select>
               <FormHelperText>
                 {formik.touched.employmentStatus && formik.errors.employmentStatus}

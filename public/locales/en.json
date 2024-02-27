@@ -56,7 +56,8 @@
     "CREATE_LOAN_APPLICATION": "Create loan application",
     "ACTION": "Action",
     "YEARS": "Years",
-    "WITH_SOMEONE": "With someone"
+    "WITH_SOMEONE": "With someone",
+    "SELECT":"Select"
   },
   "ERRORS": {
     "INVALID_EMAIL": "Invalid email",
@@ -102,6 +103,8 @@
     "APPLYING_ALONE": "Applying alone",
     "ADVISOR": "Advisor",
     "EXTERNAL_ID": "External id",
+    "PROPERTY_FOUND":"Property found",
+    "PROPERTY_TYPE":"Property type",
     "FINANCING_TYPE": "Financing type",
     "PURCHASE_PRICE": "Purchase price",
     "CAPITAL_RAISING_AMOUNT": "Capital raising amount",
@@ -116,12 +119,12 @@
     "SELECT_CUSTOMER": "Select customer",
     "NATIONALITY": "Nationality",
     "FINANCING_TYPE_DATA": {
-      "BUY_A_NEW_BUILDING_FROM_DEVELOPER": "Buy a new building from developer",
-      "BUY_AN_EXISTING_PROPERTY": "Buy an existing property",
-      "OWN_CONSTRUCTION_PROJECT": "New building",
-      "MODERNIZATION": "Modernization",
-      "REFINANCE": "Refinance",
-      "CAPITAL_RAISING": "Capital Raising"
+      "BUY_A_NEW_BUILDING_FROM_DEVELOPER": "Purchase (new building from the developer)",
+      "BUY_AN_EXISTING_PROPERTY": "Purchase",
+      "OWN_CONSTRUCTION_PROJECT": "New building (own building project)",
+      "MODERNIZATION": "Modernization (conversion / extension)",
+      "REFINANCE": "Follow-up financing",
+      "CAPITAL_RAISING": "Raising capital"
     }
   },
   "HOUSEHOLD": {
@@ -134,6 +137,25 @@
     "FURTHER_CONTACT_OPTION": "Further contact option",
     "RESIDENCE_SINCE": "Residence since",
     "MARITAL_STATUS": "marital status",
+    "SHOW_PREVIOUS_BTN_TEXT":"Enter the previous address optionally",
+    "MARITAL_STATUS_OPTIONS":{
+      "OPTION_1":"Married",
+      "OPTION_2":"Available",
+      "OPTION_3":"Living separately",
+      "OPTION_4":"Occur",
+      "OPTION_5":"Registered life partnership",
+      "OPTION_6":"Widowed"
+    },
+    "TYPE_OF_EMPLOYMENT_OPTION":{
+      "OPTION_1":"Employee",
+      "OPTION_2":"workers",
+      "OPTION_3":"Unemployed",
+      "OPTION_4":"Official",
+      "OPTION_5":"Freelancer",
+      "OPTION_6":"Housewife/househusband",
+      "OPTION_7":"Pensioner",
+      "OPTION_8":"Self-employed person"
+    },
     "SEPERATION_AGREED": "Separation of goods agreed upon",
     "TAX_ID": "Tax ID",
     "IN_GERMANY_SINCE": "In Germany Since",
@@ -327,6 +349,12 @@
     "ADDITIONAL_INFORMATION": {
       "ADDITIONAL_INFORMATION": "Additional information",
       "FURNISHING": "Furnishing",
+      "ADDITIONAL_OPTIONS":{
+        "OPTION_1":"Strongly raised",
+        "OPTION_2":"Lifted",
+        "OPTION_3":"Medium",
+        "OPTION_4":"Simply"
+      },
       "STRONG_SUPPORTED": "Strong supported",
       "RAISED": "Raised",
       "MEDIUM": "Medium",
