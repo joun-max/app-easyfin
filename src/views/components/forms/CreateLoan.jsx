@@ -82,28 +82,28 @@ function CreateLoan({ close, customers, reload }) {
             : undefined
       }
     };
-console.log("sen",sentData)
-    // CreateLoanApplicationApi(values.customer, sentData)
-    //   .then((res) => {
-    //     if (res && res.success) {
-    //       toast.success('Loan application created successfully', {
-    //         position: toast.POSITION.BOTTOM_LEFT
-    //       });
-    //       setTimeout(() => {
-    //         close();
-    //         reload((prev) => !prev);
-    //       }, 1200);
-    //     } else {
-    //       toast.error('Loan application creatation failed.', {
-    //         position: toast.POSITION.BOTTOM_LEFT
-    //       });
-    //     }
-    //   })
-    //   .catch(() => {
-    //     toast.error('somthing went wrong', {
-    //       position: toast.POSITION.BOTTOM_LEFT
-    //     });
-    //   });
+
+    CreateLoanApplicationApi(values.customer, sentData)
+      .then((res) => {
+        if (res && res.success) {
+          toast.success('Loan application created successfully', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+          setTimeout(() => {
+            close();
+            reload((prev) => !prev);
+          }, 1200);
+        } else {
+          toast.error('Loan application creatation failed.', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => {
+        toast.error('somthing went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      });
   };
 
   return (
