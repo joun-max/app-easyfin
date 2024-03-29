@@ -16,13 +16,13 @@ const AuthGuard = (props) => {
     if (!router.isReady) {
       return;
     }
-
     if (auth.user === null && !window.localStorage.getItem('userData')) {
       if (router.asPath !== '/') {
         router.replace({
           pathname: '/signin'
         });
       } else {
+        
         router.replace('/signin');
       }
     }
