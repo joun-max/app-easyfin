@@ -15,7 +15,7 @@ import {
   } from '@mui/material';
   import Image from 'next/image';
   import React, { useEffect, useState } from 'react';
-  import Procheck from '@/images/procheck.svg';
+  import Procheck from '@/images/PROCHECK24.png';
   import { useFormik } from 'formik';
   import * as yup from 'yup';
   import { Icon } from '@iconify/react';

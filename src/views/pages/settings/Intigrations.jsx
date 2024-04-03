@@ -12,7 +12,7 @@ function Intigrations() {
     <Grid container spacing={5} flexWrap="wrap">
       <Grid item xs={12}>
         <Typography as="p" color="text.primary" fontSize={'1.125rem'}>
-          EasyFin integrations
+          EasyFin <Translations text="INTEGRATIONS"/>
         </Typography>
         <Typography as="p" color="text.secondary" fontSize={'1rem'} mt={7}>
           <Translations text="DESCRIPTION"/>
