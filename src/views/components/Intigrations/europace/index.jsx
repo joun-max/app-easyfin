@@ -26,6 +26,7 @@ import {
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
 import { useRouter } from 'next/router';
+import Translations from '@/layouts/components/Translations';
 
 const style = {
   position: 'absolute',
@@ -62,18 +63,25 @@ function EuropaceIntigrations() {
     EurospaceAccountAdd(value)
       .then((res) => {
         if (res && res.success) {
-          setIntigrationAccounts((prev) => [...prev, value]);
-          setAccountModal(false);
-          formik.resetForm();
+     
           let link = res.data.redirectUrl;
           window.location.href = link;
+          
+          setAccountModal(false);
+          setIntigrationAccounts((prev) => [...prev, value]);
+          formik.resetForm();
         } else {
           toast.error('Somthing went wrong', {
             position: toast.POSITION.BOTTOM_LEFT
           });
         }
       })
-      .catch(() => console.log('CATCH ERROR'));
+      .catch(() => {
+        toast.error('Somthing went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setAccountModal(false);
+      });
   };
 
   const getEuropaceAccountList = () => {
@@ -110,6 +118,7 @@ function EuropaceIntigrations() {
     EurospaceAccountDelete(id)
       .then((res) => {
         if (res && res.success) {
+          setLoading(false);
           const flt = intigrationAccounts.filter((item) => item._id !== id);
           setIntigrationAccounts([...flt]);
         } else {
@@ -265,10 +274,11 @@ function EuropaceIntigrations() {
             <Box textAlign="right" mt={5}>
               <Stack direction="row" justifyContent="end" alignItems="center" gap={4}>
                 <Button variant="outlined" size="small" onClick={handleClose}>
-                  Cancle
+                  <Translations text="COMMON.CANCEL"/>
                 </Button>
                 <Button variant="contained" size="small" type="submit">
-                  Save
+                <Translations text="COMMON.SAVE"/>
+
                 </Button>
               </Stack>
             </Box>

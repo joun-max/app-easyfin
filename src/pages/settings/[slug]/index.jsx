@@ -4,13 +4,14 @@ import Intigrations from '@/views/pages/settings/Intigrations';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Imports from '@/views/pages/settings/Imports';
+import Translations from '@/layouts/components/Translations';
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['intigrations', 'imports'];
+  const tabs = ['integrations', 'imports'];
 
   const handleChange = (event, newValue) => {
     setTab(newValue);
@@ -21,7 +22,7 @@ function SettingsSlug() {
   }, [slug]);
 
   const mapTab = () => {
-    console.log('oooooooooo');
+    
     let callBackFun = (element) => element === slug;
     let index = tabs.findIndex(callBackFun);
     setTab(index);
@@ -39,8 +40,8 @@ function SettingsSlug() {
             onChange={handleChange}
             aria-label="Vertical tabs example"
             sx={{ borderRight: 1, borderColor: 'divider', textAlign: 'left' }}>
-            <Link href="/settings/intigrations">
-              <Tab label="Intigrations" {...a11yProps(0)} />
+            <Link href="/settings/integrations">
+              <Tab label={<Translations text="INTEGRATIONS"/>} {...a11yProps(0)} />
             </Link>
             {/* <Link href="/settings/imports">
               <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />

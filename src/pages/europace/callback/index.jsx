@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import Logo from '@/images/logo.svg';
 import Link from 'next/link';
+import Translations from '@/layouts/components/Translations';
 
 function Callback(props) {
   const [loading, setLoading] = useState(true);
@@ -60,17 +61,17 @@ function Callback(props) {
           <Image src={Logo} alt="Logo" width={300} height={70} className="header_logo" />
         </Box>
         <Typography as="h4" variant="h4" mb={4} textAlign="center">
-          Intigration failed
+          <Translations text="INTEGRATIONS_FAILED"/>
         </Typography>
-        <Box sx={{ border: '1px solid #f00' }} p={3}>
-          <Typography as="p" color="#f00">
+        <Box sx={{ border: '1px solid #f00',maxWidth:{sm:"100%",md:"500px"} }} p={3}>
+          <Typography as="p" color="#f00" lineHeight={1.8}>
             {console.log(errorMessage)}
             {errorMessage}
           </Typography>
         </Box>
         <Box textAlign="right" mt={5}>
           <Link href="/settings">
-            <Button variant="text">Back to intigrations</Button>
+            <Button variant="text"><Translations text="COMMON.BACK"/> to <Translations text="INTEGRATIONS"/></Button>
           </Link>
         </Box>
       </Box>
