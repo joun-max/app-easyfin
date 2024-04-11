@@ -18,27 +18,27 @@ const Dashboard = () => {
 
   const statsHorizontal = [
     {
-      stats: '86',
-      icon: 'tabler:cpu',
-      title: 'Customers'
+      stats: '15',
+      icon: 'icon-park-outline:customer',
+      title: <Translations text="MENU.CUSTOMERS"/>
     },
     {
-      stats: '12',
-      icon: 'tabler:server',
-      title: 'Partners',
+      stats: '5',
+      icon: 'carbon:user',
+      title: <Translations text="MENU.PARTNER"/>,
       avatarColor: 'success'
     },
     {
-      stats: '200',
+      stats: '12',
       avatarColor: 'error',
-      title: 'Applicants',
-      icon: 'tabler:chart-pie-2'
+      title: <Translations text="MENU.LOAN_APPLICATION"/>,
+      icon: 'tabler:clipboard-list'
     },
     {
-      stats: '128',
-      title: 'Intigrations',
+      stats: '5',
+      title: <Translations text="INTEGRATIONS"/>,
       avatarColor: 'warning',
-      icon: 'tabler:alert-octagon'
+      icon: 'lets-icons:setting-line-light'
     }
   ]
 
