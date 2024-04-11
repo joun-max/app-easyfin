@@ -43,17 +43,11 @@ export default function Layout({ children }) {
 
   return (
     <div className={`page-wrapper  ${PriFont.className} ${PriFont.variable} ${SecFont.variable}`}>
-      {loading ? (
-        <Loading />
-      ) : (
-        <>
-          <Header />
-          <main className="main-wrapper" id="main-content">
-            {children}
-          </main>
-          <Footer />
-        </>
-      )}
+      <Header />
+      <main className="main-wrapper" id="main-content">
+        {children}
+      </main>
+      <Footer />
 
       <ScrollTop />
     </div>

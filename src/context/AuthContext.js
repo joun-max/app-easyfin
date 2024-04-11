@@ -221,6 +221,8 @@ const AuthProvider = ({ children }) => {
   const handleLogout = () => {
     setUser(null);
     window.localStorage.removeItem('userData');
+    window.localStorage.removeItem('accessToken');
+    window.localStorage.removeItem('applicationData');
     window.localStorage.removeItem(authConfig.storageTokenKeyName);
     router.push('/signin');
   };
