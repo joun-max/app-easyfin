@@ -40,6 +40,7 @@
     "@mui/x-date-pickers": "^6.11.0",
     "@popperjs/core": "^2.11.7",
     "@reduxjs/toolkit": "1.9.1",
+    "apexcharts": "^3.48.0",
     "apexcharts-clevision": "3.28.5",
     "array-move": "^4.0.0",
     "axios": "^1.4.0",

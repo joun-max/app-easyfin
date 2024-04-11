@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Tabs, Tab, Typography, Box, Card, CardHeader } from '@mui/material';
 import Intigrations from '@/views/pages/settings/Intigrations';
 import Link from 'next/link';
+import Translations from '@/layouts/components/Translations';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
@@ -19,7 +20,7 @@ function Settings(props) {
           onChange={handleChange}
           aria-label="Vertical tabs example"
           sx={{ borderRight: 1, borderColor: 'divider' }}>
-          <Tab label="Intigrations" {...a11yProps(0)} />
+          <Tab label={<Translations text="INTEGRATIONS"/>} {...a11yProps(0)} />
           {/* <Link href="/settings/imports">
             <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
           </Link> */}
