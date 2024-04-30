@@ -86,7 +86,23 @@ function Documnet() {
           <Typography as="h5" variant="h5" mb={6}>
             Gespeicherte Einträge
           </Typography>
-          <DocumentShow />
+          <DocumentShow title="Beitragsrückstand -Zahlungserinnerung" subTitile=" RS - 3317217200 - KS-Mitgliedschaft, Spezial Strafrechtsschutz " date="22.04.2024, 22:00 Uh" />
+
+
+          <DocumentShow title="Beitragsrechnung" subTitile="RS - 3317217200 - KS-Mitgliedschaft, Spezial Strafrechtsschutz " date="19.04.2024, 22:00 Uhr" />
+
+
+          <DocumentShow title="Vertragsänderung" subTitile="PKV - 186790441A00016 - Krankenversicherung " date="29.03.2024, 02:33 Uhr" />
+
+
+          <DocumentShow title="Auskunft - Vertrag/Deckung" subTitile=" RS - 3317217200 - KS-Mitgliedschaft, Spezial Strafrechtsschutz" date=" 26.03.2024, 16:14 Uhr" />
+
+
+          <DocumentShow title="Schaden - Schadenschließung" subTitile="RS - 3317217200 - KS-Mitgliedschaft, Spezial Strafrechtsschutz" date="23.03.2024, 09:16 Uhr" />
+
+
+      
+    
         </Box>
       </Box>
     </Card>

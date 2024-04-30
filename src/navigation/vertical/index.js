@@ -2,7 +2,7 @@ const navigation = () => {
   return [
     {
       title: 'MENU.HOME',
-      path: '/dashboard',
+      path: '/home',
       icon: 'tabler:smart-home'
     },
     {

@@ -24,8 +24,14 @@ function CustomerMenu({id}) {
       link: `/dashboard/customers/${id}/adressen`
     },
     {
+      icon: 'carbon:copy-file',
+      name: 'Projects',
+      badge: '',
+      link: `/dashboard/customers/${id}/projects`
+    },
+    {
       icon: 'maki:bank',
-      name: 'Bankkonten',
+      name: 'Bankkonten / Bank API',
       badge: '',
       link: `/dashboard/customers/${id}/bankkonten`
     },
@@ -56,9 +62,9 @@ function CustomerMenu({id}) {
     
     {
       icon: 'gravity-ui:face-robot',
-      name: 'Robosave',
+      name: 'Robosave PrivatKredit',
       badge: '',
-      link: `/dashboard/customers/${id}/robosave`
+      link: `/dashboard/customers/${id}/robosave-privatkredit`
     },
     {
       icon: 'tabler:puzzle',

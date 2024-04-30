@@ -11,7 +11,8 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Typography,
-  Button
+  Button,
+  ButtonGroup
 } from '@mui/material';
 import React from 'react';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
@@ -27,29 +28,17 @@ function NewCustomer() {
       <CardHeader title="Neuer Kunde" />
       <CardContent>
         <Grid container spacing={4}>
-          <Grid item xs={12} >
-            <ToggleButtonGroup
-              fullWidth
-              size="small"
-              color="primary"
-              value={alignment}
-              exclusive
-              onChange={handleChange}
-              aria-label="Platform">
-              <ToggleButton fullWidth value="Private" sx={{ textTransform: 'initial' }}>
-              Privatkunde
-              </ToggleButton>
-              <ToggleButton fullWidth value="guest" sx={{ textTransform: 'initial' }}>
-              Geschäftskunde
-              </ToggleButton>
-            </ToggleButtonGroup>
+          <Grid item xs={12}>
+            <ButtonGroup variant="contained" fullWidth aria-label="Basic button group">
+              <Button variant={alignment==="Private" ? 'contained':'outlined'} onClick={()=>setAlignment('Private')}> Privatkunde</Button>
+              <Button variant={alignment!=="Private" ? 'contained':'outlined'} onClick={()=>setAlignment('Guest')}>Geschäftskunde</Button>
+            </ButtonGroup>
           </Grid>
-       
 
           {alignment === 'Private' ? (
             <>
               <Grid item xs={12} sm={6}>
-                <Typography as="label">Anrede:</Typography>
+                <Typography as="label">Anrede</Typography>
 
                 <Grid container spacing={4}>
                   <Grid item xs={12} sm={6}>
@@ -60,9 +49,6 @@ function NewCustomer() {
                         </MenuItem>
                         <MenuItem value="frau">
                           <Translations text="COMMON.FRAU" />
-                        </MenuItem>
-                        <MenuItem value="divers">
-                          <Translations text="COMMON.DIVERS" />
                         </MenuItem>
                       </CsSelect>
                     </FormControl>{' '}
@@ -76,7 +62,7 @@ function NewCustomer() {
               </Grid>
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="COMMON.FIRST_NAME" />:
+                  <Translations text="COMMON.FIRST_NAME" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsTextField name="firstName" />
@@ -85,7 +71,7 @@ function NewCustomer() {
 
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="COMMON.LAST_NAME" />:
+                  <Translations text="COMMON.LAST_NAME" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsTextField name="lastName" />
@@ -94,7 +80,7 @@ function NewCustomer() {
 
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="COMMON.ADDRESS.STREET" />:
+                  <Translations text="COMMON.ADDRESS.STREET" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsTextField name="street" />
@@ -108,15 +94,15 @@ function NewCustomer() {
                       <Translations text="COMMON.ADDRESS.ZIP" />
                     </Typography>
                     <FormControl fullWidth>
-                      <CsTextField name="zip" placeholder="PLZ" />
+                      <CsTextField name="zip" />
                     </FormControl>
                   </Grid>
                   <Grid item xs={12} sm={8}>
                     <Typography as="label">
-                      <Translations text="COMMON.ADDRESS.CITY" />:
+                      <Translations text="COMMON.ADDRESS.CITY" />
                     </Typography>
                     <FormControl fullWidth>
-                      <CsTextField name="city" placeholder="Ort" />
+                      <CsTextField name="city" />
                     </FormControl>
                   </Grid>
                 </Grid>
@@ -124,7 +110,7 @@ function NewCustomer() {
 
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="COMMON.ADDRESS.NATIONALITY" />:
+                  <Translations text="COMMON.ADDRESS.NATIONALITY" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsSelect className="border_0 c_input" name="personData.nationality">
@@ -141,7 +127,7 @@ function NewCustomer() {
 
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="HOUSEHOLD.DOB" />:
+                  <Translations text="HOUSEHOLD.DOB" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsTextField type="date" name="dob" />
@@ -149,7 +135,7 @@ function NewCustomer() {
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <Typography as="label">Vermittier</Typography>:
+                <Typography as="label">Vermittier</Typography>
                 <FormControl fullWidth>
                   <CsTextField type="text" name="dob" />
                 </FormControl>
@@ -163,21 +149,34 @@ function NewCustomer() {
           ) : (
             <>
               <Grid item xs={12} sm={6}>
-                <Typography as="label">Rechtsform:</Typography>
+                <Typography as="label">Rechtsform</Typography>
                 <FormControl fullWidth>
-                  <CsSelect></CsSelect>
+                  <CsSelect displayEmpty>
+                    <MenuItem value="1">Einzelunternehmer</MenuItem>
+                    <MenuItem value="11">GbR</MenuItem>
+                    <MenuItem value="12">OHG</MenuItem>
+                    <MenuItem value="13">KG</MenuItem>
+                    <MenuItem value="14">GmbH</MenuItem>
+                    <MenuItem value="15">GmbH & Co KG</MenuItem>
+                    <MenuItem value="16">AG</MenuItem>
+                    <MenuItem value="17">Limited</MenuItem>
+                    <MenuItem value="18">Sonstiges</MenuItem>
+                    <MenuItem value="19">UG</MenuItem>
+                    <MenuItem value="10">UG & Co KG</MenuItem>
+                    <MenuItem value="9">Verein</MenuItem>
+                  </CsSelect>
                 </FormControl>{' '}
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <Typography as="label">Firma:</Typography>
+                <Typography as="label">Firma</Typography>
                 <FormControl fullWidth>
                   <CsTextField name="Firma" />
                 </FormControl>
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <Typography as="label">Ansprechpartner:</Typography>
+                <Typography as="label">Ansprechpartner</Typography>
                 <FormControl fullWidth>
                   <CsTextField name="lastName" />
                 </FormControl>
@@ -185,7 +184,7 @@ function NewCustomer() {
 
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="COMMON.ADDRESS.STREET" />:
+                  <Translations text="COMMON.ADDRESS.STREET" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsTextField name="street" />
@@ -200,7 +199,7 @@ function NewCustomer() {
                   /
                 </Typography>
                 <Typography as="label" sx={{ display: 'inline' }}>
-                  <Translations text="COMMON.ADDRESS.CITY" />:
+                  <Translations text="COMMON.ADDRESS.CITY" />
                 </Typography>
                 <Grid container spacing={4}>
                   <Grid item xs={12} sm={4}>
@@ -218,7 +217,7 @@ function NewCustomer() {
 
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="COMMON.ADDRESS.NATIONALITY" />:
+                  <Translations text="COMMON.ADDRESS.NATIONALITY" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsSelect className="border_0 c_input" name="personData.nationality">
@@ -235,7 +234,7 @@ function NewCustomer() {
 
               <Grid item xs={12} sm={6}>
                 <Typography as="label">
-                  <Translations text="HOUSEHOLD.DOB" />:
+                  <Translations text="HOUSEHOLD.DOB" />
                 </Typography>
                 <FormControl fullWidth>
                   <CsTextField type="date" name="dob" />
@@ -243,7 +242,7 @@ function NewCustomer() {
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <Typography as="label">Vermittier:</Typography>
+                <Typography as="label">Vermittier</Typography>
 
                 <FormControl fullWidth>
                   <CsTextField type="text" name="dob" />
