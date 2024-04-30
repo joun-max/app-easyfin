@@ -17,7 +17,7 @@ import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 
 import { countries } from '@/utils/hepler';
 
-const steps = ['Angebotsvorgaben', 'Angebotsvergleich', 'Online-Abschluss'];
+const steps = ['Angebotsvorgaben', 'Angebotsvergleich'];
 
 function createData(DATUM, NAME) {
   return { DATUM, NAME };
@@ -35,7 +35,7 @@ function index(props) {
   const [step, setStep] = useState(1);
 
   const nextStep = () => {
-    if (step == 2) {
+    if (step == 1) {
       router.push('/dashboard/partner/loan-application/65e9b97c187701c6668c7a1b');
     } else {
       setStep((prev) => ++prev);
@@ -95,7 +95,7 @@ function index(props) {
                 <Typography as="h5" variant="h5">
                   Angebote
                 </Typography>
-                <Button variant="outlined">
+                <Button variant="outlined" onClick={()=>setShow(false)}>
                   <Translations text="COMMON.BACK" />
                 </Button>
               </Stack>
