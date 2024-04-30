@@ -11,6 +11,7 @@ import UserDropdown from 'src/@core/layouts/components/shared-components/UserDro
 import Translations from '@/layouts/components/Translations';
 import { Icon } from '@iconify/react';
 import { useState } from 'react';
+import Link from 'next/link';
 
 const AppBarContent = (props) => {
   const newApplicantForm = () => {
@@ -45,7 +46,7 @@ const AppBarContent = (props) => {
                 </FormControl>
               </Box>
               <Box marginLeft={"1.5rem"}>
-                <Button variant="contained" size="small" sx={{height:"40px", fontWeight: 600, fontSize: "18px" }} onClick={newApplicantForm}><Icon icon="tabler:plus" width={25} /> Neuer Kunde</Button>
+                <Link href="/dashboard/customers/new"><Button variant="contained" size="small" sx={{height:"40px", fontWeight: 600, fontSize: "18px" }}><Icon icon="tabler:plus" width={25} /> Neuer Kunde</Button></Link>
               
           </Box>
           {/* <ModeToggler settings={settings} saveSettings={saveSettings} /> */}
