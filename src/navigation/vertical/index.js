@@ -17,10 +17,6 @@ const navigation = () => {
       badgeColor: 'primary',
       children: [
         {
-          title: 'Dashboards',
-          path: '/dashboard/partner'
-        },
-        {
           title: 'MENU.INVITES',
           path: '/dashboard/partner/invites'
         },
