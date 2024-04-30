@@ -2,7 +2,7 @@ const navigation = () => {
   return [
     {
       title: 'MENU.HOME',
-      path: '/dashboard',
+      path: '/home',
       icon: 'tabler:smart-home'
     },
     {
@@ -16,6 +16,10 @@ const navigation = () => {
       icon: 'carbon:user',
       badgeColor: 'primary',
       children: [
+        {
+          title: 'Dashboards',
+          path: '/dashboard/partner'
+        },
         {
           title: 'MENU.INVITES',
           path: '/dashboard/partner/invites'

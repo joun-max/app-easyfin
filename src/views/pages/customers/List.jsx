@@ -18,6 +18,7 @@ import { toast } from 'react-hot-toast';
 import LeadForm from '@/views/components/forms/LeadForm';
 import { customersListApi } from '@/services/api/private';
 import Translations from '@/layouts/components/Translations';
+import Link from 'next/link';
 
 const List = () => {
   const [loading, setLoading] = useState(false);
@@ -134,11 +135,11 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            {/* <Link href={`/lead/${row.id}`}>
+            <Link href={`/dashboard/customers/${row.id}/overview`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>
-            </Link> */}
+            </Link>
           </Stack>
         );
       }
