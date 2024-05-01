@@ -1,15 +1,8 @@
 import React, { useState } from 'react';
-import { Card, Box, Grid, Stepper, Step, StepLabel, FormControl,MenuItem } from '@mui/material';
+import { Button,Card,Stack,Typography, Box, Grid, Stepper, Step, StepLabel, FormControl,MenuItem,Table,TableBody ,TableCell,TableContainer,TableHead,TableRow,Paper} from '@mui/material';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import Paper from '@mui/material/Paper';
+
 import { Icon } from '@iconify/react';
-import { Button, Stack, Typography } from '@mui/material';
 import Documnet from '@/views/pages/customers/Documnet';
 import Translations from '@/layouts/components/Translations';
 import { useRouter } from 'next/router';
@@ -96,6 +89,7 @@ function index(props) {
                   Angebote
                 </Typography>
                 <Button variant="outlined" onClick={()=>setShow(false)}>
+
                   <Translations text="COMMON.BACK" />
                 </Button>
               </Stack>

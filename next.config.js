@@ -12,6 +12,16 @@ module.exports = {
     APP_URL: 'https://app.demo.easyfin.io',
     PUBLIC_URL: 'https://demo.easyfin.io'
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+        port: '',
+        pathname: '/**',
+      }
+    ],
+  },
   compiler: {
     removeConsole: true
   },

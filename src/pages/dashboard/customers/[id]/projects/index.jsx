@@ -1,0 +1,118 @@
+import React, { useState } from 'react';
+import {
+  Button,
+  Card,
+  Stack,
+  Typography,
+  Drawer,
+  IconButton,
+  Box,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper
+} from '@mui/material';
+import CustomerLayout from '@/views/layouts/CustomerLayout';
+import Documnet from '@/views/pages/customers/Documnet';
+
+import { Icon } from '@iconify/react';
+import AddNewProject from '@/views/components/forms/AddNewProject';
+function createData(address, type, date) {
+  return { address, type, date };
+}
+
+const rows = [
+  createData('von-Martels-Straße, 48683 Ahaus Deutschland', 'Doppelhaushälfte', '30.04.2024 09:56'),
+  createData('von-Martels-Straße, 48683 Ahaus Deutschland', 'Einfamilienhaus', '25.04.2024 16:44')
+];
+
+function Projects(props) {
+  const [sideDrawer, setSideDrawer] = useState(false);
+
+  const handleClose = () => {
+    setSideDrawer(false);
+  };
+  const handleOpen = () => {
+    setSideDrawer(true);
+  };
+  return (
+    <>
+      <CustomerLayout id={props.id}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Typography as="h5" variant="h5">
+            Projects
+          </Typography>
+          <Button variant="contained" onClick={handleOpen}>
+            <Icon icon="ic:round-plus" width={25} />
+            Neue project
+          </Button>
+        </Stack>
+        <TableContainer component={Paper} sx={{ marginTop: '2rem' }}>
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHead>
+              <TableRow>
+                <TableCell>Adressen</TableCell>
+                <TableCell>Art der Immobilie</TableCell>
+                <TableCell>ERSTELLT AM</TableCell>
+                <TableCell>&nbsp;</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {rows.map((row) => (
+                <TableRow
+                  key={row.DATUM}
+                  sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                  <TableCell component="th" scope="row">
+                    {row.address}
+                  </TableCell>
+                  <TableCell>{row.type}</TableCell>
+                  <TableCell>{row.date}</TableCell>
+                  <TableCell>
+                    <Icon icon="carbon:close-filled" width={25} color="#f00" />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+
+        {/* Address add/edit component */}
+        <Drawer
+          anchor="right"
+          open={sideDrawer}
+          onClose={handleClose}
+          sx={{
+            '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
+          }}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" mb={6}>
+            <Typography variant="h6" fontWeight={600}>
+              Neue project
+            </Typography>
+            <IconButton size="small" onClick={handleClose}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1.5em"
+                height="1.5em"
+                viewBox="0 0 32 32">
+                <path
+                  fill="currentColor"
+                  d="M17.414 16L24 9.414L22.586 8L16 14.586L9.414 8L8 9.414L14.586 16L8 22.586L9.414 24L16 17.414L22.586 24L24 22.586z"></path>
+              </svg>
+            </IconButton>
+          </Stack>
+          <AddNewProject/>
+        </Drawer>
+      </CustomerLayout>
+      <Documnet />
+    </>
+  );
+}
+
+export default Projects;
+
+export async function getServerSideProps(context) {
+  return { props: { id: context.query.id } };
+}
