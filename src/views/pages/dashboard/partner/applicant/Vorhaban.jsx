@@ -23,7 +23,7 @@ import Translations from '@/layouts/components/Translations';
 import ErrorBoundary from '@/services/ErrorBoundary';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData, setFormDirty, financialNeedsCalculation } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, financialNeedsCalculation ,calculationResults} = useAuth();
 
   const [loanType, setLoanType] = useState('KAUF_NEUBAU_VOM_BAUTRAEGER');
   const [accordian, setAccordian] = useState({
@@ -185,7 +185,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             </Box>
             <Box marginLeft="auto">
               <Typography as="p" color="#fff">
-                <Translations text="PLAN_OBJECT_DATA.TOTAL_CAPITAL_REQUIREMENT" />: 0 €
+                <Translations text="PLAN_OBJECT_DATA.TOTAL_CAPITAL_REQUIREMENT" />: {calculationResults.total ? calculationResults.total: 0 } €
               </Typography>
             </Box>
           </Stack>
@@ -243,7 +243,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           </Box>
           <Box marginLeft="auto">
             <Typography as="p" color="#fff">
-              <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />: €0
+              <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />: €{calculationResults.assetUsed + calculationResults.externalLoanTotal}
             </Typography>
           </Box>
         </Stack>
@@ -328,7 +328,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           </Box>
           <Box marginLeft="auto">
             {' '}
-            <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €0
+            <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €{calculationResults.total - calculationResults.assetUsed - calculationResults.externalLoanTotal}
           </Box>
         </Stack>
         <Box sx={accordian.financingRequest ? { display: 'block' } : { display: 'none' }}>

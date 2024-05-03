@@ -5,7 +5,9 @@ import { Stack, Box, Typography, InputAdornment } from '@mui/material';
 import React from 'react';
 
 function FinancingCost({ formik }) {
-  const { applicantData } = useAuth();
+
+  const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
+
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
@@ -35,6 +37,7 @@ function FinancingCost({ formik }) {
                 name="agentFee"
                 value={formik.values.agentFee}
                 onChange={formik.handleChange}
+                onBlur={()=>financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}

@@ -19,7 +19,13 @@ import Translations from '@/layouts/components/Translations';
 import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums ';
 
 function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const {
+    applicantData,
+    setApplicantData,
+    setFormDirty,
+    AssetsCapitalCalculation,
+    calculationResults
+  } = useAuth();
 
   // const usage = {
   //   '@type': '',
@@ -154,6 +160,10 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   };
 
   React.useEffect(() => {
+    AssetsCapitalCalculation(formik);
+  }, []);
+
+  React.useEffect(() => {
     setFormDirty(!!formik.dirty);
   }, [formik.dirty]);
 
@@ -174,19 +184,24 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
 
   return (
     <form>
-      <Stack direction="row" alignItems="center" gap={5}>
-        <Box>
-          <Translations text="PLAN_OBJECT_DATA.ASSETS_TO_BE_USED" /> :
-          {
-            applicantData.households?.['']?.applicants?.firstApplicant?.personData?.person
-              ?.firstName
-          }
+      {console.log('FORMIK.VALUES', formik.values)}
+      <Stack direction="row" justifyContent="end" alignItems="center" gap={5}>
+        <Box display="flex" alignItems="center" gap={5}>
+          <Typography as="span">
+            <Translations text="PLAN_OBJECT_DATA.ASSETS_TO_BE_USED" /> :
+          </Typography>
+          <Typography as="span" variant="label1">
+            {
+              applicantData.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                ?.firstName
+            }
+          </Typography>
         </Box>
-        <Box marginLeft="auto">
+        {/* <Box marginLeft="auto">
           <Translations text="PLAN_OBJECT_DATA.ASSIGNED_ASSETS" />: 0 €
-        </Box>
-        <Box>
-          <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />: 0 €
+        </Box> */}
+        <Box marginLeft="auto">
+          <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />: {calculationResults.assetUsed} €
         </Box>
       </Stack>
       <Box className="bg_main applicant_form" mt={1}>
@@ -316,47 +331,54 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       </RadioGroup>
                     </FormControl>
                   </Box>
-                  <Box flexBasis={'15%'}>
-                    <Typography as="label" variant="label1" mb={1}>
-                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
-                    </Typography>
-                    <Box position="relative">
-                      <CsTextFieldSM
-                        fullWidth
-                        type="number"
-                        className="w_100 c_input border_0"
-                        name={`lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`}
-                        value={insurance?.usage?.maxAmountToBeDeposited}
-                        onChange={(e) => {
-                          formik.handleChange(e);
-                        }}
-                        onBlur={(e) => {
-                          if (e.target.value < insurance?.repuchaseValue) {
-                            formik.setFieldError(
-                              `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
-                              undefined
-                            );
-                          } else {
-                            formik.setFieldError(
-                              `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
-                              'Cannot enter more than Amount value'
-                            );
-                          }
-                        }}
-                        error={Boolean(
-                          formik.errors.lifeOrPensionInsurance?.[index]?.usage
-                            ?.maxAmountToBeDeposited
-                        )}
-                        helperText={
-                          formik.errors.lifeOrPensionInsurance?.[index]?.usage
-                            ?.maxAmountToBeDeposited
-                        }
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end">€</InputAdornment>
-                        }}
-                      />
-                    </Box>
-                  </Box>
+                  {insurance?.usage?.['@type'] &&
+                    insurance?.usage?.['@type'] !== LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
+                      <Box flexBasis={'15%'}>
+                        <Typography as="label" variant="label1" mb={1}>
+                          <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                        </Typography>
+                        <Box position="relative">
+                          <CsTextFieldSM
+                            fullWidth
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`}
+                            value={insurance?.usage?.maxAmountToBeDeposited}
+                            onChange={(e) => {
+                              formik.handleChange(e);
+                            }}
+                            onBlur={(e) => {
+                              if (e.target.value < insurance?.repuchaseValue) {
+                                AssetsCapitalCalculation(formik);
+                              }
+                              if (e.target.value > insurance?.repuchaseValue) {
+                                formik.setFieldError(
+                                  `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
+                                  undefined
+                                );
+                              } else {
+                                formik.setFieldError(
+                                  `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
+                                  'Cannot enter more than Amount value'
+                                );
+                              }
+                            }}
+                            error={Boolean(
+                              formik.errors.lifeOrPensionInsurance?.[index]?.usage
+                                ?.maxAmountToBeDeposited
+                            )}
+                            helperText={
+                              formik.errors.lifeOrPensionInsurance?.[index]?.usage
+                                ?.maxAmountToBeDeposited
+                            }
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
+                          />
+                        </Box>
+                      </Box>
+                    )}
+
                   <Box marginLeft="auto">
                     <IconButton onClick={() => removeField('lifeOrPensionInsurance', index)}>
                       <Icon icon="carbon:trash-can" width={15} height={15} />
@@ -432,45 +454,55 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   </RadioGroup>
                 </FormControl>
               </Box>
-              <Box flexBasis={'15%'}>
-                <Typography as="label" variant="label1" mb={1}>
-                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
-                </Typography>
-                <Box position="relative">
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="w_100 c_input border_0"
-                    name="totalBankAndSavingsBalance.usage.maxAmountToBeDeposited"
-                    value={formik.values?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited}
-                    onChange={formik.handleChange}
-                    onBlur={(e) => {
-                      if (
-                        e.target.value < formik.values?.totalBankAndSavingsBalance?.creditBalance
-                      ) {
-                        formik.setFieldError(
-                          `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
-                          undefined
-                        );
-                      } else {
-                        formik.setFieldError(
-                          `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
-                          'Cannot enter more than Amount value'
-                        );
-                      }
-                    }}
-                    error={Boolean(
-                      formik.errors?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited
-                    )}
-                    helperText={
-                      formik.errors?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited
-                    }
-                    InputProps={{
-                      endAdornment: <InputAdornment position="end">€</InputAdornment>
-                    }}
-                  />
-                </Box>
-              </Box>
+              {formik.values?.totalBankAndSavingsBalance?.usage?.['@type'] &&
+                formik.values?.totalBankAndSavingsBalance?.usage?.['@type'] !==
+                  LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
+                  <Box flexBasis={'15%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name="totalBankAndSavingsBalance.usage.maxAmountToBeDeposited"
+                        value={
+                          formik.values?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited
+                        }
+                        onChange={formik.handleChange}
+                        onBlur={(e) => {
+                          if (e.target.value < insurance?.repuchaseValue) {
+                            AssetsCapitalCalculation(formik);
+                          }
+                          if (
+                            e.target.value >
+                            formik.values?.totalBankAndSavingsBalance?.creditBalance
+                          ) {
+                            formik.setFieldError(
+                              `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
+                              undefined
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
+                              'Cannot enter more than Amount value'
+                            );
+                          }
+                        }}
+                        error={Boolean(
+                          formik.errors?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited
+                        )}
+                        helperText={
+                          formik.errors?.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited
+                        }
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                )}
               <Box marginLeft="auto">
                 <IconButton onClick={() => removeField('totalBankAndSavingsBalance', undefined)}>
                   <Icon icon="carbon:trash-can" width={15} height={15} />
@@ -544,41 +576,50 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   </RadioGroup>
                 </FormControl>
               </Box>
-              <Box flexBasis={'15%'}>
-                <Typography as="label" variant="label1" mb={1}>
-                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
-                </Typography>
-                <Box position="relative">
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="w_100 c_input border_0"
-                    name="totalPortfolioAssets.usage.maxAmountToBeDeposited"
-                    value={formik.values?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
-                    onChange={formik.handleChange}
-                    onBlur={(e) => {
-                      if (e.target.value < formik.values?.totalPortfolioAssets?.depositValue) {
-                        formik.setFieldError(
-                          `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
-                          undefined
-                        );
-                      } else {
-                        formik.setFieldError(
-                          `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
-                          'Cannot enter more than Amount value'
-                        );
-                      }
-                    }}
-                    error={Boolean(
-                      formik.errors?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited
-                    )}
-                    helperText={formik.errors?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
-                    InputProps={{
-                      endAdornment: <InputAdornment position="end">€</InputAdornment>
-                    }}
-                  />
-                </Box>
-              </Box>
+              {formik.values?.totalPortfolioAssets?.usage?.['@type'] &&
+                formik.values?.totalPortfolioAssets?.usage?.['@type'] !==
+                  LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
+                  <Box flexBasis={'15%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name="totalPortfolioAssets.usage.maxAmountToBeDeposited"
+                        value={formik.values?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
+                        onChange={formik.handleChange}
+                        onBlur={(e) => {
+                          if (e.target.value < insurance?.repuchaseValue) {
+                            AssetsCapitalCalculation(formik);
+                          }
+                       
+                          if (e.target.value > formik.values?.totalPortfolioAssets?.depositValue) {
+                            formik.setFieldError(
+                              `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
+                              undefined
+                            );
+                            formik.setFieldError(
+                              `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
+                              'Cannot enter more than Amount value'
+                            );
+                          } 
+                        }}
+                        error={Boolean(
+                          formik.errors?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited
+                        )}
+                        helperText={
+                          formik.errors?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited
+                        }
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                )}
               <Box marginLeft="auto">
                 <IconButton onClick={() => removeField('totalPortfolioAssets', undefined)}>
                   <Icon icon="carbon:trash-can" width={15} height={15} />
@@ -652,39 +693,48 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   </RadioGroup>
                 </FormControl>
               </Box>
-              <Box flexBasis={'15%'}>
-                <Typography as="label" variant="label1" mb={1}>
-                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
-                </Typography>
-                <Box position="relative">
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="w_100 c_input border_0"
-                    name="totalOtherAssets.usage.maxAmountToBeDeposited"
-                    value={formik.values?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
-                    onChange={formik.handleChange}
-                    onBlur={(e) => {
-                      if (e.target.value < formik.values?.totalOtherAssets?.currentValue) {
-                        formik.setFieldError(
-                          `totalOtherAssets.usage.maxAmountToBeDeposited`,
-                          undefined
-                        );
-                      } else {
-                        formik.setFieldError(
-                          `totalOtherAssets.usage.maxAmountToBeDeposited`,
-                          'Cannot enter more than Amount value'
-                        );
-                      }
-                    }}
-                    error={Boolean(formik.errors?.totalOtherAssets?.usage?.maxAmountToBeDeposited)}
-                    helperText={formik.errors?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
-                    InputProps={{
-                      endAdornment: <InputAdornment position="end">€</InputAdornment>
-                    }}
-                  />
-                </Box>
-              </Box>
+              {formik.values?.totalOtherAssets?.usage?.['@type'] &&
+                formik.values?.totalOtherAssets?.usage?.['@type'] !==
+                  LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
+                  <Box flexBasis={'15%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name="totalOtherAssets.usage.maxAmountToBeDeposited"
+                        value={formik.values?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
+                        onChange={formik.handleChange}
+                        onBlur={(e) => {
+                          if (e.target.value < insurance?.repuchaseValue) {
+                            AssetsCapitalCalculation(formik);
+                          }
+                          if (e.target.value > formik.values?.totalOtherAssets?.currentValue) {
+                            formik.setFieldError(
+                              `totalOtherAssets.usage.maxAmountToBeDeposited`,
+                              undefined
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `totalOtherAssets.usage.maxAmountToBeDeposited`,
+                              'Cannot enter more than Amount value'
+                            );
+                          }
+                        }}
+                        error={Boolean(
+                          formik.errors?.totalOtherAssets?.usage?.maxAmountToBeDeposited
+                        )}
+                        helperText={formik.errors?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                )}
               <Box marginLeft="auto">
                 <IconButton onClick={() => removeField('totalOtherAssets', undefined)}>
                   <Icon icon="carbon:trash-can" width={15} height={15} />
@@ -758,39 +808,48 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   </RadioGroup>
                 </FormControl>
               </Box>
-              <Box flexBasis={'15%'}>
-                <Typography as="label" variant="label1" mb={1}>
-                  <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
-                </Typography>
-                <Box position="relative">
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="w_100 c_input border_0"
-                    name="totalSavingsPlans.usage.maxAmountToBeDeposited"
-                    value={formik.values?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
-                    onChange={formik.handleChange}
-                    onBlur={(e) => {
-                      if (e.target.value < formik.values?.totalSavingsPlans?.currentValue) {
-                        formik.setFieldError(
-                          `totalSavingsPlans.usage.maxAmountToBeDeposited`,
-                          undefined
-                        );
-                      } else {
-                        formik.setFieldError(
-                          `totalSavingsPlans.usage.maxAmountToBeDeposited`,
-                          'Cannot enter more than Amount value'
-                        );
-                      }
-                    }}
-                    error={Boolean(formik.errors?.totalSavingsPlans?.usage?.maxAmountToBeDeposited)}
-                    helperText={formik.errors?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
-                    InputProps={{
-                      endAdornment: <InputAdornment position="end">€</InputAdornment>
-                    }}
-                  />
-                </Box>
-              </Box>
+              {formik.values?.totalSavingsPlans?.usage?.['@type'] &&
+                formik.values?.totalSavingsPlans?.usage?.['@type'] !==
+                  LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
+                  <Box flexBasis={'15%'}>
+                    <Typography as="label" variant="label1" mb={1}>
+                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name="totalSavingsPlans.usage.maxAmountToBeDeposited"
+                        value={formik.values?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
+                        onChange={formik.handleChange}
+                        onBlur={(e) => {
+                          if (e.target.value < insurance?.repuchaseValue) {
+                            AssetsCapitalCalculation(formik);
+                          }
+                          if (e.target.value > formik.values?.totalSavingsPlans?.currentValue) {
+                            formik.setFieldError(
+                              `totalSavingsPlans.usage.maxAmountToBeDeposited`,
+                              undefined
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `totalSavingsPlans.usage.maxAmountToBeDeposited`,
+                              'Cannot enter more than Amount value'
+                            );
+                          }
+                        }}
+                        error={Boolean(
+                          formik.errors?.totalSavingsPlans?.usage?.maxAmountToBeDeposited
+                        )}
+                        helperText={formik.errors?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                )}
               <Box marginLeft="auto">
                 <IconButton onClick={() => removeField('totalSavingsPlans', undefined)}>
                   <Icon icon="carbon:trash-can" width={15} height={15} />
@@ -874,47 +933,53 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       </RadioGroup>
                     </FormControl>
                   </Box>
-                  <Box flexBasis={'15%'}>
-                    <Typography as="label" variant="label1" mb={1}>
-                      <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
-                    </Typography>
-                    <Box position="relative">
-                      <CsTextFieldSM
-                        fullWidth
-                        min={0}
-                        max={formik.values.buildingSavingContracts?.[index]?.savedAmount}
-                        type="number"
-                        className="w_100 c_input border_0"
-                        name={`buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`}
-                        value={building?.usage?.maxAmountToBeDeposited}
-                        onChange={formik.handleChange}
-                        onBlur={(e) => {
-                          if (e.target.value < building?.savedAmount) {
-                            formik.setFieldError(
-                              `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
-                              undefined
-                            );
-                          } else {
-                            formik.setFieldError(
-                              `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
-                              'Cannot enter more than Amount value'
-                            );
-                          }
-                        }}
-                        error={Boolean(
-                          formik.errors.buildingSavingContracts?.[index]?.usage
-                            ?.maxAmountToBeDeposited
-                        )}
-                        helperText={
-                          formik.errors.buildingSavingContracts?.[index]?.usage
-                            ?.maxAmountToBeDeposited
-                        }
-                        InputProps={{
-                          endAdornment: <InputAdornment position="end">€</InputAdornment>
-                        }}
-                      />
-                    </Box>
-                  </Box>
+                  {building?.usage?.['@type'] &&
+                    building?.usage?.['@type'] !== LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
+                      <Box flexBasis={'15%'}>
+                        <Typography as="label" variant="label1" mb={1}>
+                          <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
+                        </Typography>
+                        <Box position="relative">
+                          <CsTextFieldSM
+                            fullWidth
+                            min={0}
+                            max={formik.values.buildingSavingContracts?.[index]?.savedAmount}
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`}
+                            value={building?.usage?.maxAmountToBeDeposited}
+                            onChange={formik.handleChange}
+                            onBlur={(e) => {
+                              if (e.target.value < insurance?.repuchaseValue) {
+                                AssetsCapitalCalculation(formik);
+                              }
+                              if (e.target.value > building?.savedAmount) {
+                                formik.setFieldError(
+                                  `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                                  undefined
+                                );
+                              } else {
+                                formik.setFieldError(
+                                  `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                                  'Cannot enter more than Amount value'
+                                );
+                              }
+                            }}
+                            error={Boolean(
+                              formik.errors.buildingSavingContracts?.[index]?.usage
+                                ?.maxAmountToBeDeposited
+                            )}
+                            helperText={
+                              formik.errors.buildingSavingContracts?.[index]?.usage
+                                ?.maxAmountToBeDeposited
+                            }
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
+                          />
+                        </Box>
+                      </Box>
+                    )}
                   <Box marginLeft="auto">
                     <IconButton onClick={() => removeField('buildingSavingContracts', index)}>
                       <Icon icon="carbon:trash-can" width={15} height={15} />

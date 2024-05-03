@@ -14,7 +14,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
     RATENKREDIT: true,
     BAUSPARDARLEHEN: true
   });
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty,unSecuredLoanCalculation,calculationResults,setCaculationResults } = useAuth();
   const initialState = {
     unsecuredExternalLoans: []
   };
@@ -75,13 +75,21 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
   const removeExternalLoans = (typ, index) => {
     let rwv = formik.values.unsecuredExternalLoans.filter((item, i) => i !== index);
     formik.setFieldValue(`unsecuredExternalLoans`, rwv);
-
     setLoansBtnShow((prevState) => ({ ...prevState, [typ]: true }));
+    
   };
 
   const resetUnsecuredLoans = () => {
+    // alert('ohh')
     setShowCapture(false);
     formik.resetForm();
+    setCaculationResults(prev => ({...prev,externalLoanTotal:0}))
+    setLoansBtnShow({
+      ARBEITGEBERDARLEHEN: true,
+      OEFFENTLICHES_DARLEHEN: true,
+      RATENKREDIT: true,
+      BAUSPARDARLEHEN: true
+    })
     setApplicantData((prevState) => ({
       ...prevState,
       financeRequirement: {
@@ -90,6 +98,10 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
       }
     }));
   };
+
+  React.useEffect(()=>{
+    unSecuredLoanCalculation(formik)
+  },[formik.values])
 
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -111,13 +123,13 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
   };
 
   return (
-    <form>
+    <form> 
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Translations text="PLAN_OBJECT_DATA.UNSECURED_TITILE" />
         </Box>
         <Box marginLeft="auto">
-          <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN" />: 0€
+          <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN" />: {calculationResults?.externalLoanTotal} €
         </Box>
       </Stack>
       <Box className="bg_main applicant_form">
@@ -265,7 +277,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" marginBottom={1}>
-                    <Translations text="PLAN_OBJECT_DATA.LOAN_AMOUNT" />
+                    <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_AMOUNT" />
                   </Typography>
                   <Box position="relative">
                     <CsTextFieldSM
@@ -275,6 +287,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                       name={`unsecuredExternalLoans[${i}].amount`}
                       value={p.amount}
                       onChange={formik.handleChange}
+                      onBlur={()=>unSecuredLoanCalculation(formik)}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">€</InputAdornment>
                       }}
@@ -283,7 +296,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" marginBottom={1}>
-                    <Translations text="PLAN_OBJECT_DATA.LOAN_INSTALLMENT" />
+                    <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_INSTALLMENT" />
                   </Typography>
                   <Box position="relative">
                     <CsTextFieldSM

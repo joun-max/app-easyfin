@@ -18,7 +18,7 @@ function CostsPurchase({ formik }) {
         <Box>
           <Typography as="p">
             <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" /> :{' '}
-            {calculationResults.financialNeeds} €
+            {calculationResults.cTotal} €
           </Typography>
         </Box>
       </Stack>
@@ -86,6 +86,7 @@ function CostsPurchase({ formik }) {
                     'PROZENT'
                   );
                 }}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   min: 0,
                   max: 100,
@@ -120,6 +121,7 @@ function CostsPurchase({ formik }) {
                     'EURO'
                   );
                 }}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -170,6 +172,7 @@ function CostsPurchase({ formik }) {
                   );
                   formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
                 }}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   min: '0',
                   max: '100',
@@ -201,6 +204,7 @@ function CostsPurchase({ formik }) {
                   );
                   formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'EURO');
                 }}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -217,7 +221,7 @@ function CostsPurchase({ formik }) {
                 type="text"
                 className="w_100 c_input border_0"
                 name="finPurpose.otherCosts.otherCosts.amount"
-                values={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
+                value={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
                 onChange={formik.handleChange}
                 onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
@@ -246,6 +250,7 @@ function CostsPurchase({ formik }) {
                     ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
                     : ''
                 }
+                onBlur={() => financialNeedsCalculation(formik)}
                 onChange={(e) => {
                   formik.setFieldValue('brokerageFee_EURO', undefined);
                   formik.setFieldValue(
@@ -283,6 +288,7 @@ function CostsPurchase({ formik }) {
                   );
                   formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'EURO');
                 }}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -299,7 +305,7 @@ function CostsPurchase({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              €0
+              €{calculationResults.financialNeeds}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
@@ -311,7 +317,11 @@ function CostsPurchase({ formik }) {
                 fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="paidOfTotal"
+                name="finPurpose.otherCosts.settledCosts"
+                value={formik.values?.finPurpose?.otherCosts?.settledCosts}
+                onChange={formik.handleChange}
+              
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}

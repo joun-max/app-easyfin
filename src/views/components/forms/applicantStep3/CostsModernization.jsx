@@ -2,8 +2,12 @@ import React from 'react';
 import { Box, Divider, Grid, Stack, Typography, InputAdornment } from '@mui/material';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
+import { useAuth } from '@/hooks/useAuth';
+
 
 function CostsModernization({ formik }) {
+  const {  calculationResults,financialNeedsCalculation, getPrice } = useAuth();
+
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
@@ -14,7 +18,7 @@ function CostsModernization({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: 0 €
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: {calculationResults.cTotal} €
           </Typography>
         </Box>
       </Stack>
@@ -35,6 +39,7 @@ function CostsModernization({ formik }) {
                     ?.modernizationCostsIncludingOwnServices
                 }
                 onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -69,6 +74,7 @@ function CostsModernization({ formik }) {
                 name="finPurpose.modernizationCosts.renovationCosts"
                 value={formik.values?.finPurpose?.modernizationCosts?.renovationCosts}
                 onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -87,6 +93,7 @@ function CostsModernization({ formik }) {
                 name="finPurpose.otherCosts.otherCosts.amount"
                 value={formik.values?.finPurpose?.otherCosts?.otherCosts?.amount}
                 onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
               />
             </Box>
           </Grid>
@@ -102,8 +109,9 @@ function CostsModernization({ formik }) {
                 name="finPurpose.otherCosts.furnitureCosts"
                 value={formik.values?.finPurpose?.otherCosts?.furnitureCosts}
                 onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
-                  endAdornment: <InputAdornment position="end">%</InputAdornment>
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
               />
             </Box>
@@ -134,7 +142,7 @@ function CostsModernization({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              €0
+              €{calculationResults.financialNeeds}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
@@ -146,7 +154,10 @@ function CostsModernization({ formik }) {
                 fullWidth
                 type="text"
                 className="w_100 c_input border_0"
-                name="paidOfTotal"
+                name="finPurpose.otherCosts.settledCosts"
+                value={formik.values?.finPurpose?.otherCosts?.settledCosts}
+                onChange={formik.handleChange}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}

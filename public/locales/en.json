@@ -454,6 +454,10 @@
       "CAPITAL_TO_BE_RAISED": "Capital to be raised",
       "AMOUNT": "Amount"
     },
+    "EXTERNAL_LOAN_OBJ":{
+      "LOAN_AMOUNT":"Amount of the loan",
+      "LOAN_INSTALLMENT":"Loan installment"
+    },
     "LENDER": "Lender",
     "LOAN_AMOUNT": "Amount of loan",
     "LOAN_INSTALLMENT": "Loan installment",
