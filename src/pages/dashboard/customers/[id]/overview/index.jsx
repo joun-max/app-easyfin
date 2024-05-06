@@ -1,7 +1,7 @@
 import Dcard from '@/views/components/Cards/Dcard';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
-import Iconify from '@iconify/iconify';
+
 import { Icon } from '@iconify/react';
 import { Stack, Typography, Box, Grid, Chip, Button, LinearProgress } from '@mui/material';
 import Link from 'next/link';
