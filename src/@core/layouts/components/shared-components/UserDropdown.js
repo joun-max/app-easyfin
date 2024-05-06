@@ -148,7 +148,7 @@ const UserDropdown = (props) => {
         <MenuItemStyled
           sx={{ p: 0 }}
           onClick={() => {
-            router.push('/dashboard/partner/profile');
+            router.push('/profile');
             handleDropdownClose();
           }}>
           <Box sx={styles}>
