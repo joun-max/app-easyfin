@@ -312,7 +312,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         aria-labelledby="demo-row-radio-buttons-group-label"
                         name={`lifeOrPensionInsurance[${index}].usage['@type']`}
                         value={insurance?.usage?.['@type']}
-                        onChange={formik.handleChange}>
+                        onChange={(e) => {
+                          formik.handleChange(e);
+                          formik.setFieldError(
+                            `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
+                            undefined
+                          );
+                        }}>
                         <FormControlLabel
                           value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                           control={<Radio />}
@@ -356,10 +362,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                                   `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
                                   undefined
                                 );
-                              } else {
                                 formik.setFieldError(
                                   `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
                                   'Cannot enter more than Amount value'
+                                );
+                              } else {
+                                formik.setFieldError(
+                                  `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
+                                  ''
                                 );
                               }
                             }}
@@ -440,7 +450,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     aria-labelledby="demo-row-radio-buttons-group-label"
                     name={`totalBankAndSavingsBalance.usage['@type']`}
                     value={formik.values?.totalBankAndSavingsBalance?.usage?.['@type']}
-                    onChange={formik.handleChange}>
+                    onChange={(e) => {
+                      formik.handleChange(e);
+                      formik.setFieldError(
+                        `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
+                        undefined
+                      );
+                    }}>
                     <FormControlLabel
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
@@ -472,7 +488,10 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         }
                         onChange={formik.handleChange}
                         onBlur={(e) => {
-                          if (e.target.value < insurance?.repuchaseValue) {
+                          if (
+                            e.target.value <
+                            formik.values?.totalBankAndSavingsBalance?.creditBalance
+                          ) {
                             AssetsCapitalCalculation(formik);
                           }
                           if (
@@ -483,10 +502,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                               `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
                               undefined
                             );
-                          } else {
                             formik.setFieldError(
                               `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
+                              ''
                             );
                           }
                         }}
@@ -562,7 +585,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     aria-labelledby="demo-row-radio-buttons-group-label"
                     name={`totalPortfolioAssets.usage['@type']`}
                     value={formik.values?.totalPortfolioAssets?.usage?.['@type']}
-                    onChange={formik.handleChange}>
+                    onChange={(e) => {
+                      formik.handleChange(e);
+                      formik.setFieldError(
+                        `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
+                        undefined
+                      );
+                    }}>
                     <FormControlLabel
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
@@ -592,10 +621,10 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         value={formik.values?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
                         onChange={formik.handleChange}
                         onBlur={(e) => {
-                          if (e.target.value < insurance?.repuchaseValue) {
+                          if (e.target.value < formik.values?.totalPortfolioAssets?.depositValue) {
                             AssetsCapitalCalculation(formik);
                           }
-                       
+
                           if (e.target.value > formik.values?.totalPortfolioAssets?.depositValue) {
                             formik.setFieldError(
                               `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
@@ -605,7 +634,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                               `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
                             );
-                          } 
+                          } else {
+                            formik.setFieldError(
+                              `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
+                              ''
+                            );
+                          }
                         }}
                         error={Boolean(
                           formik.errors?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited
@@ -679,7 +713,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     aria-labelledby="demo-row-radio-buttons-group-label"
                     name={`totalOtherAssets.usage['@type']`}
                     value={formik.values?.totalOtherAssets?.usage?.['@type']}
-                    onChange={formik.handleChange}>
+                    onChange={(e) => {
+                      formik.handleChange(e);
+                      formik.setFieldError(
+                        `totalOtherAssets.usage.maxAmountToBeDeposited`,
+                        undefined
+                      );
+                    }}>
                     <FormControlLabel
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
@@ -709,7 +749,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         value={formik.values?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
                         onChange={formik.handleChange}
                         onBlur={(e) => {
-                          if (e.target.value < insurance?.repuchaseValue) {
+                          if (e.target.value < formik.values?.totalOtherAssets?.currentValue) {
                             AssetsCapitalCalculation(formik);
                           }
                           if (e.target.value > formik.values?.totalOtherAssets?.currentValue) {
@@ -717,10 +757,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                               `totalOtherAssets.usage.maxAmountToBeDeposited`,
                               undefined
                             );
-                          } else {
                             formik.setFieldError(
                               `totalOtherAssets.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `totalOtherAssets.usage.maxAmountToBeDeposited`,
+                              ''
                             );
                           }
                         }}
@@ -794,7 +838,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     aria-labelledby="demo-row-radio-buttons-group-label"
                     name={`totalSavingsPlans.usage['@type']`}
                     value={formik.values?.totalSavingsPlans?.usage?.['@type']}
-                    onChange={formik.handleChange}>
+                    onChange={(e) => {
+                      formik.handleChange(e);
+                      formik.setFieldError(
+                        `totalSavingsPlans.usage.maxAmountToBeDeposited`,
+                        undefined
+                      );
+                    }}>
                     <FormControlLabel
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
@@ -824,7 +874,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         value={formik.values?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
                         onChange={formik.handleChange}
                         onBlur={(e) => {
-                          if (e.target.value < insurance?.repuchaseValue) {
+                          if (e.target.value < formik.values?.totalSavingsPlans?.currentValue) {
                             AssetsCapitalCalculation(formik);
                           }
                           if (e.target.value > formik.values?.totalSavingsPlans?.currentValue) {
@@ -832,10 +882,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                               `totalSavingsPlans.usage.maxAmountToBeDeposited`,
                               undefined
                             );
-                          } else {
                             formik.setFieldError(
                               `totalSavingsPlans.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
+                            );
+                          } else {
+                            formik.setFieldError(
+                              `totalSavingsPlans.usage.maxAmountToBeDeposited`,
+                              ''
                             );
                           }
                         }}
@@ -914,7 +968,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         defaultChecked={`${LiquidableAddSecUseEnum.KEINE_VERWENDUNG}`}
                         name={`buildingSavingContracts[${index}].usage['@type']`}
                         value={building?.usage?.['@type']}
-                        onChange={formik.handleChange}>
+                        onChange={(e) => {
+                          formik.handleChange(e);
+                          formik.setFieldError(
+                            `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                            undefined
+                          );
+                        }}>
                         <FormControlLabel
                           value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                           control={<Radio />}
@@ -950,7 +1010,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                             value={building?.usage?.maxAmountToBeDeposited}
                             onChange={formik.handleChange}
                             onBlur={(e) => {
-                              if (e.target.value < insurance?.repuchaseValue) {
+                              if (e.target.value < building?.savedAmount) {
                                 AssetsCapitalCalculation(formik);
                               }
                               if (e.target.value > building?.savedAmount) {
@@ -958,10 +1018,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                                   `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
                                   undefined
                                 );
-                              } else {
                                 formik.setFieldError(
                                   `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
                                   'Cannot enter more than Amount value'
+                                );
+                              } else {
+                                formik.setFieldError(
+                                  `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                                  ''
                                 );
                               }
                             }}

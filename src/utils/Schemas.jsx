@@ -236,6 +236,21 @@ export const createLoanSchema = yup.object({
   // })
 });
 
+export const projectLoanSchema = yup.object({
+  financingType: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+
+  zip: yup.number().when('financingType', (showFinance, schema) => {
+    if (showFinance) return schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />);
+    return schema;
+  }),
+  city: yup.string().when('financingType', (showFinance, schema) => {
+    if (showFinance) return schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />);
+    return schema;
+  })
+
+  // })
+});
+
 export const applicantOneSchema = yup.object({
   personData: yup.object({
     person: yup.object({

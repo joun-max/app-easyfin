@@ -6,6 +6,7 @@ import {
   CardHeader,
   Divider,
   Grid,
+  IconButton,
   Stack,
   Tooltip,
   Typography
@@ -20,10 +21,27 @@ import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import Swal from 'sweetalert2';
+import Translations from '@/layouts/components/Translations';
 
 function Details({ id }) {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState({});
+  const [statusState, setStatusState] = useState({
+    basicInfo: {
+      isVerified: false,
+      items: []
+    }
+  });
+
+  const verifyToggler = (key) => {
+    setStatusState((prev) => ({
+      ...prev,
+      [key]: {
+        ...prev[key],
+        isVerified: !prev[key].isVerified
+      }
+    }));
+  };
 
   useEffect(() => {
     getDetails();
@@ -141,21 +159,91 @@ function Details({ id }) {
 
   return (
     <>
+      {console.log(statusState)}
       {!loading && Object.keys(data).length > 0 && (
         <Box position="relative">
           <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
-            <CardHeader title={`Details of ${data.firstName} ${data.lastName}`} />
+            <Stack direction="row" alignItems="center" gap="5px" mb={4}>
+              <Typography variant="h4">
+                <Translations text="COMMON.AGENT_INFO" />
+              </Typography>
+              <Typography variant="h4">
+                {data.firstName} {data.lastName}
+              </Typography>
+            </Stack>
           </Card>
 
           <Card>
-            <CardHeader sx={{ padding: '20px 25px' }} title="Basic information" />
+            <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
+              <Box>
+                <Typography
+                  sx={{ cursor: 'pointer' }}
+                  variant="h5"
+                  onClick={() => verifyToggler('basicInfo')}>
+                  <Translations text="COMMON.BASIC_NFO" />
+                </Typography>
+              </Box>
+              <Box>
+                {statusState.basicInfo.isVerified ? (
+                  <IconButton size="small" onClick={() => verifyToggler('basicInfo')}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="2em"
+                      height="2em"
+                      viewBox="0 0 48 48">
+                      <defs>
+                        <mask id="ipSCheckOne0">
+                          <g fill="none" strokeLinejoin="round" strokeWidth={4.2}>
+                            <path
+                              fill="#fff"
+                              stroke="#fff"
+                              d="M24 44a19.937 19.937 0 0 0 14.142-5.858A19.937 19.937 0 0 0 44 24a19.938 19.938 0 0 0-5.858-14.142A19.937 19.937 0 0 0 24 4A19.938 19.938 0 0 0 9.858 9.858A19.938 19.938 0 0 0 4 24a19.937 19.937 0 0 0 5.858 14.142A19.938 19.938 0 0 0 24 44Z"></path>
+                            <path stroke="#000" strokeLinecap="round" d="m16 24l6 6l12-12"></path>
+                          </g>
+                        </mask>
+                      </defs>
+                      <path fill="#72bb5d" d="M0 0h48v48H0z" mask="url(#ipSCheckOne0)"></path>
+                    </svg>
+                  </IconButton>
+                ) : (
+                  <IconButton size="small" onClick={() => verifyToggler('basicInfo')}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="2em"
+                      height="2em"
+                      viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M3 12a9 9 0 1 1 18 0a9 9 0 0 1-18 0"></path>
+                    </svg>
+                  </IconButton>
+                )}
+              </Box>
+              <Box marginLeft="auto">
+                <IconButton size="small">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={48}
+                    height={48}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      d="M6.5 13.5h11v-1h-11zm0-3h11v-1h-11zm0-3h11v-1h-11zM21 20.077L17.923 17H4.616q-.691 0-1.154-.462T3 15.385V4.615q0-.69.463-1.153T4.615 3h14.77q.69 0 1.152.462T21 4.615zM4.616 16H18.35L20 17.644V4.616q0-.231-.192-.424T19.385 4H4.615q-.23 0-.423.192T4 4.615v10.77q0 .23.192.423t.423.192M4 16V4z"></path>
+                  </svg>
+                </IconButton>
+              </Box>
+            </Stack>
             <CardContent>
               <Grid container spacing={4}>
                 <Grid item xs={12} sm={6}>
                   <Stack gap={3}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        First name
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.FIRST_NAME" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -165,8 +253,8 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Last name
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.LAST_NAME" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -176,8 +264,8 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        E-mail
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.EMAIL" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -187,8 +275,8 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Phone number
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.PHONE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -198,7 +286,7 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
                         Fax
                       </Typography>
                       <Typography as="p" fontWeight={600}>
@@ -209,27 +297,29 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Date of birth
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.DOB" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data.dob}
+                        <Tooltip title="DD/MM/YYYY" placement="top">
+                          {moment(data.dob).format('DD/MM/YYYY')}
+                        </Tooltip>
                       </Typography>
                     </Stack>
                   </Stack>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <Typography as="h6" variant="body2" mb={2}>
-                    Address
+                    <Translations text="COMMON.ADDRESS.ADDRESS" />
                   </Typography>
                   <Divider sx={{ borderColor: '#000' }} />
                   <Stack gap={3} mt={2}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        House no
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.ADDRESS.HOUSE_NO" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -239,8 +329,8 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Street
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.ADDRESS.STREET" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -250,8 +340,8 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        City
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.ADDRESS.CITY" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -261,8 +351,8 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        State
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.ADDRESS.STATE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -272,8 +362,8 @@ function Details({ id }) {
                       </Typography>
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Typography as="p" fontWeight={600} flexBasis={'100px'}>
-                        Country
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.ADDRESS.NATIONALITY" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -318,7 +408,7 @@ function Details({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Steuernummer
+                        Taxinformation
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :

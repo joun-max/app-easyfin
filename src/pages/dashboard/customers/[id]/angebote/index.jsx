@@ -9,6 +9,7 @@ import { useRouter } from 'next/router';
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 
 import { countries } from '@/utils/hepler';
+import ProjectForm from '@/views/components/forms/ProjectForm';
 
 const steps = ['Angebotsvorgaben', 'Angebotsvergleich'];
 
@@ -27,9 +28,9 @@ function index(props) {
   const [stepForm, setStepForm] = useState(false);
   const [step, setStep] = useState(1);
 
-  const nextStep = () => {
+  const nextStep = (loanId) => {
     if (step == 1) {
-      router.push('/dashboard/partner/loan-application/65e9b97c187701c6668c7a1b');
+      router.push(`/dashboard/partner/loan-application/${loanId}`);
     } else {
       setStep((prev) => ++prev);
     }
@@ -40,7 +41,7 @@ function index(props) {
       {!show && (
         <>
           <CustomerLayout id={props.id}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
+            <Stack direction="row" justifyContent="space-between" alignItems="center" mb={4}>
               <Typography as="h5" variant="h5">
                 Angebote
               </Typography>
@@ -82,7 +83,7 @@ function index(props) {
 
       {show && (
         <>
-          <Card sx={{ marginTop: '2.5rem' }}>
+          <Card sx={{ marginTop: '2.5rem',padding:"1rem" }}>
             <Box sx={{ backgroundColor: '#eee', padding: '10px' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Typography as="h5" variant="h5">
@@ -279,60 +280,9 @@ function index(props) {
                 </Stepper>
                 <Box mt={10}>
                   {step == 1 && (
-                    <Grid container spacing={4}>
-                      <Grid item xs={12} sm={6}>
-                        <Typography as="label">
-                          <Translations text="COMMON.ADDRESS.STREET" />
-                        </Typography>
-                        <FormControl fullWidth>
-                          <CsTextField name="street" />
-                        </FormControl>
-                      </Grid>
-
-                      <Grid item xs={12} sm={6}>
-                        <Grid container spacing={4}>
-                          <Grid item xs={12} sm={4}>
-                            <Typography as="label">
-                              <Translations text="COMMON.ADDRESS.ZIP" />
-                            </Typography>
-                            <FormControl fullWidth>
-                              <CsTextField name="zip"  />
-                            </FormControl>
-                          </Grid>
-                          <Grid item xs={12} sm={8}>
-                            <Typography as="label">
-                              <Translations text="COMMON.ADDRESS.CITY" />
-                            </Typography>
-                            <FormControl fullWidth>
-                              <CsTextField name="city"  />
-                            </FormControl>
-                          </Grid>
-                        </Grid>
-                      </Grid>
-
-                      <Grid item xs={12} sm={6}>
-                        <Typography as="label">
-                          <Translations text="COMMON.ADDRESS.NATIONALITY" />
-                        </Typography>
-                        <FormControl fullWidth>
-                          <CsSelect className="border_0 c_input" name="personData.nationality">
-                            {countries.map((country) => {
-                              return (
-                                <MenuItem value={country.code} key={country.code}>
-                                  {country.label}
-                                </MenuItem>
-                              );
-                            })}
-                          </CsSelect>
-                        </FormControl>
-                      </Grid>
-                    </Grid>
+                    <ProjectForm next={nextStep} id={props.id}/>
                   )}
-                  <Box textAlign="right">
-                    <Button variant="contained" onClick={nextStep}>
-                      Weiter
-                    </Button>
-                  </Box>
+                 
                 </Box>
               </Box>
             )}
