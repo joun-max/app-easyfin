@@ -5,6 +5,7 @@ import {
   CardContent,
   CardHeader,
   Divider,
+  Drawer,
   Grid,
   IconButton,
   Stack,
@@ -22,16 +23,39 @@ import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import Swal from 'sweetalert2';
 import Translations from '@/layouts/components/Translations';
+import CommentOnPartnerDetails from '@/views/components/CommentOnPartnerDetails';
 
 function Details({ id }) {
   const [loading, setLoading] = useState(false);
+  const [sideDrawer, setSideDrawer] = useState(false);
   const [data, setData] = useState({});
+  const [activeSection, setActiveSection] = useState('');
   const [statusState, setStatusState] = useState({
     basicInfo: {
       isVerified: false,
+      items: [{
+        key:'',
+        
+      }]
+    },
+    maklerInfo: {
+      isVerified: false,
       items: []
-    }
+    },
+    taxInfo: {
+      isVerified: false,
+      items: []
+    },
   });
+
+  const handleSideBarClose = () => {
+    setActiveSection('')
+    setSideDrawer(false);
+  };
+  const handleSideBarOpen = (section) => {
+    setActiveSection(section);
+    setSideDrawer(true);
+  };
 
   const verifyToggler = (key) => {
     setStatusState((prev) => ({
@@ -224,7 +248,7 @@ function Details({ id }) {
                 )}
               </Box>
               <Box marginLeft="auto">
-                <IconButton size="small">
+                <IconButton size="small" onClick={() => handleSideBarOpen('basicInfo')}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width={48}
@@ -379,7 +403,70 @@ function Details({ id }) {
           </Card>
 
           <Card sx={{ marginTop: '2rem' }}>
-            <CardHeader sx={{ padding: '20px 25px' }} title="Makler information" />
+          
+            <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
+              <Box>
+                <Typography
+                  sx={{ cursor: 'pointer' }}
+                  variant="h5"
+                  onClick={() => verifyToggler('maklerInfo')}>
+                  Makler information
+                </Typography>
+              </Box>
+              <Box>
+                {statusState.basicInfo.isVerified ? (
+                  <IconButton size="small" onClick={() => verifyToggler('maklerInfo')}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="2em"
+                      height="2em"
+                      viewBox="0 0 48 48">
+                      <defs>
+                        <mask id="ipSCheckOne0">
+                          <g fill="none" strokeLinejoin="round" strokeWidth={4.2}>
+                            <path
+                              fill="#fff"
+                              stroke="#fff"
+                              d="M24 44a19.937 19.937 0 0 0 14.142-5.858A19.937 19.937 0 0 0 44 24a19.938 19.938 0 0 0-5.858-14.142A19.937 19.937 0 0 0 24 4A19.938 19.938 0 0 0 9.858 9.858A19.938 19.938 0 0 0 4 24a19.937 19.937 0 0 0 5.858 14.142A19.938 19.938 0 0 0 24 44Z"></path>
+                            <path stroke="#000" strokeLinecap="round" d="m16 24l6 6l12-12"></path>
+                          </g>
+                        </mask>
+                      </defs>
+                      <path fill="#72bb5d" d="M0 0h48v48H0z" mask="url(#ipSCheckOne0)"></path>
+                    </svg>
+                  </IconButton>
+                ) : (
+                  <IconButton size="small" onClick={() => verifyToggler('maklerInfo')}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="2em"
+                      height="2em"
+                      viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M3 12a9 9 0 1 1 18 0a9 9 0 0 1-18 0"></path>
+                    </svg>
+                  </IconButton>
+                )}
+              </Box>
+              <Box marginLeft="auto">
+                <IconButton size="small" onClick={() => handleSideBarOpen('maklerInfo')}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={48}
+                    height={48}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      d="M6.5 13.5h11v-1h-11zm0-3h11v-1h-11zm0-3h11v-1h-11zM21 20.077L17.923 17H4.616q-.691 0-1.154-.462T3 15.385V4.615q0-.69.463-1.153T4.615 3h14.77q.69 0 1.152.462T21 4.615zM4.616 16H18.35L20 17.644V4.616q0-.231-.192-.424T19.385 4H4.615q-.23 0-.423.192T4 4.615v10.77q0 .23.192.423t.423.192M4 16V4z"></path>
+                  </svg>
+                </IconButton>
+              </Box>
+            </Stack>
             <CardContent>
               <Grid container spacing={4}>
                 <Grid item xs={12} sm={6}>
@@ -483,7 +570,70 @@ function Details({ id }) {
           </Card>
 
           <Card sx={{ marginTop: '2rem' }}>
-            <CardHeader sx={{ padding: '20px 25px' }} title="steuerinformation" />
+           
+            <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
+              <Box>
+                <Typography
+                  sx={{ cursor: 'pointer' }}
+                  variant="h5"
+                  onClick={() => verifyToggler('taxInfo')}>
+                 steuerinformation
+                </Typography>
+              </Box>
+              <Box>
+                {statusState.basicInfo.isVerified ? (
+                  <IconButton size="small" onClick={() => verifyToggler('taxInfo')}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="2em"
+                      height="2em"
+                      viewBox="0 0 48 48">
+                      <defs>
+                        <mask id="ipSCheckOne0">
+                          <g fill="none" strokeLinejoin="round" strokeWidth={4.2}>
+                            <path
+                              fill="#fff"
+                              stroke="#fff"
+                              d="M24 44a19.937 19.937 0 0 0 14.142-5.858A19.937 19.937 0 0 0 44 24a19.938 19.938 0 0 0-5.858-14.142A19.937 19.937 0 0 0 24 4A19.938 19.938 0 0 0 9.858 9.858A19.938 19.938 0 0 0 4 24a19.937 19.937 0 0 0 5.858 14.142A19.938 19.938 0 0 0 24 44Z"></path>
+                            <path stroke="#000" strokeLinecap="round" d="m16 24l6 6l12-12"></path>
+                          </g>
+                        </mask>
+                      </defs>
+                      <path fill="#72bb5d" d="M0 0h48v48H0z" mask="url(#ipSCheckOne0)"></path>
+                    </svg>
+                  </IconButton>
+                ) : (
+                  <IconButton size="small" onClick={() => verifyToggler('taxInfo')}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="2em"
+                      height="2em"
+                      viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M3 12a9 9 0 1 1 18 0a9 9 0 0 1-18 0"></path>
+                    </svg>
+                  </IconButton>
+                )}
+              </Box>
+              <Box marginLeft="auto">
+                <IconButton size="small" onClick={() => handleSideBarOpen('taxInfo')}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={48}
+                    height={48}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      d="M6.5 13.5h11v-1h-11zm0-3h11v-1h-11zm0-3h11v-1h-11zM21 20.077L17.923 17H4.616q-.691 0-1.154-.462T3 15.385V4.615q0-.69.463-1.153T4.615 3h14.77q.69 0 1.152.462T21 4.615zM4.616 16H18.35L20 17.644V4.616q0-.231-.192-.424T19.385 4H4.615q-.23 0-.423.192T4 4.615v10.77q0 .23.192.423t.423.192M4 16V4z"></path>
+                  </svg>
+                </IconButton>
+              </Box>
+            </Stack>
             <CardContent>
               <Grid container spacing={4}>
                 <Grid item xs={12} sm={6}>
@@ -1143,6 +1293,31 @@ function Details({ id }) {
           </Card>
         </Box>
       )}
+
+      <Drawer
+        anchor="right"
+        open={sideDrawer}
+        onClose={handleSideBarClose}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Typography variant="h5">Add comments</Typography>
+          <IconButton size="small" onClick={handleSideBarClose}>
+            <Icon icon="carbon:close" width={25} />
+          </IconButton>
+        </Stack>
+        <Box mt={4}>
+          {activeSection && (
+             <CommentOnPartnerDetails
+             details={activeSection ? statusState[activeSection] : undefined}
+             partnerId={id}
+             activeSection={activeSection}
+           />
+          )}
+         
+        </Box>
+      </Drawer>
 
       <Backdrop open={loading}>
         <CircularProgress />

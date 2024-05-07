@@ -488,6 +488,7 @@
     },
     "FINANCING_REQUEST": "Financing request",
     "OVERFINANCING": "Overfinancing",
+    "LOAN_STILL_NEEDED":"Loans still needed",
     "FINANCE_REQUEST": {
       "LOAN_AMOUNT": "Loan amount",
       "FIXED_INTEREST_RATE": "Fixed interest rates",

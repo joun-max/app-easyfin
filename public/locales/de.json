@@ -490,6 +490,7 @@
     },
     "FINANCING_REQUEST": "Finanzierungswunsch",
     "OVERFINANCING": "Überfinanzierung",
+    "LOAN_STILL_NEEDED":"Noch benötigte Darlehen",
     "FINANCE_REQUEST": {
       "LOAN_AMOUNT": "Darlehensbetrag",
       "FIXED_INTEREST_RATE": "Zinsbindung",

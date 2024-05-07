@@ -164,7 +164,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             color="#fff"
             p={2}
             borderRadius={0.5}
-            sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+            sx={{ backgroundColor: 'primary.light', cursor: 'pointer' }}
             onClick={() =>
               setAccordian((prevState) => ({
                 ...prevState,
@@ -225,7 +225,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           color="#fff"
           p={2}
           borderRadius={0.5}
-          sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+          sx={{ backgroundColor: 'primary.light', cursor: 'pointer' }}
           onClick={() =>
             setAccordian((prevState) => ({ ...prevState, assets: !prevState.assets }))
           }>
@@ -274,7 +274,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           color="#fff"
           p={2}
           borderRadius={0.5}
-          sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+          sx={{ backgroundColor: 'primary.light', cursor: 'pointer' }}
           onClick={() =>
             setAccordian((prevState) => ({ ...prevState, preferences: !prevState.preferences }))
           }>
@@ -309,7 +309,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           color="#fff"
           p={2}
           borderRadius={0.5}
-          sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+          sx={{ backgroundColor: 'primary.light', cursor: 'pointer' }}
           onClick={() =>
             setAccordian((prevState) => ({
               ...prevState,
@@ -327,8 +327,21 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             <Translations text="PLAN_OBJECT_DATA.FINANCING_REQUEST" />
           </Box>
           <Box marginLeft="auto">
-            {' '}
-            <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €{calculationResults.total - calculationResults.assetUsed - calculationResults.externalLoanTotal}
+            {
+              (calculationResults.total - (calculationResults.assetUsed + calculationResults.externalLoanTotal)) > 0 ? (
+                <>
+                <Typography color="success.main">
+                <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €{calculationResults.total - calculationResults.assetUsed - calculationResults.externalLoanTotal}
+                </Typography>
+                </>
+              ) : (
+                <Typography color="error.main">
+                  <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €{Math.abs(calculationResults.total - (calculationResults.assetUsed + calculationResults.externalLoanTotal))}
+                </Typography>
+
+              ) 
+            }
+            
           </Box>
         </Stack>
         <Box sx={accordian.financingRequest ? { display: 'block' } : { display: 'none' }}>
