@@ -27,6 +27,8 @@ import { useRouter } from 'next/router';
 import Translations from '@/layouts/components/Translations';
 import PersonalData from '@/views/pages/profile/PersonalData';
 import AccordianComp from '@/views/components/AccordianComp';
+import Qualification from '@/views/pages/profile/Qualification';
+import Logo from '@/views/pages/profile/Logo';
 
 function Profile() {
   const [loading, setLoading] = useState(false);
@@ -64,10 +66,11 @@ function Profile() {
               </Box>
               <CustomTabPanel value={value} index={0}>
                 <PersonalData />
+                <Qualification/>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={1}>
                 <AccordianComp id="panel2" header="Vorlagen">
-                 <Typography variant='h4'>Coming soon</Typography>
+               <Logo/>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={2}>

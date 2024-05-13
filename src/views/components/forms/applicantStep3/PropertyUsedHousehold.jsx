@@ -1,75 +1,187 @@
-import { Stack, Box, Typography } from '@mui/material';
+import {
+  Stack,
+  Box,
+  Typography,
+  InputAdornment,
+  FormControl,
+  RadioGroup,
+  Radio,
+  FormControlLabel
+} from '@mui/material';
 import React from 'react';
+import { Icon } from '@iconify/react';
+import { useAuth } from '@/hooks/useAuth';
+import { useFormik } from 'formik';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums ';
 
-function PropertyUsedHousehold({ formik }) {
+function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
+  const {
+    applicantData,
+    setApplicantData,
+    setFormDirty,
+    propertyUseCalculation,
+    calculationResults
+  } = useAuth();
+
+  const initialState = {
+    ExistingImmobilien: []
+  };
+  const formik = useFormik({
+    initialValues: applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+      ?.existingImmobilien
+      ? {ExistingImmobilien:applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien}
+      : initialState,
+    onSubmit: (values) => {
+      if (submitForms) {
+        setApplicantData(prevData => ({
+          ...prevData,
+          households:prevData.households.map(household=>({
+            ...household,
+            financialSituation:{
+              ...household.financialSituation,
+              existingImmobilienCapture:{
+                ...household.financialSituation.existingImmobilienCapture,
+                existingImmobilien:values.ExistingImmobilien
+              }
+            }
+          }))
+        }))
+      }
+    }
+  });
+
+  React.useEffect(()=>{
+    propertyUseCalculation(formik)
+  },[formik.values])
+
+  React.useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
+
+  React.useEffect(() => {
+    if (submitForms) {
+      submit();
+    }
+    if (Object.keys(formik.errors).length > 0) {
+      return setSubmitForms(false);
+    }
+  }, [submitForms]);
+
+  const submit = () => {
+    if (Object.keys(formik.errors).length === 0) {
+      formik.submitForm();
+    }
+  };
   return (
     <>
       <Stack direction="row" alignItems="center" gap={5}>
-        <Box>Properties to be used Household 1: Mustermann</Box>
-        <Box marginLeft="auto">Real estate sales: 0 €</Box>
-        <Box>Additional security: 0 €</Box>
+        <Box>
+          <Typography>
+            Einzusetzende Immobilien Haushalt 1:
+            {
+              applicantData.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                ?.firstName
+            }
+          </Typography>
+        </Box>
+        <Box marginLeft="auto">Immobilienverkauf: {calculationResults.propertySell} €</Box>
+        <Box>Zusatzsicherheit: {calculationResults.additional} €</Box>
       </Stack>
-      <Box className="bg_main applicant_form">
-        <Stack
-          direction="row"
-          alignItems="start"
-          //   justifyContent="space-between"
-          gap={5}>
-          <Box flexBasis={'20%'}>
-            <Typography as="p" variant="subtitle1" fontWeight={600}>
-              Mortgage charge: 0€
-            </Typography>
-          </Box>
-          <Box flexBasis={'10%'}>
-            <label className="f15w400 label_block">Market value</label>
-            <Box position="relative">
-              <input
-                type="number"
-                className="w_100 c_input border_0"
-                name="marketValues"
-                value={formik.values.value}
-                onChange={formik.handleChange}
-              />
-              <span className="input-props">€</span>
-            </Box>
-          </Box>
-          <Box flexBasis={'30%'}>
-            <label className="f15w400 label_block">How should the property be used?</label>
-            <Stack direction="row" gap={3} alignItems="center">
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="not at all"
-                  name="howAssetsUsed"
-                  onChange={formik.handleChange}
-                  style={{ marginRight: '5px' }}
-                />
-                <span>Not at all</span>
-              </label>
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="sell"
-                  name="howAssetsUsed"
-                  onChange={formik.handleChange}
-                  style={{ margiRight: '5px' }}
-                />
-                <span> Sell</span>
-              </label>
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  value="assign repayment"
-                  name="additionalSecurity"
-                  onChange={formik.handleChange}
-                  style={{ marginRight: '5px' }}
-                />
-                <span>As additional security</span>
-              </label>
-            </Stack>
-          </Box>
-        </Stack>
-      </Box>
+      {formik.values?.ExistingImmobilien?.length > 0 && (
+        <>
+          {formik.values?.ExistingImmobilien?.map((property, indx) => (
+            <>
+              <Box className="bg_main applicant_form" key={indx}>
+                <Stack
+                  direction="row"
+                  alignItems="start"
+                  //   justifyContent="space-between"
+                  gap={5}>
+                  <Box flexBasis={'20%'}>
+                    <Typography as="p" mb={1}>
+                      {property.immobilie.address.street} {property.immobilie.address.houseNo},{' '}
+                      {property.immobilie.address.plz} {property.immobilie.address.ort}
+                    </Typography>
+                    <Typography as="p" variant="label1" fontWeight={600}>
+                      Grundschuld: 0 €
+                    </Typography>
+                  </Box>
+                  <Box flexBasis={'10%'}>
+                    <Typography as="p" variant="label1" fontWeight={600} mb={1}>
+                      Marktwert
+                    </Typography>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name={`ExistingImmobilien[${indx}].marketValue`}
+                        value={property?.marketValue}
+                        onChange={formik.handleChange}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                  <Box flexBasis={'30%'}>
+                    <Typography as="p" variant="label1" fontWeight={600}>
+                      Wie soll die Immobilie eingesetzt werden?
+                    </Typography>
+                    <FormControl>
+                      <RadioGroup
+                        row
+                        aria-labelledby="demo-row-radio-buttons-group-label"
+                        name={`ExistingImmobilien[${indx}].use`}
+                        value={property?.use}
+                        onChange={(e)=>{formik.handleChange(e);propertyUseCalculation(formik)}}>
+                        <FormControlLabel
+                          value={ExistingImmobilienUseEnum.KEIN_EINSATZ}
+                          control={<Radio />}
+                          label={'gar nicht'}
+                        />
+                        <FormControlLabel
+                          value={ExistingImmobilienUseEnum.VERKAUFEN}
+                          control={<Radio />}
+                          label={'verkaufen'}
+                        />
+                        <FormControlLabel
+                          value={ExistingImmobilienUseEnum.ALS_ZUSATZSICHERHEIT}
+                          control={<Radio />}
+                          label={'als Zusatzsicherheit'}
+                        />
+                      </RadioGroup>
+                    </FormControl>
+                  </Box>
+                  <Box flexBasis={'15%'}>
+                    {property?.use === ExistingImmobilienUseEnum.VERKAUFEN && (
+                      <>
+                        <Typography as="label" mb={1}>
+                          Maximal einzusetzender Betrag
+                        </Typography>
+                        <CsTextFieldSM
+                          fullWidth
+                          type="number"
+                          className="w_100 c_input border_0"
+                          name={`ExistingImmobilien[${indx}].maxAmountToBePaidOnSale`}
+                          value={property?.maxAmountToBePaidOnSale ? property?.maxAmountToBePaidOnSale : property?.marketValue}
+                          onChange={formik.handleChange}
+                          onBlur={()=>propertyUseCalculation(formik)}
+                          InputProps={{
+                            endAdornment: <InputAdornment position="end">€</InputAdornment>
+                          }}
+                        />
+                      </>
+                    )}
+                  </Box>
+                </Stack>
+              </Box>
+            </>
+          ))}
+        </>
+      )}
     </>
   );
 }

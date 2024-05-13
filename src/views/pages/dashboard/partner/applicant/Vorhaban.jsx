@@ -21,6 +21,7 @@ import FinanceRequest from '@/views/components/forms/applicantStep3/FinanceReque
 import { CsSelectSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import PropertyUsedHousehold from '@/views/components/forms/applicantStep3/PropertyUsedHousehold';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData, setFormDirty, financialNeedsCalculation ,calculationResults} = useAuth();
@@ -243,7 +244,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           </Box>
           <Box marginLeft="auto">
             <Typography as="p" color="#fff">
-              <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />: €{calculationResults.assetUsed + calculationResults.externalLoanTotal}
+              <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />: €{calculationResults.assetUsed + calculationResults.externalLoanTotal + calculationResults.propertySell + calculationResults.additional}
             </Typography>
           </Box>
         </Stack>
@@ -255,7 +256,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               <AssetsUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} />
             </ErrorBoundary>
           </Box>
-          {/* <Box mt={4}><PropertyUsedHousehold formik={formik} /></Box> */}
+          <Box mt={4}><PropertyUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} /></Box>
           <Box mt={4}>
             <ErrorBoundary>
               <ExternalLoans submitForms={submitForms} setSubmitForms={setSubmitForms} />
@@ -331,12 +332,12 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               (calculationResults.total - (calculationResults.assetUsed + calculationResults.externalLoanTotal)) > 0 ? (
                 <>
                 <Typography color="success.main">
-                <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €{calculationResults.total - calculationResults.assetUsed - calculationResults.externalLoanTotal}
+                <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €{calculationResults.total - calculationResults.assetUsed - calculationResults.externalLoanTotal - calculationResults.propertySell - calculationResults.additional}
                 </Typography>
                 </>
               ) : (
                 <Typography color="error.main">
-                  <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €{Math.abs(calculationResults.total - (calculationResults.assetUsed + calculationResults.externalLoanTotal))}
+                  <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €{Math.abs(calculationResults.total - (calculationResults.assetUsed + calculationResults.externalLoanTotal - calculationResults.propertySell - calculationResults.additional))}
                 </Typography>
 
               ) 

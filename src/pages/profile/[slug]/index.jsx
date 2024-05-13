@@ -27,13 +27,27 @@ import { useRouter } from 'next/router';
 import Translations from '@/layouts/components/Translations';
 import PersonalData from '@/views/pages/profile/PersonalData';
 import AccordianComp from '@/views/components/AccordianComp';
+import Logo from '@/views/pages/profile/Logo';
 
 function Profile({slug}) {
   const [loading, setLoading] = useState(false);
   const [value, setValue] = React.useState(0);
+  const tabs = ['personendaten', 'vorlagen','provision','rechte','handel','informationen'];
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
+  };
+
+  useEffect(()=>{
+    mapTab()
+  },[slug])
+
+  const mapTab = () => {
+    
+    let callBackFun = (element) => element === slug;
+    let index = tabs.findIndex(callBackFun);
+    setValue(index);
+    setLoading(false);
   };
 
   return (
@@ -66,8 +80,8 @@ function Profile({slug}) {
                 <PersonalData />
               </CustomTabPanel>
               <CustomTabPanel value={value} index={1}>
-                <AccordianComp id="panel2" header="Vorlagen">
-                 <Typography variant='h4'>Coming soon</Typography>
+                <AccordianComp id="panel2" header="Logo und Farbgebung">
+                 <Logo/>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={2}>

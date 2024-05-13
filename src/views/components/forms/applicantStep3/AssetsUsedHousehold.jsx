@@ -47,6 +47,8 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       : initialState,
     onSubmit: (values) => {
       if (submitForms) {
+        debugger
+        console.log("FORMIK>VALUES",values)
         setApplicantData((prevState) => ({
           ...prevState,
           households: prevState.households.map((household) => ({
@@ -85,10 +87,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
     }
   };
 
-  const removeField = (key, index = undefined) => {
-    if (index) {
-      let rwv = applicantData.households?.['0']?.financialSituation?.assets?.[key];
-      rwv.splice(index, 1);
+  const removeField = (key, r ) => {
+   
+    if (r!==undefined) {
+      let rwv = formik.values?.[key];
+      rwv.splice(r, 1);
+      
       formik.setFieldValue(`${key}`, rwv.length > 0 ? rwv : null);
       setApplicantData((prevState) => ({
         ...prevState,
@@ -122,8 +126,11 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   };
 
   const savingToLocalContaxt = (key, insideKey, index, value) => {
-    if (index >= 0) {
+    // debugger
+    if (index >= 0 && applicantData.households?.['0']?.financialSituation?.assets?.[key]) {
+   
       let curr = applicantData.households?.['0']?.financialSituation?.assets?.[key];
+
       curr[index] = { ...curr?.[index], [insideKey]: value };
 
       setApplicantData((prevState) => ({
@@ -147,9 +154,9 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           financialSituation: {
             ...household.financialSituation,
             assets: {
-              ...household.financialSituation.assets,
+              ...household?.financialSituation?.assets,
               [key]: {
-                ...household.financialSituation.assets[key],
+                ...household.financialSituation?.['assets'][key],
                 [insideKey]: value
               }
             }
@@ -161,7 +168,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
 
   React.useEffect(() => {
     AssetsCapitalCalculation(formik);
-  }, []);
+  }, [formik.values]);
 
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -177,6 +184,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   }, [submitForms]);
 
   const submit = () => {
+    debugger
     if (Object.keys(formik.errors).length === 0) {
       formik.submitForm();
     }
@@ -184,7 +192,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
 
   return (
     <form>
-      {console.log('FORMIK.VALUES', formik.values)}
+
       <Stack direction="row" justifyContent="end" alignItems="center" gap={5}>
         <Box display="flex" alignItems="center" gap={5}>
           <Typography as="span">
@@ -354,22 +362,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                               formik.handleChange(e);
                             }}
                             onBlur={(e) => {
-                              if (e.target.value < insurance?.repuchaseValue) {
+                              if (e.target.value <= insurance?.repuchaseValue) {
                                 AssetsCapitalCalculation(formik);
                               }
                               if (e.target.value > insurance?.repuchaseValue) {
-                                formik.setFieldError(
-                                  `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
-                                  undefined
-                                );
+                                
                                 formik.setFieldError(
                                   `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
                                   'Cannot enter more than Amount value'
-                                );
-                              } else {
-                                formik.setFieldError(
-                                  `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
-                                  ''
                                 );
                               }
                             }}
@@ -489,27 +489,20 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         onChange={formik.handleChange}
                         onBlur={(e) => {
                           if (
-                            e.target.value <
+                            e.target.value <=
                             formik.values?.totalBankAndSavingsBalance?.creditBalance
                           ) {
                             AssetsCapitalCalculation(formik);
                           }
+                          
                           if (
-                            e.target.value >
-                            formik.values?.totalBankAndSavingsBalance?.creditBalance
+                            Number(e.target.value) >
+                            Number(formik.values?.totalBankAndSavingsBalance?.creditBalance)
                           ) {
-                            formik.setFieldError(
-                              `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
-                              undefined
-                            );
+                            
                             formik.setFieldError(
                               `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
-                            );
-                          } else {
-                            formik.setFieldError(
-                              `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
-                              ''
                             );
                           }
                         }}
@@ -621,23 +614,15 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         value={formik.values?.totalPortfolioAssets?.usage?.maxAmountToBeDeposited}
                         onChange={formik.handleChange}
                         onBlur={(e) => {
-                          if (e.target.value < formik.values?.totalPortfolioAssets?.depositValue) {
+                          if (e.target.value <= formik.values?.totalPortfolioAssets?.depositValue) {
                             AssetsCapitalCalculation(formik);
                           }
 
                           if (e.target.value > formik.values?.totalPortfolioAssets?.depositValue) {
-                            formik.setFieldError(
-                              `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
-                              undefined
-                            );
+                            
                             formik.setFieldError(
                               `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
-                            );
-                          } else {
-                            formik.setFieldError(
-                              `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
-                              ''
                             );
                           }
                         }}
@@ -749,22 +734,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         value={formik.values?.totalOtherAssets?.usage?.maxAmountToBeDeposited}
                         onChange={formik.handleChange}
                         onBlur={(e) => {
-                          if (e.target.value < formik.values?.totalOtherAssets?.currentValue) {
+                          if (e.target.value <= formik.values?.totalOtherAssets?.currentValue) {
                             AssetsCapitalCalculation(formik);
                           }
                           if (e.target.value > formik.values?.totalOtherAssets?.currentValue) {
-                            formik.setFieldError(
-                              `totalOtherAssets.usage.maxAmountToBeDeposited`,
-                              undefined
-                            );
+                            
                             formik.setFieldError(
                               `totalOtherAssets.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
-                            );
-                          } else {
-                            formik.setFieldError(
-                              `totalOtherAssets.usage.maxAmountToBeDeposited`,
-                              ''
                             );
                           }
                         }}
@@ -874,22 +851,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         value={formik.values?.totalSavingsPlans?.usage?.maxAmountToBeDeposited}
                         onChange={formik.handleChange}
                         onBlur={(e) => {
-                          if (e.target.value < formik.values?.totalSavingsPlans?.currentValue) {
+                          if (e.target.value <= formik.values?.totalSavingsPlans?.currentValue) {
                             AssetsCapitalCalculation(formik);
                           }
                           if (e.target.value > formik.values?.totalSavingsPlans?.currentValue) {
-                            formik.setFieldError(
-                              `totalSavingsPlans.usage.maxAmountToBeDeposited`,
-                              undefined
-                            );
+                            
                             formik.setFieldError(
                               `totalSavingsPlans.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
-                            );
-                          } else {
-                            formik.setFieldError(
-                              `totalSavingsPlans.usage.maxAmountToBeDeposited`,
-                              ''
                             );
                           }
                         }}
@@ -905,7 +874,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   </Box>
                 )}
               <Box marginLeft="auto">
-                <IconButton onClick={() => removeField('totalSavingsPlans', undefined)}>
+                <IconButton onClick={() => removeField('totalSavingsPlans')}>
                   <Icon icon="carbon:trash-can" width={15} height={15} />
                 </IconButton>
               </Box>
@@ -917,16 +886,16 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           <>
             <Divider sx={{ borderColor: '#000', margin: '12px 0' }} />
 
-            {formik.values?.buildingSavingContracts?.map((building, index) => {
+            {formik.values?.buildingSavingContracts?.map((building, indx) => {
               return (
                 <Stack
-                  key={index}
+                  key={indx}
                   direction="row"
                   alignItems="start"
                   //   justifyContent="space-between"
                   gap={5}>
                   <Box flexBasis={'20%'}>
-                    {console.log('BUILDING', formik.errors)}
+                  
                     <Typography as="p" variant="label1" fontWeight={600}>
                       <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
                     </Typography>
@@ -940,14 +909,14 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         fullWidth
                         type="number"
                         className="w_100 c_input border_0"
-                        name={`buildingSavingContracts[${index}].savedAmount`}
+                        name={`buildingSavingContracts[${indx}].savedAmount`}
                         value={building?.savedAmount}
                         onChange={formik.handleChange}
                         onBlur={(e) =>
                           savingToLocalContaxt(
                             'buildingSavingContracts',
                             'savedAmount',
-                            index,
+                            indx,
                             e.target.value
                           )
                         }
@@ -966,12 +935,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         row
                         aria-labelledby="demo-row-radio-buttons-group-label"
                         defaultChecked={`${LiquidableAddSecUseEnum.KEINE_VERWENDUNG}`}
-                        name={`buildingSavingContracts[${index}].usage['@type']`}
+                        name={`buildingSavingContracts[${indx}].usage['@type']`}
                         value={building?.usage?.['@type']}
                         onChange={(e) => {
                           formik.handleChange(e);
                           formik.setFieldError(
-                            `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                            `buildingSavingContracts[${indx}].usage.maxAmountToBeDeposited`,
                             undefined
                           );
                         }}>
@@ -1003,38 +972,30 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                           <CsTextFieldSM
                             fullWidth
                             min={0}
-                            max={formik.values.buildingSavingContracts?.[index]?.savedAmount}
+                            max={formik.values.buildingSavingContracts?.[indx]?.savedAmount}
                             type="number"
                             className="w_100 c_input border_0"
-                            name={`buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`}
+                            name={`buildingSavingContracts[${indx}].usage.maxAmountToBeDeposited`}
                             value={building?.usage?.maxAmountToBeDeposited}
                             onChange={formik.handleChange}
                             onBlur={(e) => {
-                              if (e.target.value < building?.savedAmount) {
+                              if (e.target.value <= building?.savedAmount) {
                                 AssetsCapitalCalculation(formik);
                               }
                               if (e.target.value > building?.savedAmount) {
+                                
                                 formik.setFieldError(
-                                  `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
-                                  undefined
-                                );
-                                formik.setFieldError(
-                                  `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
+                                  `buildingSavingContracts[${indx}].usage.maxAmountToBeDeposited`,
                                   'Cannot enter more than Amount value'
                                 );
-                              } else {
-                                formik.setFieldError(
-                                  `buildingSavingContracts[${index}].usage.maxAmountToBeDeposited`,
-                                  ''
-                                );
-                              }
+                              } 
                             }}
                             error={Boolean(
-                              formik.errors.buildingSavingContracts?.[index]?.usage
+                              formik.errors.buildingSavingContracts?.[indx]?.usage
                                 ?.maxAmountToBeDeposited
                             )}
                             helperText={
-                              formik.errors.buildingSavingContracts?.[index]?.usage
+                              formik.errors.buildingSavingContracts?.[indx]?.usage
                                 ?.maxAmountToBeDeposited
                             }
                             InputProps={{
@@ -1045,7 +1006,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       </Box>
                     )}
                   <Box marginLeft="auto">
-                    <IconButton onClick={() => removeField('buildingSavingContracts', index)}>
+                    <IconButton onClick={() => {removeField('buildingSavingContracts', indx)}}>
                       <Icon icon="carbon:trash-can" width={15} height={15} />
                     </IconButton>
                   </Box>
