@@ -147,9 +147,7 @@ function EuropaceIntigrations() {
         <CardContent sx={{ marginTop: '.41rem', padding: 'unset' }}>
           <Image src={EuropaceLogo} width={320} alt="europace logo" />
           <Typography as="p" variant="body1" mt={4}>
-            Der Kunde ist sehr wichtig, dem Kunden wird der Kunde folgen. Es ist eine Kreuzigung am
-            Ende der Trauer. In den Grenzen des medizinischen Systems gilt die Weisheit von Lacinia,
-            Eu Accumsan Massa Tincidunt.
+          Schnell und einfach soll sie sein, digital, sicher und sofort. Mit deiner Finanzierungsberatung wollen Kundinnen und Kunden ihre Lebensträume verwirklichen – und gleichzeitig ruhig schlafen. Was sie sich wünschen: eine Finanzierung mit Leichtigkeit. Mit der Europace-Technologie navigierst du sie erfolgreich durch den Finanzierungsprozess.
           </Typography>
           <Stack direction="row" alignItems="center" gap={4} mt={4} mb={5}>
             <Button
@@ -256,7 +254,7 @@ function EuropaceIntigrations() {
             Account integration
           </Typography>
           <Typography id="modal-modal-description" as="p" variant="lable1" sx={{ mt: 3 }}>
-            Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+            Vergib dir einen Namen für deinen hinzuzufügenen Account
           </Typography>
           <form onSubmit={formik.handleSubmit}>
             <Box mt={5}>

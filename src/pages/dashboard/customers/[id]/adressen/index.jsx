@@ -164,7 +164,7 @@ function Adressen(props) {
       </Drawer>
     </CustomerLayout>
 
-    <Documnet/>
+    {/* <Documnet/> */}
     </>
   );
 }

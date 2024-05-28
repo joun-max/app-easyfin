@@ -167,6 +167,12 @@
     "TAX_ID": "Tax ID",
     "IN_GERMANY_SINCE": "In Germany Since",
     "RESIDENCE_PERMIT": "Residence permit",
+    "RESIDENCE_PERMIT_OBJ": {
+      "VISA":"Visa",
+      "RESIDENCE_PERMIT":"Residence permit",
+      "SETTELMENT_PERMIT":"Settlement permit",
+      "PERMANENT_PERMIT":"  Permanent residence permit (EU)"
+    },
     "LIMITED_UNTILL": "Limited until",
     "WORK_PERMIT": "Work permit",
     "TYPE_OF_EMPLOYMENT": "Type of employment",

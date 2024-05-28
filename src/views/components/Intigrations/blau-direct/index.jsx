@@ -249,7 +249,7 @@ function BlauDirectIntigrations() {
             Account integration
           </Typography>
           <Typography id="modal-modal-description" as="p" variant="lable1" sx={{ mt: 3 }}>
-            Duis mollis, est non commodo luctus, nisi erat porttitor ligula.
+          Vergib dir einen Namen für deinen hinzuzufügenen Account
           </Typography>
           <form onSubmit={formik.handleSubmit}>
             <Box mt={5}>

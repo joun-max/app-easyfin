@@ -611,12 +611,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         formik.values.personData?.notEUCitizen?.residencePermit?.['@type'] || ''
                       }
                       onChange={formik.handleChange}>
-                      <MenuItem value="">Select</MenuItem>
-                      <MenuItem value="VISUM">Visa</MenuItem>
-                      <MenuItem value="AUFENTHALTSERLAUBNIS">Residence permit</MenuItem>
-                      <MenuItem value="NIEDERLASSUNGSERLAUBNIS">Settlement permit</MenuItem>
+                      <MenuItem value=""><Translations text="COMMON.SELECT"/></MenuItem>
+                      <MenuItem value="VISUM"><Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.VISA" /></MenuItem>
+                      <MenuItem value="AUFENTHALTSERLAUBNIS"><Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.RESIDENCE_PERMIT" /></MenuItem>
+                      <MenuItem value="NIEDERLASSUNGSERLAUBNIS"><Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.SETTELMENT_PERMIT" /></MenuItem>
                       <MenuItem value="DAUERAUFENTHALT_EU">
-                        Permanent residence permit (EU)
+                      <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.PERMANENT_PERMIT" />
                       </MenuItem>
                     </CsSelectSM>
                   </FormControl>
