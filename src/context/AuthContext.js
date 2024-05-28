@@ -13,6 +13,7 @@ import authConfig from 'src/configs/auth';
 import { validateToken } from '@/services/api/private';
 import LocalServices from '@/services/LocalServices';
 import configs from '@/configs/config';
+import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums ';
 
 // ** Defaults
 const defaultProvider = {
@@ -326,11 +327,11 @@ const AuthProvider = ({ children }) => {
 
   const AssetsCapitalCalculation = (formik, val = undefined) => {
     // debugger
-    const buildingSavingContracts = formik.values?.buildingSavingContracts.reduce(
+    const buildingSavingContracts = formik.values?.buildingSavingContracts && formik.values?.buildingSavingContracts.reduce(
       (accumulator, currentValue) => accumulator + (currentValue.usage?.maxAmountToBeDeposited ? currentValue.usage?.maxAmountToBeDeposited : 0),
       0,
     );
-    const lifeOrPensionInsurance = formik.values?.lifeOrPensionInsurance.reduce(
+    const lifeOrPensionInsurance = formik.values?.lifeOrPensionInsurance && formik.values?.lifeOrPensionInsurance.reduce(
       (accumulator, currentValue) => accumulator + (currentValue?.usage?.maxAmountToBeDeposited ? currentValue?.usage?.maxAmountToBeDeposited : 0),
       0,
     );
@@ -343,10 +344,10 @@ const AuthProvider = ({ children }) => {
 
     const totalSavingsPlans = formik.values.totalSavingsPlans?.usage?.maxAmountToBeDeposited ?? 0
 
-    let total = buildingSavingContracts+lifeOrPensionInsurance+totalBankAndSavingsBalance+totalOtherAssets+totalPortfolioAssets+totalSavingsPlans
+    let total = buildingSavingContracts + lifeOrPensionInsurance + totalBankAndSavingsBalance + totalOtherAssets + totalPortfolioAssets + totalSavingsPlans
     setCaculationResults((prevState) => ({
       ...prevState,
-      assetUsed:total
+      assetUsed: total
     }));
 
   }
@@ -359,7 +360,34 @@ const AuthProvider = ({ children }) => {
     );
     setCaculationResults((prevState) => ({
       ...prevState,
-      externalLoanTotal:total
+      externalLoanTotal: total
+    }));
+  }
+
+
+  const propertyUseCalculation = (formik) => {
+    // debugger
+    let total1=0;
+    let total2=0;
+
+    if(formik.values.ExistingImmobilien.length >0){
+      formik.values.ExistingImmobilien.map(property=>{
+        if(
+          property.use===ExistingImmobilienUseEnum.VERKAUFEN
+        ){
+          total1 = total1 + (property?.maxAmountToBePaidOnSale ? property?.maxAmountToBePaidOnSale : property.marketValue)
+        }else if(
+          property.use===ExistingImmobilienUseEnum.ALS_ZUSATZSICHERHEIT
+        ){
+          total2 = total2 + property.marketValue
+        }
+      })
+    }
+
+    setCaculationResults((prevState) => ({
+      ...prevState,
+      propertySell: total1,
+      additional: total2
     }));
   }
 
@@ -500,7 +528,8 @@ const AuthProvider = ({ children }) => {
     financialNeedsCalculation,
     getPrice,
     AssetsCapitalCalculation,
-    unSecuredLoanCalculation
+    unSecuredLoanCalculation,
+    propertyUseCalculation
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;

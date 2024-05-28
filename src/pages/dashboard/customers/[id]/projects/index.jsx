@@ -106,7 +106,7 @@ function Projects(props) {
           <AddNewProject/>
         </Drawer>
       </CustomerLayout>
-      <Documnet />
+      {/* <Documnet /> */}
     </>
   );
 }

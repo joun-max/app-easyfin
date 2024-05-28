@@ -150,6 +150,12 @@
     "TAX_ID": "Steuer-ID",
     "IN_GERMANY_SINCE": "In Deutschland seit",
     "RESIDENCE_PERMIT": "Aufenthaltsgenehmigung",
+    "RESIDENCE_PERMIT_OBJ": {
+      "VISA":"Visum",
+      "RESIDENCE_PERMIT":"Aufenthaltserlaubnis",
+      "SETTELMENT_PERMIT":"Niederlassungserlaubnis",
+      "PERMANENT_PERMIT":"Erlaubnis zum Daueraufenthalt-EU"
+    },
     "LIMITED_UNTILL": "Beschränkt bis",
     "WORK_PERMIT": "Arbeitserlaubnis",
     "WORK_PERMIT_LIMITED_UNTILL": "Arbeitserlaubnis Befristet bis",
@@ -490,6 +496,7 @@
     },
     "FINANCING_REQUEST": "Finanzierungswunsch",
     "OVERFINANCING": "Überfinanzierung",
+    "LOAN_STILL_NEEDED":"Noch benötigte Darlehen",
     "FINANCE_REQUEST": {
       "LOAN_AMOUNT": "Darlehensbetrag",
       "FIXED_INTEREST_RATE": "Zinsbindung",

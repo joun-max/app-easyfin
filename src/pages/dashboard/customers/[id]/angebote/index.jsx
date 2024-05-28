@@ -77,7 +77,7 @@ function index(props) {
               </Table>
             </TableContainer>
           </CustomerLayout>
-          <Documnet />
+          {/* <Documnet /> */}
         </>
       )}
 

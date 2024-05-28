@@ -345,7 +345,7 @@ function Overview(props) {
         </Box>
       </CustomerLayout>
 
-      <Documnet />
+      {/* <Documnet /> */}
     </>
   );
 }

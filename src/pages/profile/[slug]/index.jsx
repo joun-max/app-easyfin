@@ -1,0 +1,154 @@
+import React, { useState, useEffect } from 'react';
+import {
+  Backdrop,
+  Box,
+  Stack,
+  Card,
+  CardContent,
+  CardHeader,
+  CircularProgress,
+  Container,
+  Drawer,
+  Grid,
+  Tooltip,
+  Typography,
+  Button,
+  Divider,
+  Tabs,
+  Tab
+} from '@mui/material';
+import { Icon } from '@iconify/react';
+
+import moment from 'moment';
+import toast from 'react-hot-toast';
+import BasicForm from '@/views/components/forms/profile/BasicForm';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import Translations from '@/layouts/components/Translations';
+import PersonalData from '@/views/pages/profile/PersonalData';
+import AccordianComp from '@/views/components/AccordianComp';
+import Logo from '@/views/pages/profile/Logo';
+
+function Profile({slug}) {
+  const [loading, setLoading] = useState(false);
+  const [value, setValue] = React.useState(0);
+  const tabs = ['personendaten', 'vorlagen','provision','rechte','handel','informationen'];
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+
+  useEffect(()=>{
+    mapTab()
+  },[slug])
+
+  const mapTab = () => {
+    
+    let callBackFun = (element) => element === slug;
+    let index = tabs.findIndex(callBackFun);
+    setValue(index);
+    setLoading(false);
+  };
+
+  return (
+    <Container>
+      <>
+        <Box position="relative">
+          <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
+            <CardHeader title={`Profile`} />
+          </Card>
+
+          <Card>
+            <Box sx={{ width: '100%' }}>
+              <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                <Tabs
+                  value={value}
+                  onChange={handleChange}
+                  indicatorColor="primary"
+                  textColor="inherit"
+                  variant="fullWidth"
+                  aria-label="full width tabs example">
+                  <Tab sx={{height:"60px"}} label="Personendaten" {...a11yProps(0)} />
+                  <Tab sx={{height:"60px"}} label="Vorlagen" {...a11yProps(1)} />
+                  <Tab sx={{height:"60px"}} label="Provision" {...a11yProps(2)} />
+                  <Tab sx={{height:"60px"}} label="Rechte" {...a11yProps(3)} />
+                  <Tab sx={{height:"60px"}} label="Handel" {...a11yProps(4)} />
+                  <Tab sx={{height:"60px"}} label="Informationen" {...a11yProps(5)} />
+                </Tabs>
+              </Box>
+              <CustomTabPanel value={value} index={0}>
+                <PersonalData />
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={1}>
+                <AccordianComp id="panel2" header="Logo und Farbgebung">
+                 <Logo/>
+                </AccordianComp>
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={2}>
+                
+                <AccordianComp id="panel3" header="Provision">
+                 <Typography variant='h4'>Coming soon</Typography>
+                </AccordianComp>
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={3}>
+                
+                     
+                <AccordianComp id="panel4" header="Rechte">
+                 <Typography variant='h4'>Coming soon</Typography>
+                </AccordianComp>
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={4}>
+                
+                <AccordianComp id="panel4" header="Handel">
+                 <Typography variant='h4'>Coming soon</Typography>
+                </AccordianComp>
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={5}>
+              <AccordianComp id="panel4" header="Informationen">
+                 <Typography variant='h4'>Coming soon</Typography>
+                </AccordianComp>
+              </CustomTabPanel>
+            </Box>
+          </Card>
+        </Box>
+      </>
+
+      <Backdrop open={loading} sx={{ zIndex: '99999999' }}>
+        <CircularProgress />
+      </Backdrop>
+    </Container>
+  );
+}
+
+export default Profile;
+
+function CustomTabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}>
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`
+  };
+}
+
+
+export async function getServerSideProps(context) {
+  return { props: { id: context.query.slug } };
+}
