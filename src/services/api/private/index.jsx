@@ -155,7 +155,7 @@ export const deleteInvitesApi = (id) => {
   };
 
   return axios
-    .post(`${configs.api}/partners/invite/${id}/delete`, options)
+    .post(`${configs.api}/partners/invite/${id}/delete`, {},options)
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
