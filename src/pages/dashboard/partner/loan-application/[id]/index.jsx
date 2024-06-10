@@ -342,7 +342,7 @@ function LoanApplication({ id }) {
                           style={!accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }}
                         />
                         <Typography as="h4" color="inherit">
-                          Household
+                          <Translations text="HOUSEHOLD.HOUSEHOLD"/>
                         </Typography>
                       </Stack>
                     </Box>

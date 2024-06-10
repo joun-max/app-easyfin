@@ -135,6 +135,7 @@
     }
   },
   "HOUSEHOLD": {
+    "HOUSEHOLD":"haushalte",
     "GENDER": {
       "HERR": "Mr.",
       "FRAU": "Women"
