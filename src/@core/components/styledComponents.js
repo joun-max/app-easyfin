@@ -8,10 +8,11 @@ import {
   Stack,
   Autocomplete,
   Button,
-  FormControlLabel
+  FormControlLabel,
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
+import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 
 export const CsFormLabel = styled(FormLabel)(({ theme }) => ({
   color: '#222',
@@ -300,4 +301,16 @@ export const DashedButton = styled(Button)(({ theme }) => ({
     background: hexToRGBA(theme.palette.primary.main, 0.1),
     color: theme.palette.common.black
   }
+}));
+
+export const CustomeToolTip = styled(({ className, ...props }) => (
+  <Tooltip {...props} classes={{ popper: className }} />
+))(({ theme }) => ({
+  [`& .${tooltipClasses.tooltip}`]: {
+    backgroundColor: '#eeeeeeff',
+    color: 'rgba(0, 0, 0, 0.87)',
+    boxShadow: theme.shadows[1],
+    fontSize: 11,
+    padding:"8px"
+  },
 }));
