@@ -55,16 +55,44 @@ function Vorhaban({ submitForms, setSubmitForms }) {
 
   useEffect(() => {
     if (applicantData?.financeObject?.immobilie?.address?.plz) {
-      
       let plz = applicantData?.financeObject?.immobilie?.address?.plz;
       let state = zipCode.find((zip) => zip.Plz == plz);
       if (state) {
         let rate = cities.find((city) => city.id === state.id);
+
         if (
           applicantData?.financeRequirement?.finPurpose?.['@type'] === 'NEUBAU' ||
           applicantData?.financeRequirement?.finPurpose?.['@type'] === 'KAUF' ||
           applicantData?.financeRequirement?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER'
         ) {
+          if (!applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) {
+            setApplicantData((prevData) => ({
+              ...prevData,
+              financeRequirement: {
+                ...prevData?.financeRequirement,
+                finPurpose: {
+                  ...prevData?.financeRequirement?.finPurpose,
+                  incidentalCosts: {
+                    ...prevData?.financeRequirement?.finPurpose?.incidentalCosts,
+                    realEstateTransferTax: {
+                      ...prevData?.financeRequirement?.finPurpose?.incidentalCosts
+                        ?.realEstateTransferTax,
+                      worth: Number(rate.rate),
+                      unit: 'PROZENT'
+                    },
+                    notaryFee: {
+                      ...prevData?.financeRequirement?.finPurpose?.incidentalCosts?.notaryFee,
+                      worth: 2,
+                      unit: 'PROZENT'
+                    }
+                  }
+                }
+              }
+            }));
+          }
+        }
+      } else {
+        if (!applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) {
           setApplicantData((prevData) => ({
             ...prevData,
             financeRequirement: {
@@ -74,8 +102,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
                 incidentalCosts: {
                   ...prevData?.financeRequirement?.finPurpose?.incidentalCosts,
                   realEstateTransferTax: {
-                    ...prevData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax,
-                    worth: Number(rate.rate),
+                    ...prevData?.financeRequirement?.finPurpose?.incidentalCosts
+                      ?.realEstateTransferTax,
+                    worth: 6,
                     unit: 'PROZENT'
                   },
                   notaryFee: {
@@ -87,33 +116,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               }
             }
           }));
-        } 
-      } else {
-        setApplicantData((prevData) => ({
-          ...prevData,
-          financeRequirement: {
-            ...prevData?.financeRequirement,
-            finPurpose: {
-              ...prevData?.financeRequirement?.finPurpose,
-              incidentalCosts: {
-                ...prevData?.financeRequirement?.finPurpose?.incidentalCosts,
-                realEstateTransferTax: {
-                  ...prevData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax,
-                  worth: 6,
-                  unit: 'PROZENT'
-                },
-                notaryFee: {
-                  ...prevData?.financeRequirement?.finPurpose?.incidentalCosts?.notaryFee,
-                  worth: 2,
-                  unit: 'PROZENT'
-                }
-              }
-            }
-          }
-        }));
+        }
       }
     }
-  }, []);
+  }, [applicantData]);
 
   const initialState = {
     finPurpose: {
