@@ -91,13 +91,13 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 setChildValue(e, i, 'ismaintenance');
               }}>
               <FormControlLabel
-                checked={!item.maintenance ? true : false}
+                checked={item.maintenance==='false' ? true : false}
                 value={false}
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
-                checked={item.maintenance ? true : false}
+                checked={item.maintenance==='true' ? true : false}
                 value={true}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
@@ -142,14 +142,14 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               <FormControlLabel
                 value={applicantData.households?.['0'].applicants?.firstApplicant?.refId}
                 control={<Radio />}
-                label="Applicant 1"
+                label={<Translations text="APPLICANT1"/> }
               />
              
               {applicantData.households?.['0'].applicants?.secondApplicant?.refId && (
                 <FormControlLabel
                   value={applicantData.households?.['0'].applicants?.secondApplicant?.refId}
                   control={<Radio />}
-                  label="Applicant 2"
+                  label={<Translations text="APPLICANT2"/> }
                 />
               )}
             </RadioGroup>

@@ -199,6 +199,13 @@ function FinanceRequestPopup({ formik, close }) {
             type="date"
             sx={{ width: '150px' }}
             name="annuityDetails.repaymentRequest.repaymentStart"
+            value={formik.values?.annuityDetails?.repaymentRequest?.repaymentStart}
+            onChange={(e) => {
+              formik.setFieldValue(
+                'annuityDetails.repaymentRequest.repaymentStart',
+                e.target.value
+              );
+            }}
           />
         </Grid>
       </Grid>

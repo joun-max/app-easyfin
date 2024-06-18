@@ -9,6 +9,8 @@
   "Add partner": "Add partner",
   "ADD_NEW": "Add new",
   "APPLICANT": "Applicant",
+  "APPLICANT1": "Applicant 1",
+  "APPLICANT2": "Applicant 2" ,
   "REAL_ESTATE_TAB": "Real estate",
   "PLAN": "Plan",
   "PROPERTY_OBJECT_DATA": "Property object data",
@@ -135,6 +137,7 @@
     }
   },
   "HOUSEHOLD": {
+    "HOUSEHOLD":"haushalte",
     "GENDER": {
       "HERR": "Mr.",
       "FRAU": "Women"

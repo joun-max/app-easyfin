@@ -240,7 +240,7 @@ function ForwardLoan({ close, editKey = undefined }) {
               </Typography>
               <CsTextField
                 fullWidth
-                type="number"
+                type="date"
                 name="annuityDetails.payoutDate"
                 value={formik.values?.annuityDetails?.payoutDate}
                 onChange={formik.handleChange}

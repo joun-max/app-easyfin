@@ -130,7 +130,7 @@ const AllPartners = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/dashboard/partner/${row.id}/show`}>
+            <Link href={`/dashboard/partner/${row.id}/active/show`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>

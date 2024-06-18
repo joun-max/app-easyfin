@@ -125,17 +125,13 @@ const List = () => {
     deleteInvitesApi(id)
       .then((res) => {
         if (res && res.success) {
-          Swal.fire({
-            title: 'Success',
-            icon: 'success'
-          });
+          toast.success('Invite deleted successfully');
+          setReload(prev => !prev);
         }
       })
       .catch(() => {
-        Swal.fire({
-          title: 'Error',
-          icon: 'error'
-        });
+        toast.error('Invite deleted failed');
+
       });
   };
 
@@ -172,11 +168,9 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            {!row.accepted && (
-              <IconButton onClick={() => removeInvites(row)}>
-                <Icon icon="tabler:trash" color="#F00" />
-              </IconButton>
-            )}
+            <IconButton onClick={() => removeInvites(row)}>
+              <Icon icon="tabler:trash" color="#F00" />
+            </IconButton>
           </Stack>
         );
       }
