@@ -529,7 +529,11 @@
       "PROGRAM_298": "KfW Wohngebäude - Kapitalanleger / Vermietung (298)",
       "PROGRAM_300": "KfW Wohneigentum für Familien (300)",
       "PROGRAM_159": " KfW Altersgerecht Umbauen (159)",
-      "MODERNIZE_YOUR_LIVING": "Wohnraum Modernisieren"
+      "MODERNIZE_YOUR_LIVING": "Wohnraum Modernisieren",
+      "DURATION":"Laufzeit",
+      "REPAYMENT_FREE_STARTUP":"Tilgungsfreie Anlaufjahre",
+      "FIXED_INTEREST_RATE":"Zinsbindung",
+      "FINAL_DUE":"Endfällig"
     }
   },
   "PREFERENCE": {

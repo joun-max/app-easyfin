@@ -96,7 +96,7 @@ function FinanceRequest() {
   };
 
   const handleModulesEdit = (modul, i) => {
-    console.log(modul);
+    
     setEditKey(i);
     if (modul?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
       handleSideBar(components[0], 'edit');

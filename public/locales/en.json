@@ -527,7 +527,11 @@
       "PROGRAM_298": "KfW residential buildings - investors / rentals (298)",
       "PROGRAM_300": "KfW home ownership for families (300)",
       "PROGRAM_159": "KfW age-appropriate conversion (159)",
-      "MODERNIZE_YOUR_LIVING": "Modernize your living space"
+      "MODERNIZE_YOUR_LIVING": "Modernize your living space",
+      "DURATION":"Duration",
+      "REPAYMENT_FREE_STARTUP":"Repayment-free start-up year",
+      "FIXED_INTEREST_RATE":"Fixed interest rates",
+      "FINAL_DUE":" Final due"
     }
   },
   "PREFERENCE": {

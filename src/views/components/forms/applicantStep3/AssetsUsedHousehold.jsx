@@ -47,8 +47,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        debugger
-        console.log("FORMIK>VALUES",values)
+      
         setApplicantData((prevState) => ({
           ...prevState,
           households: prevState.households.map((household) => ({
@@ -184,7 +183,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   }, [submitForms]);
 
   const submit = () => {
-    debugger
     if (Object.keys(formik.errors).length === 0) {
       formik.submitForm();
     }

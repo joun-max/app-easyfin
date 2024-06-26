@@ -24,6 +24,7 @@ import ErrorBoundary from '@/services/ErrorBoundary';
 import PropertyUsedHousehold from '@/views/components/forms/applicantStep3/PropertyUsedHousehold';
 import { cities } from '@/data/cities';
 import { zipCode } from '@/data/germanstate';
+import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFinance';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const {
