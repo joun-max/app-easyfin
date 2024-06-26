@@ -438,6 +438,7 @@ const AuthProvider = ({ children }) => {
           return '';
         }
       } else if (name === 'brokerageFee_EURO') {
+        // debugger
         if (formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth) {
           let rate;
           if (formik.values?.finPurpose?.['@type'] === 'KAUF' || formik.values?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER') {

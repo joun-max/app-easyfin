@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function KfwFinanceRequestPopup({ formik, close }) {
+function KfwFinanceRequestPopup({ formik, close, duration, rate }) {
   return (
     <Box
       sx={{
@@ -43,7 +43,8 @@ function KfwFinanceRequestPopup({ formik, close }) {
       <Grid container spacing={4}>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-            Duration
+          <Translations text="PLAN_OBJECT_DATA.KFW.DURATION" />
+
           </Typography>
           <RadioGroup
             name="duration"
@@ -53,26 +54,70 @@ function KfwFinanceRequestPopup({ formik, close }) {
               }
             }}>
             <Stack>
-              <Box>
-                <Typography as="label" variant="label1">
-                  <Radio
-                    disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
-                    value="30"
-                    sx={{ padding: '2px' }}
-                  />
-                  30 years
-                </Typography>
-              </Box>
-              <Box>
-                <Typography as="label" variant="label1">
-                  <Radio
-                    disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
-                    value="35"
-                    sx={{ padding: '2px' }}
-                  />
-                  35 years
-                </Typography>
-              </Box>
+              {duration.includes(10) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="10"
+                      sx={{ padding: '2px' }}
+                    />
+                    10 years
+                  </Typography>
+                </Box>
+              )}
+              {duration.includes(20) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="20"
+                      sx={{ padding: '2px' }}
+                    />
+                    20 years
+                  </Typography>
+                </Box>
+              )}
+
+              {duration.includes(25) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="25"
+                      sx={{ padding: '2px' }}
+                    />
+                    25 years
+                  </Typography>
+                </Box>
+              )}
+
+              {duration.includes(30) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="30"
+                      sx={{ padding: '2px' }}
+                    />
+                    30 years
+                  </Typography>
+                </Box>
+              )}
+
+              {duration.includes(35) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="35"
+                      sx={{ padding: '2px' }}
+                    />
+                    35 years
+                  </Typography>
+                </Box>
+              )}
+
               <Box>
                 <Stack direction="row" gap={2}>
                   <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
@@ -89,7 +134,7 @@ function KfwFinanceRequestPopup({ formik, close }) {
                   </Box>
                   <Box>
                     <CsTextFieldSM
-                       disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
                       sx={{ width: '110px' }}
                       name="programs.termInyears"
                       onChange={(e) => formik.setFieldValue('program.termInyears', e.target.value)}
@@ -105,7 +150,7 @@ function KfwFinanceRequestPopup({ formik, close }) {
         </Grid>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-            Repayment-free start-up year
+          <Translations text="PLAN_OBJECT_DATA.KFW.REPAYMENT_FREE_STARTUP" />
           </Typography>
           <RadioGroup
             name="repayment-year"
@@ -169,39 +214,55 @@ function KfwFinanceRequestPopup({ formik, close }) {
         </Grid>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-            Fixed interest rates
+           <Translations text="PLAN_OBJECT_DATA.KFW.FIXED_INTEREST_RATE" />
           </Typography>
           <RadioGroup
             name="fixed-interest-rate"
             value={formik.values?.program?.fixedInterestInyears}
             onChange={(e) => formik.setFieldValue('program.fixedInterestInyears', e.target.value)}>
             <Stack>
-              <Box>
-                <Typography as="label" variant="label1">
-                  <Radio
-                    disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
-                    value="5"
-                    sx={{ padding: '2px' }}
-                  />
-                  5 years
-                </Typography>
-              </Box>
-              <Box>
-                <Typography as="label" variant="label1">
-                  <Radio
-                    disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
-                    value="10"
-                    sx={{ padding: '2px' }}
-                  />
-                  10 years
-                </Typography>
-              </Box>
+              {rate.includes(5) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="5"
+                      sx={{ padding: '2px' }}
+                    />
+                    5 years
+                  </Typography>
+                </Box>
+              )}
+              {rate.includes(10) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="10"
+                      sx={{ padding: '2px' }}
+                    />
+                    10 years
+                  </Typography>
+                </Box>
+              )}
+              {rate.includes(20) && (
+                <Box>
+                  <Typography as="label" variant="label1">
+                    <Radio
+                      disabled={formik.values?.kfwFinally === 'ENDFAELLIG_EIGENES_ANGEBOT'}
+                      value="20"
+                      sx={{ padding: '2px' }}
+                    />
+                    20 years
+                  </Typography>
+                </Box>
+              )}
             </Stack>
           </RadioGroup>
         </Grid>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-            Final due
+          <Translations text="PLAN_OBJECT_DATA.KFW.FINAL_DUE" />
           </Typography>
           <RadioGroup
             name="finalDue"

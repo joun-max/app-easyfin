@@ -41,35 +41,40 @@ function Details({ id }) {
   const [activeSection, setActiveSection] = useState('');
   const [activeKey, setActiveKey] = useState(null);
   const [comment, setComment] = useState('');
+  const [error, setError] = useState(false);
+  const [isApproveDisabled, setIsApproveDisabled] = useState(false);
+  const [isRevisedDisabled, setIsRevisedDisabled] = useState(false);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
   const [statusState, setStatusState] = useState({
     basicInfo: {
       isVerified: undefined,
-      comment:'',
+      comment: '',
       items: []
     },
     maklerInfo: {
       isVerified: undefined,
-      comment:'',
+      comment: '',
       items: []
     },
     taxInfo: {
       isVerified: undefined,
-      comment:'',
+      comment: '',
       items: []
     },
     document: {
       isVerified: undefined,
-      comment:'',
+      comment: '',
       items: []
     },
     provision: {
       isVerified: undefined,
-      comment:'',
+      comment: '',
       items: []
     },
     organization: {
       isVerified: undefined,
-      comment:'',
+      comment: '',
       items: []
     }
   });
@@ -83,14 +88,63 @@ function Details({ id }) {
     setSideDrawer(true);
   };
 
-  const verifyToggler = (key, val) => {
-    setStatusState((prev) => ({
-      ...prev,
-      [key]: {
-        ...prev[key],
-        isVerified: val
+  useEffect(()=>{
+    approveButtonDisableHandler()
+  },[statusState])
+
+  const approveButtonDisableHandler = () => {
+
+    let s;
+
+    for (const property in statusState) {
+      
+      if (statusState[property].hasOwnProperty('isVerified')) {
+        const element = statusState[property]['isVerified'];
+        if (element === false) {
+          s = true;
+          break;
+        } else {
+          s = false;
+        }
       }
-    }));
+    }
+
+    if (s) setIsApproveDisabled(true);
+    if (!s) setIsApproveDisabled(false);
+  };
+
+  // Parent section verification and comment adding function
+  const verifyToggler = (key, val) => {
+    if (val === true) {
+      Swal.fire({
+        title: 'Are you sure, you want to verify this section',
+        text: 'All comment will be removed after verifing it',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          setStatusState((prev) => ({
+            ...prev,
+            [key]: {
+              ...prev[key],
+              isVerified: val,
+              items: []
+            }
+          }));
+        }
+      });
+    } else {
+      setStatusState((prev) => ({
+        ...prev,
+        [key]: {
+          ...prev[key],
+          isVerified: val
+        }
+      }));
+    }
   };
 
   useEffect(() => {
@@ -98,16 +152,13 @@ function Details({ id }) {
   }, [id]);
 
   const getDetails = () => {
-    toast.error('Email is not registered with us.', {
-      position: toast.POSITION.BOTTOM_RIGHT
-    });
-
     setLoading(true);
     showPartnerApi(id)
       .then((res) => {
         setLoading(false);
         if (res && res.success) {
           setData({ ...res.data.partner });
+          setStatusState({ ...res.data.partner.review });
         } else {
           toast.error('Data fetch failed', {
             position: toast.POSITION.BOTTOM_LEFT
@@ -122,6 +173,7 @@ function Details({ id }) {
       });
   };
 
+  // Status update to database for partners api call function
   const PartnerStatusChange = (status) => {
     setLoading(true);
     if (status === 'DECLINE') {
@@ -164,7 +216,7 @@ function Details({ id }) {
           setLoading(false);
         }
       });
-    } else {
+    } else if (status === 'APPROVE') {
       Swal.fire({
         title: 'Are you sure, you want to approve this partner request?',
         icon: 'info',
@@ -204,23 +256,66 @@ function Details({ id }) {
           setLoading(false);
         }
       });
+    } else if (status === 'REVISION') {
+      Swal.fire({
+        title: 'Are you sure, you want to sent this partner to revise its details?',
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          PartnerStatusApi(id, { status: 'REVISION', review: statusState })
+            .then((res) => {
+              if (res && res.success) {
+                setLoading(false);
+                Swal.fire({
+                  title: 'Partner sent for revision',
+                  text: 'Operation is successfully done',
+                  icon: 'success'
+                });
+              } else {
+                setLoading(false);
+                Swal.fire({
+                  title: 'Error',
+                  text: 'Somthing went wrong',
+                  icon: 'error'
+                });
+              }
+            })
+            .catch((err) => {
+              setLoading(false);
+              Swal.fire({
+                title: 'Error',
+                text: 'Somthing went wrong',
+                icon: 'error'
+              });
+            });
+        } else {
+          setLoading(false);
+        }
+      });
     }
   };
-
-  const [anchorEl, setAnchorEl] = React.useState(null);
 
   const handleCommentAdd = (event, section, item) => {
     setAnchorEl(event.currentTarget);
     setActiveKey([section, item]);
   };
 
+  // Comment box close handler function
   const handleClose = () => {
     setAnchorEl(null);
+    setActiveKey(null);
+    setComment('');
+    setError(false);
   };
 
   const open = Boolean(anchorEl);
   const ided = open ? 'simple-popover' : undefined;
 
+  // single item comment adding to state funtion
   const saveComments = () => {
     // debugger
     if (comment) {
@@ -241,7 +336,32 @@ function Details({ id }) {
         [activeKey[0]]: { ...prevData[activeKey[0]], items: items }
       }));
       handleClose();
+    } else {
+      let items = statusState[activeKey[0]].items;
+      let isKey = items.find((k) => k['key'] === activeKey[1]);
+      if (items.length > 0 && isKey) {
+        let s = items.find((k) => k['key'] === activeKey[1]);
+        if (s['comment']) {
+          handleClose();
+        } else {
+          setError(true);
+        }
+      }
     }
+  };
+
+  // Parent section comment adding to state function
+  const saveParentComment = (section, comment) => {
+    setStatusState((prevState) => ({
+      ...prevState,
+      [section]: {
+        ...prevState[section],
+        comment,
+        isVerified: false
+      }
+    }));
+    setActiveSection('');
+    handleSideBarClose();
   };
 
   const saveStatus = (section, key, value) => {
@@ -264,29 +384,15 @@ function Details({ id }) {
     }));
   };
 
+  // input comment value handler
   const commentHandlerChange = (e) => {
     let val = e.target.value;
-    let items = statusState[activeKey[0]].items;
-    let isKey = items.find((k) => k['key'] === activeKey[1]);
-    if (items.length > 0 && isKey) {
-      let s = items.find((k) => k['key'] === activeKey[1]);
-      s['comment'] = val;
-    } else {
-      items.push({
-        key: activeKey[1],
-        comment: val,
-        isVerified: false
-      });
-    }
-    setStatusState((prevData) => ({
-      ...prevData,
-      [activeKey[0]]: { ...prevData[activeKey[0]], items: items }
-    }));
+    setComment(val);
   };
 
   return (
     <>
-      {console.log(statusState)}
+      {console.log(statusState,isApproveDisabled)}
       {!loading && Object.keys(data).length > 0 && (
         <Box position="relative">
           <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
@@ -375,40 +481,12 @@ function Details({ id }) {
                       />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'lastName', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'lastName' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'lastName', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'lastName' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="lastName"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'110px'}>
                         <Translations text="COMMON.LAST_NAME" />
                       </Typography>
@@ -418,20 +496,12 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data.lastName}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'lastName' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'lastName');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="lastName"
+                      />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Box sx={{ display: 'flex', flexDirection: 'row', flexBasis: '75px' }}></Box>
@@ -451,40 +521,12 @@ function Details({ id }) {
                       </Box> */}
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'phone', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'phone' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'phone', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'phone' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="phone"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'110px'}>
                         <Translations text="COMMON.PHONE" />
                       </Typography>
@@ -494,56 +536,20 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data.phoneNumber}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'phone' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'phone');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="phone"
+                      />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'fax', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'fax' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'fax', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'fax' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="fax"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'110px'}>
                         Fax
                       </Typography>
@@ -553,56 +559,20 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data.fax}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'fax' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'fax');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="fax"
+                      />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'dob', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'dob' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'dob', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'dob' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="dob"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'110px'}>
                         <Translations text="COMMON.DOB" />
                       </Typography>
@@ -614,20 +584,12 @@ function Details({ id }) {
                           {moment(data.dob).format('DD/MM/YYYY')}
                         </Tooltip>
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'dob' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'dob');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="dob"
+                      />
                     </Stack>
                   </Stack>
                 </Grid>
@@ -638,40 +600,12 @@ function Details({ id }) {
                   <Divider sx={{ borderColor: '#000' }} />
                   <Stack gap={3} mt={2}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'houseNo', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'houseNo' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'houseNo', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'houseNo' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="houseNo"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'150px'}>
                         <Translations text="COMMON.ADDRESS.HOUSE_NO" />
                       </Typography>
@@ -681,56 +615,20 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data?.address?.building}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'houseNo' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'houseNo');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="houseNo"
+                      />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'street', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'street' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'street', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'street' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="street"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'150px'}>
                         <Translations text="COMMON.ADDRESS.STREET" />
                       </Typography>
@@ -740,56 +638,20 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data?.address?.street}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'street' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'street');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="street"
+                      />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'city', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'city' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'city', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'city' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="city"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'150px'}>
                         <Translations text="COMMON.ADDRESS.CITY" />
                       </Typography>
@@ -799,56 +661,20 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data?.address?.city}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'city' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'city');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="city"
+                      />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'state', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'state' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'state', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'state' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="state"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'150px'}>
                         <Translations text="COMMON.ADDRESS.STATE" />
                       </Typography>
@@ -858,56 +684,20 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data?.address?.state}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'state' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'state');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="state"
+                      />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
-                      <Box sx={{ display: 'flex', flexDirection: 'row' }}>
-                        <IconButton
-                          size="small"
-                          className="verified"
-                          onClick={() => saveStatus('basicInfo', 'country', true)}>
-                          <Icon
-                            icon="lets-icons:check-fill"
-                            width={30}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'country' && k.isVerified === true
-                              )
-                                ? '#2fa12f'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                        <IconButton
-                          size="small"
-                          className="not_verified"
-                          onClick={() => saveStatus('basicInfo', 'country', false)}>
-                          <Icon
-                            icon="carbon:close-filled"
-                            width={25}
-                            color={
-                              statusState.basicInfo.items.find(
-                                (k) => k.key === 'country' && k.isVerified === false
-                              )
-                                ? '#f00'
-                                : ''
-                            }
-                          />
-                        </IconButton>
-                      </Box>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="country"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
                       <Typography as="p" fontWeight={600} flexBasis={'150px'}>
                         <Translations text="COMMON.ADDRESS.NATIONALITY" />
                       </Typography>
@@ -917,20 +707,12 @@ function Details({ id }) {
                       <Typography as="p" fontWeight={500}>
                         {data?.address?.country}
                       </Typography>
-                      {statusState.basicInfo.items.find(
-                        (i) => i.key === 'country' && i.isVerified === false
-                      ) && (
-                        <Box>
-                          <IconButton
-                            className="comments"
-                            onClick={(e) => {
-                              handleCommentAdd(e, 'basicInfo', 'country');
-                            }}
-                            size="small">
-                            <Icon icon="material-symbols-light:comment-outline" width={25} />
-                          </IconButton>
-                        </Box>
-                      )}
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="country"
+                      />
                     </Stack>
                   </Stack>
                 </Grid>
@@ -942,7 +724,7 @@ function Details({ id }) {
             <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
               <Box>
                 <Typography sx={{ cursor: 'pointer' }} variant="h5">
-                  Makler information
+                  Makler Informationen
                 </Typography>
               </Box>
               <Box>
@@ -1043,7 +825,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Taxinformation
+                        Tax Informationen
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1190,7 +972,7 @@ function Details({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('taxInfo')}>
-                  steuerinformation
+                  steuer Informationen
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'row' }}>
@@ -1249,7 +1031,7 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data.approvalAcompany_formuth34c}
+                        {data.company_form}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1266,13 +1048,13 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        IBAN
+                      IBAN
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data.IBAN}
+                        {data.iban}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1334,13 +1116,12 @@ function Details({ id }) {
           </Card>
 
           <Card sx={{ marginTop: '2rem' }}>
-            
             <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
               <Box>
                 <Typography
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
-                  onClick={() => verifyToggler('taxInfo')}>
+                  onClick={() => verifyToggler('document')}>
                   Document
                 </Typography>
               </Box>
@@ -1368,7 +1149,7 @@ function Details({ id }) {
               </Box>
               <Box marginLeft="auto" height={48}>
                 {statusState.document.isVerified === false && (
-                  <IconButton size="small" onClick={() => handleSideBarOpen('taxInfo')}>
+                  <IconButton size="small" onClick={() => handleSideBarOpen('document')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={48}
@@ -1400,7 +1181,7 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data.haveGoodCreditScore}
+                        {data.haveCriminalRecord ? <Translations text="COMMON.YES"/>:<Translations text="COMMON.NO"/>}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1423,7 +1204,7 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data.haveCriminalRecord}
+                      {data.haveTradeRegistered ? <Translations text="COMMON.YES"/>:<Translations text="COMMON.NO"/>}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1447,7 +1228,7 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data.haveTradeRegistered}
+                      {data.haveGoodCreditScore ? <Translations text="COMMON.YES"/>:<Translations text="COMMON.NO"/>}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1666,7 +1447,6 @@ function Details({ id }) {
           </Card>
 
           <Card sx={{ marginTop: '2rem' }}>
-         
             <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
               <Box>
                 <Typography
@@ -1700,7 +1480,7 @@ function Details({ id }) {
               </Box>
               <Box marginLeft="auto" height={48}>
                 {statusState.provision.isVerified === false && (
-                  <IconButton size="small" onClick={() => handleSideBarOpen('taxInfo')}>
+                  <IconButton size="small" onClick={() => handleSideBarOpen('provision')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={48}
@@ -1845,7 +1625,7 @@ function Details({ id }) {
                                 textOverflow: 'ellipsis'
                               }}>
                               <Link
-                                href={data.baufinexStatusProof?.downloadUrl ?? '/'}
+                                href={data.baufinexStatusProof?.viewUrl ?? '/'}
                                 target="_blank">
                                 {data.baufinexStatusProof?.name}
                                 <Icon icon="tabler:download" />
@@ -1909,7 +1689,7 @@ function Details({ id }) {
                                 textOverflow: 'ellipsis'
                               }}>
                               <Link
-                                href={data.forumStatusProof?.downloadUrl ?? '/'}
+                                href={data.forumStatusProof?.viewUrl ?? '/'}
                                 target="_blank">
                                 {data.forumStatusProof?.name}
                                 <Icon icon="tabler:download" />
@@ -1978,7 +1758,6 @@ function Details({ id }) {
           </Card>
 
           <Card sx={{ marginTop: '2rem', marginBottom: '4rem' }}>
-       
             <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
               <Box>
                 <Typography
@@ -2012,7 +1791,7 @@ function Details({ id }) {
               </Box>
               <Box marginLeft="auto" height={48}>
                 {statusState.organization.isVerified === false && (
-                  <IconButton size="small" onClick={() => handleSideBarOpen('taxInfo')}>
+                  <IconButton size="small" onClick={() => handleSideBarOpen('organization')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={48}
@@ -2338,8 +2117,8 @@ function Details({ id }) {
                             :
                           </Typography>
                           <Box>
-                            {data.buildingImage?.id && (
-                              <Tooltip title={data.buildingImage?.name}>
+                            {data?.organization?.buildingImage?.id && (
+                              <Tooltip title={data?.organization?.buildingImage?.name}>
                                 <Typography
                                   as="span"
                                   sx={{
@@ -2349,9 +2128,9 @@ function Details({ id }) {
                                     textOverflow: 'ellipsis'
                                   }}>
                                   <Link
-                                    href={data.buildingImage?.downloadUrl ?? '/'}
+                                    href={data?.organization?.buildingImage?.viewUrl ?? '/'}
                                     target="_blank">
-                                    {data.buildingImage?.name}
+                                    {data?.organization?.buildingImage?.name}
                                     <Icon icon="tabler:download" />
                                   </Link>
                                 </Typography>
@@ -2375,24 +2154,30 @@ function Details({ id }) {
 
           <Card
             sx={{
-              position: 'fixed',
+              position: 'sticky',
               bottom: 0,
-              right: '22px',
-              padding: '1rem',
-              width: { xs: '94%', sm: '94%', md: '96%', lg: '77%' }
+              padding: '1rem'
             }}>
             <Stack direction="row" alignItems="center" gap={4}>
-              <Button variant="outlined" onClick={() => PartnerStatusChange('DECLINE')}>
+              <Button
+                variant="contained"
+                color="error"
+                onClick={() => PartnerStatusChange('DECLINE')}>
                 Decline
               </Button>
-              <Button
-                variant="outlined"
-                color="error"
-                onClick={() => PartnerStatusChange('Archive')}>
+              <Button variant="outlined" color="error">
                 Archive
               </Button>
               <Button
+                color="warning"
                 sx={{ marginLeft: 'auto' }}
+                variant="outlined"
+                onClick={() => PartnerStatusChange('REVISION')}>
+                Revision
+              </Button>
+              <Button
+                disabled={isApproveDisabled}
+                color="success"
                 variant="contained"
                 onClick={() => PartnerStatusChange('APPROVE')}>
                 Approve
@@ -2410,19 +2195,33 @@ function Details({ id }) {
           vertical: 'bottom',
           horizontal: 'left'
         }}>
-        <Box p={2}>
+        <Box p={4}>
           <TextField
             multiline
             rows={4}
+            sx={{ width: '350px' }}
             placeholder="Comment"
             value={
-              activeKey
-                ? statusState?.[activeKey[0]]?.items?.find((k) => k.key === activeKey[1]).comment
-                : ''
+              comment
+                ? comment
+                : activeKey
+                  ? statusState?.[activeKey[0]]?.items?.find((k) => k.key === activeKey[1]).comment
+                  : ''
             }
+            error={error}
             onChange={commentHandlerChange}
           />
-          <Box mt={1} textAlign="right">
+          {error && (
+            <Typography color="error.main" sx={{ fontSize: '13px' }} mt={1}>
+              Comment is required
+            </Typography>
+          )}
+          <Box
+            mt={1}
+            sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Button variant="outlined" color="error" size="small" onClick={handleClose}>
+              <Translations text="COMMON.CANCEL" />
+            </Button>
             <Button variant="contained" size="small" onClick={saveComments}>
               <Translations text="COMMON.SAVE" />
             </Button>
@@ -2448,6 +2247,8 @@ function Details({ id }) {
               details={activeSection ? statusState[activeSection] : undefined}
               partnerId={id}
               activeSection={activeSection}
+              saveComment={saveParentComment}
+              close={handleSideBarClose}
             />
           )}
         </Box>

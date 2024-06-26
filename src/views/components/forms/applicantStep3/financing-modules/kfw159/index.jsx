@@ -163,7 +163,7 @@ function Kfw159({ close, editKey = undefined }) {
                 anchorEl={anchorEl}
                 sx={{ zIndex: 9999999 }}
                 placement="bottom-start">
-                <KfwFinanceRequestPopup formik={formik} close={handlePoper} />
+                <KfwFinanceRequestPopup formik={formik} close={handlePoper} duration={[10,20,30]} rate={[5,10]}/>
               </Popper>
             </FormControl>
           </Grid>

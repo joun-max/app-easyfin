@@ -9,13 +9,14 @@ import {
   Typography,
   InputAdornment
 } from '@mui/material';
-import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { CsTextFieldSM, CustomeToolTip } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
-
+import RateList from '../../RateList';
+import { Icon } from '@iconify/react';
 
 function CostsNewBuilding({ formik }) {
-  const {  calculationResults,financialNeedsCalculation, getPrice } = useAuth();
+  const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
 
   return (
     <>
@@ -129,9 +130,17 @@ function CostsNewBuilding({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <Typography as="label" variant="label1" mb={1}>
-              <Translations text="PLAN_OBJECT_DATA.FINANCE.REACT_ESTATE_TRANFER_TAX" />
-            </Typography>
+            <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <Typography as="label" variant="label1" mb={1}>
+                <Translations text="PLAN_OBJECT_DATA.FINANCE.REACT_ESTATE_TRANFER_TAX" />
+              </Typography>
+              <Box>
+                <CustomeToolTip title={<RateList />} arrow>
+                  <Icon icon="mingcute:information-line" width="1.2rem" height="1.2rem" />
+                </CustomeToolTip>
+              </Box>
+            </Stack>
+
             <Box position="relative">
               <CsTextFieldSM
                 fullWidth
@@ -319,7 +328,6 @@ function CostsNewBuilding({ formik }) {
                 value={formik.values?.finPurpose?.incidentalConstructionCosts}
                 onChange={formik.handleChange}
                 onBlur={() => financialNeedsCalculation(formik)}
-
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
@@ -350,7 +358,6 @@ function CostsNewBuilding({ formik }) {
                   formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'PROZENT');
                 }}
                 onBlur={() => financialNeedsCalculation(formik)}
-
                 InputProps={{
                   endAdornment: <InputAdornment position="end">%</InputAdornment>
                 }}
@@ -381,7 +388,6 @@ function CostsNewBuilding({ formik }) {
                   formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'EURO');
                 }}
                 onBlur={() => financialNeedsCalculation(formik)}
-
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}

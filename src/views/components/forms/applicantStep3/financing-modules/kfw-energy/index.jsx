@@ -26,6 +26,7 @@ import {
 } from '@/utils/LoanAppEnums ';
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
 
+// Program 261
 function KfwEnergy({ close, editKey = undefined }) {
   const { applicantData, setApplicantData } = useAuth();
   const [open, setOpen] = React.useState(false);
@@ -90,6 +91,7 @@ function KfwEnergy({ close, editKey = undefined }) {
     <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography as="p" variant="h6">
+          {/* program 261 */}
           <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_PROGRAM" />
         </Typography>
         <IconButton onClick={close} size="small">
@@ -169,7 +171,7 @@ function KfwEnergy({ close, editKey = undefined }) {
                 anchorEl={anchorEl}
                 sx={{ zIndex: 9999999 }}
                 placement="bottom-start">
-                <KfwFinanceRequestPopup formik={formik} close={handlePoper} />
+                <KfwFinanceRequestPopup formik={formik} close={handlePoper} duration={[10,20,30]} rate={[10]}/>
               </Popper>
             </FormControl>
           </Grid>
