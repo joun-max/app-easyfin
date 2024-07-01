@@ -11,11 +11,14 @@ import {
   RadioGroup,
   Radio,
   FormControlLabel,
-  Card
+  Card,
+  MenuItem,
+  Divider
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
 import Applicant2 from '@/views/components/forms/Applicant2';
+import { CsSelectSM } from '@/@core/components/styledComponents';
 
 import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
@@ -97,12 +100,15 @@ function LoanApplication({ id }) {
   };
 
   const setChildValue = (e, i, key) => {
-    let val = e.target.value;
+    debugger
+    let val = e;
+      setChildNumber((prevState) => ({
+        ...prevState,
+        [i]: { ...childNumber[i], [key]: val,'maintenance': val=='false' ? null : key==='maintenance' ? val : undefined }
+      }));
+    
 
-    setChildNumber((prevState) => ({
-      ...prevState,
-      [i]: { ...childNumber[i], [key]: val }
-    }));
+    
   };
 
   const removeChild = (i) => {
@@ -150,7 +156,7 @@ function LoanApplication({ id }) {
       }));
     }
     if (type === 'secondApplicant') {
-      console.log("SECOND APPLICANT",values)
+      console.log('SECOND APPLICANT', values);
       if (values?.personData?.person?.firstName) {
         setApplicantData((prevState) => ({
           ...prevState,
@@ -242,7 +248,6 @@ function LoanApplication({ id }) {
       // var changesData1 = getChangedValues(applicantData, perConf);
     }
 
-    console.log('changesData', applicantData, changesData);
     if (submitForms && Object.keys(changesData).length > 0) {
       setSaving(true);
       setSubmitForms(false);
@@ -275,6 +280,20 @@ function LoanApplication({ id }) {
 
   const cancel = () => {
     window.location.reload();
+  };
+
+  const loanTypeHandler = (e) => {
+    let val = e.target.value;
+    setApplicantData(prev => ({
+      ...prev,
+      financeRequirement:{
+        ...prev.financeRequirement,
+        finPurpose:{
+          ...prev.financeRequirement.finPurpose,
+          '@type':val
+        }
+      }
+    }))
   };
 
   return (
@@ -342,7 +361,7 @@ function LoanApplication({ id }) {
                           style={!accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }}
                         />
                         <Typography as="h4" color="inherit">
-                          <Translations text="HOUSEHOLD.HOUSEHOLD"/>
+                          <Translations text="HOUSEHOLD.HOUSEHOLD" />
                         </Typography>
                       </Stack>
                     </Box>
@@ -484,6 +503,37 @@ function LoanApplication({ id }) {
                         <Translations text="PROPERTY_OBJECT_DATA" />
                       </Typography>
                     </Stack>
+                    <Box className="bg_main" >
+                      <Typography as="label" variant="label1" mb={1}>
+                        <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
+                      </Typography>
+                      <FormControl sx={{ minWidth: '300px' }}>{console.log("000",applicantData)}
+                        <CsSelectSM
+                          className="border_0"
+                          value={applicantData?.financeRequirement?.finPurpose?.['@type']}
+                          onChange={loanTypeHandler}>
+                          <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+                          </MenuItem>
+                          <MenuItem value="KAUF">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+                          </MenuItem>
+                          <MenuItem value="NEUBAU">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                          </MenuItem>
+                          <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                          </MenuItem>
+                          <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                          </MenuItem>
+                          <MenuItem value="KAPITALBESCHAFFUNG">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                          </MenuItem>
+                        </CsSelectSM>
+                      </FormControl>
+                    </Box>
+                    <Divider sx={{margin:"12px 0"}}/>
                     <Box>
                       <Immobile
                         submitForms={submitForms}

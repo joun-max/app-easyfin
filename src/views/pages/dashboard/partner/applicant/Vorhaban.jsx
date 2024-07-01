@@ -273,7 +273,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             <Box mt={4}>
               {getLoanTypeForm()}
 
-              {/* <FollowUpFinance formik={formik}/> */}
+              <FollowUpFinance formik={formik}/>
             </Box>
 
             {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||

@@ -26,7 +26,10 @@ function BankDetails({ submitForms, setSubmitForms }) {
     customerReferIds: []
   };
   const formik = useFormik({
-    initialValues: applicantData?.bankDetails ? applicantData?.bankDetails : initialState,
+    initialValues:
+      applicantData?.bankDetails?.customerReferIds.length > 0
+        ? applicantData?.bankDetails
+        : initialState,
     onSubmit: (values) => {
       console.log('values', values);
       if (submitForms) {
@@ -80,15 +83,21 @@ function BankDetails({ submitForms, setSubmitForms }) {
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="ACCOUNT_OWNER" />
           </Typography>
+          {console.log(formik.values?.customerReferIds[0])}
           <Autocomplete
             multiple
             size="small"
             sx={{ width: 300 }}
             options={owners}
             autoHighlight
-            name="customerReferId"
+            name="customerReferIds"
+            value={owners.find((item) => {
+              if (item.customerReferIds === formik.values?.customerReferIds[0]) return item.name;
+            })}
+            inputValue={owners.find((item) => {
+              if (item.customerReferIds === formik.values?.customerReferIds[0]) return item.name;
+            })}
             onChange={(event, newValue) => {
-              console.log('NEWVALUES', newValue);
               formik.setFieldValue(
                 'customerReferIds',
                 newValue.map((value) => value.referenceId)

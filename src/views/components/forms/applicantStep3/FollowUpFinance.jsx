@@ -1,5 +1,5 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
-import { Grid, Box, Stack, InputAdornment } from '@mui/material';
+import { Grid, Box, Stack, InputAdornment, Typography } from '@mui/material';
 import React from 'react';
 
 function FollowUpFinance({ formik }) {
@@ -7,7 +7,7 @@ function FollowUpFinance({ formik }) {
     <>
       <Grid container spacing={2}>
         <Grid item xs={12} sm={3}>
-          <label className="f15w400 label_block">Aready paid cost</label>
+        <Typography as="label" variant="label1" mb={1}>Aready paid cost</Typograpgy>
           <Box position="relative">
             <CsTextFieldSM
               fullWidth

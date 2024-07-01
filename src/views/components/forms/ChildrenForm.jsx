@@ -31,7 +31,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             name="name"
             value={item.name}
             onChange={(e) => {
-              setChildValue(e, i, 'name');
+              setChildValue(e.target.value, i, 'name');
             }}
             error={Boolean(item?.error?.name)}
             helperText={Boolean(item?.error?.name) && item?.error?.name?.message}
@@ -47,7 +47,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             name="dateOfBirth"
             value={serverDateFormat(item.dateOfBirth)}
             onChange={(e) => {
-              setChildValue(e, i, 'dateOfBirth');
+              setChildValue(e.target.value, i, 'dateOfBirth');
             }}
           />
         </Box>
@@ -62,7 +62,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               name={`childBenefit`}
               value={item.childBenefit}
               onChange={(e) => {
-                setChildValue(e, i, 'childBenefit');
+                setChildValue(e.target.value, i, 'childBenefit');
               }}>
               <FormControlLabel
                 value={false}
@@ -86,18 +86,20 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               row
               aria-labelledby="demo-row-radio-buttons-group-label"
               name={`ismaintenance`}
-              value={item.ismaintenance}
+              value={item.ismaintenance || false}
               onChange={(e) => {
-                setChildValue(e, i, 'ismaintenance');
+                setChildValue(e.target.value, i, 'ismaintenance');
               }}>
+              
               <FormControlLabel
-                checked={item.maintenance==='false' ? true : false}
+                // checked={item.ismaintenance === 'false'  ? true : false}
                 value={false}
+                defaultChecked
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
-                checked={item.maintenance==='true' ? true : false}
+                checked={item.maintenance || item.ismaintenance === 'true' ? true : false}
                 value={true}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
@@ -105,7 +107,8 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             </RadioGroup>
           </FormControl>
         </Box>
-        {(item.ismaintenance || item.maintenance) && (
+        {console.log('aaaaaaaacccc',item)}
+        {(item.ismaintenance === 'true' || item.maintenance) && (
           <Box flexBasis={'10%'}>
             <Typography as="label" variant="body1" mb={1}>
               <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
@@ -116,7 +119,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               name="maintenance"
               value={item.maintenance}
               onChange={(e) => {
-                setChildValue(e, i, 'maintenance');
+                setChildValue(e.target.value, i, 'maintenance');
               }}
             />
           </Box>
@@ -132,7 +135,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               name={`referenceId`}
               value={item.referenceId}
               onChange={(e) => {
-                setChildValue(e, i, 'referenceId');
+                setChildValue(e.target.value, i, 'referenceId');
               }}>
               <FormControlLabel
                 value={false}
@@ -140,16 +143,16 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
-                value={applicantData.households?.['0'].applicants?.firstApplicant?.refId}
+                value={applicantData.households?.['0'].applicants?.firstApplicant?.referenceId}
                 control={<Radio />}
-                label={<Translations text="APPLICANT1"/> }
+                label={<Translations text="APPLICANT1" />}
               />
-             
-              {applicantData.households?.['0'].applicants?.secondApplicant?.refId && (
+
+              {applicantData.households?.['0'].applicants?.secondApplicant?.referenceId && (
                 <FormControlLabel
-                  value={applicantData.households?.['0'].applicants?.secondApplicant?.refId}
+                  value={applicantData.households?.['0'].applicants?.secondApplicant?.referenceId}
                   control={<Radio />}
-                  label={<Translations text="APPLICANT2"/> }
+                  label={<Translations text="APPLICANT2" />}
                 />
               )}
             </RadioGroup>

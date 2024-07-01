@@ -213,6 +213,7 @@ function FinanceRequest() {
   };
 
   const showRepaymentRequestValue = (finModule) => {
+    console.log("aaaa",finModule)
     if (
       finModule?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -230,7 +231,7 @@ function FinanceRequest() {
         ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %'
         : finModule.repaymentRequest.RepaymentRateInPercent + '%';
     } else {
-      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %';
+      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %' : '';
     }
   };
 
