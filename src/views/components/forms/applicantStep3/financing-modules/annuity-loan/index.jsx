@@ -10,7 +10,7 @@ import {
   Button,
   Box
 } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import { CsTextField } from '@/@core/components/styledComponents';
 import FinanceRequestPopup from '@/views/components/FinanceRequestPopup';
@@ -18,7 +18,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
-function AnnuityLoan({ close, editKey = undefined }) {
+function AnnuityLoan({ close, editKey = undefined,amount }) {
   const { applicantData, setApplicantData } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -43,14 +43,16 @@ function AnnuityLoan({ close, editKey = undefined }) {
     customerReferenceIdOfTheRiesterFundedPerson: '',
     provision: ''
   };
-
+useEffect(()=>{
+  formik.setFieldValue('loanAmount',amount);
+},[])
   const formik = useFormik({
     initialValues:
       editKey !== undefined
         ? applicantData?.financeRequirement?.financingModules?.[editKey]
         : initialState,
     onSubmit: (values) => {
-      console.log('VALUESSSSS', values);
+      
       if (editKey !== undefined) {
         let moduli = applicantData?.financeRequirement?.financingModules;
         moduli[editKey] = {
