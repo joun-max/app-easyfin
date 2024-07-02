@@ -84,8 +84,8 @@ function AnnuityLoan({ close, editKey = undefined }) {
     }
   });
 
-  const paperValueShow = () => {
-    // debugger;
+  const paperValueShow = (value) => {
+    
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -93,7 +93,7 @@ function AnnuityLoan({ close, editKey = undefined }) {
     } else if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE
     ) {
-      console.log('PLOIUYT');
+      
       return formik.values?.annuityDetails?.repaymentRequest?.rate;
     } else {
       return formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent;
@@ -101,7 +101,7 @@ function AnnuityLoan({ close, editKey = undefined }) {
   };
 
   const poperUnitShow = () => {
-    console.log(formik.values?.annuityDetails?.repaymentRequest?.['@type']);
+    
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -191,7 +191,7 @@ function AnnuityLoan({ close, editKey = undefined }) {
                   sx={{ marginTop: '-5px' }}>
                   <Box textAlign="right" alignSelf="flex-end" flex={1}>
                     <Typography as="p" textAlign="right">
-                      <Typography as="span">{paperValueShow()}</Typography>
+                      <Typography as="span">{paperValueShow(formik.values)}</Typography>
                       <Typography as="span" ml={1}>
                         {poperUnitShow()}
                       </Typography>

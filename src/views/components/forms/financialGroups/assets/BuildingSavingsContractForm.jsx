@@ -1,5 +1,17 @@
-import { Box, Button, Grid, TextField, Typography, Stack, IconButton } from '@mui/material';
-import React from 'react';
+import {
+  Box,
+  Button,
+  Grid,
+  TextField,
+  Typography,
+  Stack,
+  IconButton,
+  FormControl,
+  MenuItem,
+  InputAdornment,
+  Select
+} from '@mui/material';
+import React, { useState } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
@@ -8,11 +20,23 @@ import Translations from '@/layouts/components/Translations';
 
 function buildingSavingContractsContractForm({ closeSideBar }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const [moreData, setMoreData] = useState({
+    0: false,
+    1: false,
+    2: false
+  });
   const initialState = {
     buildingSavingContracts: [
       {
         savedAmount: '',
-        contributionMonthly: ''
+        contributionMonthly: '',
+        savingsBank: '',
+        rates: '',
+        buildingSavingsSum: '',
+        annualFee: '',
+        contractNumber: '',
+        startOfContract: '',
+        allocationDate: ''
       }
     ]
   };
@@ -30,7 +54,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
   });
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.assets
-      ?.buildingSavingContracts
+      ?.buildingSavingContracts.length>0
       ? {
           buildingSavingContracts:
             applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
@@ -77,7 +101,6 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(formik.values)}
       <Grid container spacing={4}>
         {formik.values.buildingSavingContracts.map((item, index) => {
           return (
@@ -143,6 +166,158 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                     {formik.touched.contributionMonthly && formik.errors.contributionMonthly}
                   </Typography>
                 </Grid>
+                <Grid xs={12} item>
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    color="primary.main"
+                    onClick={() => setMoreData((prev) => ({ ...prev, [index]: !prev[index] }))}>
+                    <Typography as="label" variant="label1" mb={1} color="primary.main">
+                      <Translations text="HOUSEHOLD.ASSETS.DETAILS_ERFRASSEN" />
+                    </Typography>
+                    <Box>
+                      <Icon
+                        icon="vaadin:angle-down"
+                        width="1.5em"
+                        height="1.5em"
+                        style={moreData[index] ? { transform: 'rotate(180deg)' } : {}}
+                      />
+                    </Box>
+                  </Stack>
+                </Grid>
+                {moreData[index] && (
+                  <>
+                    <Grid item xs={12}>
+                      <FormControl fullWidth size="small">
+                        <Typography as="p" variant="label1" mb={1}>
+                        Bausparkasse
+                        </Typography>
+                        <Select
+                          name={`buildingSavingContracts[${index}].savingsBank`}
+                          value={formik.values.buildingSavingContracts[index].savingsBank}
+                          onChange={formik.handleChange}>
+                          <MenuItem value="">Wähle bitte ...</MenuItem>
+                          <MenuItem value="AACHENER_BAUSPARKASSE">Aachener Bausparkasse</MenuItem>
+                          <MenuItem value="ALTE_LEIPZIGER_BAUSPAR">Alte Leipziger Bauspar</MenuItem>
+                          <MenuItem value="ALTE_LEIPZIGER_BAUSPAR_RATENKREDIT">Alte Leipziger Bauspar Ratenkredit</MenuItem>
+                          <MenuItem value="BAUSPARKASSE_MAINZ">BKM</MenuItem>
+                          <MenuItem value="BAUSPARKASSE_SCHWAEBISCH_HALL">BSK Schwäbisch Hall</MenuItem>
+                          <MenuItem value="BHW">BHW Bausparkasse</MenuItem>
+                          <MenuItem value="BSQ_BAUSPAR">BSQ Bauspar</MenuItem>
+                          <MenuItem value="DEBEKA_BAUSPARKASSE">Debeka Bausparkasse</MenuItem>
+                          <MenuItem value="DEUTSCHE_BANK_BAUSPAR">BHW (für Deutsche Bank Wohndarlehen)</MenuItem>
+                          <MenuItem value="BADENIA">Badenia</MenuItem>
+                          <MenuItem value="DEUTSCHER_RING">start:bausparkasse</MenuItem>
+                          <MenuItem value="LBS_BAYERN">LBS Süd (Marktgebiet Bayern)</MenuItem>
+                          <MenuItem value="LBS_NORD">LBS NordWest</MenuItem>
+                          <MenuItem value="LBS_BREMEN">LBS Bremen</MenuItem>
+                          <MenuItem value="LBS_HESSEN_THUERINGEN">LBS Hessen-Thüringen</MenuItem>
+                          <MenuItem value="LBS_SCHLESWIG_HOLSTEIN_HAMBURG">LBS_NordOst</MenuItem>
+                          <MenuItem value="LBS_RHEINLAND_PFALZ">LBS Rheinland-Pfalz</MenuItem>
+                          <MenuItem value="LBS_WEST">LBS NordWest (MG West)</MenuItem>
+                          <MenuItem value="LBS_OST">LBS NordOst (MG Ost)</MenuItem>
+                          <MenuItem value="LBS_SAAR">LBS Saar</MenuItem>
+                          <MenuItem value="LBS_SUEDWEST">LBS Süd (Marktgebiet Südwest)</MenuItem>
+                          <MenuItem value="LBS_BADEN_WUERTTEMBERG">LBS Baden-Württemberg</MenuItem>
+                          <MenuItem value="SIGNAL_IDUNA">Signal Iduna</MenuItem>
+                          <MenuItem value="SIGNAL_IDUNA_BAUSPAR">Signal Iduna</MenuItem>
+                          <MenuItem value="WUESTENROT">Bausparkasse Wüstenrot</MenuItem>
+                        </Select>
+                      </FormControl>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <Typography as="p" variant="label1" mb={1}>
+                        Tarif
+                      </Typography>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          name={`buildingSavingContracts[${index}].rates`}
+                          value={formik.values.buildingSavingContracts[index].rates}
+                          onChange={formik.handleChange}
+                        />
+                      </FormControl>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <Typography as="p" variant="label1" mb={1}>
+                        Bausparsumme
+                      </Typography>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          name={`buildingSavingContracts[${index}].buildingSavingsSum`}
+                          InputProps={{
+                            endAdornment: <InputAdornment position="end">€</InputAdornment>
+                          }}
+                          value={formik.values.buildingSavingContracts[index].buildingSavingsSum}
+                          onChange={formik.handleChange}
+                        />
+                      </FormControl>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <Typography as="p" variant="label1" mb={1}>
+                        Jahresentgelt
+                      </Typography>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          name={`buildingSavingContracts[${index}].annualFee`}
+                          InputProps={{
+                            endAdornment: <InputAdornment position="end">€</InputAdornment>
+                          }}
+                          value={formik.values.buildingSavingContracts[index].annualFee}
+                          onChange={formik.handleChange}
+                        />
+                      </FormControl>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <Typography as="p" variant="label1" mb={1}>
+                        Vertragsnummer
+                      </Typography>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          name={`buildingSavingContracts[${index}].contractNumber`}
+                          InputProps={{
+                            endAdornment: <InputAdornment position="end">€</InputAdornment>
+                          }}
+                          value={formik.values.buildingSavingContracts[index].contractNumber}
+                          onChange={formik.handleChange}
+                        />
+                      </FormControl>
+                    </Grid>
+
+                    <Grid item xs={6}>
+                      <Typography as="p" variant="label1" mb={1}>
+                        Vertragsbeginn
+                      </Typography>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          name={`buildingSavingContracts[${index}].startOfContract`}
+                          type="date"
+                          value={formik.values.buildingSavingContracts[index].startOfContract}
+                          onChange={formik.handleChange}
+                        />
+                      </FormControl>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <Typography as="p" variant="label1" mb={1}>
+                        Zuteilungsdatum
+                      </Typography>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          name={`buildingSavingContracts[${index}].allocationDate`}
+                          type="date"
+                          value={formik.values.buildingSavingContracts[index].allocationDate}
+                          onChange={formik.handleChange}
+                        />
+                      </FormControl>
+                    </Grid>
+                  </>
+                )}
               </Grid>
             </Grid>
           );

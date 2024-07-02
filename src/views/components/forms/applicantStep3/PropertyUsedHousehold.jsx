@@ -76,7 +76,10 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
   };
   return (
     <>
-      <Stack direction="row" alignItems="center" gap={5}>
+      
+      {formik.values?.ExistingImmobilien?.length > 0 && (
+        <>
+        <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Typography>
             Einzusetzende Immobilien Haushalt 1:
@@ -89,8 +92,6 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
         <Box marginLeft="auto">Immobilienverkauf: {calculationResults.propertySell} €</Box>
         <Box>Zusatzsicherheit: {calculationResults.additional} €</Box>
       </Stack>
-      {formik.values?.ExistingImmobilien?.length > 0 && (
-        <>
           {formik.values?.ExistingImmobilien?.map((property, indx) => (
             <>
               <Box className="bg_main applicant_form" key={indx}>

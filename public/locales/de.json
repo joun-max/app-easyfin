@@ -152,7 +152,7 @@
     "SEPERATION_AGREED": "Wurde zwischen den Partnern Gütertrennung vereinbart?",
     "TAX_ID": "Steuer-ID",
     "IN_GERMANY_SINCE": "In Deutschland seit",
-    "RESIDENCE_PERMIT": "Aufenthaltsgenehmigung",
+    "RESIDENCE_PERMIT": "Aufenthaltstitel",
     "RESIDENCE_PERMIT_OBJ": {
       "VISA":"Visum",
       "RESIDENCE_PERMIT":"Aufenthaltserlaubnis",
@@ -191,10 +191,10 @@
     "STATTUTORY_PENSION": "Gesetzliche Rente",
     "PRIVATE_RENT": "Private Miete",
     "OTHER_INCOME": "Andere Einkünfte",
-    "RIESTER_INFORMATION": "Riester-Informationen",
+    "RIESTER_INFORMATION": "Riesterangaben",
     "SOCIAL_SECURITY_NO": "Sozialversicherungsnummer",
     "INCOME_PREVIOUS_YEAR": "Einkommen Vorjahr",
-    "INCOME_ACT_YEAR": "Einkommen aktuelles Jahr",
+    "INCOME_ACT_YEAR": "Einkommen akt. Jahr",
     "CHILDREN": "Kinder",
     "ARE_THERE_CHILD": "Gibt es Kinder im Haushalt?",
     "CAPTURE_CHILDREN": "Kinder erfassen",
@@ -220,7 +220,8 @@
       "BUILDING_SAVINGS_CONTRACT": "Bausparvertrag",
       "LIFE_INSURANCE": "Lebens-/Rentenversicherung",
       "SAVINGS_PLANS": "Sparpläne",
-      "OTHER_ASSETS": "Andere Vermögenswerte"
+      "OTHER_ASSETS": "Andere Vermögenswerte",
+      "DETAILS_ERFRASSEN":"Details erfassen"
     },
     "INCOME": {
       "INCOME_FROM_SECONDARY_EMPLOYMENT": "Einkommen aus Nebenbeschäftigung",

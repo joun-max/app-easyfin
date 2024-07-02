@@ -52,7 +52,7 @@ function FinanceRequestPopup({ formik, close }) {
               : formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
         }
         onChange={(e) => {
-          console.log();
+         
           if (e.target.value === 'Volltilger') {
             formik.setFieldValue(
               "annuityDetails.repaymentRequest['@type']",
@@ -64,10 +64,10 @@ function FinanceRequestPopup({ formik, close }) {
               RepaymentRequestEnum.RATE
             );
           } else {
-            formik.setFieldValue(
-              'annuityDetails.repaymentRequest.RepaymentRateInPercent',
-              e.target.value
-            );
+            // formik.setFieldValue(
+            //   'annuityDetails?.repaymentRequest?.RepaymentRateInPercent',
+            //   e.target.value
+            // );
 
             formik.setFieldValue(
               "annuityDetails.repaymentRequest['@type']",
@@ -84,17 +84,45 @@ function FinanceRequestPopup({ formik, close }) {
               <Stack>
                 <Box>
                   <Typography as="label" variant="label1" htmlFor="1-perc">
-                    <Radio sx={{ padding: '4px' }} size="small" value="1" id="1-perc" />1 %
+                    <Radio sx={{ padding: '4px' }} size="small" value="1" id="1-perc" 
+                    checked={
+                      formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 1
+                       
+                    }
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                        e.target.value
+                      );
+                    }}/>1 %
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" htmlFor="2-perc">
-                    <Radio sx={{ padding: '4px' }} size="small" value="2" id="2-perc" />2 %
+                    <Radio sx={{ padding: '4px' }} size="small" value="2" id="2-perc" checked={
+                      formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 2
+                       
+                    }
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                        e.target.value
+                      );
+                    }}/>2 %
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" htmlFor="3-perc">
-                    <Radio sx={{ padding: '4px' }} size="small" value="3" id="3-perc" />3 %
+                    <Radio sx={{ padding: '4px' }} size="small" value="3" id="3-perc" checked={
+                      formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 3
+                       
+                    }
+                    onChange={(e) => {
+                      formik.setFieldValue(
+                        'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                        e.target.value
+                      );
+                    }}/>3 %
                   </Typography>
                 </Box>
                 <Box>
@@ -103,8 +131,9 @@ function FinanceRequestPopup({ formik, close }) {
                       <Radio
                         sx={{ padding: '4px' }}
                         size="small"
+                        name="annuityDetails.repaymentRequest.RepaymentRateInPercent"
                         checked={
-                          formik.values?.annuityDetails.repaymentRequest.RepaymentRateInPercent > 3
+                          formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent > 3
                         }
                         value="other"
                         id="andere-perc"
@@ -117,8 +146,8 @@ function FinanceRequestPopup({ formik, close }) {
                       <CsTextFieldSM
                         sx={{ width: '100px' }}
                         value={
-                          formik.values?.annuityDetails.repaymentRequest.RepaymentRateInPercent > 3
-                            ? formik.values?.annuityDetails.repaymentRequest.RepaymentRateInPercent
+                          formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent > 3
+                            ? formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
                             : ''
                         }
                         onChange={(e) => {

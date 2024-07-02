@@ -25,6 +25,7 @@ import Kfw297 from './financing-modules/kfw-297';
 import Kfw298 from './financing-modules/kfw-298';
 import Kfw300 from './financing-modules/kfw-300';
 import Kfw159 from './financing-modules/kfw159';
+import { toast } from 'react-toastify';
 
 function FinanceRequest() {
   const { applicantData, setApplicantData } = useAuth();
@@ -54,13 +55,13 @@ function FinanceRequest() {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSideBar = (comp, mode = undefined) => {
-    if (applicantData?.financeRequirement?.financingModules?.length < 5 && mode === undefined) {
+    if(applicantData?.financeRequirement?.financingModules?.length < 5){
+    
       setSideBar(true);
       setActiveComponent(comp);
       setOpen(false);
-    } else {
-      setSideBar(true);
-      setActiveComponent(comp);
+     }else {
+    toast.info('Only five item can be added')
       setOpen(false);
     }
   };
@@ -213,6 +214,7 @@ function FinanceRequest() {
   };
 
   const showRepaymentRequestValue = (finModule) => {
+   
     if (
       finModule?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -223,14 +225,14 @@ function FinanceRequest() {
       return finModule?.annuityDetails?.repaymentRequest?.rate + ' Rate';
     }
     if (
-      finModule?.annuityDetails?.repaymentRequest?.['@type'] ===
-      RepaymentRequestEnum.VARIABLES_DARLEHEN
+      finModule?.['@type'] === 'VARIABLES_DARLEHEN'
     ) {
-      return finModule?.annuityDetails
-        ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %'
-        : finModule.repaymentRequest.RepaymentRateInPercent + '%';
+      return finModule?.repaymentRequest?.RepaymentRateInPercent
+        ? finModule?.repaymentRequest?.RepaymentRateInPercent + ' %'
+        :  '';
     } else {
-      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %';
+      console.log(finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent)
+      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %' : '';
     }
   };
 

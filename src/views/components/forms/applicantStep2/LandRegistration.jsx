@@ -275,13 +275,13 @@ function LandRegistration({ formik }) {
           </Grid>
         )}
         <Grid container columnSpacing={2} mt={4}>
-          <Grid item xs={12} sm={6}>
+          <Grid item xs={12} sm={9}>
             <Typography as="label" variant="label1" mb={1}>
               <Translations text="REAL_ESTATE.LAND_REGISTER.FURTHER_COMMMENTS_ON_LAND_REGISTER" />
             </Typography>
 
             <CsTextArea
-              rows={5}
+              rows={2}
               multiline
               className="w_100 c_input border_0"
               name={`notes`}

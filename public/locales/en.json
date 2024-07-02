@@ -218,7 +218,8 @@
       "BUILDING_SAVINGS_CONTRACT": "Building savings contract",
       "LIFE_INSURANCE": "Life/pension insurance",
       "SAVINGS_PLANS": "Savings plans",
-      "OTHER_ASSETS": "Other assets"
+      "OTHER_ASSETS": "Other assets",
+      "DETAILS_ERFRASSEN":"Capture details"
     },
     "INCOME": {
       "INCOME_FROM_SECONDARY_EMPLOYMENT": "Income from secondary employment",
@@ -622,3 +623,7 @@
     "OTHER_PREFENCE": "Other preferences"
   }
 }
+
+
+
+

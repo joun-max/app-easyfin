@@ -155,7 +155,7 @@ export const deleteInvitesApi = (id) => {
   };
 
   return axios
-    .post(`${configs.api}/partners/invite/${id}/delete`, {},options)
+    .post(`${configs.api}/partners/invite/${id}/delete`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -429,13 +429,15 @@ export const customerLoansApi = (id) => {
  *
  * Export application to europase
  *
+ *
  */
+let percent = 0;
 export const exportToEuropaceApi = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    }
+    },
   };
   return axios
     .post(`${configs.api}/loan-applications/${id}/export-europace`, data, options)

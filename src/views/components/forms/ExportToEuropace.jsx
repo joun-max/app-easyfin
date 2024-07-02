@@ -16,7 +16,8 @@ import {
   Checkbox,
   ListItemText,
   Button,
-  FormHelperText
+  FormHelperText,
+  LinearProgress
 } from '@mui/material';
 import { CsAutoComplete, CsSelect, CsTextField } from '@/@core/components/styledComponents';
 import { EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
@@ -26,6 +27,7 @@ import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
 import { exportToEuropaceApi } from '@/services/api/private';
 import { LoadingButton } from '@mui/lab';
+import { Icon } from '@iconify/react';
 
 function ExportToEuropace({ application, close }) {
   const [europaseAllAccounts, setEuropaceAllAccounts] = useState([]);
@@ -35,6 +37,8 @@ function ExportToEuropace({ application, close }) {
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState([application]);
   const loadApplicant = open && options.length === 0;
+  const [exportProgress, setExportProgress] = useState([]);
+  const [uploading,setUploading] = useState(false);
 
   const initialState = {
     service: 'BAUFI_SMART',
@@ -56,36 +60,62 @@ function ExportToEuropace({ application, close }) {
 
   const exportToEuropace = async (data) => {
     let noItration = data.account;
-    console.log(data);
+   
     for (let index = 0; index < noItration.length; index++) {
       setSaveLoading(true);
+      setUploading(true)
+      setExportProgress((prevProgress) => {
+        const newProgress = [...prevProgress];
+        newProgress[index] = { ...newProgress[index], loading: true, success: false, error: null };
+        return newProgress;
+      });
       let sentData = {
         service: data.service,
         integration: data.account[index]
       };
       try {
-        let res = await exportToEuropaceApi(data.applicant.id, sentData);
+        let res = await exportToEuropaceApi(data.applicant.id, sentData,(progress) => updateProgress(index, progress));
         if (res && res.success) {
           setSaveLoading(false);
+          setExportProgress((prevProgress) => {
+            const newProgress = [...prevProgress];
+            newProgress[index] = { ...newProgress[index], loading: false, success: true, error: null };
+            return newProgress;
+          });
           toast.success('Successfully Exported to europace', {
             position: toast.POSITION.BOTTOM_LEFT
           });
         } else {
           setSaveLoading(false);
-
+          setExportProgress((prevProgress) => {
+            const newProgress = [...prevProgress];
+            newProgress[index] = { ...newProgress[index], loading: false, success: false, error: 'Export failed' };
+            return newProgress;
+          });
           toast.error('Exported to europace failed', {
             position: toast.POSITION.BOTTOM_LEFT
           });
         }
       } catch (error) {
         setSaveLoading(false);
-
+        setExportProgress((prevProgress) => {
+          const newProgress = [...prevProgress];
+          newProgress[index] = { ...newProgress[index], loading: false, success: false, error: JSON.stringify(error) };
+          return newProgress;
+        });
         toast.error(JSON.stringify(error), {
           position: toast.POSITION.BOTTOM_LEFT
         });
       }
     }
-    close();
+    // close();
+  };
+  const updateProgress = (index, progress) => {
+    setExportProgress((prevProgress) => {
+      const newProgress = [...prevProgress];
+      newProgress[index].progress = progress;
+      return newProgress;
+    });
   };
 
   useEffect(() => {
@@ -102,6 +132,15 @@ function ExportToEuropace({ application, close }) {
         if (res && res.success) {
           setEuropaceAccounts(res.data.integrations);
           setEuropaceAllAccounts(res.data.integrations);
+          setExportProgress(
+            res.data.integrations.map((item) => ({
+              loading: false,
+              intigration: item,
+              success: false,
+              error: null,
+              progress: 0
+            }))
+          );
           setLoading(false);
         }
       })
@@ -140,7 +179,6 @@ function ExportToEuropace({ application, close }) {
   return (
     <>
       <SideBarHeader title="Export to europace" close={close} />
-      {console.log('errors', formik.errors)}
       {!loading ? (
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={5} mt={4}>
@@ -275,6 +313,46 @@ function ExportToEuropace({ application, close }) {
           <CircularProgress />
         </Stack>
       )}
+      {exportProgress.length > 0 &&
+        uploading &&
+        exportProgress.map((progress, index) => (
+          <Box key={index} sx={{ display: 'flex', flexDirection: 'row',alignItems:"center" ,gap: '16px' }} mt={6}>
+            <Stack direction="row" alignItems="center" gap={'5px'}>
+              <Box>
+                {progress.success && (
+                  <Icon
+                    icon="game-icons:check-mark"
+                    width="2.0em"
+                    height="2.0em"
+                    style={{ color: '#36c723' }}
+                  />
+                )}
+              </Box>
+              <Box>
+                <Typography variant="body1" style={{ marginBottom: 0 }}>
+                  Exporting to {progress?.intigration?.settings?.label} :
+                </Typography>
+              </Box>
+            </Stack>
+
+            {progress.loading ? (
+              <Box sx={{ flex: 1 }}>
+                <LinearProgress style={{ flex: 1, marginRight: 8 }} />
+              </Box>
+            ) : progress.success ? (
+              <Box sx={{flex:1,textAlign:"right",display:"flex",flexDirection:"row",gap:"8px",justifyContent:"end",alignItems:"center"}}>
+              <Icon icon="lets-icons:check-fill" width="1.5em" height="1.5em"  style={{color: "#36c723"}} />
+              <Typography variant="body2" color="primary" >
+                Completed
+              </Typography>
+              </Box>
+            ) : progress.error ? (
+              <Typography variant="body2" color="error">
+                {progress.error}
+              </Typography>
+            ) : null}
+          </Box>
+        ))}
       <ToastContainer />
     </>
   );
