@@ -111,7 +111,7 @@ const UserDropdown = (props) => {
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={() => handleDropdownClose()}
-        sx={{ '& .MuiMenu-paper': { width: 230, mt: 4.5 } }}
+        sx={{ '& .MuiMenu-paper': { width: 320, mt: 4.5 } }}
         anchorOrigin={{ vertical: 'bottom', horizontal: direction === 'ltr' ? 'right' : 'left' }}
         transformOrigin={{ vertical: 'top', horizontal: direction === 'ltr' ? 'right' : 'left' }}>
         <Box sx={{ py: 1.75, px: 6 }}>
@@ -200,6 +200,17 @@ const UserDropdown = (props) => {
           <Box sx={styles}>
             <Icon icon="tabler:settings" />
             Settings
+          </Box>
+        </MenuItemStyled>
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            router.push('/recommendation');
+            handleDropdownClose();
+          }}>
+          <Box sx={styles}>
+          <Icon icon="carbon:recommend" />
+          Recommend Easyfin to others
           </Box>
         </MenuItemStyled>
 

@@ -444,3 +444,25 @@ export const exportToEuropaceApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+
+/*
+ *
+ *
+ * Recommendation invite 
+ *
+ *
+ */
+
+export const recommendationApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+  };
+  return axios
+    .post(`${configs.api}/partners/recommend`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
