@@ -44,7 +44,8 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(defaultProvider.user);
   const [loading, setLoading] = useState(defaultProvider.loading);
   const [calculationResults, setCaculationResults] = useState({
-    financialNeeds: 0
+    financialNeeds: 0,
+    loanAmount:0
   });
   // ** Hooks
   const router = useRouter();

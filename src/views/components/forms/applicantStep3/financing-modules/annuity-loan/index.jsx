@@ -85,7 +85,7 @@ function AnnuityLoan({ close, editKey = undefined }) {
   });
 
   const paperValueShow = (value) => {
-    console.log("VALUES",value)
+    
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -101,7 +101,7 @@ function AnnuityLoan({ close, editKey = undefined }) {
   };
 
   const poperUnitShow = () => {
-    console.log(formik.values?.annuityDetails?.repaymentRequest?.['@type']);
+    
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {

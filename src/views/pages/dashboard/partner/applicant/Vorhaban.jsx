@@ -273,7 +273,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             <Box mt={4}>
               {getLoanTypeForm()}
 
-              <FollowUpFinance formik={formik}/>
+              {/* <FollowUpFinance formik={formik}/> */}
             </Box>
 
             {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
@@ -423,7 +423,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
                     calculationResults.assetUsed -
                     calculationResults.externalLoanTotal -
                     calculationResults.propertySell -
-                    calculationResults.additional}
+                    calculationResults.additional -calculationResults.loanAmount}
                 </Typography>
               </>
             ) : (
@@ -434,7 +434,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
                     (calculationResults.assetUsed +
                       calculationResults.externalLoanTotal -
                       calculationResults.propertySell -
-                      calculationResults.additional)
+                      calculationResults.additional -calculationResults.loanAmount)
                 )}
               </Typography>
             )}

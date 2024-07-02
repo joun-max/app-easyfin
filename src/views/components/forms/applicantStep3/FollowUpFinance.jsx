@@ -1,13 +1,14 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
-import { Grid, Box, Stack, InputAdornment, Typography } from '@mui/material';
+import { Grid, Box, Stack, InputAdornment, Typography, FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import React from 'react';
+import Translations from '@/layouts/components/Translations';
 
 function FollowUpFinance({ formik }) {
   return (
     <>
       <Grid container spacing={2}>
         <Grid item xs={12} sm={3}>
-        <Typography as="label" variant="label1" mb={1}>Aready paid cost</Typograpgy>
+        <Typography as="label" variant="label1" mb={1}>Aready paid cost</Typography>
           <Box position="relative">
             <CsTextFieldSM
               fullWidth
@@ -21,29 +22,28 @@ function FollowUpFinance({ formik }) {
           </Box>
         </Grid>
         <Grid item xs={12} sm={2}>
-          <label className="f15w400 label_block">Modernization cost recording</label>
-          <Stack direction="row" gap={5} alignItems="center">
-            <label className="f15w400 label_block">
-              <input
-                type="radio"
-                value="yes"
-                name="modernizationCost"
-                style={{ marginRight: '6px' }}
-                onChange={formik.handleChange}
+          <Typography as="label" variant="label1" mb={1}>Modernization cost recording</Typography>
+          <FormControl fullWidth>
+            <RadioGroup
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name={`modernizationCost`}
+              >
+              
+              <FormControlLabel
+                value={false}
+                defaultChecked
+                control={<Radio />}
+                label={<Translations text="COMMON.NO" />}
               />
-              Yes
-            </label>
-            <label className="f15w400 label_block">
-              <input
-                type="radio"
-                value="no"
-                name="modernizationCost"
-                style={{ marginRight: '6px' }}
-                onChange={formik.handleChange}
+              <FormControlLabel
+                value={true}
+                control={<Radio />}
+                label={<Translations text="COMMON.YES" />}
               />
-              NO
-            </label>
-          </Stack>
+            </RadioGroup>
+          </FormControl>
+       
         </Grid>
 
         <Grid item xs={12} sm={4}>

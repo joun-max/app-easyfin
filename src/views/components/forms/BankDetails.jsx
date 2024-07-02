@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 
 function BankDetails({ submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  
   const [owners, setOwners] = useState([
     {
       referenceId: applicantData?.households?.['0']?.applicants?.firstApplicant?.referenceId,
@@ -31,7 +32,6 @@ function BankDetails({ submitForms, setSubmitForms }) {
         ? applicantData?.bankDetails
         : initialState,
     onSubmit: (values) => {
-      console.log('values', values);
       if (submitForms) {
         setApplicantData((prevState) => ({
           ...prevState,
@@ -83,7 +83,7 @@ function BankDetails({ submitForms, setSubmitForms }) {
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="ACCOUNT_OWNER" />
           </Typography>
-          {console.log(formik.values?.customerReferIds[0])}
+          
           <Autocomplete
             multiple
             size="small"
@@ -91,12 +91,7 @@ function BankDetails({ submitForms, setSubmitForms }) {
             options={owners}
             autoHighlight
             name="customerReferIds"
-            value={owners.find((item) => {
-              if (item.customerReferIds === formik.values?.customerReferIds[0]) return item.name;
-            })}
-            inputValue={owners.find((item) => {
-              if (item.customerReferIds === formik.values?.customerReferIds[0]) return item.name;
-            })}
+     
             onChange={(event, newValue) => {
               formik.setFieldValue(
                 'customerReferIds',
