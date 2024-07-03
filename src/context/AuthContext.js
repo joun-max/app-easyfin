@@ -45,7 +45,12 @@ const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(defaultProvider.loading);
   const [calculationResults, setCaculationResults] = useState({
     financialNeeds: 0,
-    loanAmount:0
+    loanAmount:0,
+    financeAmount:0,
+    assetUsed:0,
+    externalLoanTotal:0,
+    propertySell:0,
+    additional:0
   });
   // ** Hooks
   const router = useRouter();
@@ -154,8 +159,8 @@ const AuthProvider = ({ children }) => {
 
         setCaculationResults((prevState) => ({
           ...prevState,
-          financialNeeds: total.toFixed(2),
-          total: gTotal.toFixed(2),
+          financialNeeds: parseFloat(total.toFixed(2)),
+          total: parseFloat(gTotal.toFixed(2)),
           cTotal
         }));
         break;
@@ -197,8 +202,8 @@ const AuthProvider = ({ children }) => {
 
         setCaculationResults((prevState) => ({
           ...prevState,
-          financialNeeds: total.toFixed(2),
-          total: gTotal.toFixed(2),
+          financialNeeds: parseFloat(total.toFixed(2)),
+          total: parseFloat(gTotal.toFixed(2)),
           cTotal
         }));
       }
@@ -247,8 +252,8 @@ const AuthProvider = ({ children }) => {
 
         setCaculationResults((prevState) => ({
           ...prevState,
-          financialNeeds: total.toFixed(2),
-          total: gTotal.toFixed(2),
+          financialNeeds: parseFloat(total.toFixed(2)),
+          total: parseFloat(gTotal.toFixed(2)),
           cTotal
         }));
       }
@@ -291,8 +296,8 @@ const AuthProvider = ({ children }) => {
 
         setCaculationResults((prevState) => ({
           ...prevState,
-          financialNeeds: total.toFixed(2),
-          total: gTotal.toFixed(2),
+          financialNeeds: parseFloat(total.toFixed(2)),
+          total: parseFloat(gTotal.toFixed(2)),
           cTotal
         }));
       }
@@ -302,8 +307,8 @@ const AuthProvider = ({ children }) => {
         gTotal = Number(consultantFee)
         setCaculationResults((prevState) => ({
           ...prevState,
-          financialNeeds: total.toFixed(2),
-          total: gTotal.toFixed(2),
+          financialNeeds: parseFloat(total.toFixed(2)),
+          total: parseFloat(gTotal.toFixed(2)),
           cTotal
         }));
       }
@@ -314,8 +319,8 @@ const AuthProvider = ({ children }) => {
 
         setCaculationResults((prevState) => ({
           ...prevState,
-          financialNeeds: total.toFixed(2),
-          total: gTotal.toFixed(2),
+          financialNeeds: parseFloat(total.toFixed(2)),
+          total: parseFloat(gTotal.toFixed(2)),
           cTotal
         }));
       }

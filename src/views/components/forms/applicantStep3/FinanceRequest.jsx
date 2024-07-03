@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { Icon } from '@iconify/react';
 import {
@@ -27,13 +27,14 @@ import Kfw300 from './financing-modules/kfw-300';
 import Kfw159 from './financing-modules/kfw159';
 import { toast } from 'react-toastify';
 
-function FinanceRequest() {
-  const { applicantData, setApplicantData } = useAuth();
+function FinanceRequest({finAmount}) {
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [editKey, setEditKey] = useState(undefined);
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [sideBar, setSideBar] = React.useState(false);
   const [activeComponent, setActiveComponent] = React.useState(undefined);
+  const [finance, setFinance] = useState();
   const components = [
     'AnnuityLoan',
     'ForwardLoan',
@@ -51,17 +52,30 @@ function FinanceRequest() {
     setOpen((previousOpen) => !previousOpen);
   };
 
+
+  // useEffect(() => {
+  //   let fins =
+  //     calculationResults.total -
+  //     calculationResults.assetUsed -
+  //     calculationResults.externalLoanTotal -
+  //     calculationResults.propertySell -
+  //     calculationResults.additional -
+  //     calculationResults.loanAmount;
+     
+  //   setCaculationResults((prev) => ({ ...prev, financeAmount: fins }));
+  // }, []);
+
+
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSideBar = (comp, mode = undefined) => {
-    if(applicantData?.financeRequirement?.financingModules?.length < 5){
-    
+    if (applicantData?.financeRequirement?.financingModules?.length < 5) {
       setSideBar(true);
       setActiveComponent(comp);
       setOpen(false);
-     }else {
-    toast.info('Only five item can be added')
+    } else {
+      toast.info('Only five item can be added');
       setOpen(false);
     }
   };
@@ -74,7 +88,7 @@ function FinanceRequest() {
 
   const getComponent = () => {
     if (activeComponent === components[0]) {
-      return <AnnuityLoan close={closeSideBar} editKey={editKey} />;
+      return <AnnuityLoan close={closeSideBar} editKey={editKey} amount={finAmount}/>;
     } else if (activeComponent === components[1]) {
       return <ForwardLoan close={closeSideBar} editKey={editKey} />;
     } else if (activeComponent === components[2]) {
@@ -97,7 +111,6 @@ function FinanceRequest() {
   };
 
   const handleModulesEdit = (modul, i) => {
-    
     setEditKey(i);
     if (modul?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
       handleSideBar(components[0], 'edit');
@@ -214,7 +227,6 @@ function FinanceRequest() {
   };
 
   const showRepaymentRequestValue = (finModule) => {
-   
     if (
       finModule?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -224,21 +236,21 @@ function FinanceRequest() {
     ) {
       return finModule?.annuityDetails?.repaymentRequest?.rate + ' Rate';
     }
-    if (
-      finModule?.['@type'] === 'VARIABLES_DARLEHEN'
-    ) {
+    if (finModule?.['@type'] === 'VARIABLES_DARLEHEN') {
       return finModule?.repaymentRequest?.RepaymentRateInPercent
         ? finModule?.repaymentRequest?.RepaymentRateInPercent + ' %'
-        :  '';
+        : '';
     } else {
-      console.log(finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent)
-      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %' : '';
+      console.log(finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent);
+      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
+        ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %'
+        : '';
     }
   };
 
   return (
     <>
-      <Box>
+      <Box>{console.log('fins', calculationResults)}
         <Box mb={5}>
           {applicantData?.financeRequirement?.financingModules.length > 0 && (
             <>

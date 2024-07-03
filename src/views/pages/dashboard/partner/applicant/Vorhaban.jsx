@@ -441,7 +441,13 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           </Box>
         </Stack>
         <Box sx={accordian.financingRequest ? { display: 'block' } : { display: 'none' }}>
-          <FinanceRequest submitForms={submitForms} setSubmitForms={setSubmitForms} />
+          <FinanceRequest submitForms={submitForms} setSubmitForms={setSubmitForms} finAmount={
+            calculationResults.total -
+            calculationResults.assetUsed -
+            calculationResults.externalLoanTotal -
+            calculationResults.propertySell -
+            calculationResults.additional -calculationResults.loanAmount
+          }/>
         </Box>
       </Box>
     </>
