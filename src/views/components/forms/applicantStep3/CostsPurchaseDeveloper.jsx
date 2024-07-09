@@ -5,6 +5,7 @@ import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
 import RateList from '../../RateList';
 import { Icon } from '@iconify/react';
+import { FormatNumber } from '@/utils/Formator';
 
 function CostsPurchase({ formik }) {
   const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
@@ -19,8 +20,8 @@ function CostsPurchase({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" /> :{' '}
-            {calculationResults.cTotal} €
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" /> : €{' '}
+            {FormatNumber(calculationResults.cTotal)}
           </Typography>
         </Box>
       </Stack>
@@ -62,17 +63,17 @@ function CostsPurchase({ formik }) {
           </Grid>
 
           <Grid item xs={12} sm={3}>
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
-          <Typography as="label" variant="label4" mb={1}>
-              <Translations text="PLAN_OBJECT_DATA.FINANCE.REACT_ESTATE_TRANFER_TAX" />
-            </Typography>
+            <Stack direction="row" justifyContent="space-between" alignItems="center">
+              <Typography as="label" variant="label4" mb={1}>
+                <Translations text="PLAN_OBJECT_DATA.FINANCE.REACT_ESTATE_TRANFER_TAX" />
+              </Typography>
               <Box>
                 <CustomeToolTip title={<RateList />} arrow>
                   <Icon icon="mingcute:information-line" width="1.2rem" height="1.2rem" />
                 </CustomeToolTip>
               </Box>
             </Stack>
-            
+
             <Box position="relative">
               <CsTextFieldSM
                 fullWidth
@@ -315,7 +316,7 @@ function CostsPurchase({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              €{calculationResults.financialNeeds}
+              € {FormatNumber(calculationResults.financialNeeds)}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
@@ -330,7 +331,6 @@ function CostsPurchase({ formik }) {
                 name="finPurpose.otherCosts.settledCosts"
                 value={formik.values?.finPurpose?.otherCosts?.settledCosts}
                 onChange={formik.handleChange}
-              
                 onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>

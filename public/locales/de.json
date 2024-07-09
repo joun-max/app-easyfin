@@ -3,14 +3,14 @@
   "Home": "Heim",
   "All Leads": "Alle Leads",
   "Partner": "Partner",
-  "INTEGRATIONS":"Integrationen",
-  "INTEGRATIONS_FAILED":"Integration gescheitert",
+  "INTEGRATIONS": "Integrationen",
+  "INTEGRATIONS_FAILED": "Integration gescheitert",
   "List": "Liste",
   "Add partner": "Partner hinzufügen",
   "ADD_NEW": "neue hinzufügen",
   "APPLICANT": "Antragsteller",
   "APPLICANT1": "Antragsteller 1",
-  "APPLICANT2": "Antragsteller 2" ,
+  "APPLICANT2": "Antragsteller 2",
   "REAL_ESTATE_TAB": "Immobilie",
   "PLAN": "Vorhaben",
   "PROPERTY_OBJECT_DATA": "Immobilie objektdaten",
@@ -43,7 +43,7 @@
     "PURPOSE": "Zweck",
     "UPDATED_AT": "Aktualisiert am",
     "CREATED_AT": "Erstellt am",
-    "AGENT_INFO":"Vermittlerinformationen",
+    "AGENT_INFO": "Vermittlerinformationen",
     "BASIC_NFO": "Basis Informationen",
     "ADDRESS": {
       "ADDRESS": "Adresse",
@@ -67,7 +67,7 @@
     "ACTION": "Aktion",
     "YEARS": "Jahre",
     "WITH_SOMEONE": "Mit jemandem",
-    "SELECT":"Wähle bitte"
+    "SELECT": "Wähle bitte"
   },
   "ERRORS": {
     "INVALID_EMAIL": "Ungültige E-Mail",
@@ -113,8 +113,8 @@
     "APPLYING_ALONE": "Alleine bewerben",
     "ADVISOR": "Berater",
     "EXTERNAL_ID": "Externe ID",
-    "PROPERTY_FOUND":"Gefundene Immobilien",
-    "PROPERTY_TYPE":"Art der Immobilie",
+    "PROPERTY_FOUND": "Gefundene Immobilien",
+    "PROPERTY_TYPE": "Art der Immobilie",
     "FINANCING_TYPE": "Finanzierungstyp",
     "PURCHASE_PRICE": "Kaufpreis",
     "CAPITAL_RAISING_AMOUNT": "Betrag der Kapitalbeschaffung",
@@ -138,7 +138,7 @@
     }
   },
   "HOUSEHOLD": {
-    "HOUSEHOLD":"Haushalt",
+    "HOUSEHOLD": "Haushalt",
     "GENDER": {
       "HERR": "Herr",
       "FRAU": "Frau"
@@ -148,30 +148,30 @@
     "FURTHER_CONTACT_OPTION": "Weitere Kontaktmöglichkeit",
     "RESIDENCE_SINCE": "Wohnhaft seit",
     "MARITAL_STATUS": "Familienstand",
-    "SHOW_PREVIOUS_BTN_TEXT":"Voranschrift optional erfassen",
+    "SHOW_PREVIOUS_BTN_TEXT": "Voranschrift optional erfassen",
     "SEPERATION_AGREED": "Wurde zwischen den Partnern Gütertrennung vereinbart?",
     "TAX_ID": "Steuer-ID",
     "IN_GERMANY_SINCE": "In Deutschland seit",
     "RESIDENCE_PERMIT": "Aufenthaltstitel",
     "RESIDENCE_PERMIT_OBJ": {
-      "VISA":"Visum",
-      "RESIDENCE_PERMIT":"Aufenthaltserlaubnis",
-      "SETTELMENT_PERMIT":"Niederlassungserlaubnis",
-      "PERMANENT_PERMIT":"Erlaubnis zum Daueraufenthalt-EU"
+      "VISA": "Visum",
+      "RESIDENCE_PERMIT": "Aufenthaltserlaubnis",
+      "SETTELMENT_PERMIT": "Niederlassungserlaubnis",
+      "PERMANENT_PERMIT": "Erlaubnis zum Daueraufenthalt-EU"
     },
     "LIMITED_UNTILL": "Beschränkt bis",
     "WORK_PERMIT": "Arbeitserlaubnis",
     "WORK_PERMIT_LIMITED_UNTILL": "Arbeitserlaubnis Befristet bis",
     "TYPE_OF_EMPLOYMENT": "Art der Beschäftigung",
-    "TYPE_OF_EMPLOYMENT_OPTION":{
-      "OPTION_1":"Angestellter",
-      "OPTION_2":"Arbeiter",
-      "OPTION_3":"Arbeitsloser",
-      "OPTION_4":"Beamter",
-      "OPTION_5":"Freiberufler",
-      "OPTION_6":"Hausfrau / Hausmann",
-      "OPTION_7":"Rentner",
-      "OPTION_8":"Selbständiger"
+    "TYPE_OF_EMPLOYMENT_OPTION": {
+      "OPTION_1": "Angestellter",
+      "OPTION_2": "Arbeiter",
+      "OPTION_3": "Arbeitsloser",
+      "OPTION_4": "Beamter",
+      "OPTION_5": "Freiberufler",
+      "OPTION_6": "Hausfrau / Hausmann",
+      "OPTION_7": "Rentner",
+      "OPTION_8": "Selbständiger"
     },
     "NET_INCOME": "Einkommen Netto",
     "PROFESSION": "Beruf",
@@ -206,13 +206,13 @@
     "EXPERIENCE": "Erfahrung",
     "HAVE_ANY_APPLICANT_ALREADY_FINANCED": "Hat einer der Antragsteller bereits eine Immobilie finanziert?",
     "ASSETS_INCOME_EXPENCE_LIABILITIES": "Vermögen, Einkommen, Ausgaben, Verbindlichkeiten",
-    "MARITAL_STATUS_OPTIONS":{
-      "OPTION_1":"Verheiratet",
-      "OPTION_2":"Ledig",
-      "OPTION_3":"Getrennt lebend",
-      "OPTION_4":"Geschieden",
-      "OPTION_5":"Eingetragene Lebenspartnerschaft",
-      "OPTION_6":"Verwitwet"
+    "MARITAL_STATUS_OPTIONS": {
+      "OPTION_1": "Verheiratet",
+      "OPTION_2": "Ledig",
+      "OPTION_3": "Getrennt lebend",
+      "OPTION_4": "Geschieden",
+      "OPTION_5": "Eingetragene Lebenspartnerschaft",
+      "OPTION_6": "Verwitwet"
     },
     "ASSETS": {
       "BANKING_AND_SAVINGS": "Bank- und Sparkontostand",
@@ -221,7 +221,7 @@
       "LIFE_INSURANCE": "Lebens-/Rentenversicherung",
       "SAVINGS_PLANS": "Sparpläne",
       "OTHER_ASSETS": "Andere Vermögenswerte",
-      "DETAILS_ERFRASSEN":"Details erfassen"
+      "DETAILS_ERFRASSEN": "Details erfassen"
     },
     "INCOME": {
       "INCOME_FROM_SECONDARY_EMPLOYMENT": "Einkommen aus Nebenbeschäftigung",
@@ -279,7 +279,7 @@
       "RECORD_PROPERTY": "Immobilie erfassen",
       "NO_PROPERTY_AVAILABLE": "Keine Immobilie verfügbar",
       "ADDITIONAL_PROPERTY_DETAILS": "Zusätzliche Angaben zur Immobilie",
-      "COLLECT_ADDITIONAL_DATA": "Zusätzliche Daten sammeln"
+      "COLLECT_ADDITIONAL_DATA": "Weitere Objektdaten erfassen"
     }
   },
   "REAL_ESTATE": {
@@ -368,11 +368,11 @@
     "ADDITIONAL_INFORMATION": {
       "ADDITIONAL_INFORMATION": "Zusätzliche Angaben",
       "FURNISHING": "Ausstattung",
-      "ADDITIONAL_OPTIONS":{
-        "OPTION_1":"Stark gehoben",
-        "OPTION_2":"Gehoben",
-        "OPTION_3":"Mittel",
-        "OPTION_4":"Einfach"
+      "ADDITIONAL_OPTIONS": {
+        "OPTION_1": "Stark gehoben",
+        "OPTION_2": "Gehoben",
+        "OPTION_3": "Mittel",
+        "OPTION_4": "Einfach"
       },
       "STRONG_SUPPORTED": "Stark unterstützt",
       "RAISED": "Erhöht",
@@ -471,9 +471,9 @@
       "CAPITAL_TO_BE_RAISED": "Aufzubringendes Kapital",
       "AMOUNT": "Betrag"
     },
-    "EXTERNAL_LOAN_OBJ":{
-      "LOAN_AMOUNT":"Höhe des Darlehens",
-      "LOAN_INSTALLMENT":"Rate des Darlehens"
+    "EXTERNAL_LOAN_OBJ": {
+      "LOAN_AMOUNT": "Höhe des Darlehens",
+      "LOAN_INSTALLMENT": "Rate des Darlehens"
     },
     "LENDER": "Darlehensgeber",
     "LOAN_AMOUNT": "Darlehensbetrag",
@@ -500,7 +500,7 @@
     },
     "FINANCING_REQUEST": "Finanzierungswunsch",
     "OVERFINANCING": "Überfinanzierung",
-    "LOAN_STILL_NEEDED":"Noch benötigte Darlehen",
+    "LOAN_STILL_NEEDED": "Noch benötigte Darlehen",
     "FINANCE_REQUEST": {
       "LOAN_AMOUNT": "Darlehensbetrag",
       "FIXED_INTEREST_RATE": "Zinsbindung",
@@ -531,10 +531,10 @@
       "PROGRAM_300": "KfW Wohneigentum für Familien (300)",
       "PROGRAM_159": " KfW Altersgerecht Umbauen (159)",
       "MODERNIZE_YOUR_LIVING": "Wohnraum Modernisieren",
-      "DURATION":"Laufzeit",
-      "REPAYMENT_FREE_STARTUP":"Tilgungsfreie Anlaufjahre",
-      "FIXED_INTEREST_RATE":"Zinsbindung",
-      "FINAL_DUE":"Endfällig"
+      "DURATION": "Laufzeit",
+      "REPAYMENT_FREE_STARTUP": "Tilgungsfreie Anlaufjahre",
+      "FIXED_INTEREST_RATE": "Zinsbindung",
+      "FINAL_DUE": "Endfällig"
     }
   },
   "PREFERENCE": {

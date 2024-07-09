@@ -27,6 +27,7 @@ import { zipCode } from '@/data/germanstate';
 import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFinance';
 import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBlocks';
 import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
+import { FormatNumber } from '@/utils/Formator';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const {
@@ -278,7 +279,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             <Box marginLeft="auto">
               <Typography as="p" color="#fff">
                 <Translations text="PLAN_OBJECT_DATA.TOTAL_CAPITAL_REQUIREMENT" />:{' '}
-                {calculationResults.total ? calculationResults.total : 0} €
+                {calculationResults.total ? FormatNumber(calculationResults.total) : 0} €
               </Typography>
             </Box>
           </Stack>
@@ -344,10 +345,12 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           <Box marginLeft="auto">
             <Typography as="p" color="#fff">
               <Translations text="PLAN_OBJECT_DATA.CAPITAL_EMPLOYED" />: €
-              {calculationResults.assetUsed +
-                calculationResults.externalLoanTotal +
-                calculationResults.propertySell +
-                calculationResults.additional}
+              {FormatNumber(
+                calculationResults.assetUsed +
+                  calculationResults.externalLoanTotal +
+                  calculationResults.propertySell +
+                  calculationResults.additional
+              )}
             </Typography>
           </Box>
         </Stack>
@@ -437,15 +440,15 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               (calculationResults.assetUsed + calculationResults.externalLoanTotal) >
             0 ? (
               <>
-                <Typography color="success.main">
+                <Typography color="#068a41">
                   <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €
-                  {finAmount ? finAmount : 0}
+                  {finAmount ? FormatNumber(finAmount) : 0}
                 </Typography>
               </>
             ) : (
               <Typography color="error.main">
                 <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €
-                {Math.abs(finAmount ? finAmount : 0)}
+                {FormatNumber(Math.abs(finAmount ? finAmount : 0))}
               </Typography>
             )}
           </Box>

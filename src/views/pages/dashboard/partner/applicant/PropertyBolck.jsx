@@ -152,7 +152,6 @@ function PropertyBlock({ submitForms, collectData }) {
 
   return (
     <>
-      {console.log('applicant at immo', applicantData)}
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>
@@ -256,8 +255,12 @@ function PropertyBlock({ submitForms, collectData }) {
                         <Typography as="p" variant='label2'>{item?.propertyUses}</Typography>
                       </Grid> */}
                       <Grid item xs={12} sm={4}>
-                        <Button variant="text" size="small" onClick={() => openModal(index)}>
-                          <Icon icon="carbon:document" width={16} />
+                        <Button
+                          variant="text"
+                          size="small"
+                          onClick={() => openModal(index)}
+                          sx={{ alignItems: 'center' }}>
+                          <Icon icon="carbon:document" width={16} style={{ marginRight: '5px' }} />
                           <Translations text="HOUSEHOLD.PROPERTY.COLLECT_ADDITIONAL_DATA" />
                         </Button>
                       </Grid>

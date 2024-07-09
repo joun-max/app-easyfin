@@ -110,3 +110,16 @@ export const EurospaceExportCheck = (id, data) => {
       return err;
     });
 };
+
+export const replaceExportToEuropaceApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/loan-applications/${id}/export-update-europace`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

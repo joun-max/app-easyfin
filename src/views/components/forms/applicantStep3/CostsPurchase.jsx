@@ -18,6 +18,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
 import { Icon } from '@iconify/react';
 import RateList from '../../RateList';
+import { FormatNumber } from '@/utils/Formator';
 
 function CostsPurchase({ formik }) {
   const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
@@ -32,7 +33,8 @@ function CostsPurchase({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: {calculationResults.cTotal} €
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: €{' '}
+            {FormatNumber(calculationResults.cTotal)}
           </Typography>
         </Box>
       </Stack>

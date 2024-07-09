@@ -22,6 +22,7 @@ import {
 import { CsAutoComplete, CsSelect, CsTextField } from '@/@core/components/styledComponents';
 import {
   EurospaceExportCheck,
+  replaceExportToEuropaceApi,
   EurospaceIntigrationLists
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
@@ -65,7 +66,7 @@ function ExportToEuropace({ application, close }) {
 
   const exportToEuropace = async (data) => {
     let accounts = data.account;
-
+    setCheckStatusData([]);
     for (let index = 0; index < accounts.length; index++) {
       setSaveLoading(true);
       setUploading(true);
@@ -84,19 +85,25 @@ function ExportToEuropace({ application, close }) {
         );
         if (res && res.success) {
           setSaveLoading(false);
-          setExportProgress((prevProgress) => {
-            const newProgress = [...prevProgress];
-            newProgress[index] = {
-              ...newProgress[index],
-              loading: false,
-              success: true,
-              error: null
-            };
-            return newProgress;
-          });
-          toast.success('Successfully Exported to europace', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
+          if (res.message === 'Already exported') {
+            setCheckStatusData((prev) => [...prev, res.data]);
+            setUploading(false);
+          } else {
+            setExportProgress((prevProgress) => {
+              const newProgress = [...prevProgress];
+              newProgress[index] = {
+                ...newProgress[index],
+                loading: false,
+                success: true,
+                error: null
+              };
+              return newProgress;
+            });
+            toast.success('Successfully Exported to europace', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+          formik.resetForm();
         } else {
           setSaveLoading(false);
           setExportProgress((prevProgress) => {
@@ -130,6 +137,7 @@ function ExportToEuropace({ application, close }) {
         });
       }
     }
+    setCheckState(true);
     // close();
   };
   const updateProgress = (index, progress) => {
@@ -154,15 +162,15 @@ function ExportToEuropace({ application, close }) {
         if (res && res.success) {
           setEuropaceAccounts(res.data.integrations);
           setEuropaceAllAccounts(res.data.integrations);
-          setExportProgress(
-            res.data.integrations.map((item) => ({
-              loading: false,
-              intigration: item,
-              success: false,
-              error: null,
-              progress: 0
-            }))
-          );
+          // setExportProgress(
+          //   res.data.integrations.map((item) => ({
+          //     loading: false,
+          //     intigration: item,
+          //     success: false,
+          //     error: null,
+          //     progress: 0
+          //   }))
+          // );
           setLoading(false);
         }
       })
@@ -200,12 +208,98 @@ function ExportToEuropace({ application, close }) {
 
   const handleExportCheckbox = (data, e, index) => {
     let val = e.target.checked;
-    let checkData = checkStatusData[index];
+    let updatedItems = [...checkStatusData];
+    updatedItems[index] = { ...updatedItems[index], replace: true };
+    setCheckStatusData(updatedItems);
+  };
+
+  const exportToEuropaceViaPut = async () => {
+    if (checkStatusData && checkStatusData.length > 0) {
+      for (let index = 0; index < checkStatusData.length; index++) {
+        setCheckState(false);
+        setUploading(true);
+        setExportProgress((prevProgress) => {
+          const newProgress = [...prevProgress];
+          newProgress[index] = {
+            loading: true,
+            success: false,
+            error: null,
+            intigration: {
+              settings: {
+                label: checkStatusData[index].label
+              }
+            }
+          };
+          return newProgress;
+        });
+        let sentData = {
+          integration: checkStatusData[index].integrationId,
+          caseId: checkStatusData[index].caseId
+        };
+
+        try {
+          let res = await replaceExportToEuropaceApi(
+            checkStatusData[index].applicationId,
+            sentData
+          );
+          if (res && res.success) {
+            setSaveLoading(false);
+
+            setExportProgress((prevProgress) => {
+              const newProgress = [...prevProgress];
+              newProgress[index] = {
+                ...newProgress[index],
+                loading: false,
+                success: true,
+                error: null
+              };
+              return newProgress;
+            });
+            toast.success('Successfully Exported to europace', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            setSaveLoading(false);
+            setExportProgress((prevProgress) => {
+              const newProgress = [...prevProgress];
+              newProgress[index] = {
+                ...newProgress[index],
+                loading: false,
+                success: false,
+                error: 'Export failed'
+              };
+              return newProgress;
+            });
+            toast.error('Exported to europace failed', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        } catch (error) {
+          setSaveLoading(false);
+          setExportProgress((prevProgress) => {
+            const newProgress = [...prevProgress];
+            newProgress[index] = {
+              ...newProgress[index],
+              loading: false,
+              success: false,
+              error: JSON.stringify(error)
+            };
+            return newProgress;
+          });
+          toast.error(JSON.stringify(error), {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      }
+    } else {
+      toast.error('Nothing found to export');
+    }
   };
 
   return (
     <>
       <SideBarHeader title="Export to europace" close={close} />
+
       {!loading ? (
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={5} mt={4}>
@@ -356,11 +450,11 @@ function ExportToEuropace({ application, close }) {
         </Stack>
       )}
 
-      {checkStatusData.length > 0 && (
+      {checkState && checkStatusData.length > 0 && (
         <>
           {checkStatusData.map((data, index) => {
             return (
-              <>
+              <Box sx={{ marginTop: '2rem' }}>
                 {data.caseId && (
                   <Stack direction="row" alignItems="center" gap={1}>
                     <Box sx={{ width: '50px' }}>
@@ -372,23 +466,38 @@ function ExportToEuropace({ application, close }) {
                     </Box>
                     <Box>
                       <Typography as="label" fontSize={'14px'} htmlFor={`${data.caseId}`}>
-                        Already exported. Would you want to replace it?
+                        Already exported to {data.label}. Would you want to replace it?
                       </Typography>
                     </Box>
                   </Stack>
                 )}
-                {!data.caseId && (
-                  <Stack direction="row" alignItems="center" gap={1}>
+                {/* {!data.caseId && (
+                  <Stack direction="row" alignItems="center" gap={1} sx={{ marginTop: '2rem' }}>
                     <Box sx={{ width: '50px' }}></Box>
                     <Box>No record found. Will be exported.</Box>
                   </Stack>
-                )}
-              </>
+                )} */}
+              </Box>
             );
           })}
-          <Button variant="contained" size="small" sx={{ minWidth: '200px' }}>
-            Export
-          </Button>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" mt={5}>
+            <Button
+              size="small"
+              sx={{ minWidth: '200px' }}
+              variant="outlined"
+              color="error"
+              onClick={() => setCheckState(false)}>
+              Cancel
+            </Button>
+            <Button
+              variant="contained"
+              disabled={!Boolean(checkStatusData.find((item) => item.replace === true))}
+              size="small"
+              sx={{ minWidth: '200px' }}
+              onClick={exportToEuropaceViaPut}>
+              Continue
+            </Button>
+          </Stack>
         </>
       )}
 
@@ -443,7 +552,7 @@ function ExportToEuropace({ application, close }) {
                 </Typography>
               </Box>
             ) : progress.error ? (
-              <Typography variant="body2" color="error">
+              <Typography variant="body2" color="error" sx={{ flex: 1 }}>
                 {progress.error}
               </Typography>
             ) : null}

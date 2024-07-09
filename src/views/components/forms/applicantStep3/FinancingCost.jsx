@@ -3,9 +3,9 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { Stack, Box, Typography, InputAdornment } from '@mui/material';
 import React from 'react';
+import { FormatNumber } from '@/utils/Formator';
 
 function FinancingCost({ formik }) {
-
   const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
 
   return (
@@ -19,7 +19,7 @@ function FinancingCost({ formik }) {
         <Box>
           <Typography as="p">
             <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />:{' '}
-            {formik.values.agentFee} €
+            {FormatNumber(formik.values.agentFee)} €
           </Typography>
         </Box>
       </Stack>
@@ -37,7 +37,7 @@ function FinancingCost({ formik }) {
                 name="agentFee"
                 value={formik.values.agentFee}
                 onChange={formik.handleChange}
-                onBlur={()=>financialNeedsCalculation(formik)}
+                onBlur={() => financialNeedsCalculation(formik)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}

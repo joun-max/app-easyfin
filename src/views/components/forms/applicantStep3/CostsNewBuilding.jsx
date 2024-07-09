@@ -14,6 +14,7 @@ import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
 import RateList from '../../RateList';
 import { Icon } from '@iconify/react';
+import { FormatNumber } from '@/utils/Formator';
 
 function CostsNewBuilding({ formik }) {
   const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
@@ -28,7 +29,8 @@ function CostsNewBuilding({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: {calculationResults.cTotal} €
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: €
+            {FormatNumber(calculationResults.cTotal)}
           </Typography>
         </Box>
       </Stack>
@@ -403,7 +405,7 @@ function CostsNewBuilding({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              €{calculationResults.financialNeeds}
+              € {FormatNumber(calculationResults.financialNeeds)}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>

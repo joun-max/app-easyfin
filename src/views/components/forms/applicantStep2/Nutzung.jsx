@@ -76,7 +76,6 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
             }))
           }));
         } else {
-          console.log('NUTZE VALUES', values);
           setApplicantData((prevState) => ({
             ...prevState,
             financeObject: {

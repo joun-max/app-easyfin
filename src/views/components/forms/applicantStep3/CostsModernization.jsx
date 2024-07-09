@@ -3,10 +3,10 @@ import { Box, Divider, Grid, Stack, Typography, InputAdornment } from '@mui/mate
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
-
+import { FormatNumber } from '@/utils/Formator';
 
 function CostsModernization({ formik }) {
-  const {  calculationResults,financialNeedsCalculation, getPrice } = useAuth();
+  const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
 
   return (
     <>
@@ -18,7 +18,8 @@ function CostsModernization({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: {calculationResults.cTotal} €
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: €
+            {FormatNumber(calculationResults.cTotal)}
           </Typography>
         </Box>
       </Stack>
