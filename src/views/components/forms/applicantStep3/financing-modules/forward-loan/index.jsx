@@ -10,7 +10,7 @@ import {
   Button,
   Box
 } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import { CsTextField } from '@/@core/components/styledComponents';
 import FinanceRequestPopup from '@/views/components/FinanceRequestPopup';
@@ -18,7 +18,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
-function ForwardLoan({ close, editKey = undefined,amount }) {
+function ForwardLoan({ close, editKey = undefined, amount }) {
   const { applicantData, setApplicantData } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -65,7 +65,7 @@ function ForwardLoan({ close, editKey = undefined,amount }) {
             financingModules: moduli
           }
         }));
-           setCaculationResults((prev) => ({
+        setCaculationResults((prev) => ({
           ...prev,
           financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));
@@ -84,7 +84,7 @@ function ForwardLoan({ close, editKey = undefined,amount }) {
             ]
           }
         }));
-           setCaculationResults((prev) => ({
+        setCaculationResults((prev) => ({
           ...prev,
           financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));

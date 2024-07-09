@@ -42,9 +42,9 @@ function Kfw300({ close, editKey = undefined, amount }) {
       kfwEnergieEffizienzStandard: 'KLIMAFREUNDLICH_STANDARD'
     }
   };
-  useEffect(() => {
-    formik.setFieldValue('loanAmount', Math.abs(amount));
-  }, [amount]);
+ React.useEffect(() => {
+   formik.setFieldValue('loanAmount', Math.abs(amount));
+ }, [amount]);
   const formik = useFormik({
     initialValues:
       editKey === 0 || editKey !== undefined
