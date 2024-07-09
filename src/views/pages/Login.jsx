@@ -279,6 +279,7 @@ const Login = () => {
                             control={control}
                             render={({ field: { onChange } }) => (
                               <FormControlLabel
+                                sx={{ fontSize: '14px' }}
                                 control={<Checkbox onChange={onChange} />}
                                 label=" Keep me logged in"
                               />

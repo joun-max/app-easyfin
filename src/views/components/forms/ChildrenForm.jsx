@@ -22,7 +22,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
     <>
       <Stack direction="row" alignItems="center" gap={2} mt={0.5} mb={'12px'}>
         <Box flexBasis={'20%'}>
-          <Typography as="label" variant="body1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="HOUSEHOLD.NAME" />
           </Typography>
           <CsTextFieldSM
@@ -38,7 +38,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
           />
         </Box>
         <Box flexBasis={'13%'}>
-          <Typography as="label" variant="body1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="HOUSEHOLD.DOB" />
           </Typography>
           <CsTextFieldSM
@@ -52,7 +52,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
           />
         </Box>
         <Box flexBasis={'15%'}>
-          <Typography as="label" variant="body1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="HOUSEHOLD.CILD_BENIFIT" />
           </Typography>
           <FormControl fullWidth>
@@ -65,11 +65,13 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 setChildValue(e.target.value, i, 'childBenefit');
               }}>
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={false}
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={true}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
@@ -78,7 +80,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
           </FormControl>
         </Box>
         <Box flexBasis={'15%'}>
-          <Typography as="label" variant="body1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="HOUSEHOLD.MAINTENAINCE_INCOME" />
           </Typography>
           <FormControl fullWidth>
@@ -90,8 +92,8 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               onChange={(e) => {
                 setChildValue(e.target.value, i, 'ismaintenance');
               }}>
-              
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 // checked={item.ismaintenance === 'false'  ? true : false}
                 value={false}
                 defaultChecked
@@ -99,6 +101,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 checked={item.maintenance || item.ismaintenance === 'true' ? true : false}
                 value={true}
                 control={<Radio />}
@@ -107,10 +110,10 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             </RadioGroup>
           </FormControl>
         </Box>
-        {console.log('aaaaaaaacccc',item)}
+        {console.log('aaaaaaaacccc', item)}
         {(item.ismaintenance === 'true' || item.maintenance) && (
           <Box flexBasis={'10%'}>
-            <Typography as="label" variant="body1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
             </Typography>
             <CsTextFieldSM
@@ -125,7 +128,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
           </Box>
         )}
         <Box flex={1} flexBasis={'18%'}>
-          <Typography as="label" variant="body1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />
           </Typography>
           <FormControl fullWidth>
@@ -138,11 +141,13 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 setChildValue(e.target.value, i, 'referenceId');
               }}>
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={false}
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={applicantData.households?.['0'].applicants?.firstApplicant?.referenceId}
                 control={<Radio />}
                 label={<Translations text="APPLICANT1" />}
@@ -150,6 +155,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
 
               {applicantData.households?.['0'].applicants?.secondApplicant?.referenceId && (
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value={applicantData.households?.['0'].applicants?.secondApplicant?.referenceId}
                   control={<Radio />}
                   label={<Translations text="APPLICANT2" />}

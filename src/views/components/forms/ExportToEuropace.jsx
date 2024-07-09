@@ -20,7 +20,10 @@ import {
   LinearProgress
 } from '@mui/material';
 import { CsAutoComplete, CsSelect, CsTextField } from '@/@core/components/styledComponents';
-import { EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
+import {
+  EurospaceExportCheck,
+  EurospaceIntigrationLists
+} from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
 import { useFormik } from 'formik';
 import Translations from '@/layouts/components/Translations';
@@ -38,7 +41,9 @@ function ExportToEuropace({ application, close }) {
   const [options, setOptions] = useState([application]);
   const loadApplicant = open && options.length === 0;
   const [exportProgress, setExportProgress] = useState([]);
-  const [uploading,setUploading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [checkState, setCheckState] = useState(false);
+  const [checkStatusData, setCheckStatusData] = useState([]);
 
   const initialState = {
     service: 'BAUFI_SMART',
@@ -59,11 +64,11 @@ function ExportToEuropace({ application, close }) {
   });
 
   const exportToEuropace = async (data) => {
-    let noItration = data.account;
-   
-    for (let index = 0; index < noItration.length; index++) {
+    let accounts = data.account;
+
+    for (let index = 0; index < accounts.length; index++) {
       setSaveLoading(true);
-      setUploading(true)
+      setUploading(true);
       setExportProgress((prevProgress) => {
         const newProgress = [...prevProgress];
         newProgress[index] = { ...newProgress[index], loading: true, success: false, error: null };
@@ -74,12 +79,19 @@ function ExportToEuropace({ application, close }) {
         integration: data.account[index]
       };
       try {
-        let res = await exportToEuropaceApi(data.applicant.id, sentData,(progress) => updateProgress(index, progress));
+        let res = await exportToEuropaceApi(data.applicant.id, sentData, (progress) =>
+          updateProgress(index, progress)
+        );
         if (res && res.success) {
           setSaveLoading(false);
           setExportProgress((prevProgress) => {
             const newProgress = [...prevProgress];
-            newProgress[index] = { ...newProgress[index], loading: false, success: true, error: null };
+            newProgress[index] = {
+              ...newProgress[index],
+              loading: false,
+              success: true,
+              error: null
+            };
             return newProgress;
           });
           toast.success('Successfully Exported to europace', {
@@ -89,7 +101,12 @@ function ExportToEuropace({ application, close }) {
           setSaveLoading(false);
           setExportProgress((prevProgress) => {
             const newProgress = [...prevProgress];
-            newProgress[index] = { ...newProgress[index], loading: false, success: false, error: 'Export failed' };
+            newProgress[index] = {
+              ...newProgress[index],
+              loading: false,
+              success: false,
+              error: 'Export failed'
+            };
             return newProgress;
           });
           toast.error('Exported to europace failed', {
@@ -100,7 +117,12 @@ function ExportToEuropace({ application, close }) {
         setSaveLoading(false);
         setExportProgress((prevProgress) => {
           const newProgress = [...prevProgress];
-          newProgress[index] = { ...newProgress[index], loading: false, success: false, error: JSON.stringify(error) };
+          newProgress[index] = {
+            ...newProgress[index],
+            loading: false,
+            success: false,
+            error: JSON.stringify(error)
+          };
           return newProgress;
         });
         toast.error(JSON.stringify(error), {
@@ -176,6 +198,11 @@ function ExportToEuropace({ application, close }) {
     return value;
   }, [formik.values.account]);
 
+  const handleExportCheckbox = (data, e, index) => {
+    let val = e.target.checked;
+    let checkData = checkStatusData[index];
+  };
+
   return (
     <>
       <SideBarHeader title="Export to europace" close={close} />
@@ -193,9 +220,24 @@ function ExportToEuropace({ application, close }) {
                   name="service"
                   onChange={formik.handleChange}
                   defaultValue={'BAUFI_SMART'}>
-                  <FormControlLabel value="BAUFI_SMART" control={<Radio />} label="Baufismart" />
-                  <FormControlLabel value="KREDIT_SMART" control={<Radio />} label="Kreditsmart" />
-                  <FormControlLabel value="all" control={<Radio />} label="All" />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="BAUFI_SMART"
+                    control={<Radio />}
+                    label="Baufismart"
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="KREDIT_SMART"
+                    control={<Radio />}
+                    label="Kreditsmart"
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="all"
+                    control={<Radio />}
+                    label="All"
+                  />
                 </RadioGroup>
               </FormControl>
             </Grid>
@@ -313,10 +355,50 @@ function ExportToEuropace({ application, close }) {
           <CircularProgress />
         </Stack>
       )}
+
+      {checkStatusData.length > 0 && (
+        <>
+          {checkStatusData.map((data, index) => {
+            return (
+              <>
+                {data.caseId && (
+                  <Stack direction="row" alignItems="center" gap={1}>
+                    <Box sx={{ width: '50px' }}>
+                      <Checkbox
+                        id={`${data.caseId}`}
+                        size="small"
+                        onChange={(e) => handleExportCheckbox(data, e, index)}
+                      />
+                    </Box>
+                    <Box>
+                      <Typography as="label" fontSize={'14px'} htmlFor={`${data.caseId}`}>
+                        Already exported. Would you want to replace it?
+                      </Typography>
+                    </Box>
+                  </Stack>
+                )}
+                {!data.caseId && (
+                  <Stack direction="row" alignItems="center" gap={1}>
+                    <Box sx={{ width: '50px' }}></Box>
+                    <Box>No record found. Will be exported.</Box>
+                  </Stack>
+                )}
+              </>
+            );
+          })}
+          <Button variant="contained" size="small" sx={{ minWidth: '200px' }}>
+            Export
+          </Button>
+        </>
+      )}
+
       {exportProgress.length > 0 &&
         uploading &&
         exportProgress.map((progress, index) => (
-          <Box key={index} sx={{ display: 'flex', flexDirection: 'row',alignItems:"center" ,gap: '16px' }} mt={6}>
+          <Box
+            key={index}
+            sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '16px' }}
+            mt={6}>
             <Stack direction="row" alignItems="center" gap={'5px'}>
               <Box>
                 {progress.success && (
@@ -340,11 +422,25 @@ function ExportToEuropace({ application, close }) {
                 <LinearProgress style={{ flex: 1, marginRight: 8 }} />
               </Box>
             ) : progress.success ? (
-              <Box sx={{flex:1,textAlign:"right",display:"flex",flexDirection:"row",gap:"8px",justifyContent:"end",alignItems:"center"}}>
-              <Icon icon="lets-icons:check-fill" width="1.5em" height="1.5em"  style={{color: "#36c723"}} />
-              <Typography variant="body2" color="primary" >
-                Completed
-              </Typography>
+              <Box
+                sx={{
+                  flex: 1,
+                  textAlign: 'right',
+                  display: 'flex',
+                  flexDirection: 'row',
+                  gap: '8px',
+                  justifyContent: 'end',
+                  alignItems: 'center'
+                }}>
+                <Icon
+                  icon="lets-icons:check-fill"
+                  width="1.5em"
+                  height="1.5em"
+                  style={{ color: '#36c723' }}
+                />
+                <Typography variant="body2" color="primary">
+                  Completed
+                </Typography>
               </Box>
             ) : progress.error ? (
               <Typography variant="body2" color="error">

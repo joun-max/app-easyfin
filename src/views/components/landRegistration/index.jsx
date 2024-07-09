@@ -126,8 +126,8 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
       <Box className={type ? 'bg_main' : ''} mt={2} p={3}>
         {(!captureLandRegister ||
           formik.values['@type'] === LandRegInfoRecordEnum.KEINE_GRUNDBUCHANGABE) && (
-          <Button variant="contained" siza="small" onClick={handlecaptureLandRegister}>
-            <Translations text="REAL_ESTATE.LAND_REGISTER.CAPTURE_LAND_REGISTER" />:
+          <Button variant="contained" size="small" onClick={handlecaptureLandRegister}>
+            <Translations text="REAL_ESTATE.LAND_REGISTER.CAPTURE_LAND_REGISTER" />
           </Button>
         )}
         {(captureLandRegister ||

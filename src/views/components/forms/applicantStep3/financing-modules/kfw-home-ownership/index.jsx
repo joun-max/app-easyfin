@@ -18,7 +18,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, KfwProgramEnum } from '@/utils/LoanAppEnums ';
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
 
-function KfwHomeOwnership({ close, editKey = undefined }) {
+function KfwHomeOwnership({ close, editKey = undefined,amount }) {
   const { applicantData, setApplicantData } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -38,7 +38,9 @@ function KfwHomeOwnership({ close, editKey = undefined }) {
       '@type': KfwProgramEnum.KFW_PROGRAMM_124
     }
   };
-
+  useEffect(() => {
+    formik.setFieldValue('loanAmount', Math.abs(amount));
+  }, [amount]);
   const formik = useFormik({
     initialValues:
       editKey === 0 || editKey !== undefined
@@ -58,6 +60,10 @@ function KfwHomeOwnership({ close, editKey = undefined }) {
             financingModules: moduli
           }
         }));
+           setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        }));
         close();
       } else {
         setApplicantData((prevState) => ({
@@ -72,6 +78,10 @@ function KfwHomeOwnership({ close, editKey = undefined }) {
               }
             ]
           }
+        }));
+           setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));
         close();
       }

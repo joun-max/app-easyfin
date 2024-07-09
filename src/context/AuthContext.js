@@ -45,12 +45,12 @@ const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(defaultProvider.loading);
   const [calculationResults, setCaculationResults] = useState({
     financialNeeds: 0,
-    loanAmount:0,
-    financeAmount:0,
-    assetUsed:0,
-    externalLoanTotal:0,
-    propertySell:0,
-    additional:0
+    loanAmount: 0,
+    financeAmount: 0,
+    assetUsed: 0,
+    externalLoanTotal: 0,
+    propertySell: 0,
+    additional: 0
   });
   // ** Hooks
   const router = useRouter();
@@ -141,21 +141,30 @@ const AuthProvider = ({ children }) => {
         let settledCosts = formik.values?.finPurpose?.otherCosts?.settledCosts
           ? parseFloat(formik.values?.finPurpose?.otherCosts?.settledCosts)
           : 0;
-        const realStateTax = formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
-          ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
-          : getPrice('realEstateTransferTax_worthEuro', formik)
+        const realStateTax =
+          formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
+            ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+            : getPrice('realEstateTransferTax_worthEuro', formik);
 
-        const notaryFee = formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
-          : getPrice('notaryFee_euro', formik);
+        const notaryFee =
+          formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
+            ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
+            : getPrice('notaryFee_euro', formik);
 
-        const brokrageFee = formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
-          : getPrice('brokerageFee_EURO', formik)
-        const consultantFee = formik.values?.agentFee
-        total = purchasePrice + furnitureCost + otherCosts + Number(realStateTax) + Number(notaryFee) + Number(brokrageFee)
-        cTotal = total - settledCosts
-        gTotal = (Number(cTotal) + Number(consultantFee))
+        const brokrageFee =
+          formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
+            ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
+            : getPrice('brokerageFee_EURO', formik);
+        const consultantFee = formik.values?.agentFee;
+        total =
+          purchasePrice +
+          furnitureCost +
+          otherCosts +
+          Number(realStateTax) +
+          Number(notaryFee) +
+          Number(brokrageFee);
+        cTotal = total - settledCosts;
+        gTotal = Number(cTotal) + Number(consultantFee);
 
         setCaculationResults((prevState) => ({
           ...prevState,
@@ -165,165 +174,218 @@ const AuthProvider = ({ children }) => {
         }));
         break;
       }
-      case 'KAUF': {
-        const purchasePrice = formik.values?.finPurpose?.purchasePrice
-          ? parseFloat(formik.values?.finPurpose?.purchasePrice)
-          : 0;
-        let furnitureCost = formik.values?.finPurpose?.otherCosts?.furnitureCosts
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.furnitureCosts)
-          : 0;
-        let otherCosts = formik.values?.finPurpose?.otherCosts?.otherCosts?.amount
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.otherCosts?.amount)
-          : 0;
-        let settledCosts = formik.values?.finPurpose?.otherCosts?.settledCosts
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.settledCosts)
-          : 0;
-        let modernizationCosts = formik.values?.finPurpose?.modernizationCostsCapture?.modernizationCostsIncludingOwnServices
-          ? parseFloat(formik.values?.finPurpose?.modernizationCostsCapture?.modernizationCostsIncludingOwnServices)
-          : 0;
-        let renovationCosts = formik.values?.finPurpose?.modernizationCostsCapture?.renovationCosts
-          ? parseFloat(formik.values?.finPurpose?.modernizationCostsCapture?.renovationCosts)
-          : 0;
-        const realStateTax = formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
-          ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
-          : getPrice('realEstateTransferTax_worthEuro', formik)
+      case 'KAUF':
+        {
+          const purchasePrice = formik.values?.finPurpose?.purchasePrice
+            ? parseFloat(formik.values?.finPurpose?.purchasePrice)
+            : 0;
+          let furnitureCost = formik.values?.finPurpose?.otherCosts?.furnitureCosts
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.furnitureCosts)
+            : 0;
+          let otherCosts = formik.values?.finPurpose?.otherCosts?.otherCosts?.amount
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.otherCosts?.amount)
+            : 0;
+          let settledCosts = formik.values?.finPurpose?.otherCosts?.settledCosts
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.settledCosts)
+            : 0;
+          let modernizationCosts = formik.values?.finPurpose?.modernizationCostsCapture
+            ?.modernizationCostsIncludingOwnServices
+            ? parseFloat(
+                formik.values?.finPurpose?.modernizationCostsCapture
+                  ?.modernizationCostsIncludingOwnServices
+              )
+            : 0;
+          let renovationCosts = formik.values?.finPurpose?.modernizationCostsCapture
+            ?.renovationCosts
+            ? parseFloat(formik.values?.finPurpose?.modernizationCostsCapture?.renovationCosts)
+            : 0;
+          const realStateTax =
+            formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
+              ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+              : getPrice('realEstateTransferTax_worthEuro', formik);
 
-        const notaryFee = formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
-          : getPrice('notaryFee_euro', formik);
+          const notaryFee =
+            formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
+              ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
+              : getPrice('notaryFee_euro', formik);
 
-        const brokrageFee = formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
-          : getPrice('brokerageFee_EURO', formik)
-        const consultantFee = formik.values?.agentFee
-        total = purchasePrice + furnitureCost + otherCosts + Number(realStateTax) + Number(notaryFee) + Number(brokrageFee) + modernizationCosts + renovationCosts
-        cTotal = total - settledCosts
-        gTotal = (Number(cTotal) + Number(consultantFee))
+          const brokrageFee =
+            formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
+              ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
+              : getPrice('brokerageFee_EURO', formik);
+          const consultantFee = formik.values?.agentFee;
+          total =
+            purchasePrice +
+            furnitureCost +
+            otherCosts +
+            Number(realStateTax) +
+            Number(notaryFee) +
+            Number(brokrageFee) +
+            modernizationCosts +
+            renovationCosts;
+          cTotal = total - settledCosts;
+          gTotal = Number(cTotal) + Number(consultantFee);
 
-        setCaculationResults((prevState) => ({
-          ...prevState,
-          financialNeeds: parseFloat(total.toFixed(2)),
-          total: parseFloat(gTotal.toFixed(2)),
-          cTotal
-        }));
-      }
+          setCaculationResults((prevState) => ({
+            ...prevState,
+            financialNeeds: parseFloat(total.toFixed(2)),
+            total: parseFloat(gTotal.toFixed(2)),
+            cTotal
+          }));
+        }
         break;
-      case 'NEUBAU': {
+      case 'NEUBAU':
+        {
+          const purchasePrice = formik.values?.finPurpose?.propertyCosts?.landPurchasePrice
+            ? parseFloat(formik.values?.finPurpose?.propertyCosts?.landPurchasePrice)
+            : 0;
+          const developmentCost = formik.values?.finPurpose?.propertyCosts?.developmentCosts
+            ? parseFloat(formik.values?.finPurpose?.propertyCosts?.developmentCosts)
+            : 0;
+          const outdoorCost = formik.values?.finPurpose?.outdoorFacilities
+            ? parseFloat(formik.values?.finPurpose?.outdoorFacilities)
+            : 0;
+          const productionCostsIncludingOwnServices = formik.values?.finPurpose
+            ?.productionCostsIncludingOwnServices
+            ? parseFloat(formik.values?.finPurpose?.productionCostsIncludingOwnServices)
+            : 0;
+          const incidentalConstructionCosts = formik.values?.finPurpose?.incidentalConstructionCosts
+            ? parseFloat(formik.values?.finPurpose?.incidentalConstructionCosts)
+            : 0;
+          let furnitureCost = formik.values?.finPurpose?.otherCosts?.furnitureCosts
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.furnitureCosts)
+            : 0;
+          let otherCosts = formik.values?.finPurpose?.otherCosts?.otherCosts?.amount
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.otherCosts?.amount)
+            : 0;
+          let settledCosts = formik.values?.finPurpose?.otherCosts?.settledCosts
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.settledCosts)
+            : 0;
+          const realStateTax =
+            formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
+              ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+              : getPrice('realEstateTransferTax_worthEuro', formik);
 
-        const purchasePrice = formik.values?.finPurpose?.propertyCosts?.landPurchasePrice
-          ? parseFloat(formik.values?.finPurpose?.propertyCosts?.landPurchasePrice)
-          : 0;
-        const developmentCost = formik.values?.finPurpose?.propertyCosts?.developmentCosts
-          ? parseFloat(formik.values?.finPurpose?.propertyCosts?.developmentCosts)
-          : 0;
-        const outdoorCost = formik.values?.finPurpose?.outdoorFacilities
-          ? parseFloat(formik.values?.finPurpose?.outdoorFacilities)
-          : 0;
-        const productionCostsIncludingOwnServices = formik.values?.finPurpose?.productionCostsIncludingOwnServices
-          ? parseFloat(formik.values?.finPurpose?.productionCostsIncludingOwnServices)
-          : 0;
-        const incidentalConstructionCosts = formik.values?.finPurpose?.incidentalConstructionCosts
-          ? parseFloat(formik.values?.finPurpose?.incidentalConstructionCosts)
-          : 0;
-        let furnitureCost = formik.values?.finPurpose?.otherCosts?.furnitureCosts
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.furnitureCosts)
-          : 0;
-        let otherCosts = formik.values?.finPurpose?.otherCosts?.otherCosts?.amount
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.otherCosts?.amount)
-          : 0;
-        let settledCosts = formik.values?.finPurpose?.otherCosts?.settledCosts
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.settledCosts)
-          : 0;
-        const realStateTax = formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
-          ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
-          : getPrice('realEstateTransferTax_worthEuro', formik)
+          const notaryFee =
+            formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
+              ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
+              : getPrice('notaryFee_euro', formik);
 
-        const notaryFee = formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
-          : getPrice('notaryFee_euro', formik);
+          const brokrageFee =
+            formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
+              ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
+              : getPrice('brokerageFee_EURO', formik);
+          const consultantFee = formik.values?.agentFee;
+          total =
+            purchasePrice +
+            furnitureCost +
+            otherCosts +
+            developmentCost +
+            outdoorCost +
+            productionCostsIncludingOwnServices +
+            incidentalConstructionCosts +
+            Number(realStateTax) +
+            Number(notaryFee) +
+            Number(brokrageFee);
+          cTotal = total - settledCosts;
+          gTotal = Number(cTotal) + Number(consultantFee);
 
-        const brokrageFee = formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
-          : getPrice('brokerageFee_EURO', formik)
-        const consultantFee = formik.values?.agentFee
-        total = purchasePrice + furnitureCost + otherCosts + developmentCost + outdoorCost + productionCostsIncludingOwnServices + incidentalConstructionCosts + Number(realStateTax) + Number(notaryFee) + Number(brokrageFee)
-        cTotal = total - settledCosts
-        gTotal = (Number(cTotal) + Number(consultantFee))
-
-        setCaculationResults((prevState) => ({
-          ...prevState,
-          financialNeeds: parseFloat(total.toFixed(2)),
-          total: parseFloat(gTotal.toFixed(2)),
-          cTotal
-        }));
-      }
+          setCaculationResults((prevState) => ({
+            ...prevState,
+            financialNeeds: parseFloat(total.toFixed(2)),
+            total: parseFloat(gTotal.toFixed(2)),
+            cTotal
+          }));
+        }
         break;
-      case 'MODERNISIERUNG_UMBAU_ANBAU': {
-        const purchasePrice = formik.values?.finPurpose?.propertyCosts?.landPurchasePrice
-          ? parseFloat(formik.values?.finPurpose?.propertyCosts?.landPurchasePrice)
-          : 0;
+      case 'MODERNISIERUNG_UMBAU_ANBAU':
+        {
+          const purchasePrice = formik.values?.finPurpose?.propertyCosts?.landPurchasePrice
+            ? parseFloat(formik.values?.finPurpose?.propertyCosts?.landPurchasePrice)
+            : 0;
 
-        let furnitureCost = formik.values?.finPurpose?.otherCosts?.furnitureCosts
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.furnitureCosts)
-          : 0;
-        let otherCosts = formik.values?.finPurpose?.otherCosts?.otherCosts?.amount
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.otherCosts?.amount)
-          : 0;
-        let settledCosts = formik.values?.finPurpose?.otherCosts?.settledCosts
-          ? parseFloat(formik.values?.finPurpose?.otherCosts?.settledCosts)
-          : 0;
-        let morderizationCost = formik.values?.finPurpose?.modernizationCosts?.modernizationCostsIncludingOwnServices
-          ? parseFloat(formik.values?.finPurpose?.modernizationCosts?.modernizationCostsIncludingOwnServices)
-          : 0;
-        let renovationCost = formik.values?.finPurpose?.modernizationCosts?.modernizationCostsIncludingOwnServices
-          ? parseFloat(formik.values?.finPurpose?.modernizationCosts?.modernizationCostsIncludingOwnServices)
-          : 0;
-        const realStateTax = formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
-          ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
-          : getPrice('realEstateTransferTax_worthEuro', formik)
+          let furnitureCost = formik.values?.finPurpose?.otherCosts?.furnitureCosts
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.furnitureCosts)
+            : 0;
+          let otherCosts = formik.values?.finPurpose?.otherCosts?.otherCosts?.amount
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.otherCosts?.amount)
+            : 0;
+          let settledCosts = formik.values?.finPurpose?.otherCosts?.settledCosts
+            ? parseFloat(formik.values?.finPurpose?.otherCosts?.settledCosts)
+            : 0;
+          let morderizationCost = formik.values?.finPurpose?.modernizationCosts
+            ?.modernizationCostsIncludingOwnServices
+            ? parseFloat(
+                formik.values?.finPurpose?.modernizationCosts
+                  ?.modernizationCostsIncludingOwnServices
+              )
+            : 0;
+          let renovationCost = formik.values?.finPurpose?.modernizationCosts
+            ?.modernizationCostsIncludingOwnServices
+            ? parseFloat(
+                formik.values?.finPurpose?.modernizationCosts
+                  ?.modernizationCostsIncludingOwnServices
+              )
+            : 0;
+          const realStateTax =
+            formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
+              ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+              : getPrice('realEstateTransferTax_worthEuro', formik);
 
-        const notaryFee = formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
-          : getPrice('notaryFee_euro', formik);
+          const notaryFee =
+            formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
+              ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
+              : getPrice('notaryFee_euro', formik);
 
-        const brokrageFee = formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
-          ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
-          : getPrice('brokerageFee_EURO', formik)
-        const consultantFee = formik.values?.agentFee
-        total = purchasePrice + furnitureCost + morderizationCost + renovationCost + otherCosts + Number(realStateTax) + Number(notaryFee) + Number(brokrageFee)
-        cTotal = total - settledCosts
-        gTotal = (Number(cTotal) + Number(consultantFee))
+          const brokrageFee =
+            formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
+              ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
+              : getPrice('brokerageFee_EURO', formik);
+          const consultantFee = formik.values?.agentFee;
+          total =
+            purchasePrice +
+            furnitureCost +
+            morderizationCost +
+            renovationCost +
+            otherCosts +
+            Number(realStateTax) +
+            Number(notaryFee) +
+            Number(brokrageFee);
+          cTotal = total - settledCosts;
+          gTotal = Number(cTotal) + Number(consultantFee);
 
-        setCaculationResults((prevState) => ({
-          ...prevState,
-          financialNeeds: parseFloat(total.toFixed(2)),
-          total: parseFloat(gTotal.toFixed(2)),
-          cTotal
-        }));
-      }
+          setCaculationResults((prevState) => ({
+            ...prevState,
+            financialNeeds: parseFloat(total.toFixed(2)),
+            total: parseFloat(gTotal.toFixed(2)),
+            cTotal
+          }));
+        }
         break;
-      case 'ANSCHLUSSFINANZIERUNG': {
-        const consultantFee = formik.values?.agentFee
-        gTotal = Number(consultantFee)
-        setCaculationResults((prevState) => ({
-          ...prevState,
-          financialNeeds: parseFloat(total.toFixed(2)),
-          total: parseFloat(gTotal.toFixed(2)),
-          cTotal
-        }));
-      }
+      case 'ANSCHLUSSFINANZIERUNG':
+        {
+          const consultantFee = formik.values?.agentFee;
+          gTotal = Number(consultantFee);
+          setCaculationResults((prevState) => ({
+            ...prevState,
+            financialNeeds: parseFloat(total.toFixed(2)),
+            total: parseFloat(gTotal.toFixed(2)),
+            cTotal
+          }));
+        }
         break;
-      case 'KAPITALBESCHAFFUNG': {
-        const consultantFee = formik.values?.agentFee
-        gTotal = Number(consultantFee)
+      case 'KAPITALBESCHAFFUNG':
+        {
+          const consultantFee = formik.values?.agentFee;
+          gTotal = Number(consultantFee);
 
-        setCaculationResults((prevState) => ({
-          ...prevState,
-          financialNeeds: parseFloat(total.toFixed(2)),
-          total: parseFloat(gTotal.toFixed(2)),
-          cTotal
-        }));
-      }
+          setCaculationResults((prevState) => ({
+            ...prevState,
+            financialNeeds: parseFloat(total.toFixed(2)),
+            total: parseFloat(gTotal.toFixed(2)),
+            cTotal
+          }));
+        }
         break;
 
       default:
@@ -333,61 +395,77 @@ const AuthProvider = ({ children }) => {
 
   const AssetsCapitalCalculation = (formik, val = undefined) => {
     // debugger
-    const buildingSavingContracts = formik.values?.buildingSavingContracts && formik.values?.buildingSavingContracts.reduce(
-      (accumulator, currentValue) => accumulator + (currentValue.usage?.maxAmountToBeDeposited ? currentValue.usage?.maxAmountToBeDeposited : 0),
-      0,
-    );
-    const lifeOrPensionInsurance = formik.values?.lifeOrPensionInsurance && formik.values?.lifeOrPensionInsurance.reduce(
-      (accumulator, currentValue) => accumulator + (currentValue?.usage?.maxAmountToBeDeposited ? currentValue?.usage?.maxAmountToBeDeposited : 0),
-      0,
-    );
-    const totalBankAndSavingsBalance = formik.values.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited ?? 0
-    const totalOtherAssets = formik.values.totalOtherAssets?.usage?.maxAmountToBeDeposited ?? 0
+    const buildingSavingContracts =
+      formik.values?.buildingSavingContracts &&
+      formik.values?.buildingSavingContracts.reduce(
+        (accumulator, currentValue) =>
+          accumulator +
+          (currentValue.usage?.maxAmountToBeDeposited
+            ? currentValue.usage?.maxAmountToBeDeposited
+            : 0),
+        0
+      );
+    const lifeOrPensionInsurance =
+      formik.values?.lifeOrPensionInsurance &&
+      formik.values?.lifeOrPensionInsurance.reduce(
+        (accumulator, currentValue) =>
+          accumulator +
+          (currentValue?.usage?.maxAmountToBeDeposited
+            ? currentValue?.usage?.maxAmountToBeDeposited
+            : 0),
+        0
+      );
+    const totalBankAndSavingsBalance =
+      formik.values.totalBankAndSavingsBalance?.usage?.maxAmountToBeDeposited ?? 0;
+    const totalOtherAssets = formik.values.totalOtherAssets?.usage?.maxAmountToBeDeposited ?? 0;
 
+    const totalPortfolioAssets =
+      formik.values.totalPortfolioAssets?.usage?.maxAmountToBeDeposited ?? 0;
 
-    const totalPortfolioAssets = formik.values.totalPortfolioAssets?.usage?.maxAmountToBeDeposited ?? 0
+    const totalSavingsPlans = formik.values.totalSavingsPlans?.usage?.maxAmountToBeDeposited ?? 0;
 
-
-    const totalSavingsPlans = formik.values.totalSavingsPlans?.usage?.maxAmountToBeDeposited ?? 0
-
-    let total = buildingSavingContracts + lifeOrPensionInsurance + totalBankAndSavingsBalance + totalOtherAssets + totalPortfolioAssets + totalSavingsPlans
+    let total =
+      buildingSavingContracts +
+      lifeOrPensionInsurance +
+      totalBankAndSavingsBalance +
+      totalOtherAssets +
+      totalPortfolioAssets +
+      totalSavingsPlans;
     setCaculationResults((prevState) => ({
       ...prevState,
       assetUsed: total
     }));
-
-  }
+  };
 
   const unSecuredLoanCalculation = (formik) => {
-
     let total = formik.values?.unsecuredExternalLoans.reduce(
-      (accumulator, currentValue) => accumulator + (currentValue?.amount ? currentValue?.amount : 0),
-      0,
+      (accumulator, currentValue) =>
+        accumulator + (currentValue?.amount ? currentValue?.amount : 0),
+      0
     );
     setCaculationResults((prevState) => ({
       ...prevState,
       externalLoanTotal: total
     }));
-  }
-
+  };
 
   const propertyUseCalculation = (formik) => {
     // debugger
-    let total1=0;
-    let total2=0;
+    let total1 = 0;
+    let total2 = 0;
 
-    if(formik.values.ExistingImmobilien.length >0){
-      formik.values.ExistingImmobilien.map(property=>{
-        if(
-          property.use===ExistingImmobilienUseEnum.VERKAUFEN
-        ){
-          total1 = total1 + (property?.maxAmountToBePaidOnSale ? property?.maxAmountToBePaidOnSale : property.marketValue)
-        }else if(
-          property.use===ExistingImmobilienUseEnum.ALS_ZUSATZSICHERHEIT
-        ){
-          total2 = total2 + property.marketValue
+    if (formik.values.ExistingImmobilien.length > 0) {
+      formik.values.ExistingImmobilien.map((property) => {
+        if (property.use === ExistingImmobilienUseEnum.VERKAUFEN) {
+          total1 =
+            total1 +
+            (property?.maxAmountToBePaidOnSale
+              ? property?.maxAmountToBePaidOnSale
+              : property.marketValue);
+        } else if (property.use === ExistingImmobilienUseEnum.ALS_ZUSATZSICHERHEIT) {
+          total2 = total2 + property.marketValue;
         }
-      })
+      });
     }
 
     setCaculationResults((prevState) => ({
@@ -395,15 +473,21 @@ const AuthProvider = ({ children }) => {
       propertySell: total1,
       additional: total2
     }));
-  }
+  };
 
   const getPrice = (name, formik) => {
     // debugger;
-    if (formik.values?.finPurpose?.purchasePrice || formik.values?.finPurpose?.propertyCosts?.landPurchasePrice) {
+    if (
+      formik.values?.finPurpose?.purchasePrice ||
+      formik.values?.finPurpose?.propertyCosts?.landPurchasePrice
+    ) {
       if (name === 'realEstateTransferTax_worthEuro') {
         if (formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) {
           let rate;
-          if (formik.values?.finPurpose?.['@type'] === 'KAUF' || formik.values?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER') {
+          if (
+            formik.values?.finPurpose?.['@type'] === 'KAUF' ||
+            formik.values?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER'
+          ) {
             rate =
               (parseFloat(formik.values?.finPurpose?.purchasePrice) *
                 formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) /
@@ -413,9 +497,7 @@ const AuthProvider = ({ children }) => {
               (parseFloat(formik.values?.finPurpose?.propertyCosts?.landPurchasePrice) *
                 formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) /
               100;
-
           }
-
 
           return rate;
         } else {
@@ -424,7 +506,10 @@ const AuthProvider = ({ children }) => {
       } else if (name === 'notaryFee_euro') {
         if (formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth) {
           let rate;
-          if (formik.values?.finPurpose?.['@type'] === 'KAUF' || formik.values?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER') {
+          if (
+            formik.values?.finPurpose?.['@type'] === 'KAUF' ||
+            formik.values?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER'
+          ) {
             rate =
               (parseFloat(formik.values?.finPurpose?.purchasePrice) *
                 formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth) /
@@ -434,10 +519,7 @@ const AuthProvider = ({ children }) => {
               (parseFloat(formik.values?.finPurpose?.propertyCosts?.landPurchasePrice) *
                 formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth) /
               100;
-
           }
-
-
 
           return rate;
         } else {
@@ -447,7 +529,10 @@ const AuthProvider = ({ children }) => {
         // debugger
         if (formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth) {
           let rate;
-          if (formik.values?.finPurpose?.['@type'] === 'KAUF' || formik.values?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER') {
+          if (
+            formik.values?.finPurpose?.['@type'] === 'KAUF' ||
+            formik.values?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER'
+          ) {
             rate =
               (parseFloat(formik.values?.finPurpose?.purchasePrice) *
                 formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth) /
@@ -457,10 +542,7 @@ const AuthProvider = ({ children }) => {
               (parseFloat(formik.values?.finPurpose?.propertyCosts?.landPurchasePrice) *
                 formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth) /
               100;
-
           }
-
-
 
           return rate;
         } else {
@@ -470,6 +552,42 @@ const AuthProvider = ({ children }) => {
     } else {
       return '';
     }
+  };
+
+  const getFianance = () => {
+    if (
+      calculationResults.total -
+        (calculationResults.assetUsed -
+          calculationResults.externalLoanTotal -
+          calculationResults.propertySell -
+          calculationResults.additional -
+          calculationResults.loanAmount) <
+      0
+    ) {
+      return (
+        calculationResults.total -
+        (calculationResults.assetUsed -
+          calculationResults.externalLoanTotal -
+          calculationResults.propertySell -
+          calculationResults.additional -
+          calculationResults.loanAmount) +
+        calculationResults.financeAmount
+      );
+    } else {
+      return (
+        calculationResults.total -
+        (calculationResults.assetUsed -
+          calculationResults.externalLoanTotal -
+          calculationResults.propertySell -
+          calculationResults.additional -
+          calculationResults.loanAmount) -
+        calculationResults.financeAmount
+      );
+    }
+  };
+
+  const setFinanceAmount = (amount) => {
+    // setCaculationResults(prev => ({...prev,financeAmount:prev.financeAmount + amount}))
   };
 
   const handleLogin = (params, errorCallback) => {
@@ -536,7 +654,9 @@ const AuthProvider = ({ children }) => {
     getPrice,
     AssetsCapitalCalculation,
     unSecuredLoanCalculation,
-    propertyUseCalculation
+    propertyUseCalculation,
+    getFianance,
+    setFinanceAmount
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;

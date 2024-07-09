@@ -10,6 +10,7 @@ function FixedFooter({ cancel, save, saving }) {
       direction="row"
       justifyContent=""
       textAlign="right"
+      alignItems="center"
       gap={'1rem'}
       sx={{
         position: 'sticky',

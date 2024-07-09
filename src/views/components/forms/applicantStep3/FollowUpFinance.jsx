@@ -1,5 +1,15 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
-import { Grid, Box, Stack, InputAdornment, Typography, FormControl, FormControlLabel, Radio, RadioGroup } from '@mui/material';
+import {
+  Grid,
+  Box,
+  Stack,
+  InputAdornment,
+  Typography,
+  FormControl,
+  FormControlLabel,
+  Radio,
+  RadioGroup
+} from '@mui/material';
 import React from 'react';
 import Translations from '@/layouts/components/Translations';
 
@@ -8,7 +18,9 @@ function FollowUpFinance({ formik }) {
     <>
       <Grid container spacing={2}>
         <Grid item xs={12} sm={3}>
-        <Typography as="label" variant="label1" mb={1}>Aready paid cost</Typography>
+          <Typography as="label" variant="label1" mb={1}>
+            Aready paid cost
+          </Typography>
           <Box position="relative">
             <CsTextFieldSM
               fullWidth
@@ -22,28 +34,29 @@ function FollowUpFinance({ formik }) {
           </Box>
         </Grid>
         <Grid item xs={12} sm={2}>
-          <Typography as="label" variant="label1" mb={1}>Modernization cost recording</Typography>
+          <Typography as="label" variant="label1" mb={1}>
+            Modernization cost recording
+          </Typography>
           <FormControl fullWidth>
             <RadioGroup
               row
               aria-labelledby="demo-row-radio-buttons-group-label"
-              name={`modernizationCost`}
-              >
-              
+              name={`modernizationCost`}>
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={false}
                 defaultChecked
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={true}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
               />
             </RadioGroup>
           </FormControl>
-       
         </Grid>
 
         <Grid item xs={12} sm={4}>

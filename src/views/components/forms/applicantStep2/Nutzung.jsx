@@ -121,7 +121,6 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
 
   return (
     <form>
-      {console.log(formik.values)}
       <Grid
         container
         spacing={2}
@@ -129,7 +128,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.USE.TOTAL_LIVING_SPACE" />
           </Typography>
           <Box position="relative">
@@ -151,7 +150,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
           </Box>
         </Grid>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mt={1}>
+          <Typography as="label" variant="label4" mt={1}>
             <Translations text="REAL_ESTATE.USE.HOW_LIVING_SPACE_USED" />
           </Typography>
           <FormControl fullWidth>
@@ -162,16 +161,19 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
               onChange={formik.handleChange}
               aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={TypeOfUseEnum.EIGENGENUTZT}
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={TypeOfUseEnum.VERMIETET}
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={TypeOfUseEnum.TEILVERMIETET}
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />}
@@ -183,7 +185,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
           formik.values.reside?.typeOfUse?.['@type']
         ) && (
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
             </Typography>
             <Box position="relative">
@@ -204,7 +206,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
         <Grid item xs={12} sm={4}>
           {[TypeOfUseEnum.TEILVERMIETET].includes(formik.values.reside?.typeOfUse?.['@type']) && (
             <>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
               </Typography>
               <Box position="relative">
@@ -228,10 +230,10 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
           )}
         </Grid>
         <Grid item xs={12}>
-          <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
+          <Divider sx={{ borderColor: '#222', borderWidth: '1px' }} />
         </Grid>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mt={1}>
+          <Typography as="label" variant="label4" mt={1}>
             <Translations text="REAL_ESTATE.USE.COMMERCIAL_SPACE_AVAILABLE" />
           </Typography>
           <FormControl fullWidth>
@@ -242,11 +244,13 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
               onChange={formik.handleChange}
               aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={CommercialRegEnum.VORHANDENES_GEWERBE}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={CommercialRegEnum.KEIN_GEWERBE}
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
@@ -256,7 +260,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
         </Grid>
         {formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.USE.ENTER_COMMERCIAL_AREA" />
             </Typography>
             <Box position="relative">
@@ -280,7 +284,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
         )}
         {formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
           <Grid item xs={12}>
-            <Typography as="label" variant="label1" mt={1}>
+            <Typography as="label" variant="label4" mt={1}>
               <Translations text="REAL_ESTATE.USE.HOW_COMMMERCIAL_AREA_USED" />
             </Typography>
             <FormControl fullWidth>
@@ -291,16 +295,19 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
                 aria-labelledby="demo-row-radio-buttons-group-label"
                 name="businessCapture.business.typeOfUse['@type']">
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value={TypeOfUseEnum.EIGENGENUTZT}
                   control={<Radio />}
                   label={<Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />}
                 />
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value={TypeOfUseEnum.VERMIETET}
                   control={<Radio />}
                   label={<Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />}
                 />
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value={TypeOfUseEnum.TEILVERMIETET}
                   control={<Radio />}
                   label={<Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />}
@@ -314,7 +321,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
         ) &&
           formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
               </Typography>
               <Box position="relative">
@@ -339,7 +346,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
           ) &&
             formik.values.businessCapture?.['@type'] === CommercialRegEnum.VORHANDENES_GEWERBE && (
               <>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
                 </Typography>
                 <Box position="relative">

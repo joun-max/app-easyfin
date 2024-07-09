@@ -1,0 +1,453 @@
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
+import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
+import {
+  Stack,
+  Typography,
+  Box,
+  RadioGroup,
+  FormControlLabel,
+  Radio,
+  Divider
+} from '@mui/material';
+import React, { useEffect, useState } from 'react';
+
+function LiabilitiesBlock() {
+  const [detach, setDetach] = useState({
+    installmentLoans: {
+      0: false,
+      1: false,
+      2: false
+    },
+    personalLoan: {
+      0: false,
+      1: false,
+      2: false
+    },
+    otherLiabilities: {
+      0: false
+    }
+  });
+
+  useEffect(() => {
+    applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans.map(
+      (item, i) => {
+        setDetach((prev) => ({
+          ...prev,
+          installmentLoans: { ...prev.installmentLoans, [i]: String(item.isRemoved) }
+        }));
+      }
+    );
+    applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.map(
+      (item, i) => {
+        setDetach((prev) => ({
+          ...prev,
+          personalLoan: { ...prev.personalLoan, [i]: String(item.isRemoved) }
+        }));
+      }
+    );
+  }, []);
+
+  const detachHandler = (e, name, i) => {
+    setDetach((prev) => ({ ...prev, [name]: { ...prev[name], [i]: e } }));
+    if (name === 'installmentLoans') {
+      let asset =
+        applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
+      asset[i]['isRemoved'] = e;
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            liabilities: {
+              ...household?.financialSituation?.liabilities,
+              installmentLoans: asset
+            }
+          }
+        }))
+      }));
+    }
+    if (name === 'personalLoan') {
+      let asset = applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan;
+      asset[i]['isRemoved'] = e;
+      // console.log(e);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            liabilities: {
+              ...household?.financialSituation?.liabilities,
+              personalLoan: asset
+            }
+          }
+        }))
+      }));
+    }
+    if (name === 'otherLiabilities') {
+      let asset =
+        applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities;
+      asset['isRemoved'] = e;
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            liabilities: {
+              ...household?.financialSituation?.liabilities,
+              otherLiabilities: asset
+            }
+          }
+        }))
+      }));
+    }
+  };
+
+  const handlechange = (e, i, name) => {
+    if (name === 'installmentLoans') {
+      let asset =
+        applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
+      asset[i]['residualDebt'] = e.target.value;
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            liabilities: {
+              ...household?.financialSituation?.liabilities,
+              installmentLoans: asset
+            }
+          }
+        }))
+      }));
+    }
+    if (name === 'personalLoan') {
+      let asset = applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan;
+      asset[i]['residualDebt'] = e.target.value;
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            liabilities: {
+              ...household?.financialSituation?.liabilities,
+              personalLoan: asset
+            }
+          }
+        }))
+      }));
+    }
+    if (name === 'otherLiabilities') {
+      let asset =
+        applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities;
+      asset['residualDebt'] = e.target.value;
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          financialSituation: {
+            ...household?.financialSituation,
+            liabilities: {
+              ...household?.financialSituation?.liabilities,
+              otherLiabilities: asset
+            }
+          }
+        }))
+      }));
+    }
+  };
+
+  const {
+    applicantData,
+    setApplicantData,
+    setFormDirty,
+    financialNeedsCalculation,
+    calculationResults
+  } = useAuth();
+  return (
+    <>
+      <Stack direction="row" justifyContent="space-between">
+        <Typography as="p">Verbindlichkeiten Haushalt: </Typography>
+        <Typography as="p">Abzulösende Restschulden:0 €</Typography>
+      </Stack>
+      <Box sx={{ background: '#fff' }} p={3} mt={1} mb={3}>
+        {applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans.length >
+          0 && (
+          <>
+            {applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans.map(
+              (item, index) => {
+                return (
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="start"
+                    key={`${index}_installment`}
+                    sx={
+                      applicantData.households?.['0']?.financialSituation?.liabilities
+                        ?.installmentLoans.length -
+                        1 >
+                      index
+                        ? { borderBottom: '1px solid #000' }
+                        : {}
+                    }>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
+                      </Typography>
+                      <Typography as="p" variant="label2" mb={1}>
+                        {item.rateMonthly}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
+                      </Typography>
+                      <Typography as="p" variant="label2" mb={1}>
+                        {item.creditor}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        Ablösen?
+                      </Typography>
+
+                      <RadioGroup
+                        size="small"
+                        row
+                        name="detach"
+                        value={detach['installmentLoans']?.[index]}
+                        onChange={(e) => detachHandler(e.target.value, 'installmentLoans', index)}>
+                        <FormControlLabel
+                          sx={{ fontSize: '14px' }}
+                          checked={detach['installmentLoans']?.[index] === 'true'}
+                          value={true}
+                          control={<Radio size="small" />}
+                          label={<Translations text="COMMON.YES" />}
+                        />
+                        <FormControlLabel
+                          sx={{ fontSize: '14px' }}
+                          checked={detach['installmentLoans']?.[index] === 'false'}
+                          value={false}
+                          control={<Radio size="small" />}
+                          label={<Translations text="COMMON.NO" />}
+                        />
+                      </RadioGroup>
+                    </Box>
+                    <Box
+                      sx={
+                        detach['installmentLoans']?.[index] === 'true'
+                          ? { opacity: '1' }
+                          : { opacity: '0' }
+                      }>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
+                      </Typography>
+                      <CsTextFieldSM
+                        value={item.residualDebt}
+                        onChange={(e) => handlechange(e, index, 'installmentLoans')}
+                      />
+                    </Box>
+                  </Stack>
+                );
+              }
+            )}
+          </>
+        )}
+
+        {applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans.length >
+          0 &&
+          applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.length >
+            0 && <Divider sx={{ margin: '12px 0', borderColor: '#000' }} />}
+
+        {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.length >
+          0 && (
+          <>
+            {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.map(
+              (item, index) => {
+                return (
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="start"
+                    key={`${index}_installment`}
+                    sx={
+                      applicantData.households?.['0']?.financialSituation?.liabilities
+                        ?.installmentLoans.length -
+                        1 >
+                      index
+                        ? { borderBottom: '1px solid #000' }
+                        : {}
+                    }>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
+                      </Typography>
+                      <Typography as="p" variant="label2" mb={1}>
+                        {item.rateMonthly}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
+                      </Typography>
+                      <Typography as="p" variant="label2" mb={1}>
+                        {item.creditor}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="label" variant="label4" mb={1}>
+                        Ablösen?
+                      </Typography>
+                      {/* {console.log(Boolean(detach['personalLoan']?.[index]) === true)} */}
+                      <RadioGroup
+                        size="small"
+                        row
+                        name="detach"
+                        value={detach['personalLoan']?.[index]}
+                        onChange={(e) => detachHandler(e.target.value, 'personalLoan', index)}>
+                        <FormControlLabel
+                          sx={{ fontSize: '14px' }}
+                          checked={detach['personalLoan']?.[index] === 'true'}
+                          value={true}
+                          control={<Radio size="small" />}
+                          label={<Translations text="COMMON.YES" />}
+                        />
+                        <FormControlLabel
+                          sx={{ fontSize: '14px' }}
+                          checked={detach['personalLoan']?.[index] === 'false'}
+                          value={false}
+                          control={<Radio size="small" />}
+                          label={<Translations text="COMMON.NO" />}
+                        />
+                      </RadioGroup>
+                    </Box>
+                    <Box
+                      sx={
+                        detach['personalLoan']?.[index] === 'true'
+                          ? { opacity: '1' }
+                          : { opacity: '0' }
+                      }>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
+                      </Typography>
+                      <CsTextFieldSM
+                        value={item.residualDebt}
+                        onChange={(e) => handlechange(e, index, 'personalLoan')}
+                      />
+                    </Box>
+                  </Stack>
+                );
+              }
+            )}
+          </>
+        )}
+
+        {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.length >
+          0 &&
+          applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities
+            .length > 0 && <Divider sx={{ margin: '12px 0', borderColor: '#000' }} />}
+
+        {applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities.length >
+          0 && (
+          <>
+            <Stack
+              direction="row"
+              justifyContent="space-between"
+              alignItems="start"
+              key={`${index}_installment`}>
+              <Box>
+                <Typography as="label" variant="label4" mb={1}>
+                  <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
+                </Typography>
+              </Box>
+              <Box>
+                <Typography as="label" variant="label4" mb={1}>
+                  <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
+                </Typography>
+                <Typography as="p" variant="label2" mb={1}>
+                  {
+                    applicantData.households?.['0']?.financialSituation?.liabilities
+                      ?.otherLiabilities.rateMonthly
+                  }
+                </Typography>
+              </Box>
+              <Box>
+                <Typography as="label" variant="label4" mb={1}>
+                  <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
+                </Typography>
+                <Typography as="p" variant="label2" mb={1}>
+                  {
+                    applicantData.households?.['0']?.financialSituation?.liabilities
+                      ?.otherLiabilities.creditor
+                  }
+                </Typography>
+              </Box>
+              <Box>
+                <Typography as="label" variant="label4" mb={1}>
+                  Ablösen?
+                </Typography>
+                {/* {console.log(Boolean(detach['personalLoan']?.[index]) === true)} */}
+                <RadioGroup
+                  size="small"
+                  row
+                  name="detach"
+                  value={detach['otherLiabilities']?.[index]}
+                  onChange={(e) => detachHandler(e.target.value, 'otherLiabilities', index)}>
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    checked={detach['otherLiabilities']?.[index] === 'true'}
+                    value={true}
+                    control={<Radio size="small" />}
+                    label={<Translations text="COMMON.YES" />}
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    checked={detach['otherLiabilities']?.[index] === 'false'}
+                    value={false}
+                    control={<Radio size="small" />}
+                    label={<Translations text="COMMON.NO" />}
+                  />
+                </RadioGroup>
+              </Box>
+              <Box
+                sx={
+                  detach['otherLiabilities']?.[index] === 'true'
+                    ? { opacity: '1' }
+                    : { opacity: '0' }
+                }>
+                <Typography as="label" variant="label4" mb={1}>
+                  <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
+                </Typography>
+                <CsTextFieldSM
+                  value={
+                    applicantData.households?.['0']?.financialSituation?.liabilities
+                      ?.otherLiabilities.residualDebt
+                  }
+                  onChange={(e) => handlechange(e, index, 'otherLiabilities')}
+                />
+              </Box>
+            </Stack>
+          </>
+        )}
+      </Box>
+    </>
+  );
+}
+
+export default LiabilitiesBlock;

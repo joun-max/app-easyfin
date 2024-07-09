@@ -258,12 +258,12 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
             return (
               <Stack direction="row" gap={'1.5rem'} key={i} m={3}>
                 <Box flexBasis={'20%'}>
-                  <Typography as="p" variant="label1">
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.${p.typ}`} />
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" marginBottom={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="PLAN_OBJECT_DATA.LENDER" />
                   </Typography>
                   <CsTextFieldSM
@@ -276,7 +276,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                   />
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" marginBottom={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_AMOUNT" />
                   </Typography>
                   <Box position="relative">
@@ -295,7 +295,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                   </Box>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" marginBottom={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_INSTALLMENT" />
                   </Typography>
                   <Box position="relative">
@@ -313,7 +313,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                   </Box>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" marginBottom={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="PLAN_OBJECT_DATA.INTEREST_RATE_TILL" />
                   </Typography>
 
@@ -327,7 +327,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
                   />
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" marginBottom={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="PLAN_OBJECT_DATA.DURATION_UNTIL" />
                   </Typography>
 

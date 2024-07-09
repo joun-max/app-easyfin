@@ -173,9 +173,24 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
                   row
                   aria-labelledby="demo-row-radio-buttons-group-label"
                   name="row-radio-buttons-group">
-                  <FormControlLabel value="Herr" control={<Radio />} label="Herr" />
-                  <FormControlLabel value="Frau" control={<Radio />} label="Frau" />
-                  <FormControlLabel value="Divers" control={<Radio />} label="Divers" />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="Herr"
+                    control={<Radio />}
+                    label="Herr"
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="Frau"
+                    control={<Radio />}
+                    label="Frau"
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="Divers"
+                    control={<Radio />}
+                    label="Divers"
+                  />
                 </RadioGroup>
               </FormControl>
             </Grid>
@@ -363,7 +378,7 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
         </Grid>
         <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
           <Button variant="contained" type="submit" size="medium">
-            <Translations text="COMMON.SUBMIT"/>
+            <Translations text="COMMON.SUBMIT" />
           </Button>
         </Grid>
       </Grid>

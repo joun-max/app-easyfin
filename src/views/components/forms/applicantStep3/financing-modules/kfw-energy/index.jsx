@@ -27,7 +27,7 @@ import {
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
 
 // Program 261
-function KfwEnergy({ close, editKey = undefined }) {
+function KfwEnergy({ close, editKey = undefined, amount }) {
   const { applicantData, setApplicantData } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -47,7 +47,9 @@ function KfwEnergy({ close, editKey = undefined }) {
       '@type': KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG
     }
   };
-
+  useEffect(() => {
+    formik.setFieldValue('loanAmount', Math.abs(amount));
+  }, [amount]);
   const formik = useFormik({
     initialValues:
       editKey === 0 || editKey !== undefined
@@ -67,6 +69,10 @@ function KfwEnergy({ close, editKey = undefined }) {
             financingModules: moduli
           }
         }));
+        setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        }));
         close();
       } else {
         setApplicantData((prevState) => ({
@@ -81,6 +87,10 @@ function KfwEnergy({ close, editKey = undefined }) {
               }
             ]
           }
+        }));
+        setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));
         close();
       }
@@ -171,7 +181,12 @@ function KfwEnergy({ close, editKey = undefined }) {
                 anchorEl={anchorEl}
                 sx={{ zIndex: 9999999 }}
                 placement="bottom-start">
-                <KfwFinanceRequestPopup formik={formik} close={handlePoper} duration={[10,20,30]} rate={[10]}/>
+                <KfwFinanceRequestPopup
+                  formik={formik}
+                  close={handlePoper}
+                  duration={[10, 20, 30]}
+                  rate={[10]}
+                />
               </Popper>
             </FormControl>
           </Grid>
@@ -221,6 +236,7 @@ function KfwEnergy({ close, editKey = undefined }) {
             <FormControl sx={{ minWidth: '300px' }}>
               <FormGroup>
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   control={
                     <Checkbox
                       name="program.kfwRenovationRoadmapAhead"

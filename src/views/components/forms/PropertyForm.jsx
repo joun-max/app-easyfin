@@ -18,7 +18,6 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { zipCity } from '@/data/zipCity';
 
-
 function PropertyForm({ closeSideBar, mode, editIndex }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const [cities, setCities] = React.useState([]);
@@ -159,7 +158,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             name="immobilie.address.plz"
             value={formik.values.immobilie?.address?.plz}
             onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
-                onBlur={() => setFindCity((prev) => !prev)}
+            onBlur={() => setFindCity((prev) => !prev)}
           />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.zipCode && formik.errors.zipCode}
@@ -170,37 +169,35 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             <Translations text="COMMON.ADDRESS.LOCATION" />
           </Typography>
           <Autocomplete
-                freeSolo
-                name="immobilie.address.ort"
-                onChange={(event, newValue) => {
-                  let city = newValue.Ortstteil
-                    ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                    : newValue.Ort;
-                  formik.setFieldValue('immobilie.address.ort', city || '');
-                }}
-                inputValue={formik.values.immobilie?.address?.ort}
-                onInputChange={(event, newInputValue) => {
-                  formik.setFieldValue('immobilie.address.ort', newInputValue || '');
-                }}
-                size="small"
-                disablePortal
-                id="city-old"
-                options={cities}
-                getOptionLabel={(option) =>
-                  option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
-                }
-                renderOption={(props, option) => (
-                  <Box component="li" {...props}>
-                    <Typography as="p">
-                      {option.Ort}
-                      {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                    </Typography>
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField {...params} name="immobilie.address.ort" />
-                )}
-              />
+            freeSolo
+            name="immobilie.address.ort"
+            onChange={(event, newValue) => {
+              let city = newValue.Ortstteil
+                ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                : newValue.Ort;
+              formik.setFieldValue('immobilie.address.ort', city || '');
+            }}
+            inputValue={formik.values.immobilie?.address?.ort}
+            onInputChange={(event, newInputValue) => {
+              formik.setFieldValue('immobilie.address.ort', newInputValue || '');
+            }}
+            size="small"
+            disablePortal
+            id="city-old"
+            options={cities}
+            getOptionLabel={(option) =>
+              option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
+            }
+            renderOption={(props, option) => (
+              <Box component="li" {...props}>
+                <Typography as="p">
+                  {option.Ort}
+                  {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                </Typography>
+              </Box>
+            )}
+            renderInput={(params) => <TextField {...params} name="immobilie.address.ort" />}
+          />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.ort && formik.errors.ort}
           </Typography>
@@ -256,16 +253,19 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
               onChange={formik.handleChange}
               aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value="selfUsed"
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value="Rented"
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value="Both"
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />}

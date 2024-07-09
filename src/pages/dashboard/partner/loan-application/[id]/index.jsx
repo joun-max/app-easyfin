@@ -100,15 +100,16 @@ function LoanApplication({ id }) {
   };
 
   const setChildValue = (e, i, key) => {
-    debugger
+    debugger;
     let val = e;
-      setChildNumber((prevState) => ({
-        ...prevState,
-        [i]: { ...childNumber[i], [key]: val,'maintenance': val=='false' ? null : key==='maintenance' ? val : undefined }
-      }));
-    
-
-    
+    setChildNumber((prevState) => ({
+      ...prevState,
+      [i]: {
+        ...childNumber[i],
+        [key]: val,
+        maintenance: val == 'false' ? null : key === 'maintenance' ? val : undefined
+      }
+    }));
   };
 
   const removeChild = (i) => {
@@ -284,16 +285,16 @@ function LoanApplication({ id }) {
 
   const loanTypeHandler = (e) => {
     let val = e.target.value;
-    setApplicantData(prev => ({
+    setApplicantData((prev) => ({
       ...prev,
-      financeRequirement:{
+      financeRequirement: {
         ...prev.financeRequirement,
-        finPurpose:{
+        finPurpose: {
           ...prev.financeRequirement.finPurpose,
-          '@type':val
+          '@type': val
         }
       }
-    }))
+    }));
   };
 
   return (
@@ -401,7 +402,7 @@ function LoanApplication({ id }) {
                               <span style={{ fontWeight: 600 }}>
                                 <Translations text="HOUSEHOLD.EXPERIENCE" />:
                               </span>
-                              <Typography as="span">
+                              <Typography as="span" ml={2}>
                                 <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
                               </Typography>
                             </Typography>
@@ -414,11 +415,13 @@ function LoanApplication({ id }) {
                                 value={applicantData?.households?.['0']?.expRealEstateFin}
                                 onChange={changeExpReactEstate}>
                                 <FormControlLabel
+                                  sx={{ fontSize: '14px' }}
                                   value={true}
                                   control={<Radio />}
                                   label={<Translations text="COMMON.YES" />}
                                 />
                                 <FormControlLabel
+                                  sx={{ fontSize: '14px' }}
                                   value={false}
                                   control={<Radio />}
                                   label={<Translations text="COMMON.NO" />}
@@ -503,11 +506,12 @@ function LoanApplication({ id }) {
                         <Translations text="PROPERTY_OBJECT_DATA" />
                       </Typography>
                     </Stack>
-                    <Box className="bg_main" >
+                    <Box className="bg_main">
                       <Typography as="label" variant="label1" mb={1}>
                         <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
                       </Typography>
-                      <FormControl sx={{ minWidth: '300px' }}>{console.log("000",applicantData)}
+                      <FormControl sx={{ minWidth: '300px' }}>
+                        {console.log('000', applicantData)}
                         <CsSelectSM
                           className="border_0"
                           value={applicantData?.financeRequirement?.finPurpose?.['@type']}
@@ -533,7 +537,7 @@ function LoanApplication({ id }) {
                         </CsSelectSM>
                       </FormControl>
                     </Box>
-                    <Divider sx={{margin:"12px 0"}}/>
+                    <Divider sx={{ margin: '12px 0' }} />
                     <Box>
                       <Immobile
                         submitForms={submitForms}

@@ -95,3 +95,18 @@ export const EurospaceAccountDelete = (id) => {
       return err;
     });
 };
+
+export const EurospaceExportCheck = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/loan-applications/${id}/export-europace-caseid-check`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};

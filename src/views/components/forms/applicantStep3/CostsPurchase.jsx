@@ -19,8 +19,6 @@ import { ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
 import { Icon } from '@iconify/react';
 import RateList from '../../RateList';
 
-
-
 function CostsPurchase({ formik }) {
   const { calculationResults, financialNeedsCalculation, getPrice } = useAuth();
 
@@ -41,7 +39,7 @@ function CostsPurchase({ formik }) {
       <Box className="bg_main applicant_form">
         <Grid container spacing={5}>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.PURCHASE_PRICE" />
             </Typography>
             <Box position="relative">
@@ -62,13 +60,13 @@ function CostsPurchase({ formik }) {
 
           <Grid item xs={12} sm={4}>
             <Stack direction="row" justifyContent="space-between" alignItems="center">
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="PLAN_OBJECT_DATA.FINANCE.REACT_ESTATE_TRANFER_TAX" />
               </Typography>
               <Box>
-                <CustomeToolTip  title={<RateList/>} arrow>
-              <Icon icon="mingcute:information-line" width="1.2rem" height="1.2rem" />
-              </CustomeToolTip>
+                <CustomeToolTip title={<RateList />} arrow>
+                  <Icon icon="mingcute:information-line" width="1.2rem" height="1.2rem" />
+                </CustomeToolTip>
               </Box>
             </Stack>
 
@@ -103,7 +101,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               &nbsp;
             </Typography>
             <Box position="relative">
@@ -136,7 +134,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.FURNITURE_COST" />
             </Typography>
             <Box position="relative">
@@ -153,7 +151,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.NOTARY_FEE" />
             </Typography>
             <Box position="relative">
@@ -183,7 +181,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               &nbsp;
             </Typography>
             <Box position="relative">
@@ -213,7 +211,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.OTHER_COSTS" />
             </Typography>
             <Box position="relative">
@@ -232,7 +230,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.BROKERAGE_FEE" />
             </Typography>
             <Box position="relative">
@@ -262,7 +260,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               &nbsp;
             </Typography>
             <Box position="relative">
@@ -292,7 +290,7 @@ function CostsPurchase({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.SELL_YOUR_PROPERTY_TO_BE_MORDERNIZE" />
             </Typography>
             <FormControl>
@@ -303,11 +301,13 @@ function CostsPurchase({ formik }) {
                 value={formik.values?.finPurpose?.modernizationCostsCapture?.['@type']}
                 onChange={formik.handleChange}>
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value={ModernizationCaptureEnum.VORHANDENE_MODERNISIERUNG}
                   control={<Radio />}
                   label={<Translations text="COMMON.YES" />}
                 />
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value={ModernizationCaptureEnum.KEINE_MODERNISIERUNG}
                   control={<Radio />}
                   label={<Translations text="COMMON.NO" />}
@@ -319,7 +319,7 @@ function CostsPurchase({ formik }) {
             ModernizationCaptureEnum.VORHANDENE_MODERNISIERUNG && (
             <>
               <Grid item xs={12} sm={3}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.FINANCE.MORDANIZATION_COSTS" />
                 </Typography>
                 <Box position="relative">
@@ -340,7 +340,7 @@ function CostsPurchase({ formik }) {
                 </Box>
               </Grid>
               <Grid item xs={12} sm={3}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.FINANCE.RENOVATION_COSTS" />
                 </Typography>
                 <Box position="relative">
@@ -358,7 +358,7 @@ function CostsPurchase({ formik }) {
                 </Box>
               </Grid>
               <Grid item xs={12} sm={3}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.FINANCE.PERSONAL_CONTRIUTION" />
                 </Typography>
                 <Box position="relative">
@@ -384,7 +384,7 @@ function CostsPurchase({ formik }) {
             <Divider sx={{ borderColor: '#000' }} />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.TOTAL_COSTS" />
             </Typography>
 
@@ -393,7 +393,7 @@ function CostsPurchase({ formik }) {
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.OF_THESE_COSTS_PAID" />
             </Typography>
             <Box position="relative">
@@ -423,4 +423,3 @@ function CostsPurchase({ formik }) {
 }
 
 export default CostsPurchase;
-

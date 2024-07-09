@@ -18,8 +18,8 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
-function AnnuityLoan({ close, editKey = undefined ,amount}) {
-  const { applicantData, setApplicantData,calculationResults,setCaculationResults } = useAuth();
+function AnnuityLoan({ close, editKey = undefined, amount }) {
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {
@@ -43,17 +43,15 @@ function AnnuityLoan({ close, editKey = undefined ,amount}) {
     customerReferenceIdOfTheRiesterFundedPerson: '',
     provision: ''
   };
-useEffect(()=>{
-  console.log('099999988887',amount)
-  formik.setFieldValue('loanAmount',Math.abs(amount));
-},[amount])
+  useEffect(() => {
+    formik.setFieldValue('loanAmount', Math.abs(amount));
+  }, [amount]);
   const formik = useFormik({
     initialValues:
       editKey !== undefined
         ? applicantData?.financeRequirement?.financingModules?.[editKey]
         : initialState,
     onSubmit: (values) => {
-      
       if (editKey !== undefined) {
         let moduli = applicantData?.financeRequirement?.financingModules;
         moduli[editKey] = {
@@ -67,7 +65,10 @@ useEffect(()=>{
             financingModules: moduli
           }
         }));
-        setCaculationResults(prev => ({...prev,financeAmount:Number(prev.financeAmount) - Number(values.loanAmount)}))
+        setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        }));
         close();
       } else {
         setApplicantData((prevState) => ({
@@ -83,14 +84,16 @@ useEffect(()=>{
             ]
           }
         }));
-        setCaculationResults(prev => ({...prev,financeAmount:Number(prev.financeAmount) - Number(values.loanAmount)}))
+        setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        }));
         close();
       }
     }
   });
 
   const paperValueShow = (value) => {
-    
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -98,7 +101,6 @@ useEffect(()=>{
     } else if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE
     ) {
-      
       return formik.values?.annuityDetails?.repaymentRequest?.rate;
     } else {
       return formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent;
@@ -106,7 +108,6 @@ useEffect(()=>{
   };
 
   const poperUnitShow = () => {
-    
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {

@@ -10,7 +10,12 @@ import {
   InputAdornment,
   FormControlLabel
 } from '@mui/material';
-import { CsSelectSM, CsTextFieldSM, CsFomControlLabel,CsAutoCompleteSM } from '@/@core/components/styledComponents';
+import {
+  CsSelectSM,
+  CsTextFieldSM,
+  CsFomControlLabel,
+  CsAutoCompleteSM
+} from '@/@core/components/styledComponents';
 
 import React from 'react';
 import { useFormik } from 'formik';
@@ -83,7 +88,7 @@ function Basisangaben({
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
           <CsTextFieldSM
@@ -98,7 +103,7 @@ function Basisangaben({
           </Typography>
         </Grid>
         <Grid item xs={12} sm={2}>
-          <Typography as="label" variant="label1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.HOUSE_NO" />
           </Typography>
           <CsTextFieldSM
@@ -113,7 +118,7 @@ function Basisangaben({
           </Typography>
         </Grid>
         <Grid item xs={12} sm={2}>
-          <Typography as="label" variant="label1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.ZIP" />
           </Typography>
           <CsTextFieldSM
@@ -121,9 +126,7 @@ function Basisangaben({
             type="text"
             name="immobilie.address.plz"
             value={formik.values?.immobilie?.address?.plz}
-            onChange={(e) =>
-              e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-            }
+            onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
             onBlur={() => setFindCity((prev) => !prev)}
           />
           <Typography as="p" fontSize="13px" color="error.main">
@@ -131,53 +134,46 @@ function Basisangaben({
           </Typography>
         </Grid>
         <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.CITY" />
           </Typography>
-          
-           <CsAutoCompleteSM
-                    freeSolo
-                    name="immobilie.address.ort"
-                    onChange={(event, newValue) => {
-                      let city = newValue.Ortstteil
-                        ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                        : newValue.Ort;
-                      formik.setFieldValue('immobilie.address.ort', city || '');
-                    }}
-                    inputValue={formik.values?.immobilie?.address?.ort}
-                    onInputChange={(event, newInputValue) => {
-                      formik.setFieldValue(
-                        'immobilie.address.ort',
-                        newInputValue || ''
-                      );
-                    }}
-                    size="small"
-                    disablePortal
-                    id="city-old"
-                    options={cities}
-                    getOptionLabel={(option) =>
-                      option.Ortstteil
-                        ? option.Ort + '(' + option.Ortstteil + ')'
-                        : option.Ort || ''
-                    }
-                    renderOption={(props, option) => (
-                      <Box component="li" {...props}>
-                        <Typography as="p">
-                          {option.Ort}
-                          {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                        </Typography>
-                      </Box>
-                    )}
-                    renderInput={(params) => (
-                      <CsTextFieldSM {...params} name="immobilie.address.ort" />
-                    )}
-                  />
+
+          <CsAutoCompleteSM
+            freeSolo
+            name="immobilie.address.ort"
+            onChange={(event, newValue) => {
+              let city = newValue.Ortstteil
+                ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                : newValue.Ort;
+              formik.setFieldValue('immobilie.address.ort', city || '');
+            }}
+            inputValue={formik.values?.immobilie?.address?.ort}
+            onInputChange={(event, newInputValue) => {
+              formik.setFieldValue('immobilie.address.ort', newInputValue || '');
+            }}
+            size="small"
+            disablePortal
+            id="city-old"
+            options={cities}
+            getOptionLabel={(option) =>
+              option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
+            }
+            renderOption={(props, option) => (
+              <Box component="li" {...props}>
+                <Typography as="p">
+                  {option.Ort}
+                  {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                </Typography>
+              </Box>
+            )}
+            renderInput={(params) => <CsTextFieldSM {...params} name="immobilie.address.ort" />}
+          />
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.city && formik.errors.city}
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.BASIC_INFO.TYPE_OF_PROPERTY" />
           </Typography>
           <FormControl fullwidth>
@@ -227,7 +223,7 @@ function Basisangaben({
         </Grid>
         {/* plot size */}
         <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1" mb={1}>
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.BASIC_INFO.PLOT_SIZE" />
           </Typography>
           <Box position="relative">
@@ -255,7 +251,7 @@ function Basisangaben({
         {/* property type */}
         {['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.PROPERTY_TYPE" />
             </Typography>
             <FormControl>
@@ -264,6 +260,7 @@ function Basisangaben({
                 value={formik.values?.immobilie?.typ?.propertyType}
                 onChange={formik.handleChange}>
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value="UNBEBAUTES_WOHNGRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
                   label={
@@ -271,6 +268,7 @@ function Basisangaben({
                   }
                 />
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value="UNBEBAUTES_MISCHGRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
                   label={
@@ -278,6 +276,7 @@ function Basisangaben({
                   }
                 />
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value="UNBEBAUTES_GEWERBEGRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
                   label={
@@ -285,11 +284,13 @@ function Basisangaben({
                   }
                 />
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value="LANDWIRTSCHAFTLICHES_GRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
                   label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.AGRICULTURAL_PLOT" />}
                 />
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   value="SONSTIGES_GRUNDSTUECK"
                   control={<Radio sx={{ padding: '5px' }} />}
                   label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.OTHER_TYPE" />}
@@ -311,7 +312,7 @@ function Basisangaben({
         ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.YEAR_OF_CONSTRUCTION" />
               </Typography>
               <CsTextFieldSM
@@ -323,7 +324,7 @@ function Basisangaben({
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_FLOORS" />
               </Typography>
 
@@ -337,7 +338,7 @@ function Basisangaben({
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.CONSTRUCTION_METHOD" />
               </Typography>
               <FormControl fullwidth>
@@ -372,7 +373,7 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.BASIC_INFO.HOUSE_TYPE" />
             </Typography>
             <FormControl fullwidth>
@@ -399,7 +400,7 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.BASIC_INFO.GRANNY_FLAT" />
             </Typography>
             <FormControl>
@@ -431,7 +432,7 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.BASIC_INFO.PREFABRICATED_HOUSE" />
             </Typography>
             <FormControl>
@@ -471,7 +472,7 @@ function Basisangaben({
               &nbsp;
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.ATTIC" />
               </Typography>
               <FormControl fullWidth>
@@ -508,7 +509,7 @@ function Basisangaben({
               </FormControl>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />
               </Typography>
               <FormControl fullWidth>
@@ -545,7 +546,7 @@ function Basisangaben({
         {['EIGENTUMSWOHNUNG'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
+              <Divider sx={{ borderColor: '#222', borderWidth: '1px' }} />
             </Grid>
             <Grid item xs={12}>
               <Typography as="p" variant="label1">
@@ -553,7 +554,7 @@ function Basisangaben({
               </Typography>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.PROPORTION" />
               </Typography>
 
@@ -567,7 +568,7 @@ function Basisangaben({
               />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.TOTALLY" />
               </Typography>
 
@@ -581,7 +582,7 @@ function Basisangaben({
               />
             </Grid>
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#222', borderWidth: '2px' }} />
+              <Divider sx={{ borderColor: '#222', borderWidth: '1px' }} />
             </Grid>
           </>
         )}
@@ -591,7 +592,7 @@ function Basisangaben({
         ) && (
           <>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_RESIDENTIAL_UNITS" />
               </Typography>
 
@@ -610,7 +611,7 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_COMMERCIAL_UNITS" />
             </Typography>
 
@@ -626,7 +627,7 @@ function Basisangaben({
         )}
         {['EIGENTUMSWOHNUNG'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.BASIC_INFO.DESIGNATION_HOUSING_UNIT" />
             </Typography>
             <CsTextFieldSM

@@ -76,11 +76,6 @@ const defaultTasks = [
     content: 'Jahan Test'
   },
   {
-    id: '7',
-    columnId: 'Anfrage_erstellt',
-    content: 'Marie Pacinella'
-  },
-  {
     id: '8',
     columnId: 'Selbstauskunft_gestartet',
     content: 'Zana Ibrahim'

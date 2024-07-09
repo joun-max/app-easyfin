@@ -30,31 +30,34 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
       ?.existingImmobilien
-      ? {ExistingImmobilien:applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien}
+      ? {
+          ExistingImmobilien:
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien
+        }
       : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        setApplicantData(prevData => ({
+        setApplicantData((prevData) => ({
           ...prevData,
-          households:prevData.households.map(household=>({
+          households: prevData.households.map((household) => ({
             ...household,
-            financialSituation:{
+            financialSituation: {
               ...household.financialSituation,
-              existingImmobilienCapture:{
+              existingImmobilienCapture: {
                 ...household.financialSituation.existingImmobilienCapture,
-                existingImmobilien:values.ExistingImmobilien
+                existingImmobilien: values.ExistingImmobilien
               }
             }
           }))
-        }))
+        }));
       }
     }
   });
 
-  React.useEffect(()=>{
-    propertyUseCalculation(formik)
-  },[formik.values])
+  React.useEffect(() => {
+    propertyUseCalculation(formik);
+  }, [formik.values]);
 
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -76,22 +79,21 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
   };
   return (
     <>
-      
       {formik.values?.ExistingImmobilien?.length > 0 && (
         <>
-        <Stack direction="row" alignItems="center" gap={5}>
-        <Box>
-          <Typography>
-            Einzusetzende Immobilien Haushalt 1:
-            {
-              applicantData.households?.[0]?.applicants?.firstApplicant?.personData?.person
-                ?.firstName
-            }
-          </Typography>
-        </Box>
-        <Box marginLeft="auto">Immobilienverkauf: {calculationResults.propertySell} €</Box>
-        <Box>Zusatzsicherheit: {calculationResults.additional} €</Box>
-      </Stack>
+          <Stack direction="row" alignItems="center" gap={5}>
+            <Box>
+              <Typography>
+                Einzusetzende Immobilien Haushalt 1:
+                {
+                  applicantData.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                    ?.firstName
+                }
+              </Typography>
+            </Box>
+            <Box marginLeft="auto">Immobilienverkauf: {calculationResults.propertySell} €</Box>
+            <Box>Zusatzsicherheit: {calculationResults.additional} €</Box>
+          </Stack>
           {formik.values?.ExistingImmobilien?.map((property, indx) => (
             <>
               <Box className="bg_main applicant_form" key={indx}>
@@ -137,18 +139,24 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                         aria-labelledby="demo-row-radio-buttons-group-label"
                         name={`ExistingImmobilien[${indx}].use`}
                         value={property?.use}
-                        onChange={(e)=>{formik.handleChange(e);propertyUseCalculation(formik)}}>
+                        onChange={(e) => {
+                          formik.handleChange(e);
+                          propertyUseCalculation(formik);
+                        }}>
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={ExistingImmobilienUseEnum.KEIN_EINSATZ}
                           control={<Radio />}
                           label={'gar nicht'}
                         />
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={ExistingImmobilienUseEnum.VERKAUFEN}
                           control={<Radio />}
                           label={'verkaufen'}
                         />
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={ExistingImmobilienUseEnum.ALS_ZUSATZSICHERHEIT}
                           control={<Radio />}
                           label={'als Zusatzsicherheit'}
@@ -167,9 +175,13 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                           type="number"
                           className="w_100 c_input border_0"
                           name={`ExistingImmobilien[${indx}].maxAmountToBePaidOnSale`}
-                          value={property?.maxAmountToBePaidOnSale ? property?.maxAmountToBePaidOnSale : property?.marketValue}
+                          value={
+                            property?.maxAmountToBePaidOnSale
+                              ? property?.maxAmountToBePaidOnSale
+                              : property?.marketValue
+                          }
                           onChange={formik.handleChange}
-                          onBlur={()=>propertyUseCalculation(formik)}
+                          onBlur={() => propertyUseCalculation(formik)}
                           InputProps={{
                             endAdornment: <InputAdornment position="end">€</InputAdornment>
                           }}

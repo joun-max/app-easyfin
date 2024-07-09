@@ -26,7 +26,7 @@ function FinancingCost({ formik }) {
       <Box className="bg_main applicant_form">
         <Stack direction="row" alignItems="center" gap={4}>
           <Box>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />
             </Typography>
             <Box position="relative">

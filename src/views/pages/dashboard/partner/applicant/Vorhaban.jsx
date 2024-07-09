@@ -25,6 +25,8 @@ import PropertyUsedHousehold from '@/views/components/forms/applicantStep3/Prope
 import { cities } from '@/data/cities';
 import { zipCode } from '@/data/germanstate';
 import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFinance';
+import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBlocks';
+import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const {
@@ -32,7 +34,8 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     setApplicantData,
     setFormDirty,
     financialNeedsCalculation,
-    calculationResults
+    calculationResults,
+    getFianance
   } = useAuth();
 
   const [loanType, setLoanType] = useState('KAUF_NEUBAU_VOM_BAUTRAEGER');
@@ -42,7 +45,11 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     preferences: false,
     financingRequest: false
   });
-
+  const [finAmount, setFinAmount] = useState(null);
+  useEffect(() => {
+    let finA = getFianance();
+    setFinAmount(finA);
+  }, [calculationResults]);
   useEffect(() => {
     if (applicantData?.financeRequirement?.finPurpose?.['@type']) {
       setLoanType(applicantData?.financeRequirement?.finPurpose?.['@type']);
@@ -66,7 +73,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           applicantData?.financeRequirement?.finPurpose?.['@type'] === 'KAUF' ||
           applicantData?.financeRequirement?.finPurpose?.['@type'] === 'KAUF_NEUBAU_VOM_BAUTRAEGER'
         ) {
-          if (!applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) {
+          if (
+            !applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax
+              ?.worth
+          ) {
             setApplicantData((prevData) => ({
               ...prevData,
               financeRequirement: {
@@ -93,7 +103,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           }
         }
       } else {
-        if (!applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth) {
+        if (
+          !applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax
+            ?.worth
+        ) {
           setApplicantData((prevData) => ({
             ...prevData,
             financeRequirement: {
@@ -276,6 +289,13 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               {/* <FollowUpFinance formik={formik}/> */}
             </Box>
 
+            <Box my={4}>
+              <ImmobileBlocks />
+            </Box>
+            <Box my={5}>
+              <LiabilitiesBlock />
+            </Box>
+
             {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
               (loanType === 'KAPITALBESCHAFFUNG' && (
                 <Box mt={4}>
@@ -419,35 +439,23 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               <>
                 <Typography color="success.main">
                   <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €
-                  {calculationResults.total -
-                    calculationResults.assetUsed -
-                    calculationResults.externalLoanTotal -
-                    calculationResults.propertySell -
-                    calculationResults.additional -calculationResults.loanAmount}
+                  {finAmount ? finAmount : 0}
                 </Typography>
               </>
             ) : (
               <Typography color="error.main">
                 <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €
-                {Math.abs(
-                  calculationResults.total -
-                    (calculationResults.assetUsed +
-                      calculationResults.externalLoanTotal -
-                      calculationResults.propertySell -
-                      calculationResults.additional -calculationResults.loanAmount)
-                )}
+                {Math.abs(finAmount ? finAmount : 0)}
               </Typography>
             )}
           </Box>
         </Stack>
         <Box sx={accordian.financingRequest ? { display: 'block' } : { display: 'none' }}>
-          <FinanceRequest submitForms={submitForms} setSubmitForms={setSubmitForms} finAmount={
-            calculationResults.total -
-            calculationResults.assetUsed -
-            calculationResults.externalLoanTotal -
-            calculationResults.propertySell -
-            calculationResults.additional -calculationResults.loanAmount
-          }/>
+          <FinanceRequest
+            submitForms={submitForms}
+            setSubmitForms={setSubmitForms}
+            finAmount={getFianance()}
+          />
         </Box>
       </Box>
     </>
