@@ -18,9 +18,9 @@ module.exports = {
         protocol: 'https',
         hostname: 'placehold.co',
         port: '',
-        pathname: '/**',
+        pathname: '/**'
       }
-    ],
+    ]
   },
   compiler: {
     removeConsole: true

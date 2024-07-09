@@ -100,7 +100,7 @@ function LoanApplication({ id }) {
   };
 
   const setChildValue = (e, i, key) => {
-    debugger;
+    // debugger;
     let val = e;
     setChildNumber((prevState) => ({
       ...prevState,
