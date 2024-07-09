@@ -47,7 +47,7 @@ function KfwEnergy({ close, editKey = undefined, amount }) {
       '@type': KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG
     }
   };
-  useEffect(() => {
+  React.useEffect(() => {
     formik.setFieldValue('loanAmount', Math.abs(amount));
   }, [amount]);
   const formik = useFormik({

@@ -38,7 +38,7 @@ function KfwHomeOwnership({ close, editKey = undefined,amount }) {
       '@type': KfwProgramEnum.KFW_PROGRAMM_124
     }
   };
-  useEffect(() => {
+  React.useEffect(() => {
     formik.setFieldValue('loanAmount', Math.abs(amount));
   }, [amount]);
   const formik = useFormik({

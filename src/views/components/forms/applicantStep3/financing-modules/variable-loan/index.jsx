@@ -43,7 +43,7 @@ function VariableLoan({ close, editKey = undefined, amount }) {
     customerReferenceIdOfTheRiesterFundedPerson: '',
     provision: ''
   };
-  useEffect(() => {
+  React.useEffect(() => {
     formik.setFieldValue('loanAmount', Math.abs(amount));
   }, [amount]);
   const formik = useFormik({

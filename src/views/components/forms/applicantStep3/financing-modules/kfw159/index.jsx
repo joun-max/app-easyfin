@@ -41,7 +41,7 @@ function Kfw159({ close, editKey = undefined,amount }) {
       '@type': KfwProgramEnum.KFW_PROGRAMM_159,
     }
   };
-  useEffect(() => {
+  React.useEffect(() => {
     formik.setFieldValue('loanAmount', Math.abs(amount));
   }, [amount]);
   const formik = useFormik({
