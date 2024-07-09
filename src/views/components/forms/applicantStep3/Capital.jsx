@@ -47,7 +47,7 @@ function Capital({ formik }) {
           <Box flexBasis={'15%'}>
             {formik.values.CapitalToBeRaised === 'yes' && (
               <>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.FINANCE.AMOUNT" />
                 </Typography>
                 <Box position="relative">

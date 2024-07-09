@@ -44,7 +44,7 @@ function ParkingSpace({ formik }) {
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
@@ -55,11 +55,13 @@ function ParkingSpace({ formik }) {
                       name={`parkingSpace[${i}].rentCapture['@type']`}
                       value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.NO" />}
@@ -71,7 +73,7 @@ function ParkingSpace({ formik }) {
                   {p?.rentCapture?.['@type'] ===
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
@@ -116,7 +118,7 @@ function ParkingSpace({ formik }) {
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
@@ -127,11 +129,13 @@ function ParkingSpace({ formik }) {
                       name={`carport[${i}].rentCapture['@type']`}
                       value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.NO" />}
@@ -143,7 +147,7 @@ function ParkingSpace({ formik }) {
                   {p?.rentCapture?.['@type'] ===
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
@@ -188,7 +192,7 @@ function ParkingSpace({ formik }) {
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
@@ -199,11 +203,13 @@ function ParkingSpace({ formik }) {
                       name={`garage[${i}].rentCapture['@type']`}
                       value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.NO" />}
@@ -215,7 +221,7 @@ function ParkingSpace({ formik }) {
                   {p?.rentCapture?.['@type'] ===
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
@@ -260,7 +266,7 @@ function ParkingSpace({ formik }) {
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
@@ -271,11 +277,13 @@ function ParkingSpace({ formik }) {
                       name={`doubleGarage[${i}].rentCapture['@type']`}
                       value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.NO" />}
@@ -287,7 +295,7 @@ function ParkingSpace({ formik }) {
                   {p?.rentCapture?.['@type'] ===
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
@@ -332,7 +340,7 @@ function ParkingSpace({ formik }) {
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
@@ -343,11 +351,13 @@ function ParkingSpace({ formik }) {
                       name={`basementGarage[${i}].rentCapture['@type']`}
                       value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.NO" />}
@@ -359,7 +369,7 @@ function ParkingSpace({ formik }) {
                   {p?.rentCapture?.['@type'] ===
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM
@@ -404,7 +414,7 @@ function ParkingSpace({ formik }) {
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.PARKING.RENTED" />?
                   </Typography>
                   <FormControl>
@@ -415,11 +425,13 @@ function ParkingSpace({ formik }) {
                       name={`undergroundParkingSpace[${i}].rentCapture['@type']`}
                       value={p?.rentCapture?.['@type']}>
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={ParkingSpaceRentalRecordEnum.KEINE_STELLPLATZ_VERMIETUNG}
                         control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                         label={<Translations text="COMMON.NO" />}
@@ -431,7 +443,7 @@ function ParkingSpace({ formik }) {
                   {p?.rentCapture?.['@type'] ===
                     ParkingSpaceRentalRecordEnum.VORHANDENE_STELLPLATZ_VERMIETUNG && (
                     <>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                       </Typography>
                       <CsTextFieldSM

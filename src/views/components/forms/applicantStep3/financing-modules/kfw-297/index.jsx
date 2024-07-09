@@ -21,7 +21,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, KfwProgramEnum } from '@/utils/LoanAppEnums ';
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
 
-function Kfw297({ close, editKey = undefined }) {
+function Kfw297({ close, editKey = undefined, amount }) {
   const { applicantData, setApplicantData } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -42,7 +42,9 @@ function Kfw297({ close, editKey = undefined }) {
       kfwEnergieEffizienzStandard: 'KLIMAFREUNDLICH_STANDARD'
     }
   };
-
+  useEffect(() => {
+    formik.setFieldValue('loanAmount', Math.abs(amount));
+  }, [amount]);
   const formik = useFormik({
     initialValues:
       editKey === 0 || editKey !== undefined
@@ -62,6 +64,10 @@ function Kfw297({ close, editKey = undefined }) {
             financingModules: moduli
           }
         }));
+        setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        }));
         close();
       } else {
         setApplicantData((prevState) => ({
@@ -76,6 +82,10 @@ function Kfw297({ close, editKey = undefined }) {
               }
             ]
           }
+        }));
+        setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));
         close();
       }
@@ -164,7 +174,12 @@ function Kfw297({ close, editKey = undefined }) {
                 anchorEl={anchorEl}
                 sx={{ zIndex: 9999999 }}
                 placement="bottom-start">
-                <KfwFinanceRequestPopup formik={formik} close={handlePoper} duration={[10,25,35]} rate={[10]}/>
+                <KfwFinanceRequestPopup
+                  formik={formik}
+                  close={handlePoper}
+                  duration={[10, 25, 35]}
+                  rate={[10]}
+                />
               </Popper>
             </FormControl>
           </Grid>
@@ -172,6 +187,7 @@ function Kfw297({ close, editKey = undefined }) {
             <FormControl sx={{ minWidth: '300px' }}>
               <FormGroup>
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   control={
                     <Checkbox
                       name="program.kfwRenovationRoadmapAhead"

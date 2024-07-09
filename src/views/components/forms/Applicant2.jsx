@@ -28,7 +28,7 @@ import { useFormik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { FormInitialstate, applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
-import { NoOfSalariesPerYearEnum ,JobTitleEnum} from '@/utils/LoanAppEnums ';
+import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums ';
 import ShortUniqueId from 'short-unique-id';
 import { zipCity } from '@/data/zipCity';
 
@@ -120,7 +120,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
       </Stack>
 
       <form>
-        <Box className="applicant_form bg_main " mt={-0.5}>
+        <Box className="applicant_form bg_main " mt={-0.5} sx={{ background: '#fff' }}>
           <Grid container columnSpacing={4} rowSpacing={2}>
             <Grid item xs={12}>
               <Stack direction="row">
@@ -132,11 +132,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     value={formik.values.personData?.person?.gender}
                     onChange={formik.handleChange}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value="HERR"
                       control={<Radio />}
                       label={<Translations text="HOUSEHOLD.GENDER.HERR" />}
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value="FRAU"
                       control={<Radio />}
                       label={<Translations text="HOUSEHOLD.GENDER.FRAU" />}
@@ -145,6 +147,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </FormControl>
                 <FormGroup row>
                   <FormControlLabel
+                    sx={{ fontSize: '14px' }}
                     onChange={(e) =>
                       formik.setFieldValue('personData.person.title.prof', e.target.checked)
                     }
@@ -154,6 +157,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     label="Prof."
                   />
                   <FormControlLabel
+                    sx={{ fontSize: '14px' }}
                     onChange={(e) =>
                       formik.setFieldValue('personData.person.title.dr', e.target.checked)
                     }
@@ -166,7 +170,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </Stack>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.FIRST_NAME" />
               </Typography>
               <CsTextFieldSM
@@ -185,7 +189,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.LAST_NAME" />
               </Typography>
               <CsTextFieldSM
@@ -205,7 +209,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.PHONE" />
               </Typography>
               <Stack direction="row" gap={1}>
@@ -233,7 +237,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </Stack>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.EMAIL" />
               </Typography>
               <CsTextFieldSM
@@ -252,7 +256,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             <Grid item xs={12} sm={6}>
               <Stack direction="row" gap={1}>
                 <Box flexBasis={'50%'}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.DOB" />
                   </Typography>
 
@@ -266,7 +270,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   />
                 </Box>
                 <Box flexBasis="50%">
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.BIRTH_PLACE" />
                   </Typography>
 
@@ -282,7 +286,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </Stack>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.FURTHER_CONTACT_OPTION" />
               </Typography>
               <CsTextAreaSM
@@ -296,7 +300,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
             </Grid>
             <Grid item xs={12}>
               <Typography as="label" fontWeight={600} variant="body1" mb={1}>
@@ -304,7 +308,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </Typography>
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.STREET" />
               </Typography>
               <CsTextFieldSM
@@ -317,7 +321,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={2}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.HOUSE_NO" />
               </Typography>
               <CsTextFieldSM
@@ -330,7 +334,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.ZIP" />
               </Typography>
               <CsTextFieldSM
@@ -344,7 +348,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.CITY" />
               </Typography>
 
@@ -382,7 +386,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.RESIDENCE_SINCE" />
               </Typography>
               <CsTextFieldSM
@@ -418,7 +422,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 2) && (
               <>
                 <Grid item xs={12}>
-                  <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+                  <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
                 </Grid>
                 <Grid item xs={12}>
                   <Typography as="label" fontWeight={600} variant="body1" mb={1}>
@@ -426,7 +430,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   </Typography>
                 </Grid>
                 <Grid item xs={12} sm={4}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.STREET" />
                   </Typography>
                   <CsTextFieldSM
@@ -439,7 +443,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   />
                 </Grid>
                 <Grid item xs={12} sm={2}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.HOUSE_NO" />
                   </Typography>
                   <CsTextFieldSM
@@ -452,7 +456,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   />
                 </Grid>
                 <Grid item xs={12} sm={3}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.ZIP" />
                   </Typography>
                   <CsTextFieldSM
@@ -468,7 +472,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   />
                 </Grid>
                 <Grid item xs={12} sm={3}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.CITY" />
                   </Typography>
 
@@ -513,10 +517,10 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </>
             )}
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.MARITAL_STATUS" />
               </Typography>
               <FormControl fullWidth>
@@ -556,7 +560,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 formik.values.personData?.maritalStatus?.['@type']
               ) && (
                 <>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.SEPERATION_AGREED" />
                   </Typography>
                   <FormControl fullWidth>
@@ -567,11 +571,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       value={formik.values.personData?.maritalStatus?.separateGoodAgreed}
                       onChange={formik.handleChange}>
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={true}
                         control={<Radio />}
                         label={<Translations text="COMMON.YES" />}
                       />
                       <FormControlLabel
+                        sx={{ fontSize: '14px' }}
                         value={false}
                         control={<Radio />}
                         label={<Translations text="COMMON.NO" />}
@@ -582,7 +588,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               )}
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.NATIONALITY" />
               </Typography>
               <FormControl fullWidth>
@@ -602,7 +608,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </FormControl>
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.TAX_ID" />
               </Typography>
               <CsTextFieldSM
@@ -617,7 +623,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             {!euCountry.includes(formik.values.personData?.nationality) && (
               <>
                 <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.IN_GERMANY_SINCE" />
                   </Typography>
                   <CsTextFieldSM
@@ -630,7 +636,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.RESIDENCE_PERMIT" />
                   </Typography>
                   <FormControl fullWidth>
@@ -641,12 +647,20 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                         formik.values.personData?.notEUCitizen?.residencePermit?.['@type'] || ''
                       }
                       onChange={formik.handleChange}>
-                      <MenuItem value=""><Translations text="COMMON.SELECT"/></MenuItem>
-                      <MenuItem value="VISUM"><Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.VISA" /></MenuItem>
-                      <MenuItem value="AUFENTHALTSERLAUBNIS"><Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.RESIDENCE_PERMIT" /></MenuItem>
-                      <MenuItem value="NIEDERLASSUNGSERLAUBNIS"><Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.SETTELMENT_PERMIT" /></MenuItem>
+                      <MenuItem value="">
+                        <Translations text="COMMON.SELECT" />
+                      </MenuItem>
+                      <MenuItem value="VISUM">
+                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.VISA" />
+                      </MenuItem>
+                      <MenuItem value="AUFENTHALTSERLAUBNIS">
+                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.RESIDENCE_PERMIT" />
+                      </MenuItem>
+                      <MenuItem value="NIEDERLASSUNGSERLAUBNIS">
+                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.SETTELMENT_PERMIT" />
+                      </MenuItem>
                       <MenuItem value="DAUERAUFENTHALT_EU">
-                      <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.PERMANENT_PERMIT" />
+                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.PERMANENT_PERMIT" />
                       </MenuItem>
                     </CsSelectSM>
                   </FormControl>
@@ -656,7 +670,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 ) && (
                   <>
                     <Grid item xs={12} sm={6}>
-                      <Typography as="label" variant="body1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.LIMITED_UNTILL" />
                       </Typography>
                       <CsTextFieldSM
@@ -671,7 +685,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       />
                     </Grid>
                     <Grid item xs={12} sm={6}>
-                      <Typography as="label" variant="body1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.WORK_PERMIT" />
                       </Typography>
                       <FormControl fullWidth>
@@ -695,7 +709,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       '@type'
                     ] === 'ARBEITSERLAUBNIS_VORHANDEN' && (
                       <Grid item xs={12} sm={6}>
-                        <Typography as="label" variant="body1" mb={1}>
+                        <Typography as="label" variant="label4" mb={1}>
                           <Translations text="HOUSEHOLD.WORK_PERMIT_LIMITED_UNTILL" />
                         </Typography>
                         <CsTextFieldSM
@@ -717,10 +731,10 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             )}
 
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT" />
               </Typography>
               <FormControl fullWidth>
@@ -762,7 +776,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </FormControl>
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.NET_INCOME" />
               </Typography>
               <CsTextFieldSM
@@ -784,7 +798,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               'SELBSTSTAENDIGER'
             ].includes(formik.values.financialData?.occupation?.['@type']) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="body1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="HOUSEHOLD.PROFESSION" />
                 </Typography>
                 <CsTextFieldSM
@@ -800,7 +814,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="body1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="HOUSEHOLD.NO_SALRIES_PER_YEAR" />
                 </Typography>
                 <FormControl fullWidth>
@@ -826,7 +840,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="body1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="HOUSEHOLD.EMPLOYER" />
                 </Typography>
                 <CsTextFieldSM
@@ -843,7 +857,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="body1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="HOUSEHOLD.IS_EMPLOYER_BASED_GERMANY" />
                 </Typography>
                 <FormControl>
@@ -856,11 +870,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     }
                     onChange={formik.handleChange}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={true}
                       control={<Radio />}
                       label={<Translations text="COMMON.YES" />}
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={false}
                       control={<Radio />}
                       label={<Translations text="COMMON.NO" />}
@@ -873,7 +889,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="body1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="HOUSEHOLD.EMPLOYED_SINCE" />
                 </Typography>
                 <CsTextFieldSM
@@ -893,7 +909,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <>
                 <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.ACTIVE_SINCE" />
                   </Typography>
                   <CsTextFieldSM
@@ -908,7 +924,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   />
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.JOB_TITLE" />
                   </Typography>
                   <FormControl fullWidth>
@@ -918,13 +934,17 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       onChange={formik.handleChange}>
                       <MenuItem value="">Wähle bitte ...</MenuItem>
                       <MenuItem value={JobTitleEnum.ALTENPFLEGER}>Altenpfleger</MenuItem>
-                      <MenuItem value={JobTitleEnum.AMBULANTER_KRANKENPFLEGER}>Ambulanter Krankenpfleger</MenuItem>
+                      <MenuItem value={JobTitleEnum.AMBULANTER_KRANKENPFLEGER}>
+                        Ambulanter Krankenpfleger
+                      </MenuItem>
                       <MenuItem value={JobTitleEnum.ANWALT}>Anwalt</MenuItem>
                       <MenuItem value={JobTitleEnum.APOTHEKER}>Apotheker</MenuItem>
                       <MenuItem value={JobTitleEnum.ARCHITEKT}>Architekt</MenuItem>
                       <MenuItem value={JobTitleEnum.ARZT}>Arzt</MenuItem>
                       <MenuItem value={JobTitleEnum.BESTATTER}>Bestatter</MenuItem>
-                      <MenuItem value={JobTitleEnum.DATENSCHUTZBEAUFTRAGTER}>Datenschutzbeauftragter</MenuItem>
+                      <MenuItem value={JobTitleEnum.DATENSCHUTZBEAUFTRAGTER}>
+                        Datenschutzbeauftragter
+                      </MenuItem>
                       <MenuItem value={JobTitleEnum.DEKORATEUR}>Dekorateur</MenuItem>
                       <MenuItem value={JobTitleEnum.DIAETASSISTENT}>Diätassistent</MenuItem>
                       <MenuItem value={JobTitleEnum.DOLMETSCHER}>Dolmetscher</MenuItem>
@@ -941,15 +961,21 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       <MenuItem value={JobTitleEnum.HISTORIKER}>Historiker</MenuItem>
                       <MenuItem value={JobTitleEnum.INFORMATIKER}>Informatiker</MenuItem>
                       <MenuItem value={JobTitleEnum.INGENIEUR}>Ingenieur</MenuItem>
-                      <MenuItem value={JobTitleEnum.INSOLVENZVERWALTER}>Insolvenzverwalter</MenuItem>
+                      <MenuItem value={JobTitleEnum.INSOLVENZVERWALTER}>
+                        Insolvenzverwalter
+                      </MenuItem>
                       <MenuItem value={JobTitleEnum.JOURNALIST}>Journalist</MenuItem>
-                      <MenuItem value={JobTitleEnum.KLASSISCHER_KONZERTMUSIKER}>Klassischer Konzertmusiker</MenuItem>
+                      <MenuItem value={JobTitleEnum.KLASSISCHER_KONZERTMUSIKER}>
+                        Klassischer Konzertmusiker
+                      </MenuItem>
                       <MenuItem value={JobTitleEnum.KONSTRUKTEUR}>Konstrukteur</MenuItem>
                       <MenuItem value={JobTitleEnum.KRANKENGYMNAST}>Krankengymnast</MenuItem>
                       <MenuItem value={JobTitleEnum.KRANKENPFLEGER}>Krankenpfleger</MenuItem>
                       <MenuItem value={JobTitleEnum.KRANKENSCHWESTER}>Krankenschwester</MenuItem>
                       <MenuItem value={JobTitleEnum.LOGOPAEDE}>Logopäde</MenuItem>
-                      <MenuItem value={JobTitleEnum.MEDIZINISCH_TECHN_ASSISTENT}>Medizinisch-technischer Assistent</MenuItem>
+                      <MenuItem value={JobTitleEnum.MEDIZINISCH_TECHN_ASSISTENT}>
+                        Medizinisch-technischer Assistent
+                      </MenuItem>
                       <MenuItem value={JobTitleEnum.NOTAR}>Notar</MenuItem>
                       <MenuItem value={JobTitleEnum.OPERNSAENGER}>Opernsaenger</MenuItem>
                       <MenuItem value={JobTitleEnum.PERSONALBERATER}>Personalberater</MenuItem>
@@ -962,9 +988,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       <MenuItem value={JobTitleEnum.STATIKER}>Statiker</MenuItem>
                       <MenuItem value={JobTitleEnum.STEUERBERATER}>Steuerberater</MenuItem>
                       <MenuItem value={JobTitleEnum.TIERARZT}>Tierarzt</MenuItem>
-                      <MenuItem value={JobTitleEnum.UNTERNEHMENSBERATER}>Unternehmensberater</MenuItem>
+                      <MenuItem value={JobTitleEnum.UNTERNEHMENSBERATER}>
+                        Unternehmensberater
+                      </MenuItem>
                       <MenuItem value={JobTitleEnum.VERMITTLER}>Vermittler</MenuItem>
-                      <MenuItem value={JobTitleEnum.WIRTSCH_BUCHPRUEFER_REVISOR}>Wirtschafts-/ Buchprüfer/ Revisor</MenuItem>
+                      <MenuItem value={JobTitleEnum.WIRTSCH_BUCHPRUEFER_REVISOR}>
+                        Wirtschafts-/ Buchprüfer/ Revisor
+                      </MenuItem>
                       <MenuItem value={JobTitleEnum.ZAHNARZT}>Zahnarzt</MenuItem>
                       <MenuItem value={JobTitleEnum.ZAHNTECHNIKER}>Zahntechniker</MenuItem>
                       <MenuItem value={JobTitleEnum.SONSTIGES}>Sonstiges</MenuItem>
@@ -972,7 +1002,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   </FormControl>
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="body1" mb={1}>
+                  <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.COMPANY" />
                   </Typography>
                   <CsTextFieldSM
@@ -990,7 +1020,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="body1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   &nbsp;
                 </Typography>
                 <Checkbox
@@ -1018,7 +1048,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="body1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="HOUSEHOLD.EMPLOYMENT_STATUS" />
                 </Typography>
                 <FormControl>
@@ -1029,11 +1059,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     value={formik.values.financialData?.occupation?.employmentStatus}
                     onChange={formik.handleChange}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={'UNBEFRISTET'}
                       control={<Radio />}
                       label={<Translations text="HOUSEHOLD.PERMANENT" />}
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={'BEFRISTET'}
                       control={<Radio />}
                       label={<Translations text="HOUSEHOLD.LIMITED" />}
@@ -1043,13 +1075,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
               <Typography as="h4" mt={1} fontWeight={600}>
                 <Translations text="HOUSEHOLD.SITUATION_AFTER_RETIREMENT" />
               </Typography>
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.START_OF_RETIREMENT" />
               </Typography>
               <CsTextFieldSM
@@ -1064,7 +1096,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
               </Typography>
               <CsTextFieldSM
@@ -1080,7 +1112,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.PRIVATE_RENT" />
               </Typography>
               <CsTextFieldSM
@@ -1096,7 +1128,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.OTHER_INCOME" />
               </Typography>
               <CsTextFieldSM
@@ -1112,13 +1144,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '2px' }} />
+              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
               <Typography as="h4" mt={1} fontWeight={600}>
                 <Translations text="HOUSEHOLD.RIESTER_INFORMATION" />
               </Typography>
             </Grid>
             <Grid item xs={12} sm={5}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />
               </Typography>
               <CsTextFieldSM
@@ -1131,7 +1163,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />
               </Typography>
               <CsTextFieldSM
@@ -1144,7 +1176,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="body1" mb={1}>
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />
               </Typography>
               <CsTextFieldSM

@@ -109,7 +109,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={6} mt={4}>
-          <Typography as="label" variant="label1">
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.LEASEHOLD" />
           </Typography>
           <FormControl fullWidth>
@@ -120,11 +120,13 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
               value={formik.values?.['@type']}
               aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={LeaseRegiEnum.VORHANDENES_ERBBAURECHT}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
               />
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 value={LeaseRegiEnum.KEIN_ERBBAURECHT}
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
@@ -136,7 +138,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
           <Grid item xs={12} sm={4}>
             <Stack direction="column" gap={3}>
               <Box>
-                <Typography as="label" variant="label1">
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.GROUND_RENT_ANNULY" />
                 </Typography>
                 <Box position="relative">
@@ -154,7 +156,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                 </Box>
               </Box>
               <Box>
-                <Typography as="label" variant="label1">
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.PROPERTY_OWNER" />
                 </Typography>
                 <FormControl>
@@ -165,6 +167,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                     value={formik.values.propertyOwner}
                     onChange={formik.handleChange}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value="OEFFENTLICH_KIRCHLICH"
                       control={<Radio />}
                       label={
@@ -172,6 +175,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                       }
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value="ANDERE"
                       control={<Radio />}
                       label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.MALE" />}
@@ -179,7 +183,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                   </RadioGroup>
                 </FormControl>
               </Box>
-              <Typography as="label" variant="label1">
+              <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.DURATION_UNTILL" />
               </Typography>
               <Box position="relative">

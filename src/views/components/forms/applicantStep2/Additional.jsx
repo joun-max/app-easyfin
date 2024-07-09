@@ -109,7 +109,7 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1">
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.FURNISHING" />
           </Typography>
           <FormControl fullWidth>
@@ -135,7 +135,7 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
           </FormControl>
         </Grid>
         <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1">
+          <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.CONDITION" />
           </Typography>
           <FormControl fullWidth>

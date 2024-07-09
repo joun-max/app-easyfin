@@ -25,7 +25,7 @@ function CostsModernization({ formik }) {
       <Box className="bg_main applicant_form">
         <Grid container spacing={5}>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.MORDERNIZATION_COST" />
             </Typography>
             <Box position="relative">
@@ -48,7 +48,7 @@ function CostsModernization({ formik }) {
           </Grid>
 
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.NO_OF_PARTIAL_PAYEMNT" />
             </Typography>
             <Box position="relative">
@@ -63,7 +63,7 @@ function CostsModernization({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.RENOVATION_COSTS" />
             </Typography>
             <Box position="relative">
@@ -82,7 +82,7 @@ function CostsModernization({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.OTHER_COSTS" />
             </Typography>
             <Box position="relative">
@@ -98,7 +98,7 @@ function CostsModernization({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.FURNITURE_COST" />
             </Typography>
             <Box position="relative">
@@ -117,7 +117,7 @@ function CostsModernization({ formik }) {
             </Box>
           </Grid>
           <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.ENDENERGEI" />
             </Typography>
             <Box position="relative">
@@ -137,7 +137,7 @@ function CostsModernization({ formik }) {
             <Divider sx={{ borderColor: '#000' }} />
           </Grid>
           <Grid item xs={12} sm={3}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.TOTAL_COSTS" />
             </Typography>
 
@@ -146,7 +146,7 @@ function CostsModernization({ formik }) {
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
-            <Typography as="label" variant="label1" mb={1}>
+            <Typography as="label" variant="label4" mb={1}>
               <Translations text="PLAN_OBJECT_DATA.FINANCE.OF_THESE_COSTS_PAID" />
             </Typography>
             <Box position="relative">

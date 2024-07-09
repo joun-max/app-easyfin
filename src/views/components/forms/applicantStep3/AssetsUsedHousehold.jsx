@@ -47,7 +47,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
       : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-      
         setApplicantData((prevState) => ({
           ...prevState,
           households: prevState.households.map((household) => ({
@@ -86,12 +85,11 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
     }
   };
 
-  const removeField = (key, r ) => {
-   
-    if (r!==undefined) {
+  const removeField = (key, r) => {
+    if (r !== undefined) {
       let rwv = formik.values?.[key];
       rwv.splice(r, 1);
-      
+
       formik.setFieldValue(`${key}`, rwv.length > 0 ? rwv : null);
       setApplicantData((prevState) => ({
         ...prevState,
@@ -127,7 +125,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   const savingToLocalContaxt = (key, insideKey, index, value) => {
     // debugger
     if (index >= 0 && applicantData.households?.['0']?.financialSituation?.assets?.[key]) {
-   
       let curr = applicantData.households?.['0']?.financialSituation?.assets?.[key];
 
       curr[index] = { ...curr?.[index], [insideKey]: value };
@@ -190,7 +187,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
 
   return (
     <form>
-
       <Stack direction="row" justifyContent="end" alignItems="center" gap={5}>
         <Box display="flex" alignItems="center" gap={5}>
           <Typography as="span">
@@ -223,7 +219,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 <Icon icon="typcn:plus" className="plus_icon" width={16} height={16} />
               </Box>
               <Box>
-                <Typography as="p" color="primary.main" variant="label2">
+                <Typography as="p" color="primary.main" variant="label4">
                   <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
                 </Typography>
               </Box>
@@ -240,7 +236,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 <Icon icon="typcn:plus" className="plus_icon" width={16} height={16} />
               </Box>
               <Box>
-                <Typography as="p" color="primary.main" variant="label2">
+                <Typography as="p" color="primary.main" variant="label4">
                   <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
                 </Typography>
               </Box>
@@ -257,7 +253,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 <Icon icon="typcn:plus" className="plus_icon" width={16} height={16} />
               </Box>
               <Box>
-                <Typography as="p" color="primary.main" variant="label2">
+                <Typography as="p" color="primary.main" variant="label4">
                   <Translations text="HOUSEHOLD.ASSETS.BANKING_AND_SAVINGS" />
                 </Typography>
               </Box>
@@ -283,7 +279,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     </Typography>
                   </Box>
                   <Box flexBasis={'10%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.VALUE" />
                     </Typography>
                     <Box position="relative">
@@ -309,7 +305,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     </Box>
                   </Box>
                   <Box flexBasis={'30%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.HOW_SHOULD_THE_ASSETS_USED" />
                     </Typography>
                     <FormControl>
@@ -326,16 +322,19 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                           );
                         }}>
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                           control={<Radio />}
                           label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
                         />
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
                           control={<Radio />}
                           label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
                         />
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={LiquidableAddSecUseEnum.ABTRETEN_ALS_VERWENDUNG}
                           control={<Radio />}
                           label={<Translations text="PLAN_OBJECT_DATA.ASSIGNED_REPAYMENT" />}
@@ -346,7 +345,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   {insurance?.usage?.['@type'] &&
                     insurance?.usage?.['@type'] !== LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
                       <Box flexBasis={'15%'}>
-                        <Typography as="label" variant="label1" mb={1}>
+                        <Typography as="label" variant="label4" mb={1}>
                           <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
                         </Typography>
                         <Box position="relative">
@@ -364,7 +363,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                                 AssetsCapitalCalculation(formik);
                               }
                               if (e.target.value > insurance?.repuchaseValue) {
-                                
                                 formik.setFieldError(
                                   `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
                                   'Cannot enter more than Amount value'
@@ -413,7 +411,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Typography>
               </Box>
               <Box flexBasis={'10%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.VALUE" />
                 </Typography>
                 <Box position="relative">
@@ -439,7 +437,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Box>
               </Box>
               <Box flexBasis={'30%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
                 </Typography>
                 <FormControl>
@@ -456,11 +454,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       );
                     }}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
@@ -472,7 +472,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 formik.values?.totalBankAndSavingsBalance?.usage?.['@type'] !==
                   LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
                   <Box flexBasis={'15%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
                     </Typography>
                     <Box position="relative">
@@ -492,12 +492,11 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                           ) {
                             AssetsCapitalCalculation(formik);
                           }
-                          
+
                           if (
                             Number(e.target.value) >
                             Number(formik.values?.totalBankAndSavingsBalance?.creditBalance)
                           ) {
-                            
                             formik.setFieldError(
                               `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
@@ -541,7 +540,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Typography>
               </Box>
               <Box flexBasis={'10%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.VALUE" />
                 </Typography>
                 <Box position="relative">
@@ -567,7 +566,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Box>
               </Box>
               <Box flexBasis={'30%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
                 </Typography>
                 <FormControl>
@@ -584,11 +583,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       );
                     }}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
@@ -600,7 +601,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 formik.values?.totalPortfolioAssets?.usage?.['@type'] !==
                   LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
                   <Box flexBasis={'15%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
                     </Typography>
                     <Box position="relative">
@@ -617,7 +618,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                           }
 
                           if (e.target.value > formik.values?.totalPortfolioAssets?.depositValue) {
-                            
                             formik.setFieldError(
                               `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
@@ -661,7 +661,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Typography>
               </Box>
               <Box flexBasis={'10%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.VALUE" />
                 </Typography>
                 <Box position="relative">
@@ -687,7 +687,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Box>
               </Box>
               <Box flexBasis={'30%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
                 </Typography>
                 <FormControl>
@@ -704,11 +704,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       );
                     }}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
@@ -720,7 +722,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 formik.values?.totalOtherAssets?.usage?.['@type'] !==
                   LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
                   <Box flexBasis={'15%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
                     </Typography>
                     <Box position="relative">
@@ -736,7 +738,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                             AssetsCapitalCalculation(formik);
                           }
                           if (e.target.value > formik.values?.totalOtherAssets?.currentValue) {
-                            
                             formik.setFieldError(
                               `totalOtherAssets.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
@@ -778,7 +779,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Typography>
               </Box>
               <Box flexBasis={'10%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.VALUE" />
                 </Typography>
                 <Box position="relative">
@@ -804,7 +805,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 </Box>
               </Box>
               <Box flexBasis={'30%'}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
                 </Typography>
                 <FormControl>
@@ -821,11 +822,13 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       );
                     }}>
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
                     />
                     <FormControlLabel
+                      sx={{ fontSize: '14px' }}
                       value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
                       control={<Radio />}
                       label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
@@ -837,7 +840,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                 formik.values?.totalSavingsPlans?.usage?.['@type'] !==
                   LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
                   <Box flexBasis={'15%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
                     </Typography>
                     <Box position="relative">
@@ -853,7 +856,6 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                             AssetsCapitalCalculation(formik);
                           }
                           if (e.target.value > formik.values?.totalSavingsPlans?.currentValue) {
-                            
                             formik.setFieldError(
                               `totalSavingsPlans.usage.maxAmountToBeDeposited`,
                               'Cannot enter more than Amount value'
@@ -893,13 +895,12 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   //   justifyContent="space-between"
                   gap={5}>
                   <Box flexBasis={'20%'}>
-                  
                     <Typography as="p" variant="label1" fontWeight={600}>
                       <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
                     </Typography>
                   </Box>
                   <Box flexBasis={'10%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.VALUE" />
                     </Typography>
                     <Box position="relative">
@@ -925,7 +926,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                     </Box>
                   </Box>
                   <Box flexBasis={'30%'}>
-                    <Typography as="label" variant="label1" mb={1}>
+                    <Typography as="label" variant="label4" mb={1}>
                       <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />
                     </Typography>
                     <FormControl>
@@ -943,16 +944,19 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                           );
                         }}>
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={LiquidableAddSecUseEnum.KEINE_VERWENDUNG}
                           control={<Radio />}
                           label={<Translations text="PLAN_OBJECT_DATA.NOT_AT_ALL" />}
                         />
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={LiquidableAddSecUseEnum.AUFLOESUNG_ALS_VERWENDUNG}
                           control={<Radio />}
                           label={<Translations text="PLAN_OBJECT_DATA.DISSOLVED" />}
                         />
                         <FormControlLabel
+                          sx={{ fontSize: '14px' }}
                           value={LiquidableAddSecUseEnum.ABTRETEN_ALS_VERWENDUNG}
                           control={<Radio />}
                           label={<Translations text="PLAN_OBJECT_DATA.ASSIGNED_REPAYMENT" />}
@@ -963,7 +967,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                   {building?.usage?.['@type'] &&
                     building?.usage?.['@type'] !== LiquidableAddSecUseEnum.KEINE_VERWENDUNG && (
                       <Box flexBasis={'15%'}>
-                        <Typography as="label" variant="label1" mb={1}>
+                        <Typography as="label" variant="label4" mb={1}>
                           <Translations text="PLAN_OBJECT_DATA.MAX_AMOUNT_USED" />
                         </Typography>
                         <Box position="relative">
@@ -981,12 +985,11 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                                 AssetsCapitalCalculation(formik);
                               }
                               if (e.target.value > building?.savedAmount) {
-                                
                                 formik.setFieldError(
                                   `buildingSavingContracts[${indx}].usage.maxAmountToBeDeposited`,
                                   'Cannot enter more than Amount value'
                                 );
-                              } 
+                              }
                             }}
                             error={Boolean(
                               formik.errors.buildingSavingContracts?.[indx]?.usage
@@ -1004,7 +1007,10 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                       </Box>
                     )}
                   <Box marginLeft="auto">
-                    <IconButton onClick={() => {removeField('buildingSavingContracts', indx)}}>
+                    <IconButton
+                      onClick={() => {
+                        removeField('buildingSavingContracts', indx);
+                      }}>
                       <Icon icon="carbon:trash-can" width={15} height={15} />
                     </IconButton>
                   </Box>

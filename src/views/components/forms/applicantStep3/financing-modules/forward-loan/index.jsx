@@ -18,7 +18,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
-function ForwardLoan({ close, editKey = undefined }) {
+function ForwardLoan({ close, editKey = undefined,amount }) {
   const { applicantData, setApplicantData } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -43,7 +43,9 @@ function ForwardLoan({ close, editKey = undefined }) {
     customerReferenceIdOfTheRiesterFundedPerson: '',
     provision: ''
   };
-
+  useEffect(() => {
+    formik.setFieldValue('loanAmount', Math.abs(amount));
+  }, [amount]);
   const formik = useFormik({
     initialValues:
       editKey === 0 || editKey !== undefined
@@ -63,6 +65,10 @@ function ForwardLoan({ close, editKey = undefined }) {
             financingModules: moduli
           }
         }));
+           setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        }));
         close();
       } else {
         setApplicantData((prevState) => ({
@@ -77,6 +83,10 @@ function ForwardLoan({ close, editKey = undefined }) {
               }
             ]
           }
+        }));
+           setCaculationResults((prev) => ({
+          ...prev,
+          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));
         close();
       }

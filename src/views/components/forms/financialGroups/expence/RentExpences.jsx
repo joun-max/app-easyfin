@@ -72,6 +72,7 @@ function RentExpences({ closeSideBar }) {
         <Grid item xs={12}>
           <FormGroup>
             <FormControlLabel
+              sx={{ fontSize: '14px' }}
               control={
                 <Checkbox
                   name="withFinancing"

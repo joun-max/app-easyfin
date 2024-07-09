@@ -225,10 +225,10 @@ function ExistingPropertyLoans({
           return (
             <Grid container spacing={2} key={index} mt={4}>
               <Grid item xs={12}>
-                <Divider sx={{ my: 2, borderColor: '#000', borderWidth: '2px' }} />
+                <Divider sx={{ my: 2, borderColor: '#000', borderWidth: '1px' }} />
               </Grid>
               <Grid item xs={12} sm={3}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_TYPE" />
                 </Typography>
                 <FormControl sx={{ maxWidth: '200px' }}>
@@ -256,7 +256,7 @@ function ExistingPropertyLoans({
                 </FormControl>
               </Grid>
               <Grid item xs={12} sm={8}>
-                <Typography as="label" variant="label1" mb={1}>
+                <Typography as="label" variant="label4" mb={1}>
                   <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
                 </Typography>
                 <FormControl fullWidth>
@@ -298,7 +298,7 @@ function ExistingPropertyLoans({
                 <Box mt={4}>
                   <Stack direction="row" alignItems="center" gap={3} flexWrap="wrap">
                     <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.MORTGAGE" />
                       </Typography>
                       <Box position="relative">
@@ -316,7 +316,7 @@ function ExistingPropertyLoans({
                       </Box>
                     </Box>
                     <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_AMOUNT" />
                       </Typography>
                       <Box position="relative">
@@ -334,7 +334,7 @@ function ExistingPropertyLoans({
                       </Box>
                     </Box>
                     <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.RATE" />
                       </Typography>
                       <Box position="relative">
@@ -352,7 +352,7 @@ function ExistingPropertyLoans({
                       </Box>
                     </Box>
                     <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.DEBIT_INTEREST" />
                       </Typography>
                       <Box position="relative">
@@ -370,7 +370,7 @@ function ExistingPropertyLoans({
                       </Box>
                     </Box>
                     <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.INTEREST_RATE_FIXED_UNTIL" />
                       </Typography>
 
@@ -384,7 +384,7 @@ function ExistingPropertyLoans({
                       />
                     </Box>
                     <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.END_OF_TERM" />
                       </Typography>
 
@@ -398,7 +398,7 @@ function ExistingPropertyLoans({
                       />
                     </Box>
                     <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.CURRENT_REMAINING_DET" />
                       </Typography>
 
@@ -412,7 +412,7 @@ function ExistingPropertyLoans({
                       />
                     </Box>
                     <Box flexBasis="25%">
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.REMAINING_DEBT_AT_REDEMPTION_DATE" />
                       </Typography>
 
@@ -426,7 +426,7 @@ function ExistingPropertyLoans({
                       />
                     </Box>
                     <Box>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_ACCOUNT_NUMBER" />
                       </Typography>
 
@@ -440,7 +440,7 @@ function ExistingPropertyLoans({
                       />
                     </Box>
                     <Box>
-                      <Typography as="label" variant="label1" mb={1}>
+                      <Typography as="label" variant="label4" mb={1}>
                         <Translations text="REAL_ESTATE.LOAN_FORM.PRIMARY_SCHOOL_TYPE" />
                       </Typography>
                       <FormControl>
@@ -451,11 +451,13 @@ function ExistingPropertyLoans({
                           onChange={formik.handleChange}
                           aria-labelledby="demo-row-radio-buttons-group-label">
                           <FormControlLabel
+                            sx={{ fontSize: '14px' }}
                             value="BRIEF_GRUNDSCHULD"
                             control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                             label={<Translations text="REAL_ESTATE.LOAN_FORM.LETTER_MORTGAGE" />}
                           />
                           <FormControlLabel
+                            sx={{ fontSize: '14px' }}
                             value="BUCH_GRUNDSCHULD"
                             control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                             label={

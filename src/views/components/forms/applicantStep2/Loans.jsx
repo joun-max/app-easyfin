@@ -18,6 +18,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useFormik } from 'formik';
+import ShortUniqueId from 'short-unique-id';
 // import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
@@ -40,6 +41,7 @@ function Loans({
   loanIndex
 }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const uid = new ShortUniqueId({ length: 15 });
   const initialState = {
     loanList: [
       {
@@ -158,7 +160,7 @@ function Loans({
     let index = formik.values['loanList'].length;
 
     formik.setFieldValue(`loanList[${index}].loan`, {
-      referenzId: '',
+      referenzId: uid.rnd(),
       loan: {
         '@type': '',
         lender: {},
@@ -230,259 +232,267 @@ function Loans({
       <form style={{ marginTop: '0.5rem' }}>
         {formik.values.loanList.map((item, index) => {
           return (
-            <Grid container spacing={2} key={index} mt={4}>
-              <Grid item xs={12}>
-                <Divider sx={{ my: 2, borderColor: '#000', borderWidth: '2px' }} />
-              </Grid>
-              <Grid item xs={12} sm={3}>
-                <Typography as="label" variant="label1" mb={1}>
-                  <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_TYPE" />
-                </Typography>
-                <FormControl sx={{ maxWidth: '200px' }}>
-                  <CsSelectSM
-                    name={`loanList[${index}].loan['@type']`}
-                    value={item.loan['@type']}
-                    onChange={formik.handleChange}>
-                    <MenuItem value="">--select--</MenuItem>
-                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
-                      {ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}
-                    </MenuItem>
-                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}>
-                      {ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}
-                    </MenuItem>
-                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}>
-                      {ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}
-                    </MenuItem>
-                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}>
-                      {ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}
-                    </MenuItem>
-                    <MenuItem value={ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}>
-                      {ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}
-                    </MenuItem>
-                  </CsSelectSM>
-                </FormControl>
-              </Grid>
-              <Grid item xs={12} sm={8}>
-                <Typography as="label" variant="label1" mb={1}>
-                  <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
-                </Typography>
-                <FormControl fullWidth>
-                  <Autocomplete
-                    size="small"
-                    value={item?.loan?.lender?.productProvider}
-                    onChange={(event, newValue) => {
-                      formik.setFieldValue(`loanList[${index}].loan.lender`, {
-                        '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
-                        productProvider: newValue
-                      });
-                    }}
-                    id="controllable-states-demo"
-                    options={Object.keys(ProductProvidersEnum)}
-                    sx={{ width: 300 }}
-                    renderInput={(params) => (
-                      <TextField
-                        sx={{ background: '#fff' }}
-                        name={`loanList[${index}].loan.lender`}
-                        {...params}
-                        placeholder="Select bank"
-                      />
-                    )}
-                  />
-                </FormControl>
-                {item.loan.lender?.['@type'] === 'other' && (
+            <>
+              {index === 0 && <Divider sx={{ my: 2, borderColor: '#000', borderWidth: '1px' }} />}
+
+              <Grid
+                container
+                spacing={2}
+                key={index}
+                mt={4}
+                sx={{ background: '#fff', padding: '12px' }}>
+                <Grid item xs={12} sm={3}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_TYPE" />
+                  </Typography>
+                  <FormControl sx={{ maxWidth: '200px' }}>
+                    <CsSelectSM
+                      name={`loanList[${index}].loan['@type']`}
+                      value={item.loan['@type']}
+                      onChange={formik.handleChange}>
+                      <MenuItem value="">--select--</MenuItem>
+                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
+                        {ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}
+                      </MenuItem>
+                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}>
+                        {ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}
+                      </MenuItem>
+                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}>
+                        {ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}
+                      </MenuItem>
+                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}>
+                        {ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}
+                      </MenuItem>
+                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}>
+                        {ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}
+                      </MenuItem>
+                    </CsSelectSM>
+                  </FormControl>
+                </Grid>
+                <Grid item xs={12} sm={8}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
+                  </Typography>
                   <FormControl fullWidth>
-                    <Typography as="p" variant="label1">
-                      Name
-                    </Typography>
-                    <CsTextFieldSM
-                      name={`loanList[${index}].loan.lender.name`}
-                      value={item.loan.lender?.name}
-                      onChange={formik.handleChange}
+                    <Autocomplete
+                      size="small"
+                      value={item?.loan?.lender?.productProvider}
+                      onChange={(event, newValue) => {
+                        formik.setFieldValue(`loanList[${index}].loan.lender`, {
+                          '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
+                          productProvider: newValue
+                        });
+                      }}
+                      id="controllable-states-demo"
+                      options={Object.keys(ProductProvidersEnum)}
+                      sx={{ width: 300 }}
+                      renderInput={(params) => (
+                        <TextField
+                          sx={{ background: '#fff' }}
+                          name={`loanList[${index}].loan.lender`}
+                          {...params}
+                          placeholder="Select bank"
+                        />
+                      )}
                     />
                   </FormControl>
-                )}
-
-                <Box mt={4}>
-                  <Stack direction="row" alignItems="center" gap={3} flexWrap="wrap">
-                    <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.MORTGAGE" />
+                  {item.loan.lender?.['@type'] === 'other' && (
+                    <FormControl fullWidth>
+                      <Typography as="p" variant="label1">
+                        Name
                       </Typography>
-                      <Box position="relative">
-                        <CsTextFieldSM
-                          fullWidth
-                          type="number"
-                          className="w_100 c_input border_0"
-                          name={`loanList[${index}].loan.mortgage`}
-                          value={item.loan.mortgage}
-                          onChange={formik.handleChange}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
-                          }}
-                        />
-                      </Box>
-                    </Box>
-                    <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_AMOUNT" />
-                      </Typography>
-                      <Box position="relative">
-                        <CsTextFieldSM
-                          fullWidth
-                          type="number"
-                          className="w_100 c_input border_0"
-                          name={`loanList[${index}].loan.loanAmount`}
-                          value={item.loan.loanAmount}
-                          onChange={formik.handleChange}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
-                          }}
-                        />
-                      </Box>
-                    </Box>
-                    <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.RATE" />
-                      </Typography>
-                      <Box position="relative">
-                        <CsTextFieldSM
-                          fullWidth
-                          type="number"
-                          className="w_100 c_input border_0"
-                          name={`loanList[${index}].loan.monthlyRate`}
-                          value={item.loan.monthlyRate}
-                          onChange={formik.handleChange}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
-                          }}
-                        />
-                      </Box>
-                    </Box>
-                    <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.DEBIT_INTEREST" />
-                      </Typography>
-                      <Box position="relative">
-                        <CsTextFieldSM
-                          fullWidth
-                          type="number"
-                          className="w_100 c_input border_0"
-                          name={`loanList[${index}].loan.targetInterest`}
-                          value={item.loan.targetInterest}
-                          onChange={formik.handleChange}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">%</InputAdornment>
-                          }}
-                        />
-                      </Box>
-                    </Box>
-                    <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.INTEREST_RATE_FIXED_UNTIL" />
-                      </Typography>
-
                       <CsTextFieldSM
-                        fullWidth
-                        type="date"
-                        className="w_100 c_input border_0"
-                        name={`loanList[${index}].loan.interestRateFixedUntil`}
-                        value={item.loan.interestRateFixedUntil}
+                        name={`loanList[${index}].loan.lender.name`}
+                        value={item.loan.lender?.name}
                         onChange={formik.handleChange}
                       />
-                    </Box>
-                    <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.END_OF_TERM" />
-                      </Typography>
+                    </FormControl>
+                  )}
 
-                      <CsTextFieldSM
-                        fullWidth
-                        type="date"
-                        className="w_100 c_input border_0"
-                        name={`loanList[${index}].loan.endOfTerm`}
-                        value={item.loan.endOfTerm}
-                        onChange={formik.handleChange}
-                      />
-                    </Box>
-                    <Box flexBasis="15%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.CURRENT_REMAINING_DET" />
-                      </Typography>
-
-                      <CsTextFieldSM
-                        fullWidth
-                        type="number"
-                        className="w_100 c_input border_0"
-                        name={`loanList[${index}].loan.residualDebt.current`}
-                        value={item.loan.residualDebt?.current}
-                        onChange={formik.handleChange}
-                      />
-                    </Box>
-                    <Box flexBasis="25%">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.REMAINING_DEBT_AT_REDEMPTION_DATE" />
-                      </Typography>
-
-                      <CsTextFieldSM
-                        fullWidth
-                        type="number"
-                        className="w_100 c_input border_0"
-                        name={`loanList[${index}].loan.residualDebt.forTheReplacementDate`}
-                        value={item.loan.residualDebt?.forTheReplacementDate}
-                        onChange={formik.handleChange}
-                      />
-                    </Box>
-                    <Box>
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_ACCOUNT_NUMBER" />
-                      </Typography>
-
-                      <CsTextFieldSM
-                        fullWidth
-                        type="text"
-                        className="w_100 c_input border_0"
-                        name={`loanList[${index}].loan.loanAccountNumber`}
-                        value={item.loan.loanAccountNumber}
-                        onChange={formik.handleChange}
-                      />
-                    </Box>
-                    <Box>
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.PRIMARY_SCHOOL_TYPE" />
-                      </Typography>
-                      <FormControl>
-                        <RadioGroup
-                          row
-                          name={`loanList[${index}].loan.primaryDebtType`}
-                          value={item.loan.primaryDebtType}
-                          onChange={formik.handleChange}
-                          aria-labelledby="demo-row-radio-buttons-group-label">
-                          <FormControlLabel
-                            value="BRIEF_GRUNDSCHULD"
-                            control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                            label={<Translations text="REAL_ESTATE.LOAN_FORM.LETTER_MORTGAGE" />}
+                  <Box mt={4}>
+                    <Stack direction="row" alignItems="center" gap={3} flexWrap="wrap">
+                      <Box flexBasis="15%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.MORTGAGE" />
+                        </Typography>
+                        <Box position="relative">
+                          <CsTextFieldSM
+                            fullWidth
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].loan.mortgage`}
+                            value={item.loan.mortgage}
+                            onChange={formik.handleChange}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
                           />
-                          <FormControlLabel
-                            value="BUCH_GRUNDSCHULD"
-                            control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                            label={
-                              <Translations text="REAL_ESTATE.LOAN_FORM.REGISTERED_MORTGAGE" />
-                            }
+                        </Box>
+                      </Box>
+                      <Box flexBasis="15%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_AMOUNT" />
+                        </Typography>
+                        <Box position="relative">
+                          <CsTextFieldSM
+                            fullWidth
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].loan.loanAmount`}
+                            value={item.loan.loanAmount}
+                            onChange={formik.handleChange}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
                           />
-                        </RadioGroup>
-                      </FormControl>
-                    </Box>
-                  </Stack>
-                </Box>
+                        </Box>
+                      </Box>
+                      <Box flexBasis="15%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.RATE" />
+                        </Typography>
+                        <Box position="relative">
+                          <CsTextFieldSM
+                            fullWidth
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].loan.monthlyRate`}
+                            value={item.loan.monthlyRate}
+                            onChange={formik.handleChange}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
+                          />
+                        </Box>
+                      </Box>
+                      <Box flexBasis="15%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.DEBIT_INTEREST" />
+                        </Typography>
+                        <Box position="relative">
+                          <CsTextFieldSM
+                            fullWidth
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].loan.targetInterest`}
+                            value={item.loan.targetInterest}
+                            onChange={formik.handleChange}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">%</InputAdornment>
+                            }}
+                          />
+                        </Box>
+                      </Box>
+                      <Box flexBasis="15%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.INTEREST_RATE_FIXED_UNTIL" />
+                        </Typography>
+
+                        <CsTextFieldSM
+                          fullWidth
+                          type="date"
+                          className="w_100 c_input border_0"
+                          name={`loanList[${index}].loan.interestRateFixedUntil`}
+                          value={item.loan.interestRateFixedUntil}
+                          onChange={formik.handleChange}
+                        />
+                      </Box>
+                      <Box flexBasis="15%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.END_OF_TERM" />
+                        </Typography>
+
+                        <CsTextFieldSM
+                          fullWidth
+                          type="date"
+                          className="w_100 c_input border_0"
+                          name={`loanList[${index}].loan.endOfTerm`}
+                          value={item.loan.endOfTerm}
+                          onChange={formik.handleChange}
+                        />
+                      </Box>
+                      <Box flexBasis="15%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.CURRENT_REMAINING_DET" />
+                        </Typography>
+
+                        <CsTextFieldSM
+                          fullWidth
+                          type="number"
+                          className="w_100 c_input border_0"
+                          name={`loanList[${index}].loan.residualDebt.current`}
+                          value={item.loan.residualDebt?.current}
+                          onChange={formik.handleChange}
+                        />
+                      </Box>
+                      <Box flexBasis="25%">
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.REMAINING_DEBT_AT_REDEMPTION_DATE" />
+                        </Typography>
+
+                        <CsTextFieldSM
+                          fullWidth
+                          type="number"
+                          className="w_100 c_input border_0"
+                          name={`loanList[${index}].loan.residualDebt.forTheReplacementDate`}
+                          value={item.loan.residualDebt?.forTheReplacementDate}
+                          onChange={formik.handleChange}
+                        />
+                      </Box>
+                      <Box>
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_ACCOUNT_NUMBER" />
+                        </Typography>
+
+                        <CsTextFieldSM
+                          fullWidth
+                          type="text"
+                          className="w_100 c_input border_0"
+                          name={`loanList[${index}].loan.loanAccountNumber`}
+                          value={item.loan.loanAccountNumber}
+                          onChange={formik.handleChange}
+                        />
+                      </Box>
+                      <Box>
+                        <Typography as="label" variant="label4" mb={1}>
+                          <Translations text="REAL_ESTATE.LOAN_FORM.PRIMARY_SCHOOL_TYPE" />
+                        </Typography>
+                        <FormControl>
+                          <RadioGroup
+                            row
+                            name={`loanList[${index}].loan.primaryDebtType`}
+                            value={item.loan.primaryDebtType}
+                            onChange={formik.handleChange}
+                            aria-labelledby="demo-row-radio-buttons-group-label">
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value="BRIEF_GRUNDSCHULD"
+                              control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                              label={<Translations text="REAL_ESTATE.LOAN_FORM.LETTER_MORTGAGE" />}
+                            />
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value="BUCH_GRUNDSCHULD"
+                              control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                              label={
+                                <Translations text="REAL_ESTATE.LOAN_FORM.REGISTERED_MORTGAGE" />
+                              }
+                            />
+                          </RadioGroup>
+                        </FormControl>
+                      </Box>
+                    </Stack>
+                  </Box>
+                </Grid>
+                <Grid item xs={12} sm={1} alignSelf="center" textAlign="right">
+                  <Box marginLeft="auto" alignSelf="center">
+                    <IconButton sx={{ padding: 0 }} onClick={() => removeLoan(index)}>
+                      <Icon icon="carbon:trash-can" width={25} height={25} />
+                    </IconButton>
+                  </Box>
+                </Grid>
               </Grid>
-              <Grid item xs={12} sm={1} alignSelf="center" textAlign="right">
-                <Box marginLeft="auto" alignSelf="center">
-                  <IconButton sx={{ padding: 0 }} onClick={() => removeLoan(index)}>
-                    <Icon icon="carbon:trash-can" width={25} height={25} />
-                  </IconButton>
-                </Box>
-              </Grid>
-            </Grid>
+            </>
           );
         })}
       </form>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { Icon } from '@iconify/react';
 import {
@@ -27,13 +27,14 @@ import Kfw300 from './financing-modules/kfw-300';
 import Kfw159 from './financing-modules/kfw159';
 import { toast } from 'react-toastify';
 
-function FinanceRequest() {
-  const { applicantData, setApplicantData } = useAuth();
+function FinanceRequest({ finAmount }) {
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [editKey, setEditKey] = useState(undefined);
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [sideBar, setSideBar] = React.useState(false);
   const [activeComponent, setActiveComponent] = React.useState(undefined);
+  const [finance, setFinance] = useState();
   const components = [
     'AnnuityLoan',
     'ForwardLoan',
@@ -51,17 +52,28 @@ function FinanceRequest() {
     setOpen((previousOpen) => !previousOpen);
   };
 
+  // useEffect(() => {
+  //   let fins =
+  //     calculationResults.total -
+  //     calculationResults.assetUsed -
+  //     calculationResults.externalLoanTotal -
+  //     calculationResults.propertySell -
+  //     calculationResults.additional -
+  //     calculationResults.loanAmount;
+
+  //   setCaculationResults((prev) => ({ ...prev, financeAmount: fins }));
+  // }, []);
+
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSideBar = (comp, mode = undefined) => {
-    if(applicantData?.financeRequirement?.financingModules?.length < 5){
-    
+    if (applicantData?.financeRequirement?.financingModules?.length < 5) {
       setSideBar(true);
       setActiveComponent(comp);
       setOpen(false);
-     }else {
-    toast.info('Only five item can be added')
+    } else {
+      toast.info('Only five item can be added');
       setOpen(false);
     }
   };
@@ -74,30 +86,29 @@ function FinanceRequest() {
 
   const getComponent = () => {
     if (activeComponent === components[0]) {
-      return <AnnuityLoan close={closeSideBar} editKey={editKey} />;
+      return <AnnuityLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[1]) {
-      return <ForwardLoan close={closeSideBar} editKey={editKey} />;
+      return <ForwardLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[2]) {
-      return <PersonalLoan close={closeSideBar} editKey={editKey} />;
+      return <PersonalLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[3]) {
-      return <VariableLoan close={closeSideBar} editKey={editKey} />;
+      return <VariableLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[4]) {
-      return <KfwHomeOwnership close={closeSideBar} editKey={editKey} />;
+      return <KfwHomeOwnership close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[5]) {
-      return <KfwEnergy close={closeSideBar} editKey={editKey} />;
+      return <KfwEnergy close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[6]) {
-      return <Kfw297 close={closeSideBar} editKey={editKey} />;
+      return <Kfw297 close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[7]) {
-      return <Kfw298 close={closeSideBar} editKey={editKey} />;
+      return <Kfw298 close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[8]) {
-      return <Kfw300 close={closeSideBar} editKey={editKey} />;
+      return <Kfw300 close={closeSideBar} editKey={editKey} amount={finAmount} />;
     } else if (activeComponent === components[9]) {
-      return <Kfw159 close={closeSideBar} editKey={editKey} />;
+      return <Kfw159 close={closeSideBar} editKey={editKey} amount={finAmount} />;
     }
   };
 
   const handleModulesEdit = (modul, i) => {
-    
     setEditKey(i);
     if (modul?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
       handleSideBar(components[0], 'edit');
@@ -128,6 +139,13 @@ function FinanceRequest() {
     let rmv = applicantData?.financeRequirement.financingModules.filter(
       (item, index) => i !== index
     );
+    let sel = applicantData?.financeRequirement.financingModules.find((item, index) => i === index);
+    console.log(sel);
+    setCaculationResults((prev) => ({
+      ...prev,
+      financeAmount: Number(prev.financeAmount) - Number(sel.loanAmount)
+    }));
+
     setApplicantData((prevState) => ({
       ...prevState,
       financeRequirement: {
@@ -214,7 +232,6 @@ function FinanceRequest() {
   };
 
   const showRepaymentRequestValue = (finModule) => {
-   
     if (
       finModule?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -224,21 +241,22 @@ function FinanceRequest() {
     ) {
       return finModule?.annuityDetails?.repaymentRequest?.rate + ' Rate';
     }
-    if (
-      finModule?.['@type'] === 'VARIABLES_DARLEHEN'
-    ) {
+    if (finModule?.['@type'] === 'VARIABLES_DARLEHEN') {
       return finModule?.repaymentRequest?.RepaymentRateInPercent
         ? finModule?.repaymentRequest?.RepaymentRateInPercent + ' %'
-        :  '';
+        : '';
     } else {
-      console.log(finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent)
-      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %' : '';
+      console.log(finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent);
+      return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
+        ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %'
+        : '';
     }
   };
 
   return (
     <>
       <Box>
+        {console.log('fins', calculationResults)}
         <Box mb={5}>
           {applicantData?.financeRequirement?.financingModules.length > 0 && (
             <>
@@ -252,7 +270,7 @@ function FinanceRequest() {
 
                       <Stack direction="row" gap={5}>
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="label" variant="label4" mb={1}>
                             <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
                           </Typography>
                           <Typography as="p" variant="label2" mb={1}>
@@ -261,7 +279,7 @@ function FinanceRequest() {
                         </Box>
                         {financingModule?.['@type'] === FinancingModulesEnum.PRIVATDARLEHEN && (
                           <Box>
-                            <Typography as="p" variant="label1" mb={1}>
+                            <Typography as="label" variant="label4" mb={1}>
                               <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.DURATION" />
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
@@ -272,7 +290,7 @@ function FinanceRequest() {
                         {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
                           financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
                           <Box>
-                            <Typography as="p" variant="label1" mb={1}>
+                            <Typography as="label" variant="label4" mb={1}>
                               <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
@@ -285,7 +303,7 @@ function FinanceRequest() {
                           financingModule?.['@type'] ===
                             FinancingModulesEnum.VARIABLES_DARLEHEN) && (
                           <Box>
-                            <Typography as="p" variant="label1" mb={1}>
+                            <Typography as="label" variant="label4" mb={1}>
                               <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.REPAYMENT_REQUEST" />
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
@@ -297,7 +315,7 @@ function FinanceRequest() {
                           financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
                           <>
                             <Box>
-                              <Typography as="p" variant="label1" mb={1}>
+                              <Typography as="label" variant="label4" mb={1}>
                                 <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
@@ -305,7 +323,7 @@ function FinanceRequest() {
                               </Typography>
                             </Box>
                             <Box>
-                              <Typography as="p" variant="label1" mb={1}>
+                              <Typography as="label" variant="label4" mb={1}>
                                 <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
@@ -316,7 +334,7 @@ function FinanceRequest() {
                         )}
                         {financingModule?.['@type'] !== FinancingModulesEnum.KFW_DARLEHEN && (
                           <Box>
-                            <Typography as="p" variant="label1" mb={1}>
+                            <Typography as="label" variant="label4" mb={1}>
                               Provision
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
@@ -327,7 +345,7 @@ function FinanceRequest() {
                         {financingModule?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN && (
                           <>
                             <Box>
-                              <Typography as="p" variant="label1" mb={1}>
+                              <Typography as="label" variant="label4" mb={1}>
                                 <Translations text="PLAN_OBJECT_DATA.KFW.TERM_RATE_FIXATION" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
@@ -346,7 +364,7 @@ function FinanceRequest() {
                               KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG && (
                               <>
                                 <Box>
-                                  <Typography as="p" variant="label1" mb={1}>
+                                  <Typography as="label" variant="label4" mb={1}>
                                     <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENCY_HOUSE" />
                                   </Typography>
                                   <Typography as="p" variant="label2" mb={1}>
@@ -354,7 +372,7 @@ function FinanceRequest() {
                                   </Typography>
                                 </Box>
                                 <Box>
-                                  <Typography as="p" variant="label1" mb={1}>
+                                  <Typography as="label" variant="label4" mb={1}>
                                     <Translations text="PLAN_OBJECT_DATA.KFW.SERIAL_RENOVATION" />
                                   </Typography>
                                   <Typography as="p" variant="label2" mb={1}>
@@ -373,7 +391,7 @@ function FinanceRequest() {
                               (financingModule?.program?.['@type'] ===
                                 KfwProgramEnum.KFW_PROGRAMM_300 && (
                                 <Box>
-                                  <Typography as="p" variant="label1" mb={1}>
+                                  <Typography as="label" variant="label4" mb={1}>
                                     <Translations text="PLAN_OBJECT_DATA.KFW.QNG_AVAILABLE" />
                                   </Typography>
                                   <Typography as="p" variant="label2" mb={1}>

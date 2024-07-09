@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { Grid, Stack, Typography, Box, Divider, Button } from '@mui/material';
+import { Grid, Stack, Typography, Box, Divider, Button, InputAdornment } from '@mui/material';
 import Basisangaben from '@/views/components/forms/applicantStep2/Basisangaben';
 import Nutzung from '@/views/components/forms/applicantStep2/Nutzung';
 import Additional from '@/views/components/forms/applicantStep2/Additional';
@@ -11,6 +11,9 @@ import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
 import LandRegister from '@/views/components/landRegistration';
 import ParkingSpaces from '@/views/components/parkingBlock';
 import Translations from '@/layouts/components/Translations';
+import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
+import ImmoFormModernization from '@/views/components/forms/applicantStep2/ImmoFormModernization';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
 
 function Immobile({ submitForms, setSubmitForms, collectData }) {
   const { applicantData } = useAuth();
@@ -81,6 +84,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             spacing={2}
             marginLeft={0}
             width="100%"
+            sx={{ background: '#fff' }}
             className="bg_main applicant_form">
             <Basisangaben
               handleDestroyUse={handleDestroyUse}
@@ -100,6 +104,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               spacing={2}
               marginLeft={0}
               width="100%"
+              sx={{ background: '#fff' }}
               className="bg_main applicant_form">
               <Grid item xs={12}>
                 <Nutzung
@@ -120,6 +125,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               spacing={2}
               marginLeft={0}
               width="100%"
+              sx={{ background: '#fff' }}
               className="bg_main applicant_form">
               <Grid item xs={12}>
                 <Additional
@@ -131,7 +137,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               </Grid>
 
               <Grid item xs={12}>
-                <Divider sx={{ borderColor: '#000', borderWidth: '2px' }} />
+                <Divider sx={{ borderColor: '#000', borderWidth: '1px' }} />
               </Grid>
               <Grid item xs={12}>
                 <LeaseHold
@@ -141,12 +147,35 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
                   setSubmitForms={setSubmitForms}
                 />
               </Grid>
+
+              {(applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+                FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU ||
+                applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+                  FinancePurposeEnum.KAUF ||
+                applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+                  FinancePurposeEnum.ANSCHLUSSFINANZIERUNG ||
+                applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+                  FinancePurposeEnum.KAPITALBESCHAFFUNG) && (
+                <>
+                  <Grid item xs={12}>
+                    <Divider sx={{ borderColor: '#000', borderWidth: '1px' }} />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <ImmoFormModernization
+                      destroy={destroyUse}
+                      collectData={collectData}
+                      submitForms={submitForms}
+                      setSubmitForms={setSubmitForms}
+                    />
+                  </Grid>
+                </>
+              )}
             </Grid>
           </Box>
         )}
       </Stack>
       <Grid continer spacing={2} mt={3}>
-        <Grid item xs={12}>
+        <Grid item xs={12} sx={{ background: '#fff' }} p={3}>
           <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
               <span style={{ fontWeight: 600 }}>
@@ -155,12 +184,15 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             </Typography>
           </Box>
           <Box className="bg_main" mt={2} p={3}>
-            <Typography as="p" variant="subtitle1">
-              <Translations text="REAL_ESTATE.DETERMINE_VALUE_INDICATION" />
-            </Typography>
+            <CsTextFieldSM
+              sx={{ minWidth: '300px' }}
+              InputProps={{
+                endAdornment: <InputAdornment position="end">€</InputAdornment>
+              }}
+            />
           </Box>
         </Grid>
-        <Grid item xs={12}></Grid>
+
         <Grid item xs={12}>
           {/* <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
@@ -168,7 +200,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               garages available?
             </Typography>
           </Box> */}
-          <Box className="bg_main" mt={2} p={3}>
+          <Box className="bg_main" mt={2} p={3} sx={{ background: '#fff' }}>
             <ParkingSpaces
               collectData={collectData}
               submitForms={submitForms}
@@ -182,7 +214,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               <span style={{ fontWeight: 600 }}>Land register details:</span>
             </Typography>
           </Box> */}
-          <Box className="bg_main applicant_form" mt={2} p={3}>
+          <Box className="bg_main applicant_form" mt={2} mb={3} p={3} sx={{ background: '#fff' }}>
             <LandRegister
               collectData={collectData}
               submitForms={submitForms}

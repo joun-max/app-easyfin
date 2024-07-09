@@ -191,8 +191,18 @@ const TaxInfoForm = ({ partnerOnboarding, toggleSideBar }) => {
                     name="simple-radio"
                     onChange={onChange}
                     aria-label="simple-radio">
-                    <FormControlLabel value="yes" control={<Radio />} label="Ja" />
-                    <FormControlLabel value="no" control={<Radio />} label="Nein" />
+                    <FormControlLabel
+                      sx={{ fontSize: '14px' }}
+                      value="yes"
+                      control={<Radio />}
+                      label="Ja"
+                    />
+                    <FormControlLabel
+                      sx={{ fontSize: '14px' }}
+                      value="no"
+                      control={<Radio />}
+                      label="Nein"
+                    />
                   </RadioGroup>
                 )}
               />

@@ -12,7 +12,7 @@ const DefaultPalette = (mode, skin) => {
     } else if (skin === 'bordered' && mode === 'dark') {
       return darkPaperBgColor;
     } else if (mode === 'light') {
-      return '#F7F7F7';
+      return '#f4f2f2';
     } else return '#25293C';
   };
 
@@ -23,7 +23,7 @@ const DefaultPalette = (mode, skin) => {
       light: lightColor,
       lightPaperBg: whiteColor,
       darkPaperBg: darkPaperBgColor,
-      bodyBg: mode === 'light' ? '#F7F7F7' : '#25293C',
+      bodyBg: mode === 'light' ? '#f4f2f2' : '#25293C',
       trackBg: mode === 'light' ? '#F1F0F2' : '#3B405B',
       avatarBg: mode === 'light' ? '#F6F6F7' : '#4A5072',
       tableHeaderBg: mode === 'light' ? '#F6F6F7' : '#4A5072'

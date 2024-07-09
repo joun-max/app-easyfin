@@ -265,30 +265,29 @@ function LeadForm({ close, reload }) {
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}>
                 <MenuItem value="ANGESTELLTER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_1" />
-                  </MenuItem>
-                  <MenuItem value="ARBEITER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_2" />
-                  </MenuItem>
-                  <MenuItem value="ARBEITSLOSER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_3" />
-                  </MenuItem>
-                  <MenuItem value="BEAMTER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_4" />
-                  </MenuItem>
-                  <MenuItem value="FREIBERUFLER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_5" />
-                  </MenuItem>
-                  <MenuItem value="HAUSHALTENDE_PERSON">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_6" />
-                  </MenuItem>
-                  <MenuItem value="RENTNER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_7" />
-                  </MenuItem>
-                  <MenuItem value="SELBSTSTAENDIGER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_8" />
-                  </MenuItem>
-                
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_1" />
+                </MenuItem>
+                <MenuItem value="ARBEITER">
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_2" />
+                </MenuItem>
+                <MenuItem value="ARBEITSLOSER">
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_3" />
+                </MenuItem>
+                <MenuItem value="BEAMTER">
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_4" />
+                </MenuItem>
+                <MenuItem value="FREIBERUFLER">
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_5" />
+                </MenuItem>
+                <MenuItem value="HAUSHALTENDE_PERSON">
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_6" />
+                </MenuItem>
+                <MenuItem value="RENTNER">
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_7" />
+                </MenuItem>
+                <MenuItem value="SELBSTSTAENDIGER">
+                  <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_8" />
+                </MenuItem>
               </Select>
               <FormHelperText>
                 {formik.touched.employmentStatus && formik.errors.employmentStatus}
@@ -352,6 +351,7 @@ function LeadForm({ close, reload }) {
           <Grid item xs={12}>
             <FormGroup>
               <FormControlLabel
+                sx={{ fontSize: '14px' }}
                 name="doFillLoan"
                 control={<Checkbox onChange={formik.handleChange} />}
                 label={<Translations text="APPLICANT_FORM.DO_FILL_LOAN_APPLICATION" />}

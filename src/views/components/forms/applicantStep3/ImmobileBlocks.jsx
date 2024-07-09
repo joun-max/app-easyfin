@@ -1,0 +1,235 @@
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
+import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
+import { Stack, Typography, Box, RadioGroup, FormControlLabel, Radio } from '@mui/material';
+import React, { useState } from 'react';
+
+function ImmobileBlocks() {
+  const [detach, setDetach] = useState({});
+  const [detachTime, setDetachTime] = useState({});
+
+  const {
+    applicantData,
+    setApplicantData,
+    setFormDirty,
+    financialNeedsCalculation,
+    calculationResults
+  } = useAuth();
+
+  const getName = (type) => {
+    if (Object.keys(ExisitingLoanEnum).includes(type)) {
+      switch (type) {
+        case ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN:
+          return 'Bauspardarlehen';
+        case ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN:
+          return 'Förderdarlehen';
+        case ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN:
+          return 'Immobiliendarlehen';
+        case ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN:
+          return 'Privatdarlehen';
+        case ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN:
+          return 'Sonstiges Darlehen';
+        default:
+          break;
+      }
+    }
+  };
+
+  const handleBetrag = (e, i) => {
+    let val = e.target.val;
+    let arr = applicantData?.financeObject?.loanListCapture?.loanList;
+    arr[i]['loan']['residualDebt']['forTheReplacementDate'] = val;
+    setApplicantData((prev) => ({
+      ...prev,
+      financeObject: {
+        ...prev.financeObject,
+        loanListCapture: {
+          ...prev.financeObject.loanListCapture,
+          loanList: arr
+        }
+      }
+    }));
+  };
+
+  const saveDetachTime = (e, i, item) => {
+    let standout =
+      applicantData?.financeRequirement?.finPurpose?.subordinatedLoanofFinancingObject.length > 0 &&
+      applicantData?.financeRequirement?.finPurpose?.subordinatedLoanofFinancingObject.find(
+        (sub, index) => sub.referenceIdExistingLoan === item.referenzId
+      );
+
+    if (standout) {
+      let standoutInd =
+        applicantData?.financeRequirement?.finPurpose?.subordinatedLoanofFinancingObject;
+      standoutInd[i]['stepsBackInRank'] = e.target.value;
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            subordinatedLoanofFinancingObject: standoutInd
+          }
+        }
+      }));
+    } else {
+      let newSubordinace = {
+        referenceIdExistingLoan: item?.loan?.referenzId,
+        stepsBackInRank: e.target.value
+      };
+
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            subordinatedLoanofFinancingObject: [
+              ...prev?.financeRequirement?.finPurpose?.subordinatedLoanofFinancingObject,
+              newSubordinace
+            ]
+          }
+        }
+      }));
+    }
+  };
+
+  return (
+    <>
+      {console.log(applicantData)}
+      {applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
+        <>
+          <Stack direction="row" justifyContent="space-between">
+            <Typography as="p">Darlehen des Finanzierungsobjekts</Typography>
+            <Typography as="p">Abzulösende Restschulden:0 €</Typography>
+          </Stack>
+          <Box background="common.white" mt={1} mb={3}>
+            {applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
+              <Box>
+                {applicantData?.financeObject?.loanListCapture?.loanList.map((item, index) => {
+                  return (
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      sx={{ background: '#fff', padding: '10px' }}>
+                      <Box>
+                        <Typography as="label" variant="label4" mb={1}>
+                          Darlehensart
+                        </Typography>
+                        <Typography as="p" variant="label2" mt={2}>
+                          {getName(item?.loan?.['@type'])}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography as="label" variant="label4" mb={1}>
+                          Rate (monatlich)
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item?.loan?.monthlyRate}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography as="label" variant="label4" mb={1}>
+                          Darlehensgeber
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item?.loan?.lender?.productProvider}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography as="label" variant="label4" mb={1}>
+                          Zinsbindung bis
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item?.loan?.interestRateFixedUntil}
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <Typography as="label" variant="label4" mb={1}>
+                          Ablösen?
+                        </Typography>
+                        <RadioGroup
+                          size="small"
+                          row
+                          name="detach"
+                          value={detach?.[index]}
+                          onChange={(e) =>
+                            setDetach((prev) => ({ ...prev, [index]: e.target.value }))
+                          }>
+                          <FormControlLabel
+                            sx={{ fontSize: '14px' }}
+                            value={true}
+                            control={<Radio size="small" />}
+                            label={<Translations text="COMMON.YES" />}
+                          />
+                          <FormControlLabel
+                            sx={{ fontSize: '14px' }}
+                            value={false}
+                            control={<Radio size="small" />}
+                            label={<Translations text="COMMON.NO" />}
+                          />
+                        </RadioGroup>
+                      </Box>
+                      {/* {detach == 'true' && ( */}
+                      <Box
+                        minWidth={150}
+                        width="150px"
+                        sx={detach?.[index] == 'true' ? { diaplay: 'block' } : { display: 'none' }}>
+                        <Typography as="label" variant="label4" mb={1}>
+                          Abzulösender Betrag
+                        </Typography>
+
+                        <CsTextFieldSM
+                          value={item?.loan?.residualDebt?.forTheReplacementDate}
+                          onChange={(e) => handleBetrag(e, index)}
+                        />
+                      </Box>
+                      {/* )} */}
+                      {/* {detach == 'false' && ( */}
+                      <Box
+                        minWidth={150}
+                        width={'150px'}
+                        sx={
+                          detach?.[index] == 'false' ? { diaplay: 'block' } : { display: 'none' }
+                        }>
+                        <Typography as="label" variant="label4" mb={1}>
+                          Tritt im Rang zurück?
+                        </Typography>
+                        <RadioGroup
+                          row
+                          name="detachTime"
+                          value={detachTime?.[index]}
+                          onChange={(e) => {
+                            setDetachTime((prev) => ({ ...prev, [index]: e.target.value }));
+                            saveDetachTime(e, index, item);
+                          }}>
+                          <FormControlLabel
+                            sx={{ fontSize: '14px' }}
+                            value={true}
+                            control={<Radio size="small" />}
+                            label={<Translations text="COMMON.YES" />}
+                          />
+                          <FormControlLabel
+                            sx={{ fontSize: '14px' }}
+                            value={false}
+                            control={<Radio size="small" />}
+                            label={<Translations text="COMMON.NO" />}
+                          />
+                        </RadioGroup>
+                      </Box>
+                      {/* )} */}
+                    </Stack>
+                  );
+                })}
+              </Box>
+            )}
+          </Box>
+        </>
+      )}
+    </>
+  );
+}
+
+export default ImmobileBlocks;

@@ -190,6 +190,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               control={control}
               render={({ field: { value, onChange, onBlur } }) => (
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   control={
                     <Checkbox
                       value="34c"
@@ -213,6 +214,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               control={control}
               render={({ field: { value, onChange, onBlur } }) => (
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   control={
                     <Checkbox
                       value="34i"
@@ -236,6 +238,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               control={control}
               render={({ field: { value, onChange, onBlur } }) => (
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   control={
                     <Checkbox
                       value="34d"
@@ -259,6 +262,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
               control={control}
               render={({ field: { value, onChange, onBlur } }) => (
                 <FormControlLabel
+                  sx={{ fontSize: '14px' }}
                   control={
                     <Checkbox
                       value="34f"
