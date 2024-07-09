@@ -367,7 +367,7 @@ function LiabilitiesBlock() {
               key={`other_installment`}>
               <Box>
                 <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
+                  <Translations text="HOUSEHOLD.LIABILITIES.OTHER_LIABILITIES" />
                 </Typography>
               </Box>
               <Box>

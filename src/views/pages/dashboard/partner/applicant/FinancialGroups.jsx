@@ -1127,11 +1127,11 @@ function FinancialGroups() {
             </Grid>
           )}
 
-          {applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiablities && (
+          {applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
                 <Typography as="p" mb={2}>
-                  <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
+                  <Translations text="HOUSEHOLD.LIABILITIES.OTHER_LIABILITIES" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box flex={1}>
@@ -1143,7 +1143,7 @@ function FinancialGroups() {
                         <Typography as="p" variant="label2" mb={1}>
                           {
                             applicantData.households?.['0']?.financialSituation?.liabilities
-                              ?.otherLiablities?.rateMonthly
+                              ?.otherLiabilities?.rateMonthly
                           }
                         </Typography>
                       </Grid>
@@ -1154,7 +1154,7 @@ function FinancialGroups() {
                         <Typography as="p" variant="label2" mb={1}>
                           {
                             applicantData.households?.['0']?.financialSituation?.liabilities
-                              ?.otherLiablities?.creditor
+                              ?.otherLiabilities?.creditor
                           }
                         </Typography>
                       </Grid>
@@ -1165,7 +1165,7 @@ function FinancialGroups() {
                         <Typography as="p" variant="label2" mb={1}>
                           {
                             applicantData.households?.['0']?.financialSituation?.liabilities
-                              ?.otherLiablities?.residualDebt
+                              ?.otherLiabilities?.residualDebt
                           }
                         </Typography>
                       </Grid>
@@ -1176,7 +1176,7 @@ function FinancialGroups() {
                         <Typography as="p" variant="label2" mb={1}>
                           {
                             applicantData.households?.['0']?.financialSituation?.liabilities
-                              ?.otherLiablities?.endOfTerm
+                              ?.otherLiabilities?.endOfTerm
                           }
                         </Typography>
                       </Grid>
