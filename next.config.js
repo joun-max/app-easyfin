@@ -10,7 +10,7 @@ module.exports = {
     API_URL_APP: 'https://api.app.dev.easyfin.io/v1',
     API_URL: 'https://api.dev.easyfin.io/v1',
     APP_URL: 'https://app.demo.easyfin.io',
-    PUBLIC_URL: 'https://demo.easyfin.io'
+    PUBLIC_URL: 'https://www.easyfin.io'
   },
   images: {
     remotePatterns: [
