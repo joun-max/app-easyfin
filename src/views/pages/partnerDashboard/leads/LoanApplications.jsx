@@ -13,7 +13,8 @@ import {
   MenuItem,
   Select,
   Stack,
-  Typography
+  Typography,
+  useTheme
 } from '@mui/material';
 import AllLeadHeader from './AllLeadHeader';
 import { DataGrid } from '@mui/x-data-grid';
@@ -34,7 +35,7 @@ const LoanApplications = ({ customers }) => {
   const [totalRow, setTotalRow] = useState(0);
   const [page, setPage] = useState(0);
   const [lastpage, setLastPage] = useState(0);
-
+  const theme = useTheme();
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
@@ -321,6 +322,13 @@ const LoanApplications = ({ customers }) => {
             pageSize={10}
             disableSelectionOnClick
             rowsPerPageOptions={[10, 20, 30, 40, 80]}
+            sx={{
+              '& .MuiDataGrid-virtualScroller::-webkit-scrollbar': {
+                height: '0.4em',
+                width: '0.4em'
+              },
+              
+            }}
           />
         </CardContent>
       </Card>

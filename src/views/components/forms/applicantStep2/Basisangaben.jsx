@@ -46,7 +46,8 @@ function Basisangaben({
         if (type) {
           collectData('building', values);
         } else {
-          console.log('VALUES', values);
+          console.log('VALUES', applicantData);
+
           setApplicantData((prevState) => ({
             ...prevState,
             financeObject: {

@@ -123,3 +123,20 @@ export const replaceExportToEuropaceApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const ImportFromEuropaceApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(
+      `${configs.api}/integrations/${data.integrationId}/europace/import-case/${data.caseId}`,
+      {},
+      options
+    )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

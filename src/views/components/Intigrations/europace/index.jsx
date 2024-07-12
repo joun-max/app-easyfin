@@ -27,7 +27,7 @@ import {
 import { ToastContainer, toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import Translations from '@/layouts/components/Translations';
-
+import EuropaseImport from './import';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -37,7 +37,18 @@ const style = {
   bgcolor: 'background.paper',
   boxShadow: 24,
   borderRadius: 1,
-  p: 4
+  p: 5
+};
+const style1 = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: '60%',
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  borderRadius: 1,
+  p: 5
 };
 
 function EuropaceIntigrations() {
@@ -45,6 +56,7 @@ function EuropaceIntigrations() {
   const [accountModal, setAccountModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [reload, setReload] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const router = useRouter();
   const schema = yup.object({
     name: yup.string().required('Feild is required')
@@ -63,10 +75,9 @@ function EuropaceIntigrations() {
     EurospaceAccountAdd(value)
       .then((res) => {
         if (res && res.success) {
-     
           let link = res.data.redirectUrl;
           window.location.href = link;
-          
+
           setAccountModal(false);
           setIntigrationAccounts((prev) => [...prev, value]);
           formik.resetForm();
@@ -92,7 +103,6 @@ function EuropaceIntigrations() {
           if (res && res.success) {
             setLoading(false);
             setIntigrationAccounts(res.data?.integrations);
-            console.log('EURPPASE ACCOUNTS LISTS');
           }
         })
         .catch(() => {
@@ -111,6 +121,13 @@ function EuropaceIntigrations() {
   };
   const handleClose = () => {
     setAccountModal(false);
+  };
+
+  const handleImportOpen = () => {
+    setImportOpen(true);
+  };
+  const handleImportClose = () => {
+    setImportOpen(false);
   };
 
   const removeintigrationAccounts = (id) => {
@@ -147,7 +164,11 @@ function EuropaceIntigrations() {
         <CardContent sx={{ marginTop: '.41rem', padding: 'unset' }}>
           <Image src={EuropaceLogo} width={320} alt="europace logo" />
           <Typography as="p" variant="body1" mt={4}>
-          Schnell und einfach soll sie sein, digital, sicher und sofort. Mit deiner Finanzierungsberatung wollen Kundinnen und Kunden ihre Lebensträume verwirklichen – und gleichzeitig ruhig schlafen. Was sie sich wünschen: eine Finanzierung mit Leichtigkeit. Mit der Europace-Technologie navigierst du sie erfolgreich durch den Finanzierungsprozess.
+            Schnell und einfach soll sie sein, digital, sicher und sofort. Mit deiner
+            Finanzierungsberatung wollen Kundinnen und Kunden ihre Lebensträume verwirklichen – und
+            gleichzeitig ruhig schlafen. Was sie sich wünschen: eine Finanzierung mit Leichtigkeit.
+            Mit der Europace-Technologie navigierst du sie erfolgreich durch den
+            Finanzierungsprozess.
           </Typography>
           <Stack direction="row" alignItems="center" gap={4} mt={4} mb={5}>
             <Button
@@ -158,7 +179,8 @@ function EuropaceIntigrations() {
                 fontSize: '11px',
                 textTransform: 'initial',
                 backgroundColor: 'text.secondary'
-              }}>
+              }}
+              onClick={handleImportOpen}>
               Import
             </Button>
             <Button
@@ -245,6 +267,15 @@ function EuropaceIntigrations() {
         </CardActions>
       </Card>
       <Modal
+        open={importOpen}
+        onClose={handleImportClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description">
+        <Box sx={style1}>
+          <EuropaseImport close={handleImportClose} integrations={intigrationAccounts} />
+        </Box>
+      </Modal>
+      <Modal
         open={accountModal}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -272,11 +303,10 @@ function EuropaceIntigrations() {
             <Box textAlign="right" mt={5}>
               <Stack direction="row" justifyContent="end" alignItems="center" gap={4}>
                 <Button variant="outlined" size="small" onClick={handleClose}>
-                  <Translations text="COMMON.CANCEL"/>
+                  <Translations text="COMMON.CANCEL" />
                 </Button>
                 <Button variant="contained" size="small" type="submit">
-                <Translations text="COMMON.SAVE"/>
-
+                  <Translations text="COMMON.SAVE" />
                 </Button>
               </Stack>
             </Box>

@@ -12,7 +12,7 @@ function Settings(props) {
   };
   return (
     <>
-      <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', height: '80vh' }}>
+      <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', }}>
         <Tabs
           orientation="vertical"
           variant="scrollable"
