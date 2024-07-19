@@ -31,10 +31,12 @@ import Image from 'next/image';
 import Imp1 from '@/images/Ahmad.png';
 import Imp2 from '@/images/mast2.png';
 import Imp3 from '@/images/mat4.png';
-import { ImportFromEuropaceApi } from '@/services/api/private/Intigrations';
+import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private/Intigrations';
 
 function EuropaseImport({ close, integrations }) {
   const [loading, setLoading] = useState(false);
+  const [saveLoading, setSaveLoading] = useState(false);
+  const [importId, setImportId] = useState(null);
   const initialState = {
     service: 'BAUFI_SMART',
     account: '',
@@ -74,12 +76,37 @@ function EuropaseImport({ close, integrations }) {
     let data = await ImportFromEuropaceApi(sendData);
     if (data) {
       setLoading(false);
+      setImportId(data.data.importId);
     } else {
       setLoading(false);
     }
     try {
     } catch (error) {
       setLoading(false);
+    }
+  };
+
+  const importData = async () => {
+    try {
+      setSaveLoading(true);
+      if (importId) {
+        let save = await saveImportDataApi(importId);
+        if (save && save.success) {
+          setSaveLoading(false);
+          setImportId(null);
+          formik.resetForm();
+          toast.success('Imported successfully');
+        } else {
+          setSaveLoading(false);
+          setImportId(null);
+        }
+      } else {
+        toast.error('Import id missing');
+      }
+    } catch (error) {
+      setSaveLoading(false);
+      setImportId(null);
+      toast.error('Somthing went wrong');
     }
   };
 
@@ -226,8 +253,13 @@ function EuropaseImport({ close, integrations }) {
               <Button variant="outlined" size="small">
                 <Translations text="COMMON.BACK" />
               </Button>
-              <Button variant="contained" size="small">
+              <Button
+                variant="contained"
+                size="small"
+                onClick={importData}
+                disabled={!importId || saveLoading}>
                 Importieren
+                {saveLoading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
               </Button>
             </Stack>
           </Box>

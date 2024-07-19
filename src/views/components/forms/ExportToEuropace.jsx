@@ -23,15 +23,18 @@ import { CsAutoComplete, CsSelect, CsTextField } from '@/@core/components/styled
 import {
   EurospaceExportCheck,
   replaceExportToEuropaceApi,
-  EurospaceIntigrationLists
+  EurospaceIntigrationLists,
+  ImportFromEuropaceApi
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
 import { useFormik } from 'formik';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
-import { exportToEuropaceApi } from '@/services/api/private';
+import { exportToEuropaceApi, showLoanApplicationApi } from '@/services/api/private';
 import { LoadingButton } from '@mui/lab';
 import { Icon } from '@iconify/react';
+import { getDiffApp, removeUndefinedValues } from '@/utils/hepler';
+import { getDataGridUtilityClass } from '@mui/x-data-grid';
 
 function ExportToEuropace({ application, close }) {
   const [europaseAllAccounts, setEuropaceAllAccounts] = useState([]);
@@ -45,6 +48,7 @@ function ExportToEuropace({ application, close }) {
   const [uploading, setUploading] = useState(false);
   const [checkState, setCheckState] = useState(false);
   const [checkStatusData, setCheckStatusData] = useState([]);
+  const [forReview, setForReview] = useState(false);
 
   const initialState = {
     service: 'BAUFI_SMART',
@@ -66,6 +70,7 @@ function ExportToEuropace({ application, close }) {
 
   const exportToEuropace = async (data) => {
     let accounts = data.account;
+    let diffrence = {};
     setCheckStatusData([]);
     for (let index = 0; index < accounts.length; index++) {
       setSaveLoading(true);
@@ -86,7 +91,201 @@ function ExportToEuropace({ application, close }) {
         if (res && res.success) {
           setSaveLoading(false);
           if (res.message === 'Already exported') {
-            setCheckStatusData((prev) => [...prev, res.data]);
+            let getDataFromEuropace = await ImportFromEuropaceApi({
+              integrationId: res.data.integrationId,
+              caseId: res.data.caseId
+            });
+            let getDataFromEasyFin = await showLoanApplicationApi(data.applicant.id);
+            if (getDataFromEuropace && getDataFromEasyFin) {
+              let firstApplicantDif = getDiffApp(
+                getDataFromEasyFin.data.application?.households?.['0'].applicants?.firstApplicant,
+                getDataFromEuropace.data.mapData.households?.['0'].applicants?.firstApplicant
+              );
+
+              let secondApplicantDif = getDiffApp(
+                getDataFromEasyFin.data.application?.households?.['0'].applicants?.secondApplicant,
+                getDataFromEuropace.data.mapData.households?.['0'].applicants?.secondApplicant
+              );
+
+              let childrenDiff = getDiffApp(
+                getDataFromEasyFin.data.application?.households?.['0']?.childCapture,
+                getDataFromEuropace.data.mapData.households?.['0']?.childCapture
+              );
+
+              let assetDiff;
+              let incomeDiff;
+              let expenseDiff;
+              let liabilitiesDiff;
+
+              if (getDataFromEuropace.data.mapData.households?.['0']?.financialSituation?.assets) {
+                assetDiff = getDiffApp(
+                  getDataFromEasyFin.data.application?.households?.['0']?.financialSituation
+                    ?.assets,
+                  getDataFromEuropace.data.mapData.households?.['0']?.financialSituation?.assets
+                );
+              }
+              if (getDataFromEuropace.data.mapData.households?.['0']?.financialSituation?.incomes) {
+                incomeDiff = getDiffApp(
+                  getDataFromEasyFin.data.application?.households?.['0']?.financialSituation
+                    ?.incomes,
+                  getDataFromEuropace.data.mapData.households?.['0']?.financialSituation?.incomes
+                );
+              }
+              if (
+                getDataFromEuropace.data.mapData.households?.['0']?.financialSituation?.expenses
+              ) {
+                expenseDiff = getDiffApp(
+                  getDataFromEasyFin.data.application?.households?.['0']?.financialSituation
+                    ?.expenses,
+                  getDataFromEuropace.data.mapData.households?.['0']?.financialSituation?.expenses
+                );
+              }
+              if (
+                getDataFromEuropace.data.mapData.households?.['0']?.financialSituation?.liabilities
+              ) {
+                liabilitiesDiff = getDiffApp(
+                  getDataFromEasyFin.data.application?.households?.['0']?.financialSituation
+                    ?.liabilities,
+                  getDataFromEuropace.data.mapData.households?.['0']?.financialSituation
+                    ?.liabilities
+                );
+              }
+
+              let existingLonsDiff;
+              if (
+                getDataFromEuropace.data.mapData.households?.['0']?.financialSituation
+                  ?.existingImmobilienCapture
+              ) {
+                existingLonsDiff = getDiffApp(
+                  getDataFromEasyFin.data.application?.households?.['0']?.financialSituation
+                    ?.existingImmobilienCapture,
+                  getDataFromEuropace.data.mapData.households?.['0']?.financialSituation
+                    ?.existingImmobilienCapture
+                );
+              }
+              let additionInfoDiff;
+              if (getDataFromEuropace.data.mapData.households?.['0']?.additionInfo) {
+                additionInfoDiff = getDiffApp(
+                  getDataFromEasyFin.data.application?.households?.['0']?.additionInfo,
+                  getDataFromEuropace.data.mapData.households?.['0']?.additionInfo
+                );
+              }
+              let immobileDiff;
+              let loanListDiff;
+              if (getDataFromEuropace.data.mapData?.financeObject) {
+                if (getDataFromEuropace.data.mapData?.financeObject?.immobilie) {
+                  immobileDiff = getDiffApp(
+                    getDataFromEasyFin.data.application?.financeObject?.immobilie,
+                    getDataFromEuropace.data.mapData?.financeObject?.immobilie
+                  );
+                }
+                if (getDataFromEuropace.data.mapData?.financeObject?.loanListCapture) {
+                  loanListDiff = getDiffApp(
+                    getDataFromEasyFin.data.application?.financeObject?.loanListCapture,
+                    getDataFromEuropace.data.mapData?.financeObject?.loanListCapture
+                  );
+                }
+              }
+
+              let finpurposeDiff;
+              let unsecuredLoanDiff;
+              let financingModuleDiff;
+
+              if (getDataFromEuropace.data.mapData?.financeObject) {
+                if (getDataFromEuropace.data.mapData?.financeObject?.finPurpose) {
+                  finpurposeDiff = getDiffApp(
+                    getDataFromEasyFin.data.application?.financeObject?.finPurpose,
+                    getDataFromEuropace.data.mapData?.financeObject?.finPurpose
+                  );
+                }
+
+                if (getDataFromEuropace.data.mapData?.financeObject?.unsecuredExternalLoans) {
+                  unsecuredLoanDiff = getDiffApp(
+                    getDataFromEasyFin.data.application?.financeObject?.unsecuredExternalLoans,
+                    getDataFromEuropace.data.mapData?.financeObject?.unsecuredExternalLoans
+                  );
+                }
+
+                if (getDataFromEuropace.data.mapData?.financeObject?.financingModules) {
+                  financingModuleDiff = getDiffApp(
+                    getDataFromEasyFin.data.application?.financeObject?.financingModules,
+                    getDataFromEuropace.data.mapData?.financeObject?.financingModules
+                  );
+                }
+              }
+              let bankDetailsDiff;
+              if (getDataFromEuropace.data.mapData?.bankDetails) {
+                bankDetailsDiff = getDiffApp(
+                  getDataFromEasyFin.data.application?.bankDetails,
+                  getDataFromEuropace.data.mapData?.bankDetails
+                );
+              }
+
+              diffrence = {
+                firstApplicant:
+                  firstApplicantDif && Object.keys(firstApplicantDif).length > 0
+                    ? { ...firstApplicantDif }
+                    : undefined,
+                secondApplicant:
+                  secondApplicantDif && Object.keys(secondApplicantDif).length > 0
+                    ? { ...secondApplicantDif }
+                    : undefined,
+                childCapture: childrenDiff,
+                assets:
+                  assetDiff && Object.keys(assetDiff).length > 0 ? { ...assetDiff } : undefined,
+                income:
+                  incomeDiff && Object.keys(incomeDiff).length > 0 ? { ...incomeDiff } : undefined,
+                expense:
+                  expenseDiff && Object.keys(expenseDiff).length > 0
+                    ? { ...expenseDiff }
+                    : undefined,
+                liabilities:
+                  liabilitiesDiff && Object.keys(liabilitiesDiff).length > 0
+                    ? { ...liabilitiesDiff }
+                    : undefined,
+                existingLoan:
+                  existingLonsDiff && Object.keys(existingLonsDiff).length > 0
+                    ? { ...existingLonsDiff }
+                    : undefined,
+                additionalInfo:
+                  additionInfoDiff && Object.keys(additionInfoDiff).length > 0
+                    ? { ...additionInfoDiff }
+                    : undefined,
+                immobilie:
+                  immobileDiff && Object.keys(immobileDiff).length > 0
+                    ? { ...immobileDiff }
+                    : undefined,
+                loanListCapture:
+                  loanListDiff && Object.keys(loanListDiff).length > 0
+                    ? { ...loanListDiff }
+                    : undefined,
+                finPurpose:
+                  finpurposeDiff && Object.keys(finpurposeDiff).length > 0
+                    ? { ...finpurposeDiff }
+                    : undefined,
+                unsecuredExternalLoans:
+                  unsecuredLoanDiff && Object.keys(unsecuredLoanDiff).length > 0
+                    ? { ...unsecuredLoanDiff }
+                    : undefined,
+                financingModules:
+                  financingModuleDiff && Object.keys(financingModuleDiff).length > 0
+                    ? { ...financingModuleDiff }
+                    : undefined,
+                bankDetails:
+                  bankDetailsDiff && Object.keys(bankDetailsDiff).length > 0
+                    ? { ...bankDetailsDiff }
+                    : undefined
+              };
+
+              let filtered = removeUndefinedValues(diffrence);
+
+              console.log(filtered);
+            }
+            if (Object.keys(filtered)) {
+              setForReview(true);
+            } else {
+              setCheckStatusData((prev) => [...prev, res.data]);
+            }
             setUploading(false);
           } else {
             setExportProgress((prevProgress) => {
@@ -121,6 +320,7 @@ function ExportToEuropace({ application, close }) {
           });
         }
       } catch (error) {
+        console.log(error);
         setSaveLoading(false);
         setExportProgress((prevProgress) => {
           const newProgress = [...prevProgress];
@@ -552,7 +752,7 @@ function ExportToEuropace({ application, close }) {
                 </Typography>
               </Box>
             ) : progress.error ? (
-              <Typography variant="body2" color="error" sx={{ flex: 1 }}>
+              <Typography variant="body2" color="error" sx={{ flex: 1, textAlign: 'right' }}>
                 {progress.error}
               </Typography>
             ) : null}

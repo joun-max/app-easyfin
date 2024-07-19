@@ -9,6 +9,7 @@ export const isEmptyObject = (o) => isObject(o) && isEmpty(o);
 export const makeObjectWithoutPrototype = () => Object.create(null);
 
 import LocalServices from '@/services/LocalServices';
+import { forIn } from 'lodash';
 
 export const getChangedValues = (obj1, obj2) => {
   const changedValues = {};
@@ -67,6 +68,137 @@ export const dateFormat = (date) => {
   return result;
 };
 
+// export const getDiffApp = (obj1, obj2, parentKey) => {
+//   // obj1 =  Easyfin data ; obj2 = europase data
+//   let differences = {};
+//   for (let key in obj2) {
+//     if (!(key in obj1)) {
+//       differences[key] = obj2[key];
+//     } else {
+//       let val1 = obj1[key];
+//       let val2 = obj2[key];
+
+//       if (
+//         typeof val1 === 'object' &&
+//         val1 !== null &&
+//         !Array.isArray(val1) &&
+//         typeof val2 === 'object' &&
+//         val2 !== null &&
+//         !Array.isArray(val2)
+//       ) {
+//         let subDiff = getDiffApp(val1, val2);
+//         if (Object.keys(subDiff).length > 0) {
+//           differences[key] = subDiff;
+//         }
+//       } else if (Array.isArray(val1) && Array.isArray(val2)) {
+//         if (
+//           val1.every((item) => typeof item === 'object' && item !== null) &&
+//           val2.every((item) => typeof item === 'object' && item !== null)
+//         ) {
+//           if (
+//             val1.length !== val2.length ||
+//             !val1.every((v, i) => JSON.stringify(v) === JSON.stringify(val2[i]))
+//           ) {
+//             differences[key] = val2;
+//           }
+//         } else {
+//           if (val1.length !== val2.length || !val1.every((v, i) => v === val2[i])) {
+//             differences[key] = val2;
+//           }
+//         }
+//       } else {
+//         if (val1 !== val2) {
+//           differences[key] = val2;
+//         }
+//       }
+//     }
+//   }
+
+//   return differences;
+// };
+
+export const getDiffApp = (obj1, obj2, parentKey) => {
+  let differences = {};
+
+  for (let key in obj2) {
+    if (!(key in obj1)) {
+      if (isEmptyObject(obj2[key])) {
+        continue; // Skip empty objects
+      }
+      differences[key] = obj2[key];
+    } else {
+      let val1 = obj1[key];
+      let val2 = obj2[key];
+
+      if (
+        typeof val1 === 'object' &&
+        val1 !== null &&
+        !Array.isArray(val1) &&
+        typeof val2 === 'object' &&
+        val2 !== null &&
+        !Array.isArray(val2)
+      ) {
+        let subDiff = getDiffApp(val1, val2);
+        if (Object.keys(subDiff).length > 0) {
+          differences[key] = subDiff;
+        }
+      } else if (Array.isArray(val1) && Array.isArray(val2)) {
+        let arrayDiff = getArrayDiff(val1, val2);
+        if (arrayDiff.length > 0) {
+          differences[key] = arrayDiff;
+        }
+      } else {
+        if (val1 !== val2) {
+          differences[key] = val2;
+        }
+      }
+    }
+  }
+
+  return differences;
+};
+const getArrayDiff = (arr1, arr2) => {
+  let differences = [];
+  for (let i = 0; i < arr2.length; i++) {
+    if (i >= arr1.length) {
+      differences.push(arr2[i]);
+    } else {
+      if (typeof arr1[i] === 'object' && arr1[i] !== null) {
+        let subDiff = getDiffApp(arr1[i], arr2[i]);
+        if (Object.keys(subDiff).length > 0) {
+          differences.push(subDiff);
+        }
+      } else if (arr1[i] !== arr2[i]) {
+        differences.push(arr2[i]);
+      }
+    }
+  }
+
+  return differences;
+};
+
+const isEmptyObjectInDiff = (obj) => {
+  return typeof obj === 'object' && obj !== null && Object.keys(obj).length === 0;
+};
+
+export const removeUndefinedValues = (obj) => {
+  if (typeof obj !== 'object' || obj === null) {
+    return obj;
+  }
+
+  if (Array.isArray(obj)) {
+    return obj.map(removeUndefinedValues);
+  }
+
+  const newObj = {};
+  for (const key in obj) {
+    if (obj[key] !== undefined) {
+      newObj[key] = removeUndefinedValues(obj[key]);
+    }
+  }
+  return newObj;
+};
+
 export const euCountry = [
   'DE',
   'FR',
@@ -100,248 +232,245 @@ export const euCountry = [
   'CY'
 ];
 
-export const countries =
-  [
-    { "code": "DE", "label": "Deutschland" },
-    { "code": "FR", "label": "Frankreich" },
-    { "code": "NL", "label": "Niederlande" },
-    { "code": "CH", "label": "Schweiz" },
-    { "code": "TR", "label": "Türkei" },
-    { "code": "UK", "label": "Großbritannien und Nordirland" },
-    { "code": "BE", "label": "Belgien" },
-    { "code": "BG", "label": "Bulgarien" },
-    { "code": "DK", "label": "Dänemark" },
-    { "code": "EE", "label": "Estland" },
-    { "code": "FI", "label": "Finnland" },
-    { "code": "EL", "label": "Griechenland" },
-    { "code": "IE", "label": "Irland" },
-    { "code": "IT", "label": "Italien" },
-    { "code": "HR", "label": "Kroatien" },
-    { "code": "LV", "label": "Lettland" },
-    { "code": "LT", "label": "Litauen" },
-    { "code": "LU", "label": "Luxemburg" },
-    { "code": "MT", "label": "Malta" },
-    { "code": "AT", "label": "Österreich" },
-    { "code": "PL", "label": "Polen" },
-    { "code": "PT", "label": "Portugal" },
-    { "code": "RO", "label": "Rumänien" },
-    { "code": "SE", "label": "Schweden" },
-    { "code": "SK", "label": "Slowakei" },
-    { "code": "SI", "label": "Slowenien" },
-    { "code": "ES", "label": "Spanien" },
-    { "code": "CZ", "label": "Tschechische Republik" },
-    { "code": "HU", "label": "Ungarn" },
-    { "code": "CY", "label": "Zypern" },
-    { "code": "AF", "label": "Afghanistan" },
-    { "code": "EG", "label": "Ägypten Arabische Republik" },
-    { "code": "AX", "label": "Åland" },
-    { "code": "AL", "label": "Albanien" },
-    { "code": "DZ", "label": "Algerien" },
-    { "code": "AS", "label": "Amerikanisch-Samoa" },
-    { "code": "AD", "label": "Andorra Fürstentum" },
-    { "code": "AO", "label": "Angola" },
-    { "code": "AI", "label": "Anguilla" },
-    { "code": "AQ", "label": "Antarktis" },
-    { "code": "AG", "label": "Antigua und Barbuda" },
-    { "code": "GQ", "label": "Äquatorialguinea Republik" },
-    { "code": "AR", "label": "Argentinien" },
-    { "code": "AM", "label": "Armenien" },
-    { "code": "AW", "label": "Aruba" },
-    { "code": "AZ", "label": "Aserbaidschan" },
-    { "code": "ET", "label": "Äthiopien" },
-    { "code": "AU", "label": "Australien" },
-    { "code": "BS", "label": "Bahamas" },
-    { "code": "BH", "label": "Bahrain" },
-    { "code": "BD", "label": "Bangladesch" },
-    { "code": "BB", "label": "Barbados" },
-    { "code": "BZ", "label": "Belize" },
-    { "code": "BJ", "label": "Benin" },
-    { "code": "BM", "label": "Bermuda-Inseln" },
-    { "code": "BT", "label": "Bhutan" },
-    { "code": "BO", "label": "Bolivien" },
-    { "code": "BA", "label": "Bosnien und Herzegowina" },
-    { "code": "BW", "label": "Botsuana" },
-    { "code": "BV", "label": "Bouvet-Insel" },
-    { "code": "BR", "label": "Brasilien" },
-    { "code": "IO", "label": "Britische Territorien im Indischen Ozean" },
-    { "code": "BN", "label": "Brunei Darussalam" },
-    { "code": "BF", "label": "Burkina Faso" },
-    { "code": "BI", "label": "Burundi" },
-    { "code": "CL", "label": "Chile" },
-    { "code": "CN", "label": "China" },
-    { "code": "CK", "label": "Cookinseln" },
-    { "code": "CR", "label": "Costa Rica" },
-    { "code": "CI", "label": "Côte d'Ivoire" },
-    { "code": "DM", "label": "Dominica" },
-    { "code": "DO", "label": "Dominikanische Republik" },
-    { "code": "DJ", "label": "Dschibuti" },
-    { "code": "EC", "label": "Ecuador" },
-    { "code": "SV", "label": "El Salvador" },
-    { "code": "ER", "label": "Eritrea" },
-    { "code": "FK", "label": "Falkland-Inseln (Malvinen)" },
-    { "code": "FO", "label": "Färöer-Inseln" },
-    { "code": "FJ", "label": "Fidschi" },
-    { "code": "TF", "label": "Franz. Südpolarterritorien" },
-    { "code": "GF", "label": "Französisch-Guyana" },
-    { "code": "PF", "label": "Französisch-Polynesien" },
-    { "code": "GA", "label": "Gabun" },
-    { "code": "GM", "label": "Gambia" },
-    { "code": "GE", "label": "Georgien" },
-    { "code": "GH", "label": "Ghana" },
-    { "code": "GI", "label": "Gibraltar" },
-    { "code": "GD", "label": "Grenada" },
-    { "code": "GL", "label": "Grönland" },
-    { "code": "GP", "label": "Guadeloupe" },
-    { "code": "GU", "label": "Guam" },
-    { "code": "GT", "label": "Guatemala" },
-    { "code": "GN", "label": "Guinea" },
-    { "code": "GW", "label": "Guinea-Bissau" },
-    { "code": "GY", "label": "Guyana" },
-    { "code": "HT", "label": "Haiti" },
-    { "code": "HM", "label": "Heard-, MacDonald-Inseln" },
-    { "code": "HN", "label": "Honduras" },
-    { "code": "HK", "label": "Hongkong" },
-    { "code": "IN", "label": "Indien" },
-    { "code": "ID", "label": "Indonesien" },
-    { "code": "IQ", "label": "Irak" },
-    { "code": "IR", "label": "Iran, Islamische Republik" },
-    { "code": "IS", "label": "Island" },
-    { "code": "IL", "label": "Israel" },
-    { "code": "JM", "label": "Jamaika" },
-    { "code": "JP", "label": "Japan" },
-    { "code": "YE", "label": "Jemen" },
-    { "code": "JO", "label": "Jordanien" },
-    { "code": "VG", "label": "Jungfern-Inseln (UK)" },
-    { "code": "VI", "label": "Jungfern-Inseln (USA)" },
-    { "code": "KY", "label": "Kaiman-Inseln" },
-    { "code": "KH", "label": "Kambodscha" },
-    { "code": "CM", "label": "Kamerun" },
-    { "code": "CA", "label": "Kanada" },
-    { "code": "CV", "label": "Kap Verde" },
-    { "code": "KZ", "label": "Kasachstan" },
-    { "code": "QA", "label": "Katar" },
-    { "code": "KE", "label": "Kenia" },
-    { "code": "KG", "label": "Kirgisistan" },
-    { "code": "KI", "label": "Kiribati" },
-    { "code": "CC", "label": "Kokos-Inseln" },
-    { "code": "CO", "label": "Kolumbien" },
-    { "code": "KM", "label": "Komoren" },
-    { "code": "CD", "label": "Kongo (Dem. Rep. Kongo)" },
-    { "code": "CG", "label": "Kongo (Rep. Kongo)" },
-    { "code": "KR", "label": "Korea, Republik" },
-    { "code": "XK", "label": "Kosovo" },
-    { "code": "CU", "label": "Kuba" },
-    { "code": "KW", "label": "Kuwait" },
-    { "code": "LA", "label": "Laos" },
-    { "code": "LS", "label": "Lesotho" },
-    { "code": "LB", "label": "Libanon" },
-    { "code": "LR", "label": "Liberia" },
-    { "code": "LY", "label": "Libysch" },
-    { "code": "MO", "label": "Macao" },
-    { "code": "MG", "label": "Madagaskar" },
-    { "code": "MW", "label": "Malawi" },
-    { "code": "MY", "label": "Malaysia" },
-    { "code": "MV", "label": "Malediven" },
-    { "code": "ML", "label": "Mali" },
-    { "code": "MA", "label": "Marokko" },
-    { "code": "MH", "label": "Marshallinseln" },
-    { "code": "MQ", "label": "Martinique" },
-    { "code": "MR", "label": "Mauretanien" },
-    { "code": "MU", "label": "Mauritius" },
-    { "code": "YT", "label": "Mayotte" },
-    { "code": "MK", "label": "Mazedonien" },
-    { "code": "MX", "label": "Mexiko" },
-    { "code": "FM", "label": "Mikronesien" },
-    { "code": "MD", "label": "Moldau, Republik" },
-    { "code": "MC", "label": "Monaco" },
-    { "code": "MN", "label": "Mongolei" },
-    { "code": "ME", "label": "Montenegro" },
-    { "code": "MS", "label": "Montserrat" },
-    { "code": "MZ", "label": "Mosambik" },
-    { "code": "MM", "label": "Myanmar" },
-    { "code": "NA", "label": "Namibia" },
-    { "code": "NR", "label": "Nauru" },
-    { "code": "NP", "label": "Nepal" },
-    { "code": "NC", "label": "Neukaledonien" },
-    { "code": "NZ", "label": "Neuseeland" },
-    { "code": "NI", "label": "Nicaragua" },
-    { "code": "AN", "label": "Niederländische Antillen" },
-    { "code": "NE", "label": "Niger" },
-    { "code": "NG", "label": "Nigeria" },
-    { "code": "NU", "label": "Niue" },
-    { "code": "KP", "label": "Nordkorea" },
-    { "code": "MP", "label": "Nordliche Mariannen Insel" },
-    { "code": "NF", "label": "Norfolk-Insel" },
-    { "code": "OM", "label": "Oman" },
-    { "code": "PK", "label": "Pakistan" },
-    { "code": "PS", "label": "Palästina (besetzte Territorien)" },
-    { "code": "PW", "label": "Palau" },
-    { "code": "PA", "label": "Panama" },
-    { "code": "PG", "label": "Papua-Neuguinea" },
-    { "code": "PY", "label": "Paraguay" },
-    { "code": "PE", "label": "Peru" },
-    { "code": "PH", "label": "Philippinen" },
-    { "code": "PN", "label": "Pitcairn-Inseln" },
-    { "code": "PR", "label": "Puerto Rico" },
-    { "code": "RE", "label": "Réunion" },
-    { "code": "RW", "label": "Ruanda" },
-    { "code": "RU", "label": "Russische Föderation" },
-    { "code": "SB", "label": "Salomonen" },
-    { "code": "ZM", "label": "Sambia" },
-    { "code": "WS", "label": "Samoa" },
-    { "code": "SM", "label": "San Marino" },
-    { "code": "ST", "label": "São Tomé und Príncipe" },
-    { "code": "SA", "label": "Saudi-Arabien" },
-    { "code": "SN", "label": "Senegal" },
-    { "code": "RS", "label": "Serbien" },
-    { "code": "SC", "label": "Seychellen" },
-    { "code": "SL", "label": "Sierra Leone" },
-    { "code": "ZW", "label": "Simbabwe" },
-    { "code": "SG", "label": "Singapur" },
-    { "code": "SO", "label": "Somalia" },
-    { "code": "LK", "label": "Sri Lanka" },
-    { "code": "SH", "label": "St. Helena" },
-    { "code": "KN", "label": "St. Kitts und Nevis" },
-    { "code": "LC", "label": "St. Lucia" },
-    { "code": "PM", "label": "St. Pierre und Miquelon" },
-    { "code": "VC", "label": "St. Vincent" },
-    { "code": "GS", "label": "Süd Georgia und Sandw. Inseln" },
-    { "code": "ZA", "label": "Südafrika" },
-    { "code": "SD", "label": "Sudan" },
-    { "code": "SR", "label": "Suriname" },
-    { "code": "SJ", "label": "Svalbard und Jan Mayen" },
-    { "code": "SZ", "label": "Swasiland" },
-    { "code": "SY", "label": "Syrien, Arabische Republik" },
-    { "code": "TJ", "label": "Tadschikistan" },
-    { "code": "TW", "label": "Taiwan" },
-    { "code": "TZ", "label": "Tansania" },
-    { "code": "TH", "label": "Thailand" },
-    { "code": "TL", "label": "Timor-Leste" },
-    { "code": "TG", "label": "Togo" },
-    { "code": "TK", "label": "Tokelau" },
-    { "code": "TO", "label": "Tonga" },
-    { "code": "TT", "label": "Trinidad und Tobago" },
-    { "code": "TD", "label": "Tschad" },
-    { "code": "TN", "label": "Tunesien" },
-    { "code": "TM", "label": "Turkmenistan" },
-    { "code": "TC", "label": "Turks-, Caicos-Inseln" },
-    { "code": "TV", "label": "Tuvalu" },
-    { "code": "UM", "label": "Übrige Inseln im Pazifik der USA" },
-    { "code": "UG", "label": "Uganda" },
-    { "code": "UA", "label": "Ukraine" },
-    { "code": "UY", "label": "Uruguay" },
-    { "code": "UZ", "label": "Usbekistan" },
-    { "code": "VU", "label": "Vanuatu" },
-    { "code": "VA", "label": "Vatikanstadt" },
-    { "code": "VE", "label": "Venezuela" },
-    { "code": "AE", "label": "Vereinigte Arabische Emirate" },
-    { "code": "US", "label": "Vereinigte Staaten" },
-    { "code": "VN", "label": "Vietnam" },
-    { "code": "WF", "label": "Wallis und Futuna" },
-    { "code": "CX", "label": "Weihnachtsinsel (AUS)" },
-    { "code": "BY", "label": "Weißrussland" },
-    { "code": "EH", "label": "Westsahara" },
-    { "code": "CF", "label": "Zentralafrikanische Republik" }
-  ]
-
-
+export const countries = [
+  { code: 'DE', label: 'Deutschland' },
+  { code: 'FR', label: 'Frankreich' },
+  { code: 'NL', label: 'Niederlande' },
+  { code: 'CH', label: 'Schweiz' },
+  { code: 'TR', label: 'Türkei' },
+  { code: 'UK', label: 'Großbritannien und Nordirland' },
+  { code: 'BE', label: 'Belgien' },
+  { code: 'BG', label: 'Bulgarien' },
+  { code: 'DK', label: 'Dänemark' },
+  { code: 'EE', label: 'Estland' },
+  { code: 'FI', label: 'Finnland' },
+  { code: 'EL', label: 'Griechenland' },
+  { code: 'IE', label: 'Irland' },
+  { code: 'IT', label: 'Italien' },
+  { code: 'HR', label: 'Kroatien' },
+  { code: 'LV', label: 'Lettland' },
+  { code: 'LT', label: 'Litauen' },
+  { code: 'LU', label: 'Luxemburg' },
+  { code: 'MT', label: 'Malta' },
+  { code: 'AT', label: 'Österreich' },
+  { code: 'PL', label: 'Polen' },
+  { code: 'PT', label: 'Portugal' },
+  { code: 'RO', label: 'Rumänien' },
+  { code: 'SE', label: 'Schweden' },
+  { code: 'SK', label: 'Slowakei' },
+  { code: 'SI', label: 'Slowenien' },
+  { code: 'ES', label: 'Spanien' },
+  { code: 'CZ', label: 'Tschechische Republik' },
+  { code: 'HU', label: 'Ungarn' },
+  { code: 'CY', label: 'Zypern' },
+  { code: 'AF', label: 'Afghanistan' },
+  { code: 'EG', label: 'Ägypten Arabische Republik' },
+  { code: 'AX', label: 'Åland' },
+  { code: 'AL', label: 'Albanien' },
+  { code: 'DZ', label: 'Algerien' },
+  { code: 'AS', label: 'Amerikanisch-Samoa' },
+  { code: 'AD', label: 'Andorra Fürstentum' },
+  { code: 'AO', label: 'Angola' },
+  { code: 'AI', label: 'Anguilla' },
+  { code: 'AQ', label: 'Antarktis' },
+  { code: 'AG', label: 'Antigua und Barbuda' },
+  { code: 'GQ', label: 'Äquatorialguinea Republik' },
+  { code: 'AR', label: 'Argentinien' },
+  { code: 'AM', label: 'Armenien' },
+  { code: 'AW', label: 'Aruba' },
+  { code: 'AZ', label: 'Aserbaidschan' },
+  { code: 'ET', label: 'Äthiopien' },
+  { code: 'AU', label: 'Australien' },
+  { code: 'BS', label: 'Bahamas' },
+  { code: 'BH', label: 'Bahrain' },
+  { code: 'BD', label: 'Bangladesch' },
+  { code: 'BB', label: 'Barbados' },
+  { code: 'BZ', label: 'Belize' },
+  { code: 'BJ', label: 'Benin' },
+  { code: 'BM', label: 'Bermuda-Inseln' },
+  { code: 'BT', label: 'Bhutan' },
+  { code: 'BO', label: 'Bolivien' },
+  { code: 'BA', label: 'Bosnien und Herzegowina' },
+  { code: 'BW', label: 'Botsuana' },
+  { code: 'BV', label: 'Bouvet-Insel' },
+  { code: 'BR', label: 'Brasilien' },
+  { code: 'IO', label: 'Britische Territorien im Indischen Ozean' },
+  { code: 'BN', label: 'Brunei Darussalam' },
+  { code: 'BF', label: 'Burkina Faso' },
+  { code: 'BI', label: 'Burundi' },
+  { code: 'CL', label: 'Chile' },
+  { code: 'CN', label: 'China' },
+  { code: 'CK', label: 'Cookinseln' },
+  { code: 'CR', label: 'Costa Rica' },
+  { code: 'CI', label: "Côte d'Ivoire" },
+  { code: 'DM', label: 'Dominica' },
+  { code: 'DO', label: 'Dominikanische Republik' },
+  { code: 'DJ', label: 'Dschibuti' },
+  { code: 'EC', label: 'Ecuador' },
+  { code: 'SV', label: 'El Salvador' },
+  { code: 'ER', label: 'Eritrea' },
+  { code: 'FK', label: 'Falkland-Inseln (Malvinen)' },
+  { code: 'FO', label: 'Färöer-Inseln' },
+  { code: 'FJ', label: 'Fidschi' },
+  { code: 'TF', label: 'Franz. Südpolarterritorien' },
+  { code: 'GF', label: 'Französisch-Guyana' },
+  { code: 'PF', label: 'Französisch-Polynesien' },
+  { code: 'GA', label: 'Gabun' },
+  { code: 'GM', label: 'Gambia' },
+  { code: 'GE', label: 'Georgien' },
+  { code: 'GH', label: 'Ghana' },
+  { code: 'GI', label: 'Gibraltar' },
+  { code: 'GD', label: 'Grenada' },
+  { code: 'GL', label: 'Grönland' },
+  { code: 'GP', label: 'Guadeloupe' },
+  { code: 'GU', label: 'Guam' },
+  { code: 'GT', label: 'Guatemala' },
+  { code: 'GN', label: 'Guinea' },
+  { code: 'GW', label: 'Guinea-Bissau' },
+  { code: 'GY', label: 'Guyana' },
+  { code: 'HT', label: 'Haiti' },
+  { code: 'HM', label: 'Heard-, MacDonald-Inseln' },
+  { code: 'HN', label: 'Honduras' },
+  { code: 'HK', label: 'Hongkong' },
+  { code: 'IN', label: 'Indien' },
+  { code: 'ID', label: 'Indonesien' },
+  { code: 'IQ', label: 'Irak' },
+  { code: 'IR', label: 'Iran, Islamische Republik' },
+  { code: 'IS', label: 'Island' },
+  { code: 'IL', label: 'Israel' },
+  { code: 'JM', label: 'Jamaika' },
+  { code: 'JP', label: 'Japan' },
+  { code: 'YE', label: 'Jemen' },
+  { code: 'JO', label: 'Jordanien' },
+  { code: 'VG', label: 'Jungfern-Inseln (UK)' },
+  { code: 'VI', label: 'Jungfern-Inseln (USA)' },
+  { code: 'KY', label: 'Kaiman-Inseln' },
+  { code: 'KH', label: 'Kambodscha' },
+  { code: 'CM', label: 'Kamerun' },
+  { code: 'CA', label: 'Kanada' },
+  { code: 'CV', label: 'Kap Verde' },
+  { code: 'KZ', label: 'Kasachstan' },
+  { code: 'QA', label: 'Katar' },
+  { code: 'KE', label: 'Kenia' },
+  { code: 'KG', label: 'Kirgisistan' },
+  { code: 'KI', label: 'Kiribati' },
+  { code: 'CC', label: 'Kokos-Inseln' },
+  { code: 'CO', label: 'Kolumbien' },
+  { code: 'KM', label: 'Komoren' },
+  { code: 'CD', label: 'Kongo (Dem. Rep. Kongo)' },
+  { code: 'CG', label: 'Kongo (Rep. Kongo)' },
+  { code: 'KR', label: 'Korea, Republik' },
+  { code: 'XK', label: 'Kosovo' },
+  { code: 'CU', label: 'Kuba' },
+  { code: 'KW', label: 'Kuwait' },
+  { code: 'LA', label: 'Laos' },
+  { code: 'LS', label: 'Lesotho' },
+  { code: 'LB', label: 'Libanon' },
+  { code: 'LR', label: 'Liberia' },
+  { code: 'LY', label: 'Libysch' },
+  { code: 'MO', label: 'Macao' },
+  { code: 'MG', label: 'Madagaskar' },
+  { code: 'MW', label: 'Malawi' },
+  { code: 'MY', label: 'Malaysia' },
+  { code: 'MV', label: 'Malediven' },
+  { code: 'ML', label: 'Mali' },
+  { code: 'MA', label: 'Marokko' },
+  { code: 'MH', label: 'Marshallinseln' },
+  { code: 'MQ', label: 'Martinique' },
+  { code: 'MR', label: 'Mauretanien' },
+  { code: 'MU', label: 'Mauritius' },
+  { code: 'YT', label: 'Mayotte' },
+  { code: 'MK', label: 'Mazedonien' },
+  { code: 'MX', label: 'Mexiko' },
+  { code: 'FM', label: 'Mikronesien' },
+  { code: 'MD', label: 'Moldau, Republik' },
+  { code: 'MC', label: 'Monaco' },
+  { code: 'MN', label: 'Mongolei' },
+  { code: 'ME', label: 'Montenegro' },
+  { code: 'MS', label: 'Montserrat' },
+  { code: 'MZ', label: 'Mosambik' },
+  { code: 'MM', label: 'Myanmar' },
+  { code: 'NA', label: 'Namibia' },
+  { code: 'NR', label: 'Nauru' },
+  { code: 'NP', label: 'Nepal' },
+  { code: 'NC', label: 'Neukaledonien' },
+  { code: 'NZ', label: 'Neuseeland' },
+  { code: 'NI', label: 'Nicaragua' },
+  { code: 'AN', label: 'Niederländische Antillen' },
+  { code: 'NE', label: 'Niger' },
+  { code: 'NG', label: 'Nigeria' },
+  { code: 'NU', label: 'Niue' },
+  { code: 'KP', label: 'Nordkorea' },
+  { code: 'MP', label: 'Nordliche Mariannen Insel' },
+  { code: 'NF', label: 'Norfolk-Insel' },
+  { code: 'OM', label: 'Oman' },
+  { code: 'PK', label: 'Pakistan' },
+  { code: 'PS', label: 'Palästina (besetzte Territorien)' },
+  { code: 'PW', label: 'Palau' },
+  { code: 'PA', label: 'Panama' },
+  { code: 'PG', label: 'Papua-Neuguinea' },
+  { code: 'PY', label: 'Paraguay' },
+  { code: 'PE', label: 'Peru' },
+  { code: 'PH', label: 'Philippinen' },
+  { code: 'PN', label: 'Pitcairn-Inseln' },
+  { code: 'PR', label: 'Puerto Rico' },
+  { code: 'RE', label: 'Réunion' },
+  { code: 'RW', label: 'Ruanda' },
+  { code: 'RU', label: 'Russische Föderation' },
+  { code: 'SB', label: 'Salomonen' },
+  { code: 'ZM', label: 'Sambia' },
+  { code: 'WS', label: 'Samoa' },
+  { code: 'SM', label: 'San Marino' },
+  { code: 'ST', label: 'São Tomé und Príncipe' },
+  { code: 'SA', label: 'Saudi-Arabien' },
+  { code: 'SN', label: 'Senegal' },
+  { code: 'RS', label: 'Serbien' },
+  { code: 'SC', label: 'Seychellen' },
+  { code: 'SL', label: 'Sierra Leone' },
+  { code: 'ZW', label: 'Simbabwe' },
+  { code: 'SG', label: 'Singapur' },
+  { code: 'SO', label: 'Somalia' },
+  { code: 'LK', label: 'Sri Lanka' },
+  { code: 'SH', label: 'St. Helena' },
+  { code: 'KN', label: 'St. Kitts und Nevis' },
+  { code: 'LC', label: 'St. Lucia' },
+  { code: 'PM', label: 'St. Pierre und Miquelon' },
+  { code: 'VC', label: 'St. Vincent' },
+  { code: 'GS', label: 'Süd Georgia und Sandw. Inseln' },
+  { code: 'ZA', label: 'Südafrika' },
+  { code: 'SD', label: 'Sudan' },
+  { code: 'SR', label: 'Suriname' },
+  { code: 'SJ', label: 'Svalbard und Jan Mayen' },
+  { code: 'SZ', label: 'Swasiland' },
+  { code: 'SY', label: 'Syrien, Arabische Republik' },
+  { code: 'TJ', label: 'Tadschikistan' },
+  { code: 'TW', label: 'Taiwan' },
+  { code: 'TZ', label: 'Tansania' },
+  { code: 'TH', label: 'Thailand' },
+  { code: 'TL', label: 'Timor-Leste' },
+  { code: 'TG', label: 'Togo' },
+  { code: 'TK', label: 'Tokelau' },
+  { code: 'TO', label: 'Tonga' },
+  { code: 'TT', label: 'Trinidad und Tobago' },
+  { code: 'TD', label: 'Tschad' },
+  { code: 'TN', label: 'Tunesien' },
+  { code: 'TM', label: 'Turkmenistan' },
+  { code: 'TC', label: 'Turks-, Caicos-Inseln' },
+  { code: 'TV', label: 'Tuvalu' },
+  { code: 'UM', label: 'Übrige Inseln im Pazifik der USA' },
+  { code: 'UG', label: 'Uganda' },
+  { code: 'UA', label: 'Ukraine' },
+  { code: 'UY', label: 'Uruguay' },
+  { code: 'UZ', label: 'Usbekistan' },
+  { code: 'VU', label: 'Vanuatu' },
+  { code: 'VA', label: 'Vatikanstadt' },
+  { code: 'VE', label: 'Venezuela' },
+  { code: 'AE', label: 'Vereinigte Arabische Emirate' },
+  { code: 'US', label: 'Vereinigte Staaten' },
+  { code: 'VN', label: 'Vietnam' },
+  { code: 'WF', label: 'Wallis und Futuna' },
+  { code: 'CX', label: 'Weihnachtsinsel (AUS)' },
+  { code: 'BY', label: 'Weißrussland' },
+  { code: 'EH', label: 'Westsahara' },
+  { code: 'CF', label: 'Zentralafrikanische Republik' }
+];

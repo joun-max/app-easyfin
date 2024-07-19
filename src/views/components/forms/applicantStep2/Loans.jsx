@@ -248,7 +248,7 @@ function Loans({
                   <FormControl sx={{ maxWidth: '200px' }}>
                     <CsSelectSM
                       name={`loanList[${index}].loan['@type']`}
-                      value={item.loan['@type']}
+                      value={item?.loan['@type']}
                       onChange={formik.handleChange}>
                       <MenuItem value="">--select--</MenuItem>
                       <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
@@ -296,14 +296,14 @@ function Loans({
                       )}
                     />
                   </FormControl>
-                  {item.loan.lender?.['@type'] === 'other' && (
+                  {item?.loan?.lender?.['@type'] === 'other' && (
                     <FormControl fullWidth>
                       <Typography as="p" variant="label1">
                         Name
                       </Typography>
                       <CsTextFieldSM
                         name={`loanList[${index}].loan.lender.name`}
-                        value={item.loan.lender?.name}
+                        value={item?.loan?.lender?.name}
                         onChange={formik.handleChange}
                       />
                     </FormControl>
@@ -321,7 +321,7 @@ function Loans({
                             type="number"
                             className="w_100 c_input border_0"
                             name={`loanList[${index}].loan.mortgage`}
-                            value={item.loan.mortgage}
+                            value={item?.loan?.mortgage}
                             onChange={formik.handleChange}
                             InputProps={{
                               endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -339,7 +339,7 @@ function Loans({
                             type="number"
                             className="w_100 c_input border_0"
                             name={`loanList[${index}].loan.loanAmount`}
-                            value={item.loan.loanAmount}
+                            value={item?.loan?.loanAmount}
                             onChange={formik.handleChange}
                             InputProps={{
                               endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -357,7 +357,7 @@ function Loans({
                             type="number"
                             className="w_100 c_input border_0"
                             name={`loanList[${index}].loan.monthlyRate`}
-                            value={item.loan.monthlyRate}
+                            value={item?.loan?.monthlyRate}
                             onChange={formik.handleChange}
                             InputProps={{
                               endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -375,7 +375,7 @@ function Loans({
                             type="number"
                             className="w_100 c_input border_0"
                             name={`loanList[${index}].loan.targetInterest`}
-                            value={item.loan.targetInterest}
+                            value={item?.loan?.targetInterest}
                             onChange={formik.handleChange}
                             InputProps={{
                               endAdornment: <InputAdornment position="end">%</InputAdornment>
@@ -393,7 +393,7 @@ function Loans({
                           type="date"
                           className="w_100 c_input border_0"
                           name={`loanList[${index}].loan.interestRateFixedUntil`}
-                          value={item.loan.interestRateFixedUntil}
+                          value={item?.loan?.interestRateFixedUntil}
                           onChange={formik.handleChange}
                         />
                       </Box>
@@ -407,7 +407,7 @@ function Loans({
                           type="date"
                           className="w_100 c_input border_0"
                           name={`loanList[${index}].loan.endOfTerm`}
-                          value={item.loan.endOfTerm}
+                          value={item?.loan?.endOfTerm}
                           onChange={formik.handleChange}
                         />
                       </Box>
@@ -421,7 +421,7 @@ function Loans({
                           type="number"
                           className="w_100 c_input border_0"
                           name={`loanList[${index}].loan.residualDebt.current`}
-                          value={item.loan.residualDebt?.current}
+                          value={item?.loan?.residualDebt?.current}
                           onChange={formik.handleChange}
                         />
                       </Box>
@@ -435,7 +435,7 @@ function Loans({
                           type="number"
                           className="w_100 c_input border_0"
                           name={`loanList[${index}].loan.residualDebt.forTheReplacementDate`}
-                          value={item.loan.residualDebt?.forTheReplacementDate}
+                          value={item?.loan?.residualDebt?.forTheReplacementDate}
                           onChange={formik.handleChange}
                         />
                       </Box>
@@ -449,7 +449,7 @@ function Loans({
                           type="text"
                           className="w_100 c_input border_0"
                           name={`loanList[${index}].loan.loanAccountNumber`}
-                          value={item.loan.loanAccountNumber}
+                          value={item?.loan?.loanAccountNumber}
                           onChange={formik.handleChange}
                         />
                       </Box>
@@ -461,7 +461,7 @@ function Loans({
                           <RadioGroup
                             row
                             name={`loanList[${index}].loan.primaryDebtType`}
-                            value={item.loan.primaryDebtType}
+                            value={item?.loan?.primaryDebtType}
                             onChange={formik.handleChange}
                             aria-labelledby="demo-row-radio-buttons-group-label">
                             <FormControlLabel

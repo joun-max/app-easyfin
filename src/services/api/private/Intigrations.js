@@ -140,3 +140,15 @@ export const ImportFromEuropaceApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const saveImportDataApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/integrations/${id}/europace/save/import-case`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

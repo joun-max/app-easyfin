@@ -16,7 +16,7 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import AllLeadHeader from './AllLeadHeader';
+import LoanAppHeader from './LoanAppHeader';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -54,7 +54,6 @@ const LoanApplications = ({ customers }) => {
   }, [reload]);
 
   const getApplications = async (p) => {
-    console.log('CALLED');
     //mock.restore()
     setLoading(true);
     try {
@@ -307,13 +306,13 @@ const LoanApplications = ({ customers }) => {
           }
         />
         <CardContent>
-          <AllLeadHeader />
+          {/* <LoanAppHeader /> */}
 
           <DataGrid
             loading={loading}
             getRowId={(row) => row.id}
             autoHeight
-            rowHeight={62}
+            rowHeight={48}
             rows={rows}
             columns={columns}
             rowCount={totalRow}
@@ -326,8 +325,7 @@ const LoanApplications = ({ customers }) => {
               '& .MuiDataGrid-virtualScroller::-webkit-scrollbar': {
                 height: '0.4em',
                 width: '0.4em'
-              },
-              
+              }
             }}
           />
         </CardContent>

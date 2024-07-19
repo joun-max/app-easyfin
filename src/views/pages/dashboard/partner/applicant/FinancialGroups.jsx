@@ -266,14 +266,14 @@ function FinancialGroups() {
                     gap={2}
                     sx={{ cursor: 'pointer' }}
                     onClick={() => showComponent(item)}
-                    key={item.key}
+                    key={item?.key}
                     mb={1}>
                     <Box>
                       <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
                     </Box>
                     <Box>
                       <Typography as="p" color="primary.main" variant="body1">
-                        {item.name}
+                        {item?.name}
                       </Typography>
                     </Box>
                   </Stack>
@@ -292,14 +292,14 @@ function FinancialGroups() {
                     gap={2}
                     sx={{ cursor: 'pointer' }}
                     onClick={() => showComponent(item)}
-                    key={item.key}
+                    key={item?.key}
                     mb={1}>
                     <Box>
                       <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
                     </Box>
                     <Box>
                       <Typography as="p" color="primary.main" variant="body1">
-                        {item.name}
+                        {item?.name}
                       </Typography>
                     </Box>
                   </Stack>
@@ -318,14 +318,14 @@ function FinancialGroups() {
                     gap={2}
                     sx={{ cursor: 'pointer' }}
                     onClick={() => showComponent(item)}
-                    key={item.key}
+                    key={item?.key}
                     mb={1}>
                     <Box>
                       <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
                     </Box>
                     <Box>
                       <Typography as="p" color="primary.main" variant="body1">
-                        {item.name}
+                        {item?.name}
                       </Typography>
                     </Box>
                   </Stack>
@@ -344,14 +344,14 @@ function FinancialGroups() {
                     gap={2}
                     sx={{ cursor: 'pointer' }}
                     onClick={() => showComponent(item)}
-                    key={item.key}
+                    key={item?.key}
                     mb={1}>
                     <Box>
                       <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
                     </Box>
                     <Box>
                       <Typography as="p" color="primary.main" variant="body1">
-                        {item.name}
+                        {item?.name}
                       </Typography>
                     </Box>
                   </Stack>
@@ -470,7 +470,7 @@ function FinancialGroups() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT_SAVED" />
                         </Typography>
                         <Typography as="p" variant="label2">
-                          {item.savedAmount}
+                          {item?.savedAmount}
                         </Typography>
                       </Box>
                       <Box>
@@ -478,7 +478,7 @@ function FinancialGroups() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
                         </Typography>
                         <Typography as="p" variant="label2">
-                          {item.contributionMonthly}
+                          {item?.contributionMonthly}
                         </Typography>
                       </Box>
                       <Box alignSelf="center">
@@ -639,7 +639,7 @@ function FinancialGroups() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                         </Typography>
                         <Typography as="p" variant="label2">
-                          {item.amountMonthly}
+                          {item?.amountMonthly}
                         </Typography>
                       </Box>
                       <Box>
@@ -647,7 +647,7 @@ function FinancialGroups() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
                         </Typography>
                         <Typography as="p" variant="label2">
-                          {item.startOfActivity}
+                          {item?.startOfActivity}
                         </Typography>
                       </Box>
                       <Box alignSelf="center">
@@ -1014,7 +1014,7 @@ function FinancialGroups() {
                               <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
-                              {item.rateMonthly}
+                              {item?.rateMonthly}
                             </Typography>
                           </Grid>
                           <Grid item xs={12} sm={6}>
@@ -1022,7 +1022,7 @@ function FinancialGroups() {
                               <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
-                              {item.creditor}
+                              {item?.creditor}
                             </Typography>
                           </Grid>
                           <Grid item xs={12} sm={6}>
@@ -1030,7 +1030,7 @@ function FinancialGroups() {
                               <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
-                              {item.residualDebt}
+                              {item?.residualDebt}
                             </Typography>
                           </Grid>
                           <Grid item xs={12} sm={6}>
@@ -1038,7 +1038,7 @@ function FinancialGroups() {
                               <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
-                              {item.endOfTerm}
+                              {item?.endOfTerm}
                             </Typography>
                           </Grid>
                         </Grid>
@@ -1078,7 +1078,7 @@ function FinancialGroups() {
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {item.rateMonthly}
+                                {item?.rateMonthly}
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
@@ -1086,7 +1086,7 @@ function FinancialGroups() {
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {item.creditor}
+                                {item?.creditor}
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
@@ -1094,7 +1094,7 @@ function FinancialGroups() {
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {item.residualDebt}
+                                {item?.residualDebt}
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
@@ -1102,7 +1102,7 @@ function FinancialGroups() {
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {item.endOfTerm}
+                                {item?.endOfTerm}
                               </Typography>
                             </Grid>
                           </Grid>
@@ -1243,7 +1243,7 @@ function ActionBUtton({
 }) {
   return (
     <>
-      <IconButton onClick={() => showComponent(actions.find((item) => item.key === Akey, index))}>
+      <IconButton onClick={() => showComponent(actions.find((item) => item?.key === Akey, index))}>
         <Icon icon="carbon:edit" />
       </IconButton>
       <IconButton onClick={() => removeFinanceData(group, keyId, index)}>
