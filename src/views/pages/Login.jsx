@@ -271,7 +271,11 @@ const Login = () => {
                   </Grid>
 
                   <Grid item xs={12}>
-                    <Stack direction="row" justifyContent="space-between" alignItems="center">
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      flexWrap={'wrap'}>
                       <Box className="">
                         <FormGroup>
                           <Controller
@@ -322,7 +326,13 @@ const Login = () => {
             </Box>
           </Stack>
         </Grid>
-        <Grid item xs={12} sm={12} md={6} position="relative" sx={{ margin: 'auto' }}>
+        <Grid
+          item
+          xs={12}
+          sm={12}
+          md={6}
+          position="relative"
+          sx={{ margin: 'auto', display: { xs: 'none' } }}>
           {/* <Box className='auth_banner'></Box> */}
           <Image
             src={AuthBanner}

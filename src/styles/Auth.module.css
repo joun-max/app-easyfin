@@ -1,33 +1,41 @@
 .user_data_section {
-    background: #f6f9fb;
-    min-height: 100vh;
-    padding: 100px 12px 100px;
-    /* z-index: 1; */
+  background: #f6f9fb;
+  min-height: 100vh;
+  padding: 100px 12px 100px;
+  /* z-index: 1; */
 }
 
-.form_wrapper{
+.form_wrapper {
+  /* background: #fff; */
+  width: 700px;
+  border-radius: 10px;
+  padding: 40px;
+  /* box-shadow: 0px 15px 30px rgba(0, 50, 108, 0.03); */
+}
+@media screen and (max-width: 576px) {
+  .form_wrapper {
     /* background: #fff; */
     width: 700px;
     border-radius: 10px;
-    padding: 40px;
+    padding: 0px;
     /* box-shadow: 0px 15px 30px rgba(0, 50, 108, 0.03); */
+  }
 }
-
-.form_wrapper label{
-    font-size: 14px;
-    font-weight: 400;
-    color: #222;
-    display: block;
-    margin-bottom: 2px;
-    position: relative;
-    line-height: 1.5 !important;
+.form_wrapper label {
+  font-size: 14px;
+  font-weight: 400;
+  color: #222;
+  display: block;
+  margin-bottom: 2px;
+  position: relative;
+  line-height: 1.5 !important;
 }
 
 .form_wrapper label.required::after {
-    content: ' * ';
-    color: #F00;
-    font-size: .8rem;
-    position: absolute;
-    bottom: 5px;
-    margin-left: 3px;
+  content: ' * ';
+  color: #f00;
+  font-size: 0.8rem;
+  position: absolute;
+  bottom: 5px;
+  margin-left: 3px;
 }
