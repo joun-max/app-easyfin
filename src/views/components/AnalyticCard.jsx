@@ -106,13 +106,16 @@ const AnalyticCard = ({ title, percentage }) => {
         <Typography variant="h4" textAlign="center">
           {title}
         </Typography>
-        <Chart
-          type="radialBar"
-          height={260}
-          series={[percentage]}
-          options={options}
-          label={title}
-        />
+        {typeof window !== 'undefined' && (
+          <Chart
+            type="radialBar"
+            height={260}
+            series={[percentage]}
+            options={options}
+            label={title}
+          />
+        )}
+
         <Box textAlign="center" mt={8}>
           <Button variant="contained">Bearbeiten</Button>
         </Box>
