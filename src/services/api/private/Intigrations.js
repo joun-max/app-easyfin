@@ -152,3 +152,16 @@ export const saveImportDataApi = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const getDiffrenceLoanAppApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/integrations/${id}/europace/export/difference`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

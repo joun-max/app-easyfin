@@ -13,7 +13,8 @@ import {
   FormControlLabel,
   Card,
   MenuItem,
-  Divider
+  Divider,
+  Tooltip
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
@@ -27,12 +28,22 @@ import PropertyBlock from '@/views/pages/dashboard/partner/applicant/PropertyBol
 import { useAuth } from '@/hooks/useAuth';
 import Immobile from '@/views/pages/dashboard/partner/applicant/Immobile';
 import Vorhaban from '@/views/pages/dashboard/partner/applicant/Vorhaban';
-import { saveLoanApplicationApi, showLoanApplicationApi } from '@/services/api/private';
+import {
+  exportToEuropaceApi,
+  saveLoanApplicationApi,
+  showLoanApplicationApi
+} from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import diff from '@/utils/diff';
 
 import Translations from '@/layouts/components/Translations';
 import BankDetails from '@/views/components/forms/BankDetails';
+import Review from '@/views/pages/dashboard/partner/applicant/Review';
+import { useRouter } from 'next/router';
+import {
+  getDiffrenceLoanAppApi,
+  replaceExportToEuropaceApi
+} from '@/services/api/private/Intigrations';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -42,16 +53,37 @@ function LoanApplication({ id }) {
   const [saving, setSaving] = useState(false);
   const [submitForms, setSubmitForms] = useState(false);
   const [goToTab, setGoToTab] = useState(undefined);
-
+  const route = useRouter();
+  const { caseid, integrationid } = route.query;
   const { applicantData, setApplicantData, formDirty, setFormDirty } = useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
   const [childNumber, setChildNumber] = useState({});
   const [tabValue, setTabValue] = React.useState(0);
+  const [diffrenceData, setDiffrenceData] = useState(null);
+  const [caseId, setCaseId] = useState(null);
+  const [isExport, setIsExport] = useState(false);
 
   useEffect(() => {
     getApplicationData();
+    if (caseid && integrationid) {
+      getDiffrence();
+    }
   }, []);
+
+  const getDiffrence = () => {
+    getDiffrenceLoanAppApi(id, {
+      integration: integrationid,
+      caseid: caseid
+    })
+      .then((res) => {
+        if (res && res.success) {
+          setDiffrenceData(res.data.diffrence);
+          setCaseId(caseid);
+        }
+      })
+      .catch((error) => console.log('diff api error', error));
+  };
 
   const getApplicationData = () => {
     setLoading(true);
@@ -138,7 +170,8 @@ function LoanApplication({ id }) {
     // setTabValue(newValue);
   };
 
-  const handleSave = () => {
+  const handleSave = (fromBTn = false) => {
+    if (fromBTn) setIsExport(true);
     setSaving(true);
     setSubmitForms(true);
   };
@@ -255,6 +288,18 @@ function LoanApplication({ id }) {
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
           if (res.success) {
+            if (caseid && integrationid && isExport) {
+              let sentData = {
+                service: 'BAUFI_SMART',
+                integration: integrationid,
+                caseId: caseid
+              };
+              replaceExportToEuropaceApi(id, sentData)
+                .then((res) => {
+                  setIsExport(false);
+                })
+                .catch((err) => toast.error('Failed to export'));
+            }
             localStorage.setItem('applicationData', JSON.stringify(res.data.application));
             setSaving(false);
             setSubmitForms(false);
@@ -302,7 +347,6 @@ function LoanApplication({ id }) {
       <Grid container spacing={4}>
         <Grid item xs={12} sm={12} md={12} lg={9} xl={10}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
-            {console.log('submitForms', submitForms)}
             <Box
               sx={{
                 borderBottom: 1,
@@ -558,7 +602,13 @@ function LoanApplication({ id }) {
                     </Box>
                   </Box>
                 </CustomTabPanel>
-                <FixedFooter cancel={cancel} save={handleSave} saving={saving} />
+                <FixedFooter
+                  cancel={cancel}
+                  save={handleSave}
+                  saving={saving}
+                  caseId={caseid}
+                  integration={integrationid}
+                />
               </>
             ) : (
               <Stack
@@ -579,42 +629,75 @@ function LoanApplication({ id }) {
           justifySelf={'end'}
           margin="0 auto"
           sx={{ display: { md: 'none', lg: 'block' } }}>
-          <Box
-            as={Card}
-            boxShadow={4}
-            padding={4}
-            sx={{
-              marginBottom: '2rem',
-              position: { sm: 'relative', md: 'sticky' },
-              top: 0,
-              minHeight: '500px',
-              boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
+          {diffrenceData && caseId && (
+            <Box
+              as={Card}
+              boxShadow={4}
+              padding={4}
+              sx={{
+                marginBottom: '2rem',
+                position: { sm: 'relative', md: 'sticky' },
+                top: 0,
+                minHeight: '500px',
+                maxHeight: '80vh',
+                boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
 
-              marginTop: '2rem',
-              zIndex: -1,
-              maxWidth: '300px'
-            }}>
-            <Box textAlign="center">
-              <Icon icon="ri:customer-service-2-line" width={80} style={{ marginBottom: '1rem' }} />
+                marginTop: '2rem',
+                zIndex: 1,
+                maxWidth: '300px'
+              }}>
+              <Typography as="h4" variant="h4" textAlign="center" mb={5}>
+                Europace data{' '}
+                <Tooltip position={'top'} title="Europace data diffrence">
+                  <Icon icon="akar-icons:question" width="1rem" />
+                </Tooltip>
+              </Typography>
+
+              <Review data={diffrenceData} />
             </Box>
-            <Typography as="h4" variant="h4" fontWeight={600} textAlign={'center'} mb={'1.5rem'}>
-              <Translations text={'Note'} />
-            </Typography>
-            <Box>
-              <ul style={{ listStyle: 'circle' }}>
-                <li style={{ listStyle: 'circle', marginBottom: '1rem' }}>
-                  <Typography as="p">
-                    <Translations text="side_li_one" />
-                  </Typography>
-                </li>
-                <li style={{ listStyle: 'circle' }}>
-                  <Typography as="p">
-                    <Translations text="side_li_two" />
-                  </Typography>
-                </li>
-              </ul>
+          )}
+          {!caseid && !integrationid && (
+            <Box
+              as={Card}
+              boxShadow={4}
+              padding={4}
+              sx={{
+                marginBottom: '2rem',
+                position: { sm: 'relative', md: 'sticky' },
+                top: diffrenceData && caseId ? 500 : 0,
+                minHeight: '500px',
+                boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
+
+                marginTop: '2rem',
+                zIndex: 1,
+                maxWidth: '300px'
+              }}>
+              <Box textAlign="center">
+                <Icon
+                  icon="ri:customer-service-2-line"
+                  width={80}
+                  style={{ marginBottom: '1rem' }}
+                />
+              </Box>
+              <Typography as="h4" variant="h4" fontWeight={600} textAlign={'center'} mb={'1.5rem'}>
+                <Translations text={'Note'} />
+              </Typography>
+              <Box>
+                <ul style={{ listStyle: 'circle' }}>
+                  <li style={{ listStyle: 'circle', marginBottom: '1rem' }}>
+                    <Typography as="p">
+                      <Translations text="side_li_one" />
+                    </Typography>
+                  </li>
+                  <li style={{ listStyle: 'circle' }}>
+                    <Typography as="p">
+                      <Translations text="side_li_two" />
+                    </Typography>
+                  </li>
+                </ul>
+              </Box>
             </Box>
-          </Box>
+          )}
         </Grid>
       </Grid>
 

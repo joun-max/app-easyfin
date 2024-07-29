@@ -3,7 +3,7 @@ import Translations from '@/layouts/components/Translations';
 import { Button, CircularProgress, Stack, Box, Typography } from '@mui/material';
 import React from 'react';
 
-function FixedFooter({ cancel, save, saving }) {
+function FixedFooter({ cancel, save, saving, caseId, integration }) {
   const { formDirty } = useAuth();
   return (
     <Stack
@@ -60,8 +60,12 @@ function FixedFooter({ cancel, save, saving }) {
           </Box>
         )}
 
-        <Button variant="contained" onClick={save} sx={{ marginLeft: 'auto' }} disabled={saving}>
-          <Translations text="COMMON.SAVE" />
+        <Button
+          variant="contained"
+          onClick={() => save(true)}
+          sx={{ marginLeft: 'auto' }}
+          disabled={saving}>
+          <Translations text="COMMON.SAVE" /> {caseId && integration && '& Export'}
         </Button>
       </Box>
     </Stack>

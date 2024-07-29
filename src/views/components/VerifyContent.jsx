@@ -16,7 +16,7 @@ function VerifyContent({ statusState, section, keyItem, saveStatus }) {
             color={
               statusState?.[section]?.items.find((k) => k.key === keyItem && k.isVerified === true)
                 ? '#2fa12f'
-                : statusState?.[section]['isVerified'] === true
+                : statusState?.[section]?.['isVerified'] === true
                   ? '#2fa12f'
                   : ''
             }

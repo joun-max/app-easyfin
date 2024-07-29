@@ -104,7 +104,7 @@ function SecondaryEmployment({ closeSideBar }) {
                     type="number"
                     className="w-100 c_input"
                     name={`incomeFromSidelineActivities[${index}].amountMonthly`}
-                    value={formik.values.incomeFromSidelineActivities[index].amountMonthly}
+                    value={formik.values?.incomeFromSidelineActivities[index]?.amountMonthly}
                     onChange={formik.handleChange}
                     error={
                       formik.touched.incomeFromSidelineActivities &&
@@ -116,6 +116,7 @@ function SecondaryEmployment({ closeSideBar }) {
                     }
                   />
                 </Grid>
+
                 <Grid item xs={12}>
                   <Typography as="label" variant="label1" mb={1}>
                     <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
@@ -126,7 +127,7 @@ function SecondaryEmployment({ closeSideBar }) {
                     type="date"
                     className="w-100 c_input"
                     name={`incomeFromSidelineActivities[${index}].startOfActivity`}
-                    value={formik.values.incomeFromSidelineActivities[index].startOfActivity}
+                    value={formik.values.incomeFromSidelineActivities[index]?.startOfActivity}
                     onChange={formik.handleChange}
                     error={
                       formik.touched.incomeFromSidelineActivities &&

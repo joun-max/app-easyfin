@@ -88,16 +88,14 @@ function Details({ id }) {
     setSideDrawer(true);
   };
 
-  useEffect(()=>{
-    approveButtonDisableHandler()
-  },[statusState])
+  useEffect(() => {
+    approveButtonDisableHandler();
+  }, [statusState]);
 
   const approveButtonDisableHandler = () => {
-
     let s;
 
     for (const property in statusState) {
-      
       if (statusState[property].hasOwnProperty('isVerified')) {
         const element = statusState[property]['isVerified'];
         if (element === false) {
@@ -392,7 +390,7 @@ function Details({ id }) {
 
   return (
     <>
-      {console.log(statusState,isApproveDisabled)}
+      {console.log(statusState, isApproveDisabled)}
       {!loading && Object.keys(data).length > 0 && (
         <Box position="relative">
           <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
@@ -422,7 +420,7 @@ function Details({ id }) {
                     <Icon
                       icon="lets-icons:check-fill"
                       width={30}
-                      color={statusState.basicInfo.isVerified === true ? '#2fa12f' : ''}
+                      color={statusState?.basicInfo?.isVerified === true ? '#2fa12f' : ''}
                     />
                   </IconButton>
                   <IconButton
@@ -432,13 +430,13 @@ function Details({ id }) {
                     <Icon
                       icon="carbon:close-filled"
                       width={25}
-                      color={statusState.basicInfo.isVerified === false ? '#f00' : ''}
+                      color={statusState?.basicInfo?.isVerified === false ? '#f00' : ''}
                     />
                   </IconButton>
                 </Box>
               </Box>
               <Box marginLeft="auto" height={48}>
-                {statusState.basicInfo.isVerified === false && (
+                {statusState?.basicInfo?.isVerified === false && (
                   <IconButton size="small" onClick={() => handleSideBarOpen('basicInfo')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -736,7 +734,7 @@ function Details({ id }) {
                     <Icon
                       icon="lets-icons:check-fill"
                       width={30}
-                      color={statusState.maklerInfo.isVerified === true ? '#2fa12f' : ''}
+                      color={statusState?.maklerInfo?.isVerified === true ? '#2fa12f' : ''}
                     />
                   </IconButton>
                   <IconButton
@@ -746,13 +744,13 @@ function Details({ id }) {
                     <Icon
                       icon="carbon:close-filled"
                       width={25}
-                      color={statusState.maklerInfo.isVerified === false ? '#f00' : ''}
+                      color={statusState?.maklerInfo?.isVerified === false ? '#f00' : ''}
                     />
                   </IconButton>
                 </Box>
               </Box>
               <Box marginLeft="auto" height={48}>
-                {statusState.maklerInfo.isVerified === false && (
+                {statusState?.maklerInfo?.isVerified === false && (
                   <IconButton size="small" onClick={() => handleSideBarOpen('maklerInfo')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -983,7 +981,7 @@ function Details({ id }) {
                   <Icon
                     icon="lets-icons:check-fill"
                     width={30}
-                    color={statusState.taxInfo.isVerified === true ? '#2fa12f' : ''}
+                    color={statusState?.taxInfo?.isVerified === true ? '#2fa12f' : ''}
                   />
                 </IconButton>
                 <IconButton
@@ -993,12 +991,12 @@ function Details({ id }) {
                   <Icon
                     icon="carbon:close-filled"
                     width={25}
-                    color={statusState.taxInfo.isVerified === false ? '#f00' : ''}
+                    color={statusState?.taxInfo?.isVerified === false ? '#f00' : ''}
                   />
                 </IconButton>
               </Box>
               <Box marginLeft="auto" height={48}>
-                {statusState.taxInfo.isVerified === false && (
+                {statusState?.taxInfo?.isVerified === false && (
                   <IconButton size="small" onClick={() => handleSideBarOpen('taxInfo')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -1048,7 +1046,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                      IBAN
+                        IBAN
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1133,7 +1131,7 @@ function Details({ id }) {
                   <Icon
                     icon="lets-icons:check-fill"
                     width={30}
-                    color={statusState.document.isVerified === true ? '#2fa12f' : ''}
+                    color={statusState?.document?.isVerified === true ? '#2fa12f' : ''}
                   />
                 </IconButton>
                 <IconButton
@@ -1143,12 +1141,12 @@ function Details({ id }) {
                   <Icon
                     icon="carbon:close-filled"
                     width={25}
-                    color={statusState.document.isVerified === false ? '#f00' : ''}
+                    color={statusState?.document?.isVerified === false ? '#f00' : ''}
                   />
                 </IconButton>
               </Box>
               <Box marginLeft="auto" height={48}>
-                {statusState.document.isVerified === false && (
+                {statusState?.document?.isVerified === false && (
                   <IconButton size="small" onClick={() => handleSideBarOpen('document')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -1181,7 +1179,11 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data.haveCriminalRecord ? <Translations text="COMMON.YES"/>:<Translations text="COMMON.NO"/>}
+                        {data.haveCriminalRecord ? (
+                          <Translations text="COMMON.YES" />
+                        ) : (
+                          <Translations text="COMMON.NO" />
+                        )}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1204,7 +1206,11 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                      {data.haveTradeRegistered ? <Translations text="COMMON.YES"/>:<Translations text="COMMON.NO"/>}
+                        {data.haveTradeRegistered ? (
+                          <Translations text="COMMON.YES" />
+                        ) : (
+                          <Translations text="COMMON.NO" />
+                        )}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1228,7 +1234,11 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                      {data.haveGoodCreditScore ? <Translations text="COMMON.YES"/>:<Translations text="COMMON.NO"/>}
+                        {data.haveGoodCreditScore ? (
+                          <Translations text="COMMON.YES" />
+                        ) : (
+                          <Translations text="COMMON.NO" />
+                        )}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -1464,7 +1474,7 @@ function Details({ id }) {
                   <Icon
                     icon="lets-icons:check-fill"
                     width={30}
-                    color={statusState.provision.isVerified === true ? '#2fa12f' : ''}
+                    color={statusState?.provision?.isVerified === true ? '#2fa12f' : ''}
                   />
                 </IconButton>
                 <IconButton
@@ -1474,12 +1484,12 @@ function Details({ id }) {
                   <Icon
                     icon="carbon:close-filled"
                     width={25}
-                    color={statusState.provision.isVerified === false ? '#f00' : ''}
+                    color={statusState?.provision?.isVerified === false ? '#f00' : ''}
                   />
                 </IconButton>
               </Box>
               <Box marginLeft="auto" height={48}>
-                {statusState.provision.isVerified === false && (
+                {statusState?.provision?.isVerified === false && (
                   <IconButton size="small" onClick={() => handleSideBarOpen('provision')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -1624,9 +1634,7 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link
-                                href={data.baufinexStatusProof?.viewUrl ?? '/'}
-                                target="_blank">
+                              <Link href={data.baufinexStatusProof?.viewUrl ?? '/'} target="_blank">
                                 {data.baufinexStatusProof?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1688,9 +1696,7 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link
-                                href={data.forumStatusProof?.viewUrl ?? '/'}
-                                target="_blank">
+                              <Link href={data.forumStatusProof?.viewUrl ?? '/'} target="_blank">
                                 {data.forumStatusProof?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1775,7 +1781,7 @@ function Details({ id }) {
                   <Icon
                     icon="lets-icons:check-fill"
                     width={30}
-                    color={statusState.organization.isVerified === true ? '#2fa12f' : ''}
+                    color={statusState?.organization?.isVerified === true ? '#2fa12f' : ''}
                   />
                 </IconButton>
                 <IconButton
@@ -1785,12 +1791,12 @@ function Details({ id }) {
                   <Icon
                     icon="carbon:close-filled"
                     width={25}
-                    color={statusState.organization.isVerified === false ? '#f00' : ''}
+                    color={statusState?.organization?.isVerified === false ? '#f00' : ''}
                   />
                 </IconButton>
               </Box>
               <Box marginLeft="auto" height={48}>
-                {statusState.organization.isVerified === false && (
+                {statusState?.organization?.isVerified === false && (
                   <IconButton size="small" onClick={() => handleSideBarOpen('organization')}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

@@ -333,7 +333,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-            <Grid item xs={12} sm={3}>
+            <Grid item xs={12} sm={2}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.ZIP" />
               </Typography>
@@ -347,7 +347,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 onBlur={() => setFindCity((prev) => !prev)}
               />
             </Grid>
-            <Grid item xs={12} sm={3}>
+            <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.CITY" />
               </Typography>
@@ -455,7 +455,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     onChange={formik.handleChange}
                   />
                 </Grid>
-                <Grid item xs={12} sm={3}>
+                <Grid item xs={12} sm={2}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.ZIP" />
                   </Typography>
@@ -471,7 +471,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     onBlur={() => setFindOldCity((prev) => !prev)}
                   />
                 </Grid>
-                <Grid item xs={12} sm={3}>
+                <Grid item xs={12} sm={4}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.CITY" />
                   </Typography>
