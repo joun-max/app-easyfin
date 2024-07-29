@@ -4,7 +4,7 @@
 
 module.exports = {
   trailingSlash: false,
-  reactStrictMode: false,
+  reactStrictMode: true,
   env: {
     // API_URL:"https://kh24.api.healthywealthyzone.com/v1"
     API_URL_APP: 'https://api.app.dev.easyfin.io/v1',

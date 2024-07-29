@@ -1,20 +1,24 @@
+'use client';
+import dynamic from 'next/dynamic';
+const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
 // ** MUI Imports
-import Card from '@mui/material/Card'
-import Button from '@mui/material/Button'
-import Box from '@mui/material/Box'
-import { useTheme } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import CardContent from '@mui/material/CardContent'
+import Card from '@mui/material/Card';
+import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
+import { useTheme } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import CardContent from '@mui/material/CardContent';
 
 // ** Custom Components Import
-import ReactApexcharts from 'src/@core/components/react-apexcharts'
+// import ReactApexcharts from 'src/@core/components/react-apexcharts'
+// import ReactApexcharts from 'react-apexcharts';
 
 // ** Util Import
-import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
+import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
 
-const AnalyticCard = ({title,percentage}) => {
+const AnalyticCard = ({ title, percentage }) => {
   // ** Hook
-  const theme = useTheme()
+  const theme = useTheme();
 
   const options = {
     chart: {
@@ -94,19 +98,27 @@ const AnalyticCard = ({title,percentage}) => {
         }
       }
     ]
-  }
+  };
 
   return (
     <Card>
       <CardContent>
-        <Typography variant='h4' textAlign="center">{title}</Typography>
-        <ReactApexcharts type='radialBar' height={260} series={[percentage]} options={options} label={title}/>
+        <Typography variant="h4" textAlign="center">
+          {title}
+        </Typography>
+        <Chart
+          type="radialBar"
+          height={260}
+          series={[percentage]}
+          options={options}
+          label={title}
+        />
         <Box textAlign="center" mt={8}>
-            <Button variant="contained">Bearbeiten</Button>
+          <Button variant="contained">Bearbeiten</Button>
         </Box>
       </CardContent>
     </Card>
-  )
-}
+  );
+};
 
-export default AnalyticCard
+export default AnalyticCard;
