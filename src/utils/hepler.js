@@ -23,6 +23,24 @@ export const getChangedValues = (obj1, obj2) => {
   return changedValues;
 };
 
+export const formatAddress = (address) => {
+  const { address1, street, city, zipCode, country } = address;
+
+  const parts = [
+    address1 && address1.trim(),
+    street && street.trim(),
+    city && city.trim(),
+    country && country.trim(),
+    zipCode && zipCode.toString()
+  ];
+
+  // Filter out any empty or undefined parts
+  const filteredParts = parts.filter((part) => part && part.length > 0);
+
+  // Join the parts with a comma and space
+  return filteredParts.join(', ');
+};
+
 export const accountName = () => {
   let nameTitle = LocalServices.getServices('user').name;
   if (nameTitle) {

@@ -19,6 +19,8 @@ import LeadForm from '@/views/components/forms/LeadForm';
 import { customersListApi } from '@/services/api/private';
 import Translations from '@/layouts/components/Translations';
 import Link from 'next/link';
+import { useDispatch } from 'react-redux';
+import { setCustomer } from '@/redux/slices/customerSlice';
 
 const List = () => {
   const [loading, setLoading] = useState(false);
@@ -75,6 +77,7 @@ const List = () => {
         .then((res) => {
           if (res && res.success) {
             setRows((prevData) => [...prevData, ...res.data.customers.docs]);
+            useDispatch(setCustomer(res.data.customers.docs));
             setTotalRow(res?.data?.customers?.totalDocs);
             setLoading(false);
           } else {
@@ -98,33 +101,26 @@ const List = () => {
 
   const columns = [
     {
-      field: 'id',
+      field: '_id',
       headerName: 'S.No',
       disableColumnMenu: true,
       sortable: false,
       width: 70,
-      renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
+      renderCell: (index) => index.api.getRowIndex(index.row._id) + 1
     },
     {
-      field: 'name',
-      headerName: 'Name',
+      field: 'firstName',
+      headerName: <Translations text="COMMON.FIRST_NAME" />,
       disableColumnMenu: true,
       sortable: false,
       width: 250
     },
     {
-      field: 'email',
-      headerName: <Translations text="COMMON.EMAIL" />,
+      field: 'lastName',
+      headerName: <Translations text="COMMON.LAST_NAME" />,
       disableColumnMenu: true,
       sortable: false,
       width: 300
-    },
-    {
-      field: 'phoneNumber',
-      headerName: <Translations text="COMMON.PHONE" />,
-      disableColumnMenu: true,
-      sortable: false,
-      width: 200
     },
     {
       field: 'action',
@@ -135,7 +131,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/dashboard/customers/${row.id}/overview`}>
+            <Link href={`/dashboard/customers/${row._id}/overview`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>
@@ -178,7 +174,7 @@ const List = () => {
         />
         <CardContent>
           <DataGrid
-            getRowId={(row) => row.id}
+            getRowId={(row) => row._id}
             autoHeight
             rowHeight={62}
             rows={rows}

@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import LoanAppHeader from './LoanAppHeader';
 import { DataGrid } from '@mui/x-data-grid';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import { dateFormat } from '@/utils/hepler';
@@ -29,18 +29,17 @@ import Translations from '@/layouts/components/Translations';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
 
 const LoanApplications = ({ customers }) => {
-  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState([]);
   const [totalRow, setTotalRow] = useState(0);
   const [page, setPage] = useState(0);
   const [lastpage, setLastPage] = useState(0);
-  const theme = useTheme();
+
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
-  const [exportSideBar, setExportSideBar] = useState(null);
+  const [exportSideBar, setExportSideBar] = useState(false);
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
@@ -272,9 +271,9 @@ const LoanApplications = ({ customers }) => {
     }
   ];
 
-  const newApplicantForm = () => {
+  const newApplicantForm = useCallback(() => {
     setSideDrawer((prevState) => !prevState);
-  };
+  });
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
     setActiveRow(null);

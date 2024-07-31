@@ -1,3 +1,5 @@
+import { CustomerGetAddresses } from '@/services/api/private/Customer';
+import { formatAddress } from '@/utils/hepler';
 import AddNewAddress from '@/views/components/forms/AddNewAddress';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
@@ -14,16 +16,52 @@ import {
   Drawer,
   IconButton
 } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 function Adressen(props) {
   const [sideDrawer, setSideDrawer] = useState(false);
+  const [reload, setReload] = useState(false);
+  const [addresses, setAddresses] = useState([]);
+  const [editAddess, setEditAddress] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const handleClose = () => {
     setSideDrawer(false);
+    setEditAddress(null);
+    setReload((prev) => !prev);
   };
   const handleOpen = () => {
     setSideDrawer(true);
+  };
+
+  useEffect(() => {
+    if (props.id) {
+      getAddresses();
+    }
+  }, [reload]);
+
+  const getAddresses = async () => {
+    setLoading(true);
+    try {
+      let res = await CustomerGetAddresses(props.id);
+      if (res && res.success) {
+        setLoading(false);
+        setAddresses(res.data.addresses);
+      } else {
+        setLoading(false);
+
+        toast.error('Failed to fetch addresses');
+      }
+    } catch (error) {
+      setLoading(false);
+
+      toast.error(error);
+    }
+  };
+
+  const EditAddress = (address) => {
+    setEditAddress(address);
+    handleOpen();
   };
 
   return (
@@ -94,62 +132,40 @@ function Adressen(props) {
               Bearbeiten{' '}
             </Button>
           </Box>
-          <Box p={4} borderTop="1px solid #ccc">
-            <Stack direction="row" alignItems="center" gap={4}>
-              <Box>
-                <Typography
-                  as="p"
-                  sx={(theme) => ({
-                    background: theme.palette.primary.main,
-                    color: '#fff',
-                    height: '25px',
-                    width: '25px',
-                    textAlign: 'center',
-                    borderRadius: '4px'
-                  })}>
-                  A
-                </Typography>
+          {addresses &&
+            addresses.length > 0 &&
+            addresses.map((address, index) => (
+              <Box p={4} borderTop="1px solid #ccc">
+                <Stack direction="row" alignItems="center" gap={4}>
+                  <Box>
+                    <Typography
+                      as="p"
+                      sx={(theme) => ({
+                        background: theme.palette.primary.main,
+                        color: '#fff',
+                        height: '25px',
+                        width: '25px',
+                        textAlign: 'center',
+                        borderRadius: '4px'
+                      })}>
+                      {address['type'].charAt(0)}
+                    </Typography>
+                  </Box>
+                  <Box>
+                    <Typography variant="body1">{formatAddress(address)}</Typography>
+                  </Box>
+                  <Box marginLeft="auto">
+                    <Button
+                      variant="outlined"
+                      onClick={() => {
+                        EditAddress(address);
+                      }}>
+                      ändern
+                    </Button>
+                  </Box>
+                </Stack>
               </Box>
-              <Box>
-                <Typography variant="body1">
-                  Allianz Versicherungs-AG • KFZ - private PKW • AS 6132757517
-                </Typography>
-              </Box>
-              <Box marginLeft="auto">
-                <Button variant="outlined" disabled>
-                  ändern
-                </Button>
-              </Box>
-            </Stack>
-          </Box>
-          <Box p={4} borderTop="1px solid #ccc">
-            <Stack direction="row" alignItems="center" gap={4}>
-              <Box>
-                <Typography
-                  as="p"
-                  sx={(theme) => ({
-                    background: theme.palette.primary.main,
-                    color: '#fff',
-                    height: '25px',
-                    width: '25px',
-                    textAlign: 'center',
-                    borderRadius: '4px'
-                  })}>
-                  A
-                </Typography>
-              </Box>
-              <Box>
-                <Typography variant="body1">
-                  HanseMerkur Versicherungsgruppe • Krankenvoll • 186790441A00016
-                </Typography>
-              </Box>
-              <Box marginLeft="auto">
-                <Button variant="outlined" disabled>
-                  ändern
-                </Button>
-              </Box>
-            </Stack>
-          </Box>
+            ))}
         </Box>
 
         {/* Address add/edit component */}
@@ -162,7 +178,8 @@ function Adressen(props) {
           }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={6}>
             <Typography variant="h6" fontWeight={600}>
-              Neue Adresse hinzufügen
+              {editAddess && 'Adresse bearbeiten'}
+              {!editAddess && 'Neue Adresse hinzufügen'}
             </Typography>
             <IconButton size="small" onClick={handleClose}>
               <svg
@@ -176,7 +193,7 @@ function Adressen(props) {
               </svg>
             </IconButton>
           </Stack>
-          <AddNewAddress />
+          <AddNewAddress id={props.id} close={handleClose} editAddress={editAddess} />
         </Drawer>
       </CustomerLayout>
 

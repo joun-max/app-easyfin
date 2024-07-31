@@ -1,3 +1,5 @@
+import { setSingleCustomer } from '@/redux/slices/customerSlice';
+import { CustomerOverview } from '@/services/api/private/Customer';
 import Dcard from '@/views/components/Cards/Dcard';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
@@ -5,9 +7,32 @@ import Documnet from '@/views/pages/customers/Documnet';
 import { Icon } from '@iconify/react';
 import { Stack, Typography, Box, Grid, Chip, Button, LinearProgress } from '@mui/material';
 import Link from 'next/link';
-import React from 'react';
+
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { toast } from 'react-toastify';
 
 function Overview(props) {
+  const dispatch = useDispatch();
+  const overview = useSelector((state) => state.customer.customer);
+
+  const getOverview = async () => {
+    try {
+      let profile = await CustomerOverview(props.id);
+      if (profile && profile.success) {
+        dispatch(setSingleCustomer(profile.data.profile));
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (props.id) {
+      getOverview();
+    }
+  }, [dispatch]);
+
   return (
     <>
       <CustomerLayout id={props.id}>
@@ -113,7 +138,6 @@ function Overview(props) {
                     </Typography>
                   </Link>
                 </Box>
-                
               </Box>
             </Dcard>
             <Dcard icon="ic:baseline-whatsapp">
@@ -140,11 +164,10 @@ function Overview(props) {
                     </Typography>
                   </Link>
                 </Box>
-                
               </Box>
             </Dcard>
             <Dcard icon="icon-park-twotone:phone-one">
-            <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
                 <Box as="li" padding="5px 8px">
                   <Link href="tel:9876543213">
                     <Typography
@@ -167,11 +190,10 @@ function Overview(props) {
                     </Typography>
                   </Link>
                 </Box>
-                
               </Box>
             </Dcard>
             <Dcard icon="ph:file-light">
-            <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
                 <Box as="li" padding="5px 8px">
                   <Link href="tel:9876543213">
                     <Typography
@@ -194,7 +216,6 @@ function Overview(props) {
                     </Typography>
                   </Link>
                 </Box>
-                
               </Box>
             </Dcard>
           </Stack>
@@ -206,7 +227,10 @@ function Overview(props) {
           <Stack direction="row" p={3} sx={{ background: '#f5f5f5' }}>
             <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'center' }}>
               <Icon icon="gg:profile" width={25} style={{ color: '#9ddf81' }} />
-              <Typography variant="h6">Martin petter</Typography>
+              <Typography variant="h6">
+                {overview?.firstName ? overview?.firstName : 'John'}{' '}
+                {overview?.lastName ? overview.lastName : 'doe'}
+              </Typography>
             </Box>
             <Box marginLeft="auto">
               <Typography>5973634364</Typography>
@@ -214,7 +238,10 @@ function Overview(props) {
           </Stack>
           <Grid container padding="18px 25px" spacing={6}>
             <Grid item xs={12} sm={6}>
-              <Typography variant="h5">Herr Martin Petter</Typography>
+              <Typography variant="h5">
+                {overview?.firstName ? overview?.firstName : 'John'}{' '}
+                {overview?.lastName ? overview.lastName : 'doe'}
+              </Typography>
               <Typography my={6}>Hauptwohnsitz:</Typography>
               <Typography mb={2} variant="label1">
                 von-Martels-Straße
