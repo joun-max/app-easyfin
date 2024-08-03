@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Button,
   Card,
@@ -20,6 +20,10 @@ import Documnet from '@/views/pages/customers/Documnet';
 
 import { Icon } from '@iconify/react';
 import AddNewProject from '@/views/components/forms/AddNewProject';
+import { ListProjects } from '@/services/api/private/Customer';
+import { formatAddress, propertyTypeMap } from '@/utils/hepler';
+import moment from 'moment';
+
 function createData(address, type, date) {
   return { address, type, date };
 }
@@ -31,6 +35,27 @@ const rows = [
 
 function Projects(props) {
   const [sideDrawer, setSideDrawer] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [projects, setProjects] = useState([]);
+
+  useEffect(() => {
+    if (props.id) {
+      getProjects();
+    }
+  }, []);
+
+  const getProjects = async () => {
+    setLoading(true);
+    try {
+      let res = await ListProjects(props.id);
+      if (res && res.success) {
+        setProjects(res.data.projects);
+        setLoading(false);
+      } else {
+        setLoading(false);
+      }
+    } catch (error) {}
+  };
 
   const handleClose = () => {
     setSideDrawer(false);
@@ -61,15 +86,15 @@ function Projects(props) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {rows.map((row) => (
+              {projects.map((row) => (
                 <TableRow
                   key={row.DATUM}
                   sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                   <TableCell component="th" scope="row">
-                    {row.address}
+                    {formatAddress(row)}
                   </TableCell>
-                  <TableCell>{row.type}</TableCell>
-                  <TableCell>{row.date}</TableCell>
+                  <TableCell>{propertyTypeMap(row['@type'])}</TableCell>
+                  <TableCell>{moment(row.createdAt).format('DD - MM - YYYY')}</TableCell>
                   <TableCell>
                     <Icon icon="carbon:close-filled" width={25} color="#f00" />
                   </TableCell>
@@ -103,7 +128,7 @@ function Projects(props) {
               </svg>
             </IconButton>
           </Stack>
-          <AddNewProject/>
+          <AddNewProject id={props.id} />
         </Drawer>
       </CustomerLayout>
       {/* <Documnet /> */}

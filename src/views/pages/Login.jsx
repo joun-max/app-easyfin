@@ -59,7 +59,6 @@ const Login = () => {
     formState: { errors }
   } = useForm({
     defaultValues,
-    mode: 'onBlur',
     resolver: yupResolver(schema)
   });
 
@@ -135,7 +134,7 @@ const Login = () => {
   return (
     <Container maxWidth="lg">
       <Grid container overflow={'hidden'} spacing={4}>
-        <Grid item xs={12} sm={12} md={6}>
+        <Grid item xs={12} sm={6}>
           <Stack
             direction="row"
             className={`${styles.user_data_section}`}
@@ -164,8 +163,7 @@ const Login = () => {
                             type="email"
                             value={value}
                             onChange={onChange}
-                            onBlur={onBlur}
-                            error={errors.email}
+                            error={!!errors.email}
                             helperText={errors.email && errors.email.message}
                           />
                         )}
@@ -241,7 +239,6 @@ const Login = () => {
                             type={showPassword ? 'password' : 'text'}
                             value={value}
                             onChange={onChange}
-                            onBlur={onBlur}
                             InputProps={{
                               endAdornment: (
                                 <InputAdornment position="end">
@@ -257,7 +254,7 @@ const Login = () => {
                                 </InputAdornment>
                               )
                             }}
-                            error={errors.password}
+                            error={!!errors.password}
                             helperText={errors.password && errors.password.message}
                           />
                         )}
@@ -329,10 +326,9 @@ const Login = () => {
         <Grid
           item
           xs={12}
-          sm={12}
-          md={6}
+          sm={6}
           position="relative"
-          sx={{ margin: 'auto', display: { xs: 'none' } }}>
+          sx={{ margin: 'auto', display: { xs: 'none', sm: 'block' } }}>
           {/* <Box className='auth_banner'></Box> */}
           <Image
             src={AuthBanner}

@@ -1,12 +1,13 @@
-import { Box, Grid, Typography, FormControl, Button } from '@mui/material';
+import { Box, Grid, Typography, FormControl, Button, CircularProgress } from '@mui/material';
 import { toast } from 'react-toastify';
 import { CsTextField } from '@/@core/components/styledComponents';
 import React, { useState } from 'react';
 import * as Yup from 'yup';
 import { useFormik } from 'formik';
 import Translations from '@/layouts/components/Translations';
+import { AddContacts } from '@/services/api/private/Customer';
 
-function Email() {
+function Email({ id, type, reload }) {
   const [loading, setLoading] = useState(false);
   const initialValue = {
     email: '',
@@ -21,9 +22,27 @@ function Email() {
     initialValues: initialValue,
     validationSchema: validator,
     onSubmit: (values) => {
-      console.log(values);
+      formHandler(values);
     }
   });
+
+  const formHandler = async (values) => {
+    try {
+      setLoading(true);
+      let res = await AddContacts(id, {
+        '@type': 'EMAIL',
+        value: values.email,
+        type: type,
+        stared: false
+      });
+      if (res && res.success) {
+        toast.success('Successfully added');
+        setLoading(false);
+        formik.resetForm();
+        reload((prev) => !prev);
+      }
+    } catch (error) {}
+  };
 
   return (
     <form onSubmit={formik.handleSubmit}>
@@ -54,7 +73,8 @@ function Email() {
         </Grid>
         <Grid item xs={12} textAlign="right">
           <Button variant="contained" type="submit">
-            Speichern
+            Speichern{' '}
+            {loading && <CircularProgress size={15} sx={{ marginLeft: '8px', color: '#fff' }} />}
           </Button>
         </Grid>
       </Grid>

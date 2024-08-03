@@ -1,4 +1,4 @@
-import { CustomerGetAddresses } from '@/services/api/private/Customer';
+import { CustomerGetAddresses, DeleteAddress } from '@/services/api/private/Customer';
 import { formatAddress } from '@/utils/hepler';
 import AddNewAddress from '@/views/components/forms/AddNewAddress';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
@@ -16,7 +16,10 @@ import {
   Drawer,
   IconButton
 } from '@mui/material';
+import e from 'cors';
 import React, { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import AlertDialog from '@/views/components/AlertDialog';
 
 function Adressen(props) {
   const [sideDrawer, setSideDrawer] = useState(false);
@@ -24,7 +27,17 @@ function Adressen(props) {
   const [addresses, setAddresses] = useState([]);
   const [editAddess, setEditAddress] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [deleteAlert, setDeleteAlert] = useState(false);
+  const [addressToDelete, setAddressToDelete] = useState(null);
 
+  const openDeleteAlert = (contact) => {
+    setAddressToDelete(contact);
+    setDeleteAlert(true);
+  };
+  const closeDeleteAlert = (contact) => {
+    setAddressToDelete(null);
+    setDeleteAlert(false);
+  };
   const handleClose = () => {
     setSideDrawer(false);
     setEditAddress(null);
@@ -63,7 +76,22 @@ function Adressen(props) {
     setEditAddress(address);
     handleOpen();
   };
+  const removeAddress = async () => {
+    setLoading(true);
+    try {
+      let res = await DeleteAddress(props.id, addressToDelete._id);
+      if (res && res.success) {
+        setLoading(false);
+        setAddresses((prev) => prev.filter((add) => addressToDelete._id !== add._id));
+      } else {
+        toast.error('Failed to delete address');
+      }
+    } catch (error) {
+      setLoading(false);
 
+      toast.error(error);
+    }
+  };
   return (
     <>
       <CustomerLayout id={props.id}>
@@ -163,6 +191,9 @@ function Adressen(props) {
                       ändern
                     </Button>
                   </Box>
+                  <IconButton onClick={() => openDeleteAlert(address)}>
+                    <Icon icon="tabler:trash" style={{ color: '#f00' }} />
+                  </IconButton>
                 </Stack>
               </Box>
             ))}
@@ -195,6 +226,13 @@ function Adressen(props) {
           </Stack>
           <AddNewAddress id={props.id} close={handleClose} editAddress={editAddess} />
         </Drawer>
+        <AlertDialog
+          save={removeAddress}
+          open={deleteAlert}
+          close={closeDeleteAlert}
+          title="Sind Sie sicher, dass Sie löschen wollen?"
+          content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+        />
       </CustomerLayout>
 
       {/* <Documnet/> */}

@@ -90,16 +90,14 @@ export const DeleteAddress = (id, addressId) => {
     }
   };
   return axios
-    .delete(`${configs.api}/customers/${id}/address/delete/${addressId}`, options)
+    .delete(`${configs.api}/customers/${id}/address/delete/${addressId}`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
     });
 };
 
-
-// Customer contacts apis 
-
+// Customer contacts apis
 
 export const CustomerGetContacts = (id) => {
   const options = {
@@ -131,6 +129,20 @@ export const AddContacts = (id, data) => {
     });
 };
 
+export const EditContacts = (id, contactId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/customers/${id}/contact/edit/${contactId}`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const DeleteContact = (id, contactId) => {
   const options = {
@@ -140,7 +152,36 @@ export const DeleteContact = (id, contactId) => {
     }
   };
   return axios
-    .delete(`${configs.api}/customers/${id}/contact/delete/${contactId}`, options)
+    .delete(`${configs.api}/customers/${id}/contact/delete/${contactId}`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
+export const AddProject = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/customers/${id}/project/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const ListProjects = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/customers/${id}/projects`,  options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

@@ -13,23 +13,41 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   FormControl,
-  ButtonGroup
+  ButtonGroup,
+  IconButton
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { CsTextField } from '@/@core/components/styledComponents';
-import { CustomerGetContacts } from '@/services/api/private/Customer';
+import { CustomerGetContacts, DeleteContact, EditContacts } from '@/services/api/private/Customer';
 import Email from './Email';
+import Mobile from './Mobile';
+import Telephone from './Telephone';
+import Fax from './Fax';
+import Website from './Website';
+import Link from 'next/link';
+import AlertDialog from '@/views/components/AlertDialog';
 
 function Kontaktdaten(props) {
   const [showAdd, setShowAdd] = useState(false);
-  const [alignment, setAlignment] = React.useState('Private');
+  const [alignment, setAlignment] = React.useState('PRIVATE');
   const [pGroup, setPGroup] = useState('email');
-  const [gGroup, setGGroup] = useState('email');
   const [contacts, setContacts] = useState([]);
-
+  const [reload, setReload] = useState(false);
+  const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const customer = useSelector((state) => state.customer.customer);
+  const [deleteAlert, setDeleteAlert] = useState(false);
+  const [contactToDelete, setContactToDelete] = useState(null);
+
+  const openDeleteAlert = (contact) => {
+    setContactToDelete(contact);
+    setDeleteAlert(true);
+  };
+  const closeDeleteAlert = (contact) => {
+    setContactToDelete(null);
+    setDeleteAlert(false);
+  };
 
   const getContacts = async () => {
     try {
@@ -48,7 +66,7 @@ function Kontaktdaten(props) {
     if (props.id) {
       getContacts();
     }
-  }, [dispatch]);
+  }, [dispatch, reload]);
 
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
@@ -59,7 +77,7 @@ function Kontaktdaten(props) {
       case 'EMAIL':
         return <Icon icon="carbon:email" width={25} />;
       case 'MOBILE':
-        return <Icon icon="cbi:apple-iphone" width={25} />;
+        return <Icon icon="ant-design:mobile-outlined" width={25} />;
       case 'TELEPHONE':
         return <Icon icon="tabler:phone" width={25} />;
       case 'FAX':
@@ -68,6 +86,112 @@ function Kontaktdaten(props) {
         return <Icon icon="fluent-mdl2:website" width={25} />;
       default:
         break;
+    }
+  };
+  const actionSwitch = (type, value) => {
+    switch (type) {
+      case 'EMAIL':
+        return (
+          <Link href={`mailto:${value}`}>
+            <Button variant="outlined" sx={{ minWidth: '120px' }}>
+              E-mail
+            </Button>
+          </Link>
+        );
+      case 'MOBILE':
+        return (
+          <Link href={`tel:${value}`}>
+            <Button variant="outlined" sx={{ minWidth: '120px' }}>
+              Anrufenl
+            </Button>
+          </Link>
+        );
+      case 'TELEPHONE':
+        return (
+          <Link href={`tel:${value}`}>
+            <Button variant="outlined" sx={{ minWidth: '120px' }}>
+              Anrufenl
+            </Button>
+          </Link>
+        );
+      case 'FAX':
+        return (
+          <Link href={`tel:${value}`}>
+            <Button variant="outlined" sx={{ minWidth: '120px' }}>
+              Anrufenl
+            </Button>
+          </Link>
+        );
+      case 'WEBSITE':
+        return (
+          <Link href={value}>
+            <Button variant="outlined" sx={{ minWidth: '120px' }}>
+              Öffnen{' '}
+            </Button>
+          </Link>
+        );
+      default:
+        break;
+    }
+  };
+
+  const handleToggleChange = (type) => {
+    setPGroup(type);
+  };
+
+  const componentSwitch = (type) => {
+    switch (type) {
+      case 'email':
+        return <Email id={props.id} type={alignment} reload={setReload} />;
+      case 'mobil':
+        return <Mobile id={props.id} type={alignment} reload={setReload} />;
+      case 'telefon':
+        return <Telephone id={props.id} type={alignment} reload={setReload} />;
+      case 'fax':
+        return <Fax id={props.id} type={alignment} reload={setReload} />;
+      case 'website':
+        return <Website id={props.id} type={alignment} reload={setReload} />;
+
+      default:
+        return <Email id={props.id} type={alignment} reload={setReload} />;
+    }
+  };
+
+  const removeContact = async () => {
+    setLoading(true);
+    console.log(contactToDelete);
+    try {
+      let res = await DeleteContact(props.id, contactToDelete._id);
+      if (res && res.success) {
+        setLoading(false);
+        setAddresses((prev) => prev.filter((add) => contactToDelete._id !== add._id));
+      } else {
+        toast.error('Failed to delete contact');
+      }
+    } catch (error) {
+      setLoading(false);
+
+      toast.error(error);
+    }
+  };
+
+  const handleStar = async (contact, value) => {
+    let sentData = {
+      ...contact,
+      stared: value
+    };
+    setContacts((prev) =>
+      prev.filter((item) => {
+        if (item._id === contact._id) {
+          item.stared = value;
+        }
+        return item;
+      })
+    );
+    try {
+      let res = await EditContacts(props.id, contact._id, sentData);
+    } catch (error) {
+      console.log(error);
     }
   };
 
@@ -97,51 +221,49 @@ function Kontaktdaten(props) {
                 exclusive
                 onChange={handleChange}
                 aria-label="Platform">
-                <ToggleButton fullWidth value="Private" sx={{ textTransform: 'initial' }}>
+                <ToggleButton fullWidth value="PRIVATE" sx={{ textTransform: 'initial' }}>
                   Privatkunde
                 </ToggleButton>
-                <ToggleButton fullWidth value="guest" sx={{ textTransform: 'initial' }}>
+                <ToggleButton fullWidth value="BUSINESS" sx={{ textTransform: 'initial' }}>
                   Geschäftskunde
                 </ToggleButton>
               </ToggleButtonGroup>
             </Grid>
 
-            {alignment === 'Private' ? (
-              <>
-                <Grid item xs={12}>
-                  <ButtonGroup aria-label="Basic button group" fullWidth>
-                    <Button variant={pGroup === 'email' ? 'contained' : 'outlined'}>E-Mail</Button>
-                    <Button variant={pGroup === 'mobil' ? 'contained' : 'outlined'}>Mobil</Button>
-                    <Button variant={pGroup === 'telefon' ? 'contained' : 'outlined'}>
-                      Telefon
-                    </Button>
-                    <Button variant={pGroup === 'fax' ? 'contained' : 'outlined'}>Fax</Button>
-                    <Button variant={pGroup === 'website' ? 'contained' : 'outlined'}>
-                      Website
-                    </Button>
-                  </ButtonGroup>
-                </Grid>
-                <Grid item xs={12}>
-                  <Email />
-                </Grid>
-              </>
-            ) : (
-              <>
-                <Grid item xs={12}>
-                  <ButtonGroup aria-label="Basic button group" fullWidth>
-                    <Button variant={pGroup === 'email' ? 'contained' : 'outlined'}>E-Mail</Button>
-                    <Button variant={pGroup === 'mobil' ? 'contained' : 'outlined'}>Mobil</Button>
-                    <Button variant={pGroup === 'telefon' ? 'contained' : 'outlined'}>
-                      Telefon
-                    </Button>
-                    <Button variant={pGroup === 'fax' ? 'contained' : 'outlined'}>Fax</Button>
-                    <Button variant={pGroup === 'website' ? 'contained' : 'outlined'}>
-                      Website
-                    </Button>
-                  </ButtonGroup>
-                </Grid>
-              </>
-            )}
+            <>
+              <Grid item xs={12}>
+                <ButtonGroup aria-label="Basic button group" fullWidth>
+                  <Button
+                    onClick={() => handleToggleChange('email')}
+                    variant={pGroup === 'email' ? 'contained' : 'outlined'}>
+                    E-Mail
+                  </Button>
+                  <Button
+                    onClick={() => handleToggleChange('mobil')}
+                    variant={pGroup === 'mobil' ? 'contained' : 'outlined'}>
+                    Mobil
+                  </Button>
+                  <Button
+                    onClick={() => handleToggleChange('telefon')}
+                    variant={pGroup === 'telefon' ? 'contained' : 'outlined'}>
+                    Telefon
+                  </Button>
+                  <Button
+                    onClick={() => handleToggleChange('fax')}
+                    variant={pGroup === 'fax' ? 'contained' : 'outlined'}>
+                    Fax
+                  </Button>
+                  <Button
+                    onClick={() => handleToggleChange('website')}
+                    variant={pGroup === 'website' ? 'contained' : 'outlined'}>
+                    Website
+                  </Button>
+                </ButtonGroup>
+              </Grid>
+              <Grid item xs={12}>
+                {componentSwitch(pGroup)}
+              </Grid>
+            </>
           </Grid>
         </Box>
       )}
@@ -150,9 +272,8 @@ function Kontaktdaten(props) {
         <>
           {contacts.map((contact, index) => {
             return (
-              <Box sx={{ borderTop: '1px solid #ccc' }} mt={6}>
-                {console.log('CONTACT', contact)}
-                <Grid container spacing={4} alignItems="center" p={4}>
+              <Box sx={{ borderTop: '1px solid #ccc' }} mt={3}>
+                <Grid container spacing={4} alignItems="center" p={2}>
                   <Grid item xs={12} sm={6}>
                     <Stack direction="row" alignItems="center" gap={3}>
                       {iconSwitch(contact['@type'])}
@@ -161,9 +282,17 @@ function Kontaktdaten(props) {
                   </Grid>
                   <Grid item xs={12} sm={1}>
                     {contact?.stared ? (
-                      <Icon icon="tabler:star-filled" width={25} />
+                      <Icon
+                        icon="tabler:star-filled"
+                        width={25}
+                        onClick={() => handleStar(contact, false)}
+                      />
                     ) : (
-                      <Icon icon="tabler:star" width={25} />
+                      <Icon
+                        icon="tabler:star"
+                        width={25}
+                        onClick={() => handleStar(contact, true)}
+                      />
                     )}
                   </Grid>
                   <Grid item xs={12} sm={2}>
@@ -175,7 +304,12 @@ function Kontaktdaten(props) {
                   </Grid>
                   <Grid item xs={12} sm={3}>
                     <Stack direction="row" justifyContent="end">
-                      <Dcard text="Anrufen"></Dcard>
+                      <Box>{actionSwitch(contact['@type'], contact.value)}</Box>
+                      <Box>
+                        <IconButton onClick={() => openDeleteAlert(contact)}>
+                          <Icon icon="tabler:trash" style={{ color: '#f00' }} />
+                        </IconButton>
+                      </Box>
                     </Stack>
                   </Grid>
                 </Grid>
@@ -184,6 +318,13 @@ function Kontaktdaten(props) {
           })}
         </>
       )}
+      <AlertDialog
+        save={removeContact}
+        open={deleteAlert}
+        close={closeDeleteAlert}
+        title="Sind Sie sicher, dass Sie löschen wollen?"
+        content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+      />
     </CustomerLayout>
   );
 }

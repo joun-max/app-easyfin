@@ -10,6 +10,8 @@ export const makeObjectWithoutPrototype = () => Object.create(null);
 
 import LocalServices from '@/services/LocalServices';
 import { forIn } from 'lodash';
+import { FinancePurposeEnum, ImmobilientypEnum } from './LoanAppEnums ';
+import Translations from '@/layouts/components/Translations';
 
 export const getChangedValues = (obj1, obj2) => {
   const changedValues = {};
@@ -39,6 +41,77 @@ export const formatAddress = (address) => {
 
   // Join the parts with a comma and space
   return filteredParts.join(', ');
+};
+
+export const formatPhoneNumber = (phoneNumber) => {
+  if (!phoneNumber || typeof phoneNumber !== 'string') return '';
+
+  // Remove any non-digit characters from the phone number
+  const cleaned = phoneNumber.replace(/\D/g, '');
+
+  // Ensure the cleaned phone number has the correct length
+  if (cleaned.length !== 10) return phoneNumber;
+
+  // Format the phone number
+  const part1 = cleaned.slice(0, 4);
+  const part2 = cleaned.slice(4, 7);
+  const part3 = cleaned.slice(7);
+
+  return `${part1}-${part2} ${part3}`;
+};
+
+export const groupByType = (array, key) => {
+  return array.reduce((result, currentValue) => {
+    // Extract the type from the current object
+    const type = currentValue[key];
+    // Initialize the array if it doesn't exist
+    if (!result[type]) {
+      result[type] = [];
+    }
+    // Push the current object to the corresponding array
+    result[type].push(currentValue);
+    return result;
+  }, {}); // Initial value is an empty object
+};
+
+export const finPurposeTypeMap = (key) => {
+  switch (key) {
+    case FinancePurposeEnum.ANSCHLUSSFINANZIERUNG:
+      return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />;
+    case FinancePurposeEnum.KAPITALBESCHAFFUNG:
+      return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />;
+    case FinancePurposeEnum.KAUF:
+      return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />;
+    case FinancePurposeEnum.KAUF_NEUBAU_VOM_BAUTRAEGER:
+      return (
+        <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+      );
+    case FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU:
+      return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />;
+    case FinancePurposeEnum.NEUBAU:
+      return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />;
+  }
+};
+
+export const propertyTypeMap = (type) => {
+  switch (type) {
+    case ImmobilientypEnum.BAUGRUNDSTUECK:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />;
+    case ImmobilientypEnum.DOPPELHAUSHAELFTE:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />;
+    case ImmobilientypEnum.EIGENTUMSWOHNUNG:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />;
+    case ImmobilientypEnum.EINFAMILIENHAUS:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />;
+    case ImmobilientypEnum.IMMOBILIE_OHNE_TYP:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />;
+    case ImmobilientypEnum.MEHRFAMILIENHAUS:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />;
+    case ImmobilientypEnum.REIHENHAUS:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />;
+    case ImmobilientypEnum.ZWEIFAMILIENHAUS:
+      return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />;
+  }
 };
 
 export const accountName = () => {

@@ -1,5 +1,6 @@
-import { setSingleCustomer } from '@/redux/slices/customerSlice';
+import { setSingleCustomer, setLoading } from '@/redux/slices/customerSlice';
 import { CustomerOverview } from '@/services/api/private/Customer';
+import { formatPhoneNumber, groupByType } from '@/utils/hepler';
 import Dcard from '@/views/components/Cards/Dcard';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
@@ -8,22 +9,34 @@ import { Icon } from '@iconify/react';
 import { Stack, Typography, Box, Grid, Chip, Button, LinearProgress } from '@mui/material';
 import Link from 'next/link';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 
 function Overview(props) {
   const dispatch = useDispatch();
   const overview = useSelector((state) => state.customer.customer);
+  const loading = useSelector((state) => state.customer.loading);
+  const [contactsGroup, setContactsGroup] = useState([]);
 
   const getOverview = async () => {
+    dispatch(setLoading(true));
     try {
       let profile = await CustomerOverview(props.id);
       if (profile && profile.success) {
         dispatch(setSingleCustomer(profile.data.profile));
+        if (profile.data.profile.contacts) {
+          let contactGroup = groupByType(profile.data.profile.contacts, '@type');
+          if (contactGroup) {
+            setContactsGroup(contactGroup);
+          }
+        }
+
+        dispatch(setLoading(false));
       }
     } catch (error) {
       toast.error(error);
+      dispatch(setLoading(false));
     }
   };
 
@@ -39,184 +52,216 @@ function Overview(props) {
         <Box>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
             <Dcard icon="tabler:phone">
-              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                <Box as="li" padding="5px 8px">
-                  <Typography as="p">Telefon</Typography>
-                </Box>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 9876-546 789 <Icon icon="material-symbols-light:star" width={25} />
-                    </Typography>
-                  </Link>
-                </Box>
-                <Box as="li" padding="5px 8px">
-                  <Typography as="p">Mobil</Typography>
-                </Box>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 9876-546 789 <Icon icon="material-symbols-light:star" width={25} />
-                    </Typography>
-                  </Link>
-                </Box>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 9876-546 789
-                    </Typography>
-                  </Link>
-                </Box>
-              </Box>
+              {overview?.contacts &&
+                overview?.contacts.length > 0 &&
+                (overview?.contacts.find((contact) => contact['@type'] === 'TELEPHONE') ||
+                  overview?.contacts.find((contact) => contact['@type'] === 'MOBILE')) && (
+                  <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                    {overview?.contacts &&
+                      overview?.contacts.length > 0 &&
+                      overview?.contacts &&
+                      overview?.contacts.find((contact) => contact['@type'] === 'TELEPHONE') && (
+                        <Box as="li" padding="5px 8px">
+                          <Typography as="p">Telefon</Typography>
+                        </Box>
+                      )}
+
+                    {overview?.contacts && overview?.contacts.length > 0 && (
+                      <>
+                        {overview?.contacts &&
+                          overview?.contacts.map((contact, index) => {
+                            if (contact['@type'] === 'TELEPHONE') {
+                              return (
+                                <Box as="li" padding="5px 8px">
+                                  <Link href={`tel:${contact.value}`}>
+                                    <Typography
+                                      as="span"
+                                      variant="label1"
+                                      sx={{ display: 'flex', alignItems: 'center' }}>
+                                      +49
+                                      {formatPhoneNumber(contact.value)}
+                                      <Icon icon="material-symbols-light:star" width={25} />
+                                    </Typography>
+                                  </Link>
+                                </Box>
+                              );
+                            }
+                          })}
+                      </>
+                    )}
+
+                    {overview?.contacts &&
+                      overview?.contacts.length > 0 &&
+                      overview?.contacts &&
+                      overview?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
+                        <Box as="li" padding="5px 8px">
+                          <Typography as="p">Mobil</Typography>
+                        </Box>
+                      )}
+
+                    {overview?.contacts && overview?.contacts.length > 0 && (
+                      <>
+                        {overview.contacts.map((contact, index) => {
+                          if (contact['@type'] === 'MOBILE') {
+                            return (
+                              <Box as="li" padding="5px 8px">
+                                <Link href={`tel:${contact.value}`}>
+                                  <Typography
+                                    as="span"
+                                    variant="label1"
+                                    sx={{ display: 'flex', alignItems: 'center' }}>
+                                    +49
+                                    {formatPhoneNumber(contact.value)}
+                                    <Icon icon="material-symbols-light:star" width={25} />
+                                  </Typography>
+                                </Link>
+                              </Box>
+                            );
+                          }
+                        })}
+                      </>
+                    )}
+                  </Box>
+                )}
             </Dcard>
             <Dcard icon="mdi-light:email">
-              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      martin.petter@baufi-service.com{' '}
-                      <Icon icon="material-symbols-light:star" width={25} />
-                    </Typography>
-                  </Link>
-                </Box>
-
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      martin.petter@kredithaus24.com
-                    </Typography>
-                  </Link>
-                </Box>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      E-Mail zu diesem Kunden
-                    </Typography>
-                  </Link>
-                </Box>
-              </Box>
+              {overview?.contacts &&
+                overview?.contacts.length > 0 &&
+                overview?.contacts.find((contact) => contact['@type'] === 'EMAIL') && (
+                  <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                    {overview?.contacts && overview?.contacts.length > 0 && (
+                      <>
+                        {overview.contacts.map((contact, index) => {
+                          if (contact['@type'] === 'EMAIL') {
+                            return (
+                              <Box as="li" padding="5px 8px">
+                                <Link href={`mailto:${contact.value}`}>
+                                  <Typography
+                                    as="span"
+                                    variant="label1"
+                                    sx={{ display: 'flex', alignItems: 'center' }}>
+                                    {contact.value}
+                                    <Icon icon="material-symbols-light:star" width={25} />
+                                  </Typography>
+                                </Link>
+                              </Box>
+                            );
+                          }
+                        })}
+                      </>
+                    )}
+                  </Box>
+                )}
             </Dcard>
             <Dcard icon="fa6-solid:comment-sms">
-              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 176 - 609 003 27
-                      <Icon icon="material-symbols-light:star" width={25} />
-                    </Typography>
-                  </Link>
-                </Box>
-
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 160 - 481 59 21
-                    </Typography>
-                  </Link>
-                </Box>
-              </Box>
+              {overview?.contacts &&
+                overview?.contacts.length > 0 &&
+                overview?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
+                  <>
+                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                      {overview?.contacts &&
+                        overview?.contacts.map((contact, index) => {
+                          if (contact['@type'] === 'Mobile') {
+                            return (
+                              <Box as="li" padding="5px 8px">
+                                <Link href={`tel:${contact.value}`}>
+                                  <Typography
+                                    as="span"
+                                    variant="label1"
+                                    sx={{ display: 'flex', alignItems: 'center' }}>
+                                    +49
+                                    {formatPhoneNumber(contact.value)}
+                                    <Icon icon="material-symbols-light:star" width={25} />
+                                  </Typography>
+                                </Link>
+                              </Box>
+                            );
+                          }
+                        })}
+                    </Box>
+                  </>
+                )}
             </Dcard>
             <Dcard icon="ic:baseline-whatsapp">
-              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 176 - 609 003 27
-                      <Icon icon="material-symbols-light:star" width={25} />
-                    </Typography>
-                  </Link>
-                </Box>
-
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 160 - 481 59 21
-                    </Typography>
-                  </Link>
-                </Box>
-              </Box>
+              {overview?.contacts &&
+                overview?.contacts.length > 0 &&
+                overview?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
+                  <>
+                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                      {overview?.contacts &&
+                        overview?.contacts.map((contact, index) => {
+                          if (contact['@type'] === 'Mobile') {
+                            return (
+                              <Box as="li" padding="5px 8px">
+                                <Link href={`tel:${contact.value}`}>
+                                  <Typography
+                                    as="span"
+                                    variant="label1"
+                                    sx={{ display: 'flex', alignItems: 'center' }}>
+                                    +49
+                                    {formatPhoneNumber(contact.value)}
+                                    <Icon icon="material-symbols-light:star" width={25} />
+                                  </Typography>
+                                </Link>
+                              </Box>
+                            );
+                          }
+                        })}
+                    </Box>
+                  </>
+                )}
             </Dcard>
             <Dcard icon="icon-park-twotone:phone-one">
-              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 176 - 609 003 27
-                      <Icon icon="material-symbols-light:star" width={25} />
-                    </Typography>
-                  </Link>
-                </Box>
-
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 160 - 481 59 21
-                    </Typography>
-                  </Link>
-                </Box>
-              </Box>
+              {overview?.contacts &&
+                overview?.contacts.length > 0 &&
+                overview?.contacts.find((contact) => contact['@type'] === 'FAX') && (
+                  <>
+                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                      {overview?.contacts &&
+                        overview?.contacts.map((contact, index) => {
+                          if (contact['@type'] === 'FAX') {
+                            return (
+                              <Box as="li" padding="5px 8px">
+                                <Typography
+                                  as="span"
+                                  variant="label1"
+                                  sx={{ display: 'flex', alignItems: 'center' }}>
+                                  {formatPhoneNumber(contact.value)}
+                                  <Icon icon="material-symbols-light:star" width={25} />
+                                </Typography>
+                              </Box>
+                            );
+                          }
+                        })}
+                    </Box>
+                  </>
+                )}
             </Dcard>
             <Dcard icon="ph:file-light">
-              <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 176 - 609 003 27
-                      <Icon icon="material-symbols-light:star" width={25} />
-                    </Typography>
-                  </Link>
-                </Box>
-
-                <Box as="li" padding="5px 8px">
-                  <Link href="tel:9876543213">
-                    <Typography
-                      as="span"
-                      variant="label1"
-                      sx={{ display: 'flex', alignItems: 'center' }}>
-                      +49 - 160 - 481 59 21
-                    </Typography>
-                  </Link>
-                </Box>
-              </Box>
+              {overview?.contacts &&
+                overview?.contacts.length > 0 &&
+                overview?.contacts.find((contact) => contact['@type'] === 'WEBSITE') && (
+                  <>
+                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                      {overview?.contacts &&
+                        overview?.contacts.map((contact, index) => {
+                          if (contact['@type'] === 'WEBSITE') {
+                            return (
+                              <Box as="li" padding="5px 8px">
+                                <Typography
+                                  as="span"
+                                  variant="label1"
+                                  sx={{ display: 'flex', alignItems: 'center' }}>
+                                  {contact.value}
+                                  <Icon icon="material-symbols-light:star" width={25} />
+                                </Typography>
+                              </Box>
+                            );
+                          }
+                        })}
+                    </Box>
+                  </>
+                )}
             </Dcard>
           </Stack>
         </Box>

@@ -299,7 +299,7 @@ export const CreateLoanApplicationApi = (id, data) => {
  * Loan aplication list
  *
  */
-export const loanApplicationApi = (page) => {
+export const loanApplicationApi = (page, q, filters) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -307,7 +307,11 @@ export const loanApplicationApi = (page) => {
     }
   };
   return axios
-    .get(`${configs.api}/loan-applications/list?page=${page}`, options)
+    .post(
+      `${configs.api}/loan-applications/list?page=${page}${q ? '&q=' + q : ''}`,
+      filters,
+      options
+    )
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -437,7 +441,7 @@ export const exportToEuropaceApi = (id, data) => {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
+    }
   };
   return axios
     .post(`${configs.api}/loan-applications/${id}/export-europace`, data, options)
@@ -445,11 +449,10 @@ export const exportToEuropaceApi = (id, data) => {
     .catch((err) => err.response);
 };
 
-
 /*
  *
  *
- * Recommendation invite 
+ * Recommendation invite
  *
  *
  */
@@ -459,7 +462,7 @@ export const recommendationApi = (data) => {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
+    }
   };
   return axios
     .post(`${configs.api}/partners/recommend`, data, options)

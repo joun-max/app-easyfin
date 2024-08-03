@@ -16,17 +16,20 @@ import {
   Typography,
   useTheme
 } from '@mui/material';
-import LoanAppHeader from './LoanAppHeader';
+import LoanListHeader from './LoanListHeader';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
-import { dateFormat } from '@/utils/hepler';
+import { dateFormat, finPurposeTypeMap } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
 import { exportToEuropaceApi, loanApplicationApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
+import { useRouter } from 'next/router';
+import { filter } from 'lodash';
+import LocalServices from '@/services/LocalServices';
 
 const LoanApplications = ({ customers }) => {
   const [loading, setLoading] = useState(true);
@@ -34,12 +37,14 @@ const LoanApplications = ({ customers }) => {
   const [totalRow, setTotalRow] = useState(0);
   const [page, setPage] = useState(0);
   const [lastpage, setLastPage] = useState(0);
-
+  const route = useRouter();
+  const { q } = route.query;
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
+  const [filters, setFilters] = useState({});
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
@@ -49,14 +54,22 @@ const LoanApplications = ({ customers }) => {
   };
 
   useEffect(() => {
+    if (window.localStorage.getItem('LoanListFilters')) {
+      let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
+      setFilters(filter);
+    }
     getApplications(0);
   }, [reload]);
+
+  useEffect(() => {
+    getApplications(page);
+  }, [filters, route]);
 
   const getApplications = async (p) => {
     //mock.restore()
     setLoading(true);
     try {
-      loanApplicationApi(p + 1)
+      loanApplicationApi(p + 1, q, filters)
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
@@ -84,7 +97,7 @@ const LoanApplications = ({ customers }) => {
     //mock.restore()
     setLoading(true);
     try {
-      loanApplicationApi(p + 1)
+      loanApplicationApi(p + 1, q, filter)
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
@@ -115,83 +128,84 @@ const LoanApplications = ({ customers }) => {
       width: 80,
       disableColumnMenu: true,
       sortable: false,
-      renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
+      renderCell: (index) => (
+        <Typography as="p" variant="label2">
+          {index.api.getRowIndex(index.row.id) + 1}
+        </Typography>
+      )
     },
     {
       field: 'firstName',
-      headerName: <Translations text="COMMON.FIRST_NAME" />,
+      headerName: <Translations text="APPLICANT" />,
       width: 150,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
         if (!row?.firstName) return '-';
-        return row?.firstName;
-      }
-    },
-    {
-      field: 'lastName',
-      headerName: <Translations text="COMMON.LAST_NAME" />,
-      width: 150,
-      disableColumnMenu: true,
-      sortable: false,
-      renderCell: ({ row }) => {
-        if (!row?.lastName) return '-';
-        return row?.lastName;
+        return (
+          <Typography as="p" variant="label2">
+            {row?.firstName + ' ' + row?.lastName}
+          </Typography>
+        );
       }
     },
     {
       field: 'email',
       headerName: <Translations text="COMMON.EMAIL" />,
-      width: 300,
+      width: 250,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
         if (!row?.email) return '-';
-        return row?.email;
+        return (
+          <Typography as="p" variant="label2">
+            {row?.email}{' '}
+          </Typography>
+        );
       }
     },
     {
       field: 'phone',
-      width: 200,
+      width: 150,
       headerName: <Translations text="COMMON.PHONE" />,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
         if (!row?.phone) return '-';
-        return row?.phone;
+        return (
+          <Typography as="p" variant="label2">
+            {row?.phone}{' '}
+          </Typography>
+        );
       }
     },
     {
       field: 'purpose',
       headerName: <Translations text="COMMON.PURPOSE" />,
-      width: 280,
+      width: 180,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
         if (!row?.purpose) return '-';
-        return row?.purpose;
+        return (
+          <Typography as="p" variant="label2">
+            {finPurposeTypeMap(row?.purpose)}{' '}
+          </Typography>
+        );
       }
     },
     {
-      field: 'address.street',
-      headerName: <Translations text="COMMON.ADDRESS.STREET" />,
-      width: 100,
+      field: 'agent',
+      headerName: <Translations text="APPLICANT_FORM.ADVISOR" />,
+      width: 180,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-        if (!row?.address?.street) return '-';
-        return row?.address?.street;
-      }
-    },
-    {
-      field: 'address.houseNo',
-      headerName: <Translations text="COMMON.ADDRESS.HOUSE_NO" />,
-      width: 140,
-      disableColumnMenu: true,
-      sortable: false,
-      renderCell: ({ row }) => {
-        if (!row?.address?.houseNo) return '-';
-        return row?.address?.houseNo;
+        return (
+          <Typography as="p" variant="label2">
+            {LocalServices.getServices('user').name}
+          </Typography>
+        );
       }
     },
     {
@@ -202,18 +216,26 @@ const LoanApplications = ({ customers }) => {
       sortable: false,
       renderCell: ({ row }) => {
         if (!row?.address?.plz) return '-';
-        return row?.address?.plz;
+        return (
+          <Typography as="p" variant="label2">
+            {row?.address?.plz}{' '}
+          </Typography>
+        );
       }
     },
     {
       field: 'address.ort',
       headerName: <Translations text="COMMON.ADDRESS.CITY" />,
-      width: 100,
+      width: 300,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
         if (!row?.address?.ort) return '-';
-        return row?.address?.ort;
+        return (
+          <Typography as="p" variant="label2">
+            {row?.address?.ort}{' '}
+          </Typography>
+        );
       }
     },
     {
@@ -224,13 +246,16 @@ const LoanApplications = ({ customers }) => {
       sortable: false,
       renderCell: ({ row }) => {
         if (!row?.createdAt) return '-';
-        return dateFormat(row?.createdAt);
+        return (
+          <Typography as="p" variant="label2">
+            {dateFormat(row?.createdAt)}{' '}
+          </Typography>
+        );
       }
     },
     {
       field: 'action',
       headerName: <Translations text="COMMON.ACTION" />,
-      width: 200,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
@@ -239,7 +264,7 @@ const LoanApplications = ({ customers }) => {
             <Stack direction="row" alignItems="center">
               <Link href={`/dashboard/partner/loan-application/${row.id}`}>
                 <IconButton>
-                  <Icon icon="tabler:eye" />
+                  <Icon icon="tabler:edit" />
                 </IconButton>
               </Link>
               <Box>
@@ -254,13 +279,26 @@ const LoanApplications = ({ customers }) => {
                   MenuListProps={{
                     'aria-labelledby': 'basic-button'
                   }}>
+                  <Link
+                    href={`/dashboard/partner/loan-application/${row.id}`}
+                    style={{ display: 'block' }}>
+                    <MenuItem
+                      onClick={(e) => {
+                        setActiveRow(row);
+                        setExportSideBar(true);
+                        handleActionClose(row.id, e);
+                      }}>
+                      <Icon icon="carbon:view" style={{ marginRight: '8px' }} /> Ansehen
+                    </MenuItem>
+                  </Link>
                   <MenuItem
                     onClick={(e) => {
                       setActiveRow(row);
                       setExportSideBar(true);
                       handleActionClose(row.id, e);
                     }}>
-                    Export to europace
+                    <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
+                    europace
                   </MenuItem>
                 </Menu>
               </Box>
@@ -291,35 +329,47 @@ const LoanApplications = ({ customers }) => {
 
   return (
     <>
+      <Stack direction="row" justifyContent="space-between" mb={5}>
+        <Box>
+          <Typography as="h3" variant="h5">
+            <Translations text="MENU.LOAN_APPLICATION" />
+          </Typography>
+        </Box>
+        <Box>
+          <Button variant="contained" onClick={newApplicantForm} sx={{ textTransform: 'initial' }}>
+            <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
+            <Translations text="COMMON.ADD_NEW" />
+          </Button>
+        </Box>
+      </Stack>
+      <LoanListHeader setFilters={setFilters} filters={filters} />
       <Card>
-        <CardHeader
-          title={<Translations text="MENU.LOAN_APPLICATION" />}
-          action={
-            <Button
-              variant="contained"
-              onClick={newApplicantForm}
-              sx={{ textTransform: 'initial' }}>
-              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
-              <Translations text="COMMON.ADD_NEW" />
-            </Button>
-          }
-        />
-        <CardContent>
-          {/* <LoanAppHeader /> */}
-
+        <CardContent sx={{ padding: 0, height: '650px' }}>
           <DataGrid
+            // componentsProps={{
+            //   pagination: {
+            //     labelRowsPerPage: 'joun'
+            //   }
+            // }}
             loading={loading}
             getRowId={(row) => row.id}
-            autoHeight
-            rowHeight={48}
+            // autoHeight
+            rowHeight={42}
             rows={rows}
             columns={columns}
             rowCount={totalRow}
             pagination
             onPageChange={handlePageChange}
-            pageSize={10}
+            pageSize={25}
             disableSelectionOnClick
-            rowsPerPageOptions={[10, 20, 30, 40, 80]}
+            rowsPerPageOptions={[25]}
+            localeText={{
+              MuiTablePagination: {
+                labelDisplayedRows: ({ from, to, count }) =>
+                  `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
+              }
+            }}
+            initialState={{ pinnedColumns: { right: ['action'] } }}
             sx={{
               '& .MuiDataGrid-virtualScroller::-webkit-scrollbar': {
                 height: '0.4em',

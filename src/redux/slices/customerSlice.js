@@ -3,10 +3,14 @@ import { createSlice } from '@reduxjs/toolkit';
 const customerSlice = createSlice({
   name: 'customer',
   initialState: {
+    loading: false,
     value: null,
     customer: {}
   },
   reducers: {
+    setLoading: (state, action) => {
+      state.loading = action.payload;
+    },
     setCustomer: (state, action) => {
       state.value = action.payload;
     },
@@ -16,5 +20,5 @@ const customerSlice = createSlice({
   }
 });
 
-export const { setCustomer, setSingleCustomer } = customerSlice.actions;
+export const { setCustomer, setSingleCustomer, setLoading } = customerSlice.actions;
 export default customerSlice.reducer;
