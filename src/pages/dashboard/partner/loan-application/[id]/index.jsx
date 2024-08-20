@@ -44,6 +44,7 @@ import {
   getDiffrenceLoanAppApi,
   replaceExportToEuropaceApi
 } from '@/services/api/private/Intigrations';
+import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -493,6 +494,19 @@ function LoanApplication({ id }) {
                               setSubmitForms={setSubmitForms}
                               collectData={collectData}
                             />
+                          </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <Typography as="h4" fontSize={'15px'} fontWeight={600} mb={4}>
+                              <Translations text="ADDITIONAL_INFORMATION" />
+                            </Typography>
+                            <Box bgcolor={'#fff'} mb={3}>
+                              <AdditionalInformation
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                              />
+                            </Box>
                           </Box>
                         </Grid>
                       </Grid>

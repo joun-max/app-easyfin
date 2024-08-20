@@ -3,14 +3,14 @@
   "Home": "Home",
   "All Leads": "All Leads",
   "Partner": "Partner",
-  "INTEGRATIONS":"Integrations",
-  "INTEGRATIONS_FAILED":"Integration failed",
+  "INTEGRATIONS": "Integrations",
+  "INTEGRATIONS_FAILED": "Integration failed",
   "List": "List",
   "Add partner": "Add partner",
   "ADD_NEW": "Add new",
   "APPLICANT": "Applicant",
   "APPLICANT1": "Applicant 1",
-  "APPLICANT2": "Applicant 2" ,
+  "APPLICANT2": "Applicant 2",
   "REAL_ESTATE_TAB": "Real estate",
   "PLAN": "Plan",
   "PROPERTY_OBJECT_DATA": "Property object data",
@@ -21,7 +21,8 @@
   "Note": "Do you need help?",
   "side_li_one": "You can discuss your concerns with one of our experts at +49 160 4815921.",
   "side_li_two": "We will be happy to call you back at the desired time and accept your request.",
-  "DESCRIPTION":"Description",
+  "DESCRIPTION": "Description",
+  "ADDITIONAL_INFORMATION": "Additional information",
   "MENU": {
     "HOME": "Home",
     "LOAN_APPLICATION": "Loan application",
@@ -43,8 +44,8 @@
     "PURPOSE": "Purpose",
     "UPDATED_AT": "Updated at",
     "CREATED_AT": "Created at",
-    "AGENT_INFO":"Details of",
-     "BASIC_NFO": "Basic information",
+    "AGENT_INFO": "Details of",
+    "BASIC_NFO": "Basic information",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",
@@ -66,7 +67,7 @@
     "ACTION": "Action",
     "YEARS": "Years",
     "WITH_SOMEONE": "With someone",
-    "SELECT":"Select"
+    "SELECT": "Select"
   },
   "ERRORS": {
     "INVALID_EMAIL": "Invalid email",
@@ -84,17 +85,17 @@
     "ONLY_0_TO_100": "must be between 0 to 100",
     "BANK_UNNIQUE": "Banks should be unique"
   },
-  "TOAST_MSG":{
-    "MAIL_SENT":"Mail sent successfully",
-    "EMAIL_ALREADY_REGISTERED":"Email already exists",
-    "SOMTHING_WENT_WRONG":"Somthing went wrong",
-    "RGISTRATION_SUCCESSFULL":"Registration successsfull",
-    "EMAIL_NOT_REGISTER":"Email not registed with us",
-    "REGISTRATION_FALIED":"Registration failed! please try again",
-    "LOGIN_SUCCESSFULL":"Logged in successfully",
-    "INCORRECT_PASSWORD":"Incorrect Password",
-    "LOGIN_FALIED":"Login failed !",
-    "EMAIL_NOT_VERIFIED":"Email is not verified"
+  "TOAST_MSG": {
+    "MAIL_SENT": "Mail sent successfully",
+    "EMAIL_ALREADY_REGISTERED": "Email already exists",
+    "SOMTHING_WENT_WRONG": "Somthing went wrong",
+    "RGISTRATION_SUCCESSFULL": "Registration successsfull",
+    "EMAIL_NOT_REGISTER": "Email not registed with us",
+    "REGISTRATION_FALIED": "Registration failed! please try again",
+    "LOGIN_SUCCESSFULL": "Logged in successfully",
+    "INCORRECT_PASSWORD": "Incorrect Password",
+    "LOGIN_FALIED": "Login failed !",
+    "EMAIL_NOT_VERIFIED": "Email is not verified"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basic information",
@@ -112,8 +113,8 @@
     "APPLYING_ALONE": "Applying alone",
     "ADVISOR": "Advisor",
     "EXTERNAL_ID": "External id",
-    "PROPERTY_FOUND":"Property found",
-    "PROPERTY_TYPE":"Property type",
+    "PROPERTY_FOUND": "Property found",
+    "PROPERTY_TYPE": "Property type",
     "FINANCING_TYPE": "Financing type",
     "PURCHASE_PRICE": "Purchase price",
     "CAPITAL_RAISING_AMOUNT": "Capital raising amount",
@@ -137,7 +138,7 @@
     }
   },
   "HOUSEHOLD": {
-    "HOUSEHOLD":"haushalte",
+    "HOUSEHOLD": "haushalte",
     "GENDER": {
       "HERR": "Mr.",
       "FRAU": "Women"
@@ -147,34 +148,34 @@
     "FURTHER_CONTACT_OPTION": "Further contact option",
     "RESIDENCE_SINCE": "Residence since",
     "MARITAL_STATUS": "marital status",
-    "SHOW_PREVIOUS_BTN_TEXT":"Enter the previous address optionally",
-    "MARITAL_STATUS_OPTIONS":{
-      "OPTION_1":"Married",
-      "OPTION_2":"Available",
-      "OPTION_3":"Living separately",
-      "OPTION_4":"Occur",
-      "OPTION_5":"Registered life partnership",
-      "OPTION_6":"Widowed"
+    "SHOW_PREVIOUS_BTN_TEXT": "Enter the previous address optionally",
+    "MARITAL_STATUS_OPTIONS": {
+      "OPTION_1": "Married",
+      "OPTION_2": "Available",
+      "OPTION_3": "Living separately",
+      "OPTION_4": "Occur",
+      "OPTION_5": "Registered life partnership",
+      "OPTION_6": "Widowed"
     },
-    "TYPE_OF_EMPLOYMENT_OPTION":{
-      "OPTION_1":"Employee",
-      "OPTION_2":"workers",
-      "OPTION_3":"Unemployed",
-      "OPTION_4":"Official",
-      "OPTION_5":"Freelancer",
-      "OPTION_6":"Housewife/househusband",
-      "OPTION_7":"Pensioner",
-      "OPTION_8":"Self-employed person"
+    "TYPE_OF_EMPLOYMENT_OPTION": {
+      "OPTION_1": "Employee",
+      "OPTION_2": "workers",
+      "OPTION_3": "Unemployed",
+      "OPTION_4": "Official",
+      "OPTION_5": "Freelancer",
+      "OPTION_6": "Housewife/househusband",
+      "OPTION_7": "Pensioner",
+      "OPTION_8": "Self-employed person"
     },
     "SEPERATION_AGREED": "Separation of goods agreed upon",
     "TAX_ID": "Tax ID",
     "IN_GERMANY_SINCE": "In Germany Since",
     "RESIDENCE_PERMIT": "Residence permit",
     "RESIDENCE_PERMIT_OBJ": {
-      "VISA":"Visa",
-      "RESIDENCE_PERMIT":"Residence permit",
-      "SETTELMENT_PERMIT":"Settlement permit",
-      "PERMANENT_PERMIT":"  Permanent residence permit (EU)"
+      "VISA": "Visa",
+      "RESIDENCE_PERMIT": "Residence permit",
+      "SETTELMENT_PERMIT": "Settlement permit",
+      "PERMANENT_PERMIT": "  Permanent residence permit (EU)"
     },
     "LIMITED_UNTILL": "Limited until",
     "WORK_PERMIT": "Work permit",
@@ -219,7 +220,7 @@
       "LIFE_INSURANCE": "Life/pension insurance",
       "SAVINGS_PLANS": "Savings plans",
       "OTHER_ASSETS": "Other assets",
-      "DETAILS_ERFRASSEN":"Capture details"
+      "DETAILS_ERFRASSEN": "Capture details"
     },
     "INCOME": {
       "INCOME_FROM_SECONDARY_EMPLOYMENT": "Income from secondary employment",
@@ -366,11 +367,11 @@
     "ADDITIONAL_INFORMATION": {
       "ADDITIONAL_INFORMATION": "Additional information",
       "FURNISHING": "Furnishing",
-      "ADDITIONAL_OPTIONS":{
-        "OPTION_1":"Strongly raised",
-        "OPTION_2":"Lifted",
-        "OPTION_3":"Medium",
-        "OPTION_4":"Simply"
+      "ADDITIONAL_OPTIONS": {
+        "OPTION_1": "Strongly raised",
+        "OPTION_2": "Lifted",
+        "OPTION_3": "Medium",
+        "OPTION_4": "Simply"
       },
       "STRONG_SUPPORTED": "Strong supported",
       "RAISED": "Raised",
@@ -469,9 +470,9 @@
       "CAPITAL_TO_BE_RAISED": "Capital to be raised",
       "AMOUNT": "Amount"
     },
-    "EXTERNAL_LOAN_OBJ":{
-      "LOAN_AMOUNT":"Amount of the loan",
-      "LOAN_INSTALLMENT":"Loan installment"
+    "EXTERNAL_LOAN_OBJ": {
+      "LOAN_AMOUNT": "Amount of the loan",
+      "LOAN_INSTALLMENT": "Loan installment"
     },
     "LENDER": "Lender",
     "LOAN_AMOUNT": "Amount of loan",
@@ -498,7 +499,7 @@
     },
     "FINANCING_REQUEST": "Financing request",
     "OVERFINANCING": "Overfinancing",
-    "LOAN_STILL_NEEDED":"Loans still needed",
+    "LOAN_STILL_NEEDED": "Loans still needed",
     "FINANCE_REQUEST": {
       "LOAN_AMOUNT": "Loan amount",
       "FIXED_INTEREST_RATE": "Fixed interest rates",
@@ -529,10 +530,10 @@
       "PROGRAM_300": "KfW home ownership for families (300)",
       "PROGRAM_159": "KfW age-appropriate conversion (159)",
       "MODERNIZE_YOUR_LIVING": "Modernize your living space",
-      "DURATION":"Duration",
-      "REPAYMENT_FREE_STARTUP":"Repayment-free start-up year",
-      "FIXED_INTEREST_RATE":"Fixed interest rates",
-      "FINAL_DUE":" Final due"
+      "DURATION": "Duration",
+      "REPAYMENT_FREE_STARTUP": "Repayment-free start-up year",
+      "FIXED_INTEREST_RATE": "Fixed interest rates",
+      "FINAL_DUE": " Final due"
     }
   },
   "PREFERENCE": {
@@ -623,7 +624,3 @@
     "OTHER_PREFENCE": "Other preferences"
   }
 }
-
-
-
-

@@ -226,7 +226,7 @@ const LoanApplications = ({ customers }) => {
     {
       field: 'address.ort',
       headerName: <Translations text="COMMON.ADDRESS.CITY" />,
-      width: 300,
+      width: 150,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
