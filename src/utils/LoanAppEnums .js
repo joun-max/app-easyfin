@@ -19,6 +19,11 @@ export const GenderEnum = {
 /**
  * Loan App Enums
  */
+export const IdCardTypeEnum = {
+  PERSONALAUSWEIS: 'PERSONALAUSWEIS',
+  REISEPASS: 'REISEPASS',
+  ANDERE_AUSWEISART: 'ANDERE_AUSWEISART'
+};
 export const AddInfoCustomersProEnum = {
   ZUSATZANGABEN_KUNDE_ING: 'ZUSATZANGABEN_KUNDE_ING',
   ZUSATZANGABEN_KUNDE_MHB: 'ZUSATZANGABEN_KUNDE_MHB',
@@ -2200,7 +2205,6 @@ export const KfwEnergieEffizienzStandard298Enum = {
   KLIMAFREUNDLICH_STANDARD: 'KLIMAFREUNDLICH_STANDARD',
   KLIMAFREUNDLICH_QNG: 'KLIMAFREUNDLICH_QNG'
 };
-
 
 // module.exports = {
 //   AddInfoCustomersProEnum,

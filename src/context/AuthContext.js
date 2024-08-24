@@ -82,9 +82,9 @@ const AuthProvider = ({ children }) => {
                   'userData',
                   JSON.stringify({ ...res.data.user, role: 'admin' })
                 );
-                if (!res.data.user.roleId) {
-                  router.push('/companies');
-                }
+                // if (!res.data.user.roleId) {
+                //   router.push('/companies');
+                // }
               } else {
                 setLoading(false);
                 setUser(null);

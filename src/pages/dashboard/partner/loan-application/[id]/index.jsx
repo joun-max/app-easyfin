@@ -179,6 +179,7 @@ function LoanApplication({ id }) {
 
   const collectData = (type, values) => {
     if (type === 'firstApplicant') {
+      console.log("555555555",values)
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -191,7 +192,7 @@ function LoanApplication({ id }) {
       }));
     }
     if (type === 'secondApplicant') {
-      console.log('SECOND APPLICANT', values);
+      console.log('55555555', values);
       if (values?.personData?.person?.firstName) {
         setApplicantData((prevState) => ({
           ...prevState,

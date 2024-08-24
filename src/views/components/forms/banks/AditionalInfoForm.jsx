@@ -5,36 +5,67 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { serverDateFormat } from '@/utils/hepler';
+import { IdCardTypeEnum } from '@/utils/LoanAppEnums ';
 
-const AditionalInfoForm = ({ submitForms, setSubmitForms }) => {
+const AditionalInfoForm = ({ submitForms, setSubmitForms, name }) => {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initalState = {
-    idType: '',
+    idType: {
+      '@type': '',
+      typ: ''
+    },
     idNumber: '',
     issueDate: '',
     issueAuthority: ''
   };
 
   const formik = useFormik({
-    initialValues: applicantData?.households?.['0']?.applicants.additionalInfo?.identificationData
-      ? applicantData?.households?.['0']?.applicants.additionalInfo?.identificationData
+    initialValues: applicantData?.households?.['0']?.applicants[name]?.additionalInfo
+      ?.identificationData
+      ? applicantData?.households?.['0']?.applicants[name]?.additionalInfo?.identificationData
       : initalState,
     onSubmit: (values) => {
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          applicants: {
-            ...household,
-            additionalInfo: {
-              ...household?.additionalInfo,
-              identificationData: values
-            }
-          }
-        }))
-      }));
+      handleSubmit(values);
+      // setApplicantData((prevState) => ({
+      //   ...prevState,
+      //   households: prevState.households.map((household) => ({
+      //     ...household,
+      //     applicants: {
+      //       ...household.applicants,
+      //       [name]: {
+      //         ...household.applicants[name],
+      //         additionalInfo: {
+      //           ...household.applicants[name]['additionalInfo'],
+      //           identificationData: values
+      //         }
+      //       }
+      //     }
+      //   }))
+      // }));
     }
   });
+
+  const handleSubmit = (values) => {
+    console.log('VALUESSSSSSSSSSS', values);
+    setApplicantData((prevState) => {
+      const newHouseholds = [...prevState.households];
+      const household = newHouseholds[0];
+      const applicants = household.applicants;
+
+      applicants[name] = {
+        ...applicants[name],
+        additionalInfo: {
+          ...applicants[name].additionalInfo,
+          identificationData: values
+        }
+      };
+
+      return {
+        ...prevState,
+        households: newHouseholds
+      };
+    });
+  };
 
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -44,73 +75,98 @@ const AditionalInfoForm = ({ submitForms, setSubmitForms }) => {
     if (submitForms) {
       submit();
     }
-    if (Object.keys(formik.errors).length > 0) {
-      return setSubmitForms(false);
-    }
   }, [submitForms]);
 
   const submit = () => {
-    if (Object.keys(formik.errors).length === 0) {
+    if (formik.isValid) {
       formik.submitForm();
+    } else {
+      setSubmitForms(false);
     }
   };
 
   return (
-    <form onSubmit={formik.handleSubmit}>
-      {console.log(formik.values, applicantData)}
-      <Grid container spacing={4}>
-        <Grid item xs={12} sm={2}>
-          <Typography as="label" variant="label1" mb={1}>
-            Ausweisart
-          </Typography>
-          <FormControl fullWidth>
-            <CsSelectSM value={formik.values.idType} name="idType" onChange={formik.handleChange}>
-              <MenuItem value="">Wähle bitte ...</MenuItem>
-              <MenuItem value="1">Personalausweis</MenuItem>
-              <MenuItem value="2">Reisepass</MenuItem>
-              <MenuItem value="3">anderer Ausweis</MenuItem>
-            </CsSelectSM>
-          </FormControl>
+    <>
+      {console.log('formik.values', formik.values)}
+      <Typography as="p" variant="label3" mb={4}>
+        Antragsteller:{' '}
+        {applicantData?.households?.['0']?.applicants?.[name].personData?.person?.firstName +
+          ' ' +
+          applicantData?.households?.['0']?.applicants?.[name].personData?.person?.lastName}
+      </Typography>
+      <form onSubmit={formik.handleSubmit} style={{ background: '#f4f2f2', padding: '4px' }}>
+        <Grid container columnSpacing={4} rowSpacing={2} flexWrap="wrap">
+          <Grid item xs={12} sm={3}>
+            <Typography as="label" variant="label4" mb={1}>
+              Ausweisart
+            </Typography>
+            <FormControl fullWidth>
+              <CsSelectSM
+                value={formik.values.idType?.['@type']}
+                name="idType['@type']"
+                onChange={formik.handleChange}>
+                <MenuItem value="">Wähle bitte ...</MenuItem>
+                <MenuItem value={IdCardTypeEnum.PERSONALAUSWEIS}>Personalausweis</MenuItem>
+                <MenuItem value={IdCardTypeEnum.REISEPASS}>Reisepass</MenuItem>
+                <MenuItem value={IdCardTypeEnum.ANDERE_AUSWEISART}>anderer Ausweis</MenuItem>
+              </CsSelectSM>
+            </FormControl>
+          </Grid>
+          <Grid item xs={12} sm={3}>
+            <Typography as="label" variant="label4" mb={1}>
+              Ausweisnummer
+            </Typography>
+            <FormControl>
+              <CsTextFieldSM
+                value={formik.values.idNumber}
+                name="idNumber"
+                onChange={formik.handleChange}
+              />
+            </FormControl>
+          </Grid>
+          <Grid item xs={12} sm={3}>
+            <Typography as="label" variant="label4" mb={1}>
+              Ausstellungsdatum
+            </Typography>
+            <FormControl fullWidth>
+              <CsTextFieldSM
+                fullWidth
+                type="date"
+                value={serverDateFormat(formik.values.issueDate)}
+                name="issueDate"
+                onChange={formik.handleChange}
+              />
+            </FormControl>
+          </Grid>
+          <Grid item xs={12} sm={3}>
+            <Typography as="label" variant="label4" mb={1}>
+              Ausstellende Behörde
+            </Typography>
+            <FormControl>
+              <CsTextFieldSM
+                value={formik.values.issueAuthority}
+                name="issueAuthority"
+                onChange={formik.handleChange}
+              />
+            </FormControl>
+          </Grid>
+          {formik.values.idType?.['@type'] === IdCardTypeEnum.ANDERE_AUSWEISART && (
+            <Grid item xs={12} sm={3}>
+              <Typography as="label" variant="label4" mb={1}>
+                anderer Ausweis
+              </Typography>
+              <FormControl>
+                <CsTextFieldSM
+                  value={formik.values.idType.typ}
+                  name="idType.typ"
+                  onChange={formik.handleChange}
+                />
+              </FormControl>
+            </Grid>
+          )}
         </Grid>
-        <Grid item xs={12} sm={2}>
-          <Typography as="label" variant="label1" mb={1}>
-            Ausweisnummer
-          </Typography>
-          <FormControl>
-            <CsTextFieldSM
-              value={formik.values.idNumber}
-              name="idNumber"
-              onChange={formik.handleChange}
-            />
-          </FormControl>
-        </Grid>
-        <Grid item xs={12} sm={2}>
-          <Typography as="label" variant="label1" mb={1}>
-            Ausstellungsdatum
-          </Typography>
-          <FormControl>
-            <CsTextFieldSM
-              type="date"
-              value={serverDateFormat(formik.values.issueDate)}
-              name="issueDate"
-              onChange={formik.handleChange}
-            />
-          </FormControl>
-        </Grid>
-        <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label1" mb={1}>
-            Ausstellende Behörde
-          </Typography>
-          <FormControl>
-            <CsTextFieldSM
-              value={formik.values.issueAuthority}
-              name="issueAuthority"
-              onChange={formik.handleChange}
-            />
-          </FormControl>
-        </Grid>
-      </Grid>
-    </form>
+      </form>
+    </>
   );
 };
 

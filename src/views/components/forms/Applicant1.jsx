@@ -53,8 +53,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
     }
   }, [findOldCity]);
   const formik = useFormik({
-    initialValues: applicantData?.households[0].applicants.firstApplicant,
+    initialValues: applicantData?.households?.[0]?.applicants?.firstApplicant,
     validationSchema: applicantOneSchema,
+    enableReinitialize: true,
     onSubmit: (values) => {
       let ranDomId;
       if (

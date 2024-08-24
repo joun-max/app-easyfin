@@ -4,7 +4,7 @@ import { styled } from '@mui/material/styles';
 import MuiAccordion from '@mui/material/Accordion';
 import MuiAccordionSummary from '@mui/material/AccordionSummary';
 import MuiAccordionDetails from '@mui/material/AccordionDetails';
-import { Typography, Box } from '@mui/material';
+import { Typography, Box, Grid } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Bank1 from '@/images/bank1.svg';
 import Image from 'next/image';
@@ -24,7 +24,22 @@ const AdditionalInformation = ({ submitForms, setSubmitForms }) => {
         </Box>
       </AccordionSummary>
       <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
-        <AditionalInfoForm submitForms={submitForms} setSubmitForms={setSubmitForms} />
+        <Grid container spacing={4}>
+          <Grid item xs={12} sm={6}>
+            <AditionalInfoForm
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+              name="firstApplicant"
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <AditionalInfoForm
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+              name="secondApplicant"
+            />
+          </Grid>
+        </Grid>
       </AccordionDetails>
     </Accordion>
   );
