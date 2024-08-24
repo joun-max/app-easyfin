@@ -103,6 +103,10 @@ function ExportToEuropace({ application, close }) {
               integration: res.data.integrationId,
               caseid: res.data.caseId
             });
+            if (getDiffrence.message === 'No diffrence') {
+              exportToEuropaceViaPut();
+              return false;
+            }
             if (getDiffrence && Object.keys(getDiffrence.data.diffrence)) {
               setForReview(true);
               setCheckStatusData((prev) => [...prev, res.data]);
@@ -374,7 +378,15 @@ function ExportToEuropace({ application, close }) {
                   helperText={formik.touched.account && formik.errors.account}>
                   {europaseAccounts.map((account) => {
                     return (
-                      <MenuItem value={account._id} key={account._id}>
+                      <MenuItem
+                        value={account._id}
+                        key={account._id}
+                        sx={{
+                          '&.Mui-selected': {
+                            background: 'unset !important',
+                            backgroundColor: 'unset !important'
+                          }
+                        }}>
                         <Checkbox checked={formik.values.account.indexOf(account._id) > -1} />
                         <ListItemText primary={account.settings.label} />
                       </MenuItem>

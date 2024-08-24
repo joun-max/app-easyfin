@@ -103,7 +103,7 @@ function Basisangaben({
             {formik.touched.street && formik.errors.street}
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={2}>
+        <Grid item xs={12} sm={1}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.HOUSE_NO" />
           </Typography>
@@ -134,7 +134,7 @@ function Basisangaben({
             {formik.touched.zipcode && formik.errors.zipcode}
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={4}>
+        <Grid item xs={12} sm={5}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.CITY" />
           </Typography>
@@ -177,9 +177,9 @@ function Basisangaben({
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.BASIC_INFO.TYPE_OF_PROPERTY" />
           </Typography>
-          <FormControl fullwidth>
+          <FormControl fullWidth>
             <CsSelectSM
-              fullWidth
+              
               name="immobilie.typ['@type']"
               value={formik.values?.immobilie?.typ?.['@type']}
               onChange={(e) => {
@@ -223,7 +223,7 @@ function Basisangaben({
           </Typography>
         </Grid>
         {/* plot size */}
-        <Grid item xs={12} sm={4}>
+        <Grid item xs={12} sm={3}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="REAL_ESTATE.BASIC_INFO.PLOT_SIZE" />
           </Typography>
@@ -235,9 +235,9 @@ function Basisangaben({
               name="immobilie.typ.plotSize"
               value={formik.values?.immobilie?.typ?.plotSize}
               onChange={formik.handleChange}
-              inputProps={{
+              InputProps={{
                 endAdornment: (
-                  <InputAdornment position="start">
+                  <InputAdornment position="end">
                     m<sup>2</sup>
                   </InputAdornment>
                 )
@@ -324,6 +324,56 @@ function Basisangaben({
                 onChange={formik.handleChange}
               />
             </Grid>
+          </>
+        )}
+        {/* building object ends*/}
+
+        {/* house type */}
+
+        {['MEHRFAMILIENHAUS', 'REIHENHAUS', 'ZWEIFAMILIENHAUS'].includes(
+          formik.values?.immobilie?.typ?.['@type']
+        ) && (
+          <Grid item xs={12}>
+            <Typography as="label" variant="label4" mb={1}>
+              <Translations text="REAL_ESTATE.BASIC_INFO.HOUSE_TYPE" />
+            </Typography>
+
+            <RadioGroup
+              row
+              onChange={formik.handleChange}
+              name="immobilie.typ.houseType"
+              value={formik.values?.immobilie?.typ?.houseType}>
+              <FormControlLabel
+                sx={{ fontSize: '14px' }}
+                value="FREISTEHEND"
+                control={<Radio sx={{ padding: '5px' }} />}
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.DETACHED_HOUSE" />}
+              />
+              <FormControlLabel
+                sx={{ fontSize: '14px' }}
+                value="KOPFHAUS"
+                control={<Radio sx={{ padding: '5px' }} />}
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.END_OF_TERRACE_HOUSE" />}
+              />
+              <FormControlLabel
+                sx={{ fontSize: '14px' }}
+                value="MITTELHAUS"
+                control={<Radio sx={{ padding: '5px' }} />}
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.MID_TERRACE_HOUSE" />}
+              />
+            </RadioGroup>
+          </Grid>
+        )}
+        {[
+          'DOPPELHAUSHAELFTE',
+          'EIGENTUMSWOHNUNG',
+          'EINFAMILIENHAUS',
+          'IMMOBILIE_OHNE_TYP',
+          'MEHRFAMILIENHAUS',
+          'REIHENHAUS',
+          'ZWEIFAMILIENHAUS'
+        ].includes(formik.values?.immobilie?.typ?.['@type']) && (
+          <>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_FLOORS" />
@@ -367,35 +417,6 @@ function Basisangaben({
             </Grid>
           </>
         )}
-        {/* building object ends*/}
-
-        {/* house type */}
-        {['MEHRFAMILIENHAUS', 'REIHENHAUS', 'ZWEIFAMILIENHAUS'].includes(
-          formik.values?.immobilie?.typ?.['@type']
-        ) && (
-          <Grid item xs={12} sm={4}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.HOUSE_TYPE" />
-            </Typography>
-            <FormControl fullwidth>
-              <CsSelectSM
-                onChange={formik.handleChange}
-                name="immobilie.typ.houseType"
-                value={formik.values?.immobilie?.typ?.houseType}>
-                <MenuItem value="FREISTEHEND">
-                  <Translations text="REAL_ESTATE.BASIC_INFO.DETACHED_HOUSE" />
-                </MenuItem>
-                <MenuItem value="KOPFHAUS">
-                  <Translations text="REAL_ESTATE.BASIC_INFO.END_OF_TERRACE_HOUSE" />
-                </MenuItem>
-                <MenuItem value="MITTELHAUS">
-                  <Translations text="REAL_ESTATE.BASIC_INFO.MID_TERRACE_HOUSE" />
-                </MenuItem>
-              </CsSelectSM>
-            </FormControl>
-          </Grid>
-        )}
-
         {/* Granny flat */}
         {['DOPPELHAUSHAELFTE', 'EINFAMILIENHAUS', 'REIHENHAUS'].includes(
           formik.values?.immobilie?.typ?.['@type']

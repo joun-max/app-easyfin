@@ -45,6 +45,7 @@ import {
   replaceExportToEuropaceApi
 } from '@/services/api/private/Intigrations';
 import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
+import { hasValue } from '@/utils/hepler';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -179,7 +180,7 @@ function LoanApplication({ id }) {
 
   const collectData = (type, values) => {
     if (type === 'firstApplicant') {
-      console.log("555555555",values)
+      console.log('555555555', values);
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -644,7 +645,7 @@ function LoanApplication({ id }) {
           justifySelf={'end'}
           margin="0 auto"
           sx={{ display: { md: 'none', lg: 'block' } }}>
-          {diffrenceData && caseId && (
+          {hasValue(diffrenceData) && diffrenceData && caseId && (
             <Box
               as={Card}
               boxShadow={4}
@@ -671,7 +672,7 @@ function LoanApplication({ id }) {
               <Review data={diffrenceData} />
             </Box>
           )}
-          {!caseid && !integrationid && (
+          {!hasValue(diffrenceData) && diffrenceData && (
             <Box
               as={Card}
               boxShadow={4}
@@ -679,7 +680,7 @@ function LoanApplication({ id }) {
               sx={{
                 marginBottom: '2rem',
                 position: { sm: 'relative', md: 'sticky' },
-                top: diffrenceData && caseId ? 500 : 0,
+                top: !hasValue(diffrenceData) && diffrenceData ? 0 : 500,
                 minHeight: '500px',
                 boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
 

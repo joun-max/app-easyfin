@@ -8,6 +8,18 @@ export const hasOwnProperty = (o, ...args) => Object.prototype.hasOwnProperty.ca
 export const isEmptyObject = (o) => isObject(o) && isEmpty(o);
 export const makeObjectWithoutPrototype = () => Object.create(null);
 
+export const hasValue = (obj) => {
+  if (typeof obj !== 'object' || obj === null) {
+    return obj !== undefined && obj !== null && obj !== '';
+  }
+
+  if (Array.isArray(obj)) {
+    return obj.some(hasValue);
+  }
+
+  return Object.values(obj).some((value) => hasValue(value));
+};
+
 import LocalServices from '@/services/LocalServices';
 import { forIn } from 'lodash';
 import { FinancePurposeEnum, ImmobilientypEnum } from './LoanAppEnums ';

@@ -1,4 +1,4 @@
-import { germanLabels } from '@/utils/hepler';
+import { germanLabels, hasValue } from '@/utils/hepler';
 import { Box, Typography } from '@mui/material';
 import React from 'react';
 
@@ -21,17 +21,23 @@ function Review({ data }) {
 export default Review;
 
 const renderObject = (obj, level = 0) => {
-  const hasValue = (value) => {
-    if (Array.isArray(value)) {
-      return value.length > 0;
-    } else if (typeof value === 'object' && value !== null) {
-      return Object.values(value).some(hasValue);
-    } else {
-      return value !== null && value !== undefined && value !== '';
-    }
-  };
+  // const hasValued = (value) => {
+  //   if (Array.isArray(value)) {
+  //     return value.length > 0;
+  //   } else if (typeof value === 'object' && value !== null) {
+  //     return Object.values(value).some(hasValued);
+  //   } else {
+  //     return value !== null && value !== undefined && value !== '';
+  //   }
+  // };
   return Object.keys(obj).map((key, index) => {
-    if (key === 'referenceId'||  key === 'referenzId' || key === '@type') return false;
+    if (
+      key === 'referenceId' ||
+      key === 'referenzId' ||
+      key === '@type' ||
+      key === 'customerReferIds'
+    )
+      return false;
     // debugger;
     const value = obj[key];
     let germanLabel;
@@ -90,7 +96,7 @@ const renderObject = (obj, level = 0) => {
     if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
       return (
         <React.Fragment key={key}>
-          {Object.values(value).some(hasValue) && (
+          {hasValue(value) && (
             <Typography fontWeight={600} fontStyle="italic" marginTop="8px">
               {parentLabel}
             </Typography>
@@ -137,11 +143,11 @@ const renderObject = (obj, level = 0) => {
 };
 
 // const renderObject = (obj, level = 0) => {
-//   const hasValue = (value) => {
+//   const hasValued = (value) => {
 //     if (Array.isArray(value)) {
 //       return value.length > 0;
 //     } else if (typeof value === 'object' && value !== null) {
-//       return Object.values(value).some(hasValue);
+//       return Object.values(value).some(hasValued);
 //     } else {
 //       return value !== null && value !== undefined && value !== '';
 //     }
@@ -208,7 +214,7 @@ const renderObject = (obj, level = 0) => {
 //     germanLabel = germanLabels[key] || key;
 
 //     if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-//       if (hasValue(value)) {
+//       if (hasValued(value)) {
 //         return (
 //           <React.Fragment key={key}>
 //             {parentLabel && (

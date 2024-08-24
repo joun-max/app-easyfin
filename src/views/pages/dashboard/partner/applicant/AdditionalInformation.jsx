@@ -7,6 +7,9 @@ import MuiAccordionDetails from '@mui/material/AccordionDetails';
 import { Typography, Box, Grid } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Bank1 from '@/images/bank1.svg';
+import Bank2 from '@/images/bank2.svg';
+import Bank3 from '@/images/bank3.svg';
+import Bank4 from '@/images/bank4.svg';
 import Image from 'next/image';
 import AditionalInfoForm from '@/views/components/forms/banks/AditionalInfoForm';
 
@@ -19,8 +22,18 @@ const AdditionalInformation = ({ submitForms, setSubmitForms }) => {
   return (
     <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
-        <Box sx={{ marginLeft: '8px' }}>
+        <Box
+          sx={{
+            marginLeft: '8px',
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 2
+          }}>
           <Image src={Bank1} width={20} height={20} alt="bank_one" />
+          <Image src={Bank2} width={20} height={20} alt="bank_one" />
+          <Image src={Bank3} width={20} height={20} alt="bank_one" />
+          <Image src={Bank4} width={20} height={20} alt="bank_one" />
         </Box>
       </AccordionSummary>
       <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
