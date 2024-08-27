@@ -14,7 +14,7 @@ function ChildrenBlock({
   collectData,
   isChild,
   addIsChild,
-  setIsChild
+  noChildren
 }) {
   const addChild = () => {
     const childDataObj = {
@@ -31,6 +31,7 @@ function ChildrenBlock({
 
   return (
     <>
+      {console.log('CHILD BLOCK', child)}
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>
@@ -43,16 +44,13 @@ function ChildrenBlock({
         </Typography>
       </Box>
       <Box className="bg_main" sx={{ cursor: 'pointer' }}>
-        <Stack
-          direction="row"
-          gap={2}
-          onClick={addChild}
-          justifyContent="space-between"
-          alignItems="center"
-          mb={5}>
+        <Stack direction="row" gap={2} justifyContent="space-between" alignItems="center" mb={5}>
           <Box
             sx={{ display: 'flex', flexDirection: 'row', gap: 2, alignItems: 'center' }}
-            onClick={() => addIsChild(true)}>
+            onClick={() => {
+              addIsChild(true);
+              addChild();
+            }}>
             <Box>
               <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
             </Box>
@@ -66,7 +64,7 @@ function ChildrenBlock({
             {isChild && (
               <Button
                 variant="outlined"
-                onClick={() => setIsChild()}
+                onClick={noChildren}
                 size="small"
                 sx={{ textTransform: 'initial' }}>
                 <Translations text="HOUSEHOLD.NO_CHILDREN" />
@@ -75,7 +73,7 @@ function ChildrenBlock({
           </Box>
         </Stack>
 
-        {child.length !== 0 && isChild && (
+        {isChild && (
           <>
             {Object.keys(child).map((item, index) => {
               return (
@@ -99,6 +97,3 @@ function ChildrenBlock({
 }
 
 export default ChildrenBlock;
-
-
-

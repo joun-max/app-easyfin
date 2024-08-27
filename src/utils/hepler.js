@@ -22,7 +22,12 @@ export const hasValue = (obj) => {
 
 import LocalServices from '@/services/LocalServices';
 import { forIn } from 'lodash';
-import { FinancePurposeEnum, ImmobilientypEnum } from './LoanAppEnums ';
+import {
+  ExisitingLoanEnum,
+  ExistingImmobilienUseEnum,
+  FinancePurposeEnum,
+  ImmobilientypEnum
+} from './LoanAppEnums ';
 import Translations from '@/layouts/components/Translations';
 
 export const getChangedValues = (obj1, obj2) => {
@@ -86,6 +91,31 @@ export const groupByType = (array, key) => {
   }, {}); // Initial value is an empty object
 };
 
+export const formatCurrency = (value) => {
+  if (value === '' || value === null || value === undefined) return '';
+
+  // Convert to number
+  const numberValue =
+    typeof value === 'number'
+      ? value
+      : parseFloat(value.replace(/[^0-9,-]+/g, '').replace(',', '.'));
+
+  if (isNaN(numberValue)) return '';
+
+  // Format as currency
+  return new Intl.NumberFormat('de-DE', {
+    style: 'currency',
+    currency: 'EUR'
+  }).format(numberValue);
+};
+
+export const parseCurrency = (value) => {
+  if (typeof value !== 'string') return value;
+
+  // Remove non-numeric characters except for period and comma
+  return value.replace(/[^\d,-]/g, '').replace(',', '.');
+};
+
 export const finPurposeTypeMap = (key) => {
   switch (key) {
     case FinancePurposeEnum.ANSCHLUSSFINANZIERUNG:
@@ -102,6 +132,25 @@ export const finPurposeTypeMap = (key) => {
       return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />;
     case FinancePurposeEnum.NEUBAU:
       return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />;
+  }
+};
+
+export const getLoanTypeName = (type) => {
+  if (Object.keys(ExisitingLoanEnum).includes(type)) {
+    switch (type) {
+      case ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN:
+        return 'Bauspardarlehen';
+      case ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN:
+        return 'Förderdarlehen';
+      case ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN:
+        return 'Immobiliendarlehen';
+      case ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN:
+        return 'Privatdarlehen';
+      case ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN:
+        return 'Sonstiges Darlehen';
+      default:
+        break;
+    }
   }
 };
 

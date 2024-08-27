@@ -24,7 +24,8 @@ import {
   FormGroup,
   Autocomplete,
   TextField,
-  Button
+  Button,
+  InputAdornment
 } from '@mui/material';
 import { useFormik } from 'formik';
 import React, { useEffect, useState } from 'react';
@@ -371,7 +372,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
 
             {serverDateFormat(formik.values.livingSituation?.residenseSince) &&
             !showPreviousAddress ? (
-              <Grid item xs={12} sm={6}>
+              <Grid item xs={12} sm={7}>
                 <Typography>&nbsp;</Typography>
                 {new Date().getFullYear() -
                   moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
@@ -379,113 +380,114 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   <Button
                     fullWidth
                     variant="outlined"
-                    sx={{ height: '32px', marginTop: '2px' }}
+                    sx={{ height: '32px', marginTop: '2px', fontSize: '13px' }}
                     onClick={() => setShowPreviousAddress(true)}>
                     <Translations text="HOUSEHOLD.SHOW_PREVIOUS_BTN_TEXT" />
                   </Button>
                 )}
               </Grid>
             ) : null}
-
+            
             {(showPreviousAddress ||
               new Date().getFullYear() -
                 moment(formik.values.livingSituation?.residenseSince).format('YYYY') <=
-                2) && (
-              <>
-                <Grid item xs={12}>
-                  <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
-                </Grid>
-                <Grid item xs={12}>
-                  <Typography as="label" fontWeight={600} variant="body1" mb={1}>
-                    <Translations text="COMMON.ADDRESS.PREVIOUS_ADDRESS" />
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={4}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.STREET" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
-                    name="livingSituation.previousAddress.street"
-                    value={formik.values.livingSituation?.previousAddress?.street}
-                    onChange={formik.handleChange}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={2}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.HOUSE_NO" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
-                    name="livingSituation.previousAddress.houseNo"
-                    value={formik.values.livingSituation?.previousAddress?.houseNo}
-                    onChange={formik.handleChange}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={2}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.ZIP" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
-                    name="livingSituation.previousAddress.plz"
-                    value={formik.values.livingSituation?.previousAddress?.plz}
-                    onChange={(e) =>
-                      e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-                    }
-                    onBlur={() => setFindOldCity((prev) => !prev)}
-                  />
-                </Grid>
-                <Grid item xs={12} sm={4}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.CITY" />
-                  </Typography>
-                  <CsAutoCompleteSM
-                    freeSolo
-                    name="livingSituation.previousAddress.ort"
-                    onChange={(event, newValue) => {
-                      let city = newValue.Ortstteil
-                        ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                        : newValue.Ort;
-                      formik.setFieldValue('livingSituation.previousAddress.ort', city || '');
-                    }}
-                    inputValue={formik.values?.livingSituation?.previousAddress?.ort}
-                    onInputChange={(event, newInputValue) => {
-                      formik.setFieldValue(
-                        'livingSituation.previousAddress.ort',
-                        newInputValue || ''
-                      );
-                    }}
-                    size="small"
-                    disablePortal
-                    id="city-old"
-                    options={oldcities}
-                    getOptionLabel={(option) =>
-                      option.Ortstteil
-                        ? option.Ort + '(' + option.Ortstteil + ')'
-                        : option.Ort || ''
-                    }
-                    renderOption={(props, option) => (
-                      <Box component="li" {...props}>
-                        <Typography as="p">
-                          {option.Ort}
-                          {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                        </Typography>
-                      </Box>
-                    )}
-                    renderInput={(params) => (
-                      <CsTextFieldSM {...params} name="livingSituation.previousAddress.ort" />
-                    )}
-                  />
-                </Grid>
-              </>
-            )}
+                2) &&
+              formik.values.livingSituation?.residenseSince  && (
+                <>
+                  <Grid item xs={12}>
+                    <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Typography as="label" fontWeight={600} variant="body1" mb={1}>
+                      <Translations text="COMMON.ADDRESS.PREVIOUS_ADDRESS" />
+                    </Typography>
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <Typography as="label" variant="label4" mb={1}>
+                      <Translations text="COMMON.ADDRESS.STREET" />
+                    </Typography>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.previousAddress.street"
+                      value={formik.values.livingSituation?.previousAddress?.street}
+                      onChange={formik.handleChange}
+                    />
+                  </Grid>
+                  <Grid item xs={12} sm={2}>
+                    <Typography as="label" variant="label4" mb={1}>
+                      <Translations text="COMMON.ADDRESS.HOUSE_NO" />
+                    </Typography>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.previousAddress.houseNo"
+                      value={formik.values.livingSituation?.previousAddress?.houseNo}
+                      onChange={formik.handleChange}
+                    />
+                  </Grid>
+                  <Grid item xs={12} sm={2}>
+                    <Typography as="label" variant="label4" mb={1}>
+                      <Translations text="COMMON.ADDRESS.ZIP" />
+                    </Typography>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.previousAddress.plz"
+                      value={formik.values.livingSituation?.previousAddress?.plz}
+                      onChange={(e) =>
+                        e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
+                      }
+                      onBlur={() => setFindOldCity((prev) => !prev)}
+                    />
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <Typography as="label" variant="label4" mb={1}>
+                      <Translations text="COMMON.ADDRESS.CITY" />
+                    </Typography>
+                    <CsAutoCompleteSM
+                      freeSolo
+                      name="livingSituation.previousAddress.ort"
+                      onChange={(event, newValue) => {
+                        let city = newValue.Ortstteil
+                          ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                          : newValue.Ort;
+                        formik.setFieldValue('livingSituation.previousAddress.ort', city || '');
+                      }}
+                      inputValue={formik.values?.livingSituation?.previousAddress?.ort}
+                      onInputChange={(event, newInputValue) => {
+                        formik.setFieldValue(
+                          'livingSituation.previousAddress.ort',
+                          newInputValue || ''
+                        );
+                      }}
+                      size="small"
+                      disablePortal
+                      id="city-old"
+                      options={oldcities}
+                      getOptionLabel={(option) =>
+                        option.Ortstteil
+                          ? option.Ort + '(' + option.Ortstteil + ')'
+                          : option.Ort || ''
+                      }
+                      renderOption={(props, option) => (
+                        <Box component="li" {...props}>
+                          <Typography as="p">
+                            {option.Ort}
+                            {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                          </Typography>
+                        </Box>
+                      )}
+                      renderInput={(params) => (
+                        <CsTextFieldSM {...params} name="livingSituation.previousAddress.ort" />
+                      )}
+                    />
+                  </Grid>
+                </>
+              )}
 
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
@@ -757,6 +759,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 name={`financialData.monthlyIncome`}
                 value={formik.values.financialData?.monthlyIncome}
                 onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
               />
             </Grid>
             {[

@@ -130,6 +130,7 @@ function LoanApplication({ id }) {
   };
 
   const addChildren = (item, i) => {
+    console.log('CHILD BLOCK');
     setChildNumber((prevState) => ({ ...prevState, [i]: item }));
   };
 
@@ -240,6 +241,7 @@ function LoanApplication({ id }) {
         }
       });
 
+      if (isValide[0]) setSaving(false);
       if (isValide[0]) return;
 
       setApplicantData((prevState) => ({
@@ -439,7 +441,7 @@ function LoanApplication({ id }) {
                             setSubmitForms={setSubmitForms}
                             collectData={collectData}
                             isChild={isChild}
-                            setIsChild={clearChild}
+                            noChildren={clearChild}
                             addIsChild={addIsChild}
                           />
                         </Grid>

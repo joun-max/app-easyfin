@@ -1,9 +1,10 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import { getLoanTypeName } from '@/utils/hepler';
 import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
 import { Stack, Typography, Box, RadioGroup, FormControlLabel, Radio } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 function ImmobileBlocks() {
   const [detach, setDetach] = useState({});
@@ -14,27 +15,13 @@ function ImmobileBlocks() {
     setApplicantData,
     setFormDirty,
     financialNeedsCalculation,
-    calculationResults
+    calculationResults,
+    immobileCostCalculation
   } = useAuth();
 
-  const getName = (type) => {
-    if (Object.keys(ExisitingLoanEnum).includes(type)) {
-      switch (type) {
-        case ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN:
-          return 'Bauspardarlehen';
-        case ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN:
-          return 'Förderdarlehen';
-        case ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN:
-          return 'Immobiliendarlehen';
-        case ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN:
-          return 'Privatdarlehen';
-        case ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN:
-          return 'Sonstiges Darlehen';
-        default:
-          break;
-      }
-    }
-  };
+  useEffect(() => {
+    immobileCostCalculation(detach, applicantData);
+  }, [detach, applicantData]);
 
   const handleBetrag = (e, i) => {
     let val = e.target.val;
@@ -97,12 +84,13 @@ function ImmobileBlocks() {
 
   return (
     <>
-      {console.log(applicantData)}
       {applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
         <>
           <Stack direction="row" justifyContent="space-between">
             <Typography as="p">Darlehen des Finanzierungsobjekts</Typography>
-            <Typography as="p">Abzulösende Restschulden:0 €</Typography>
+            <Typography as="p">
+              Abzulösende Restschulden:{calculationResults.immobileCost} €
+            </Typography>
           </Stack>
           <Box background="common.white" mt={1} mb={3}>
             {applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
@@ -119,7 +107,7 @@ function ImmobileBlocks() {
                           Darlehensart
                         </Typography>
                         <Typography as="p" variant="label2" mt={2}>
-                          {getName(item?.loan?.['@type'])}
+                          {getLoanTypeName(item?.loan?.['@type'])}
                         </Typography>
                       </Box>
                       <Box>
@@ -154,17 +142,22 @@ function ImmobileBlocks() {
                           size="small"
                           row
                           name="detach"
-                          value={detach?.[index]}
+                          value={
+                            detach?.[index] ||
+                            Boolean(item?.loan?.residualDebt?.forTheReplacementDate)
+                          }
                           onChange={(e) =>
-                            setDetach((prev) => ({ ...prev, [index]: e.target.value }))
+                            setDetach((prev) => ({ ...prev, [index]: e.target.value === 'true' }))
                           }>
                           <FormControlLabel
+                            checked={detach?.[index] === true}
                             sx={{ fontSize: '14px' }}
                             value={true}
                             control={<Radio size="small" />}
                             label={<Translations text="COMMON.YES" />}
                           />
                           <FormControlLabel
+                            checked={detach?.[index] === false}
                             sx={{ fontSize: '14px' }}
                             value={false}
                             control={<Radio size="small" />}
@@ -176,7 +169,12 @@ function ImmobileBlocks() {
                       <Box
                         minWidth={150}
                         width="150px"
-                        sx={detach?.[index] == 'true' ? { diaplay: 'block' } : { display: 'none' }}>
+                        sx={
+                          detach?.[index] == 'true' ||
+                          item?.loan?.residualDebt?.forTheReplacementDate
+                            ? { diaplay: 'block' }
+                            : { display: 'none' }
+                        }>
                         <Typography as="label" variant="label4" mb={1}>
                           Abzulösender Betrag
                         </Typography>

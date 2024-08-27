@@ -179,7 +179,6 @@ function Basisangaben({
           </Typography>
           <FormControl fullWidth>
             <CsSelectSM
-              
               name="immobilie.typ['@type']"
               value={formik.values?.immobilie?.typ?.['@type']}
               onChange={(e) => {
@@ -191,27 +190,28 @@ function Basisangaben({
                 }
               }}>
               <MenuItem value="">--select--</MenuItem>
-              <MenuItem value="DOPPELHAUSHAELFTE">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
+              <MenuItem value="EINFAMILIENHAUS">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
               </MenuItem>
               <MenuItem value="EIGENTUMSWOHNUNG">
                 <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
               </MenuItem>
-              <MenuItem value="EINFAMILIENHAUS">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
-              </MenuItem>
-              <MenuItem value="IMMOBILIE_OHNE_TYP">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
-              </MenuItem>
-              <MenuItem value="MEHRFAMILIENHAUS">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
-              </MenuItem>
               <MenuItem value="REIHENHAUS">
                 <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
+              </MenuItem>
+              <MenuItem value="DOPPELHAUSHAELFTE">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
               </MenuItem>
               <MenuItem value="ZWEIFAMILIENHAUS">
                 <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
               </MenuItem>
+              {/* <MenuItem value="IMMOBILIE_OHNE_TYP">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
+                </MenuItem> */}
+              <MenuItem value="MEHRFAMILIENHAUS">
+                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
+              </MenuItem>
+
               <MenuItem value="BAUGRUNDSTUECK">
                 <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
               </MenuItem>
@@ -491,7 +491,7 @@ function Basisangaben({
         ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
             <Grid item xs={12}>
-              &nbsp;
+             
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label4" mb={1}>

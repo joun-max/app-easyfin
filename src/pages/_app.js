@@ -5,7 +5,7 @@ import '@/styles/app.scss';
 
 // ** Next Imports
 import Head from 'next/head';
-import { Router } from 'next/router';
+import { Router, useRouter } from 'next/router';
 // ** Loader Import
 import NProgress from 'nprogress';
 
@@ -49,7 +49,7 @@ import 'prismjs';
 import 'prismjs/themes/prism-tomorrow.css';
 import 'prismjs/components/prism-jsx';
 import 'prismjs/components/prism-tsx';
-
+import Error from 'next/error';
 // ** React Perfect Scrollbar Style
 import 'react-perfect-scrollbar/dist/css/styles.css';
 import 'src/iconify-bundle/icons-bundle-react';
@@ -107,7 +107,9 @@ const App = (props) => {
       window.removeEventListener('message', handleAppMessage);
     };
   }, []);
-
+  const router = useRouter();
+  // Check if the current page is a 404 page
+  const is404Page = router.pathname === '/404' || pageProps.statusCode === 404;
   // Variables
   const contentHeightFixed = Component.contentHeightFixed ?? false;
 
@@ -140,7 +142,12 @@ const App = (props) => {
                       <WindowWrapper>
                         <Guard authGuard={authGuard} guestGuard={guestGuard}>
                           <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
-                            {getLayout(<Component {...pageProps} />)}
+                            {/* Render 404 page without UserLayout */}
+                            {is404Page ? (
+                              <Component {...pageProps} />
+                            ) : (
+                              getLayout(<Component {...pageProps} />)
+                            )}
                           </AclGuard>
                         </Guard>
                       </WindowWrapper>

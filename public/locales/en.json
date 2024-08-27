@@ -24,7 +24,7 @@
   "DESCRIPTION": "Description",
   "ADDITIONAL_INFORMATION": "Additional information",
   "MENU": {
-    "HOME": "Home",
+    "HOME": "Dashboard",
     "LOAN_APPLICATION": "Loan application",
     "PARTNER": "Partner",
     "CUSTOMERS": "Customers",

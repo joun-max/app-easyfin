@@ -24,7 +24,7 @@
   "DESCRIPTION": "Beschreibung",
   "ADDITIONAL_INFORMATION": "Zusatzangaben",
   "MENU": {
-    "HOME": "Heim",
+    "HOME": "Dashboard",
     "LOAN_APPLICATION": "Kreditantrag",
     "PARTNER": "Partner",
     "CUSTOMERS": "Kunden",
@@ -314,7 +314,7 @@
         "DETACHED_HOUSE": "Einfamilienhaus",
         "PROPERTY_WITHOUT_TYPE": "Immobilie ohne Typ",
         "APARTMENT_BUILDING": "Mehrfamilienhaus",
-        "TOWN_HOUSE": "Stadthaus",
+        "TOWN_HOUSE": "Reihenhaus",
         "TWO_FAMILY_HOUSE": "Zweifamilienhaus",
         "BUILDING_GROUND": "Grundstück"
       },

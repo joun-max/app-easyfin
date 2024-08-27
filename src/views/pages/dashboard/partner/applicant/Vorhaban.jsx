@@ -291,10 +291,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             </Box>
 
             <Box my={4}>
-              <ImmobileBlocks />
+              <ImmobileBlocks ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
             </Box>
             <Box my={5}>
-              <LiabilitiesBlock />
+              <LiabilitiesBlock ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
             </Box>
 
             {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||

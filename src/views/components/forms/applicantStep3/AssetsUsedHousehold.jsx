@@ -24,7 +24,8 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
     setApplicantData,
     setFormDirty,
     AssetsCapitalCalculation,
-    calculationResults
+    calculationResults,
+    immobileCostCalculation
   } = useAuth();
 
   // const usage = {

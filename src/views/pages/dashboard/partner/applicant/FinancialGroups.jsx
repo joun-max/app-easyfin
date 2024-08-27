@@ -22,6 +22,7 @@ import PrivateLoan from '@/views/components/forms/financialGroups/liablilities/P
 import OtherLiabilities from '@/views/components/forms/financialGroups/liablilities/OtherLiabilities';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import { FormatNumber } from '@/utils/Formator';
 
 function FinancialGroups() {
   const [sideBar, setSideBar] = useState(false);
@@ -379,10 +380,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CREDIT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalBankAndSavingsBalance?.creditBalance
-                      }
+                      )}
                     </Typography>
                   </Box>
                   <Box>
@@ -424,10 +425,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalPortfolioAssets?.depositValue
-                      }
+                      )}
                     </Typography>
                   </Box>
                   {/* <Box>
@@ -454,94 +455,98 @@ function FinancialGroups() {
           )}
 
           {applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts && (
-            <Grid item xs={12} sm={6}>
+            <>
               {applicantData.households?.[
                 '0'
               ]?.financialSituation?.assets?.buildingSavingContracts.map((item, index) => {
                 return (
-                  <Box className="finance_grid_bg" key={index}>
-                    <Typography as="p" mb={2}>
-                      <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
-                    </Typography>
+                  <Grid item xs={12} sm={6}>
+                    <Box className="finance_grid_bg" key={index}>
+                      <Typography as="p" mb={2}>
+                        <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
+                      </Typography>
 
-                    <Stack direction="row" justifyContent="space-between" alignItems="start">
-                      <Box>
-                        <Typography as="p" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT_SAVED" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.savedAmount}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography as="p" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.contributionMonthly}
-                        </Typography>
-                      </Box>
-                      <Box alignSelf="center">
-                        <ActionBUtton
-                          actions={actions}
-                          group="assets"
-                          keyId="buildingSavingContracts"
-                          Akey="buildingSavingContract"
-                          index={index}
-                          showComponent={showComponent}
-                          removeFinanceData={removeFinanceData}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
+                      <Stack direction="row" justifyContent="space-between" alignItems="start">
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT_SAVED" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {FormatNumber(item?.savedAmount)}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {item?.contributionMonthly}
+                          </Typography>
+                        </Box>
+                        <Box alignSelf="center">
+                          <ActionBUtton
+                            actions={actions}
+                            group="assets"
+                            keyId="buildingSavingContracts"
+                            Akey="buildingSavingContract"
+                            index={index}
+                            showComponent={showComponent}
+                            removeFinanceData={removeFinanceData}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  </Grid>
                 );
               })}
-            </Grid>
+            </>
           )}
 
           {applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance && (
-            <Grid item xs={12} sm={6}>
+            <>
               {applicantData.households?.[
                 '0'
               ]?.financialSituation?.assets?.lifeOrPensionInsurance?.map((insurance, index) => {
                 return (
-                  <Box className="finance_grid_bg" key={index}>
-                    <Typography as="p" mb={2}>
-                      <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
-                    </Typography>
-                    <Stack direction="row" justifyContent="space-between" alignItems="start">
-                      <Box>
-                        <Typography as="p" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.REDEMPTION_VALUE" />
-                        </Typography>
-                        <Typography as="p" variant="label2" mb={1}>
-                          {insurance.repuchaseValue}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography as="p" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.BONUS" />
-                        </Typography>
-                        <Typography as="p" variant="label2" mb={1}>
-                          {insurance.premiumMonthly}
-                        </Typography>
-                      </Box>
-                      <Box alignSelf="center">
-                        <ActionBUtton
-                          actions={actions}
-                          group="assets"
-                          keyId="lifeOrPensionInsurance"
-                          Akey="lifeInsurance"
-                          index={index}
-                          showComponent={showComponent}
-                          removeFinanceData={removeFinanceData}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
+                  <Grid item xs={12} sm={6}>
+                    <Box className="finance_grid_bg" key={index}>
+                      <Typography as="p" mb={2}>
+                        <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
+                      </Typography>
+                      <Stack direction="row" justifyContent="space-between" alignItems="start">
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.REDEMPTION_VALUE" />
+                          </Typography>
+                          <Typography as="p" variant="label2" mb={1}>
+                            {FormatNumber(insurance.repuchaseValue)}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.BONUS" />
+                          </Typography>
+                          <Typography as="p" variant="label2" mb={1}>
+                            {insurance.premiumMonthly}
+                          </Typography>
+                        </Box>
+                        <Box alignSelf="center">
+                          <ActionBUtton
+                            actions={actions}
+                            group="assets"
+                            keyId="lifeOrPensionInsurance"
+                            Akey="lifeInsurance"
+                            index={index}
+                            showComponent={showComponent}
+                            removeFinanceData={removeFinanceData}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  </Grid>
                 );
               })}
-            </Grid>
+            </>
           )}
 
           {applicantData.households?.['0']?.financialSituation?.assets?.totalSavingsPlans && (
@@ -556,10 +561,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalSavingsPlans?.currentValue
-                      }
+                      )}
                     </Typography>
                   </Box>
                   <Box>
@@ -601,8 +606,8 @@ function FinancialGroups() {
                     </Typography>
                     <Typography as="p" variant="label2">
                       {
-                        applicantData.households?.['0']?.financialSituation?.assets
-                          ?.totalOtherAssets.currentValue
+                        FormatNumber(applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalOtherAssets.currentValue)
                       }
                     </Typography>
                   </Box>
@@ -624,48 +629,50 @@ function FinancialGroups() {
 
           {applicantData.households?.['0']?.financialSituation?.incomes
             ?.incomeFromSidelineActivities && (
-            <Grid item xs={12} sm={6}>
+            <>
               {applicantData.households?.[
                 '0'
               ]?.financialSituation?.incomes?.incomeFromSidelineActivities.map((item, index) => {
                 return (
-                  <Box className="finance_grid_bg" key={index}>
-                    <Typography as="p" mb={2}>
-                      <Translations text="HOUSEHOLD.INCOME.INCOME_FROM_SECONDARY_EMPLOYMENT" />
-                    </Typography>
-                    <Stack direction="row" justifyContent="space-between" alignItems="start">
-                      <Box>
-                        <Typography as="p" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.amountMonthly}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography as="p" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.startOfActivity}
-                        </Typography>
-                      </Box>
-                      <Box alignSelf="center">
-                        <ActionBUtton
-                          actions={actions}
-                          group="incomes"
-                          keyId="incomeFromSidelineActivities"
-                          Akey="secondaryEmplyment"
-                          index={index}
-                          showComponent={showComponent}
-                          removeFinanceData={removeFinanceData}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
+                  <Grid item xs={12} sm={6}>
+                    <Box className="finance_grid_bg" key={index}>
+                      <Typography as="p" mb={2}>
+                        <Translations text="HOUSEHOLD.INCOME.INCOME_FROM_SECONDARY_EMPLOYMENT" />
+                      </Typography>
+                      <Stack direction="row" justifyContent="space-between" alignItems="start">
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {FormatNumber(item?.amountMonthly)}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {item?.startOfActivity}
+                          </Typography>
+                        </Box>
+                        <Box alignSelf="center">
+                          <ActionBUtton
+                            actions={actions}
+                            group="incomes"
+                            keyId="incomeFromSidelineActivities"
+                            Akey="secondaryEmplyment"
+                            index={index}
+                            showComponent={showComponent}
+                            removeFinanceData={removeFinanceData}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  </Grid>
                 );
               })}
-            </Grid>
+            </>
           )}
 
           {applicantData.households?.['0']?.financialSituation?.incomes
@@ -681,10 +688,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalUnlimitedSupplementaryPensionsMonthly?.amount
-                      }
+                      )}
                     </Typography>
                   </Box>
 
@@ -715,10 +722,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalSpousalSupport
-                      }
+                      )}
                     </Typography>
                   </Box>
 
@@ -750,10 +757,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalVariableIncomeMonthly
-                      }
+                      )}
                     </Typography>
                   </Box>
 
@@ -785,10 +792,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalOtherIncomeMonthly?.amount
-                      }
+                      )}
                     </Typography>
                   </Box>
 
@@ -819,10 +826,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalRentalExpenses?.amountMonthly
-                      }
+                      )}
                     </Typography>
                   </Box>
                   <Box>
@@ -854,41 +861,43 @@ function FinancialGroups() {
 
           {applicantData.households?.['0']?.financialSituation?.expenses
             ?.maintenanceObligationsMonthly && (
-            <Grid item xs={12} sm={6}>
+            <>
               {applicantData.households?.[
                 '0'
               ]?.financialSituation?.expenses?.maintenanceObligationsMonthly.map((item, index) => {
                 return (
-                  <Box className="finance_grid_bg" key={index}>
-                    <Typography as="p" mb={2}>
-                      <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" />
-                    </Typography>
-                    <Stack direction="row" justifyContent="space-between" alignItems="start">
-                      <Box>
-                        <Typography as="p" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item}
-                        </Typography>
-                      </Box>
+                  <Grid item xs={12} sm={6}>
+                    <Box className="finance_grid_bg" key={index}>
+                      <Typography as="p" mb={2}>
+                        <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" />
+                      </Typography>
+                      <Stack direction="row" justifyContent="space-between" alignItems="start">
+                        <Box>
+                          <Typography as="p" variant="label1" mb={1}>
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {FormatNumber(item)}
+                          </Typography>
+                        </Box>
 
-                      <Box alignSelf="center">
-                        <ActionBUtton
-                          actions={actions}
-                          group="expenses"
-                          keyId="maintenanceObligationsMonthly"
-                          Akey="maintenanceObligations"
-                          index={index}
-                          showComponent={showComponent}
-                          removeFinanceData={removeFinanceData}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
+                        <Box alignSelf="center">
+                          <ActionBUtton
+                            actions={actions}
+                            group="expenses"
+                            keyId="maintenanceObligationsMonthly"
+                            Akey="maintenanceObligations"
+                            index={index}
+                            showComponent={showComponent}
+                            removeFinanceData={removeFinanceData}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  </Grid>
                 );
               })}
-            </Grid>
+            </>
           )}
 
           {applicantData.households?.['0']?.financialSituation?.expenses
@@ -904,10 +913,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalPrivateHealthInsurancesMonthly
-                      }
+                      )}
                     </Typography>
                   </Box>
 
@@ -939,10 +948,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalOtherExpensesMonthly?.amount
-                      }
+                      )}
                     </Typography>
                   </Box>
 
@@ -974,10 +983,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalOtherInsuranceExpensesMonthly?.amount
-                      }
+                      )}
                     </Typography>
                   </Box>
 
@@ -997,78 +1006,15 @@ function FinancialGroups() {
           )}
 
           {applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans && (
-            <Grid item xs={12} sm={6}>
+            <>
               {applicantData.households?.[
                 '0'
               ]?.financialSituation?.liabilities?.installmentLoans.map((item, index) => {
                 return (
-                  <Box className="finance_grid_bg" key={index}>
-                    <Typography as="p" mb={2}>
-                      <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />
-                    </Typography>
-                    <Stack direction="row" justifyContent="space-between" alignItems="start">
-                      <Box flex={1}>
-                        <Grid container spacing={1}>
-                          <Grid item xs={12} sm={6}>
-                            <Typography as="p" variant="label1" mb={1}>
-                              <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {item?.rateMonthly}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <Typography as="p" variant="label1" mb={1}>
-                              <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {item?.creditor}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <Typography as="p" variant="label1" mb={1}>
-                              <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {item?.residualDebt}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <Typography as="p" variant="label1" mb={1}>
-                              <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {item?.endOfTerm}
-                            </Typography>
-                          </Grid>
-                        </Grid>
-                      </Box>
-
-                      <Box alignSelf="center">
-                        <ActionBUtton
-                          actions={actions}
-                          group="liabilities"
-                          keyId="installmentLoans"
-                          Akey="installmentLoad"
-                          index={index}
-                          showComponent={showComponent}
-                          removeFinanceData={removeFinanceData}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
-                );
-              })}
-            </Grid>
-          )}
-          {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan && (
-            <Grid item xs={12} sm={6}>
-              {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.map(
-                (item, index) => {
-                  return (
+                  <Grid item xs={12} sm={6}>
                     <Box className="finance_grid_bg" key={index}>
                       <Typography as="p" mb={2}>
-                        <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
+                        <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />
                       </Typography>
                       <Stack direction="row" justifyContent="space-between" alignItems="start">
                         <Box flex={1}>
@@ -1112,8 +1058,8 @@ function FinancialGroups() {
                           <ActionBUtton
                             actions={actions}
                             group="liabilities"
-                            keyId="personalLoan"
-                            Akey="privateLoan"
+                            keyId="installmentLoans"
+                            Akey="installmentLoad"
                             index={index}
                             showComponent={showComponent}
                             removeFinanceData={removeFinanceData}
@@ -1121,10 +1067,77 @@ function FinancialGroups() {
                         </Box>
                       </Stack>
                     </Box>
+                  </Grid>
+                );
+              })}
+            </>
+          )}
+          {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan && (
+            <>
+              {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.map(
+                (item, index) => {
+                  return (
+                    <Grid item xs={12} sm={6}>
+                      <Box className="finance_grid_bg" key={index}>
+                        <Typography as="p" mb={2}>
+                          <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
+                        </Typography>
+                        <Stack direction="row" justifyContent="space-between" alignItems="start">
+                          <Box flex={1}>
+                            <Grid container spacing={1}>
+                              <Grid item xs={12} sm={6}>
+                                <Typography as="p" variant="label1" mb={1}>
+                                  <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
+                                </Typography>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {item?.rateMonthly}
+                                </Typography>
+                              </Grid>
+                              <Grid item xs={12} sm={6}>
+                                <Typography as="p" variant="label1" mb={1}>
+                                  <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
+                                </Typography>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {item?.creditor}
+                                </Typography>
+                              </Grid>
+                              <Grid item xs={12} sm={6}>
+                                <Typography as="p" variant="label1" mb={1}>
+                                  <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
+                                </Typography>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {item?.residualDebt}
+                                </Typography>
+                              </Grid>
+                              <Grid item xs={12} sm={6}>
+                                <Typography as="p" variant="label1" mb={1}>
+                                  <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
+                                </Typography>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {item?.endOfTerm}
+                                </Typography>
+                              </Grid>
+                            </Grid>
+                          </Box>
+
+                          <Box alignSelf="center">
+                            <ActionBUtton
+                              actions={actions}
+                              group="liabilities"
+                              keyId="personalLoan"
+                              Akey="privateLoan"
+                              index={index}
+                              showComponent={showComponent}
+                              removeFinanceData={removeFinanceData}
+                            />
+                          </Box>
+                        </Stack>
+                      </Box>
+                    </Grid>
                   );
                 }
               )}
-            </Grid>
+            </>
           )}
 
           {applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities && (
@@ -1141,10 +1154,10 @@ function FinancialGroups() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
-                          {
+                          {FormatNumber(
                             applicantData.households?.['0']?.financialSituation?.liabilities
                               ?.otherLiabilities?.rateMonthly
-                          }
+                          )}
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>

@@ -14,6 +14,13 @@ import {
 import React, { useEffect, useState } from 'react';
 
 function LiabilitiesBlock() {
+  const {
+    applicantData,
+    setApplicantData,
+    setFormDirty,
+    liabilityCostCalculation,
+    calculationResults
+  } = useAuth();
   const [detach, setDetach] = useState({
     installmentLoans: {
       0: false,
@@ -49,12 +56,17 @@ function LiabilitiesBlock() {
     );
   }, []);
 
+  useEffect(() => {
+    liabilityCostCalculation(applicantData);
+  }, [applicantData]);
+
   const detachHandler = (e, name, i) => {
     setDetach((prev) => ({ ...prev, [name]: { ...prev[name], [i]: e } }));
     if (name === 'installmentLoans') {
       let asset =
         applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
       asset[i]['isRemoved'] = e;
+
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -68,11 +80,11 @@ function LiabilitiesBlock() {
           }
         }))
       }));
+      // liabilityCostCalculation('installmentLoans', applicantData);
     }
     if (name === 'personalLoan') {
       let asset = applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan;
       asset[i]['isRemoved'] = e;
-      // console.log(e);
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -86,6 +98,7 @@ function LiabilitiesBlock() {
           }
         }))
       }));
+      // liabilityCostCalculation('personalLoan', applicantData);
     }
     if (name === 'otherLiabilities') {
       let asset =
@@ -104,6 +117,7 @@ function LiabilitiesBlock() {
           }
         }))
       }));
+      // liabilityCostCalculation('otherLiabilities', applicantData);
     }
   };
 
@@ -112,6 +126,7 @@ function LiabilitiesBlock() {
       let asset =
         applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
       asset[i]['residualDebt'] = e.target.value;
+      // liabilityCostCalculation(e.target.value);
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -125,6 +140,7 @@ function LiabilitiesBlock() {
           }
         }))
       }));
+      // liabilityCostCalculation('installmentLoans', applicantData);
     }
     if (name === 'personalLoan') {
       let asset = applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan;
@@ -142,11 +158,14 @@ function LiabilitiesBlock() {
           }
         }))
       }));
+      // liabilityCostCalculation('personalLoan', applicantData);
     }
     if (name === 'otherLiabilities') {
       let asset =
         applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities;
       asset['residualDebt'] = e.target.value;
+      // liabilityCostCalculation(e.target.value);
+
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -160,16 +179,10 @@ function LiabilitiesBlock() {
           }
         }))
       }));
+      // liabilityCostCalculation('otherLiabilities', applicantData);
     }
   };
 
-  const {
-    applicantData,
-    setApplicantData,
-    setFormDirty,
-    financialNeedsCalculation,
-    calculationResults
-  } = useAuth();
   return (
     <>
       {(applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
@@ -180,7 +193,9 @@ function LiabilitiesBlock() {
             <>
               <Stack direction="row" justifyContent="space-between">
                 <Typography as="p">Verbindlichkeiten Haushalt: </Typography>
-                <Typography as="p">Abzulösende Restschulden:0 €</Typography>
+                <Typography as="p">
+                  Abzulösende Restschulden:{calculationResults.liabilityCost} €
+                </Typography>
               </Stack>
               {applicantData.households?.[
                 '0'
@@ -230,17 +245,19 @@ function LiabilitiesBlock() {
                         row
                         name="detach"
                         value={detach['installmentLoans']?.[index]}
-                        onChange={(e) => detachHandler(e.target.value, 'installmentLoans', index)}>
+                        onChange={(e) =>
+                          detachHandler(e.target.value === 'true', 'installmentLoans', index)
+                        }>
                         <FormControlLabel
                           sx={{ fontSize: '14px' }}
-                          checked={detach['installmentLoans']?.[index] === 'true'}
+                          checked={detach['installmentLoans']?.[index] === true}
                           value={true}
                           control={<Radio size="small" />}
                           label={<Translations text="COMMON.YES" />}
                         />
                         <FormControlLabel
                           sx={{ fontSize: '14px' }}
-                          checked={detach['installmentLoans']?.[index] === 'false'}
+                          checked={detach['installmentLoans']?.[index] === false}
                           value={false}
                           control={<Radio size="small" />}
                           label={<Translations text="COMMON.NO" />}
@@ -249,7 +266,7 @@ function LiabilitiesBlock() {
                     </Box>
                     <Box
                       sx={
-                        detach['installmentLoans']?.[index] === 'true'
+                        detach['installmentLoans']?.[index] === true
                           ? { opacity: '1' }
                           : { opacity: '0' }
                       }>
@@ -323,17 +340,19 @@ function LiabilitiesBlock() {
                             row
                             name="detach"
                             value={detach['personalLoan']?.[index]}
-                            onChange={(e) => detachHandler(e.target.value, 'personalLoan', index)}>
+                            onChange={(e) =>
+                              detachHandler(e.target.value === 'true', 'personalLoan', index)
+                            }>
                             <FormControlLabel
                               sx={{ fontSize: '14px' }}
-                              checked={detach['personalLoan']?.[index] === 'true'}
+                              checked={detach['personalLoan']?.[index] === true}
                               value={true}
                               control={<Radio size="small" />}
                               label={<Translations text="COMMON.YES" />}
                             />
                             <FormControlLabel
                               sx={{ fontSize: '14px' }}
-                              checked={detach['personalLoan']?.[index] === 'false'}
+                              checked={detach['personalLoan']?.[index] === false}
                               value={false}
                               control={<Radio size="small" />}
                               label={<Translations text="COMMON.NO" />}
@@ -342,7 +361,7 @@ function LiabilitiesBlock() {
                         </Box>
                         <Box
                           sx={
-                            detach['personalLoan']?.[index] === 'true'
+                            detach['personalLoan']?.[index] === true
                               ? { opacity: '1' }
                               : { opacity: '0' }
                           }>
@@ -399,23 +418,24 @@ function LiabilitiesBlock() {
                   <Typography as="label" variant="label4" mb={1}>
                     Ablösen?
                   </Typography>
-                  {/* {console.log(Boolean(detach['personalLoan']?.[index]) === true)} */}
                   <RadioGroup
                     size="small"
                     row
                     name="detach"
                     value={detach['otherLiabilities']?.[0]}
-                    onChange={(e) => detachHandler(e.target.value, 'otherLiabilities', 0)}>
+                    onChange={(e) =>
+                      detachHandler(e.target.value === 'true', 'otherLiabilities', 0)
+                    }>
                     <FormControlLabel
                       sx={{ fontSize: '14px' }}
-                      checked={detach['otherLiabilities']?.[0] === 'true'}
+                      checked={detach['otherLiabilities']?.[0] === true}
                       value={true}
                       control={<Radio size="small" />}
                       label={<Translations text="COMMON.YES" />}
                     />
                     <FormControlLabel
                       sx={{ fontSize: '14px' }}
-                      checked={detach['otherLiabilities']?.[0] === 'false'}
+                      checked={detach['otherLiabilities']?.[0] === false}
                       value={false}
                       control={<Radio size="small" />}
                       label={<Translations text="COMMON.NO" />}
@@ -424,7 +444,7 @@ function LiabilitiesBlock() {
                 </Box>
                 <Box
                   sx={
-                    detach['otherLiabilities']?.[0] === 'true' ? { opacity: '1' } : { opacity: '0' }
+                    detach['otherLiabilities']?.[0] === true ? { opacity: '1' } : { opacity: '0' }
                   }>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />

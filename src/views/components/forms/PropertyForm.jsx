@@ -84,7 +84,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
                 '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
                 existingImmobilien:
                   household?.financialSituation?.existingImmobilienCapture?.existingImmobilien
-                    .length > 0
+                    ?.length > 0
                     ? [
                         ...household.financialSituation.existingImmobilienCapture
                           .existingImmobilien,

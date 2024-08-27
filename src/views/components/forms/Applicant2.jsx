@@ -50,7 +50,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
         : FormInitialstate.applicant,
     enableReinitialize: true,
     onSubmit: (values) => {
-      console.log('second applicant values', values);
       // debugger
       let ranDomId;
       if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
@@ -68,10 +67,37 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     if (submitForms) {
       submit();
     }
+
     if (Object.keys(formik.errors).length > 0) {
       return setSubmitForms(false);
     }
   }, [submitForms]);
+
+  const createRefrenceId = (e) => {
+    let val = e.target.value;
+    if (val && !applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
+      let ranDomId;
+      if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
+        ranDomId = uid.rnd();
+      } else {
+        ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
+      }
+
+      // setApplicantData((prevState) => ({
+      //   ...prevState,
+      //   households: prevState.households.map((household) => ({
+      //     ...household,
+      //     applicants: {
+      //       ...household.applicants,
+      //       secondApplicant: {
+      //         ...household?.applicants?.secondApplicant,
+      //         referenceId: ranDomId
+      //       }
+      //     }
+      //   }))
+      // }));
+    }
+  };
 
   const submit = () => {
     formik.submitForm();
@@ -178,6 +204,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 name={`personData.person.firstName`}
                 value={formik.values.personData?.person?.firstName}
                 onChange={formik.handleChange}
+                onBlur={createRefrenceId}
                 error={
                   formik.touched.personData?.person?.firstName &&
                   Boolean(formik.errors.personData?.person?.firstName)
@@ -400,7 +427,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             {serverDateFormat(formik.values.livingSituation?.residenseSince) &&
             !showPreviousAddress ? (
-              <Grid item xs={12} sm={6}>
+              <Grid item xs={12} sm={7}>
                 <Typography>&nbsp;</Typography>
                 {new Date().getFullYear() -
                   moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
@@ -408,7 +435,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   <Button
                     fullWidth
                     variant="outlined"
-                    sx={{ height: '32px', marginTop: '2px' }}
+                    sx={{ height: '32px', marginTop: '2px', fontSize: '13px' }}
                     onClick={() => setShowPreviousAddress(true)}>
                     <Translations text="HOUSEHOLD.SHOW_PREVIOUS_BTN_TEXT" />
                   </Button>

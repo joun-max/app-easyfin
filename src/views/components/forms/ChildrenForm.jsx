@@ -110,7 +110,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             </RadioGroup>
           </FormControl>
         </Box>
-        {console.log('aaaaaaaacccc', item)}
+      
         {(item.ismaintenance === 'true' || item.maintenance) && (
           <Box flexBasis={'10%'}>
             <Typography as="label" variant="label4" mb={1}>

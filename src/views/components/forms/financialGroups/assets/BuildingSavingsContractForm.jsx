@@ -53,13 +53,14 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
     )
   });
   const formik = useFormik({
-    initialValues: applicantData.households?.['0']?.financialSituation?.assets
-      ?.buildingSavingContracts.length>0
-      ? {
-          buildingSavingContracts:
-            applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
-        }
-      : initialState,
+    initialValues:
+      applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts?.length >
+      0
+        ? {
+            buildingSavingContracts:
+              applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
+          }
+        : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
       setFormDirty(!!formik.dirty);
@@ -191,7 +192,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                     <Grid item xs={12}>
                       <FormControl fullWidth size="small">
                         <Typography as="p" variant="label1" mb={1}>
-                        Bausparkasse
+                          Bausparkasse
                         </Typography>
                         <Select
                           name={`buildingSavingContracts[${index}].savingsBank`}
@@ -200,13 +201,19 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                           <MenuItem value="">Wähle bitte ...</MenuItem>
                           <MenuItem value="AACHENER_BAUSPARKASSE">Aachener Bausparkasse</MenuItem>
                           <MenuItem value="ALTE_LEIPZIGER_BAUSPAR">Alte Leipziger Bauspar</MenuItem>
-                          <MenuItem value="ALTE_LEIPZIGER_BAUSPAR_RATENKREDIT">Alte Leipziger Bauspar Ratenkredit</MenuItem>
+                          <MenuItem value="ALTE_LEIPZIGER_BAUSPAR_RATENKREDIT">
+                            Alte Leipziger Bauspar Ratenkredit
+                          </MenuItem>
                           <MenuItem value="BAUSPARKASSE_MAINZ">BKM</MenuItem>
-                          <MenuItem value="BAUSPARKASSE_SCHWAEBISCH_HALL">BSK Schwäbisch Hall</MenuItem>
+                          <MenuItem value="BAUSPARKASSE_SCHWAEBISCH_HALL">
+                            BSK Schwäbisch Hall
+                          </MenuItem>
                           <MenuItem value="BHW">BHW Bausparkasse</MenuItem>
                           <MenuItem value="BSQ_BAUSPAR">BSQ Bauspar</MenuItem>
                           <MenuItem value="DEBEKA_BAUSPARKASSE">Debeka Bausparkasse</MenuItem>
-                          <MenuItem value="DEUTSCHE_BANK_BAUSPAR">BHW (für Deutsche Bank Wohndarlehen)</MenuItem>
+                          <MenuItem value="DEUTSCHE_BANK_BAUSPAR">
+                            BHW (für Deutsche Bank Wohndarlehen)
+                          </MenuItem>
                           <MenuItem value="BADENIA">Badenia</MenuItem>
                           <MenuItem value="DEUTSCHER_RING">start:bausparkasse</MenuItem>
                           <MenuItem value="LBS_BAYERN">LBS Süd (Marktgebiet Bayern)</MenuItem>

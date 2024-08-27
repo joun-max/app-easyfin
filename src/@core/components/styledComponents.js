@@ -8,11 +8,12 @@ import {
   Stack,
   Autocomplete,
   Button,
-  FormControlLabel,
+  FormControlLabel
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
+import { right } from '@popperjs/core';
 
 export const CsFormLabel = styled(FormLabel)(({ theme }) => ({
   color: '#222',
@@ -27,7 +28,7 @@ export const CsFormLabel = styled(FormLabel)(({ theme }) => ({
 export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   borderRadius: '3px',
   backgroundColor: theme.palette.common.white,
-  height: '30px',
+  height: '27px',
   fontSize: '14px',
   '& .text_area': {
     height: 'auto !important',
@@ -37,11 +38,13 @@ export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   },
   '& .MuiInputBase-root': {
     borderRadius: '3px',
-    height: '30px',
-    fontSize: '14px'
+    height: '27px',
+    fontSize: '14px',
+    padding: '0px !important',
+    paddingRight: '6px !important'
   },
   '& .MuiInputBase-input': {
-    padding: '4px 8px'
+    padding: '2px 6px'
   }
 }));
 
@@ -70,11 +73,10 @@ export const CsTextFieldXS = styled(TextField)(({ theme }) => ({
 }));
 
 export const CsAutoCompleteSM = styled(Autocomplete)(() => ({
-  height: '30px',
+  height: '27px',
   borderRadius: '3px',
-  "& .MuiInputBase-sizeSmall":{
-    paddingTop:"2px !important",
-    
+  '& .MuiInputBase-sizeSmall': {
+    paddingTop: '2px !important'
   },
   '& .MuiInputBase-root': {
     borderRadius: '3px',
@@ -99,7 +101,7 @@ export const CsTextAreaSM = styled(TextField)(({ theme }) => ({
 
 export const CsSelectSM = styled(Select)(({ theme }) => ({
   backgroundColor: theme.palette.common.white,
-  height: '30px',
+  height: '27px',
   fontSize: '14px',
   borderRadius: '3px',
   '&.large': {
@@ -110,6 +112,12 @@ export const CsSelectSM = styled(Select)(({ theme }) => ({
   },
   '& .MuiInputBase-root': {
     height: '30px'
+  },
+  '& .MuiOutlinedInput-input': {
+    padding: '2.5px 6px'
+  },
+  '& .MuiSelect-icon': {
+    right: 0
   },
   '& .MuiMenuItem-root': {
     margin: '0rem 0.5rem 0.3rem !important',
@@ -311,6 +319,6 @@ export const CustomeToolTip = styled(({ className, ...props }) => (
     color: 'rgba(0, 0, 0, 0.87)',
     boxShadow: theme.shadows[1],
     fontSize: 11,
-    padding:"8px"
-  },
+    padding: '8px'
+  }
 }));

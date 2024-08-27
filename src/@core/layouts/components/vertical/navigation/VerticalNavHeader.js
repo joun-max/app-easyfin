@@ -63,7 +63,7 @@ const VerticalNavHeader = props => {
       if (userNavMenuBranding) {
         return 0
       } else {
-        return (collapsedNavWidth - navigationBorderWidth - 32) / 8
+        return (collapsedNavWidth - navigationBorderWidth - 50) / 8
       }
     } else {
       return 4.5

@@ -57,7 +57,8 @@ function LifeInsurance({ closeSideBar }) {
   });
   const formik = useFormik({
     initialValues:
-      applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance.length > 0
+      applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance?.length >
+      0
         ? {
             lifeOrPensionInsurance:
               applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance

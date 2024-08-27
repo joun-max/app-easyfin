@@ -2,19 +2,22 @@ const navigation = () => {
   return [
     {
       title: 'MENU.HOME',
-      path: '/home',
-      icon: 'tabler:smart-home'
+      path: '/dashboard',
+      icon: 'material-symbols-light:dashboard-outline',
+      view: 'ALL'
     },
     {
       title: 'MENU.LOAN_APPLICATION',
       path: '/dashboard/partner/applicants',
-      icon: 'tabler:clipboard-list'
+      icon: 'tabler:clipboard-list',
+      view: 'ALL'
     },
     {
       title: 'MENU.PARTNER',
       path: '/partner',
-      icon: 'carbon:user',
+      icon: 'ph:handshake-thin',
       badgeColor: 'primary',
+      view: 'OWNER',
       children: [
         {
           title: 'MENU.INVITES',
@@ -33,12 +36,14 @@ const navigation = () => {
     {
       title: 'MENU.CUSTOMERS',
       path: '/dashboard/customers',
-      icon: 'icon-park-outline:customer'
+      icon: 'ph:users-three-thin',
+      view: 'ALL'
     },
     {
       title: 'MENU.SETTINGS',
       path: '/settings',
-      icon: 'lets-icons:setting-line-light'
+      icon: 'lets-icons:setting-line-light',
+      view: 'ALL'
     }
   ];
 };
