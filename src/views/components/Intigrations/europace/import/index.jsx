@@ -32,11 +32,13 @@ import Imp1 from '@/images/Ahmad.png';
 import Imp2 from '@/images/mast2.png';
 import Imp3 from '@/images/mat4.png';
 import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private/Intigrations';
+import { useRouter } from 'next/router';
 
 function EuropaseImport({ close, integrations }) {
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
   const [importId, setImportId] = useState(null);
+  const router = useRouter();
   const initialState = {
     service: 'BAUFI_SMART',
     account: '',
@@ -76,9 +78,13 @@ function EuropaseImport({ close, integrations }) {
     let data = await ImportFromEuropaceApi(sendData);
     if (data) {
       setLoading(false);
+      toast.success(
+        'Successfully fetched data from europace. Click on import to create loan application'
+      );
       setImportId(data.data.importId);
     } else {
       setLoading(false);
+      toast.error('Failed to fetched data from europace.');
     }
     try {
     } catch (error) {
@@ -92,10 +98,10 @@ function EuropaseImport({ close, integrations }) {
       if (importId) {
         let save = await saveImportDataApi(importId);
         if (save && save.success) {
-          setSaveLoading(false);
           setImportId(null);
           formik.resetForm();
           toast.success('Imported successfully');
+          router.push('/dashboard/partner/applicants');
         } else {
           setSaveLoading(false);
           setImportId(null);

@@ -19,7 +19,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
 function ForwardLoan({ close, editKey = undefined, amount }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {
@@ -44,7 +44,7 @@ function ForwardLoan({ close, editKey = undefined, amount }) {
     provision: ''
   };
   useEffect(() => {
-    formik.setFieldValue('loanAmount', Math.abs(amount));
+    if (editKey === undefined) formik.setFieldValue('loanAmount', Math.abs(amount));
   }, [amount]);
   const formik = useFormik({
     initialValues:
@@ -52,6 +52,7 @@ function ForwardLoan({ close, editKey = undefined, amount }) {
         ? applicantData?.financeRequirement?.financingModules?.[editKey]
         : initialState,
     onSubmit: (values) => {
+      debugger;
       if (editKey !== undefined || editKey === 0) {
         let moduli = applicantData?.financeRequirement?.financingModules;
         moduli[editKey] = {

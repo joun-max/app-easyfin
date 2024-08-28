@@ -17,7 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum } from '@/utils/LoanAppEnums ';
 
 function PersonalLoan({ close, editKey = undefined,amount }) {
-  const { applicantData, setApplicantData } = useAuth();
+ const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
 
   const initialState = {
     referenceId: '',

@@ -1,6 +1,7 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import { FormatNumber } from '@/utils/Formator';
 import { getLoanTypeName } from '@/utils/hepler';
 import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
 import { Stack, Typography, Box, RadioGroup, FormControlLabel, Radio } from '@mui/material';
@@ -89,7 +90,7 @@ function ImmobileBlocks() {
           <Stack direction="row" justifyContent="space-between">
             <Typography as="p">Darlehen des Finanzierungsobjekts</Typography>
             <Typography as="p">
-              Abzulösende Restschulden:{calculationResults.immobileCost} €
+              Abzulösende Restschulden:{FormatNumber(calculationResults.immobileCost)} €
             </Typography>
           </Stack>
           <Box background="common.white" mt={1} mb={3}>
@@ -169,12 +170,7 @@ function ImmobileBlocks() {
                       <Box
                         minWidth={150}
                         width="150px"
-                        sx={
-                          detach?.[index] == 'true' ||
-                          item?.loan?.residualDebt?.forTheReplacementDate
-                            ? { diaplay: 'block' }
-                            : { display: 'none' }
-                        }>
+                        sx={detach?.[index] === true ? { diaplay: 'block' } : { display: 'none' }}>
                         <Typography as="label" variant="label4" mb={1}>
                           Abzulösender Betrag
                         </Typography>
@@ -189,9 +185,7 @@ function ImmobileBlocks() {
                       <Box
                         minWidth={150}
                         width={'150px'}
-                        sx={
-                          detach?.[index] == 'false' ? { diaplay: 'block' } : { display: 'none' }
-                        }>
+                        sx={detach?.[index] === false ? { diaplay: 'block' } : { display: 'none' }}>
                         <Typography as="label" variant="label4" mb={1}>
                           Tritt im Rang zurück?
                         </Typography>

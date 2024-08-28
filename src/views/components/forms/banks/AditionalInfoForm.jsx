@@ -46,7 +46,6 @@ const AditionalInfoForm = ({ submitForms, setSubmitForms, name }) => {
   });
 
   const handleSubmit = (values) => {
-    console.log('VALUESSSSSSSSSSS', values);
     setApplicantData((prevState) => {
       const newHouseholds = [...prevState.households];
       const household = newHouseholds[0];
@@ -55,7 +54,7 @@ const AditionalInfoForm = ({ submitForms, setSubmitForms, name }) => {
       applicants[name] = {
         ...applicants[name],
         additionalInfo: {
-          ...applicants[name].additionalInfo,
+          ...applicants[name]?.additionalInfo,
           identificationData: values
         }
       };

@@ -49,6 +49,7 @@ function SavingBalanceForm({ closeSideBar }) {
             <Translations text="HOUSEHOLD.FORM_FIELDS.CREDIT" />
           </Typography>
           <TextField
+            autoFocus
             fullWidth
             size="small"
             type="text"

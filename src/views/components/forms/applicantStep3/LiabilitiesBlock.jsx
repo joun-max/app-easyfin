@@ -1,6 +1,7 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import { FormatNumber } from '@/utils/Formator';
 import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
 import {
   Stack,
@@ -42,7 +43,7 @@ function LiabilitiesBlock() {
       (item, i) => {
         setDetach((prev) => ({
           ...prev,
-          installmentLoans: { ...prev.installmentLoans, [i]: String(item.isRemoved) }
+          installmentLoans: { ...prev.installmentLoans, [i]: item.isRemoved }
         }));
       }
     );
@@ -50,10 +51,20 @@ function LiabilitiesBlock() {
       (item, i) => {
         setDetach((prev) => ({
           ...prev,
-          personalLoan: { ...prev.personalLoan, [i]: String(item.isRemoved) }
+          personalLoan: { ...prev.personalLoan, [i]: item.isRemoved }
         }));
       }
     );
+    if (applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities) {
+      setDetach((prev) => ({
+        ...prev,
+        personalLoan: {
+          ...prev.otherLiabilities,
+          [0]: applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities
+            .isRemoved
+        }
+      }));
+    }
   }, []);
 
   useEffect(() => {
@@ -185,6 +196,7 @@ function LiabilitiesBlock() {
 
   return (
     <>
+      {console.log('detach', detach)}
       {(applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
         applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
         applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities) && (
@@ -194,7 +206,7 @@ function LiabilitiesBlock() {
               <Stack direction="row" justifyContent="space-between">
                 <Typography as="p">Verbindlichkeiten Haushalt: </Typography>
                 <Typography as="p">
-                  Abzulösende Restschulden:{calculationResults.liabilityCost} €
+                  Abzulösende Restschulden:{FormatNumber(calculationResults.liabilityCost)} €
                 </Typography>
               </Stack>
               {applicantData.households?.[
@@ -214,7 +226,7 @@ function LiabilitiesBlock() {
                         ? { borderBottom: '1px solid #000' }
                         : {}
                     }>
-                    <Box>
+                    <Box flexBasis={'8%'}>
                       <Typography as="label" variant="label4" mb={1}>
                         <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />
                       </Typography>
@@ -309,7 +321,7 @@ function LiabilitiesBlock() {
                             ? { borderBottom: '1px solid #000' }
                             : {}
                         }>
-                        <Box>
+                        <Box flexBasis={'8%'}>
                           <Typography as="label" variant="label4" mb={1}>
                             <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
                           </Typography>
@@ -387,7 +399,7 @@ function LiabilitiesBlock() {
                 justifyContent="space-between"
                 alignItems="start"
                 key={`other_installment`}>
-                <Box>
+                <Box flexBasis={'8%'}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.LIABILITIES.OTHER_LIABILITIES" />
                   </Typography>

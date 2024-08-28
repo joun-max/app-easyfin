@@ -47,6 +47,7 @@ function StocksForm({ closeSideBar }) {
             <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
           </Typography>
           <TextField
+            autoFocus
             fullWidth
             size="small"
             type="number"

@@ -126,6 +126,7 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
                   </Typography>
                   <TextField
                     fullWidth
+                    autoFocus
                     size="small"
                     type="number"
                     className="w-100 c_input"

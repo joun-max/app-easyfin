@@ -77,10 +77,10 @@ function PropertyBlock({ submitForms, collectData }) {
   const clearProperty = () => {
     setApplicantData((prevData) => ({
       ...prevData,
-      households: prevData.households.map((household) => ({
+      households: prevData?.households?.map((household) => ({
         ...household,
         financialSituation: {
-          ...household.financialSituation,
+          ...household?.financialSituation,
           existingImmobilienCapture: {
             '@type': 'KEINE_BESTEHENDEN_IMMOBILIEN'
           }
@@ -115,16 +115,16 @@ function PropertyBlock({ submitForms, collectData }) {
     let refApplicant =
       applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
         ?.existingImmobilien;
-    let remainImobile = refApplicant.filter((immo, i) => i !== index);
+    let remainImobile = refApplicant?.filter((immo, i) => i !== index);
 
     setApplicantData((prevState) => ({
       ...prevState,
-      households: prevState.households.map((household) => ({
+      households: prevState?.households?.map((household) => ({
         ...household,
         financialSituation: {
-          ...household.financialSituation,
+          ...household?.financialSituation,
           existingImmobilienCapture: {
-            ...household.financialSituation.existingImmobilienCapture,
+            ...household?.financialSituation?.existingImmobilienCapture,
             existingImmobilien: remainImobile
           }
         }
@@ -246,11 +246,15 @@ function PropertyBlock({ submitForms, collectData }) {
                           {item?.marketValue}
                         </Typography>
                       </Grid>
-                      {/* <Grid item xs={12} sm={2}>
-                         <Typography as="label" variant="label1" mb={1}>Total living space</Typography>
-                        <Typography as="p" variant='label2'>{item?.livingSpace}</Typography>
+                      <Grid item xs={12} sm={2}>
+                        <Typography as="label" variant="label1" mb={1}>
+                          <Translations text="REAL_ESTATE.USE.TOTAL_LIVING_SPACE" />
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item?.immobilie?.typ?.building?.use?.reside?.totalArea}
+                        </Typography>
                       </Grid>
-                      <Grid item xs={12} sm={4}>
+                      {/* <Grid item xs={12} sm={4}>
                          <Typography as="label" variant="label1" mb={1}>How is the property used</Typography>
                         <Typography as="p" variant='label2'>{item?.propertyUses}</Typography>
                       </Grid> */}

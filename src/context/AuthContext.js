@@ -52,7 +52,7 @@ const AuthProvider = ({ children }) => {
     propertySell: 0,
     additional: 0,
     liabilityCost: 0,
-    immobileCost:0
+    immobileCost: 0
   });
   // ** Hooks
   const router = useRouter();
@@ -493,7 +493,7 @@ const AuthProvider = ({ children }) => {
 
   function calculateTotalResidualDebt(data) {
     let totalResidualDebt = 0;
-
+    console.log(data);
     const addResidualDebt = (residualDebt, isRemoved) => {
       const debtValue = parseFloat(residualDebt) || 0; // Convert to number or default to 0
       if (isRemoved && debtValue > 0) {
@@ -524,35 +524,39 @@ const AuthProvider = ({ children }) => {
   }
 
   const liabilityCostCalculation = (data) => {
+    
     let total = calculateTotalResidualDebt(data.households?.['0']?.financialSituation?.liabilities);
 
     setCaculationResults((prev) => ({ ...prev, liabilityCost: total, total: prev?.total + total }));
   };
 
   const sumResidualDebt = (condition, loansArray) => {
-    return loansArray.reduce((sum, loan, index) => {
-      console.log(loan?.loan);
-      const residualDebtValue = loan?.loan?.residualDebt?.forTheReplacementDate
-        ? parseInt(loan?.loan?.residualDebt?.forTheReplacementDate)
-        : 0;
-      if (condition[index] === true) {
-        return sum + residualDebtValue; // Add if isRemoved is true
-      } else {
-        return sum - residualDebtValue; // Subtract if isRemoved is false
+    let totalResidualDebt = 0;
+    const addResidualDebt = (residualDebt, isRemoved) => {
+      const debtValue = parseFloat(residualDebt) || 0; // Convert to number or default to 0
+      if (isRemoved && debtValue > 0) {
+        totalResidualDebt += debtValue;
       }
-    }, 0);
+    };
+    if (Array.isArray(loansArray)) {
+      loansArray.forEach((loan, index) => {
+        addResidualDebt(loan.loan.residualDebt.forTheReplacementDate, condition[index]);
+      });
+    }
+
+    return totalResidualDebt;
   };
   const immobileCostCalculation = (detach, data) => {
     let total = sumResidualDebt(detach, data?.financeObject?.loanListCapture?.loanList);
+  
 
-    if (total > 0) {
+    if (total >= 0) {
       setCaculationResults((prev) => ({
         ...prev,
         immobileCost: total,
         total: prev?.total + total
       }));
     }
-    console.log(total);
   };
 
   const getPrice = (name, formik) => {

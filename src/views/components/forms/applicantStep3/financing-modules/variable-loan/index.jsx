@@ -19,7 +19,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
 function VariableLoan({ close, editKey = undefined, amount }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {

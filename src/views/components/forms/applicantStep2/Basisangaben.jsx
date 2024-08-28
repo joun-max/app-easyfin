@@ -22,6 +22,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { zipCity } from '@/data/zipCity';
 import Translations from '@/layouts/components/Translations';
+import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
 
 function Basisangaben({
   type,
@@ -46,8 +47,6 @@ function Basisangaben({
         if (type) {
           collectData('building', values);
         } else {
-          console.log('VALUES', applicantData);
-
           setApplicantData((prevState) => ({
             ...prevState,
             financeObject: {
@@ -248,7 +247,6 @@ function Basisangaben({
             {formik.touched.plotSize && formik.errors.plotSize}
           </Typography>
         </Grid>
-
         {/* property type */}
         {['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
@@ -300,36 +298,43 @@ function Basisangaben({
             </FormControl>
           </Grid>
         )}
-
         {/* building object */}
-        {[
-          'DOPPELHAUSHAELFTE',
-          'EIGENTUMSWOHNUNG',
-          'EINFAMILIENHAUS',
-          'IMMOBILIE_OHNE_TYP',
-          'MEHRFAMILIENHAUS',
-          'REIHENHAUS',
-          'ZWEIFAMILIENHAUS'
-        ].includes(formik.values?.immobilie?.typ?.['@type']) && (
-          <>
-            <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.YEAR_OF_CONSTRUCTION" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                name="immobilie.typ.building.constructionYear"
-                value={formik.values?.immobilie?.typ?.building?.constructionYear}
-                onChange={formik.handleChange}
-              />
-            </Grid>
-          </>
-        )}
+
+        {(applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+          FinancePurposeEnum.ANSCHLUSSFINANZIERUNG ||
+          applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+            FinancePurposeEnum.KAPITALBESCHAFFUNG ||
+          applicantData?.financeRequirement?.finPurpose?.['@type'] === FinancePurposeEnum.KAUF ||
+          applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+            FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU ||
+          applicantData?.financeRequirement?.finPurpose?.['@type'] ===
+            FinancePurposeEnum.ANSCHLUSSFINANZIERUNG) &&
+          [
+            'DOPPELHAUSHAELFTE',
+            'EIGENTUMSWOHNUNG',
+            'EINFAMILIENHAUS',
+            'IMMOBILIE_OHNE_TYP',
+            'MEHRFAMILIENHAUS',
+            'REIHENHAUS',
+            'ZWEIFAMILIENHAUS'
+          ].includes(formik.values?.immobilie?.typ?.['@type']) && (
+            <>
+              <Grid item xs={12} sm={3}>
+                <Typography as="label" variant="label4" mb={1}>
+                  <Translations text="REAL_ESTATE.BASIC_INFO.YEAR_OF_CONSTRUCTION" />
+                </Typography>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  name="immobilie.typ.building.constructionYear"
+                  value={formik.values?.immobilie?.typ?.building?.constructionYear}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+            </>
+          )}
         {/* building object ends*/}
-
         {/* house type */}
-
         {['MEHRFAMILIENHAUS', 'REIHENHAUS', 'ZWEIFAMILIENHAUS'].includes(
           formik.values?.immobilie?.typ?.['@type']
         ) && (
@@ -448,7 +453,6 @@ function Basisangaben({
             </FormControl>
           </Grid>
         )}
-
         {/* fabricated */}
         {['DOPPELHAUSHAELFTE', 'EINFAMILIENHAUS', 'ZWEIFAMILIENHAUS'].includes(
           formik.values?.immobilie?.typ?.['@type']
@@ -480,7 +484,6 @@ function Basisangaben({
             </FormControl>
           </Grid>
         )}
-
         {/* Useable areas */}
         {[
           'DOPPELHAUSHAELFTE',
@@ -490,9 +493,7 @@ function Basisangaben({
           'ZWEIFAMILIENHAUS'
         ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
-            <Grid item xs={12}>
-             
-            </Grid>
+            <Grid item xs={12}></Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.ATTIC" />
@@ -563,7 +564,6 @@ function Basisangaben({
             </Grid>
           </>
         )}
-
         {/* co-owner share */}
         {['EIGENTUMSWOHNUNG'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
@@ -608,7 +608,6 @@ function Basisangaben({
             </Grid>
           </>
         )}
-
         {['EIGENTUMSWOHNUNG', 'MEHRFAMILIENHAUS'].includes(
           formik.values?.immobilie?.typ?.['@type']
         ) && (

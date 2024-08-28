@@ -26,19 +26,34 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
     immobilie: {
       address: {
         street: '',
-        houseNo: '',
-        plz: '',
-        ort: ''
+        plz: ''
+      },
+      immobilie: {
+        typ: {
+          building: {
+            use: {
+              reside: {
+                totalArea: ''
+              }
+            }
+          }
+        }
       }
     },
     marketValue: ''
   };
+  const digitsOnly = (value) => /^\d+$/.test(value);
   const Schema = yup.object({
     immobilie: yup.object({
       address: yup.object({
         street: yup.string().required('Field is required'),
         houseNo: yup.string().required('Field is required'),
-        plz: yup.string().required('Field is required'),
+        plz: yup
+          .string()
+          .test('Digits only', 'The field should have digits only', digitsOnly)
+          .min(5, ' must be at least 5 characters')
+          .max(5, ' must be at least 5 characters')
+          .required('Field is required'),
         ort: yup.string().required('Field is required')
       })
     }),
@@ -52,7 +67,6 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      console.log('property', editIndex);
       let property =
         applicantData.households?.[0]?.financialSituation?.existingImmobilienCapture
           ?.existingImmobilien;
@@ -111,12 +125,14 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
+      {console.log(formik.errors)}
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
           <TextField
+            autoFocus
             fullWidth
             size="small"
             type="text"
@@ -124,10 +140,14 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             name="immobilie.address.street"
             value={formik.values.immobilie?.address?.street}
             onChange={formik.handleChange}
+            error={
+              formik.touched.immobilie?.address?.street &&
+              Boolean(formik.errors?.immobilie?.address?.street)
+            }
+            helperText={
+              formik.touched?.immobilie?.address?.street && formik.errors?.immobilie?.address.street
+            }
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.street && formik.errors.street}
-          </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
@@ -159,48 +179,51 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             value={formik.values.immobilie?.address?.plz}
             onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
             onBlur={() => setFindCity((prev) => !prev)}
+            error={
+              formik.touched.immobilie?.address?.plz &&
+              Boolean(formik.errors?.immobilie?.address?.plz)
+            }
+            helperText={
+              formik.touched?.immobilie?.address?.plz && formik.errors?.immobilie?.address.plz
+            }
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.zipCode && formik.errors.zipCode}
-          </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="COMMON.ADDRESS.LOCATION" />
           </Typography>
-          <Autocomplete
-            freeSolo
-            name="immobilie.address.ort"
-            onChange={(event, newValue) => {
-              let city = newValue.Ortstteil
-                ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                : newValue.Ort;
-              formik.setFieldValue('immobilie.address.ort', city || '');
-            }}
-            inputValue={formik.values.immobilie?.address?.ort}
-            onInputChange={(event, newInputValue) => {
-              formik.setFieldValue('immobilie.address.ort', newInputValue || '');
-            }}
-            size="small"
-            disablePortal
-            id="city-old"
-            options={cities}
-            getOptionLabel={(option) =>
-              option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
-            }
-            renderOption={(props, option) => (
-              <Box component="li" {...props}>
-                <Typography as="p">
-                  {option.Ort}
-                  {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                </Typography>
-              </Box>
-            )}
-            renderInput={(params) => <TextField {...params} name="immobilie.address.ort" />}
-          />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.ort && formik.errors.ort}
-          </Typography>
+          <FormControl fullWidth>
+            <Autocomplete
+              freeSolo
+              name="immobilie.address.ort"
+              onChange={(event, newValue) => {
+                let city = newValue.Ortstteil
+                  ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                  : newValue.Ort;
+                formik.setFieldValue('immobilie.address.ort', city || '');
+              }}
+              inputValue={formik.values.immobilie?.address?.ort}
+              onInputChange={(event, newInputValue) => {
+                formik.setFieldValue('immobilie.address.ort', newInputValue || '');
+              }}
+              size="small"
+              disablePortal
+              id="city-old"
+              options={cities}
+              getOptionLabel={(option) =>
+                option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
+              }
+              renderOption={(props, option) => (
+                <Box component="li" {...props}>
+                  <Typography as="p">
+                    {option.Ort}
+                    {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                  </Typography>
+                </Box>
+              )}
+              renderInput={(params) => <TextField {...params} name="immobilie.address.ort" />}
+            />
+          </FormControl>
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
@@ -214,10 +237,9 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             name="marketValue"
             value={formik.values.marketValue}
             onChange={formik.handleChange}
+            error={formik.touched.marketValue && Boolean(formik.errors.marketValue)}
+            helperText={formik.touched.marketValue && formik.errors.marketValue}
           />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.marketValue && formik.errors.marketValue}
-          </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label1" mb={1}>
@@ -229,8 +251,8 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
               size="small"
               type="text"
               // className="w-100 c_input"
-              name="livingSpace"
-              value={formik.values.livingSpace}
+              name="immobilie.typ.building.use.reside.totalArea"
+              value={formik.values?.immobilie?.typ?.building?.use?.reside?.totalArea}
               onChange={formik.handleChange}
               InputProps={{
                 endAdornment: (

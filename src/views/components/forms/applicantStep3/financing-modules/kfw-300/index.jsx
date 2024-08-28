@@ -22,7 +22,7 @@ import { FinancingModulesEnum, KfwProgramEnum } from '@/utils/LoanAppEnums ';
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
 
 function Kfw300({ close, editKey = undefined, amount }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {

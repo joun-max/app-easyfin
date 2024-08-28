@@ -1,4 +1,4 @@
-import { Grid, Stack, Box, Typography, Drawer, IconButton } from '@mui/material';
+import { Grid, Stack, Box, Typography, Drawer, IconButton, Button } from '@mui/material';
 import React, { useState, useCallback } from 'react';
 import { Icon } from '@iconify/react';
 import SavingBalanceForm from '@/views/components/forms/financialGroups/assets/SavingBalanceForm';
@@ -483,6 +483,7 @@ function FinancialGroups() {
                             {item?.contributionMonthly}
                           </Typography>
                         </Box>
+
                         <Box alignSelf="center">
                           <ActionBUtton
                             actions={actions}
@@ -492,6 +493,7 @@ function FinancialGroups() {
                             index={index}
                             showComponent={showComponent}
                             removeFinanceData={removeFinanceData}
+                            details={true}
                           />
                         </Box>
                       </Stack>
@@ -539,6 +541,7 @@ function FinancialGroups() {
                             index={index}
                             showComponent={showComponent}
                             removeFinanceData={removeFinanceData}
+                            details={true}
                           />
                         </Box>
                       </Stack>
@@ -605,10 +608,10 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
-                        FormatNumber(applicantData.households?.['0']?.financialSituation?.assets
-                          ?.totalOtherAssets.currentValue)
-                      }
+                      {FormatNumber(
+                        applicantData.households?.['0']?.financialSituation?.assets
+                          ?.totalOtherAssets.currentValue
+                      )}
                     </Typography>
                   </Box>
 
@@ -1252,10 +1255,18 @@ function ActionBUtton({
   removeFinanceData,
   group,
   actions,
-  index = undefined
+  index = undefined,
+  details = undefined
 }) {
   return (
     <>
+      {details && (
+        <Button
+          variant="text"
+          onClick={() => showComponent(actions.find((item) => item?.key === Akey, index))}>
+          Details
+        </Button>
+      )}
       <IconButton onClick={() => showComponent(actions.find((item) => item?.key === Akey, index))}>
         <Icon icon="carbon:edit" />
       </IconButton>

@@ -19,7 +19,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 
 function AnnuityLoan({ close, editKey = undefined, amount }) {
-  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults, getFianance } =
+    useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {
@@ -44,7 +45,7 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
     provision: ''
   };
   useEffect(() => {
-    formik.setFieldValue('loanAmount', Math.abs(amount));
+    if (editKey === undefined) formik.setFieldValue('loanAmount', Math.abs(amount));
   }, [amount]);
   const formik = useFormik({
     initialValues:
@@ -65,9 +66,14 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
             financingModules: moduli
           }
         }));
+        console.log(
+          'calculationResults.loanAmount',
+          calculationResults.loanAmount,
+          values.loanAmount
+        );
         setCaculationResults((prev) => ({
           ...prev,
-          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+          loanAmount: Number(prev.loanAmount) + Number(values.loanAmount)
         }));
         close();
       } else {
@@ -84,6 +90,11 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
             ]
           }
         }));
+        console.log(
+          'calculationResults.loanAmount',
+          calculationResults.financeAmount,
+          values.loanAmount
+        );
         setCaculationResults((prev) => ({
           ...prev,
           financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)

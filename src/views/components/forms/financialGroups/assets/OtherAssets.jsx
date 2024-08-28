@@ -47,6 +47,7 @@ function OtherAssets({ closeSideBar }) {
             <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />
           </Typography>
           <TextField
+            autoFocus
             fullWidth
             size="small"
             type="number"

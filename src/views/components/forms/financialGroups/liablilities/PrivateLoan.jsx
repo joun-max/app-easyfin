@@ -101,6 +101,7 @@ function PrivateLoan({ closeSideBar }) {
                     <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                   </Typography>
                   <TextField
+                    autoFocus
                     fullWidth
                     size="small"
                     type="text"

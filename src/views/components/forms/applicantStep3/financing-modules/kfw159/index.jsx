@@ -21,8 +21,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, KfwProgramEnum } from '@/utils/LoanAppEnums ';
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
 
-function Kfw159({ close, editKey = undefined,amount }) {
-  const { applicantData, setApplicantData } = useAuth();
+function Kfw159({ close, editKey = undefined, amount }) {
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {
@@ -38,7 +38,7 @@ function Kfw159({ close, editKey = undefined,amount }) {
     kfwFinally: '',
     repaymentRequest: '',
     program: {
-      '@type': KfwProgramEnum.KFW_PROGRAMM_159,
+      '@type': KfwProgramEnum.KFW_PROGRAMM_159
     }
   };
   React.useEffect(() => {
@@ -63,7 +63,7 @@ function Kfw159({ close, editKey = undefined,amount }) {
             financingModules: moduli
           }
         }));
-           setCaculationResults((prev) => ({
+        setCaculationResults((prev) => ({
           ...prev,
           financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));
@@ -82,7 +82,7 @@ function Kfw159({ close, editKey = undefined,amount }) {
             ]
           }
         }));
-           setCaculationResults((prev) => ({
+        setCaculationResults((prev) => ({
           ...prev,
           financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
         }));
@@ -173,7 +173,12 @@ function Kfw159({ close, editKey = undefined,amount }) {
                 anchorEl={anchorEl}
                 sx={{ zIndex: 9999999 }}
                 placement="bottom-start">
-                <KfwFinanceRequestPopup formik={formik} close={handlePoper} duration={[10,20,30]} rate={[5,10]}/>
+                <KfwFinanceRequestPopup
+                  formik={formik}
+                  close={handlePoper}
+                  duration={[10, 20, 30]}
+                  rate={[5, 10]}
+                />
               </Popper>
             </FormControl>
           </Grid>

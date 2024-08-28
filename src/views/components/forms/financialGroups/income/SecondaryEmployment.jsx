@@ -99,6 +99,7 @@ function SecondaryEmployment({ closeSideBar }) {
                     <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                   </Typography>
                   <TextField
+                    autoFocus
                     fullWidth
                     size="small"
                     type="number"
