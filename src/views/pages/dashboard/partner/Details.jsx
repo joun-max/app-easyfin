@@ -19,6 +19,7 @@ import {
   Tooltip,
   Typography
 } from '@mui/material';
+
 import moment from 'moment';
 
 import { PartnerStatusApi, showPartnerApi } from '@/services/api/private';
@@ -33,7 +34,8 @@ import Translations from '@/layouts/components/Translations';
 import CommentOnPartnerDetails from '@/views/components/CommentOnPartnerDetails';
 import VerifyContent from '@/views/components/VerifyContent';
 import CommentBox from '@/views/components/CommentBox';
-
+import DialogAlert from '@/views/components/DialogAlert';
+// keys = DECLINE,APPROVE,REVISION
 function Details({ id }) {
   const [loading, setLoading] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
@@ -45,7 +47,32 @@ function Details({ id }) {
   const [isApproveDisabled, setIsApproveDisabled] = useState(false);
   const [isRevisedDisabled, setIsRevisedDisabled] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [reviewAlert, setReviewAlert] = React.useState(false);
+  const [deleteAlert, setDeleteAlert] = React.useState(false);
+  const [approvAlert, setApproveAlert] = React.useState(false);
 
+  const handleAlertOpen = (key) => {
+    if (key === 'DECLINE') {
+      setDeleteAlert(true);
+    }
+    if (key === 'REVISION') {
+      setReviewAlert(true);
+    }
+    if (key === 'APPROVE') {
+      setApproveAlert(true);
+    }
+  };
+  const handleAlertClose = (key) => {
+    if (key === 'DECLINE') {
+      setDeleteAlert(false);
+    }
+    if (key === 'REVISION') {
+      setReviewAlert(false);
+    }
+    if (key === 'APPROVE') {
+      setApproveAlert(false);
+    }
+  };
   const [statusState, setStatusState] = useState({
     basicInfo: {
       isVerified: undefined,
@@ -175,125 +202,49 @@ function Details({ id }) {
   const PartnerStatusChange = (status) => {
     setLoading(true);
     if (status === 'DECLINE') {
-      Swal.fire({
-        title: 'Are you sure, you want to decline this company request?',
-        text: "You won't be able to revert this!",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, decline it!'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          PartnerStatusApi(id, { status: 'DECLINE' })
-            .then((res) => {
-              if (res && res.success) {
-                Swal.fire({
-                  title: 'Company Declined',
-                  text: 'You have successfully declined the partner request',
-                  icon: 'success'
-                });
-              } else {
-                setLoading(false);
-                Swal.fire({
-                  title: 'Error',
-                  text: 'Somthing went wrong',
-                  icon: 'error'
-                });
-              }
-            })
-            .catch(() => {
-              setLoading(false);
-              Swal.fire({
-                title: 'Error',
-                text: 'Somthing went wrong',
-                icon: 'error'
-              });
-            });
-        } else {
-          setLoading(false);
-        }
-      });
+      try {
+        PartnerStatusApi(id, { status: 'DECLINE' }).then((res) => {
+          if (res && res.success) {
+            toast.success('You have successfully declined the partner request');
+          } else {
+            setLoading(false);
+            toast.error('Failed to declined the partner request');
+          }
+        });
+      } catch (error) {
+        setLoading(false);
+        toast.error('Somthing went wrong');
+      }
     } else if (status === 'APPROVE') {
-      Swal.fire({
-        title: 'Are you sure, you want to approve this partner request?',
-        icon: 'info',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, approve it!'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          PartnerStatusApi(id, { status: 'APPROVE' })
-            .then((res) => {
-              if (res && res.success) {
-                setLoading(false);
-                Swal.fire({
-                  title: 'Company Approved',
-                  text: 'You have successfully approved the compartnerpany',
-                  icon: 'success'
-                });
-              } else {
-                setLoading(false);
-                Swal.fire({
-                  title: 'Error',
-                  text: 'Somthing went wrong',
-                  icon: 'error'
-                });
-              }
-            })
-            .catch((err) => {
-              setLoading(false);
-              Swal.fire({
-                title: 'Error',
-                text: 'Somthing went wrong',
-                icon: 'error'
-              });
-            });
-        } else {
-          setLoading(false);
-        }
-      });
+      try {
+        PartnerStatusApi(id, { status: 'APPROVE' }).then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            toast.success('Applicantion successfully approved');
+          } else {
+            setLoading(false);
+            toast.error('Applicantion failed to approved');
+          }
+        });
+      } catch (error) {
+        setLoading(false);
+        toast.error('Somthing went wrong');
+      }
     } else if (status === 'REVISION') {
-      Swal.fire({
-        title: 'Are you sure, you want to sent this partner to revise its details?',
-        icon: 'info',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          PartnerStatusApi(id, { status: 'REVISION', review: statusState })
-            .then((res) => {
-              if (res && res.success) {
-                setLoading(false);
-                Swal.fire({
-                  title: 'Partner sent for revision',
-                  text: 'Operation is successfully done',
-                  icon: 'success'
-                });
-              } else {
-                setLoading(false);
-                Swal.fire({
-                  title: 'Error',
-                  text: 'Somthing went wrong',
-                  icon: 'error'
-                });
-              }
-            })
-            .catch((err) => {
-              setLoading(false);
-              Swal.fire({
-                title: 'Error',
-                text: 'Somthing went wrong',
-                icon: 'error'
-              });
-            });
-        } else {
-          setLoading(false);
-        }
-      });
+      try {
+        PartnerStatusApi(id, { status: 'REVISION', review: statusState }).then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            toast.success('Applicantion sent for revision');
+          } else {
+            setLoading(false);
+            toast.error('Revision operation failed');
+          }
+        });
+      } catch (error) {
+        setLoading(false);
+        toast.error('Somthing went wrong');
+      }
     }
   };
 
@@ -390,7 +341,6 @@ function Details({ id }) {
 
   return (
     <>
-      {console.log(statusState, isApproveDisabled)}
       {!loading && Object.keys(data).length > 0 && (
         <Box position="relative">
           <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
@@ -1822,7 +1772,7 @@ function Details({ id }) {
                         statusState={statusState}
                         saveStatus={saveStatus}
                       />
-                      <Typography as="p" fontWeight={600} flexBasis={'130px'}>
+                      <Typography as="p" fontWeight={600} flexBasis={'32%'}>
                         Profile picture
                       </Typography>
                       <Typography as="p" fontWeight={600}>
@@ -1852,6 +1802,52 @@ function Details({ id }) {
                         handleCommentAdd={handleCommentAdd}
                         section="organization"
                         keyItem="partnerPicture"
+                      />
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <VerifyContent
+                        section="organization"
+                        keyItem="impressumLink"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
+                      <Typography as="p" fontWeight={600} flexBasis={'32%'}>
+                        Impressum link
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.impressumLink}
+                      </Typography>
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="organization"
+                        keyItem="impressumLink"
+                      />
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <VerifyContent
+                        section="organization"
+                        keyItem="impressum"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
+                      <Typography as="p" fontWeight={600} flexBasis={'32%'}>
+                        Impressum
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.impressum.substring(0, 150)}
+                      </Typography>
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="organization"
+                        keyItem="impressum"
                       />
                     </Stack>
                     {data.haveCompany && (
@@ -2165,10 +2161,7 @@ function Details({ id }) {
               padding: '1rem'
             }}>
             <Stack direction="row" alignItems="center" gap={4}>
-              <Button
-                variant="contained"
-                color="error"
-                onClick={() => PartnerStatusChange('DECLINE')}>
+              <Button variant="contained" color="error" onClick={() => handleAlertOpen('DECLINE')}>
                 Decline
               </Button>
               <Button variant="outlined" color="error">
@@ -2178,14 +2171,14 @@ function Details({ id }) {
                 color="warning"
                 sx={{ marginLeft: 'auto' }}
                 variant="outlined"
-                onClick={() => PartnerStatusChange('REVISION')}>
+                onClick={() => handleAlertOpen('REVISION')}>
                 Revision
               </Button>
               <Button
                 disabled={isApproveDisabled}
                 color="success"
                 variant="contained"
-                onClick={() => PartnerStatusChange('APPROVE')}>
+                onClick={() => handleAlertOpen('APPROVE')}>
                 Approve
               </Button>
             </Stack>
@@ -2234,6 +2227,36 @@ function Details({ id }) {
           </Box>
         </Box>
       </Popover>
+      {/* Review approve dialog */}
+      {/* <DialogAlert
+        title="Are you sure, you want this to decline?"
+        subtitle="This action is irreversible, you will not be undo this after deletion process."
+        close={() => handleAlertClose('DECLINE')}
+        open={deleteAlert}
+        action={() => PartnerStatusChange('DECLINE')}
+      /> */}
+      {/* DECLINE alert */}
+      <DialogAlert
+        title="Are you sure, you want this to decline?"
+        subtitle="This action is irreversible, you will not be undo this after deletion process."
+        close={() => handleAlertClose('DECLINE')}
+        open={deleteAlert}
+        action={() => PartnerStatusChange('DECLINE')}
+      />
+      <DialogAlert
+        title="Are you sure, you want this to approve?"
+        subtitle="This action will create the partner to this system."
+        close={() => handleAlertClose('APPROVE')}
+        open={approvAlert}
+        action={() => PartnerStatusChange('APPROVE')}
+      />
+      <DialogAlert
+        title="Are you sure, you want to continoue?"
+        subtitle="This action will resend the application for revision"
+        close={() => handleAlertClose('REVISION')}
+        open={reviewAlert}
+        action={() => PartnerStatusChange('REVISION')}
+      />
       <Drawer
         anchor="right"
         open={sideDrawer}

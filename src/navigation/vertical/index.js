@@ -3,19 +3,19 @@ const navigation = () => {
     {
       title: 'MENU.HOME',
       path: '/dashboard',
-      icon: 'material-symbols-light:dashboard-outline',
+      icon: 'ic:round-dashboard',
       view: 'ALL'
     },
     {
       title: 'MENU.LOAN_APPLICATION',
       path: '/dashboard/partner/applicants',
-      icon: 'tabler:clipboard-list',
+      icon: 'ep:list',
       view: 'ALL'
     },
     {
       title: 'MENU.PARTNER',
       path: '/partner',
-      icon: 'ph:handshake-thin',
+      icon: 'fa6-solid:handshake',
       badgeColor: 'primary',
       view: 'OWNER',
       children: [
@@ -36,13 +36,13 @@ const navigation = () => {
     {
       title: 'MENU.CUSTOMERS',
       path: '/dashboard/customers',
-      icon: 'ph:users-three-thin',
+      icon: 'fa6-solid:users',
       view: 'ALL'
     },
     {
       title: 'MENU.SETTINGS',
       path: '/settings',
-      icon: 'lets-icons:setting-line-light',
+      icon: 'ant-design:setting-filled',
       view: 'ALL'
     }
   ];

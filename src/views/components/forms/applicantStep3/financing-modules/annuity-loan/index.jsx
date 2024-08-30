@@ -66,11 +66,6 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
             financingModules: moduli
           }
         }));
-        console.log(
-          'calculationResults.loanAmount',
-          calculationResults.loanAmount,
-          values.loanAmount
-        );
         setCaculationResults((prev) => ({
           ...prev,
           loanAmount: Number(prev.loanAmount) + Number(values.loanAmount)
@@ -90,11 +85,7 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
             ]
           }
         }));
-        console.log(
-          'calculationResults.loanAmount',
-          calculationResults.financeAmount,
-          values.loanAmount
-        );
+        
         setCaculationResults((prev) => ({
           ...prev,
           financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)

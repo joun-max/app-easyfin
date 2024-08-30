@@ -8,7 +8,7 @@ import React, { useEffect, useState } from 'react';
 
 function BankDetails({ submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
-  
+
   const [owners, setOwners] = useState([
     {
       referenceId: applicantData?.households?.['0']?.applicants?.firstApplicant?.referenceId,
@@ -76,6 +76,10 @@ function BankDetails({ submitForms, setSubmitForms }) {
   const submit = () => {
     formik.submitForm();
   };
+  // Helper to map reference IDs to the full owner objects
+  const mapReferIdsToOwners = (referIds) => {
+    return referIds.map((id) => owners.find((owner) => owner.referenceId === id));
+  };
   return (
     <form>
       <Grid container spacing={4}>
@@ -83,7 +87,7 @@ function BankDetails({ submitForms, setSubmitForms }) {
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="ACCOUNT_OWNER" />
           </Typography>
-          
+          {console.log('OWNESS', owners, formik.values.customerReferIds)}
           <Autocomplete
             multiple
             size="small"
@@ -91,23 +95,28 @@ function BankDetails({ submitForms, setSubmitForms }) {
             options={owners}
             autoHighlight
             name="customerReferIds"
-     
+            value={mapReferIdsToOwners(formik.values.customerReferIds)}
+            inputValue={formik.values.customerReferIds}
             onChange={(event, newValue) => {
               formik.setFieldValue(
                 'customerReferIds',
                 newValue.map((value) => value.referenceId)
               );
             }}
-            getOptionLabel={(option) => option?.name}
-            renderOption={(props, option) => (
-              <Box component="li" {...props}>
-                {option?.name}
-              </Box>
-            )}
+            getOptionLabel={(option) => (option ? option?.name : '')}
+            renderOption={(props, option) => {
+              const { key, ...optionProps } = props;
+              return (
+                <Box key={key} component="li" {...optionProps}>
+                  {option?.name}
+                </Box>
+              );
+            }}
             renderInput={(params) => (
               <TextField
                 size="small"
                 {...params}
+                name="customerReferIds"
                 inputProps={{
                   ...params.inputProps,
                   autoComplete: 'terfrtsfvrca4Q#$' // disable autocomplete and autofill

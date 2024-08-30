@@ -348,12 +348,15 @@ function Basisangaben({
               onChange={formik.handleChange}
               name="immobilie.typ.houseType"
               value={formik.values?.immobilie?.typ?.houseType}>
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value="FREISTEHEND"
-                control={<Radio sx={{ padding: '5px' }} />}
-                label={<Translations text="REAL_ESTATE.BASIC_INFO.DETACHED_HOUSE" />}
-              />
+              {formik.values?.immobilie?.typ?.['@type'] !== 'REIHENHAUS' && (
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  value="FREISTEHEND"
+                  control={<Radio sx={{ padding: '5px' }} />}
+                  label={<Translations text="REAL_ESTATE.BASIC_INFO.DETACHED_HOUSE" />}
+                />
+              )}
+
               <FormControlLabel
                 sx={{ fontSize: '14px' }}
                 value="KOPFHAUS"

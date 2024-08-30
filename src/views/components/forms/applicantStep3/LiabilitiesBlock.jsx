@@ -39,7 +39,7 @@ function LiabilitiesBlock() {
   });
 
   useEffect(() => {
-    applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans.map(
+    applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans?.map(
       (item, i) => {
         setDetach((prev) => ({
           ...prev,
@@ -47,7 +47,7 @@ function LiabilitiesBlock() {
         }));
       }
     );
-    applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.map(
+    applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan?.map(
       (item, i) => {
         setDetach((prev) => ({
           ...prev,
@@ -196,7 +196,6 @@ function LiabilitiesBlock() {
 
   return (
     <>
-      {console.log('detach', detach)}
       {(applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
         applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans ||
         applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities) && (

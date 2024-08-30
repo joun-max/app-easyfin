@@ -44,6 +44,7 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(defaultProvider.user);
   const [loading, setLoading] = useState(defaultProvider.loading);
   const [calculationResults, setCaculationResults] = useState({
+    total: 0,
     financialNeeds: 0,
     loanAmount: 0,
     financeAmount: 0,
@@ -52,7 +53,8 @@ const AuthProvider = ({ children }) => {
     propertySell: 0,
     additional: 0,
     liabilityCost: 0,
-    immobileCost: 0
+    immobileCost: 0,
+    personalContribution: 0
   });
   // ** Hooks
   const router = useRouter();
@@ -493,41 +495,49 @@ const AuthProvider = ({ children }) => {
 
   function calculateTotalResidualDebt(data) {
     let totalResidualDebt = 0;
-    console.log(data);
+    let toRemove = 0;
     const addResidualDebt = (residualDebt, isRemoved) => {
       const debtValue = parseFloat(residualDebt) || 0; // Convert to number or default to 0
       if (isRemoved && debtValue > 0) {
         totalResidualDebt += debtValue;
       }
+      if (isRemoved === false && debtValue > 0) {
+        toRemove += debtValue;
+      }
     };
 
     // Handle installmentLoans array
-    if (Array.isArray(data.installmentLoans)) {
+    if (Array.isArray(data?.installmentLoans)) {
       data.installmentLoans.forEach((loan) => {
-        addResidualDebt(loan.residualDebt, loan.isRemoved);
+        addResidualDebt(loan?.residualDebt, loan?.isRemoved);
       });
     }
 
     // Handle personalLoan array
-    if (Array.isArray(data.personalLoan)) {
+    if (Array.isArray(data?.personalLoan)) {
       data.personalLoan.forEach((loan) => {
-        addResidualDebt(loan.residualDebt, loan.isRemoved);
+        addResidualDebt(loan?.residualDebt, loan?.isRemoved);
       });
     }
 
     // Handle otherLiabilities object
-    if (data.otherLiabilities) {
-      addResidualDebt(data.otherLiabilities.residualDebt, data.otherLiabilities.isRemoved);
+    if (data?.otherLiabilities) {
+      addResidualDebt(data?.otherLiabilities?.residualDebt, data?.otherLiabilities?.isRemoved);
     }
 
-    return totalResidualDebt;
+    return { totalResidualDebt, toRemove };
   }
 
   const liabilityCostCalculation = (data) => {
-    
-    let total = calculateTotalResidualDebt(data.households?.['0']?.financialSituation?.liabilities);
+    let LiabilityTotal = calculateTotalResidualDebt(
+      data.households?.['0']?.financialSituation?.liabilities
+    );
+    console.log('333', LiabilityTotal);
+    setCaculationResults((prev) => {
+      let t = prev.total + (LiabilityTotal.totalResidualDebt - LiabilityTotal.toRemove);
 
-    setCaculationResults((prev) => ({ ...prev, liabilityCost: total, total: prev?.total + total }));
+      return { ...prev, liabilityCost: LiabilityTotal.totalResidualDebt, total: t };
+    });
   };
 
   const sumResidualDebt = (condition, loansArray) => {
@@ -540,7 +550,7 @@ const AuthProvider = ({ children }) => {
     };
     if (Array.isArray(loansArray)) {
       loansArray.forEach((loan, index) => {
-        addResidualDebt(loan.loan.residualDebt.forTheReplacementDate, condition[index]);
+        addResidualDebt(loan?.loan?.residualDebt?.forTheReplacementDate, condition[index]);
       });
     }
 
@@ -548,7 +558,6 @@ const AuthProvider = ({ children }) => {
   };
   const immobileCostCalculation = (detach, data) => {
     let total = sumResidualDebt(detach, data?.financeObject?.loanListCapture?.loanList);
-  
 
     if (total >= 0) {
       setCaculationResults((prev) => ({
@@ -557,6 +566,13 @@ const AuthProvider = ({ children }) => {
         total: prev?.total + total
       }));
     }
+  };
+
+  const personalContricutionCost = (data) => {
+    setCaculationResults((prev) => ({
+      ...prev,
+      personalContribution: parseFloat(data)
+    }));
   };
 
   const getPrice = (name, formik) => {
@@ -638,6 +654,7 @@ const AuthProvider = ({ children }) => {
   };
 
   const getFianance = () => {
+    console.log('3333', calculationResults);
     if (
       calculationResults.total -
         (calculationResults.assetUsed -
@@ -647,25 +664,25 @@ const AuthProvider = ({ children }) => {
           calculationResults.loanAmount) <
       0
     ) {
-      return (
-        calculationResults.total -
-        (calculationResults.assetUsed -
-          calculationResults.externalLoanTotal -
-          calculationResults.propertySell -
-          calculationResults.additional -
-          calculationResults.loanAmount) +
-        calculationResults.financeAmount
-      );
+      let subtractionPart =
+        calculationResults.assetUsed +
+        calculationResults.externalLoanTotal +
+        calculationResults.propertySell +
+        calculationResults.additional +
+        calculationResults.loanAmount +
+        calculationResults.personalContribution;
+      let result = calculationResults.total - subtractionPart + calculationResults.financeAmount;
+      return result;
     } else {
-      return (
-        calculationResults.total -
-        (calculationResults.assetUsed -
-          calculationResults.externalLoanTotal -
-          calculationResults.propertySell -
-          calculationResults.additional -
-          calculationResults.loanAmount) -
-        calculationResults.financeAmount
-      );
+      let subtractionPart =
+        calculationResults.assetUsed +
+        calculationResults.externalLoanTotal +
+        calculationResults.propertySell +
+        calculationResults.additional +
+        calculationResults.loanAmount +
+        calculationResults.personalContribution;
+      let result = calculationResults.total - subtractionPart - calculationResults.financeAmount;
+      return result;
     }
   };
 
@@ -742,7 +759,8 @@ const AuthProvider = ({ children }) => {
     getFianance,
     setFinanceAmount,
     liabilityCostCalculation,
-    immobileCostCalculation
+    immobileCostCalculation,
+    personalContricutionCost
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;

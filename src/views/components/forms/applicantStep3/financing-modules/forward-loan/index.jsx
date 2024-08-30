@@ -52,7 +52,6 @@ function ForwardLoan({ close, editKey = undefined, amount }) {
         ? applicantData?.financeRequirement?.financingModules?.[editKey]
         : initialState,
     onSubmit: (values) => {
-      debugger;
       if (editKey !== undefined || editKey === 0) {
         let moduli = applicantData?.financeRequirement?.financingModules;
         moduli[editKey] = {

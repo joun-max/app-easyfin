@@ -17,6 +17,7 @@ import { useFormik } from 'formik';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums ';
+import { FormatNumber } from '@/utils/Formator';
 
 function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   const {
@@ -165,7 +166,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
 
   React.useEffect(() => {
     AssetsCapitalCalculation(formik);
-  }, [formik.values]);
+  }, []);
 
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -204,10 +205,11 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
           <Translations text="PLAN_OBJECT_DATA.ASSIGNED_ASSETS" />: 0 €
         </Box> */}
         <Box marginLeft="auto">
-          <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />: {calculationResults.assetUsed} €
+          <Translations text="PLAN_OBJECT_DATA.ASSETS_USED" />:{' '}
+          {FormatNumber(calculationResults.assetUsed)} €
         </Box>
       </Stack>
-      <Box className="bg_main applicant_form" mt={1}>
+      <Box className="bg_main applicant_form" mt={1} sx={{ background: '#fff' }}>
         <Stack direction="row" alignItems="center" gap="1rem">
           {!formik.values?.buildingSavingContracts?.length && (
             <Stack
@@ -321,6 +323,9 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                             `lifeOrPensionInsurance[${index}].usage.maxAmountToBeDeposited`,
                             undefined
                           );
+                          if (e.target.value !== LiquidableAddSecUseEnum.KEINE_VERWENDUNG) {
+                            AssetsCapitalCalculation(formik);
+                          }
                         }}>
                         <FormControlLabel
                           sx={{ fontSize: '14px' }}
@@ -453,6 +458,9 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         `totalBankAndSavingsBalance.usage.maxAmountToBeDeposited`,
                         undefined
                       );
+                      if (e.target.value !== LiquidableAddSecUseEnum.KEINE_VERWENDUNG) {
+                        AssetsCapitalCalculation(formik);
+                      }
                     }}>
                     <FormControlLabel
                       sx={{ fontSize: '14px' }}
@@ -582,6 +590,9 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
                         `totalPortfolioAssets.usage.maxAmountToBeDeposited`,
                         undefined
                       );
+                      if (e.target.value !== LiquidableAddSecUseEnum.KEINE_VERWENDUNG) {
+                        AssetsCapitalCalculation(formik);
+                      }
                     }}>
                     <FormControlLabel
                       sx={{ fontSize: '14px' }}

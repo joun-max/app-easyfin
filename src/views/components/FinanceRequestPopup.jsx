@@ -52,12 +52,16 @@ function FinanceRequestPopup({ formik, close }) {
               : formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
         }
         onChange={(e) => {
-         
           if (e.target.value === 'Volltilger') {
             formik.setFieldValue(
               "annuityDetails.repaymentRequest['@type']",
               RepaymentRequestEnum.VOLLTILGER
             );
+            formik.setFieldValue(
+              'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+              undefined
+            );
+            formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
           } else if (e.target.value === 'Rate') {
             formik.setFieldValue(
               "annuityDetails.repaymentRequest['@type']",
@@ -69,6 +73,7 @@ function FinanceRequestPopup({ formik, close }) {
             //   e.target.value
             // );
 
+            formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
             formik.setFieldValue(
               "annuityDetails.repaymentRequest['@type']",
               RepaymentRequestEnum.TILGUNG_IN_PROZENT
@@ -84,45 +89,62 @@ function FinanceRequestPopup({ formik, close }) {
               <Stack>
                 <Box>
                   <Typography as="label" variant="label1" htmlFor="1-perc">
-                    <Radio sx={{ padding: '4px' }} size="small" value="1" id="1-perc" 
-                    checked={
-                      formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 1
-                       
-                    }
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        'annuityDetails.repaymentRequest.RepaymentRateInPercent',
-                        e.target.value
-                      );
-                    }}/>1 %
+                    <Radio
+                      sx={{ padding: '4px' }}
+                      size="small"
+                      value="1"
+                      id="1-perc"
+                      checked={
+                        formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 1
+                      }
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                          e.target.value
+                        );
+                      }}
+                    />
+                    1 %
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" htmlFor="2-perc">
-                    <Radio sx={{ padding: '4px' }} size="small" value="2" id="2-perc" checked={
-                      formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 2
-                       
-                    }
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        'annuityDetails.repaymentRequest.RepaymentRateInPercent',
-                        e.target.value
-                      );
-                    }}/>2 %
+                    <Radio
+                      sx={{ padding: '4px' }}
+                      size="small"
+                      value="2"
+                      id="2-perc"
+                      checked={
+                        formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 2
+                      }
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                          e.target.value
+                        );
+                      }}
+                    />
+                    2 %
                   </Typography>
                 </Box>
                 <Box>
                   <Typography as="label" variant="label1" htmlFor="3-perc">
-                    <Radio sx={{ padding: '4px' }} size="small" value="3" id="3-perc" checked={
-                      formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 3
-                       
-                    }
-                    onChange={(e) => {
-                      formik.setFieldValue(
-                        'annuityDetails.repaymentRequest.RepaymentRateInPercent',
-                        e.target.value
-                      );
-                    }}/>3 %
+                    <Radio
+                      sx={{ padding: '4px' }}
+                      size="small"
+                      value="3"
+                      id="3-perc"
+                      checked={
+                        formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent == 3
+                      }
+                      onChange={(e) => {
+                        formik.setFieldValue(
+                          'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                          e.target.value
+                        );
+                      }}
+                    />
+                    3 %
                   </Typography>
                 </Box>
                 <Box>
@@ -133,7 +155,8 @@ function FinanceRequestPopup({ formik, close }) {
                         size="small"
                         name="annuityDetails.repaymentRequest.RepaymentRateInPercent"
                         checked={
-                          formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent > 3
+                          formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent >
+                          3
                         }
                         value="other"
                         id="andere-perc"
@@ -146,8 +169,10 @@ function FinanceRequestPopup({ formik, close }) {
                       <CsTextFieldSM
                         sx={{ width: '100px' }}
                         value={
-                          formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent > 3
-                            ? formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
+                          formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent >
+                          3
+                            ? formik.values?.annuityDetails?.repaymentRequest
+                                ?.RepaymentRateInPercent
                             : ''
                         }
                         onChange={(e) => {
@@ -155,6 +180,7 @@ function FinanceRequestPopup({ formik, close }) {
                             'annuityDetails.repaymentRequest.RepaymentRateInPercent',
                             e.target.value
                           );
+                          formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
                         }}
                         InputProps={{
                           endAdornment: <InputAdornment position="end">%</InputAdornment>
@@ -189,7 +215,14 @@ function FinanceRequestPopup({ formik, close }) {
               <Box>
                 <Stack direction="row" alignItems="center" gap={4}>
                   <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
-                    <Radio sx={{ padding: '4px' }} size="small" id="rate-perc" value="Rate" />
+                    <Radio
+                      sx={{ padding: '4px' }}
+                      size="small"
+                      id="rate-perc"
+                      value="Rate"
+                      name="annuityDetails.repaymentRequest.RepaymentRateInPercent"
+                      checked={formik.values?.annuityDetails?.repaymentRequest?.rate ? true : false}
+                    />
                     <Typography as="label" variant="label1" htmlFor="rate-perc">
                       Rate
                     </Typography>
@@ -206,6 +239,10 @@ function FinanceRequestPopup({ formik, close }) {
                         formik.setFieldValue(
                           'annuityDetails.repaymentRequest.rate',
                           e.target.value
+                        );
+                        formik.setFieldValue(
+                          'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                          undefined
                         );
                       }}
                     />

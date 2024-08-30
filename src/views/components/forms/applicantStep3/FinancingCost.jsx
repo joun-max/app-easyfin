@@ -12,9 +12,7 @@ function FinancingCost({ formik }) {
     <>
       <Stack direction="row" justifyContent="space-between">
         <Box>
-          <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />
-          </Typography>
+          <Typography as="p">Finanzierungskosten</Typography>
         </Box>
         <Box>
           <Typography as="p">

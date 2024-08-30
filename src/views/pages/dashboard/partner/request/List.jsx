@@ -15,6 +15,7 @@ import { toast } from 'react-hot-toast';
 import Link from 'next/link';
 
 import { partnerRequestApi } from '@/services/api/private';
+import Translations from '@/layouts/components/Translations';
 
 const List = () => {
   const [loading, setLoading] = useState(false);
@@ -81,9 +82,34 @@ const List = () => {
       headerName: 'Have company',
       width: 200,
       renderCell: ({ row }) => {
-        return <>{row.haveCompany ? 'Yes' : 'No'}</>;
+        return (
+          <>
+            {row.haveCompany ? (
+              <Translations text="COMMON.YES" />
+            ) : (
+              <Translations text="COMMON.NO" />
+            )}
+          </>
+        );
       }
     },
+    {
+      field: 'requested',
+      headerName: 'Request/Revision',
+      width: 200,
+      renderCell: ({ row }) => {
+        return (
+          <>
+            {row.request ? (
+              <Chip label="Angefordert" color="info" />
+            ) : (
+              <Chip label="Revision" color="warning" />
+            )}
+          </>
+        );
+      }
+    },
+
     {
       field: 'active',
       headerName: 'Status',
@@ -129,7 +155,7 @@ const List = () => {
   return (
     <>
       <Card>
-        <CardHeader title="Partner request lists" />
+        <CardHeader title="Partner Angefordert" />
         <CardContent>
           <DataGrid
             getRowId={(row) => row.id}

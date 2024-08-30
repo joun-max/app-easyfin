@@ -1,44 +1,229 @@
-import { Stack, Box } from '@mui/material';
-import React from 'react';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
+import { FinancePurposeEnum, PersonalContributionEnum } from '@/utils/LoanAppEnums ';
+import {
+  Stack,
+  Box,
+  Typography,
+  Radio,
+  FormControl,
+  FormControlLabel,
+  RadioGroup,
+  InputAdornment
+} from '@mui/material';
+import React, { useEffect } from 'react';
 
-function FinancingCost({ formik }) {
+function PersonContribution() {
+  const { applicantData, setApplicantData, personalContricutionCost, calculationResults } =
+    useAuth();
+
+  useEffect(() => {
+    let purpose = applicantData?.financeRequirement?.finPurpose?.['@type'];
+    if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+      if (
+        applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture?.[
+          '@type'
+        ] === PersonalContributionEnum.VORHANDENE_EIGENLEISTUNG
+      ) {
+        personalContricutionCost(
+          applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
+            ?.ownContribution
+            ? applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
+                ?.ownContribution
+            : 0
+        );
+      }
+    } else {
+      if (
+        applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.['@type'] ===
+        PersonalContributionEnum.VORHANDENE_EIGENLEISTUNG
+      ) {
+        personalContricutionCost(
+          applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.ownContribution
+            ? applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.ownContribution
+            : 0
+        );
+      }
+    }
+  }, []);
+
+  const getValues = (name) => {
+    let purpose = applicantData?.financeRequirement?.finPurpose?.['@type'];
+    if (purpose) {
+      if (name === 'type') {
+        if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+          return applicantData?.financeRequirement?.finPurpose?.modernizationCosts
+            ?.ownWorkCapture?.['@type'];
+        } else {
+          return applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.['@type'];
+        }
+      } else {
+        if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+          return applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
+            ?.ownContribution;
+        } else {
+          return applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.ownContribution;
+        }
+      }
+    } else {
+      return '';
+    }
+  };
+
+  const typeChangeHandler = (e) => {
+    let val = e.target.value;
+    let purpose = applicantData?.financeRequirement?.finPurpose?.['@type'];
+
+    if (val === PersonalContributionEnum.VORHANDENE_EIGENLEISTUNG) {
+      if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+        personalContricutionCost(
+          applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
+            ?.ownContribution
+            ? applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
+                ?.ownContribution
+            : 0
+        );
+      } else {
+        personalContricutionCost(
+          applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.ownContribution
+            ? applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.ownContribution
+            : 0
+        );
+      }
+    } else {
+      personalContricutionCost(0);
+    }
+    if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            modernizationCosts: {
+              ...prev?.financeRequirement?.finPurpose?.modernizationCosts,
+              ownWorkCapture: {
+                ...prev?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture,
+                '@type': val
+              }
+            }
+          }
+        }
+      }));
+    } else {
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            ownWorkCapture: {
+              ...prev?.financeRequirement?.finPurpose?.ownWorkCapture,
+              '@type': val
+            }
+          }
+        }
+      }));
+    }
+  };
+
+  const handleAmount = (e) => {
+    let val = e.target.value;
+    if (val >= 0) {
+      personalContricutionCost(val);
+    } else {
+      personalContricutionCost(0);
+    }
+    let purpose = applicantData?.financeRequirement?.finPurpose?.['@type'];
+    if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            modernizationCosts: {
+              ...prev?.financeRequirement?.finPurpose?.modernizationCosts,
+              ownWorkCapture: {
+                ...prev?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture,
+                ownContribution: val
+              }
+            }
+          }
+        }
+      }));
+    } else {
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            ownWorkCapture: {
+              ...prev?.financeRequirement?.finPurpose?.ownWorkCapture,
+              ownContribution: val
+            }
+          }
+        }
+      }));
+    }
+  };
+
   return (
     <>
       <Stack direction="row" justifyContent="space-between">
-        <Box>Personal contributions</Box>
-        <Box>Planned personal contributions: €0</Box>
+        <Typography as="p">Eigenleistungen</Typography>
+        <Typography as="p">
+          Geplante Eigenleistungen: € {calculationResults.personalContribution}
+        </Typography>
       </Stack>
-      <Box className="bg_main applicant_form">
+      <Box sx={{ background: '#fff' }} mt={1} mb={3} p={3}>
         <Stack direction="row" alignItems="center" gap={4}>
           <Box>
-            <label className="label_block f15w400">Is work done in-house?</label>
-            <Stack direction="row" alignItems="center" gap={3}>
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  name="insterestRateFixed"
-                  value="yes"
-                  onChange={formik.handleChange}
-                  style={{ marginRight: '5px' }}
-                />{' '}
-                Yes
-              </label>
-              <label className="f15w400 label_block">
-                <input
-                  type="radio"
-                  name="insterestRateFixed"
-                  value="no"
-                  onChange={formik.handleChange}
-                  style={{ marginRight: '5px' }}
-                />{' '}
-                No
-              </label>
-            </Stack>
+            <Typography as="label" variant="label4" mt={1}>
+              Wird Arbeit in Eigenleistung erbracht?
+            </Typography>
+            <FormControl fullWidth>
+              <RadioGroup
+                row
+                name="reside.typeOfUse['@type']"
+                value={getValues('type')}
+                onChange={typeChangeHandler}
+                aria-labelledby="demo-row-radio-buttons-group-label">
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  value={PersonalContributionEnum.VORHANDENE_EIGENLEISTUNG}
+                  control={<Radio />}
+                  label={<Translations text="COMMON.YES" />}
+                />
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  value={PersonalContributionEnum.KEINE_EIGENLEISTUNG}
+                  control={<Radio />}
+                  label={<Translations text="COMMON.NO" />}
+                />
+              </RadioGroup>
+            </FormControl>
           </Box>
+          {getValues('type') === PersonalContributionEnum.VORHANDENE_EIGENLEISTUNG && (
+            <Box>
+              <Typography as="label" variant="label4" mt={1}>
+                Arbeitsleistung
+              </Typography>
+              <CsTextFieldSM
+                value={getValues('amount')}
+                onChange={handleAmount}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
+              />
+            </Box>
+          )}
         </Stack>
       </Box>
     </>
   );
 }
 
-export default FinancingCost;
+export default PersonContribution;

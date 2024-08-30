@@ -4,9 +4,10 @@ import { Icon } from '@iconify/react';
 import PropertyForm from '@/views/components/forms/PropertyForm';
 import { useAuth } from '@/hooks/useAuth';
 import AdditionalPropertyDetails from './AdditionalPropertyDetails';
-import { ExistRealEstateRecEnum } from '@/utils/LoanAppEnums ';
+import { ExistRealEstateRecEnum, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
 import Translations from '@/layouts/components/Translations';
 import ExistingPropertyLoans from '@/views/components/forms/applicantStep2/ExistingPropertyLoans';
+import { FormatNumber } from '@/utils/Formator';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -205,7 +206,7 @@ function PropertyBlock({ submitForms, collectData }) {
               return (
                 <Stack direction="row" className="bg_main" key={index} mb={3}>
                   <Box flex={1}>
-                    <Grid container spacing={2}>
+                    <Grid container spacing={4}>
                       <Grid item xs={12} sm={2}>
                         <Typography as="label" variant="label1" mb={1}>
                           <Translations text="COMMON.ADDRESS.STREET" />
@@ -243,7 +244,7 @@ function PropertyBlock({ submitForms, collectData }) {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
                         </Typography>
                         <Typography as="p" variant="label2">
-                          {item?.marketValue}
+                          {FormatNumber(item?.marketValue)} €
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={2}>
@@ -254,10 +255,52 @@ function PropertyBlock({ submitForms, collectData }) {
                           {item?.immobilie?.typ?.building?.use?.reside?.totalArea}
                         </Typography>
                       </Grid>
-                      {/* <Grid item xs={12} sm={4}>
-                         <Typography as="label" variant="label1" mb={1}>How is the property used</Typography>
-                        <Typography as="p" variant='label2'>{item?.propertyUses}</Typography>
-                      </Grid> */}
+                      <Grid item xs={12} sm={3}>
+                        <Typography as="label" variant="label1" mb={1}>
+                          <Translations text="REAL_ESTATE.USE.HOW_LIVING_SPACE_USED" />
+                        </Typography>
+                        <Typography as="p" variant="label2">
+                          {item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type'] ===
+                          TypeOfUseEnum.EIGENGENUTZT ? (
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />
+                          ) : item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type'] ===
+                            TypeOfUseEnum.TEILVERMIETET ? (
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />
+                          ) : (
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />
+                          )}
+                        </Typography>
+                      </Grid>
+                      {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
+                        item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
+                      ) && (
+                        <Grid item xs={12} sm={2}>
+                          <Typography as="label" variant="label1" mb={1}>
+                            <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {FormatNumber(
+                              item?.immobilie?.typ?.building?.use?.reside?.typeOfUse
+                                ?.rentalIncomeNetColdMonthly
+                            )}{' '}
+                            €
+                          </Typography>
+                        </Grid>
+                      )}
+                      {[TypeOfUseEnum.TEILVERMIETET].includes(
+                        item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
+                      ) && (
+                        <Grid item xs={12} sm={3}>
+                          <Typography as="label" variant="label1" mb={1}>
+                            <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace} m
+                            <sup>2</sup>
+                          </Typography>
+                        </Grid>
+                      )}
+
                       <Grid item xs={12} sm={4}>
                         <Button
                           variant="text"

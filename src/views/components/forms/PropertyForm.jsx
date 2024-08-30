@@ -17,6 +17,8 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { zipCity } from '@/data/zipCity';
+import { TypeOfUseEnum } from '@/utils/LoanAppEnums ';
+import { CsTextFieldSM } from '@/@core/components/styledComponents';
 
 function PropertyForm({ closeSideBar, mode, editIndex }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
@@ -33,7 +35,10 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
           building: {
             use: {
               reside: {
-                totalArea: ''
+                totalArea: '',
+                typeOfUse: {
+                  '@type': ''
+                }
               }
             }
           }
@@ -271,30 +276,86 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
           <FormControl>
             <RadioGroup
               row
-              name="propertyUses"
+              name="immobilie.typ.building.use.reside.typeOfUse['@type']"
+              value={formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']}
               onChange={formik.handleChange}
               aria-labelledby="demo-row-radio-buttons-group-label">
               <FormControlLabel
                 sx={{ fontSize: '14px' }}
-                value="selfUsed"
+                value={TypeOfUseEnum.EIGENGENUTZT}
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />}
               />
               <FormControlLabel
                 sx={{ fontSize: '14px' }}
-                value="Rented"
+                value={TypeOfUseEnum.VERMIETET}
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />}
               />
               <FormControlLabel
                 sx={{ fontSize: '14px' }}
-                value="Both"
+                value={TypeOfUseEnum.TEILVERMIETET}
                 control={<Radio />}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />}
               />
             </RadioGroup>
           </FormControl>
         </Grid>
+        {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
+          formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
+        ) && (
+          <Grid item xs={12} sm={6}>
+            <Typography as="label" variant="label4" mb={1}>
+              <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
+            </Typography>
+            <Box position="relative">
+              <CsTextFieldSM
+                fullWidth
+                type="text"
+                className="w_100 c_input border_0"
+                name="immobilie.typ.building.use.reside.typeOfUse?.rentalIncomeNetColdMonthly"
+                value={
+                  formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse
+                    ?.rentalIncomeNetColdMonthly
+                }
+                onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: <InputAdornment position="end">€</InputAdornment>
+                }}
+              />
+            </Box>
+          </Grid>
+        )}
+        {[TypeOfUseEnum.TEILVERMIETET].includes(
+          formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
+        ) && (
+          <Grid item xs={12} sm={6}>
+            <>
+              <Typography as="label" variant="label4" mb={1}>
+                <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
+              </Typography>
+              <Box position="relative">
+                <CsTextFieldSM
+                  fullWidth
+                  type="text"
+                  className="w_100 c_input border_0"
+                  name="immobilie.typ.building.use.reside.typeOfUse?.rentedSpace"
+                  value={
+                    formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace
+                  }
+                  onChange={formik.handleChange}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        m<sup>2</sup>
+                      </InputAdornment>
+                    )
+                  }}
+                />
+              </Box>
+            </>
+          </Grid>
+        )}
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>
             <Button variant="contained" type="submit">

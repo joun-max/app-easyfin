@@ -13,7 +13,7 @@ import {
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { LeaseRegiEnum } from '@/utils/LoanAppEnums ';
+import { LeaseHoldPropertyOwnerEnum, LeaseRegiEnum } from '@/utils/LoanAppEnums ';
 import Translations from '@/layouts/components/Translations';
 
 function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
@@ -168,7 +168,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                     onChange={formik.handleChange}>
                     <FormControlLabel
                       sx={{ fontSize: '14px' }}
-                      value="OEFFENTLICH_KIRCHLICH"
+                      value={LeaseHoldPropertyOwnerEnum.OEFFENTLICH_KIRCHLICH}
                       control={<Radio />}
                       label={
                         <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.PUBLIC_CHURCH" />
@@ -176,7 +176,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                     />
                     <FormControlLabel
                       sx={{ fontSize: '14px' }}
-                      value="ANDERE"
+                      value={LeaseHoldPropertyOwnerEnum.ANDERE}
                       control={<Radio />}
                       label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.MALE" />}
                     />
@@ -192,7 +192,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                   type="text"
                   className="w_100 c_input border_0"
                   name="TermUntil"
-                  value={formik.values.TermUntil}
+                  value={formik.values.termUntil}
                   onChange={formik.handleChange}
                 />
               </Box>

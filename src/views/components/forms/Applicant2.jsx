@@ -83,19 +83,19 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
         ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
       }
 
-      // setApplicantData((prevState) => ({
-      //   ...prevState,
-      //   households: prevState.households.map((household) => ({
-      //     ...household,
-      //     applicants: {
-      //       ...household.applicants,
-      //       secondApplicant: {
-      //         ...household?.applicants?.secondApplicant,
-      //         referenceId: ranDomId
-      //       }
-      //     }
-      //   }))
-      // }));
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          applicants: {
+            ...household.applicants,
+            secondApplicant: {
+              ...household?.applicants?.secondApplicant,
+              referenceId: ranDomId
+            }
+          }
+        }))
+      }));
     }
   };
 
@@ -442,7 +442,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 )}
               </Grid>
             ) : null}
-
             {(showPreviousAddress ||
               new Date().getFullYear() -
                 moment(formik.values.livingSituation?.residenseSince).format('YYYY') <=
@@ -756,7 +755,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 )}
               </>
             )}
-
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
             </Grid>
@@ -1101,75 +1099,82 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </FormControl>
               </Grid>
             )}
-            <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
-              <Typography as="h4" mt={1} fontWeight={600}>
-                <Translations text="HOUSEHOLD.SITUATION_AFTER_RETIREMENT" />
-              </Typography>
-            </Grid>
-            <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.START_OF_RETIREMENT" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="date"
-                className="border_0 c_input"
-                name="financialData.occupation.situationAfterRetirement.retirementDate"
-                value={serverDateFormat(
-                  formik.values.financialData?.occupation?.situationAfterRetirement?.retirementDate
-                )}
-                onChange={formik.handleChange}
-              />
-            </Grid>
-            <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="border_0 c_input"
-                name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
-                value={
-                  formik.values.financialData?.occupation?.situationAfterRetirement
-                    ?.statutoryPensionMonthly
-                }
-                onChange={formik.handleChange}
-              />
-            </Grid>
-            <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.PRIVATE_RENT" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="border_0 c_input"
-                name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
-                value={
-                  formik.values.financialData?.occupation?.situationAfterRetirement
-                    ?.privatePensionMonthly
-                }
-                onChange={formik.handleChange}
-              />
-            </Grid>
-            <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.OTHER_INCOME" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="border_0 c_input"
-                name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
-                value={
-                  formik.values.financialData?.occupation?.situationAfterRetirement
-                    ?.otherIncomeMonthly
-                }
-                onChange={formik.handleChange}
-              />
-            </Grid>
+
+            {formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' && (
+              <>
+                <Grid item xs={12}>
+                  <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
+                  <Typography as="h4" mt={1} fontWeight={600}>
+                    <Translations text="HOUSEHOLD.SITUATION_AFTER_RETIREMENT" />
+                  </Typography>
+                </Grid>
+                <Grid item xs={12} sm={3}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="HOUSEHOLD.START_OF_RETIREMENT" />
+                  </Typography>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="date"
+                    className="border_0 c_input"
+                    name="financialData.occupation.situationAfterRetirement.retirementDate"
+                    value={serverDateFormat(
+                      formik.values.financialData?.occupation?.situationAfterRetirement
+                        ?.retirementDate
+                    )}
+                    onChange={formik.handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={3}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                  </Typography>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="border_0 c_input"
+                    name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
+                    value={
+                      formik.values.financialData?.occupation?.situationAfterRetirement
+                        ?.statutoryPensionMonthly
+                    }
+                    onChange={formik.handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={3}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="HOUSEHOLD.PRIVATE_RENT" />
+                  </Typography>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="border_0 c_input"
+                    name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
+                    value={
+                      formik.values.financialData?.occupation?.situationAfterRetirement
+                        ?.privatePensionMonthly
+                    }
+                    onChange={formik.handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={3}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="HOUSEHOLD.OTHER_INCOME" />
+                  </Typography>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    className="border_0 c_input"
+                    name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
+                    value={
+                      formik.values.financialData?.occupation?.situationAfterRetirement
+                        ?.otherIncomeMonthly
+                    }
+                    onChange={formik.handleChange}
+                  />
+                </Grid>
+              </>
+            )}
+
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
               <Typography as="h4" mt={1} fontWeight={600}>

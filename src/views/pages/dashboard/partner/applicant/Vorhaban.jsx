@@ -24,6 +24,7 @@ import ErrorBoundary from '@/services/ErrorBoundary';
 import PropertyUsedHousehold from '@/views/components/forms/applicantStep3/PropertyUsedHousehold';
 import { cities } from '@/data/cities';
 import { zipCode } from '@/data/germanstate';
+import PersonContribution from '@/views/components/forms/applicantStep3/PersonContribution';
 import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFinance';
 import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBlocks';
 import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
@@ -49,6 +50,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   const [finAmount, setFinAmount] = useState(null);
   useEffect(() => {
     let finA = getFianance();
+
     setFinAmount(finA);
   }, [calculationResults]);
   useEffect(() => {
@@ -217,36 +219,6 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   return (
     <>
       <form>
-        <Box className="bg_main">
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
-          </Typography>
-          <FormControl sx={{ minWidth: '300px' }}>
-            <CsSelectSM
-              className="border_0"
-              value={formik.values.finPurpose?.['@type']}
-              onChange={loanTypeHandler}>
-              <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
-              </MenuItem>
-              <MenuItem value="KAUF">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
-              </MenuItem>
-              <MenuItem value="NEUBAU">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-              </MenuItem>
-              <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-              </MenuItem>
-              <MenuItem value="ANSCHLUSSFINANZIERUNG">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-              </MenuItem>
-              <MenuItem value="KAPITALBESCHAFFUNG">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-              </MenuItem>
-            </CsSelectSM>
-          </FormControl>
-        </Box>
         {/* Accrodian 1 */}
         <Box mt={4}>
           <Stack
@@ -284,6 +256,36 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             </Box>
           </Stack>
           <Box sx={accordian.financialNeed ? { display: 'block' } : { display: 'none' }}>
+            <Box sx={{ background: '#fff' ,p:3}}>
+              <Typography as="label" variant="label1" mb={1}>
+                <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
+              </Typography>
+              <FormControl sx={{ minWidth: '300px' }}>
+                <CsSelectSM
+                  className="border_0"
+                  value={formik.values.finPurpose?.['@type']}
+                  onChange={loanTypeHandler}>
+                  <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+                  </MenuItem>
+                  <MenuItem value="KAUF">
+                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+                  </MenuItem>
+                  <MenuItem value="NEUBAU">
+                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                  </MenuItem>
+                  <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                  </MenuItem>
+                  <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                  </MenuItem>
+                  <MenuItem value="KAPITALBESCHAFFUNG">
+                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                  </MenuItem>
+                </CsSelectSM>
+              </FormControl>
+            </Box>
             <Box mt={4}>
               {getLoanTypeForm()}
 
@@ -349,13 +351,16 @@ function Vorhaban({ submitForms, setSubmitForms }) {
                 calculationResults.assetUsed +
                   calculationResults.externalLoanTotal +
                   calculationResults.propertySell +
-                  calculationResults.additional
+                  calculationResults.additional +
+                  calculationResults.personalContribution
               )}
             </Typography>
           </Box>
         </Stack>
         <Box sx={accordian.assets ? { display: 'block' } : { display: 'none' }}>
-          <Box mt={4}>{/* <PersonContribution formik={formik} /> */}</Box>
+          <Box mt={4}>
+            <PersonContribution submitForms={submitForms} setSubmitForms={setSubmitForms} />
+          </Box>
 
           <Box mt={4}>
             <ErrorBoundary>

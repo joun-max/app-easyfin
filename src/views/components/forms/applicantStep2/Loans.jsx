@@ -21,15 +21,16 @@ import { useFormik } from 'formik';
 import ShortUniqueId from 'short-unique-id';
 // import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
-import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
+import { CsAutoCompleteSM, CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
 import {
   ExisitingLoanEnum,
   ExistLoanRecordObjectEnum,
   ExistRealEstateRecEnum,
   LenderEnum,
+  parsedLenders,
   ProductProvidersEnum
 } from '@/utils/LoanAppEnums ';
-
+import { getLoanTypeName } from '@/utils/hepler';
 import Translations from '@/layouts/components/Translations';
 
 function Loans({
@@ -180,6 +181,12 @@ function Loans({
     });
   };
 
+  // Convert parsedLenders to an array of objects with label and value
+  const lendersOptions = Object.entries(parsedLenders).map(([key, value]) => ({
+    label: value,
+    value: key
+  }));
+
   const removeLoan = (index) => {
     let rwv = formik.values['loanList'].filter((item, i) => i !== index);
     formik.setFieldValue(`loanList`, rwv);
@@ -241,73 +248,98 @@ function Loans({
                 key={index}
                 mt={4}
                 sx={{ background: '#fff', padding: '12px' }}>
-                <Grid item xs={12} sm={3}>
+                <Grid item xs={12} sm={2}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_TYPE" />
                   </Typography>
-                  <FormControl sx={{ maxWidth: '200px' }}>
+                  <FormControl fullWidth>
                     <CsSelectSM
                       name={`loanList[${index}].loan['@type']`}
                       value={item?.loan['@type']}
                       onChange={formik.handleChange}>
-                      <MenuItem value="">--select--</MenuItem>
                       <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
-                        {ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}
+                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN)}
                       </MenuItem>
                       <MenuItem value={ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}>
-                        {ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}
+                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN)}
                       </MenuItem>
                       <MenuItem value={ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}>
-                        {ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}
+                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN)}
                       </MenuItem>
                       <MenuItem value={ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}>
-                        {ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}
+                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN)}
                       </MenuItem>
                       <MenuItem value={ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}>
-                        {ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}
+                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN)}
                       </MenuItem>
                     </CsSelectSM>
                   </FormControl>
                 </Grid>
-                <Grid item xs={12} sm={8}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
-                  </Typography>
-                  <FormControl fullWidth>
-                    <Autocomplete
-                      size="small"
-                      value={item?.loan?.lender?.productProvider}
-                      onChange={(event, newValue) => {
-                        formik.setFieldValue(`loanList[${index}].loan.lender`, {
-                          '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
-                          productProvider: newValue
-                        });
-                      }}
-                      id="controllable-states-demo"
-                      options={Object.keys(ProductProvidersEnum)}
-                      sx={{ width: 300 }}
-                      renderInput={(params) => (
-                        <TextField
-                          sx={{ background: '#fff' }}
-                          name={`loanList[${index}].loan.lender`}
-                          {...params}
-                          placeholder="Select bank"
-                        />
-                      )}
-                    />
-                  </FormControl>
-                  {item?.loan?.lender?.['@type'] === 'other' && (
-                    <FormControl fullWidth>
-                      <Typography as="p" variant="label1">
-                        Name
+                <Grid item xs={12} sm={9}>
+                  <Grid container>
+                    <Grid item xs={12} sm={4}>
+                      <Typography as="label" variant="label4" mb={1}>
+                        <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
                       </Typography>
-                      <CsTextFieldSM
-                        name={`loanList[${index}].loan.lender.name`}
-                        value={item?.loan?.lender?.name}
-                        onChange={formik.handleChange}
-                      />
-                    </FormControl>
-                  )}
+                      <FormControl fullWidth>
+                        <CsAutoCompleteSM
+                          size="small"
+                          value={
+                            item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
+                              ? LenderEnum.SONSTIGER_DARLEHENSGEBER
+                              : item?.loan?.lender?.productProvider
+                          }
+                          inputValue={
+                            item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
+                              ? LenderEnum.SONSTIGER_DARLEHENSGEBER
+                              : item?.loan?.lender?.productProvider
+                          }
+                          onChange={(event, newValue) => {
+                            if (newValue) {
+                              if (newValue.value === 'SONSTIGER_DARLEHENSGEBER') {
+                                formik.setFieldValue(`loanList[${index}].loan.lender`, {
+                                  '@type': LenderEnum.SONSTIGER_DARLEHENSGEBER,
+                                  name: ''
+                                });
+                              } else {
+                                formik.setFieldValue(`loanList[${index}].loan.lender`, {
+                                  '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
+                                  productProvider: newValue
+                                });
+                              }
+                            }
+                          }}
+                          id="controllable-states-demo"
+                          options={lendersOptions}
+                          getOptionLabel={(option) => (option ? option.label : '')}
+                          isOptionEqualToValue={(option, value) => option.value === value?.value}
+                          sx={{ width: 300 }}
+                          renderInput={(params) => (
+                            <TextField
+                              sx={{ background: '#fff' }}
+                              name={`loanList[${index}].loan.lender`}
+                              {...params}
+                              placeholder="Select bank"
+                            />
+                          )}
+                        />
+                      </FormControl>
+                    </Grid>
+                    <Grid item xs={12} sm={4}>
+                      {item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER && (
+                        <FormControl fullWidth>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Sonstiger Darlehensgeber
+                          </Typography>
+                          <CsTextFieldSM
+                            name={`loanList[${index}].loan.lender.name`}
+                            value={item.loan?.lender?.name}
+                            onChange={formik.handleChange}
+                          />
+                        </FormControl>
+                      )}
+                    </Grid>
+                  </Grid>
 
                   <Box mt={4}>
                     <Stack direction="row" alignItems="center" gap={3} flexWrap="wrap">

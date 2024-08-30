@@ -181,7 +181,6 @@ function LoanApplication({ id }) {
 
   const collectData = (type, values) => {
     if (type === 'firstApplicant') {
-      console.log('555555555', values);
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -194,7 +193,6 @@ function LoanApplication({ id }) {
       }));
     }
     if (type === 'secondApplicant') {
-      console.log('55555555', values);
       if (values?.personData?.person?.firstName) {
         setApplicantData((prevState) => ({
           ...prevState,
@@ -637,6 +635,37 @@ function LoanApplication({ id }) {
                 <CircularProgress />
               </Stack>
             )}
+            <Box
+              sx={{
+                borderBottom: 1,
+                borderColor: 'divider',
+                position: 'sticky',
+                top: '0',
+                zIndex: 1,
+                background: '#fff',
+                marginTop: '1rem'
+              }}>
+              <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+                <Tab
+                  label={<Translations text="APPLICANT" />}
+                  icon={<Icon icon="carbon:user" />}
+                  iconPosition="start"
+                  {...a11yProps(0)}
+                />
+                <Tab
+                  label={<Translations text="REAL_ESTATE_TAB" />}
+                  icon={<Icon icon="carbon:home" />}
+                  iconPosition="start"
+                  {...a11yProps(1)}
+                />
+                <Tab
+                  label={<Translations text="PLAN" />}
+                  icon={<Icon icon="mdi:home-clock-outline" />}
+                  iconPosition="start"
+                  {...a11yProps(2)}
+                />
+              </Tabs>
+            </Box>
           </Box>
         </Grid>
         <Grid

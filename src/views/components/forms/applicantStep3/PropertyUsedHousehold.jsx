@@ -96,7 +96,7 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
           </Stack>
           {formik.values?.ExistingImmobilien?.map((property, indx) => (
             <>
-              <Box className="bg_main applicant_form" key={indx}>
+              <Box className="bg_main applicant_form" key={indx} sx={{ background: '#fff' }}>
                 <Stack
                   direction="row"
                   alignItems="start"
