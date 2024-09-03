@@ -256,7 +256,7 @@ function FinanceRequest({ finAmount }) {
   return (
     <>
       <Box>
-        {console.log('fins', calculationResults)}
+       
         <Box mb={5}>
           {applicantData?.financeRequirement?.financingModules.length > 0 && (
             <>
@@ -295,6 +295,7 @@ function FinanceRequest({ finAmount }) {
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
                               {financingModule?.annuityDetails?.fixedInterestInyears}
+                              <Translations text="COMMON.YEARS" />
                             </Typography>
                           </Box>
                         )}
@@ -308,6 +309,17 @@ function FinanceRequest({ finAmount }) {
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
                               {showRepaymentRequestValue(financingModule)}
+                            </Typography>
+                          </Box>
+                        )}
+                        {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
+                          financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
+                          <Box>
+                            <Typography as="label" variant="label4" mb={1}>
+                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.SPECIAL_REPAYMENT" />
+                            </Typography>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {financingModule?.annuityDetails?.specialRepaymentAnnual} %
                             </Typography>
                           </Box>
                         )}
@@ -327,7 +339,8 @@ function FinanceRequest({ finAmount }) {
                                 <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {financingModule?.interestFreePeriodInmonths}
+                                {financingModule?.interestFreePeriodInmonths}{' '}
+                                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.MONTHS" />
                               </Typography>
                             </Box>
                           </>
@@ -338,7 +351,7 @@ function FinanceRequest({ finAmount }) {
                               Provision
                             </Typography>
                             <Typography as="p" variant="label2" mb={1}>
-                              {financingModule?.provision}
+                              {financingModule?.provision} %
                             </Typography>
                           </Box>
                         )}

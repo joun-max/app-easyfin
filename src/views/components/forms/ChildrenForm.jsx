@@ -14,6 +14,7 @@ import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { serverDateFormat } from '@/utils/hepler';
 import Translations from '@/layouts/components/Translations';
+import moment from 'moment';
 
 function ChildrenForm({ item, setChildValue, i, removeChild }) {
   const { applicantData } = useAuth();
@@ -48,6 +49,9 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             value={serverDateFormat(item.dateOfBirth)}
             onChange={(e) => {
               setChildValue(e.target.value, i, 'dateOfBirth');
+            }}
+            inputProps={{
+              max: moment().format('YYYY-MM-DD')
             }}
           />
         </Box>
@@ -88,7 +92,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               row
               aria-labelledby="demo-row-radio-buttons-group-label"
               name={`ismaintenance`}
-              value={item.ismaintenance || false}
+              value={item.ismaintenance || item.maintenance || false}
               onChange={(e) => {
                 setChildValue(e.target.value, i, 'ismaintenance');
               }}>
@@ -98,7 +102,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 value={false}
                 defaultChecked
                 control={<Radio />}
-                label={<Translations text="COMMON.NO" />}
+                label={<Translations text="COMMON.NO_S" />}
               />
               <FormControlLabel
                 sx={{ fontSize: '14px' }}
@@ -110,7 +114,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
             </RadioGroup>
           </FormControl>
         </Box>
-      
+
         {(item.ismaintenance === 'true' || item.maintenance) && (
           <Box flexBasis={'10%'}>
             <Typography as="label" variant="label4" mb={1}>
@@ -144,7 +148,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
                 sx={{ fontSize: '14px' }}
                 value={false}
                 control={<Radio />}
-                label={<Translations text="COMMON.NO" />}
+                label={<Translations text="COMMON.NO_S" />}
               />
               <FormControlLabel
                 sx={{ fontSize: '14px' }}

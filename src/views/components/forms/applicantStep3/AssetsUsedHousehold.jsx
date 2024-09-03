@@ -154,7 +154,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
             assets: {
               ...household?.financialSituation?.assets,
               [key]: {
-                ...household.financialSituation?.['assets'][key],
+                ...household.financialSituation?.assets?.[key],
                 [insideKey]: value
               }
             }

@@ -181,7 +181,7 @@ const VerticalNavGroup = (props) => {
     } else {
       return {
         '& .MuiTypography-root, & :not(.menu-item-meta) > svg': {
-          color: '#222'
+          color: '#222222cc'
         },
         '&.Mui-selected': {
           backgroundColor: 'action.hover',
@@ -189,10 +189,10 @@ const VerticalNavGroup = (props) => {
             backgroundColor: 'action.hover'
           },
           '& .MuiTypography-root, & :not(.menu-item-meta) > svg': {
-            color: '#222'
+            color: '#222222cc'
           },
           '& .menu-item-meta > svg': {
-            color: '#222'
+            color: '#222222cc'
           }
         }
       };
@@ -206,7 +206,7 @@ const VerticalNavGroup = (props) => {
           disablePadding
           className="nav-group"
           onClick={handleGroupClick}
-          sx={{ mt: 1, px: '0 !important', flexDirection: 'column' }}>
+          sx={{ mt: 2, px: '0 !important', flexDirection: 'column' }}>
           <ListItemButton
             className={clsx({
               'Mui-selected':

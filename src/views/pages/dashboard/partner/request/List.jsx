@@ -100,7 +100,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <>
-            {row.request ? (
+            {row.revision === false ? (
               <Chip label="Angefordert" color="info" />
             ) : (
               <Chip label="Revision" color="warning" />

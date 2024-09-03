@@ -40,7 +40,12 @@ function Basisangaben({
       type === 'existingProperty'
         ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
             ?.existingImmobilien?.[editIndex]
-        : applicantData.financeObject,
+          ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien?.[editIndex]
+          : {}
+        : applicantData.financeObject
+          ? applicantData.financeObject
+          : {},
 
     onSubmit: (values) => {
       if (submitForms) {
@@ -87,7 +92,7 @@ function Basisangaben({
         marginLeft={0}
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
-        <Grid item xs={12} sm={4}>
+        <Grid item xs={12} sm={3}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
@@ -102,7 +107,7 @@ function Basisangaben({
             {formik.touched.street && formik.errors.street}
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={1}>
+        <Grid item xs={12} sm={2}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.HOUSE_NO" />
           </Typography>

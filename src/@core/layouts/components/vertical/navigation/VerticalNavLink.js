@@ -116,7 +116,7 @@ const VerticalNavLink = ({
         disablePadding
         className="nav-link"
         disabled={item.disabled || false}
-        sx={{ mt: 1, px: '0 !important' }}>
+        sx={{ mt: 2, px: '0 !important' }}>
         <MenuNavLink
           component={Link}
           {...(item.disabled && { tabIndex: -1 })}
@@ -133,7 +133,7 @@ const VerticalNavLink = ({
             }
           }}
           sx={{
-            py: 1,
+            py: 2,
             ...conditionalColors(),
             ...(item.disabled ? { pointerEvents: 'none' } : { cursor: 'pointer' }),
             px:
@@ -151,7 +151,7 @@ const VerticalNavLink = ({
                 ...(!parent ? { fontSize: '1.375rem' } : {}),
                 ...(parent && item.icon ? { fontSize: '0.875rem' } : {})
               },
-              color: `${theme.palette.text.primary} !important`
+              color: `#222222cc !important`
             }}>
             <UserIcon icon={icon} />
           </ListItemIcon>

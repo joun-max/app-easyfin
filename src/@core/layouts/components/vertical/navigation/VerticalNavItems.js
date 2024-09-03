@@ -2,7 +2,7 @@
 import VerticalNavLink from './VerticalNavLink';
 import VerticalNavGroup from './VerticalNavGroup';
 import VerticalNavSectionTitle from './VerticalNavSectionTitle';
-import { isOwner } from '@/hooks/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 const resolveNavItemComponent = (item) => {
   if (item.sectionTitle) return VerticalNavSectionTitle;
@@ -11,13 +11,14 @@ const resolveNavItemComponent = (item) => {
 };
 
 const VerticalNavItems = (props) => {
+  const { isOwner } = useAuth();
   // ** Props
   const { verticalNavItems } = props;
 
   const RenderMenuItems = verticalNavItems?.map((item, index) => {
     const TagName = resolveNavItemComponent(item);
 
-    // if (item.view === 'OWNER' && !isOwner) return <></>;
+    if (item.view === 'OWNER' && !isOwner()) return <></>;
 
     return <TagName {...props} key={index} item={item} />;
   });

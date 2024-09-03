@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react';
 import PropertyForm from '@/views/components/forms/PropertyForm';
 import { useAuth } from '@/hooks/useAuth';
 import AdditionalPropertyDetails from './AdditionalPropertyDetails';
-import { ExistRealEstateRecEnum, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
+import { ExistRealEstateRecEnum, parsedLenders, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
 import Translations from '@/layouts/components/Translations';
 import ExistingPropertyLoans from '@/views/components/forms/applicantStep2/ExistingPropertyLoans';
 import { FormatNumber } from '@/utils/Formator';
@@ -151,6 +151,11 @@ function PropertyBlock({ submitForms, collectData }) {
     }
   };
 
+  const lendersOptions = Object.entries(parsedLenders).map(([key, value]) => ({
+    label: value,
+    value: key
+  }));
+
   return (
     <>
       <Box mt={2}>
@@ -252,7 +257,8 @@ function PropertyBlock({ submitForms, collectData }) {
                           <Translations text="REAL_ESTATE.USE.TOTAL_LIVING_SPACE" />
                         </Typography>
                         <Typography as="p" variant="label2">
-                          {item?.immobilie?.typ?.building?.use?.reside?.totalArea}
+                          {item?.immobilie?.typ?.building?.use?.reside?.totalArea || 0} m
+                          <sup>2</sup>
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={3}>
@@ -345,6 +351,7 @@ function PropertyBlock({ submitForms, collectData }) {
                               submitForms={submitForms}
                               editIndex={editIndex}
                               loanIndex={index}
+                              lendersOptions={lendersOptions}
                             />
                           </>
                         )}

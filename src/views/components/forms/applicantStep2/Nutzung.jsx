@@ -39,8 +39,8 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
           ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien?.[editIndex]?.immobilie?.typ?.building?.use
           : initialState
-        : applicantData.financeObject.immobilie?.typ?.building?.use
-          ? applicantData.financeObject.immobilie?.typ?.building?.use
+        : applicantData?.financeObject?.immobilie?.typ?.building?.use
+          ? applicantData?.financeObject?.immobilie?.typ?.building?.use
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {

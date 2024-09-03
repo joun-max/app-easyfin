@@ -34,7 +34,7 @@ import Imp3 from '@/images/mat4.png';
 import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private/Intigrations';
 import { useRouter } from 'next/router';
 
-function EuropaseImport({ close, integrations }) {
+function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
   const [importId, setImportId] = useState(null);
@@ -101,7 +101,12 @@ function EuropaseImport({ close, integrations }) {
           setImportId(null);
           formik.resetForm();
           toast.success('Imported successfully');
-          router.push('/dashboard/partner/applicants');
+          if (reload) {
+            close();
+            setReload((prev) => !prev);
+          } else {
+            router.push('/dashboard/partner/applicants');
+          }
         } else {
           setSaveLoading(false);
           setImportId(null);

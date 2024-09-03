@@ -23,6 +23,7 @@ import OtherLiabilities from '@/views/components/forms/financialGroups/liablilit
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { FormatNumber } from '@/utils/Formator';
+import configs from '@/configs/config';
 
 function FinancialGroups() {
   const [sideBar, setSideBar] = useState(false);
@@ -383,7 +384,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalBankAndSavingsBalance?.creditBalance
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
                   <Box>
@@ -391,10 +393,11 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.INTEREST_INCOME" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalBankAndSavingsBalance?.intIncomeYearly
-                      }
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
                   <Box alignSelf="center">
@@ -429,6 +432,7 @@ function FinancialGroups() {
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalPortfolioAssets?.depositValue
                       )}
+                      {configs.currency}
                     </Typography>
                   </Box>
                   {/* <Box>
@@ -472,7 +476,7 @@ function FinancialGroups() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT_SAVED" />
                           </Typography>
                           <Typography as="p" variant="label2">
-                            {FormatNumber(item?.savedAmount)}
+                            {FormatNumber(item?.savedAmount)} {configs.currency}
                           </Typography>
                         </Box>
                         <Box>
@@ -480,7 +484,7 @@ function FinancialGroups() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
                           </Typography>
                           <Typography as="p" variant="label2">
-                            {item?.contributionMonthly}
+                            {FormatNumber(item?.contributionMonthly)} {configs.currency}
                           </Typography>
                         </Box>
 
@@ -522,6 +526,7 @@ function FinancialGroups() {
                           </Typography>
                           <Typography as="p" variant="label2" mb={1}>
                             {FormatNumber(insurance.repuchaseValue)}
+                            {configs.currency}
                           </Typography>
                         </Box>
                         <Box>
@@ -529,7 +534,7 @@ function FinancialGroups() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.BONUS" />
                           </Typography>
                           <Typography as="p" variant="label2" mb={1}>
-                            {insurance.premiumMonthly}
+                            {FormatNumber(insurance.premiumMonthly)} {configs.currency}
                           </Typography>
                         </Box>
                         <Box alignSelf="center">
@@ -567,7 +572,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalSavingsPlans?.currentValue
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
                   <Box>
@@ -575,10 +581,11 @@ function FinancialGroups() {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CONTRIBUTION" />
                     </Typography>
                     <Typography as="p" variant="label2">
-                      {
+                      {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalSavingsPlans?.amountMonthly
-                      }
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
                   <Box alignSelf="center">
@@ -611,7 +618,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.assets
                           ?.totalOtherAssets.currentValue
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -648,7 +656,7 @@ function FinancialGroups() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                           </Typography>
                           <Typography as="p" variant="label2">
-                            {FormatNumber(item?.amountMonthly)}
+                            {FormatNumber(item?.amountMonthly)} {configs.currency}
                           </Typography>
                         </Box>
                         <Box>
@@ -694,7 +702,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalUnlimitedSupplementaryPensionsMonthly?.amount
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -728,7 +737,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalSpousalSupport
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -763,7 +773,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalVariableIncomeMonthly
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -798,7 +809,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.incomes
                           ?.totalOtherIncomeMonthly?.amount
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -832,7 +844,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalRentalExpenses?.amountMonthly
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
                   <Box>
@@ -880,7 +893,7 @@ function FinancialGroups() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                           </Typography>
                           <Typography as="p" variant="label2">
-                            {FormatNumber(item)}
+                            {FormatNumber(item)} {configs.currency}
                           </Typography>
                         </Box>
 
@@ -919,7 +932,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalPrivateHealthInsurancesMonthly
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -954,7 +968,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalOtherExpensesMonthly?.amount
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -989,7 +1004,8 @@ function FinancialGroups() {
                       {FormatNumber(
                         applicantData.households?.['0']?.financialSituation?.expenses
                           ?.totalOtherInsuranceExpensesMonthly?.amount
-                      )}
+                      )}{' '}
+                      {configs.currency}
                     </Typography>
                   </Box>
 
@@ -1027,7 +1043,7 @@ function FinancialGroups() {
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {item?.rateMonthly}
+                                {FormatNumber(item?.rateMonthly)} {configs.currency}
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
@@ -1043,7 +1059,7 @@ function FinancialGroups() {
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {item?.residualDebt}
+                                {FormatNumber(item?.residualDebt)} {configs.currency}
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
@@ -1093,7 +1109,7 @@ function FinancialGroups() {
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                                 </Typography>
                                 <Typography as="p" variant="label2" mb={1}>
-                                  {item?.rateMonthly}
+                                  {FormatNumber(item?.rateMonthly)} {configs.currency}
                                 </Typography>
                               </Grid>
                               <Grid item xs={12} sm={6}>
@@ -1109,7 +1125,7 @@ function FinancialGroups() {
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                                 </Typography>
                                 <Typography as="p" variant="label2" mb={1}>
-                                  {item?.residualDebt}
+                                  {FormatNumber(item?.residualDebt)} {configs.currency}
                                 </Typography>
                               </Grid>
                               <Grid item xs={12} sm={6}>
@@ -1160,7 +1176,8 @@ function FinancialGroups() {
                           {FormatNumber(
                             applicantData.households?.['0']?.financialSituation?.liabilities
                               ?.otherLiabilities?.rateMonthly
-                          )}
+                          )}{' '}
+                          {configs.currency}
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>
@@ -1179,10 +1196,11 @@ function FinancialGroups() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
-                          {
+                          {FormatNumber(
                             applicantData.households?.['0']?.financialSituation?.liabilities
                               ?.otherLiabilities?.residualDebt
-                          }
+                          )}{' '}
+                          {configs.currency}
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>

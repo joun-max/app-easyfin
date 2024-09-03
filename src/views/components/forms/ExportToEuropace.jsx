@@ -93,6 +93,8 @@ function ExportToEuropace({ application, close }) {
         if (res && res.success) {
           setSaveLoading(false);
           if (res.message === 'Already exported') {
+            console.log('RES>DATA', res.data);
+            // setCheckStatusData((prev) => [...prev, res.data]);
             // let getDataFromEuropace = await ImportFromEuropaceApi({
             //   integrationId: res.data.integrationId,
             //   caseId: res.data.caseId
@@ -103,13 +105,14 @@ function ExportToEuropace({ application, close }) {
               integration: res.data.integrationId,
               caseid: res.data.caseId
             });
-            if (getDiffrence.message === 'No diffrence') {
-              exportToEuropaceViaPut();
-              return false;
-            }
+            if (getDiffrence)
+              if (getDiffrence.message === 'No diffrence') {
+                exportToEuropaceViaPut();
+                return false;
+              }
             if (getDiffrence && Object.keys(getDiffrence.data.diffrence)) {
-              setForReview(true);
               setCheckStatusData((prev) => [...prev, res.data]);
+              setForReview(true);
             }
             setUploading(false);
           } else {
@@ -239,6 +242,7 @@ function ExportToEuropace({ application, close }) {
   };
 
   const exportToEuropaceViaPut = async () => {
+    console.log('CHECKSATTUS', checkStatusData);
     if (checkStatusData && checkStatusData.length > 0) {
       for (let index = 0; index < checkStatusData.length; index++) {
         setCheckState(false);

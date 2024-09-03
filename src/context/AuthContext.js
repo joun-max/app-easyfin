@@ -653,15 +653,16 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  const getFianance = () => {
+  const getFianance = (loanAmount = 0) => {
     console.log('3333', calculationResults);
     if (
       calculationResults.total -
-        (calculationResults.assetUsed -
-          calculationResults.externalLoanTotal -
-          calculationResults.propertySell -
-          calculationResults.additional -
-          calculationResults.loanAmount) <
+        (calculationResults.assetUsed +
+          calculationResults.externalLoanTotal +
+          calculationResults.propertySell +
+          calculationResults.additional +
+          calculationResults.loanAmount +
+          calculationResults.personalContribution) <
       0
     ) {
       let subtractionPart =

@@ -17,7 +17,7 @@ const DialogAlert = ({ title, subtitle, open, close, primaryBtnText = undefined,
       aria-labelledby="alert-dialog-title"
       aria-describedby="alert-dialog-description">
       <DialogTitle id="alert-dialog-title">
-        <Typography>{title}</Typography>
+        <Typography variant="h4">{title}</Typography>
       </DialogTitle>
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
@@ -25,8 +25,10 @@ const DialogAlert = ({ title, subtitle, open, close, primaryBtnText = undefined,
         </DialogContentText>
       </DialogContent>
       <DialogActions>
-        <Button onClick={close}>Cancle</Button>
-        <Button onClick={action} autoFocus>
+        <Button onClick={close} variant="outlined" size="small">
+          Cancle
+        </Button>
+        <Button onClick={action} autoFocus variant="contained" size="small">
           {primaryBtnText ?? 'Continue'}
         </Button>
       </DialogActions>

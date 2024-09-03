@@ -33,8 +33,8 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
           ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien?.[editIndex]?.immobilie?.leaseholdCapture
           : initialState
-        : applicantData.financeObject.immobilie?.leaseholdCapture
-          ? applicantData.financeObject?.immobilie?.leaseholdCapture
+        : applicantData?.financeObject?.immobilie?.leaseholdCapture
+          ? applicantData?.financeObject?.immobilie?.leaseholdCapture
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {

@@ -11,7 +11,7 @@ import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
 import LandRegister from '@/views/components/landRegistration';
 import ParkingSpaces from '@/views/components/parkingBlock';
 import Translations from '@/layouts/components/Translations';
-import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum, parsedLenders } from '@/utils/LoanAppEnums ';
 import ImmoFormModernization from '@/views/components/forms/applicantStep2/ImmoFormModernization';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 
@@ -71,7 +71,10 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
 
   const handleCaptureLoan = () => setHaveLoans(true);
   const handleNoLoans = () => setHaveLoans(false);
-
+  const lendersOptions = Object.entries(parsedLenders).map(([key, value]) => ({
+    label: value,
+    value: key
+  }));
   return (
     <>
       <Stack direction="row" gap={4}>
@@ -251,6 +254,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               collectData={collectData}
               submitForms={submitForms}
               setSubmitForms={setSubmitForms}
+              lendersOptions={lendersOptions}
             />
           )}
         </Grid>

@@ -87,7 +87,7 @@ function BankDetails({ submitForms, setSubmitForms }) {
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="ACCOUNT_OWNER" />
           </Typography>
-          {console.log('OWNESS', owners, formik.values.customerReferIds)}
+          
           <Autocomplete
             multiple
             size="small"
@@ -95,8 +95,8 @@ function BankDetails({ submitForms, setSubmitForms }) {
             options={owners}
             autoHighlight
             name="customerReferIds"
-            value={mapReferIdsToOwners(formik.values.customerReferIds)}
-            inputValue={formik.values.customerReferIds}
+            value={mapReferIdsToOwners(formik.values.customerReferIds) || ''}
+            // inputValue={mapReferIdsToOwners(formik.values.customerReferIds) || ''}
             onChange={(event, newValue) => {
               formik.setFieldValue(
                 'customerReferIds',

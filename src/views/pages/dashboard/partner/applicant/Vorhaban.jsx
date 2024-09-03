@@ -37,6 +37,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     setFormDirty,
     financialNeedsCalculation,
     calculationResults,
+    setCaculationResults,
     getFianance
   } = useAuth();
 
@@ -48,11 +49,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     financingRequest: false
   });
   const [finAmount, setFinAmount] = useState(null);
-  useEffect(() => {
-    let finA = getFianance();
 
-    setFinAmount(finA);
-  }, [calculationResults]);
   useEffect(() => {
     if (applicantData?.financeRequirement?.finPurpose?.['@type']) {
       setLoanType(applicantData?.financeRequirement?.finPurpose?.['@type']);
@@ -172,6 +169,17 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     }
   });
 
+  useEffect(() => {
+    let financingModules = applicantData?.financeRequirement?.financingModules;
+    let sum = financingModules.reduce((sum, loan) => {
+      return sum + (loan.loanAmount || 0);
+    }, 0);
+    // setCaculationResults((prev) => ({ ...prev, loanAmount: sum }));aa
+    let finA = getFianance();
+    console.log(33333333, finA);
+    setFinAmount(finA - sum);
+  }, [calculationResults]);
+
   const loanTypeHandler = (e) => {
     let val = e.target.value;
     setLoanType(val);
@@ -256,7 +264,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             </Box>
           </Stack>
           <Box sx={accordian.financialNeed ? { display: 'block' } : { display: 'none' }}>
-            <Box sx={{ background: '#fff' ,p:3}}>
+            <Box sx={{ background: '#fff', p: 3 }}>
               <Typography as="label" variant="label1" mb={1}>
                 <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
               </Typography>
@@ -445,13 +453,13 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               (calculationResults.assetUsed + calculationResults.externalLoanTotal) >
             0 ? (
               <>
-                <Typography color="#068a41">
+                <Typography color="error.main">
                   <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €
                   {finAmount ? FormatNumber(finAmount) : 0}
                 </Typography>
               </>
             ) : (
-              <Typography color="error.main">
+              <Typography color="#068a41">
                 <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €
                 {FormatNumber(Math.abs(finAmount ? finAmount : 0))}
               </Typography>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Grid,
   Stack,
@@ -26,8 +26,7 @@ import {
   ExistRealEstateRecEnum,
   LenderEnum,
   ProductProvidersEnum,
-  ExistLoanRecordDARLEnum,
-  parsedLenders
+  ExistLoanRecordDARLEnum
 } from '@/utils/LoanAppEnums ';
 
 import Translations from '@/layouts/components/Translations';
@@ -38,7 +37,7 @@ function ExistingPropertyLoans({
   handleNoLoans,
   loanCapture = {},
   haveLoans = false,
-
+  lendersOptions,
   submitForms,
 
   loanIndex
@@ -175,12 +174,6 @@ function ExistingPropertyLoans({
     });
   };
 
-  // Convert parsedLenders to an array of objects with label and value
-  const lendersOptions = Object.entries(parsedLenders).map(([key, value]) => ({
-    label: value,
-    value: key
-  }));
-
   const removeLoan = (index) => {
     let rwv = formik.values['loanList'].filter((item, i) => i !== index);
     formik.setFieldValue(`loanList`, rwv);
@@ -201,6 +194,7 @@ function ExistingPropertyLoans({
   const submit = () => {
     formik.submitForm();
   };
+  const [inputValue, setInputValue] = useState('');
   return (
     <>
       <Stack direction="row" alignItems="center" gap={5}>
@@ -277,13 +271,20 @@ function ExistingPropertyLoans({
                         size="small"
                         value={
                           item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                            ? LenderEnum.SONSTIGER_DARLEHENSGEBER
-                            : item?.lender?.productProvider
+                            ? {
+                                label: 'Sonstiger Darlehensgeber',
+                                value: 'SONSTIGER_DARLEHENSGEBER'
+                              }
+                            : lendersOptions.find(
+                                (option) => option.value === item?.lender?.productProvider
+                              ) || null
                         }
                         inputValue={
                           item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                            ? LenderEnum.SONSTIGER_DARLEHENSGEBER
-                            : item?.lender?.productProvider
+                            ? 'Sonstiger Darlehensgeber'
+                            : lendersOptions.find(
+                                (option) => option.value === item?.lender?.productProvider
+                              )?.label || ''
                         }
                         onChange={(event, newValue) => {
                           if (newValue) {
@@ -298,6 +299,13 @@ function ExistingPropertyLoans({
                                 productProvider: newValue.value
                               });
                             }
+                          } else {
+                            // Handle clearing the selection
+                            formik.setFieldValue(`loanList[${index}].lender`, {
+                              '@type': '',
+                              productProvider: '',
+                              name: ''
+                            });
                           }
                         }}
                         id="controllable-states-demo"
@@ -307,7 +315,7 @@ function ExistingPropertyLoans({
                         sx={{ width: 300 }}
                         renderOption={(props, option) => {
                           const { key, ...optionProps } = props;
-
+                          console.log('option', option);
                           return (
                             <Box key={key} component="li" {...optionProps}>
                               {option.label}

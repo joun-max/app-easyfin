@@ -241,6 +241,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     name={`personData.dob`}
                     value={serverDateFormat(formik.values.personData?.dob)}
                     onChange={formik.handleChange}
+                    inputProps={{
+                      max: moment().format('YYYY-MM-DD')
+                    }}
                   />
                 </Box>
                 <Box flexBasis="50%">

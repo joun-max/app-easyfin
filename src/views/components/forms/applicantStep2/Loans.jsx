@@ -27,7 +27,6 @@ import {
   ExistLoanRecordObjectEnum,
   ExistRealEstateRecEnum,
   LenderEnum,
-  parsedLenders,
   ProductProvidersEnum
 } from '@/utils/LoanAppEnums ';
 import { getLoanTypeName } from '@/utils/hepler';
@@ -39,7 +38,8 @@ function Loans({
   loanCapture = {},
   haveLoans = false,
   submitForms,
-  loanIndex
+  loanIndex,
+  lendersOptions
 }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const uid = new ShortUniqueId({ length: 15 });
@@ -181,12 +181,6 @@ function Loans({
     });
   };
 
-  // Convert parsedLenders to an array of objects with label and value
-  const lendersOptions = Object.entries(parsedLenders).map(([key, value]) => ({
-    label: value,
-    value: key
-  }));
-
   const removeLoan = (index) => {
     let rwv = formik.values['loanList'].filter((item, i) => i !== index);
     formik.setFieldValue(`loanList`, rwv);
@@ -286,13 +280,20 @@ function Loans({
                           size="small"
                           value={
                             item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              ? LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              : item?.loan?.lender?.productProvider
+                              ? {
+                                  label: 'Sonstiger Darlehensgeber',
+                                  value: 'SONSTIGER_DARLEHENSGEBER'
+                                }
+                              : lendersOptions.find(
+                                  (option) => option.value === item?.loan?.lender?.productProvider
+                                ) || null
                           }
                           inputValue={
                             item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              ? LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              : item?.loan?.lender?.productProvider
+                              ? 'Sonstiger Darlehensgeber'
+                              : lendersOptions.find(
+                                  (option) => option.value === item?.loan?.lender?.productProvider
+                                )?.label || ''
                           }
                           onChange={(event, newValue) => {
                             if (newValue) {
@@ -307,6 +308,13 @@ function Loans({
                                   productProvider: newValue
                                 });
                               }
+                            } else {
+                              // Handle clearing the selection
+                              formik.setFieldValue(`loanList[${index}].lender`, {
+                                '@type': '',
+                                productProvider: '',
+                                name: ''
+                              });
                             }
                           }}
                           id="controllable-states-demo"

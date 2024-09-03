@@ -1,6 +1,7 @@
 // ** MUI Imports
 import Translations from '@/layouts/components/Translations';
 import { finPurposeTypeMap } from '@/utils/hepler';
+import EuropaseImport from '@/views/components/Intigrations/europace/import';
 import {
   Drawer,
   FormControl,
@@ -10,7 +11,8 @@ import {
   Stack,
   Tooltip,
   Typography,
-  MenuItem
+  MenuItem,
+  Modal
 } from '@mui/material';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -18,17 +20,52 @@ import TextField from '@mui/material/TextField';
 import { useFormik } from 'formik';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
+import { EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
 
 // ** Icon Imports
 import Icon from 'src/@core/components/icon';
+const style1 = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: '60%',
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  borderRadius: 1,
+  p: 5
+};
 
 const LoanListHeader = (props) => {
   const [filterSideBar, setFilterSideBar] = useState(false);
+  const [intigrationAccounts, setIntigrationAccounts] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [importOpen, setImportOpen] = useState(false);
   const router = useRouter();
   const { q } = router.query;
   // ** Props
   const { handleFilter, toggle, value, setFilters, filters } = props;
+
+  const getEuropaceAccountList = () => {
+    props.setLoading(true);
+    setTimeout(() => {
+      EurospaceIntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            props.setLoading(false);
+            setIntigrationAccounts(res.data?.integrations);
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          props.setLoading(false);
+        });
+    }, 500);
+  };
+
+  useEffect(() => {
+    getEuropaceAccountList();
+  }, []);
 
   const closeFilterSideBAr = () => {
     setFilterSideBar(false);
@@ -62,6 +99,13 @@ const LoanListHeader = (props) => {
       setFilters(thisIsObject);
       window.localStorage.setItem('LoanListFilters', JSON.stringify(thisIsObject));
     }
+  };
+
+  const handleImportOpen = () => {
+    setImportOpen(true);
+  };
+  const handleImportClose = () => {
+    setImportOpen(false);
   };
 
   return (
@@ -113,7 +157,28 @@ const LoanListHeader = (props) => {
             Filters {Object.keys(filters).length > 0 ? `(${Object.keys(filters).length})` : ''}
           </Button>
         </Box>
+        <Box>
+          <Button variant="outlined" onClick={handleImportOpen}>
+            <Icon icon="solar:import-linear" style={{ marginRight: '8px' }} />
+            Import
+          </Button>
+        </Box>
       </Stack>
+      <Modal
+        open={importOpen}
+        onClose={handleImportClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description">
+        <Box sx={style1}>
+          <EuropaseImport
+            close={handleImportClose}
+            integrations={intigrationAccounts}
+            reload={true}
+            setReload={props.setReload}
+            
+          />
+        </Box>
+      </Modal>
       <Drawer
         anchor="right"
         open={filterSideBar}
@@ -178,53 +243,55 @@ const LoanAppFilter = ({ close, setFilters, filters }) => {
   };
 
   return (
-    <form onSubmit={formik.handleSubmit}>
-      {console.log('filters', filters)}
-      <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
-        <Typography as="label" variant="label3" mb={1}>
-          E-mail
-        </Typography>
-        <TextField
-          name="email"
-          size="small"
-          value={formik.values.email}
-          onChange={formik.handleChange}
-        />
-      </FormControl>
-      <FormControl fullWidth size="small">
-        <Typography as="label" variant="label3" mb={1}>
-          Zweck
-        </Typography>
+    <>
+      <form onSubmit={formik.handleSubmit}>
+        {console.log('filters', filters)}
+        <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+          <Typography as="label" variant="label3" mb={1}>
+            E-mail
+          </Typography>
+          <TextField
+            name="email"
+            size="small"
+            value={formik.values.email}
+            onChange={formik.handleChange}
+          />
+        </FormControl>
+        <FormControl fullWidth size="small">
+          <Typography as="label" variant="label3" mb={1}>
+            Zweck
+          </Typography>
 
-        <Select name="purpose" value={formik.values.purpose} onChange={formik.handleChange}>
-          <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
-            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
-          </MenuItem>
-          <MenuItem value="KAUF">
-            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
-          </MenuItem>
-          <MenuItem value="NEUBAU">
-            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-          </MenuItem>
-          <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
-            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-          </MenuItem>
-          <MenuItem value="ANSCHLUSSFINANZIERUNG">
-            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-          </MenuItem>
-          <MenuItem value="KAPITALBESCHAFFUNG">
-            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-          </MenuItem>
-        </Select>
-      </FormControl>
-      <Stack direction="row" justifyContent="space-between" textAlign="right" mt={8}>
-        <Button variant="contained" type="submit">
-          <Translations text="COMMON.SUBMIT" />
-        </Button>
-        <Button variant="outlined" onClick={() => clearFilter()}>
-          Alle löschen
-        </Button>
-      </Stack>
-    </form>
+          <Select name="purpose" value={formik.values.purpose} onChange={formik.handleChange}>
+            <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+            </MenuItem>
+            <MenuItem value="KAUF">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+            </MenuItem>
+            <MenuItem value="NEUBAU">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+            </MenuItem>
+            <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+            </MenuItem>
+            <MenuItem value="ANSCHLUSSFINANZIERUNG">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+            </MenuItem>
+            <MenuItem value="KAPITALBESCHAFFUNG">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+            </MenuItem>
+          </Select>
+        </FormControl>
+        <Stack direction="row" justifyContent="space-between" textAlign="right" mt={8}>
+          <Button variant="contained" type="submit">
+            <Translations text="COMMON.SUBMIT" />
+          </Button>
+          <Button variant="outlined" onClick={() => clearFilter()}>
+            Alle löschen
+          </Button>
+        </Stack>
+      </form>
+    </>
   );
 };

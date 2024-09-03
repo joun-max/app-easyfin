@@ -26,7 +26,7 @@ import { PartnerStatusApi, showPartnerApi } from '@/services/api/private';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import Swal from 'sweetalert2';
@@ -37,6 +37,7 @@ import CommentBox from '@/views/components/CommentBox';
 import DialogAlert from '@/views/components/DialogAlert';
 // keys = DECLINE,APPROVE,REVISION
 function Details({ id }) {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [data, setData] = useState({});
@@ -50,6 +51,8 @@ function Details({ id }) {
   const [reviewAlert, setReviewAlert] = React.useState(false);
   const [deleteAlert, setDeleteAlert] = React.useState(false);
   const [approvAlert, setApproveAlert] = React.useState(false);
+  const [revisionAlert, setRevisionAlert] = React.useState(false);
+  const [revisionSectionKey, setRevisionSectionKey] = useState('');
 
   const handleAlertOpen = (key) => {
     if (key === 'DECLINE') {
@@ -138,38 +141,33 @@ function Details({ id }) {
     if (!s) setIsApproveDisabled(false);
   };
 
+  const finalSubmitComment = () => {
+    setStatusState((prev) => ({
+      ...prev,
+      [revisionSectionKey]: {
+        ...prev[revisionSectionKey],
+        isVerified: true,
+        items: []
+      }
+    }));
+    setRevisionAlert(false);
+  };
+
   // Parent section verification and comment adding function
   const verifyToggler = (key, val) => {
     if (val === true) {
-      Swal.fire({
-        title: 'Are you sure, you want to verify this section',
-        text: 'All comment will be removed after verifing it',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          setStatusState((prev) => ({
-            ...prev,
-            [key]: {
-              ...prev[key],
-              isVerified: val,
-              items: []
-            }
-          }));
-        }
-      });
+      setRevisionAlert(val);
     } else {
+      setRevisionAlert(false);
       setStatusState((prev) => ({
         ...prev,
-        [key]: {
-          ...prev[key],
-          isVerified: val
+        [revisionSectionKey]: {
+          ...prev[revisionSectionKey],
+          isVerified: false
         }
       }));
     }
+    setRevisionSectionKey(key);
   };
 
   useEffect(() => {
@@ -202,10 +200,12 @@ function Details({ id }) {
   const PartnerStatusChange = (status) => {
     setLoading(true);
     if (status === 'DECLINE') {
+      handleAlertClose('DECLINE');
       try {
         PartnerStatusApi(id, { status: 'DECLINE' }).then((res) => {
           if (res && res.success) {
             toast.success('You have successfully declined the partner request');
+            router.push('/dashboard/partner/list');
           } else {
             setLoading(false);
             toast.error('Failed to declined the partner request');
@@ -216,11 +216,13 @@ function Details({ id }) {
         toast.error('Somthing went wrong');
       }
     } else if (status === 'APPROVE') {
+      handleAlertClose('APPROVE');
+
       try {
         PartnerStatusApi(id, { status: 'APPROVE' }).then((res) => {
           if (res && res.success) {
-            setLoading(false);
             toast.success('Applicantion successfully approved');
+            router.push('/dashboard/partner/active');
           } else {
             setLoading(false);
             toast.error('Applicantion failed to approved');
@@ -231,11 +233,13 @@ function Details({ id }) {
         toast.error('Somthing went wrong');
       }
     } else if (status === 'REVISION') {
+      handleAlertClose('REVISION');
+
       try {
         PartnerStatusApi(id, { status: 'REVISION', review: statusState }).then((res) => {
           if (res && res.success) {
-            setLoading(false);
             toast.success('Applicantion sent for revision');
+            router.push('/dashboard/partner/request');
           } else {
             setLoading(false);
             toast.error('Revision operation failed');
@@ -2228,13 +2232,13 @@ function Details({ id }) {
         </Box>
       </Popover>
       {/* Review approve dialog */}
-      {/* <DialogAlert
-        title="Are you sure, you want this to decline?"
-        subtitle="This action is irreversible, you will not be undo this after deletion process."
-        close={() => handleAlertClose('DECLINE')}
-        open={deleteAlert}
-        action={() => PartnerStatusChange('DECLINE')}
-      /> */}
+      <DialogAlert
+        title="Are you sure, you want to verify this section"
+        subtitle="'All comment will be removed after verifing it'"
+        close={() => verifyToggler('', false)}
+        open={revisionAlert}
+        action={() => finalSubmitComment(revisionSectionKey)}
+      />
       {/* DECLINE alert */}
       <DialogAlert
         title="Are you sure, you want this to decline?"
@@ -2282,7 +2286,7 @@ function Details({ id }) {
           )}
         </Box>
       </Drawer>
-
+      <ToastContainer />
       <Backdrop open={loading}>
         <CircularProgress />
       </Backdrop>

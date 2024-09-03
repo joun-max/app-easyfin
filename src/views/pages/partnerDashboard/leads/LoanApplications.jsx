@@ -342,7 +342,14 @@ const LoanApplications = ({ customers }) => {
           </Button>
         </Box>
       </Stack>
-      <LoanListHeader setFilters={setFilters} filters={filters} />
+      <LoanListHeader
+        setFilters={setFilters}
+        filters={filters}
+        reload={reload}
+        setReload={setReload}
+        loading={loading}
+        setLoading={setLoading}
+      />
       <Card>
         <CardContent sx={{ padding: 0, height: '650px' }}>
           <DataGrid
