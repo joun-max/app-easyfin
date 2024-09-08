@@ -31,7 +31,7 @@ function ChildrenBlock({
 
   return (
     <>
-      {console.log('CHILD BLOCK', child)}
+      
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>

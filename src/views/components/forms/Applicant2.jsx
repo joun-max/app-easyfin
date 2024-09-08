@@ -83,19 +83,19 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
         ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
       }
 
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          applicants: {
-            ...household.applicants,
-            secondApplicant: {
-              ...household?.applicants?.secondApplicant,
-              referenceId: ranDomId
-            }
-          }
-        }))
-      }));
+      // setApplicantData((prevState) => ({
+      //   ...prevState,
+      //   households: prevState.households.map((household) => ({
+      //     ...household,
+      //     applicants: {
+      //       ...household.applicants,
+      //       secondApplicant: {
+      //         ...household?.applicants?.secondApplicant,
+      //         referenceId: ranDomId
+      //       }
+      //     }
+      //   }))
+      // }));
     }
   };
 
