@@ -24,6 +24,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { FormatNumber } from '@/utils/Formator';
 import configs from '@/configs/config';
+import { formatDate } from '@/utils/hepler';
 
 function FinancialGroups() {
   const [sideBar, setSideBar] = useState(false);
@@ -1067,7 +1068,7 @@ function FinancialGroups() {
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
-                                {item?.endOfTerm}
+                                {formatDate(item?.endOfTerm)}
                               </Typography>
                             </Grid>
                           </Grid>
@@ -1133,7 +1134,7 @@ function FinancialGroups() {
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                                 </Typography>
                                 <Typography as="p" variant="label2" mb={1}>
-                                  {item?.endOfTerm}
+                                  {formatDate(item?.endOfTerm)}
                                 </Typography>
                               </Grid>
                             </Grid>
@@ -1208,10 +1209,10 @@ function FinancialGroups() {
                           <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
-                          {
+                          {formatDate(
                             applicantData.households?.['0']?.financialSituation?.liabilities
                               ?.otherLiabilities?.endOfTerm
-                          }
+                          )}
                         </Typography>
                       </Grid>
                     </Grid>

@@ -805,7 +805,18 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={3}>
               <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.NET_INCOME" />
+                {formik.values.financialData?.occupation?.['@type'] === 'RENTNER' && (
+                  <Translations text="HOUSEHOLD.STATE_PENSION" />
+                )}
+                {formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER' ||
+                  (formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER' && (
+                    <Translations text="HOUSEHOLD.OTHER_REGULAR_INCOME" />
+                  ))}
+                {formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
+                  formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
+                  formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' && (
+                    <Translations text="HOUSEHOLD.NET_INCOME" />
+                  )}
               </Typography>
               <CsTextFieldSM
                 fullWidth
@@ -932,13 +943,92 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 />
               </Grid>
             )}
+            <Grid item xs={12} sm={6}>
+              <Typography as="label" variant="label4" mb={1}>
+                <Translations text="HOUSEHOLD.JOB_TITLE" />
+              </Typography>
+              <FormControl fullWidth>
+                <CsSelectSM
+                  name="financialData.occupation.independentActivity.jobTitle"
+                  value={formik.values.financialData?.occupation?.independentActivity?.jobTitle}
+                  onChange={formik.handleChange}>
+                  <MenuItem value="">Wähle bitte ...</MenuItem>
+                  <MenuItem value={JobTitleEnum.ALTENPFLEGER}>Altenpfleger</MenuItem>
+                  <MenuItem value={JobTitleEnum.AMBULANTER_KRANKENPFLEGER}>
+                    Ambulanter Krankenpfleger
+                  </MenuItem>
+                  <MenuItem value={JobTitleEnum.ANWALT}>Anwalt</MenuItem>
+                  <MenuItem value={JobTitleEnum.APOTHEKER}>Apotheker</MenuItem>
+                  <MenuItem value={JobTitleEnum.ARCHITEKT}>Architekt</MenuItem>
+                  <MenuItem value={JobTitleEnum.ARZT}>Arzt</MenuItem>
+                  <MenuItem value={JobTitleEnum.BESTATTER}>Bestatter</MenuItem>
+                  <MenuItem value={JobTitleEnum.DATENSCHUTZBEAUFTRAGTER}>
+                    Datenschutzbeauftragter
+                  </MenuItem>
+                  <MenuItem value={JobTitleEnum.DEKORATEUR}>Dekorateur</MenuItem>
+                  <MenuItem value={JobTitleEnum.DIAETASSISTENT}>Diätassistent</MenuItem>
+                  <MenuItem value={JobTitleEnum.DOLMETSCHER}>Dolmetscher</MenuItem>
+                  <MenuItem value={JobTitleEnum.EDV_BERATER}>EDV-Berater</MenuItem>
+                  <MenuItem value={JobTitleEnum.ERGOTHERAPEUT}>Ergotherapeut</MenuItem>
+                  <MenuItem value={JobTitleEnum.ERNAEHRUNGSBERATER}>Ernährungsberater</MenuItem>
+                  <MenuItem value={JobTitleEnum.FOTOGRAF}>Fotograf</MenuItem>
+                  <MenuItem value={JobTitleEnum.GEOGRAF}>Geograf</MenuItem>
+                  <MenuItem value={JobTitleEnum.GRAFIKDESIGNER}>Grafikdesigner</MenuItem>
+                  <MenuItem value={JobTitleEnum.GRAFIKER}>Grafiker</MenuItem>
+                  <MenuItem value={JobTitleEnum.HEBAMME}>Hebamme</MenuItem>
+                  <MenuItem value={JobTitleEnum.HEILMASSEUR}>Heilmasseur</MenuItem>
+                  <MenuItem value={JobTitleEnum.HEILPRAKTIKER}>Heilpraktiker</MenuItem>
+                  <MenuItem value={JobTitleEnum.HISTORIKER}>Historiker</MenuItem>
+                  <MenuItem value={JobTitleEnum.INFORMATIKER}>Informatiker</MenuItem>
+                  <MenuItem value={JobTitleEnum.INGENIEUR}>Ingenieur</MenuItem>
+                  <MenuItem value={JobTitleEnum.INSOLVENZVERWALTER}>Insolvenzverwalter</MenuItem>
+                  <MenuItem value={JobTitleEnum.JOURNALIST}>Journalist</MenuItem>
+                  <MenuItem value={JobTitleEnum.KLASSISCHER_KONZERTMUSIKER}>
+                    Klassischer Konzertmusiker
+                  </MenuItem>
+                  <MenuItem value={JobTitleEnum.KONSTRUKTEUR}>Konstrukteur</MenuItem>
+                  <MenuItem value={JobTitleEnum.KRANKENGYMNAST}>Krankengymnast</MenuItem>
+                  <MenuItem value={JobTitleEnum.KRANKENPFLEGER}>Krankenpfleger</MenuItem>
+                  <MenuItem value={JobTitleEnum.KRANKENSCHWESTER}>Krankenschwester</MenuItem>
+                  <MenuItem value={JobTitleEnum.LOGOPAEDE}>Logopäde</MenuItem>
+                  <MenuItem value={JobTitleEnum.MEDIZINISCH_TECHN_ASSISTENT}>
+                    Medizinisch-technischer Assistent
+                  </MenuItem>
+                  <MenuItem value={JobTitleEnum.NOTAR}>Notar</MenuItem>
+                  <MenuItem value={JobTitleEnum.OPERNSAENGER}>Opernsaenger</MenuItem>
+                  <MenuItem value={JobTitleEnum.PERSONALBERATER}>Personalberater</MenuItem>
+                  <MenuItem value={JobTitleEnum.PHYSIOTHERAPEUT}>Physiotherapeut</MenuItem>
+                  <MenuItem value={JobTitleEnum.PSYCHOLOGE}>Psychologe</MenuItem>
+                  <MenuItem value={JobTitleEnum.RAUMAUSSTATTER}>Raumausstatter</MenuItem>
+                  <MenuItem value={JobTitleEnum.RUNDFUNKSPRECHER}>Rundfunksprecher</MenuItem>
+                  <MenuItem value={JobTitleEnum.SACHVERSTAENDIGER}>Sachverständiger</MenuItem>
+                  <MenuItem value={JobTitleEnum.STADTPLANER}>Stadtplaner</MenuItem>
+                  <MenuItem value={JobTitleEnum.STATIKER}>Statiker</MenuItem>
+                  <MenuItem value={JobTitleEnum.STEUERBERATER}>Steuerberater</MenuItem>
+                  <MenuItem value={JobTitleEnum.TIERARZT}>Tierarzt</MenuItem>
+                  <MenuItem value={JobTitleEnum.UNTERNEHMENSBERATER}>Unternehmensberater</MenuItem>
+                  <MenuItem value={JobTitleEnum.VERMITTLER}>Vermittler</MenuItem>
+                  <MenuItem value={JobTitleEnum.WIRTSCH_BUCHPRUEFER_REVISOR}>
+                    Wirtschafts-/ Buchprüfer/ Revisor
+                  </MenuItem>
+                  <MenuItem value={JobTitleEnum.ZAHNARZT}>Zahnarzt</MenuItem>
+                  <MenuItem value={JobTitleEnum.ZAHNTECHNIKER}>Zahntechniker</MenuItem>
+                  <MenuItem value={JobTitleEnum.SONSTIGES}>Sonstiges</MenuItem>
+                </CsSelectSM>
+              </FormControl>
+            </Grid>
             {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <>
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.ACTIVE_SINCE" />
+                    {formik.values.financialData?.occupation?.['@type'] === 'FREIBERUFLER' && (
+                      <Translations text="HOUSEHOLD.ACTIVE_SINCE" />
+                    )}
+                    {formik.values.financialData?.occupation?.['@type'] === 'SELBSTSTAENDIGER' && (
+                      <Translations text="HOUSEHOLD.FRELANCER_SINCE" />
+                    )}
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -951,84 +1041,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     onChange={formik.handleChange}
                   />
                 </Grid>
-                <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.JOB_TITLE" />
-                  </Typography>
-                  <FormControl fullWidth>
-                    <CsSelectSM
-                      name="financialData.occupation.independentActivity.jobTitle"
-                      value={formik.values.financialData?.occupation?.independentActivity?.jobTitle}
-                      onChange={formik.handleChange}>
-                      <MenuItem value="">Wähle bitte ...</MenuItem>
-                      <MenuItem value={JobTitleEnum.ALTENPFLEGER}>Altenpfleger</MenuItem>
-                      <MenuItem value={JobTitleEnum.AMBULANTER_KRANKENPFLEGER}>
-                        Ambulanter Krankenpfleger
-                      </MenuItem>
-                      <MenuItem value={JobTitleEnum.ANWALT}>Anwalt</MenuItem>
-                      <MenuItem value={JobTitleEnum.APOTHEKER}>Apotheker</MenuItem>
-                      <MenuItem value={JobTitleEnum.ARCHITEKT}>Architekt</MenuItem>
-                      <MenuItem value={JobTitleEnum.ARZT}>Arzt</MenuItem>
-                      <MenuItem value={JobTitleEnum.BESTATTER}>Bestatter</MenuItem>
-                      <MenuItem value={JobTitleEnum.DATENSCHUTZBEAUFTRAGTER}>
-                        Datenschutzbeauftragter
-                      </MenuItem>
-                      <MenuItem value={JobTitleEnum.DEKORATEUR}>Dekorateur</MenuItem>
-                      <MenuItem value={JobTitleEnum.DIAETASSISTENT}>Diätassistent</MenuItem>
-                      <MenuItem value={JobTitleEnum.DOLMETSCHER}>Dolmetscher</MenuItem>
-                      <MenuItem value={JobTitleEnum.EDV_BERATER}>EDV-Berater</MenuItem>
-                      <MenuItem value={JobTitleEnum.ERGOTHERAPEUT}>Ergotherapeut</MenuItem>
-                      <MenuItem value={JobTitleEnum.ERNAEHRUNGSBERATER}>Ernährungsberater</MenuItem>
-                      <MenuItem value={JobTitleEnum.FOTOGRAF}>Fotograf</MenuItem>
-                      <MenuItem value={JobTitleEnum.GEOGRAF}>Geograf</MenuItem>
-                      <MenuItem value={JobTitleEnum.GRAFIKDESIGNER}>Grafikdesigner</MenuItem>
-                      <MenuItem value={JobTitleEnum.GRAFIKER}>Grafiker</MenuItem>
-                      <MenuItem value={JobTitleEnum.HEBAMME}>Hebamme</MenuItem>
-                      <MenuItem value={JobTitleEnum.HEILMASSEUR}>Heilmasseur</MenuItem>
-                      <MenuItem value={JobTitleEnum.HEILPRAKTIKER}>Heilpraktiker</MenuItem>
-                      <MenuItem value={JobTitleEnum.HISTORIKER}>Historiker</MenuItem>
-                      <MenuItem value={JobTitleEnum.INFORMATIKER}>Informatiker</MenuItem>
-                      <MenuItem value={JobTitleEnum.INGENIEUR}>Ingenieur</MenuItem>
-                      <MenuItem value={JobTitleEnum.INSOLVENZVERWALTER}>
-                        Insolvenzverwalter
-                      </MenuItem>
-                      <MenuItem value={JobTitleEnum.JOURNALIST}>Journalist</MenuItem>
-                      <MenuItem value={JobTitleEnum.KLASSISCHER_KONZERTMUSIKER}>
-                        Klassischer Konzertmusiker
-                      </MenuItem>
-                      <MenuItem value={JobTitleEnum.KONSTRUKTEUR}>Konstrukteur</MenuItem>
-                      <MenuItem value={JobTitleEnum.KRANKENGYMNAST}>Krankengymnast</MenuItem>
-                      <MenuItem value={JobTitleEnum.KRANKENPFLEGER}>Krankenpfleger</MenuItem>
-                      <MenuItem value={JobTitleEnum.KRANKENSCHWESTER}>Krankenschwester</MenuItem>
-                      <MenuItem value={JobTitleEnum.LOGOPAEDE}>Logopäde</MenuItem>
-                      <MenuItem value={JobTitleEnum.MEDIZINISCH_TECHN_ASSISTENT}>
-                        Medizinisch-technischer Assistent
-                      </MenuItem>
-                      <MenuItem value={JobTitleEnum.NOTAR}>Notar</MenuItem>
-                      <MenuItem value={JobTitleEnum.OPERNSAENGER}>Opernsaenger</MenuItem>
-                      <MenuItem value={JobTitleEnum.PERSONALBERATER}>Personalberater</MenuItem>
-                      <MenuItem value={JobTitleEnum.PHYSIOTHERAPEUT}>Physiotherapeut</MenuItem>
-                      <MenuItem value={JobTitleEnum.PSYCHOLOGE}>Psychologe</MenuItem>
-                      <MenuItem value={JobTitleEnum.RAUMAUSSTATTER}>Raumausstatter</MenuItem>
-                      <MenuItem value={JobTitleEnum.RUNDFUNKSPRECHER}>Rundfunksprecher</MenuItem>
-                      <MenuItem value={JobTitleEnum.SACHVERSTAENDIGER}>Sachverständiger</MenuItem>
-                      <MenuItem value={JobTitleEnum.STADTPLANER}>Stadtplaner</MenuItem>
-                      <MenuItem value={JobTitleEnum.STATIKER}>Statiker</MenuItem>
-                      <MenuItem value={JobTitleEnum.STEUERBERATER}>Steuerberater</MenuItem>
-                      <MenuItem value={JobTitleEnum.TIERARZT}>Tierarzt</MenuItem>
-                      <MenuItem value={JobTitleEnum.UNTERNEHMENSBERATER}>
-                        Unternehmensberater
-                      </MenuItem>
-                      <MenuItem value={JobTitleEnum.VERMITTLER}>Vermittler</MenuItem>
-                      <MenuItem value={JobTitleEnum.WIRTSCH_BUCHPRUEFER_REVISOR}>
-                        Wirtschafts-/ Buchprüfer/ Revisor
-                      </MenuItem>
-                      <MenuItem value={JobTitleEnum.ZAHNARZT}>Zahnarzt</MenuItem>
-                      <MenuItem value={JobTitleEnum.ZAHNTECHNIKER}>Zahntechniker</MenuItem>
-                      <MenuItem value={JobTitleEnum.SONSTIGES}>Sonstiges</MenuItem>
-                    </CsSelectSM>
-                  </FormControl>
-                </Grid>
+
                 <Grid item xs={12} sm={6}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="HOUSEHOLD.COMPANY" />

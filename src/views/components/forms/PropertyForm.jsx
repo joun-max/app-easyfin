@@ -305,11 +305,12 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
           formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label4" mb={1}>
+            <Typography as="label" variant="label1" mb={1}>
               <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
             </Typography>
             <Box position="relative">
-              <CsTextFieldSM
+              <TextField
+                size="small"
                 fullWidth
                 type="text"
                 className="w_100 c_input border_0"
@@ -331,11 +332,12 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
         ) && (
           <Grid item xs={12} sm={6}>
             <>
-              <Typography as="label" variant="label4" mb={1}>
+              <Typography as="label" variant="label1" mb={1}>
                 <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
               </Typography>
               <Box position="relative">
-                <CsTextFieldSM
+                <TextField
+                  size="small"
                   fullWidth
                   type="text"
                   className="w_100 c_input border_0"

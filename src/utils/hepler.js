@@ -187,6 +187,11 @@ export const accountName = () => {
   return 'E';
 };
 
+export const formatDate =(val)=> {
+  // console.log('valaaa0',val,moment(val).format("DD-MM-YYYY"))
+  return moment(val).format('DD-MM-YYYY');
+}
+
 export const serverDateFormat = (date) => {
   if (date) {
     return moment(date).format('YYYY-MM-DD');

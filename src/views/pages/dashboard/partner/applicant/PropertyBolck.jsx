@@ -293,6 +293,10 @@ function PropertyBlock({ submitForms, collectData }) {
                           </Typography>
                         </Grid>
                       )}
+                      {console.log(
+                        '333333',
+                        item?.immobilie?.typ?.building?.use?.reside?.typeOfUse
+                      )}
                       {[TypeOfUseEnum.TEILVERMIETET].includes(
                         item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
                       ) && (
