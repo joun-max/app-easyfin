@@ -377,6 +377,37 @@ function Basisangaben({
             </RadioGroup>
           </Grid>
         )}
+        {/* Granny flat */}
+        {['DOPPELHAUSHAELFTE', 'EINFAMILIENHAUS', 'REIHENHAUS'].includes(
+          formik.values?.immobilie?.typ?.['@type']
+        ) && (
+          <Grid item xs={12}>
+            <Typography as="label" variant="label4" mb={1}>
+              <Translations text="REAL_ESTATE.BASIC_INFO.GRANNY_FLAT" />
+            </Typography>
+            <FormControl>
+              <RadioGroup
+                row
+                onChange={formik.handleChange}
+                aria-labelledby="demo-row-radio-buttons-group-label"
+                name="immobilie.typ.grannyFlatPresent"
+                value={formik.values?.immobilie?.typ?.grannyFlatPresent}>
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value={true}
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label={<Translations text="COMMON.YES" />}
+                />
+                <CsFomControlLabel
+                  sx={{ fontSize: '12px !important' }}
+                  value={false}
+                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                  label={<Translations text="COMMON.NO" />}
+                />
+              </RadioGroup>
+            </FormControl>
+          </Grid>
+        )}
         {[
           'DOPPELHAUSHAELFTE',
           'EIGENTUMSWOHNUNG',
@@ -387,18 +418,18 @@ function Basisangaben({
           'ZWEIFAMILIENHAUS'
         ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
-            <Grid item xs={12} sm={3}>
+            <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_FLOORS" />
               </Typography>
 
               <CsTextFieldSM
-                fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.building.numberOfFloors"
                 value={formik.values?.immobilie?.typ?.building?.numberOfFloors}
                 onChange={formik.handleChange}
+                sx={{ maxWidth: { xs: '100%', sm: '30%' } }}
               />
             </Grid>
             <Grid item xs={12} sm={3}>
@@ -430,42 +461,12 @@ function Basisangaben({
             </Grid>
           </>
         )}
-        {/* Granny flat */}
-        {['DOPPELHAUSHAELFTE', 'EINFAMILIENHAUS', 'REIHENHAUS'].includes(
-          formik.values?.immobilie?.typ?.['@type']
-        ) && (
-          <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.GRANNY_FLAT" />
-            </Typography>
-            <FormControl>
-              <RadioGroup
-                row
-                onChange={formik.handleChange}
-                aria-labelledby="demo-row-radio-buttons-group-label"
-                name="immobilie.typ.grannyFlatPresent"
-                value={formik.values?.immobilie?.typ?.grannyFlatPresent}>
-                <CsFomControlLabel
-                  sx={{ fontSize: '12px !important' }}
-                  value={true}
-                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label={<Translations text="COMMON.YES" />}
-                />
-                <CsFomControlLabel
-                  sx={{ fontSize: '12px !important' }}
-                  value={false}
-                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label={<Translations text="COMMON.NO" />}
-                />
-              </RadioGroup>
-            </FormControl>
-          </Grid>
-        )}
+
         {/* fabricated */}
         {['DOPPELHAUSHAELFTE', 'EINFAMILIENHAUS', 'ZWEIFAMILIENHAUS'].includes(
           formik.values?.immobilie?.typ?.['@type']
         ) && (
-          <Grid item xs={12} sm={6}>
+          <Grid item xs={12}>
             <Typography as="label" variant="label4" mb={1}>
               <Translations text="REAL_ESTATE.BASIC_INFO.PREFABRICATED_HOUSE" />
             </Typography>
@@ -478,13 +479,13 @@ function Basisangaben({
                 value={formik.values?.immobilie?.typ?.prefabHouse}>
                 <CsFomControlLabel
                   sx={{ fontSize: '12px !important' }}
-                  value="yes"
+                  value="true"
                   control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                   label={<Translations text="COMMON.YES" />}
                 />
                 <CsFomControlLabel
                   sx={{ fontSize: '12px !important' }}
-                  value="no"
+                  value="false"
                   control={<Radio sx={{ padding: '0 5px' }} size="small" />}
                   label={<Translations text="COMMON.NO" />}
                 />
