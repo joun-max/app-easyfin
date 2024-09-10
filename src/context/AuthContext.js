@@ -65,7 +65,6 @@ const AuthProvider = ({ children }) => {
       if (event.origin === `${configs.publicURL}`) {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
-        console.log('Received message from parent:', event.data);
       }
     };
 
@@ -536,7 +535,7 @@ const AuthProvider = ({ children }) => {
     setCaculationResults((prev) => {
       let t = prev.total + (LiabilityTotal.totalResidualDebt - LiabilityTotal.toRemove);
 
-      return { ...prev, liabilityCost: LiabilityTotal.totalResidualDebt, total: t };
+      return { ...prev, liabilityCost: LiabilityTotal.totalResidualDebt };
     });
   };
 
@@ -563,7 +562,7 @@ const AuthProvider = ({ children }) => {
       setCaculationResults((prev) => ({
         ...prev,
         immobileCost: total,
-        total: prev?.total + total
+        
       }));
     }
   };
