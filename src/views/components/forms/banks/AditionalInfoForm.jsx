@@ -84,14 +84,20 @@ const AditionalInfoForm = ({ submitForms, setSubmitForms, name }) => {
     }
   };
 
+  const getFullName = () => {
+    const firstName =
+      applicantData?.households?.['0']?.applicants?.[name]?.personData?.person?.firstName ?? '';
+    const lastName =
+      applicantData?.households?.['0']?.applicants?.[name]?.personData?.person?.lastName ?? '';
+
+    const fullName = firstName + ' ' + lastName;
+    return fullName;
+  };
+
   return (
     <>
-      {console.log('formik.values', formik.values)}
       <Typography as="p" variant="label3" mb={4}>
-        Antragsteller:{' '}
-        {applicantData?.households?.['0']?.applicants?.[name].personData?.person?.firstName +
-          ' ' +
-          applicantData?.households?.['0']?.applicants?.[name].personData?.person?.lastName}
+        Antragsteller: {getFullName()}
       </Typography>
       <form onSubmit={formik.handleSubmit} style={{ background: '#f4f2f2', padding: '4px' }}>
         <Grid container columnSpacing={4} rowSpacing={2} flexWrap="wrap">
@@ -99,8 +105,9 @@ const AditionalInfoForm = ({ submitForms, setSubmitForms, name }) => {
             <Typography as="label" variant="label4" mb={1}>
               Ausweisart
             </Typography>
-            <FormControl fullWidth>
+            <FormControl fullWidth style={{ width: '100%', maxWidth: '100%' }}>
               <CsSelectSM
+                fullWidth
                 value={formik.values.idType?.['@type']}
                 name="idType['@type']"
                 onChange={formik.handleChange}>

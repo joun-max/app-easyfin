@@ -94,6 +94,8 @@ const App = (props) => {
 
   useEffect(() => {
     const handleAppMessage = (event) => {
+      console.log('LOGIN SYSTEM 3333');
+
       if (event.origin === `${configs.publicURL}`) {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));

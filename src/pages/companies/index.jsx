@@ -24,7 +24,12 @@ import { Router, useRouter } from 'next/router';
 import React, { useEffect, useState, useRef } from 'react';
 import { Icon } from '@iconify/react';
 import Logo from '@/images/logo.svg';
-import { rolesApi, invitesApi, partnerOnboardingList } from '@/services/api/private/index';
+import {
+  rolesApi,
+  invitesApi,
+  partnerOnboardingList,
+  switchAccount
+} from '@/services/api/private/index';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
 import BlankLayout from '@/@core/layouts/BlankLayout';
@@ -94,6 +99,21 @@ function Companies() {
     localStorage.removeItem('accessToken');
     localStorage.removeItem('userData');
     route.push('/');
+  };
+
+  const switchAccounthandler = async (roleid) => {
+    setLoading(true);
+    try {
+      let res = await switchAccount(roleid);
+      if (res && res.success) {
+        route.push('/dashboard');
+      } else {
+        route.push('/');
+      }
+    } catch (error) {
+      console.log(error);
+      route.push('/');
+    }
   };
 
   return (
@@ -267,9 +287,11 @@ function Companies() {
                           <TableCell as="td">{item.role}</TableCell>
                           <TableCell as="td">
                             {item.active && (
-                              <Link href={'/dashboard/partner'}>
-                                <Button variant="contained">start</Button>
-                              </Link>
+                              <Button
+                                variant="contained"
+                                onClick={() => switchAccounthandler(item.id)}>
+                                start
+                              </Button>
                             )}
 
                             {!item.active && <Chip color="error" label="In-active" />}

@@ -189,6 +189,7 @@
     "EMPLOYER": "Employer",
     "IS_EMPLOYER_BASED_GERMANY": "Is the employer based in Germany?",
     "EMPLOYED_SINCE": "Employed since",
+    "EMPLOYED_SINCE_O": "Employed since",
     "PROBATION_PERIOD": "Probationary period",
     "EMPLOYMENT_STATUS": "Employment status",
     "PERMANENT": "Permanent",

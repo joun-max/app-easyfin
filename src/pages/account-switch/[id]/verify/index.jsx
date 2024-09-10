@@ -38,18 +38,5 @@ function verify({ id }) {
 export default verify;
 
 export async function getServerSideProps(context) {
-  // const res = await fetch(
-  //   `https://api.app.dev.easyfin.io/v1/switch-dashboard/${context.query.id}`,
-  //   {
-  //     method: 'GET',
-  //     headers: {
-  //       'Content-Type': 'application/json',
-  //       Authorization: `Bearer ${context.query.token}`
-  //     }
-  //   }
-  // );
-  // const data = await res.json();
-  // console.log(context);
-
   return { props: { id: context.query.id } };
 }
