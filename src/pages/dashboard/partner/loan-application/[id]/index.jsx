@@ -299,6 +299,11 @@ function LoanApplication({ id }) {
               };
               replaceExportToEuropaceApi(id, sentData)
                 .then((res) => {
+                  if (res && res.success) {
+                    route.push('/dashboard/partner/applicants');
+                  } else {
+                    toast.error('Failed to export');
+                  }
                   setIsExport(false);
                 })
                 .catch((err) => toast.error('Failed to export'));
@@ -703,7 +708,7 @@ function LoanApplication({ id }) {
               <Review data={diffrenceData} />
             </Box>
           )}
-          {!hasValue(diffrenceData) && diffrenceData && (
+          {!hasValue(diffrenceData) && !diffrenceData && (
             <Box
               as={Card}
               boxShadow={4}
@@ -711,7 +716,7 @@ function LoanApplication({ id }) {
               sx={{
                 marginBottom: '2rem',
                 position: { sm: 'relative', md: 'sticky' },
-                top: !hasValue(diffrenceData) && diffrenceData ? 0 : 500,
+                top: !hasValue(diffrenceData) && !diffrenceData ? 0 : 500,
                 minHeight: '500px',
                 boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
 

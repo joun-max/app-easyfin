@@ -880,7 +880,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <Grid item xs={12} sm={6}>
                 <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.EMPLOYED_SINCE" />
+                  {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                    <Translations text="HOUSEHOLD.EMPLOYED_SINCE" />
+                  ) : (
+                    <Translations text="HOUSEHOLD.EMPLOYED_SINCE_O" />
+                  )}
+                  
                 </Typography>
                 <CsTextFieldSM
                   fullWidth
@@ -1094,7 +1099,11 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </Grid>
                 <Grid item xs={12} sm={3}>
                   <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                    {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                      <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                    ) : (
+                      <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                    )}
                   </Typography>
                   <CsTextFieldSM
                     fullWidth

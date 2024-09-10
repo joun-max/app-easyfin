@@ -4,7 +4,7 @@ const configs = {
   development: {
     api: 'http://localhost:7001/v1',
     appURL: 'http://localhost:4000',
-    publicURL: 'https://localhost:3000',
+    publicURL: 'http://localhost:3000',
     currency: '€'
   },
   staging: {

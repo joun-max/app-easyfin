@@ -61,8 +61,10 @@ const AuthProvider = ({ children }) => {
   const path = router.pathname;
 
   useEffect(() => {
+    console.log('LOGIN SYSTEM');
     const handleAppMessage = (event) => {
       if (event.origin === `${configs.publicURL}`) {
+        console.log('LOGIN SYSTEM 1111');
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
       }
@@ -72,6 +74,8 @@ const AuthProvider = ({ children }) => {
 
     const initAuth = async () => {
       const storedToken = window.localStorage.getItem('accessToken');
+      console.log('LOGIN SYSTEM 1111', storedToken);
+
       if (storedToken) {
         setLoading(true);
         //mock.restore()
@@ -561,8 +565,7 @@ const AuthProvider = ({ children }) => {
     if (total >= 0) {
       setCaculationResults((prev) => ({
         ...prev,
-        immobileCost: total,
-        
+        immobileCost: total
       }));
     }
   };

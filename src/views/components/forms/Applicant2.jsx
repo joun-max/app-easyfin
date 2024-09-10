@@ -41,6 +41,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   const [oldcities, setOldCities] = useState([]);
   const [findOldCity, setFindOldCity] = useState(false);
   const [showPreviousAddress, setShowPreviousAddress] = useState(false);
+  const [showAddress, setShowAddress] = useState(false);
 
   const formik = useFormik({
     initialValues:
@@ -337,84 +338,93 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 <Translations text="COMMON.ADDRESS.ADDRESS" />
               </Typography>
             </Grid> */}
-            <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.ADDRESS.STREET" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="border_0 c_input"
-                name="livingSituation.address.street"
-                value={formik.values.livingSituation?.address?.street}
-                onChange={formik.handleChange}
-              />
-            </Grid>
-            <Grid item xs={12} sm={2}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.ADDRESS.HOUSE_NO" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="border_0 c_input"
-                name="livingSituation.address.houseNo"
-                value={formik.values.livingSituation?.address?.houseNo}
-                onChange={formik.handleChange}
-              />
-            </Grid>
-            <Grid item xs={12} sm={2}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.ADDRESS.ZIP" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="border_0 c_input"
-                name="livingSituation.address.plz"
-                value={formik.values.livingSituation?.address?.plz}
-                onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
-                onBlur={() => setFindCity((prev) => !prev)}
-              />
-            </Grid>
-            <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.ADDRESS.CITY" />
-              </Typography>
+            {showAddress && (
+              <>
+                <Grid item xs={12} sm={4}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="COMMON.ADDRESS.STREET" />
+                  </Typography>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="text"
+                    className="border_0 c_input"
+                    name="livingSituation.address.street"
+                    value={formik.values.livingSituation?.address?.street}
+                    onChange={formik.handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={2}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="COMMON.ADDRESS.HOUSE_NO" />
+                  </Typography>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="text"
+                    className="border_0 c_input"
+                    name="livingSituation.address.houseNo"
+                    value={formik.values.livingSituation?.address?.houseNo}
+                    onChange={formik.handleChange}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={2}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="COMMON.ADDRESS.ZIP" />
+                  </Typography>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="text"
+                    className="border_0 c_input"
+                    name="livingSituation.address.plz"
+                    value={formik.values.livingSituation?.address?.plz}
+                    onChange={(e) =>
+                      e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
+                    }
+                    onBlur={() => setFindCity((prev) => !prev)}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <Typography as="label" variant="label4" mb={1}>
+                    <Translations text="COMMON.ADDRESS.CITY" />
+                  </Typography>
 
-              <CsAutoCompleteSM
-                freeSolo
-                name="livingSituation.address.ort"
-                onChange={(event, newValue) => {
-                  let city = newValue.Ortstteil
-                    ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                    : newValue.Ort;
-                  formik.setFieldValue('livingSituation.address.ort', city || '');
-                }}
-                inputValue={formik.values.livingSituation?.address?.ort}
-                onInputChange={(event, newInputValue) => {
-                  formik.setFieldValue('livingSituation.address.ort', newInputValue || '');
-                }}
-                size="small"
-                disablePortal
-                id="city-old"
-                options={cities}
-                getOptionLabel={(option) =>
-                  option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
-                }
-                renderOption={(props, option) => (
-                  <Box component="li" {...props}>
-                    <Typography as="p">
-                      {option.Ort}
-                      {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                    </Typography>
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <CsTextFieldSM {...params} name="livingSituation.address.ort" />
-                )}
-              />
-            </Grid>
+                  <CsAutoCompleteSM
+                    freeSolo
+                    name="livingSituation.address.ort"
+                    onChange={(event, newValue) => {
+                      let city = newValue.Ortstteil
+                        ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                        : newValue.Ort;
+                      formik.setFieldValue('livingSituation.address.ort', city || '');
+                    }}
+                    inputValue={formik.values.livingSituation?.address?.ort}
+                    onInputChange={(event, newInputValue) => {
+                      formik.setFieldValue('livingSituation.address.ort', newInputValue || '');
+                    }}
+                    size="small"
+                    disablePortal
+                    id="city-old"
+                    options={cities}
+                    getOptionLabel={(option) =>
+                      option.Ortstteil
+                        ? option.Ort + '(' + option.Ortstteil + ')'
+                        : option.Ort || ''
+                    }
+                    renderOption={(props, option) => (
+                      <Box component="li" {...props}>
+                        <Typography as="p">
+                          {option.Ort}
+                          {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                        </Typography>
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <CsTextFieldSM {...params} name="livingSituation.address.ort" />
+                    )}
+                  />
+                </Grid>
+              </>
+            )}
+
             <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="HOUSEHOLD.RESIDENCE_SINCE" />
@@ -428,27 +438,36 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-            {serverDateFormat(formik.values.livingSituation?.residenseSince) &&
-            !showPreviousAddress ? (
-              <Grid item xs={12} sm={7}>
-                <Typography>&nbsp;</Typography>
-                {new Date().getFullYear() -
-                  moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
-                  3 && (
-                  <Button
-                    fullWidth
-                    variant="outlined"
-                    sx={{ height: '32px', marginTop: '2px', fontSize: '13px' }}
-                    onClick={() => setShowPreviousAddress(true)}>
-                    <Translations text="HOUSEHOLD.SHOW_PREVIOUS_BTN_TEXT" />
-                  </Button>
-                )}
+            {!showAddress && (
+              <Grid item xs={12} sm={12} md={12} lg={8}>
+                <Typography marginTop={'-5px'}>&nbsp;</Typography>
+                <Button
+                  variant="outlined"
+                  color="secondary"
+                  onClick={() => setShowAddress(true)}
+                  size="small">
+                  Abweichende Anschrift erfassen
+                </Button>
               </Grid>
-            ) : null}
-            {(showPreviousAddress ||
-              new Date().getFullYear() -
-                moment(formik.values.livingSituation?.residenseSince).format('YYYY') <=
-                2) && (
+            )}
+            {/* {!formik.values.livingSituation?.residenseSince && showPreviousAddress && ( */}
+            <Grid item xs={12} sm={12}>
+              <Typography>&nbsp;</Typography>
+              {new Date().getFullYear() -
+                moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
+                3 && (
+                <Button
+                  
+                  variant="outlined"
+                  color="secondary"
+                  sx={{ height: '32px', marginTop: '2px', fontSize: '13px' }}
+                  onClick={() => setShowPreviousAddress(true)}>
+                  <Translations text="HOUSEHOLD.SHOW_PREVIOUS_BTN_TEXT" />
+                </Button>
+              )}
+            </Grid>
+            {/* )} */}
+            {showPreviousAddress && (
               <>
                 <Grid item xs={12}>
                   <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
@@ -1115,7 +1134,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </FormControl>
               </Grid>
             )}
-
             {formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' && (
               <>
                 <Grid item xs={12}>
@@ -1142,7 +1160,12 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </Grid>
                 <Grid item xs={12} sm={3}>
                   <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                    {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                      <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                    ) : (
+                      <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                    )}
+                    {/* <Translations text="HOUSEHOLD.STATTUTORY_PENSION" /> */}
                   </Typography>
                   <CsTextFieldSM
                     fullWidth
@@ -1190,7 +1213,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </Grid>
               </>
             )}
-
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
               <Typography as="h4" mt={1} fontWeight={600}>
