@@ -277,13 +277,13 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               />
             </Grid>
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
+              <Divider sx={{ borderColor: '#444', borderWidth: '1px', margin: '8px 0' }} />
             </Grid>
-            <Grid item xs={12}>
+            {/* <Grid item xs={12}>
               <Typography as="label" fontWeight={600} variant="body1" mb={1}>
                 <Translations text="COMMON.ADDRESS.ADDRESS" />
               </Typography>
-            </Grid>
+            </Grid> */}
             <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.STREET" />
@@ -493,7 +493,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               )}
 
             <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
+              <Divider sx={{ borderColor: '#444', borderWidth: '1px', margin: '8px 0' }} />
             </Grid>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label4" mb={1}>

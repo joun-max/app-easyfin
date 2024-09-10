@@ -31,7 +31,6 @@ function ChildrenBlock({
 
   return (
     <>
-      
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>
@@ -43,8 +42,19 @@ function ChildrenBlock({
           </Typography>
         </Typography>
       </Box>
-      <Box className="bg_main" sx={{ cursor: 'pointer' }}>
-        <Stack direction="row" gap={2} justifyContent="space-between" alignItems="center" mb={5}>
+      <Box className="bg_main" sx={{ cursor: 'pointer', background: '#fff' }}>
+        <Stack
+          direction="row"
+          gap={2}
+          justifyContent="space-between"
+          alignItems="center"
+          sx={isChild ? { mb: 5 } : {}}>
+          {!isChild && (
+            <Box>
+              <Typography as="p">Keine Kinder vorhanden</Typography>
+            </Box>
+          )}
+
           <Box
             sx={{ display: 'flex', flexDirection: 'row', gap: 2, alignItems: 'center' }}
             onClick={() => {

@@ -140,11 +140,11 @@ function FinanceRequest({ finAmount }) {
       (item, index) => i !== index
     );
     let sel = applicantData?.financeRequirement.financingModules.find((item, index) => i === index);
-    console.log(sel);
-    setCaculationResults((prev) => ({
-      ...prev,
-      financeAmount: Number(prev.financeAmount) - Number(sel.loanAmount)
-    }));
+    // console.log(sel);
+    // setCaculationResults((prev) => ({
+    //   ...prev,
+    //   financeAmount: Number(prev.financeAmount) - Number(sel.loanAmount)
+    // }));
 
     setApplicantData((prevState) => ({
       ...prevState,
@@ -256,7 +256,7 @@ function FinanceRequest({ finAmount }) {
   return (
     <>
       <Box>
-       
+        {console.log('loanAmount', finAmount)}
         <Box mb={5}>
           {applicantData?.financeRequirement?.financingModules.length > 0 && (
             <>

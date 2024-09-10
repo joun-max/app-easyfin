@@ -259,7 +259,14 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             <Box marginLeft="auto">
               <Typography as="p" color="#fff">
                 <Translations text="PLAN_OBJECT_DATA.TOTAL_CAPITAL_REQUIREMENT" />:{' '}
-                {calculationResults.total ? FormatNumber(calculationResults.total) : 0} €
+                {calculationResults.total
+                  ? FormatNumber(
+                      calculationResults.total +
+                        calculationResults.immobileCost +
+                        calculationResults.liabilityCost
+                    )
+                  : 0}{' '}
+                €
               </Typography>
             </Box>
           </Stack>
@@ -449,9 +456,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             <Translations text="PLAN_OBJECT_DATA.FINANCING_REQUEST" />
           </Box>
           <Box marginLeft="auto">
-            {calculationResults.total -
-              (calculationResults.assetUsed + calculationResults.externalLoanTotal) >
-            0 ? (
+            {finAmount > 0 ? (
               <>
                 <Typography color="error.main">
                   <Translations text="PLAN_OBJECT_DATA.LOAN_STILL_NEEDED" />: €
@@ -470,7 +475,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           <FinanceRequest
             submitForms={submitForms}
             setSubmitForms={setSubmitForms}
-            finAmount={getFianance()}
+            finAmount={Math.abs(finAmount ? finAmount : 0)}
           />
         </Box>
       </Box>

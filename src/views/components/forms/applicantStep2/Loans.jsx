@@ -276,61 +276,63 @@ function Loans({
                         <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
                       </Typography>
                       <FormControl fullWidth>
-                        <CsAutoCompleteSM
-                          size="small"
-                          value={
-                            item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              ? {
-                                  label: 'Sonstiger Darlehensgeber',
-                                  value: 'SONSTIGER_DARLEHENSGEBER'
+                        {lendersOptions && (
+                          <CsAutoCompleteSM
+                            size="small"
+                            value={
+                              item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
+                                ? {
+                                    label: 'Sonstiger Darlehensgeber',
+                                    value: 'SONSTIGER_DARLEHENSGEBER'
+                                  }
+                                : lendersOptions.find(
+                                    (option) => option.value === item?.loan?.lender?.productProvider
+                                  ) || null
+                            }
+                            inputValue={
+                              item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
+                                ? 'Sonstiger Darlehensgeber'
+                                : lendersOptions.find(
+                                    (option) => option.value === item?.loan?.lender?.productProvider
+                                  )?.label || ''
+                            }
+                            onChange={(event, newValue) => {
+                              if (newValue) {
+                                if (newValue.value === 'SONSTIGER_DARLEHENSGEBER') {
+                                  formik.setFieldValue(`loanList[${index}].loan.lender`, {
+                                    '@type': LenderEnum.SONSTIGER_DARLEHENSGEBER,
+                                    name: ''
+                                  });
+                                } else {
+                                  formik.setFieldValue(`loanList[${index}].loan.lender`, {
+                                    '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
+                                    productProvider: newValue.value
+                                  });
                                 }
-                              : lendersOptions.find(
-                                  (option) => option.value === item?.loan?.lender?.productProvider
-                                ) || null
-                          }
-                          inputValue={
-                            item.loan?.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              ? 'Sonstiger Darlehensgeber'
-                              : lendersOptions.find(
-                                  (option) => option.value === item?.loan?.lender?.productProvider
-                                )?.label || ''
-                          }
-                          onChange={(event, newValue) => {
-                            if (newValue) {
-                              if (newValue.value === 'SONSTIGER_DARLEHENSGEBER') {
-                                formik.setFieldValue(`loanList[${index}].loan.lender`, {
-                                  '@type': LenderEnum.SONSTIGER_DARLEHENSGEBER,
+                              } else {
+                                // Handle clearing the selection
+                                formik.setFieldValue(`loanList[${index}].lender`, {
+                                  '@type': '',
+                                  productProvider: '',
                                   name: ''
                                 });
-                              } else {
-                                formik.setFieldValue(`loanList[${index}].loan.lender`, {
-                                  '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
-                                  productProvider: newValue
-                                });
                               }
-                            } else {
-                              // Handle clearing the selection
-                              formik.setFieldValue(`loanList[${index}].lender`, {
-                                '@type': '',
-                                productProvider: '',
-                                name: ''
-                              });
-                            }
-                          }}
-                          id="controllable-states-demo"
-                          options={lendersOptions}
-                          getOptionLabel={(option) => (option ? option.label : '')}
-                          isOptionEqualToValue={(option, value) => option.value === value?.value}
-                          sx={{ width: 300 }}
-                          renderInput={(params) => (
-                            <TextField
-                              sx={{ background: '#fff' }}
-                              name={`loanList[${index}].loan.lender`}
-                              {...params}
-                              placeholder="Select bank"
-                            />
-                          )}
-                        />
+                            }}
+                            id="controllable-states-demo"
+                            options={lendersOptions}
+                            getOptionLabel={(option) => (option ? option.label : '')}
+                            isOptionEqualToValue={(option, value) => option.value === value?.value}
+                            sx={{ width: 300 }}
+                            renderInput={(params) => (
+                              <TextField
+                                sx={{ background: '#fff' }}
+                                name={`loanList[${index}].loan.lender`}
+                                {...params}
+                                placeholder="Select bank"
+                              />
+                            )}
+                          />
+                        )}
                       </FormControl>
                     </Grid>
                     <Grid item xs={12} sm={4}>
