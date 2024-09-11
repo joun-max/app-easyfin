@@ -64,7 +64,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               row
               aria-labelledby="demo-row-radio-buttons-group-label"
               name={`childBenefit`}
-              value={item.childBenefit}
+              value={item?.childBenefit || false}
               onChange={(e) => {
                 setChildValue(e.target.value, i, 'childBenefit');
               }}>
@@ -140,7 +140,7 @@ function ChildrenForm({ item, setChildValue, i, removeChild }) {
               row
               aria-labelledby="demo-row-radio-buttons-group-label"
               name={`referenceId`}
-              value={item.referenceId}
+              value={item?.referenceId || false}
               onChange={(e) => {
                 setChildValue(e.target.value, i, 'referenceId');
               }}>

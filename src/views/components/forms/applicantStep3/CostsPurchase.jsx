@@ -25,6 +25,7 @@ function CostsPurchase({ formik }) {
 
   return (
     <>
+      {console.log(6666, calculationResults.financialNeeds)}
       <Stack direction="row" justifyContent="space-between">
         <Box>
           <Typography as="p">
@@ -391,7 +392,7 @@ function CostsPurchase({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              €0
+              € {FormatNumber(calculationResults.financialNeeds)}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>

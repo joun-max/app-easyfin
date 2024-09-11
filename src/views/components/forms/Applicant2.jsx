@@ -148,7 +148,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
 
       <form>
         <Box className="applicant_form bg_main " mt={-0.5} sx={{ background: '#fff' }}>
-          <Grid container columnSpacing={4} rowSpacing={2}>
+          <Grid container columnSpacing={2} rowSpacing={2}>
             <Grid item xs={12}>
               <Stack direction="row">
                 <FormControl>
@@ -340,7 +340,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             </Grid> */}
             {showAddress && (
               <>
-                <Grid item xs={12} sm={4}>
+                <Grid item xs={12} sm={5}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.STREET" />
                   </Typography>
@@ -353,7 +353,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     onChange={formik.handleChange}
                   />
                 </Grid>
-                <Grid item xs={12} sm={2}>
+                <Grid item xs={12} sm={1}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.HOUSE_NO" />
                   </Typography>
@@ -457,7 +457,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
                 3 && (
                 <Button
-                  
                   variant="outlined"
                   color="secondary"
                   sx={{ height: '32px', marginTop: '2px', fontSize: '13px' }}

@@ -168,7 +168,7 @@ function PropertyBlock({ submitForms, collectData }) {
           </Typography>
         </Typography>
       </Box>
-      <Box className="bg_main" sx={{ cursor: 'pointer' }} mb={3}>
+      <Box className="" sx={{ cursor: 'pointer' }} mb={3}>
         <Stack direction="row" gap={2}>
           <Box
             sx={{ display: 'flex', flexDirection: 'row', gap: 2, alignItems: 'center' }}
@@ -209,7 +209,7 @@ function PropertyBlock({ submitForms, collectData }) {
           ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.map(
             (item, index) => {
               return (
-                <Stack direction="row" className="bg_main" key={index} mb={3}>
+                <Stack direction="row" className="" key={index} mb={5} sx={{ background: '#fff' ,p:3}}>
                   <Box flex={1}>
                     <Grid container spacing={4}>
                       <Grid item xs={12} sm={2}>
@@ -293,10 +293,7 @@ function PropertyBlock({ submitForms, collectData }) {
                           </Typography>
                         </Grid>
                       )}
-                      {console.log(
-                        '333333',
-                        item?.immobilie?.typ?.building?.use?.reside?.typeOfUse
-                      )}
+                      
                       {[TypeOfUseEnum.TEILVERMIETET].includes(
                         item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
                       ) && (

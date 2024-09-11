@@ -69,10 +69,10 @@ function KfwEnergy({ close, editKey = undefined, amount }) {
             financingModules: moduli
           }
         }));
-        setCaculationResults((prev) => ({
-          ...prev,
-          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
-        }));
+        // setCaculationResults((prev) => ({
+        //   ...prev,
+        //   financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        // }));
         close();
       } else {
         setApplicantData((prevState) => ({
@@ -88,10 +88,10 @@ function KfwEnergy({ close, editKey = undefined, amount }) {
             ]
           }
         }));
-        setCaculationResults((prev) => ({
-          ...prev,
-          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
-        }));
+        // setCaculationResults((prev) => ({
+        //   ...prev,
+        //   financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        // }));
         close();
       }
     }

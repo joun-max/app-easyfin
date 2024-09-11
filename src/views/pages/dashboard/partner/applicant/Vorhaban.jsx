@@ -29,6 +29,7 @@ import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFin
 import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBlocks';
 import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
 import { FormatNumber } from '@/utils/Formator';
+import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const {
@@ -183,7 +184,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   const loanTypeHandler = (e) => {
     let val = e.target.value;
     setLoanType(val);
+    formik.setFieldValue('finPurpose', {});
     formik.setFieldValue('finPurpose["@type"]', val);
+
     financialNeedsCalculation(formik, val);
   };
 
@@ -373,9 +376,15 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           </Box>
         </Stack>
         <Box sx={accordian.assets ? { display: 'block' } : { display: 'none' }}>
-          <Box mt={4}>
-            <PersonContribution submitForms={submitForms} setSubmitForms={setSubmitForms} />
-          </Box>
+          {[
+            FinancePurposeEnum.KAUF_NEUBAU_VOM_BAUTRAEGER,
+            FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU,
+            FinancePurposeEnum.NEUBAU
+          ].includes(formik.values.finPurpose?.['@type']) && (
+            <Box mt={4}>
+              <PersonContribution submitForms={submitForms} setSubmitForms={setSubmitForms} />
+            </Box>
+          )}
 
           <Box mt={4}>
             <ErrorBoundary>
@@ -475,7 +484,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           <FinanceRequest
             submitForms={submitForms}
             setSubmitForms={setSubmitForms}
-            finAmount={Math.abs(finAmount ? finAmount : 0)}
+            finAmount={finAmount > 0 ? Math.abs(finAmount ? finAmount : 0) : ''}
           />
         </Box>
       </Box>

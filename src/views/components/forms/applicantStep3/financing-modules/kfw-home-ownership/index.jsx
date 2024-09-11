@@ -60,10 +60,10 @@ const { applicantData, setApplicantData, calculationResults, setCaculationResult
             financingModules: moduli
           }
         }));
-           setCaculationResults((prev) => ({
-          ...prev,
-          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
-        }));
+        //    setCaculationResults((prev) => ({
+        //   ...prev,
+        //   financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        // }));
         close();
       } else {
         setApplicantData((prevState) => ({
@@ -79,10 +79,10 @@ const { applicantData, setApplicantData, calculationResults, setCaculationResult
             ]
           }
         }));
-           setCaculationResults((prev) => ({
-          ...prev,
-          financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
-        }));
+        //    setCaculationResults((prev) => ({
+        //   ...prev,
+        //   financeAmount: Number(prev.financeAmount) + Number(values.loanAmount)
+        // }));
         close();
       }
     }

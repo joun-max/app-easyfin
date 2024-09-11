@@ -95,7 +95,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
       </Typography>
       <form>
         <Box className="applicant_form bg_main " mt={-0.5} sx={{ background: '#fff' }}>
-          <Grid container columnSpacing={4} rowSpacing={2}>
+          <Grid container columnSpacing={2} rowSpacing={2}>
             <Grid item xs={12}>
               <Stack direction="row">
                 <FormControl>
@@ -284,7 +284,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 <Translations text="COMMON.ADDRESS.ADDRESS" />
               </Typography>
             </Grid> */}
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={12} sm={5}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.STREET" />
               </Typography>
@@ -297,7 +297,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 onChange={formik.handleChange}
               />
             </Grid>
-            <Grid item xs={12} sm={2}>
+            <Grid item xs={12} sm={1}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="COMMON.ADDRESS.HOUSE_NO" />
               </Typography>
