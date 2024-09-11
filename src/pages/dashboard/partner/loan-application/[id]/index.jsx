@@ -495,7 +495,7 @@ function LoanApplication({ id }) {
                           </Box>
                         </Grid>
                         <Grid item xs={12}>
-                          <Box mt={2}>
+                          <Box mt={4}>
                             <PropertyBlock
                               submitForms={submitForms}
                               setSubmitForms={setSubmitForms}

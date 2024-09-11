@@ -405,7 +405,8 @@ function CostsNewBuilding({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              € {FormatNumber(calculationResults.financialNeeds)}
+              
+              {FormatNumber(calculationResults.financialNeeds)}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>

@@ -143,7 +143,7 @@ function CostsModernization({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              €{calculationResults.financialNeeds}
+              € {FormatNumber(calculationResults.financialNeeds)}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
