@@ -8,13 +8,15 @@ import {
   RadioGroup,
   Radio,
   InputAdornment,
-  FormControlLabel
+  FormControlLabel,
+  Tooltip
 } from '@mui/material';
 import {
   CsSelectSM,
   CsTextFieldSM,
   CsFomControlLabel,
-  CsAutoCompleteSM
+  CsAutoCompleteSM,
+  CustomeToolTip
 } from '@/@core/components/styledComponents';
 
 import React from 'react';
@@ -23,6 +25,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { zipCity } from '@/data/zipCity';
 import Translations from '@/layouts/components/Translations';
 import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
+import { Icon } from '@iconify/react';
 
 function Basisangaben({
   type,
@@ -88,11 +91,12 @@ function Basisangaben({
     <form>
       <Grid
         container
-        spacing={4}
+        columnSpacing={2}
+        rowSpacing={2}
         marginLeft={0}
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
-        <Grid item xs={12} sm={3}>
+        <Grid item xs={12} sm={5}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
@@ -107,7 +111,7 @@ function Basisangaben({
             {formik.touched.street && formik.errors.street}
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={2}>
+        <Grid item xs={12} sm={1}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.HOUSE_NO" />
           </Typography>
@@ -138,7 +142,7 @@ function Basisangaben({
             {formik.touched.zipcode && formik.errors.zipcode}
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={5}>
+        <Grid item xs={12} sm={4}>
           <Typography as="label" variant="label4" mb={1}>
             <Translations text="COMMON.ADDRESS.CITY" />
           </Typography>
@@ -579,12 +583,19 @@ function Basisangaben({
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#222', borderWidth: '1px' }} />
             </Grid>
-            <Grid item xs={12}>
+            <Grid item xs={12} sx={{display:"flex",flexDirection:"row",gap:2}}>
               <Typography as="p" variant="label1">
                 <Translations text="REAL_ESTATE.BASIC_INFO.CO_OWNERSHIP" />
               </Typography>
+              <Tooltip
+                title={
+                  'Entnehme diese Angaben bitte der Teilungserklärung, dem Kaufvertrag oder dem Grundbuchauszug.'
+                }
+                arrow>
+                <Icon icon="mingcute:information-line" width="1rem" height="1rem" />
+              </Tooltip>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.PROPORTION" />
               </Typography>
@@ -598,7 +609,20 @@ function Basisangaben({
                 onChange={formik.handleChange}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={1}>
+              <Typography as="p" variant="label1">
+                &nbsp;
+              </Typography>
+              <Typography
+                as="p"
+                variant="label1"
+                textAlign="center"
+                alignSelf="center"
+                sx={{ marginTop: '10px', fontSize: '22px' }}>
+                /
+              </Typography>
+            </Grid>
+            <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="REAL_ESTATE.BASIC_INFO.TOTALLY" />
               </Typography>

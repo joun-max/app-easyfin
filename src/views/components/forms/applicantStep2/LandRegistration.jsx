@@ -130,7 +130,7 @@ function LandRegistration({ formik }) {
                     onChange={formik.handleChange}
                   />
                 </Box>
-                <Box flexBasis={'10%'}>
+                <Box flexBasis={'15%'}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.LAND_REGISTER.SHARE_OF_PARCEL" />
                   </Typography>
@@ -164,7 +164,7 @@ function LandRegistration({ formik }) {
                     value={hall?.share.total}
                   />
                 </Box>
-                <Box flexBasis={'10%'}>
+                <Box flexBasis={'15%'}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="REAL_ESTATE.LAND_REGISTER.SHARE_OF_PARCEL" />
                   </Typography>
@@ -176,6 +176,9 @@ function LandRegistration({ formik }) {
                       name={`hallways[${i}].size`}
                       onChange={formik.handleChange}
                       value={hall?.size}
+                      InputProps={{
+                        endAdornment:<InputAdornment>m<sup>2</sup></InputAdornment>
+                      }}
                     />
                   </Box>
                 </Box>

@@ -176,6 +176,7 @@
       "OPTION_8": "Selbständiger"
     },
     "NET_INCOME": "Einkommen Netto",
+    "NET_INCOME_PA": "Einkommen Netto p.a",
     "STATE_PENSION": "Staatliche Rente",
     "OTHER_REGULAR_INCOME": "Sonstiges regelmäßiges Einkommen",
     "PROFESSION": "Beruf",
