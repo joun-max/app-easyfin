@@ -15,7 +15,7 @@ import {
 import { CsTextFieldSM, CustomeToolTip } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
-import { ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
+import { ModernizationCaptureEnum, ModernizationCostRecordEnum } from '@/utils/LoanAppEnums ';
 import { Icon } from '@iconify/react';
 import RateList from '../../RateList';
 import { FormatNumber } from '@/utils/Formator';
@@ -25,7 +25,6 @@ function CostsPurchase({ formik }) {
 
   return (
     <>
-      {console.log(6666, calculationResults.financialNeeds)}
       <Stack direction="row" justifyContent="space-between">
         <Box>
           <Typography as="p">
@@ -305,13 +304,13 @@ function CostsPurchase({ formik }) {
                 onChange={formik.handleChange}>
                 <FormControlLabel
                   sx={{ fontSize: '14px' }}
-                  value={ModernizationCaptureEnum.VORHANDENE_MODERNISIERUNG}
+                  value={ModernizationCostRecordEnum.VORHANDENE_MODERNISIERUNGSKOSTEN}
                   control={<Radio />}
                   label={<Translations text="COMMON.YES" />}
                 />
                 <FormControlLabel
                   sx={{ fontSize: '14px' }}
-                  value={ModernizationCaptureEnum.KEINE_MODERNISIERUNG}
+                  value={ModernizationCostRecordEnum.KEINE_MODERNISIERUNGSKOSTEN}
                   control={<Radio />}
                   label={<Translations text="COMMON.NO" />}
                 />
@@ -319,7 +318,7 @@ function CostsPurchase({ formik }) {
             </FormControl>
           </Grid>
           {formik.values?.finPurpose?.modernizationCostsCapture?.['@type'] ===
-            ModernizationCaptureEnum.VORHANDENE_MODERNISIERUNG && (
+            ModernizationCostRecordEnum.VORHANDENE_MODERNISIERUNGSKOSTEN && (
             <>
               <Grid item xs={12} sm={3}>
                 <Typography as="label" variant="label4" mb={1}>

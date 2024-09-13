@@ -187,10 +187,10 @@ export const accountName = () => {
   return 'E';
 };
 
-export const formatDate =(val)=> {
+export const formatDate = (val) => {
   // console.log('valaaa0',val,moment(val).format("DD-MM-YYYY"))
   return moment(val).format('DD-MM-YYYY');
-}
+};
 
 export const serverDateFormat = (date) => {
   if (date) {
@@ -360,8 +360,6 @@ export const euCountry = [
   'DE',
   'FR',
   'NL',
-  'CH',
-  'TR',
   'GB',
   'BE',
   'BG',
