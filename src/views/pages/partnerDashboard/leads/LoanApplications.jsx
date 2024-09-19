@@ -31,7 +31,7 @@ import { useRouter } from 'next/router';
 import { filter } from 'lodash';
 import LocalServices from '@/services/LocalServices';
 
-const LoanApplications = ({ customers }) => {
+const LoanApplications = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState([]);
   const [totalRow, setTotalRow] = useState(0);
@@ -195,7 +195,7 @@ const LoanApplications = ({ customers }) => {
       }
     },
     {
-      field: 'agent',
+      field: 'advisorFirstName',
       headerName: <Translations text="APPLICANT_FORM.ADVISOR" />,
       width: 180,
       disableColumnMenu: true,
@@ -203,7 +203,8 @@ const LoanApplications = ({ customers }) => {
       renderCell: ({ row }) => {
         return (
           <Typography as="p" variant="label2">
-            {LocalServices.getServices('user').name}
+            {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
+            {row?.advisorLastName ? row?.advisorLastName : ''}
           </Typography>
         );
       }
@@ -411,7 +412,12 @@ const LoanApplications = ({ customers }) => {
             </IconButton>
           </Box>
         </Stack>
-        <CreateLoan close={newApplicantForm} reload={setReload} customers={customers} />
+        <CreateLoan
+          close={newApplicantForm}
+          reload={setReload}
+          customers={customers}
+          partners={partners}
+        />
       </Drawer>
 
       {/* Export to europase */}

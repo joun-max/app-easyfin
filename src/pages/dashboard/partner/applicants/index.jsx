@@ -1,16 +1,32 @@
 import { useAuth } from '@/hooks/useAuth';
-import { allCustomerApi } from '@/services/api/private';
+import { allCustomerApi, partnerAllActiveApi } from '@/services/api/private';
 import LoanApplications from '@/views/pages/partnerDashboard/leads/LoanApplications';
-import { Card, Skeleton } from '@mui/material';
+// import { Card, Skeleton } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const Applicants = () => {
   const [loading, setLoading] = useState(true);
   const [customers, setCustomers] = useState(null);
+  const [partners, setPartners] = useState([]);
   useEffect(() => {
     getCustomers();
+    getAllPartners();
   }, []);
+
+  const getAllPartners = async () => {
+    try {
+      let res = await partnerAllActiveApi();
+      if (res && res.success) {
+        setPartners(res.data.partners);
+      } else {
+        toast.error('Es konnten nicht alle Partner abgerufen werden');
+      }
+    } catch (error) {
+      toast.error(error);
+      console.log('CATCH ERROR ALL PARTNER', error);
+    }
+  };
 
   const getCustomers = () => {
     setLoading(true);
@@ -39,7 +55,7 @@ const Applicants = () => {
 
   return (
     <>
-      <LoanApplications customers={customers} />
+      <LoanApplications customers={customers} partners={partners} />
       {/* {loading && (
         <Card sx={{ minHeight: '450px', padding: '1rem' }}>
           <Skeleton animation="wave" height={'40px'} />

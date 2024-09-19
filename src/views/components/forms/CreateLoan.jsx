@@ -10,7 +10,7 @@ import {
   Autocomplete,
   FormHelperText
 } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { CsFormLabel } from '../../../@core/components/styledComponents';
 
 import { useFormik } from 'formik';
@@ -18,14 +18,15 @@ import { useFormik } from 'formik';
 import { FormInitialstate, createLoanSchema } from '@/utils/Schemas';
 import FinanceTypeForm from './FinanceTypeForm';
 import Translations from '@/layouts/components/Translations';
-import { CreateLoanApplicationApi } from '@/services/api/private';
+import { CreateLoanApplicationApi, partnerAllActiveApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
 import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
 
-function CreateLoan({ close, customers, reload }) {
+function CreateLoan({ close, customers, reload, partners }) {
   const { user } = useAuth();
+
   const formik = useFormik({
     initialValues: FormInitialstate.createLoan,
     validationSchema: createLoanSchema,
@@ -36,7 +37,7 @@ function CreateLoan({ close, customers, reload }) {
 
   const createApplication = (values) => {
     let sentData = {
-      advisorId: user.roleId,
+      advisorId: values.advisor,
       applyingAlone: values.applyingAlone,
       agentFee: values.reaseEstateAgentFee ?? 0,
       address: {
@@ -104,6 +105,17 @@ function CreateLoan({ close, customers, reload }) {
           position: toast.POSITION.BOTTOM_LEFT
         });
       });
+  };
+
+  const getAdvisorName = () => {
+    let match = partners.find((partner) => partner.id === formik.values.advisor);
+
+    if (match) {
+      return match.name;
+    }
+    if (formik.values.advisor === LocalServices.getServices('user').id) {
+      return LocalServices.getServices('user').name;
+    }
   };
 
   return (
@@ -182,6 +194,7 @@ function CreateLoan({ close, customers, reload }) {
             </FormControl>
           </Grid>
           <Grid item xs={6}>
+            {console.log(partners)}
             <CsFormLabel className="required">
               <Translations text="APPLICANT_FORM.ADVISOR" />
             </CsFormLabel>
@@ -190,15 +203,14 @@ function CreateLoan({ close, customers, reload }) {
               fullWidth
               position="relative"
               error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
-              <Select
-                defaultValue={LocalServices.getServices('user').name}
-                name="advisor"
-                value={LocalServices.getServices('user').name}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}>
-                <MenuItem value={LocalServices.getServices('user').name}>
+              <Select name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
+                <MenuItem value={LocalServices.getServices('user').id}>
                   {LocalServices.getServices('user').name}
                 </MenuItem>
+                {partners &&
+                  partners.map((partner) => {
+                    return <MenuItem value={partner.id}>{partner.name}</MenuItem>;
+                  })}
               </Select>
               <FormHelperText className="form_error_absolute">
                 {formik.touched.advisor && formik.errors.advisor}

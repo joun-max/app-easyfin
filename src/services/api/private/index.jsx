@@ -162,6 +162,21 @@ export const deleteInvitesApi = (id) => {
     });
 };
 
+export const partnerAllActiveApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .get(`${configs.api}/partners/all`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
 export const partnerActiveApi = (page) => {
   const options = {
     headers: {

@@ -23,7 +23,7 @@ module.exports = {
     ]
   },
   compiler: {
-    removeConsole: true
+    removeConsole: false
   },
   eslint: {
     ignoreDuringBuilds: true

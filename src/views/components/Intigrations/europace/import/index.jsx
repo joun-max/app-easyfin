@@ -33,11 +33,14 @@ import Imp2 from '@/images/mast2.png';
 import Imp3 from '@/images/mat4.png';
 import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private/Intigrations';
 import { useRouter } from 'next/router';
+import Link from 'next/link';
 
 function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
+  const [next, setNext] = useState();
   const [importId, setImportId] = useState(null);
+  const [europaceData, setEuropaceData] = useState(null);
   const router = useRouter();
   const initialState = {
     service: 'BAUFI_SMART',
@@ -78,9 +81,12 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
     let data = await ImportFromEuropaceApi(sendData);
     if (data) {
       setLoading(false);
-      toast.success(
-        'Successfully fetched data from europace. Click on import to create loan application'
-      );
+      setNext(true);
+      // toast.success(
+      //   'Successfully fetched data from europace. Click on import to create loan application'
+      // );
+
+      setEuropaceData(data.data.mapData);
       setImportId(data.data.importId);
     } else {
       setLoading(false);
@@ -126,7 +132,18 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
       <Stack direction={'row'} justifyContent="space-between" mb={8}>
         <Box>
           <Typography as="h4" variant="h6">
-            Europace import
+            Europace import{' '}
+            {next && formik.values.caseId && (
+              <Link
+                href={`https://www.europace2.de/vorgang/oeffne/${formik.values.caseId}`}
+                target="_blank"
+                style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+                <Typography as="span" fontWeight={600} ml={3} mr={1}>
+                  {formik.values.caseId}
+                </Typography>
+                <Icon icon="tabler:external-link" width={22} />
+              </Link>
+            )}
           </Typography>
         </Box>
         <Box>
@@ -136,145 +153,164 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
         </Box>
       </Stack>
       <Box>
-        <form onSubmit={formik.handleSubmit}>
-          <Box mb={5}>
-            <Typography as="label" variant="label1" mb={1} className="required">
-              Accounts
-            </Typography>
-            <FormControl
-              variant="standard"
-              fullWidth
-              error={formik.touched.account && Boolean(formik.errors.account)}>
-              <CsSelect
-                labelId="europase-accounts"
-                id="europase-accounts"
-                name="account"
-                value={formik.values.account}
-                onChange={formik.handleChange}
-                renderValue={() => selectedCategories}
-                helperText={formik.touched.account && formik.errors.account}>
-                {integrations.map((account) => {
-                  return (
-                    <MenuItem value={account._id} key={account._id}>
-                      <ListItemText primary={account.settings.label} />
-                    </MenuItem>
-                  );
-                })}
-              </CsSelect>
-              <FormHelperText color="error">
-                {formik.touched.account && formik.errors.account}
-              </FormHelperText>
-            </FormControl>
-          </Box>
-          <Box mb={5}>
-            <Typography as="label" variant="label1" mb={1}>
-              Plattform
-            </Typography>
-            <FormControl>
-              <RadioGroup
-                row
-                aria-labelledby="demo-row-radio-buttons-group-label"
-                name="service"
-                onChange={formik.handleChange}
-                defaultValue={'BAUFI_SMART'}>
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="BAUFI_SMART"
-                  control={<Radio />}
-                  label="Baufismart"
-                />
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="KREDIT_SMART"
-                  control={<Radio />}
-                  label="Kreditsmart"
-                />
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="all"
-                  control={<Radio />}
-                  label="All"
-                />
-              </RadioGroup>
-            </FormControl>
-          </Box>
-          <Box>
-            <Typography as="label" variant="label1" mb={1}>
-              Europace vorgangsnummer
-            </Typography>
-            <FormControl fullWidth>
-              <TextField
+        {integrations && !!integrations.length && !next && (
+          <form onSubmit={formik.handleSubmit}>
+            <Box mb={5}>
+              <Typography as="label" variant="label1" mb={1} className="required">
+                Accounts
+              </Typography>
+              <FormControl
                 variant="standard"
                 fullWidth
-                type="text"
-                value={formik.values.caseId}
-                name="caseId"
-                onChange={formik.handleChange}
-                InputProps={{
-                  autoComplete: 'bfkhsif6s9ifks',
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <IconButton size="small" onClick={getCaseData}>
-                        <Icon icon="tabler:search" />
-                      </IconButton>
-                    </InputAdornment>
-                  )
-                }}
-              />
-            </FormControl>
-          </Box>
-          <Box mt={4}>
-            <Typography as="p" fontSize="14px" mb={3}>
-              wei finde dei vorgangsnummer ?
-            </Typography>
-            <Grid container spacing={4}>
-              <Grid item xs={12} sm={6}>
-                <Image
-                  src={Imp1}
-                  width={400}
-                  height={200}
-                  alt="vorgangsnummner1"
-                  style={{ width: '100%', height: 'auto' }}
+                error={formik.touched.account && Boolean(formik.errors.account)}>
+                <CsSelect
+                  labelId="europase-accounts"
+                  id="europase-accounts"
+                  name="account"
+                  value={formik.values.account}
+                  onChange={formik.handleChange}
+                  renderValue={() => selectedCategories}
+                  helperText={formik.touched.account && formik.errors.account}>
+                  {integrations.map((account) => {
+                    return (
+                      <MenuItem value={account._id} key={account._id}>
+                        <ListItemText primary={account.settings.label} />
+                      </MenuItem>
+                    );
+                  })}
+                </CsSelect>
+                <FormHelperText color="error">
+                  {formik.touched.account && formik.errors.account}
+                </FormHelperText>
+              </FormControl>
+            </Box>
+            <Box mb={5}>
+              <Typography as="label" variant="label1" mb={1}>
+                Plattform
+              </Typography>
+              <FormControl>
+                <RadioGroup
+                  row
+                  aria-labelledby="demo-row-radio-buttons-group-label"
+                  name="service"
+                  onChange={formik.handleChange}
+                  defaultValue={'BAUFI_SMART'}>
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="BAUFI_SMART"
+                    control={<Radio />}
+                    label="Baufismart"
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="KREDIT_SMART"
+                    control={<Radio />}
+                    label="Kreditsmart"
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="all"
+                    control={<Radio />}
+                    label="All"
+                  />
+                </RadioGroup>
+              </FormControl>
+            </Box>
+            <Box>
+              <Typography as="label" variant="label1" mb={1}>
+                Europace vorgangsnummer
+              </Typography>
+              <FormControl fullWidth>
+                <TextField
+                  variant="standard"
+                  fullWidth
+                  type="text"
+                  value={formik.values.caseId}
+                  name="caseId"
+                  onChange={formik.handleChange}
+                  InputProps={{
+                    autoComplete: 'bfkhsif6s9ifks'
+                  }}
                 />
-              </Grid>
-              <Grid item xs={12} sm={6}>
-                <Box mb={4}>
+              </FormControl>
+            </Box>
+            <Box mt={4}>
+              <Typography as="p" fontSize="14px" mb={3}>
+                Wie finde ich die Vorgangsnummer ?
+              </Typography>
+              <Grid container spacing={4}>
+                <Grid item xs={12} sm={6}>
                   <Image
-                    src={Imp2}
+                    src={Imp1}
                     width={400}
                     height={200}
-                    alt="vorgangsnummner2"
+                    alt="vorgangsnummner1"
                     style={{ width: '100%', height: 'auto' }}
                   />
-                </Box>
-                <Box>
-                  <Image
-                    src={Imp3}
-                    width={400}
-                    height={200}
-                    alt="vorgangsnummner3"
-                    style={{ width: '100%', height: 'auto' }}
-                  />
-                </Box>
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <Box mb={4}>
+                    <Image
+                      src={Imp2}
+                      width={400}
+                      height={200}
+                      alt="vorgangsnummner2"
+                      style={{ width: '100%', height: 'auto' }}
+                    />
+                  </Box>
+                  <Box>
+                    <Image
+                      src={Imp3}
+                      width={400}
+                      height={200}
+                      alt="vorgangsnummner3"
+                      style={{ width: '100%', height: 'auto' }}
+                    />
+                  </Box>
+                </Grid>
               </Grid>
-            </Grid>
-          </Box>
-          <Box mt={4}>
-            <Stack direction="row" justifyContent="flex-end" gap={3}>
-              <Button variant="outlined" size="small">
-                <Translations text="COMMON.BACK" />
-              </Button>
-              <Button
-                variant="contained"
-                size="small"
-                onClick={importData}
-                disabled={!importId || saveLoading}>
-                Importieren
-                {saveLoading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
-              </Button>
-            </Stack>
-          </Box>
-        </form>
+            </Box>
+            <Box mt={4}>
+              <Stack direction="row" justifyContent="flex-end" gap={3}>
+                <Button variant="outlined" size="small" color="error">
+                  <Translations text="COMMON.CANCEL" />
+                </Button>
+                <Button
+                  variant="contained"
+                  size="small"
+                  // onClick={importData}
+                  onClick={getCaseData}
+                  disabled={!formik.values.account || !formik.values.caseId || loading}>
+                  Suchen
+                  {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
+                </Button>
+              </Stack>
+            </Box>
+          </form>
+        )}{' '}
+        {integrations && integrations.length === 0 && !next && (
+          <>
+            <Box mb={5}>
+              <Typography as="p" mb={5}>
+                Im YPU-Profil wurde keine Integration gefunden. Bitte fügen Sie die Integration vor
+                dem Import hinzu. Klicken Sie unten, um zur Integrationsseite zu gelangen
+              </Typography>
+              <Link href="/settings">
+                <Button variant="contained">Integrationen hinzufügen</Button>
+              </Link>
+            </Box>
+          </>
+        )}
+        {next && (
+          <ImportPreview
+            integrationId={formik.values.account}
+            caseId={formik.values.caseId}
+            setNext={setNext}
+            importSave={importData}
+            newData={europaceData}
+            loading={loading}
+          />
+        )}
         <Backdrop open={loading}>
           <CircularProgress />
         </Backdrop>
@@ -284,3 +320,112 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
 }
 
 export default EuropaseImport;
+
+const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, loading }) => {
+  return (
+    <>
+      <Grid container spacing={4}>
+        <Grid item xs={12}>
+          <Typography as="p" variant="label1">
+            <Translations text="APPLICANT" />
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Box
+            border="1px solid #c7c4c4"
+            borderRadius={1}
+            p={2}
+            sx={{ display: 'flex', flexDirection: 'row', gap: 1, alignItems: 'center' }}>
+            <Box>
+              <Icon icon="lets-icons:user-fill" width={22} />
+            </Box>
+            <Box>
+              {console.log(newData)}
+              <Typography as="p">
+                {
+                  newData.households?.['0']?.applicants?.firstApplicant?.personData?.person
+                    ?.firstName
+                }{' '}
+                {newData.households?.[0]?.applicants?.firstApplicant?.personData?.person?.lastName}
+              </Typography>
+              <Typography as="p" variant="label4" color="secondary">
+                <Translations text="APPLICANT" /> 1
+              </Typography>
+            </Box>
+          </Box>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          {newData.households?.['0']?.applicants?.secondApplicant?.personData?.person
+            ?.firstName && (
+            <Box
+              border="1px solid #c7c4c4"
+              borderRadius={1}
+              p={2}
+              sx={{ display: 'flex', flexDirection: 'row', gap: 3, alignItems: 'center' }}>
+              <Box>
+                <Icon icon="lets-icons:user-fill" width={22} />
+              </Box>
+              <Box>
+                <Typography as="p">
+                  {
+                    newData.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                      ?.firstName
+                  }{' '}
+                  {newData.households?.[0]?.applicants?.secondApplicant?.personData?.person
+                    ?.lastName ?? ''}
+                </Typography>
+                <Typography as="p" variant="label4" color="secondary">
+                  <Translations text="APPLICANT" /> 2
+                </Typography>
+              </Box>
+            </Box>
+          )}
+        </Grid>
+        {!!Object.values(newData.financeObject?.immobilie?.address) && (
+          <>
+            <Grid item xs={12}>
+              <Typography as="p" variant="label1">
+                Objekt
+              </Typography>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Box
+                border="1px solid #c7c4c4"
+                borderRadius={1}
+                p={2}
+                sx={{ display: 'flex', flexDirection: 'row', gap: 3, alignItems: 'center' }}>
+                <Box>
+                  <Icon icon="ion:home-outline" width={22} />
+                </Box>
+                <Box>
+                  <Typography as="p">
+                    {newData.financeObject?.immobilie?.address.street ?? ''}{' '}
+                    {newData.financeObject?.immobilie?.address.houseNo ?? ''}
+                  </Typography>
+                  <Typography as="p" variant="label3" color="">
+                    {newData.financeObject?.immobilie?.address.plz ?? ''}{' '}
+                    {newData.financeObject?.immobilie?.address.ort ?? ''}
+                  </Typography>
+                </Box>
+              </Box>
+            </Grid>
+          </>
+        )}
+      </Grid>
+      <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
+        <Button variant="outlined" size="small" color="error" onClick={() => setNext(false)}>
+          <Translations text="COMMON.CANCEL" />
+        </Button>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={importSave}
+          // onClick={getCaseData}
+          disabled={loading}>
+          Importieren
+          {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
+        </Button>
+      </Stack>
+    </>
+  );
+};

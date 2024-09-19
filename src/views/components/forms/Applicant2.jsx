@@ -450,22 +450,23 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </Button>
               </Grid>
             )}
-            {/* {!formik.values.livingSituation?.residenseSince && showPreviousAddress && ( */}
-            <Grid item xs={12} sm={12}>
-              <Typography>&nbsp;</Typography>
-              {new Date().getFullYear() -
-                moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
-                3 && (
-                <Button
-                  variant="outlined"
-                  color="secondary"
-                  sx={{ height: '32px', marginTop: '2px', fontSize: '13px' }}
-                  onClick={() => setShowPreviousAddress(true)}>
-                  <Translations text="HOUSEHOLD.SHOW_PREVIOUS_BTN_TEXT" />
-                </Button>
+            {serverDateFormat(formik.values.livingSituation?.residenseSince) &&
+              !showPreviousAddress && (
+                <Grid item xs={12} sm={12}>
+                  <Typography>&nbsp;</Typography>
+                  {new Date().getFullYear() -
+                    moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
+                    3 && (
+                    <Button
+                      variant="outlined"
+                      color="secondary"
+                      sx={{ height: '32px', marginTop: '2px', fontSize: '13px' }}
+                      onClick={() => setShowPreviousAddress(true)}>
+                      <Translations text="HOUSEHOLD.SHOW_PREVIOUS_BTN_TEXT" />
+                    </Button>
+                  )}
+                </Grid>
               )}
-            </Grid>
-            {/* )} */}
             {showPreviousAddress && (
               <>
                 <Grid item xs={12}>
@@ -476,7 +477,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     <Translations text="COMMON.ADDRESS.PREVIOUS_ADDRESS" />
                   </Typography>
                 </Grid>
-                <Grid item xs={12} sm={4}>
+                <Grid item xs={12} sm={5}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.STREET" />
                   </Typography>
@@ -489,7 +490,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     onChange={formik.handleChange}
                   />
                 </Grid>
-                <Grid item xs={12} sm={2}>
+                <Grid item xs={12} sm={1}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text="COMMON.ADDRESS.HOUSE_NO" />
                   </Typography>
