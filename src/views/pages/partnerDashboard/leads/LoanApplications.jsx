@@ -23,13 +23,22 @@ import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import { dateFormat, finPurposeTypeMap } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
-import { exportToEuropaceApi, loanApplicationApi } from '@/services/api/private';
+import {
+  archiveLoanApp,
+  deleteLoanApp,
+  exportToEuropaceApi,
+  loanApplicationApi,
+  undoArchiveLoanApp
+} from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
 import { useRouter } from 'next/router';
 import { filter } from 'lodash';
 import LocalServices from '@/services/LocalServices';
+import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
+import SideBarHeader from '@/views/components/SideBarHeader';
+import DialogAlert from '@/views/components/DialogAlert';
 
 const LoanApplications = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
@@ -45,12 +54,18 @@ const LoanApplications = ({ customers, partners }) => {
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
   const [filters, setFilters] = useState({});
+  const [reassignAgent, setReassignAgent] = useState(false);
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
   };
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
+  };
+
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
   };
 
   useEffect(() => {
@@ -118,6 +133,57 @@ const LoanApplications = ({ customers, partners }) => {
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
       });
+    }
+  };
+
+  const archiveApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await archiveLoanApp(id);
+      if (res && res.success) {
+        setLoading(false);
+        setReload(true);
+        toast.success('Successfully archive the loan application');
+      } else {
+        toast.error('Failed to archive loan application');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+  const undoArchiveApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await undoArchiveLoanApp(id);
+      if (res && res.success) {
+        setLoading(false);
+        setReload(true);
+        toast.success('Successfully restored  the loan application');
+      } else {
+        toast.error('Failed to restore loan application');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+
+  const deleteApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await deleteLoanApp(id);
+      if (res && res.success) {
+        setDeleteConfermation(false);
+        setLoading(false);
+        setReload(true);
+        toast.success('Successfully deleted the loan application');
+      } else {
+        setLoading(false);
+
+        toast.error('Failed to delete loan application');
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error(error);
     }
   };
 
@@ -301,6 +367,33 @@ const LoanApplications = ({ customers, partners }) => {
                     <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
                     europace
                   </MenuItem>
+                  <MenuItem
+                    onClick={(e) => {
+                      setActiveRow(row);
+                      setReassignAgent(true);
+                      handleActionClose(row.id, e);
+                    }}>
+                    <Icon icon="icon-park-outline:switch" style={{ marginRight: '8px' }} />
+                    Bearbeiter neu zuordnen
+                  </MenuItem>
+                  <MenuItem
+                    sx={{ color: '#f00' }}
+                    onClick={(e) => {
+                      setActiveRow(row);
+                      archiveApp(row.id);
+                      handleActionClose(row.id, e);
+                    }}>
+                    <Icon icon="tabler:archive" style={{ marginRight: '8px' }} /> Archive
+                  </MenuItem>
+                  <MenuItem
+                    sx={{ color: '#f00' }}
+                    onClick={(e) => {
+                      setActiveRow(row);
+                      handleOpenDeleteConfirmation(true);
+                      handleActionClose(row.id, e);
+                    }}>
+                    <Icon icon="tabler:trash" style={{ marginRight: '8px' }} /> Delete
+                  </MenuItem>
                 </Menu>
               </Box>
             </Stack>
@@ -354,11 +447,6 @@ const LoanApplications = ({ customers, partners }) => {
       <Card>
         <CardContent sx={{ padding: 0, height: '650px' }}>
           <DataGrid
-            // componentsProps={{
-            //   pagination: {
-            //     labelRowsPerPage: 'joun'
-            //   }
-            // }}
             loading={loading}
             getRowId={(row) => row.id}
             // autoHeight
@@ -430,6 +518,33 @@ const LoanApplications = ({ customers, partners }) => {
         }}>
         <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
       </Drawer>
+
+      {/* Reassign agent */}
+      <Drawer
+        anchor="right"
+        open={reassignAgent}
+        onClose={() => setReassignAgent(false)}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: '90%', sm: 400 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <SideBarHeader title="Bearbeiter neu zuordnen" close={() => setReassignAgent(false)} />
+        <ReAssignAgent
+          application={activeRow}
+          close={() => setReassignAgent(false)}
+          reload={setReload}
+          partners={partners}
+        />
+      </Drawer>
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => deleteApp(activeRow.id)}
+      />
       <ToastContainer />
     </>
   );

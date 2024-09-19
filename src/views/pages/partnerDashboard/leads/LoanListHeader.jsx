@@ -53,7 +53,7 @@ const LoanListHeader = (props) => {
         .then((res) => {
           if (res && res.success) {
             props.setLoading(false);
-            // setIntigrationAccounts(res.data?.integrations);
+            setIntigrationAccounts(res.data?.integrations);
           }
         })
         .catch(() => {

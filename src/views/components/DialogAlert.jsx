@@ -8,6 +8,7 @@ import {
   DialogTitle,
   Button
 } from '@mui/material';
+import Translations from '@/layouts/components/Translations';
 
 const DialogAlert = ({ title, subtitle, open, close, primaryBtnText = undefined, action }) => {
   return (
@@ -26,7 +27,7 @@ const DialogAlert = ({ title, subtitle, open, close, primaryBtnText = undefined,
       </DialogContent>
       <DialogActions>
         <Button onClick={close} variant="outlined" size="small">
-          Cancle
+          <Translations text="COMMON.CANCEL" />
         </Button>
         <Button onClick={action} autoFocus variant="contained" size="small">
           {primaryBtnText ?? 'Continue'}

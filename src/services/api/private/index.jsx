@@ -366,6 +366,80 @@ export const saveLoanApplicationApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * Re-assign agent application
+ *
+ */
+export const reAssignAgent = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/loan-applications/${id}/update-agent`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Archive application
+ *
+ */
+export const archiveLoanApp = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/loan-applications/${id}/archive`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Undo Archive application
+ *
+ */
+export const undoArchiveLoanApp = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/loan-applications/${id}/undo-archive`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Delete application
+ *
+ */
+export const deleteLoanApp = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/loan-applications/${id}/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 /*
  *
