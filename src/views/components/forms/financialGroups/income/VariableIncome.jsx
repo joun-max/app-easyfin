@@ -4,9 +4,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import WithToolTip from '../WithToolTip';
 
 function VariableIncome({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     totalVariableIncomeMonthly: ''
@@ -48,30 +49,41 @@ function VariableIncome({ closeSideBar }) {
     }
   });
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="number"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="totalVariableIncomeMonthly"
-            value={formik.values.totalVariableIncomeMonthly}
-            onChange={formik.handleChange}
-            error={
-              formik.touched.totalVariableIncomeMonthly &&
-              Boolean(formik.errors.totalVariableIncomeMonthly)
-            }
-            helperText={
-              formik.touched.totalVariableIncomeMonthly && formik.errors.totalVariableIncomeMonthly
-            }
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
+            serverData={formik.values.totalVariableIncomeMonthly}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.incomes?.totalVariableIncomeMonthly
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="number"
+              className="w-100 c_input"
+              name="totalVariableIncomeMonthly"
+              value={formik.values.totalVariableIncomeMonthly}
+              onChange={formik.handleChange}
+              error={
+                formik.touched.totalVariableIncomeMonthly &&
+                Boolean(formik.errors.totalVariableIncomeMonthly)
+              }
+              helperText={
+                formik.touched.totalVariableIncomeMonthly &&
+                formik.errors.totalVariableIncomeMonthly
+              }
+            />
+          </WithToolTip>
         </Grid>
 
         <Grid item xs={12}>

@@ -1,4 +1,17 @@
-import { Box, Stack, Typography, Drawer, IconButton, Grid, Button, Modal } from '@mui/material';
+import {
+  Box,
+  Stack,
+  Typography,
+  Drawer,
+  IconButton,
+  Grid,
+  Button,
+  Modal,
+  AccordionDetails,
+  AccordionSummary,
+  Accordion,
+  useTheme
+} from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import PropertyForm from '@/views/components/forms/PropertyForm';
@@ -8,6 +21,14 @@ import { ExistRealEstateRecEnum, parsedLenders, TypeOfUseEnum } from '@/utils/Lo
 import Translations from '@/layouts/components/Translations';
 import ExistingPropertyLoans from '@/views/components/forms/applicantStep2/ExistingPropertyLoans';
 import { FormatNumber } from '@/utils/Formator';
+import {
+  formatAddress,
+  mergeAndShowDifferences,
+  mergeArrayObjects,
+  mergeArraysWithDiffrences
+} from '@/utils/hepler';
+import FieldWithTooltip from '@/views/components/FieldWithTooltip';
+import WithoutToolTip from '@/views/components/WithoutToolTip';
 const style = {
   position: 'absolute',
   top: '50%',
@@ -23,7 +44,8 @@ const style = {
 };
 
 function PropertyBlock({ submitForms, collectData }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const theme = useTheme();
+  const { applicantData, setApplicantData, importData } = useAuth();
   const [sideBar, setSideBar] = useState(false);
   const [openPropertyModal, setOpenPropertyModal] = useState(false);
   const [mode, setMode] = useState('add');
@@ -31,6 +53,11 @@ function PropertyBlock({ submitForms, collectData }) {
   const [haveProperty, setHaveProperty] = useState(false);
   const [loanCapture, setLoanCapture] = useState({});
   const [submitAdditional, setSubmitAdditional] = useState(false);
+  const [expanded, setExpanded] = React.useState('panel1');
+
+  const handleChange = (panel) => (event, newExpanded) => {
+    setExpanded(newExpanded ? panel : false);
+  };
 
   useEffect(() => {
     let property =
@@ -113,6 +140,7 @@ function PropertyBlock({ submitForms, collectData }) {
   };
 
   const removeProperty = (index) => {
+ 
     let refApplicant =
       applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
         ?.existingImmobilien;
@@ -201,176 +229,251 @@ function PropertyBlock({ submitForms, collectData }) {
           </Box>
         </Stack>
       </Box>
-      {applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-        ?.existingImmobilien && (
+
+      {mergeArraysWithDiffrences(
+        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien,
+        importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien
+      ).length > 0 && (
         <>
-          {applicantData.households?.[
-            '0'
-          ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.map(
-            (item, index) => {
-              return (
-                <Stack direction="row" className="" key={index} mb={5} sx={{ background: '#fff' ,p:3}}>
-                  <Box flex={1}>
-                    <Grid container spacing={4}>
-                      <Grid item xs={12} sm={2}>
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="COMMON.ADDRESS.STREET" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.immobilie?.address?.street}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={2}>
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="COMMON.ADDRESS.HOUSE_NO" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.immobilie?.address?.houseNo}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={2}>
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="COMMON.ADDRESS.ZIP" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.immobilie?.address?.plz}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={2}>
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="COMMON.ADDRESS.LOCATION" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.immobilie?.address?.ort}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={2}>
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {FormatNumber(item?.marketValue)} €
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={2}>
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="REAL_ESTATE.USE.TOTAL_LIVING_SPACE" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.immobilie?.typ?.building?.use?.reside?.totalArea || 0} m
-                          <sup>2</sup>
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={12} sm={3}>
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="REAL_ESTATE.USE.HOW_LIVING_SPACE_USED" />
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type'] ===
-                          TypeOfUseEnum.EIGENGENUTZT ? (
-                            <Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />
-                          ) : item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type'] ===
-                            TypeOfUseEnum.TEILVERMIETET ? (
-                            <Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />
-                          ) : (
-                            <Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />
-                          )}
-                        </Typography>
-                      </Grid>
-                      {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
-                        item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
-                      ) && (
+          {mergeArraysWithDiffrences(
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien,
+            importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien,
+            true
+          ).map((item, index) => {
+            return (
+              <Accordion
+                expanded={expanded === `immobilen${index}`}
+                onChange={handleChange(`immobilen${index}`)}>
+                <AccordionSummary
+                  sx={
+                    item?.isNew
+                      ? { background: theme.palette.warning.main }
+                      : item?.isDifferent
+                        ? { background: theme.palette.info.main }
+                        : {}
+                  }
+                  aria-controls={`immobilen${index}d-content`}
+                  id={`immobilen${index}d-header`}>
+                  <Icon
+                    icon="tabler:chevron-down"
+                    width={22}
+                    style={
+                      expanded === `immobilen${index}`
+                        ? { rotate: '360deg', marginRight: '8px' }
+                        : { rotate: '180deg', marginRight: '8px' }
+                    }
+                  />
+                  Immobilie {index + 1}{' '}
+                  <Typography as="span" sx={{ marginLeft: '10px', fontWeight: `600 !important` }}>
+                    (
+                    {formatAddress({
+                      address1: item?.immobilie?.address?.houseNo,
+                      street: item?.immobilie?.address?.street,
+                      zipCode: item?.immobilie?.address?.plz,
+                      city: item?.immobilie?.address?.ort
+                    })}
+                    )
+                  </Typography>
+                </AccordionSummary>
+                <AccordionDetails>
+                  <Stack
+                    direction="row"
+                    // className={item.isNew ? 'diffrence' : ''}
+                    key={index}
+                    mb={5}
+                    sx={{ background: '#fff', p: 3, mt: 3 }}>
+                    <Box flex={1}>
+                      <Grid container spacing={4}>
+                        <Grid item xs={12} sm={2}>
+                          <WithoutToolTip
+                            isDiffrence={item.isDifferent}
+                            label={
+                              <Typography as="label" variant="label1" mb={1}>
+                                <Translations text="COMMON.ADDRESS.STREET" />
+                              </Typography>
+                            }
+                            serverData={item?.serverData?.immobilie?.address?.street}
+                            thirdPartyData={item?.thirdPartyData?.immobilie?.address?.street}>
+                            <Typography as="p" variant="label2">
+                              {item?.serverData?.immobilie?.address?.street}
+                            </Typography>
+                          </WithoutToolTip>
+                        </Grid>
+                        <Grid item xs={12} sm={1}>
+                          <WithoutToolTip
+                            isDiffrence={item.isDifferent}
+                            label={
+                              <Typography as="label" variant="label1" mb={1}>
+                                <Translations text="COMMON.ADDRESS.HOUSE_NO" />
+                              </Typography>
+                            }
+                            serverData={item?.serverData?.immobilie?.address?.houseNo}
+                            thirdPartyData={item?.thirdPartyData?.immobilie?.address?.houseNo}>
+                            <Typography as="p" variant="label2">
+                              {item?.serverData?.immobilie?.address?.houseNo}
+                            </Typography>
+                          </WithoutToolTip>
+                        </Grid>
+                        <Grid item xs={12} sm={2}>
+                          <WithoutToolTip
+                            isDiffrence={item.isDifferent}
+                            label={
+                              <Typography as="label" variant="label1" mb={1}>
+                                <Translations text="COMMON.ADDRESS.ZIP" />
+                              </Typography>
+                            }
+                            serverData={item?.serverData?.immobilie?.address?.plz}
+                            thirdPartyData={item?.thirdPartyData?.immobilie?.address?.plz}>
+                            <Typography as="p" variant="label2">
+                              {item?.serverData?.immobilie?.address?.plz}
+                            </Typography>
+                          </WithoutToolTip>
+                        </Grid>
                         <Grid item xs={12} sm={2}>
                           <Typography as="label" variant="label1" mb={1}>
-                            <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
+                            <Translations text="COMMON.ADDRESS.LOCATION" />
                           </Typography>
                           <Typography as="p" variant="label2">
-                            {FormatNumber(
-                              item?.immobilie?.typ?.building?.use?.reside?.typeOfUse
-                                ?.rentalIncomeNetColdMonthly
-                            )}{' '}
-                            €
+                            {item?.immobilie?.address?.ort}
                           </Typography>
                         </Grid>
-                      )}
-                      
-                      {[TypeOfUseEnum.TEILVERMIETET].includes(
-                        item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
-                      ) && (
-                        <Grid item xs={12} sm={3}>
+                        <Grid item xs={12} sm={2}>
                           <Typography as="label" variant="label1" mb={1}>
-                            <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
+                            <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
                           </Typography>
                           <Typography as="p" variant="label2">
-                            {item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace} m
+                            {FormatNumber(item?.marketValue)} €
+                          </Typography>
+                        </Grid>
+                        <Grid item xs={12} sm={2}>
+                          <Typography as="label" variant="label1" mb={1}>
+                            <Translations text="REAL_ESTATE.USE.TOTAL_LIVING_SPACE" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {item?.immobilie?.typ?.building?.use?.reside?.totalArea || 0} m
                             <sup>2</sup>
                           </Typography>
                         </Grid>
-                      )}
+                        <Grid item xs={12} sm={3}>
+                          <Typography as="label" variant="label1" mb={1}>
+                            <Translations text="REAL_ESTATE.USE.HOW_LIVING_SPACE_USED" />
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type'] ===
+                            TypeOfUseEnum.EIGENGENUTZT ? (
+                              <Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />
+                            ) : item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.[
+                                '@type'
+                              ] === TypeOfUseEnum.TEILVERMIETET ? (
+                              <Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />
+                            ) : (
+                              <Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />
+                            )}
+                          </Typography>
+                        </Grid>
+                        {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
+                          item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
+                        ) && (
+                          <Grid item xs={12} sm={2}>
+                            <Typography as="label" variant="label1" mb={1}>
+                              <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
+                            </Typography>
+                            <Typography as="p" variant="label2">
+                              {FormatNumber(
+                                item?.immobilie?.typ?.building?.use?.reside?.typeOfUse
+                                  ?.rentalIncomeNetColdMonthly
+                              )}{' '}
+                              €
+                            </Typography>
+                          </Grid>
+                        )}
 
-                      <Grid item xs={12} sm={4}>
-                        <Button
-                          variant="text"
-                          size="small"
-                          onClick={() => openModal(index)}
-                          sx={{ alignItems: 'center' }}>
-                          <Icon icon="carbon:document" width={16} style={{ marginRight: '5px' }} />
-                          <Translations text="HOUSEHOLD.PROPERTY.COLLECT_ADDITIONAL_DATA" />
-                        </Button>
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Typography as="p" variant="label1" mb={2}>
-                          <Typography as="span" sx={{ fontWeight: 600 }}>
-                            <Translations text="REAL_ESTATE.LOANS" />:
-                          </Typography>{' '}
-                          <Translations text="REAL_ESTATE.ARE_THERE_ANY_LOANS" />:
-                        </Typography>
-                        {!loanCapture[index] && (
-                          <Stack direction="row" gap={4}>
-                            <Button
-                              variant="outlined"
-                              sx={{ textTransform: 'initial' }}
-                              size="small">
-                              <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
-                            </Button>
-                            <Button
-                              variant="outlined"
-                              sx={{ textTransform: 'initial' }}
-                              size="small"
-                              onClick={() => handleCaptureLoan(index)}>
-                              <Translations text="REAL_ESTATE.CAPTURE" />
-                            </Button>
-                          </Stack>
+                        {[TypeOfUseEnum.TEILVERMIETET].includes(
+                          item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
+                        ) && (
+                          <Grid item xs={12} sm={3}>
+                            <Typography as="label" variant="label1" mb={1}>
+                              <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
+                            </Typography>
+                            <Typography as="p" variant="label2">
+                              {item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace}{' '}
+                              m<sup>2</sup>
+                            </Typography>
+                          </Grid>
                         )}
-                        {loanCapture[index] && (
-                          <>
-                            <ExistingPropertyLoans
-                              type="existingProperty"
-                              loanCapture={loanCapture}
-                              handleNoLoans={handleNoLoans}
-                              collectData={collectData}
-                              submitForms={submitForms}
-                              editIndex={editIndex}
-                              loanIndex={index}
-                              lendersOptions={lendersOptions}
+
+                        <Grid item xs={12} sm={4}>
+                          <Button
+                            variant="text"
+                            size="small"
+                            onClick={() => openModal(index)}
+                            sx={{ alignItems: 'center' }}>
+                            <Icon
+                              icon="carbon:document"
+                              width={16}
+                              style={{ marginRight: '5px' }}
                             />
-                          </>
-                        )}
+                            <Translations text="HOUSEHOLD.PROPERTY.COLLECT_ADDITIONAL_DATA" />
+                          </Button>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Typography as="p" variant="label1" mb={2}>
+                            <Typography as="span" sx={{ fontWeight: 600 }}>
+                              <Translations text="REAL_ESTATE.LOANS" />:
+                            </Typography>{' '}
+                            <Translations text="REAL_ESTATE.ARE_THERE_ANY_LOANS" />:
+                          </Typography>
+                          {!loanCapture[index] && (
+                            <Stack direction="row" gap={4}>
+                              <Button
+                                variant="outlined"
+                                sx={{ textTransform: 'initial' }}
+                                size="small">
+                                <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
+                              </Button>
+                              <Button
+                                variant="outlined"
+                                sx={{ textTransform: 'initial' }}
+                                size="small"
+                                onClick={() => handleCaptureLoan(index)}>
+                                <Translations text="REAL_ESTATE.CAPTURE" />
+                              </Button>
+                            </Stack>
+                          )}
+                          {loanCapture[index] && (
+                            <>
+                              <ExistingPropertyLoans
+                                type="existingProperty"
+                                loanCapture={loanCapture}
+                                handleNoLoans={handleNoLoans}
+                                collectData={collectData}
+                                submitForms={submitForms}
+                                editIndex={editIndex}
+                                loanIndex={index}
+                                lendersOptions={lendersOptions}
+                              />
+                            </>
+                          )}
+                        </Grid>
                       </Grid>
-                    </Grid>
-                  </Box>
-                  <Box>
-                    <IconButton onClick={() => handleSideBar('edit', index)}>
-                      <Icon icon="carbon:edit" />
-                    </IconButton>
-                    <IconButton onClick={() => removeProperty(index)}>
-                      <Icon icon="carbon:trash-can" />
-                    </IconButton>
-                  </Box>
-                </Stack>
-              );
-            }
-          )}
+                    </Box>
+                    <Box>
+                      <IconButton onClick={() => handleSideBar('edit', index)}>
+                        <Icon icon="carbon:edit" />
+                      </IconButton>
+                      <IconButton onClick={() => removeProperty(index)}>
+                        <Icon icon="carbon:trash-can" />
+                      </IconButton>
+                    </Box>
+                  </Stack>
+                </AccordionDetails>
+              </Accordion>
+            );
+          })}
         </>
       )}
 

@@ -24,13 +24,19 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { FormatNumber } from '@/utils/Formator';
 import configs from '@/configs/config';
-import { formatDate } from '@/utils/hepler';
+import {
+  compareArrayOfObjects,
+  compareArrays,
+  compareObjects,
+  formatDate,
+  mergeAndShowDifferences
+} from '@/utils/hepler';
 
 function FinancialGroups() {
   const [sideBar, setSideBar] = useState(false);
   const [activeComponent, setActiveComponent] = useState(null);
   const [editIndex, setEditIndex] = useState(null);
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, importData } = useAuth();
   const closeSideBar = () => {
     setSideBar(false);
     // setActiveComponent(null)
@@ -40,122 +46,267 @@ function FinancialGroups() {
       name: <Translations text="HOUSEHOLD.ASSETS.BANKING_AND_SAVINGS" />,
       key: 'bankSavingBalance',
       group: 'assets',
-      component: <SavingBalanceForm closeSideBar={closeSideBar} index={editIndex} />
+      component: (
+        <SavingBalanceForm closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
+      isDiffrence: compareObjects(
+        applicantData?.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance,
+        importData?.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.SECURITY_STOCKS" />,
-      component: <StocksForm closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <StocksForm closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'securitiesStocks',
-      group: 'assets'
+      group: 'assets',
+      isDiffrence: compareObjects(
+        applicantData?.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets,
+        importData?.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />,
-      component: <BuildingSavingsContractForm closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <BuildingSavingsContractForm
+          closeSideBar={closeSideBar}
+          index={editIndex}
+          importData={importData}
+        />
+      ),
       key: 'buildingSavingContract',
-      group: 'assets'
+      group: 'assets',
+      isDiffrence: compareArrayOfObjects(
+        applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
+        importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />,
-      component: <LifeInsurance closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <LifeInsurance
+          closeSideBar={closeSideBar}
+          index={editIndex}
+          importData={importData}
+          isDiffrence={compareArrayOfObjects(
+            applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+            importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+          )}
+        />
+      ),
       key: 'lifeInsurance',
-      group: 'assets'
+      group: 'assets',
+      isDiffrence: compareArrayOfObjects(
+        applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+        importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.SAVINGS_PLANS" />,
-      component: <SavingsPlans closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <SavingsPlans closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'savingsPlans',
-      group: 'assets'
+      group: 'assets',
+      isDiffrence: compareObjects(
+        applicantData?.households?.['0']?.financialSituation?.assets?.totalSavingsPlans,
+        importData?.households?.['0']?.financialSituation?.assets?.totalSavingsPlans
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.OTHER_ASSETS" />,
-      component: <OtherAssets closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <OtherAssets closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'otherAssets',
-      group: 'assets'
+      group: 'assets',
+      isDiffrence: compareObjects(
+        applicantData?.households?.['0']?.financialSituation?.assets?.incomeFromSidelineActivities,
+        importData?.households?.['0']?.financialSituation?.assets?.incomeFromSidelineActivities
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.INCOME_FROM_SECONDARY_EMPLOYMENT" />,
-      component: <SecondaryEmployment closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <SecondaryEmployment
+          closeSideBar={closeSideBar}
+          index={editIndex}
+          importData={importData}
+        />
+      ),
       key: 'secondaryEmplyment',
-      group: 'income'
+      group: 'income',
+      isDiffrence: compareArrayOfObjects(
+        applicantData.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities,
+        importData?.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.PERMANENT_PENSION" />,
-      component: <PermanentPension closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <PermanentPension closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'permanentPension',
-      group: 'income'
+      group: 'income',
+      isDiffrence: compareObjects(
+        applicantData?.households?.['0']?.financialSituation?.incomes
+          ?.totalUnlimitedSupplementaryPensionsMonthly,
+        importData?.households?.['0']?.financialSituation?.incomes
+          ?.totalUnlimitedSupplementaryPensionsMonthly
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.SPOUSAL_SUPPORT" />,
-      component: <SpouceSupport closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <SpouceSupport closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'spousalSupport',
-      group: 'income'
+      group: 'income',
+      isDiffrence:
+        applicantData?.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport !==
+        importData?.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.VAIABLE_INCOME" />,
-      component: <VariableIncome closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <VariableIncome closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'variableIncome',
-      group: 'income'
+      group: 'income',
+      isDiffrence:
+        applicantData?.households?.['0']?.financialSituation?.incomes
+          ?.totalVariableIncomeMonthly !==
+        importData?.households?.['0']?.financialSituation?.incomes?.totalVariableIncomeMonthly
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.OTHER_REVENUE" />,
-      component: <OtherIncome closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <OtherIncome closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'otherRevenue',
-      group: 'income'
+      group: 'income',
+      isDiffrence: compareObjects(
+        applicantData?.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly,
+        importData?.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly
+      )
     },
 
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.RENT_EXPENSE" />,
-      component: <RentExpences closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <RentExpences closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'rentExpenses',
-      group: 'expence'
+      group: 'expence',
+      isDiffrence: compareObjects(
+        applicantData?.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses,
+        importData?.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" />,
-      component: <MaintenanceObligations closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <MaintenanceObligations
+          closeSideBar={closeSideBar}
+          index={editIndex}
+          importData={importData}
+        />
+      ),
       key: 'maintenanceObligations',
-      group: 'expence'
+      group: 'expence',
+      isDiffrence: compareArrays(
+        applicantData?.households?.['0']?.financialSituation?.expenses
+          ?.maintenanceObligationsMonthly,
+        importData?.households?.['0']?.financialSituation?.expenses?.maintenanceObligationsMonthly
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.PRIVATE_HEALTH_INSURANCE" />,
-      component: <PrivateHealthIncurance closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <PrivateHealthIncurance
+          closeSideBar={closeSideBar}
+          index={editIndex}
+          importData={importData}
+        />
+      ),
       key: 'privateHealthInsurance',
-      group: 'expence'
+      group: 'expence',
+      isDiffrence:
+        applicantData?.households?.['0']?.financialSituation?.expenses
+          ?.totalPrivateHealthInsurancesMonthly !==
+        importData?.households?.['0']?.financialSituation?.expenses
+          ?.totalPrivateHealthInsurancesMonthly
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.OTHER_EXPENSES" />,
-      component: <OtherExpences closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <OtherExpences closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'otherExpenses',
-      group: 'expence'
+      group: 'expence',
+      isDiffrence: compareArrays(
+        applicantData?.households?.['0']?.financialSituation?.expenses?.totalOtherExpensesMonthly,
+        importData?.households?.['0']?.financialSituation?.expenses?.totalOtherExpensesMonthly
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.OTHER_INSURANCE_EXPENSE" />,
-      component: <OtherInsuranceExpences closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <OtherInsuranceExpences
+          closeSideBar={closeSideBar}
+          index={editIndex}
+          importData={importData}
+        />
+      ),
       key: 'otherInsuranceExpenses',
-      group: 'expence'
+      group: 'expence',
+      isDiffrence: compareArrays(
+        applicantData?.households?.['0']?.financialSituation?.expenses
+          ?.totalOtherInsuranceExpensesMonthly,
+        importData?.households?.['0']?.financialSituation?.expenses
+          ?.totalOtherInsuranceExpensesMonthly
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />,
-      component: <InstallmentLoan closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <InstallmentLoan closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'installmentLoad',
-      group: 'liability'
+      group: 'liability',
+      isDiffrence: compareArrayOfObjects(
+        applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans,
+        importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />,
-      component: <PrivateLoan closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <PrivateLoan closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'privateLoan',
-      group: 'liability'
+      group: 'liability',
+      isDiffrence: compareArrayOfObjects(
+        applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan,
+        importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
+      )
     },
     {
       name: <Translations text="HOUSEHOLD.LIABILITIES.OTHER_LIABILITIES" />,
-      component: <OtherLiabilities closeSideBar={closeSideBar} index={editIndex} />,
+      component: (
+        <OtherLiabilities closeSideBar={closeSideBar} index={editIndex} importData={importData} />
+      ),
       key: 'otherLiablities',
-      group: 'liability'
+      group: 'liability',
+      isDiffrence: compareObjects(
+        applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities,
+        importData?.households?.['0']?.financialSituation?.liabilities?.otherLiabilities
+      )
     }
   ];
   const showComponent = (item, index) => {
-    console.log('INDEX', item, index);
     if (index) {
-      console.log('INDEX', 987, editIndex);
       setEditIndex(index);
     }
     setSideBar((prevState) => !prevState);
@@ -166,54 +317,108 @@ function FinancialGroups() {
     (component, index = undefined) => {
       switch (component.key) {
         case 'bankSavingBalance':
-          return <SavingBalanceForm closeSideBar={closeSideBar} index={index} />;
+          return (
+            <SavingBalanceForm closeSideBar={closeSideBar} index={index} importData={importData} />
+          );
         case 'securitiesStocks':
-          return <StocksForm closeSideBar={closeSideBar} index={index} />;
+          return <StocksForm closeSideBar={closeSideBar} index={index} importData={importData} />;
         case 'buildingSavingContract':
-          return <BuildingSavingsContractForm closeSideBar={closeSideBar} index={index} />;
+          return (
+            <BuildingSavingsContractForm
+              closeSideBar={closeSideBar}
+              index={index}
+              importData={importData}
+            />
+          );
         case 'lifeInsurance':
-          return <LifeInsurance closeSideBar={closeSideBar} index={index} />;
+          return (
+            <LifeInsurance
+              closeSideBar={closeSideBar}
+              index={index}
+              importData={importData}
+              isDiffrence={compareArrayOfObjects(
+                applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+                importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+                true
+              )}
+            />
+          );
         case 'savingsPlans':
-          return <SavingsPlans closeSideBar={closeSideBar} index={index} />;
+          return <SavingsPlans closeSideBar={closeSideBar} index={index} importData={importData} />;
         case 'otherAssets':
-          return <OtherAssets closeSideBar={closeSideBar} index={index} />;
+          return <OtherAssets closeSideBar={closeSideBar} index={index} importData={importData} />;
         case 'secondaryEmplyment':
-          return <SecondaryEmployment closeSideBar={closeSideBar} index={index} />;
+          return (
+            <SecondaryEmployment
+              closeSideBar={closeSideBar}
+              index={index}
+              importData={importData}
+            />
+          );
         case 'permanentPension':
-          return <PermanentPension closeSideBar={closeSideBar} index={index} />;
+          return (
+            <PermanentPension closeSideBar={closeSideBar} index={index} importData={importData} />
+          );
         case 'spousalSupport':
-          return <SpouceSupport closeSideBar={closeSideBar} index={index} />;
+          return (
+            <SpouceSupport closeSideBar={closeSideBar} index={index} importData={importData} />
+          );
         case 'variableIncome':
-          return <VariableIncome closeSideBar={closeSideBar} index={index} />;
+          return (
+            <VariableIncome closeSideBar={closeSideBar} index={index} importData={importData} />
+          );
         case 'otherRevenue':
-          return <OtherIncome closeSideBar={closeSideBar} index={index} />;
+          return <OtherIncome closeSideBar={closeSideBar} index={index} importData={importData} />;
         case 'rentExpenses':
-          return <RentExpences closeSideBar={closeSideBar} index={index} />;
+          return <RentExpences closeSideBar={closeSideBar} index={index} importData={importData} />;
         case 'maintenanceObligations':
-          return <MaintenanceObligations closeSideBar={closeSideBar} index={index} />;
+          return (
+            <MaintenanceObligations
+              closeSideBar={closeSideBar}
+              index={index}
+              importData={importData}
+            />
+          );
         case 'privateHealthInsurance':
-          return <PrivateHealthIncurance closeSideBar={closeSideBar} index={index} />;
+          return (
+            <PrivateHealthIncurance
+              closeSideBar={closeSideBar}
+              index={index}
+              importData={importData}
+            />
+          );
         case 'otherExpenses':
-          return <OtherExpences closeSideBar={closeSideBar} index={index} />;
+          return (
+            <OtherExpences closeSideBar={closeSideBar} index={index} importData={importData} />
+          );
         case 'otherInsuranceExpenses':
-          return <OtherInsuranceExpences closeSideBar={closeSideBar} index={index} />;
+          return (
+            <OtherInsuranceExpences
+              closeSideBar={closeSideBar}
+              index={index}
+              importData={importData}
+            />
+          );
         case 'installmentLoad':
-          return <InstallmentLoan closeSideBar={closeSideBar} index={index} />;
+          return (
+            <InstallmentLoan closeSideBar={closeSideBar} index={index} importData={importData} />
+          );
         case 'privateLoan':
-          return <PrivateLoan closeSideBar={closeSideBar} index={index} />;
+          return <PrivateLoan closeSideBar={closeSideBar} index={index} importData={importData} />;
         case 'otherLiablities':
-          return <OtherLiabilities closeSideBar={closeSideBar} index={index} />;
+          return (
+            <OtherLiabilities closeSideBar={closeSideBar} index={index} importData={importData} />
+          );
 
         default:
           break;
       }
       return activeComponent.component;
     },
-    [editIndex]
+    [editIndex, applicantData]
   );
 
   const removeFinanceData = (group, key, index = undefined) => {
-    console.log('group, key, index', group, key, index);
     if (index !== undefined) {
       let rwv = applicantData.households?.['0'].financialSituation?.[group][key].filter(
         (item, i) => i !== index
@@ -264,6 +469,7 @@ function FinancialGroups() {
               .map((item) => {
                 return (
                   <Stack
+                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
                     direction="row"
                     alignItems="center"
                     gap={2}
@@ -290,6 +496,7 @@ function FinancialGroups() {
               .map((item) => {
                 return (
                   <Stack
+                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
                     direction="row"
                     alignItems="center"
                     gap={2}
@@ -316,6 +523,7 @@ function FinancialGroups() {
               .map((item) => {
                 return (
                   <Stack
+                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
                     direction="row"
                     alignItems="center"
                     gap={2}
@@ -342,6 +550,7 @@ function FinancialGroups() {
               .map((item) => {
                 return (
                   <Stack
+                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
                     direction="row"
                     alignItems="center"
                     gap={2}

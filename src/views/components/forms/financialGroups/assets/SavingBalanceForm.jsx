@@ -4,8 +4,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import FieldWithTooltip from '@/views/components/FieldWithTooltip';
+import WithToolTip from '../WithToolTip';
 
-function SavingBalanceForm({ closeSideBar }) {
+function SavingBalanceForm({ closeSideBar, importData }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
   const initialState = {
     creditBalance: '',
@@ -41,41 +43,59 @@ function SavingBalanceForm({ closeSideBar }) {
     }
   });
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.CREDIT" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="text"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="creditBalance"
-            value={formik.values.creditBalance}
-            onChange={formik.handleChange}
-            error={formik.touched.creditBalance && Boolean(formik.errors.creditBalance)}
-            helperText={formik.touched.creditBalance && formik.errors.creditBalance}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.CREDIT" />}
+            serverData={formik.values.creditBalance}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance
+                ?.creditBalance
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="text"
+              className="w-100 c_input"
+              name="creditBalance"
+              value={formik.values.creditBalance}
+              onChange={formik.handleChange}
+              error={formik.touched.creditBalance && Boolean(formik.errors.creditBalance)}
+              helperText={formik.touched.creditBalance && formik.errors.creditBalance}
+            />
+          </WithToolTip>
         </Grid>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.INTEREST_INCOME" />
-          </Typography>
-          <TextField
-            fullWidth
-            size="small"
-            type="text"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="intIncomeYearly"
-            value={formik.values.intIncomeYearly}
-            onChange={formik.handleChange}
-            error={formik.touched.intIncomeYearly && Boolean(formik.errors.intIncomeYearly)}
-            helperText={formik.touched.intIncomeYearly && formik.errors.intIncomeYearly}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.INTEREST_INCOME" />}
+            serverData={formik.values.intIncomeYearly}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance
+                ?.intIncomeYearly
+            }>
+            <TextField
+              fullWidth
+              size="small"
+              type="text"
+              className="w-100 c_input"
+              name="intIncomeYearly"
+              value={formik.values.intIncomeYearly}
+              onChange={formik.handleChange}
+              error={formik.touched.intIncomeYearly && Boolean(formik.errors.intIncomeYearly)}
+              helperText={formik.touched.intIncomeYearly && formik.errors.intIncomeYearly}
+            />
+          </WithToolTip>
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>

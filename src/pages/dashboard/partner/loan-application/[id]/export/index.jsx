@@ -1,0 +1,820 @@
+import React, { useEffect, useState } from 'react';
+import {
+  Tab,
+  Tabs,
+  Box,
+  Typography,
+  Grid,
+  Stack,
+  CircularProgress,
+  FormControl,
+  RadioGroup,
+  Radio,
+  FormControlLabel,
+  Card,
+  MenuItem,
+  Divider,
+  Tooltip
+} from '@mui/material';
+import { Icon } from '@iconify/react';
+import Applicant1 from '@/views/components/forms/Applicant1';
+import Applicant2 from '@/views/components/forms/Applicant2';
+import { CsSelectSM } from '@/@core/components/styledComponents';
+
+import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
+import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
+import FixedFooter from '@/views/includes/FixedFooter';
+import PropertyBlock from '@/views/pages/dashboard/partner/applicant/PropertyBolck';
+import { useAuth } from '@/hooks/useAuth';
+import Immobile from '@/views/pages/dashboard/partner/applicant/Immobile';
+import Vorhaban from '@/views/pages/dashboard/partner/applicant/Vorhaban';
+import {
+  exportToEuropaceApi,
+  saveLoanApplicationApi,
+  showLoanApplicationApi
+} from '@/services/api/private';
+import { ToastContainer, toast } from 'react-toastify';
+import diff from '@/utils/diff';
+
+import Translations from '@/layouts/components/Translations';
+import BankDetails from '@/views/components/forms/BankDetails';
+import Review from '@/views/pages/dashboard/partner/applicant/Review';
+import { useRouter } from 'next/router';
+import {
+  getDiffrenceLoanAppApi,
+  replaceExportToEuropaceApi
+} from '@/services/api/private/Intigrations';
+import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
+import { hasValue, mergeAndShowDifferences, mergeArraysWithDiffrences } from '@/utils/hepler';
+
+function LoanApplication({ id }) {
+  const [accordian, setAccordian] = useState({
+    household: true,
+    banking: true
+  });
+  const [saving, setSaving] = useState(false);
+  const [submitForms, setSubmitForms] = useState(false);
+  const [goToTab, setGoToTab] = useState(undefined);
+  const route = useRouter();
+  const { caseid, integrationid } = route.query;
+  const { applicantData, setApplicantData, formDirty, setFormDirty, importData, setImportData } =
+    useAuth();
+  const [loading, setLoading] = useState(true);
+  const [isChild, setIsChild] = useState(false);
+  const [childNumber, setChildNumber] = useState({});
+  const [tabValue, setTabValue] = React.useState(0);
+  const [diffrenceData, setDiffrenceData] = useState(null);
+  const [caseId, setCaseId] = useState(null);
+  const [isExport, setIsExport] = useState(false);
+  const [isDataCollected, setIsDataCollected] = useState(false);
+
+  useEffect(() => {
+    getApplicationData();
+    // if (caseid && integrationid) {
+    //   getDiffrence();
+    // }
+  }, []);
+
+  // const getDiffrence = () => {
+  //   getDiffrenceLoanAppApi(id, {
+  //     integration: integrationid,
+  //     caseid: caseid
+  //   })
+  //     .then((res) => {
+  //       if (res && res.success) {
+  //         setDiffrenceData(res.data.diffrence);
+  //         setImportData(res.data.importData);
+  //         setChildren(applicantData, res.data.importData);
+  //         setCaseId(caseid);
+  //       }
+  //     })
+  //     .catch((error) => console.log('diff api error', error));
+  // };
+
+  const getApplicationData = async () => {
+    try {
+      setLoading(true);
+      let res = await showLoanApplicationApi(id);
+
+      if (res && res.success) {
+        // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+
+        setApplicantData(res.data.application);
+        setChildren(res.data.application);
+        if (caseid && integrationid) {
+          let resD = await getDiffrenceLoanAppApi(id, {
+            integration: integrationid,
+            caseid: caseid
+          });
+          if (resD && resD.success) {
+            setDiffrenceData(resD.data.diffrence);
+            setImportData(resD.data.importData);
+            setChildren(res.data.application, resD.data.importData);
+            setCaseId(caseid);
+          }
+        }
+        setTimeout(() => {
+          setLoading(false);
+        }, 1500);
+      } else {
+        setLoading(false);
+
+        toast.error('Somthing went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+    } catch (error) {
+      setLoading(false);
+
+      toast.error(err, {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
+  };
+
+  // function to add child to sate from server
+  const setChildren = (data, importD) => {
+    console.log(caseid, integrationid);
+    // debugger;
+    if (caseid && integrationid && importD) {
+      let serverData = data.households?.['0'].childCapture?.children ?? [];
+      let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
+
+      let mergeData = mergeArraysWithDiffrences(serverData, thirdPartyData);
+      console.log('mergeDat', mergeData);
+      mergeData.map((child, index) => {
+        setIsChild(true);
+        const childs = {
+          [index]: child
+        };
+        setChildNumber((prev) => ({ ...prev, ...childs }));
+      });
+    } else {
+      if (data.households?.['0'].childCapture?.children) {
+        data.households?.['0'].childCapture?.children.map((child, index) => {
+          setIsChild(true);
+          const childs = {
+            [index]: child
+          };
+          setChildNumber((prev) => ({ ...prev, ...childs }));
+        });
+      }
+    }
+  };
+
+  const addChildren = (item, i) => {
+  
+    setChildNumber((prevState) => ({ ...prevState, [i]: item }));
+  };
+
+  const setChildValue = (e, i, key) => {
+    // debugger;
+    let val = e;
+    setChildNumber((prevState) => ({
+      ...prevState,
+      [i]: {
+        ...childNumber[i],
+        [key]: val,
+        maintenance: val == 'false' ? null : key === 'maintenance' ? val : undefined
+      }
+    }));
+  };
+
+  const removeChild = (i) => {
+    let filterChild = childNumber;
+    delete filterChild[i];
+
+    setChildNumber(() => ({ ...filterChild }));
+  };
+
+  const clearChild = () => {
+    setChildNumber({});
+    setIsChild(false);
+  };
+  const addIsChild = () => {
+    setIsChild(true);
+  };
+
+  const handleTabChange = (event, newValue) => {
+    if (formDirty) {
+      handleSave();
+      setGoToTab(newValue);
+    } else {
+      setTabValue(newValue);
+      setGoToTab(newValue);
+    }
+    // setTabValue(newValue);
+  };
+
+  const handleSave = (fromBTn = false) => {
+    if (fromBTn) setIsExport(true);
+    setSaving(true);
+    setSubmitForms(true);
+  };
+
+  const collectData = (type, values) => {
+    if (type === 'firstApplicant') {
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          applicants: {
+            ...household.applicants,
+            firstApplicant: values
+          }
+        }))
+      }));
+    }
+    if (type === 'secondApplicant') {
+      if (values?.personData?.person?.firstName) {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            applicants: {
+              ...household.applicants,
+              secondApplicant: values
+            }
+          }))
+        }));
+      } else {
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            applicants: {
+              ...household.applicants,
+              secondApplicant: null
+            }
+          }))
+        }));
+      }
+    }
+
+    if (isChild) {
+      let isValide = Object.values(childNumber).map((child, index) => {
+        if (!child.name) {
+          setChildNumber((prevState) => ({
+            ...prevState,
+            [index]: {
+              ...childNumber[index],
+              error: { name: { required: true, message: 'Feild is required' } }
+            }
+          }));
+          setSubmitForms(false);
+          return true;
+        } else {
+          setChildNumber((prevState) => ({
+            ...prevState,
+            [index]: { ...prevState[index], error: {} }
+          }));
+          return false;
+        }
+      });
+
+      if (isValide[0]) setSaving(false);
+      if (isValide[0]) return;
+
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          childCapture: {
+            '@type': 'VORHANDENE_KINDER',
+            children: Object.values(childNumber)
+          }
+        }))
+      }));
+    } else {
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          childCapture: {
+            '@type': 'KEINE_KINDER'
+          }
+        }))
+      }));
+    }
+
+    setIsDataCollected(true);
+  };
+
+  const changeExpReactEstate = (e) => {
+    let val = e.target.value;
+    setApplicantData((prevData) => ({
+      ...prevData,
+      households: prevData.households.map((household) => ({
+        ...household,
+        expRealEstateFin: val
+      }))
+    }));
+  };
+
+  useEffect(() => {
+    // console.log('TRUE', , submitForms, applicantData);
+    if (submitForms && isDataCollected) {
+      setSaving(true);
+      setSubmitForms(false);
+      saveLoanApplicationApi(id, applicantData)
+        .then((res) => {
+          if (res.success) {
+            if (caseid && integrationid && isExport) {
+              let sentData = {
+                service: 'BAUFI_SMART',
+                integration: integrationid,
+                caseId: caseid
+              };
+              // replaceExportToEuropaceApi(id, sentData)
+              //   .then((res) => {
+              //     if (res && res.success) {
+              //       route.push('/dashboard/partner/applicants');
+              //     } else {
+              //       toast.error('Failed to export');
+              //     }
+              //     setIsExport(false);
+              //   })
+              //   .catch((err) => toast.error('Failed to export'));
+            }
+            localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            setSaving(false);
+            setSubmitForms(false);
+            if (goToTab !== undefined) {
+              setTabValue(goToTab);
+            }
+            setFormDirty(false);
+          } else {
+            // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            setSaving(false);
+            setSubmitForms(false);
+            toast.error('Failed to save the changed data. Please try again');
+          }
+        })
+        .catch(() => {
+          setSaving(false);
+          setSubmitForms(false);
+          toast.error('Failed to save the changed data. Please try again');
+        });
+      // setLoading(false);
+      setSubmitForms(false);
+    }
+  }, [submitForms, isDataCollected]);
+
+  const cancel = () => {
+    window.location.reload();
+  };
+
+  const loanTypeHandler = (e) => {
+    let val = e.target.value;
+    setApplicantData((prev) => ({
+      ...prev,
+      financeRequirement: {
+        ...prev.financeRequirement,
+        finPurpose: {
+          ...prev.financeRequirement.finPurpose,
+          '@type': val
+        }
+      }
+    }));
+  };
+
+  return (
+    <>
+      <Grid container spacing={4}>
+        <Grid item xs={12} sm={12} md={12} lg={9} xl={10}>
+          <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
+            <Box
+              sx={{
+                borderBottom: 1,
+                borderColor: 'divider',
+                position: 'sticky',
+                top: '0',
+                zIndex: 1,
+                background: '#fff'
+              }}>
+              <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+                <Tab
+                  label={<Translations text="APPLICANT" />}
+                  icon={<Icon icon="carbon:user" />}
+                  iconPosition="start"
+                  {...a11yProps(0)}
+                />
+                <Tab
+                  label={<Translations text="REAL_ESTATE_TAB" />}
+                  icon={<Icon icon="carbon:home" />}
+                  iconPosition="start"
+                  {...a11yProps(1)}
+                />
+                <Tab
+                  label={<Translations text="PLAN" />}
+                  icon={<Icon icon="mdi:home-clock-outline" />}
+                  iconPosition="start"
+                  {...a11yProps(2)}
+                />
+              </Tabs>
+            </Box>
+            {!loading && Object.keys(applicantData).length > 0 ? (
+              <>
+                <CustomTabPanel value={tabValue} index={0}>
+                  <Box>
+                    <Box>
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{
+                          backgroundColor: 'primary.main',
+                          cursor: 'pointer'
+                        }}
+                        onClick={() =>
+                          setAccordian((prevState) => ({
+                            ...prevState,
+                            household: !prevState.household
+                          }))
+                        }>
+                        <Icon
+                          icon="tabler:chevron-down"
+                          width={22}
+                          style={!accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }}
+                        />
+                        <Typography as="h4" color="inherit">
+                          <Translations text="HOUSEHOLD.HOUSEHOLD" />
+                        </Typography>
+                      </Stack>
+                    </Box>
+                    <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
+                      <Grid container columnSpacing={2} rowSpacing={2}>
+                        <Grid item xs={12} sm={6}>
+                          <Applicant1
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                          />
+                        </Grid>
+                        <Grid item xs={12} sm={6}>
+                          <Applicant2
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                          />
+                        </Grid>
+                        <Grid item xs={12}>
+                          <ChildrenBlock
+                            child={childNumber}
+                            addChildren={addChildren}
+                            setChildValue={setChildValue}
+                            removeChild={removeChild}
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                            isChild={isChild}
+                            noChildren={clearChild}
+                            addIsChild={addIsChild}
+                          />
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <Typography as="h4" fontSize={'15px'}>
+                              <span style={{ fontWeight: 600 }}>
+                                <Translations text="HOUSEHOLD.EXPERIENCE" />:
+                              </span>
+                              <Typography as="span" ml={2}>
+                                <Translations text="HOUSEHOLD.HAVE_ANY_APPLICANT_ALREADY_FINANCED" />
+                              </Typography>
+                            </Typography>
+                          </Box>
+                          <Box className="bg_main">
+                            <FormControl>
+                              <RadioGroup
+                                row
+                                aria-labelledby="demo-row-radio-buttons-group-label"
+                                value={applicantData?.households?.['0']?.expRealEstateFin}
+                                onChange={changeExpReactEstate}>
+                                <FormControlLabel
+                                  sx={{ fontSize: '14px' }}
+                                  value={true}
+                                  control={<Radio />}
+                                  label={<Translations text="COMMON.YES" />}
+                                />
+                                <FormControlLabel
+                                  sx={{ fontSize: '14px' }}
+                                  value={false}
+                                  control={<Radio />}
+                                  label={<Translations text="COMMON.NO" />}
+                                />
+                              </RadioGroup>
+                            </FormControl>
+                          </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <Typography as="h4" fontSize={'15px'}>
+                              <span style={{ fontWeight: 600 }}>
+                                <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
+                              </span>
+                            </Typography>
+                            <Box>
+                              <FinancialGroups />
+                            </Box>
+                          </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={4}>
+                            <PropertyBlock
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </Box>
+                        </Grid>
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <Typography as="h4" fontSize={'15px'} fontWeight={600} mb={4}>
+                              <Translations text="ADDITIONAL_INFORMATION" />
+                            </Typography>
+                            <Box bgcolor={'#fff'} mb={3}>
+                              <AdditionalInformation
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                              />
+                            </Box>
+                          </Box>
+                        </Grid>
+                      </Grid>
+                    </Box>
+                  </Box>
+                  <Box>
+                    <Stack
+                      direction="row"
+                      className="acc-head"
+                      mb={3}
+                      borderRadius={0.5}
+                      alignItems="center"
+                      color="#fff"
+                      p={2}
+                      sx={{
+                        backgroundColor: 'primary.main',
+                        cursor: 'pointer'
+                      }}
+                      onClick={() =>
+                        setAccordian((prevState) => ({
+                          ...prevState,
+                          banking: !prevState.banking
+                        }))
+                      }>
+                      <Icon
+                        icon="tabler:chevron-down"
+                        width={22}
+                        style={!accordian.banking ? { rotate: '360deg' } : { rotate: '180deg' }}
+                      />
+                      <Typography as="h4" color="inherit">
+                        <Translations text="BANK_DETAILS" />
+                      </Typography>
+                    </Stack>
+                    <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
+                      <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                    </Box>
+                  </Box>
+                </CustomTabPanel>
+                <CustomTabPanel value={tabValue} index={1}>
+                  <Box>
+                    <Stack
+                      direction="row"
+                      className="acc-head"
+                      mb={3}
+                      borderRadius={0.5}
+                      alignItems="center"
+                      color="#fff"
+                      p={2}
+                      sx={{
+                        backgroundColor: 'primary.main',
+                        cursor: 'pointer'
+                      }}>
+                      <Icon icon="tabler:chevron-down" width={22} />
+                      <Typography as="h4" color="inherit">
+                        <Translations text="PROPERTY_OBJECT_DATA" />
+                      </Typography>
+                    </Stack>
+                    <Box className="bg_main">
+                      <Typography as="label" variant="label1" mb={1}>
+                        <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
+                      </Typography>
+                      <FormControl sx={{ minWidth: '300px' }}>
+                        {console.log('000', applicantData)}
+                        <CsSelectSM
+                          className="border_0"
+                          value={applicantData?.financeRequirement?.finPurpose?.['@type']}
+                          onChange={loanTypeHandler}>
+                          <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+                          </MenuItem>
+                          <MenuItem value="KAUF">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+                          </MenuItem>
+                          <MenuItem value="NEUBAU">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                          </MenuItem>
+                          <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                          </MenuItem>
+                          <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                          </MenuItem>
+                          <MenuItem value="KAPITALBESCHAFFUNG">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                          </MenuItem>
+                        </CsSelectSM>
+                      </FormControl>
+                    </Box>
+                    <Divider sx={{ margin: '12px 0' }} />
+                    <Box>
+                      <Immobile
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
+                    </Box>
+                  </Box>
+                </CustomTabPanel>
+                <CustomTabPanel value={tabValue} index={2}>
+                  <Box>
+                    <Box>
+                      <Vorhaban
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
+                    </Box>
+                  </Box>
+                </CustomTabPanel>
+                <FixedFooter
+                  cancel={cancel}
+                  save={handleSave}
+                  saving={saving}
+                  caseId={caseid}
+                  integration={integrationid}
+                />
+              </>
+            ) : (
+              <Stack
+                direction="column"
+                sx={{ height: '80vh' }}
+                justifyContent={'center'}
+                alignItems="center">
+                <CircularProgress />
+              </Stack>
+            )}
+            <Box
+              sx={{
+                borderBottom: 1,
+                borderColor: 'divider',
+                position: 'sticky',
+                top: '0',
+                zIndex: 1,
+                background: '#fff',
+                marginTop: '1rem'
+              }}>
+              <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+                <Tab
+                  label={<Translations text="APPLICANT" />}
+                  icon={<Icon icon="carbon:user" />}
+                  iconPosition="start"
+                  {...a11yProps(0)}
+                />
+                <Tab
+                  label={<Translations text="REAL_ESTATE_TAB" />}
+                  icon={<Icon icon="carbon:home" />}
+                  iconPosition="start"
+                  {...a11yProps(1)}
+                />
+                <Tab
+                  label={<Translations text="PLAN" />}
+                  icon={<Icon icon="mdi:home-clock-outline" />}
+                  iconPosition="start"
+                  {...a11yProps(2)}
+                />
+              </Tabs>
+            </Box>
+          </Box>
+        </Grid>
+        <Grid
+          item
+          xs={12}
+          lg={3}
+          xl={2}
+          justifySelf={'end'}
+          margin="0 auto"
+          sx={{ display: { md: 'none', lg: 'block' } }}>
+          {/* {hasValue(diffrenceData) && diffrenceData && caseId && (
+            <Box
+              as={Card}
+              boxShadow={4}
+              padding={4}
+              sx={{
+                marginBottom: '2rem',
+                position: { sm: 'relative', md: 'sticky' },
+                top: 0,
+                minHeight: '500px',
+                maxHeight: '80vh',
+                boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
+
+                marginTop: '2rem',
+                zIndex: 1,
+                maxWidth: '300px'
+              }}>
+              <Typography as="h4" variant="h4" textAlign="center" mb={5}>
+                Europace data{' '}
+                <Tooltip position={'top'} title="Europace data diffrence">
+                  <Icon icon="akar-icons:question" width="1rem" />
+                </Tooltip>
+              </Typography>
+
+              <Review data={diffrenceData} />
+            </Box>
+          )} */}
+          {true && (
+            <Box
+              as={Card}
+              boxShadow={4}
+              padding={4}
+              sx={{
+                marginBottom: '2rem',
+                position: { sm: 'relative', md: 'sticky' },
+                // top: !hasValue(diffrenceData) && !diffrenceData ? 0 : 500,
+                top: 0,
+                minHeight: '500px',
+                boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
+
+                marginTop: '2rem',
+                zIndex: 1,
+                maxWidth: '300px'
+              }}>
+              <Box textAlign="center">
+                <Icon
+                  icon="ri:customer-service-2-line"
+                  width={80}
+                  style={{ marginBottom: '1rem' }}
+                />
+              </Box>
+              <Typography as="h4" variant="h4" fontWeight={600} textAlign={'center'} mb={'1.5rem'}>
+                <Translations text={'Note'} />
+              </Typography>
+              <Box>
+                <ul style={{ listStyle: 'circle' }}>
+                  <li style={{ listStyle: 'circle', marginBottom: '1rem' }}>
+                    <Typography as="p">
+                      <Translations text="side_li_one" />
+                    </Typography>
+                  </li>
+                  <li style={{ listStyle: 'circle' }}>
+                    <Typography as="p">
+                      <Translations text="side_li_two" />
+                    </Typography>
+                  </li>
+                </ul>
+              </Box>
+            </Box>
+          )}
+        </Grid>
+      </Grid>
+
+      <ToastContainer />
+    </>
+  );
+}
+
+export default LoanApplication;
+
+export async function getServerSideProps(context) {
+  return { props: { id: context.query.id } };
+}
+
+function CustomTabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}>
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography>{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    'aria-controls': `simple-tabpanel-${index}`
+  };
+}

@@ -30,7 +30,9 @@ const defaultProvider = {
   setLoading: () => Boolean,
   login: () => Promise.resolve(),
   logout: () => Promise.resolve(),
-  register: () => Promise.resolve()
+  register: () => Promise.resolve(),
+  importData: {},
+  setImportData: () => null
 };
 const AuthContext = createContext(defaultProvider);
 
@@ -41,6 +43,7 @@ const AuthProvider = ({ children }) => {
   );
   const [formDirty, setFormDirty] = useState(defaultProvider.formDirty);
   const [applicantData, setApplicantData] = useState(defaultProvider.applicantData);
+  const [importData, setImportData] = useState(defaultProvider.importData);
   const [user, setUser] = useState(defaultProvider.user);
   const [loading, setLoading] = useState(defaultProvider.loading);
   const [calculationResults, setCaculationResults] = useState({
@@ -745,6 +748,8 @@ const AuthProvider = ({ children }) => {
     setFormDirty,
     applicantData,
     setApplicantData,
+    importData,
+    setImportData,
     user,
     loading,
     setUser,

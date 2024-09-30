@@ -11,7 +11,8 @@ import {
   Stack,
   Typography,
   Checkbox,
-  Button
+  Button,
+  InputAdornment
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
@@ -31,10 +32,12 @@ import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
 import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums ';
 import ShortUniqueId from 'short-unique-id';
 import { zipCity } from '@/data/zipCity';
+import FieldWithTooltip from '../FieldWithTooltip';
 
 function applicant2({ submitForms, setSubmitForms, collectData }) {
   // eslint
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const secondApplicantNewData = importData?.households?.[0]?.applicants?.secondApplicant;
   const uid = new ShortUniqueId();
   const [cities, setCities] = useState([]);
   const [findCity, setFindCity] = useState(false);
@@ -84,19 +87,19 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
         ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
       }
 
-      // setApplicantData((prevState) => ({
-      //   ...prevState,
-      //   households: prevState.households.map((household) => ({
-      //     ...household,
-      //     applicants: {
-      //       ...household.applicants,
-      //       secondApplicant: {
-      //         ...household?.applicants?.secondApplicant,
-      //         referenceId: ranDomId
-      //       }
-      //     }
-      //   }))
-      // }));
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          applicants: {
+            ...household.applicants,
+            secondApplicant: {
+              ...household?.applicants?.secondApplicant,
+              referenceId: ranDomId
+            }
+          }
+        }))
+      }));
     }
   };
 
@@ -127,6 +130,9 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
         }
       }))
     }));
+  };
+  const switchValueAction = (name, value) => {
+    formik.setFieldValue(name, value);
   };
 
   return (
@@ -197,138 +203,168 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </Stack>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.FIRST_NAME" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
+              <FieldWithTooltip
+                action={switchValueAction}
                 name={`personData.person.firstName`}
-                value={formik.values.personData?.person?.firstName}
-                onChange={formik.handleChange}
-                onBlur={createRefrenceId}
-                error={
-                  formik.touched.personData?.person?.firstName &&
-                  Boolean(formik.errors.personData?.person?.firstName)
-                }
-                helperText={
-                  formik.touched.personData?.person?.firstName &&
-                  formik.errors.personData?.person?.firstName
-                }
-              />
+                label={<Translations text="COMMON.FIRST_NAME" />}
+                serverData={formik.values.personData?.person?.firstName}
+                thirdPartyData={secondApplicantNewData?.personData?.person?.firstName}>
+                <CsTextFieldSM
+                  fullWidth
+                  name={`personData.person.firstName`}
+                  value={formik.values.personData?.person?.firstName}
+                  onChange={formik.handleChange}
+                  onBlur={createRefrenceId}
+                  error={
+                    formik.touched.personData?.person?.firstName &&
+                    Boolean(formik.errors.personData?.person?.firstName)
+                  }
+                  helperText={
+                    formik.touched.personData?.person?.firstName &&
+                    formik.errors.personData?.person?.firstName
+                  }
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.LAST_NAME" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
+              <FieldWithTooltip
+                action={switchValueAction}
                 name={`personData.person.lastName`}
-                value={formik.values.personData?.person?.lastName}
-                className="border_0 c_input"
-                onChange={formik.handleChange}
-                error={
-                  formik.touched.personData?.person?.lastName &&
-                  Boolean(formik.errors.personData?.person?.lastName)
-                }
-                helperText={
-                  formik.touched.personData?.person?.lastName &&
-                  formik.errors.personData?.person?.lastName
-                }
-              />
+                label={<Translations text="COMMON.LAST_NAME" />}
+                serverData={formik.values.personData?.person?.lastName}
+                thirdPartyData={secondApplicantNewData?.personData?.person?.lastName}>
+                <CsTextFieldSM
+                  fullWidth
+                  name={`personData.person.lastName`}
+                  value={formik.values.personData?.person?.lastName}
+                  className="border_0 c_input"
+                  onChange={formik.handleChange}
+                  error={
+                    formik.touched.personData?.person?.lastName &&
+                    Boolean(formik.errors.personData?.person?.lastName)
+                  }
+                  helperText={
+                    formik.touched.personData?.person?.lastName &&
+                    formik.errors.personData?.person?.lastName
+                  }
+                />
+              </FieldWithTooltip>
+            </Grid>
+            <Grid item xs={12} sm={2}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name={`contactInfo.telephone.phonePrefix`}
+                label={<Translations text="COMMON.PHONE" />}
+                serverData={formik.values.contactInfo?.telephone?.phonePrefix}
+                thirdPartyData={secondApplicantNewData?.contactInfo?.telephone?.phonePrefix}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="border_0 c_input"
+                  name={`contactInfo.telephone.phonePrefix`}
+                  value={formik.values.contactInfo?.telephone?.phonePrefix}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
+            </Grid>
+            <Grid item xs={12} sm={1} sx={{ alignSelf: 'end' }}>
+              <Box alignSelf="center" textAlign="center">
+                -
+              </Box>
+            </Grid>
+            <Grid item xs={12} sm={3} sx={{ alignSelf: 'end' }}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name={`contactInfo.telephone.phoneNumber`}
+                label={''}
+                serverData={formik.values.contactInfo?.telephone?.phoneNumber}
+                thirdPartyData={secondApplicantNewData?.contactInfo?.telephone?.phoneNumber}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="border_0 c_input"
+                  name={`contactInfo.telephone.phoneNumber`}
+                  value={formik.values.contactInfo?.telephone?.phoneNumber}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.PHONE" />
-              </Typography>
-              <Stack direction="row" gap={1}>
-                <Box flexBasis={'30%'}>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="border_0 c_input"
-                    name={`contactInfo.telephone.phonePrefix`}
-                    value={formik.values.contactInfo?.telephone?.phonePrefix}
-                    onChange={formik.handleChange}
-                  />
-                </Box>
-                <Box alignSelf="center">-</Box>
-                <Box flex="1">
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="border_0 c_input"
-                    name={`contactInfo.telephone.phoneNumber`}
-                    value={formik.values.contactInfo?.telephone?.phoneNumber}
-                    onChange={formik.handleChange}
-                  />
-                </Box>
-              </Stack>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.EMAIL" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="email"
+              <FieldWithTooltip
+                action={switchValueAction}
                 name={`contactInfo.email`}
-                value={formik.values.contactInfo?.email}
-                className="border_0 c_input"
-                onChange={formik.handleChange}
-                error={
-                  formik.touched.contactInfo?.email && Boolean(formik.errors.contactInfo?.email)
-                }
-                helperText={formik.touched.contactInfo?.email && formik.errors.contactInfo?.email}
-              />
+                label={<Translations text="COMMON.EMAIL" />}
+                serverData={formik.values.contactInfo?.email}
+                thirdPartyData={secondApplicantNewData?.contactInfo?.email}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="email"
+                  name={`contactInfo.email`}
+                  value={formik.values.contactInfo?.email}
+                  className="border_0 c_input"
+                  onChange={formik.handleChange}
+                  error={
+                    formik.touched.contactInfo?.email && Boolean(formik.errors.contactInfo?.email)
+                  }
+                  helperText={formik.touched.contactInfo?.email && formik.errors.contactInfo?.email}
+                />
+              </FieldWithTooltip>
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name={`personData.dob`}
+                label={<Translations text="HOUSEHOLD.DOB" />}
+                serverData={formik.values.personData?.dob}
+                thirdPartyData={secondApplicantNewData?.personData?.dob}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="date"
+                  className="border_0 c_input"
+                  name={`personData.dob`}
+                  value={serverDateFormat(formik.values.personData?.dob)}
+                  onChange={formik.handleChange}
+                  inputProps={{
+                    max: moment().format('YYYY-MM-DD')
+                  }}
+                />
+              </FieldWithTooltip>
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name={`personData.birthPlace`}
+                label={<Translations text="HOUSEHOLD.BIRTH_PLACE" />}
+                serverData={formik.values.personData?.birthPlace}
+                thirdPartyData={secondApplicantNewData?.personData?.birthPlace}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="text"
+                  className="border_0 c_input"
+                  name={`personData.birthPlace`}
+                  value={formik.values.personData?.birthPlace}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Stack direction="row" gap={1}>
-                <Box flexBasis={'50%'}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.DOB" />
-                  </Typography>
-
-                  <CsTextFieldSM
-                    fullWidth
-                    type="date"
-                    className="border_0 c_input"
-                    name={`personData.dob`}
-                    value={serverDateFormat(formik.values.personData?.dob)}
-                    onChange={formik.handleChange}
-                    inputProps={{
-                      max: moment().format('YYYY-MM-DD')
-                    }}
-                  />
-                </Box>
-                <Box flexBasis="50%">
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.BIRTH_PLACE" />
-                  </Typography>
-
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
-                    name={`personData.birthPlace`}
-                    value={formik.values.personData?.birthPlace}
-                    onChange={formik.handleChange}
-                  />
-                </Box>
-              </Stack>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.FURTHER_CONTACT_OPTION" />
-              </Typography>
-              <CsTextAreaSM
-                fullWidth
-                multiline
-                sx={{ minHeight: '30px' }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name={`contactInfo.additionalInfo`}
-                value={formik.values.contactInfo?.additionalInfo}
-                className="text_area"
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="HOUSEHOLD.FURTHER_CONTACT_OPTION" />}
+                serverData={formik.values.contactInfo?.additionalInfo}
+                thirdPartyData={secondApplicantNewData?.contactInfo?.additionalInfo}>
+                <CsTextAreaSM
+                  fullWidth
+                  multiline
+                  rows={1}
+                  sx={{ minHeight: '30px' }}
+                  name={`contactInfo.additionalInfo`}
+                  value={formik.values.contactInfo?.additionalInfo}
+                  className="text_area"
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#444', borderWidth: '1px', margin: '8px 0' }} />
@@ -341,102 +377,117 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             {showAddress && (
               <>
                 <Grid item xs={12} sm={5}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.STREET" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.address.street"
-                    value={formik.values.livingSituation?.address?.street}
-                    onChange={formik.handleChange}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.STREET" />}
+                    serverData={formik.values.livingSituation?.address?.street}
+                    thirdPartyData={secondApplicantNewData?.livingSituation?.address?.street}>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.address.street"
+                      value={formik.values.livingSituation?.address?.street}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={1}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.HOUSE_NO" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.address.houseNo"
-                    value={formik.values.livingSituation?.address?.houseNo}
-                    onChange={formik.handleChange}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
+                    serverData={formik.values.livingSituation?.address?.houseNo}
+                    thirdPartyData={secondApplicantNewData?.livingSituation?.address?.houseNo}>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.address.houseNo"
+                      value={formik.values.livingSituation?.address?.houseNo}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={2}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.ZIP" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.address.plz"
-                    value={formik.values.livingSituation?.address?.plz}
-                    onChange={(e) =>
-                      e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-                    }
-                    onBlur={() => setFindCity((prev) => !prev)}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.ZIP" />}
+                    serverData={formik.values.livingSituation?.address?.plz}
+                    thirdPartyData={secondApplicantNewData?.livingSituation?.address?.plz}>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.address.plz"
+                      value={formik.values.livingSituation?.address?.plz}
+                      onBlur={() => setFindCity((prev) => !prev)}
+                      onChange={(e) =>
+                        e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
+                      }
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={4}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.CITY" />
-                  </Typography>
-
-                  <CsAutoCompleteSM
-                    freeSolo
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.address.ort"
-                    onChange={(event, newValue) => {
-                      let city = newValue.Ortstteil
-                        ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                        : newValue.Ort;
-                      formik.setFieldValue('livingSituation.address.ort', city || '');
-                    }}
-                    inputValue={formik.values.livingSituation?.address?.ort}
-                    onInputChange={(event, newInputValue) => {
-                      formik.setFieldValue('livingSituation.address.ort', newInputValue || '');
-                    }}
-                    size="small"
-                    disablePortal
-                    id="city-old"
-                    options={cities}
-                    getOptionLabel={(option) =>
-                      option.Ortstteil
-                        ? option.Ort + '(' + option.Ortstteil + ')'
-                        : option.Ort || ''
-                    }
-                    renderOption={(props, option) => (
-                      <Box component="li" {...props}>
-                        <Typography as="p">
-                          {option.Ort}
-                          {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                        </Typography>
-                      </Box>
-                    )}
-                    renderInput={(params) => (
-                      <CsTextFieldSM {...params} name="livingSituation.address.ort" />
-                    )}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.CITY" />}
+                    serverData={formik.values?.livingSituation?.address?.ort}
+                    thirdPartyData={secondApplicantNewData?.livingSituation?.address?.ort}>
+                    <CsAutoCompleteSM
+                      freeSolo
+                      name="livingSituation.address.ort"
+                      onChange={(event, newValue) => {
+                        let city = newValue.Ortstteil
+                          ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                          : newValue.Ort;
+                        formik.setFieldValue('livingSituation.address.ort', city || '');
+                      }}
+                      inputValue={formik.values?.livingSituation?.address?.ort}
+                      onInputChange={(event, newInputValue) => {
+                        formik.setFieldValue('livingSituation.address.ort', newInputValue || '');
+                      }}
+                      size="small"
+                      disablePortal
+                      id="city"
+                      options={cities}
+                      getOptionLabel={(option) => option.Ort || ''}
+                      renderOption={(props, option) => (
+                        <Box component="li" {...props}>
+                          <Typography as="p">
+                            {option.Ort}
+                            {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                          </Typography>
+                        </Box>
+                      )}
+                      renderInput={(params) => (
+                        <CsTextFieldSM {...params} name="livingSituation.address.ort" />
+                      )}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
               </>
             )}
 
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.RESIDENCE_SINCE" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="date"
-                className="border_0 c_input"
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="livingSituation.residenseSince"
-                value={serverDateFormat(formik.values.livingSituation?.residenseSince)}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="HOUSEHOLD.RESIDENCE_SINCE" />}
+                serverData={formik.values?.livingSituation?.residenseSince}
+                thirdPartyData={secondApplicantNewData?.livingSituation?.residenseSince}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="date"
+                  className="border_0 c_input"
+                  name="livingSituation.residenseSince"
+                  value={serverDateFormat(formik.values.livingSituation?.residenseSince)}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             {!showAddress && (
               <Grid item xs={12} sm={12} md={12} lg={8}>
@@ -478,89 +529,108 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   </Typography>
                 </Grid>
                 <Grid item xs={12} sm={5}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.STREET" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.previousAddress.street"
-                    value={formik.values.livingSituation?.previousAddress?.street}
-                    onChange={formik.handleChange}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.STREET" />}
+                    serverData={formik.values?.livingSituation?.previousAddress?.street}
+                    thirdPartyData={
+                      secondApplicantNewData?.livingSituation?.previousAddress?.street
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.previousAddress.street"
+                      value={formik.values.livingSituation?.previousAddress?.street}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={1}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.HOUSE_NO" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.previousAddress.houseNo"
-                    value={formik.values.livingSituation?.previousAddress?.houseNo}
-                    onChange={formik.handleChange}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
+                    serverData={formik.values?.livingSituation?.previousAddress?.houseNo}
+                    thirdPartyData={
+                      secondApplicantNewData?.livingSituation?.previousAddress?.houseNo
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.previousAddress.houseNo"
+                      value={formik.values.livingSituation?.previousAddress?.houseNo}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={2}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.ZIP" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.previousAddress.plz"
-                    value={formik.values.livingSituation?.previousAddress?.plz}
-                    onChange={(e) =>
-                      e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-                    }
-                    onBlur={() => setFindOldCity((prev) => !prev)}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.ZIP" />}
+                    serverData={formik.values?.livingSituation?.previousAddress?.plz}
+                    thirdPartyData={secondApplicantNewData?.livingSituation?.previousAddress?.plz}>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="livingSituation.previousAddress.plz"
+                      value={formik.values.livingSituation?.previousAddress?.plz}
+                      onChange={(e) =>
+                        e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
+                      }
+                      onBlur={() => setFindOldCity((prev) => !prev)}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={4}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="COMMON.ADDRESS.CITY" />
-                  </Typography>
-
-                  <CsAutoCompleteSM
-                    freeSolo
+                  <FieldWithTooltip
+                    action={switchValueAction}
                     name="livingSituation.previousAddress.ort"
-                    onChange={(event, newValue) => {
-                      let city = newValue.Ortstteil
-                        ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                        : newValue.Ort;
-                      formik.setFieldValue('livingSituation.previousAddress.ort', city || '');
-                    }}
-                    inputValue={formik.values.livingSituation?.previousAddress?.ort}
-                    onInputChange={(event, newInputValue) => {
-                      formik.setFieldValue(
-                        'livingSituation.previousAddress.ort',
-                        newInputValue || ''
-                      );
-                    }}
-                    size="small"
-                    disablePortal
-                    id="city-old"
-                    options={oldcities}
-                    getOptionLabel={(option) =>
-                      option.Ortstteil
-                        ? option.Ort + '(' + option.Ortstteil + ')'
-                        : option.Ort || ''
-                    }
-                    renderOption={(props, option) => (
-                      <Box component="li" {...props}>
-                        <Typography as="p">
-                          {option.Ort}
-                          {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                        </Typography>
-                      </Box>
-                    )}
-                    renderInput={(params) => (
-                      <CsTextFieldSM {...params} name="livingSituation.previousAddress.ort" />
-                    )}
-                  />
+                    label={<Translations text="COMMON.ADDRESS.CITY" />}
+                    serverData={formik.values?.livingSituation?.previousAddress?.plz}
+                    thirdPartyData={secondApplicantNewData?.livingSituation?.previousAddress?.plz}>
+                    <CsAutoCompleteSM
+                      freeSolo
+                      name="livingSituation.previousAddress.ort"
+                      onChange={(event, newValue) => {
+                        let city = newValue.Ortstteil
+                          ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                          : newValue.Ort;
+                        formik.setFieldValue('livingSituation.previousAddress.ort', city || '');
+                      }}
+                      inputValue={formik.values?.livingSituation?.previousAddress?.ort}
+                      onInputChange={(event, newInputValue) => {
+                        formik.setFieldValue(
+                          'livingSituation.previousAddress.ort',
+                          newInputValue || ''
+                        );
+                      }}
+                      size="small"
+                      disablePortal
+                      id="city-old"
+                      options={oldcities}
+                      getOptionLabel={(option) =>
+                        option.Ortstteil
+                          ? option.Ort + '(' + option.Ortstteil + ')'
+                          : option.Ort || ''
+                      }
+                      renderOption={(props, option) => (
+                        <Box component="li" {...props}>
+                          <Typography as="p">
+                            {option.Ort}
+                            {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                          </Typography>
+                        </Box>
+                      )}
+                      renderInput={(params) => (
+                        <CsTextFieldSM {...params} name="livingSituation.previousAddress.ort" />
+                      )}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
               </>
             )}
@@ -568,55 +638,478 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               <Divider sx={{ borderColor: '#444', borderWidth: '1px', margin: '8px 0' }} />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.MARITAL_STATUS" />
-              </Typography>
-              <FormControl fullWidth>
-                <CsSelectSM
-                  className="border_0 c_input"
-                  name="personData.maritalStatus['@type']"
-                  value={formik.values.personData?.maritalStatus?.['@type']}
-                  onChange={formik.handleChange}>
-                  <MenuItem value="">
-                    --
-                    <Translations text="COMMON.SELECT" />
-                    --
-                  </MenuItem>
-                  <MenuItem value="VERHEIRATET">
-                    <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_1" />
-                  </MenuItem>
-                  <MenuItem value="LEDIG">
-                    <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_2" />
-                  </MenuItem>
-                  <MenuItem value="GETRENNT_LEBEND">
-                    <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_3" />
-                  </MenuItem>
-                  <MenuItem value="GESCHIEDEN">
-                    <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_4" />
-                  </MenuItem>
-                  <MenuItem value="LEBENSPARTNERSCHAFT">
-                    <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_5" />
-                  </MenuItem>
-                  <MenuItem value="VERWITWET">
-                    <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_6" />
-                  </MenuItem>
-                </CsSelectSM>
-              </FormControl>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name="personData.maritalStatus['@type']"
+                label={<Translations text="HOUSEHOLD.MARITAL_STATUS" />}
+                serverData={formik.values?.personData?.maritalStatus?.['@type']}
+                thirdPartyData={secondApplicantNewData?.personData?.maritalStatus?.['@type']}>
+                <FormControl fullWidth>
+                  <CsSelectSM
+                    className="border_0 c_input"
+                    name="personData.maritalStatus['@type']"
+                    value={formik.values.personData?.maritalStatus?.['@type']}
+                    onChange={formik.handleChange}>
+                    <MenuItem value="">
+                      --
+                      <Translations text="COMMON.SELECT" />
+                      --
+                    </MenuItem>
+                    <MenuItem value="VERHEIRATET">
+                      <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_1" />
+                    </MenuItem>
+                    <MenuItem value="LEDIG">
+                      <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_2" />
+                    </MenuItem>
+                    <MenuItem value="GETRENNT_LEBEND">
+                      <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_3" />
+                    </MenuItem>
+                    <MenuItem value="GESCHIEDEN">
+                      <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_4" />
+                    </MenuItem>
+                    <MenuItem value="LEBENSPARTNERSCHAFT">
+                      <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_5" />
+                    </MenuItem>
+                    <MenuItem value="VERWITWET">
+                      <Translations text="HOUSEHOLD.MARITAL_STATUS_OPTIONS.OPTION_6" />
+                    </MenuItem>
+                  </CsSelectSM>
+                </FormControl>
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={6}>
               {['GETRENNT_LEBEND', 'LEBENSPARTNERSCHAFT', 'VERHEIRATET'].includes(
                 formik.values.personData?.maritalStatus?.['@type']
               ) && (
                 <>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.SEPERATION_AGREED" />
-                  </Typography>
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`personData.maritalStatus.separateGoodAgreed`}
+                    label={<Translations text="HOUSEHOLD.SEPERATION_AGREED" />}
+                    serverData={formik.values?.personData?.maritalStatus?.separateGoodAgreed}
+                    thirdPartyData={
+                      secondApplicantNewData?.personData?.maritalStatus?.separateGoodAgreed
+                    }>
+                    <FormControl fullWidth>
+                      <RadioGroup
+                        row
+                        aria-labelledby="demo-row-radio-buttons-group-label"
+                        name={`personData.maritalStatus.separateGoodAgreed`}
+                        value={formik.values.personData?.maritalStatus?.separateGoodAgreed}
+                        onChange={formik.handleChange}>
+                        <FormControlLabel
+                          sx={{ fontSize: '14px' }}
+                          value={true}
+                          control={<Radio />}
+                          label={<Translations text="COMMON.YES" />}
+                        />
+                        <FormControlLabel
+                          sx={{ fontSize: '14px' }}
+                          value={false}
+                          control={<Radio />}
+                          label={<Translations text="COMMON.NO" />}
+                        />
+                      </RadioGroup>
+                    </FormControl>
+                  </FieldWithTooltip>
+                </>
+              )}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name="personData.nationality"
+                label={<Translations text="COMMON.ADDRESS.NATIONALITY" />}
+                serverData={formik.values?.personData?.nationality}
+                thirdPartyData={secondApplicantNewData?.personData?.nationality}>
+                <FormControl fullWidth>
+                  <CsSelectSM
+                    className="border_0 c_input"
+                    name="personData.nationality"
+                    value={formik.values.personData?.nationality}
+                    onChange={formik.handleChange}>
+                    {countries.map((country) => {
+                      return (
+                        <MenuItem value={country.code} key={country.code}>
+                          {country.label}
+                        </MenuItem>
+                      );
+                    })}
+                  </CsSelectSM>
+                </FormControl>
+              </FieldWithTooltip>
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name={`financialData.taxId`}
+                label={<Translations text="HOUSEHOLD.TAX_ID" />}
+                serverData={formik.values.financialData?.taxId}
+                thirdPartyData={secondApplicantNewData?.financialData?.taxId}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="text"
+                  className="border_0 c_input"
+                  name="financialData.taxId"
+                  value={formik.values.financialData?.taxId}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
+            </Grid>
+            {!euCountry.includes(formik.values.personData?.nationality) && (
+              <>
+                <Grid item xs={12} sm={6}>
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`personData.notEUCitizen.inGermanySince`}
+                    label={<Translations text="HOUSEHOLD.IN_GERMANY_SINCE" />}
+                    serverData={formik.values.personData?.notEUCitizen?.inGermanySince}
+                    thirdPartyData={
+                      secondApplicantNewData?.personData?.notEUCitizen?.inGermanySince
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="date"
+                      className="border_0 c_input"
+                      name="personData.notEUCitizen.inGermanySince"
+                      value={serverDateFormat(
+                        formik.values.personData?.notEUCitizen?.inGermanySince
+                      )}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`personData.notEUCitizen.residencePermit['@type']`}
+                    label={<Translations text="HOUSEHOLD.RESIDENCE_PERMIT" />}
+                    serverData={formik.values.personData?.notEUCitizen?.residencePermit?.['@type']}
+                    thirdPartyData={
+                      secondApplicantNewData?.personData?.notEUCitizen?.residencePermit?.['@type']
+                    }>
+                    <FormControl fullWidth>
+                      <CsSelectSM
+                        className="border_0 c_input"
+                        name="personData.notEUCitizen.residencePermit['@type']"
+                        value={
+                          formik.values.personData?.notEUCitizen?.residencePermit?.['@type'] || ''
+                        }
+                        onChange={formik.handleChange}>
+                        <MenuItem value="">
+                          <Translations text="COMMON.SELECT" />
+                        </MenuItem>
+                        <MenuItem value="VISUM">
+                          <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.VISA" />
+                        </MenuItem>
+                        <MenuItem value="AUFENTHALTSERLAUBNIS">
+                          <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.RESIDENCE_PERMIT" />
+                        </MenuItem>
+                        <MenuItem value="NIEDERLASSUNGSERLAUBNIS">
+                          <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.SETTELMENT_PERMIT" />
+                        </MenuItem>
+                        <MenuItem value="DAUERAUFENTHALT_EU">
+                          <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.PERMANENT_PERMIT" />
+                        </MenuItem>
+                      </CsSelectSM>
+                    </FormControl>
+                  </FieldWithTooltip>
+                </Grid>
+                {['VISUM', 'AUFENTHALTSERLAUBNIS'].includes(
+                  formik.values.personData?.notEUCitizen?.residencePermit?.['@type']
+                ) && (
+                  <>
+                    <Grid item xs={12} sm={6}>
+                      <FieldWithTooltip
+                        action={switchValueAction}
+                        name={`personData.notEUCitizen.residencePermit.limitedTo`}
+                        label={<Translations text="HOUSEHOLD.LIMITED_UNTILL" />}
+                        serverData={
+                          formik.values.personData?.notEUCitizen?.residencePermit?.limitedTo
+                        }
+                        thirdPartyData={
+                          secondApplicantNewData?.personData?.notEUCitizen?.residencePermit
+                            ?.limitedTo
+                        }>
+                        <CsTextFieldSM
+                          fullWidth
+                          type="date"
+                          className="border_0 c_input"
+                          name="personData.notEUCitizen.residencePermit.limitedTo"
+                          value={serverDateFormat(
+                            formik.values.personData?.notEUCitizen?.residencePermit?.limitedTo
+                          )}
+                          onChange={formik.handleChange}
+                        />
+                      </FieldWithTooltip>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <FieldWithTooltip
+                        action={switchValueAction}
+                        name={`personData.notEUCitizen.residencePermit.workPermit['@type']`}
+                        label={<Translations text="HOUSEHOLD.WORK_PERMIT" />}
+                        serverData={
+                          formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
+                            '@type'
+                          ]
+                        }
+                        thirdPartyData={
+                          secondApplicantNewData?.personData?.notEUCitizen?.residencePermit
+                            ?.workPermit?.['@type']
+                        }>
+                        <FormControl fullWidth>
+                          <CsSelectSM
+                            className="border_0 c_input"
+                            name="personData.notEUCitizen.residencePermit.workPermit['@type']"
+                            value={
+                              formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
+                                '@type'
+                              ]
+                            }
+                            onChange={formik.handleChange}>
+                            <MenuItem value="ARBEITSERLAUBNIS_VORHANDEN">
+                              Work permit available
+                            </MenuItem>
+                            <MenuItem value="KEINE_ARBEITSERLAUBNIS">No work permit</MenuItem>
+                          </CsSelectSM>
+                        </FormControl>
+                      </FieldWithTooltip>
+                    </Grid>
+                    {formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
+                      '@type'
+                    ] === 'ARBEITSERLAUBNIS_VORHANDEN' && (
+                      <Grid item xs={12} sm={6}>
+                        <FieldWithTooltip
+                          action={switchValueAction}
+                          name={`personData.notEUCitizen.residencePermit.workPermit.limitedTo`}
+                          label={<Translations text="HOUSEHOLD.WORK_PERMIT_LIMITED_UNTILL" />}
+                          serverData={
+                            formik.values.personData?.notEUCitizen?.residencePermit?.workPermit
+                              ?.limitedTo
+                          }
+                          thirdPartyData={
+                            secondApplicantNewData?.personData?.notEUCitizen?.residencePermit
+                              ?.workPermit?.limitedTo
+                          }>
+                          <CsTextFieldSM
+                            fullWidth
+                            type="date"
+                            className="border_0 c_input"
+                            name="personData.notEUCitizen.residencePermit.workPermit.limitedTo"
+                            value={serverDateFormat(
+                              formik.values.personData?.notEUCitizen?.residencePermit?.workPermit
+                                ?.limitedTo
+                            )}
+                            onChange={formik.handleChange}
+                          />
+                        </FieldWithTooltip>
+                      </Grid>
+                    )}
+                  </>
+                )}
+              </>
+            )}
+            <Grid item xs={12}>
+              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name={`financialData.occupation['@type']`}
+                label={<Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT" />}
+                serverData={formik.values.financialData?.occupation?.['@type']}
+                thirdPartyData={secondApplicantNewData?.financialData?.occupation?.['@type']}>
+                <FormControl fullWidth>
+                  <CsSelectSM
+                    className="border_0 c_input"
+                    name="financialData.occupation['@type']"
+                    value={formik.values.financialData?.occupation?.['@type'] || ''}
+                    onChange={formik.handleChange}>
+                    <MenuItem value="">
+                      --
+                      <Translations text="COMMON.SELECT" />
+                      --
+                    </MenuItem>
+                    <MenuItem value="ANGESTELLTER">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_1" />
+                    </MenuItem>
+                    <MenuItem value="ARBEITER">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_2" />
+                    </MenuItem>
+                    <MenuItem value="ARBEITSLOSER">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_3" />
+                    </MenuItem>
+                    <MenuItem value="BEAMTER">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_4" />
+                    </MenuItem>
+                    <MenuItem value="FREIBERUFLER">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_5" />
+                    </MenuItem>
+                    <MenuItem value="HAUSHALTENDE_PERSON">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_6" />
+                    </MenuItem>
+                    <MenuItem value="RENTNER">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_7" />
+                    </MenuItem>
+                    <MenuItem value="SELBSTSTAENDIGER">
+                      <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_8" />
+                    </MenuItem>
+                  </CsSelectSM>
+                </FormControl>
+              </FieldWithTooltip>
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name={`financialData.monthlyIncome`}
+                label={
+                  <>
+                    {formik.values.financialData?.occupation?.['@type'] === 'RENTNER' && (
+                      <Translations text="HOUSEHOLD.STATE_PENSION" />
+                    )}
+                    {(formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER' ||
+                      formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER') && (
+                      <Translations text="HOUSEHOLD.OTHER_REGULAR_INCOME" />
+                    )}
+
+                    {(formik.values.financialData?.occupation?.['@type'] === 'FREIBERUFLER' ||
+                      formik.values.financialData?.occupation?.['@type'] ===
+                        'SELBSTSTAENDIGER') && <Translations text="HOUSEHOLD.NET_INCOME_PA" />}
+                    {formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
+                      formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
+                      formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' &&
+                      formik.values.financialData?.occupation?.['@type'] !== 'FREIBERUFLER' &&
+                      formik.values.financialData?.occupation?.['@type'] !== 'SELBSTSTAENDIGER' && (
+                        <Translations text="HOUSEHOLD.NET_INCOME" />
+                      )}
+                  </>
+                }
+                serverData={formik.values.financialData?.monthlyIncome}
+                thirdPartyData={secondApplicantNewData?.financialData?.monthlyIncome}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="border_0 c_input"
+                  name={`financialData.monthlyIncome`}
+                  value={formik.values.financialData?.monthlyIncome}
+                  onChange={formik.handleChange}
+                  sx={{ maxWidth: '100px' }}
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
+                />
+              </FieldWithTooltip>
+            </Grid>
+            {[
+              'ANGESTELLTER',
+              'ARBEITER',
+              'ARBEITSLOSER',
+              'BEAMTER',
+              'FREIBERUFLER',
+              'HAUSHALTENDE_PERSON',
+              'SELBSTSTAENDIGER'
+            ].includes(formik.values.financialData?.occupation?.['@type']) && (
+              <Grid item xs={12} sm={6}>
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.profession`}
+                  label={<Translations text="HOUSEHOLD.PROFESSION" />}
+                  serverData={formik.values.financialData?.occupation?.profession}
+                  thirdPartyData={secondApplicantNewData?.financialData?.occupation?.profession}>
+                  <CsTextFieldSM
+                    fullWidth
+                    className="border_0 c_input"
+                    name="financialData.occupation.profession"
+                    value={formik.values.financialData?.occupation?.profession}
+                    onChange={formik.handleChange}
+                  />
+                </FieldWithTooltip>
+              </Grid>
+            )}
+            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
+              formik.values.financialData?.occupation?.['@type']
+            ) && (
+              <Grid item xs={12} sm={6}>
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.employmentType.noOfSalriesPerYear`}
+                  label={<Translations text="HOUSEHOLD.NO_SALRIES_PER_YEAR" />}
+                  serverData={
+                    formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
+                  }
+                  thirdPartyData={
+                    secondApplicantNewData?.financialData?.occupation?.employmentType
+                      ?.noOfSalriesPerYear
+                  }>
                   <FormControl fullWidth>
+                    <CsSelectSM
+                      className="border_0 c_input"
+                      name="financialData.occupation.employmentType.noOfSalriesPerYear"
+                      value={
+                        formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
+                      }
+                      onChange={formik.handleChange}>
+                      <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF}>12</MenuItem>
+                      <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF_EINHALB}>12,5</MenuItem>
+                      <MenuItem value={NoOfSalariesPerYearEnum.DREIZEHN}>13</MenuItem>
+                      <MenuItem value={NoOfSalariesPerYearEnum.DREIZEHN_EINHALB}>13,5</MenuItem>
+                      <MenuItem value={NoOfSalariesPerYearEnum.VIERZEHN}>14</MenuItem>
+                      <MenuItem value={NoOfSalariesPerYearEnum.VIERZEHN_EINHALB}>14,5</MenuItem>
+                      <MenuItem value={NoOfSalariesPerYearEnum.FUENFZEHN}>15</MenuItem>
+                    </CsSelectSM>
+                  </FormControl>
+                </FieldWithTooltip>
+              </Grid>
+            )}
+            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
+              formik.values.financialData?.occupation?.['@type']
+            ) && (
+              <Grid item xs={12} sm={6}>
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.employmentType.employer.name`}
+                  label={<Translations text="HOUSEHOLD.EMPLOYER" />}
+                  serverData={
+                    formik.values.financialData?.occupation?.employmentType?.employer?.name
+                  }
+                  thirdPartyData={
+                    secondApplicantNewData?.financialData?.occupation?.employmentType?.employer
+                      ?.name
+                  }>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="text"
+                    className="border_0 c_input"
+                    name="financialData.occupation.employmentType.employer.name"
+                    value={formik.values.financialData?.occupation?.employmentType?.employer?.name}
+                    onChange={formik.handleChange}
+                  />
+                </FieldWithTooltip>
+              </Grid>
+            )}
+            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
+              formik.values.financialData?.occupation?.['@type']
+            ) && (
+              <Grid item xs={12} sm={6}>
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.employmentType.employer.inGermany`}
+                  label={<Translations text="HOUSEHOLD.IS_EMPLOYER_BASED_GERMANY" />}
+                  serverData={
+                    formik.values.financialData?.occupation?.employmentType?.employer?.inGermany
+                  }
+                  thirdPartyData={
+                    secondApplicantNewData?.financialData?.occupation?.employmentType?.employer
+                      ?.inGermany
+                  }>
+                  <FormControl>
                     <RadioGroup
                       row
-                      aria-labelledby="demo-row-radio-buttons-group-label"
-                      name={`personData.maritalStatus.separateGoodAgreed`}
-                      value={formik.values.personData?.maritalStatus?.separateGoodAgreed}
+                      aria-labelledby="emplyoye-row-radio-buttons-group-label"
+                      name="financialData.occupation.employmentType.employer.inGermany"
+                      value={
+                        formik.values.financialData?.occupation?.employmentType?.employer?.inGermany
+                      }
                       onChange={formik.handleChange}>
                       <FormControlLabel
                         sx={{ fontSize: '14px' }}
@@ -632,422 +1125,133 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       />
                     </RadioGroup>
                   </FormControl>
-                </>
-              )}
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="COMMON.ADDRESS.NATIONALITY" />
-              </Typography>
-              <FormControl fullWidth>
-                <CsSelectSM
-                  className="border_0 c_input"
-                  name="personData.nationality"
-                  value={formik.values.personData?.nationality}
-                  onChange={formik.handleChange}>
-                  {countries.map((country) => {
-                    return (
-                      <MenuItem value={country.code} key={country.code}>
-                        {country.label}
-                      </MenuItem>
-                    );
-                  })}
-                </CsSelectSM>
-              </FormControl>
-            </Grid>
-            <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.TAX_ID" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="border_0 c_input"
-                name="financialData.taxId"
-                value={formik.values.financialData?.taxId}
-                onChange={formik.handleChange}
-              />
-            </Grid>
-            {!euCountry.includes(formik.values.personData?.nationality) && (
-              <>
-                <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.IN_GERMANY_SINCE" />
-                  </Typography>
+                </FieldWithTooltip>
+              </Grid>
+            )}
+            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
+              formik.values.financialData?.occupation?.['@type']
+            ) && (
+              <Grid item xs={12} sm={6}>
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.employmentType.employmentSince`}
+                  label={
+                    <>
+                      {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                        <Translations text="HOUSEHOLD.EMPLOYED_SINCE" />
+                      ) : (
+                        <Translations text="HOUSEHOLD.EMPLOYED_SINCE_O" />
+                      )}
+                    </>
+                  }
+                  serverData={
+                    formik.values.financialData?.occupation?.employmentType?.employmentSince
+                  }
+                  thirdPartyData={
+                    secondApplicantNewData?.financialData?.occupation?.employmentType
+                      ?.employmentSince
+                  }>
                   <CsTextFieldSM
                     fullWidth
                     type="date"
                     className="border_0 c_input"
-                    name="personData.notEUCitizen.inGermanySince"
-                    value={serverDateFormat(formik.values.personData?.notEUCitizen?.inGermanySince)}
+                    name="financialData.occupation.employmentType.employmentSince"
+                    value={serverDateFormat(
+                      formik.values.financialData?.occupation?.employmentType?.employmentSince
+                    )}
                     onChange={formik.handleChange}
                   />
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.RESIDENCE_PERMIT" />
-                  </Typography>
+                </FieldWithTooltip>
+              </Grid>
+            )}
+            {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
+              formik.values.financialData?.occupation?.['@type']
+            ) && (
+              <Grid item xs={12} sm={6}>
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.independentActivity.jobTitle`}
+                  label={<Translations text="HOUSEHOLD.JOB_TITLE" />}
+                  serverData={
+                    formik.values.financialData?.occupation?.independentActivity?.jobTitle
+                  }
+                  thirdPartyData={
+                    secondApplicantNewData?.financialData?.occupation?.independentActivity?.jobTitle
+                  }>
                   <FormControl fullWidth>
                     <CsSelectSM
-                      className="border_0 c_input"
-                      name="personData.notEUCitizen.residencePermit['@type']"
-                      value={
-                        formik.values.personData?.notEUCitizen?.residencePermit?.['@type'] || ''
-                      }
+                      name="financialData.occupation.independentActivity.jobTitle"
+                      value={formik.values.financialData?.occupation?.independentActivity?.jobTitle}
                       onChange={formik.handleChange}>
-                      <MenuItem value="">
-                        <Translations text="COMMON.SELECT" />
+                      <MenuItem value="">Wähle bitte ...</MenuItem>
+                      <MenuItem value={JobTitleEnum.ALTENPFLEGER}>Altenpfleger</MenuItem>
+                      <MenuItem value={JobTitleEnum.AMBULANTER_KRANKENPFLEGER}>
+                        Ambulanter Krankenpfleger
                       </MenuItem>
-                      <MenuItem value="VISUM">
-                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.VISA" />
+                      <MenuItem value={JobTitleEnum.ANWALT}>Anwalt</MenuItem>
+                      <MenuItem value={JobTitleEnum.APOTHEKER}>Apotheker</MenuItem>
+                      <MenuItem value={JobTitleEnum.ARCHITEKT}>Architekt</MenuItem>
+                      <MenuItem value={JobTitleEnum.ARZT}>Arzt</MenuItem>
+                      <MenuItem value={JobTitleEnum.BESTATTER}>Bestatter</MenuItem>
+                      <MenuItem value={JobTitleEnum.DATENSCHUTZBEAUFTRAGTER}>
+                        Datenschutzbeauftragter
                       </MenuItem>
-                      <MenuItem value="AUFENTHALTSERLAUBNIS">
-                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.RESIDENCE_PERMIT" />
+                      <MenuItem value={JobTitleEnum.DEKORATEUR}>Dekorateur</MenuItem>
+                      <MenuItem value={JobTitleEnum.DIAETASSISTENT}>Diätassistent</MenuItem>
+                      <MenuItem value={JobTitleEnum.DOLMETSCHER}>Dolmetscher</MenuItem>
+                      <MenuItem value={JobTitleEnum.EDV_BERATER}>EDV-Berater</MenuItem>
+                      <MenuItem value={JobTitleEnum.ERGOTHERAPEUT}>Ergotherapeut</MenuItem>
+                      <MenuItem value={JobTitleEnum.ERNAEHRUNGSBERATER}>Ernährungsberater</MenuItem>
+                      <MenuItem value={JobTitleEnum.FOTOGRAF}>Fotograf</MenuItem>
+                      <MenuItem value={JobTitleEnum.GEOGRAF}>Geograf</MenuItem>
+                      <MenuItem value={JobTitleEnum.GRAFIKDESIGNER}>Grafikdesigner</MenuItem>
+                      <MenuItem value={JobTitleEnum.GRAFIKER}>Grafiker</MenuItem>
+                      <MenuItem value={JobTitleEnum.HEBAMME}>Hebamme</MenuItem>
+                      <MenuItem value={JobTitleEnum.HEILMASSEUR}>Heilmasseur</MenuItem>
+                      <MenuItem value={JobTitleEnum.HEILPRAKTIKER}>Heilpraktiker</MenuItem>
+                      <MenuItem value={JobTitleEnum.HISTORIKER}>Historiker</MenuItem>
+                      <MenuItem value={JobTitleEnum.INFORMATIKER}>Informatiker</MenuItem>
+                      <MenuItem value={JobTitleEnum.INGENIEUR}>Ingenieur</MenuItem>
+                      <MenuItem value={JobTitleEnum.INSOLVENZVERWALTER}>
+                        Insolvenzverwalter
                       </MenuItem>
-                      <MenuItem value="NIEDERLASSUNGSERLAUBNIS">
-                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.SETTELMENT_PERMIT" />
+                      <MenuItem value={JobTitleEnum.JOURNALIST}>Journalist</MenuItem>
+                      <MenuItem value={JobTitleEnum.KLASSISCHER_KONZERTMUSIKER}>
+                        Klassischer Konzertmusiker
                       </MenuItem>
-                      <MenuItem value="DAUERAUFENTHALT_EU">
-                        <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.PERMANENT_PERMIT" />
+                      <MenuItem value={JobTitleEnum.KONSTRUKTEUR}>Konstrukteur</MenuItem>
+                      <MenuItem value={JobTitleEnum.KRANKENGYMNAST}>Krankengymnast</MenuItem>
+                      <MenuItem value={JobTitleEnum.KRANKENPFLEGER}>Krankenpfleger</MenuItem>
+                      <MenuItem value={JobTitleEnum.KRANKENSCHWESTER}>Krankenschwester</MenuItem>
+                      <MenuItem value={JobTitleEnum.LOGOPAEDE}>Logopäde</MenuItem>
+                      <MenuItem value={JobTitleEnum.MEDIZINISCH_TECHN_ASSISTENT}>
+                        Medizinisch-technischer Assistent
                       </MenuItem>
+                      <MenuItem value={JobTitleEnum.NOTAR}>Notar</MenuItem>
+                      <MenuItem value={JobTitleEnum.OPERNSAENGER}>Opernsaenger</MenuItem>
+                      <MenuItem value={JobTitleEnum.PERSONALBERATER}>Personalberater</MenuItem>
+                      <MenuItem value={JobTitleEnum.PHYSIOTHERAPEUT}>Physiotherapeut</MenuItem>
+                      <MenuItem value={JobTitleEnum.PSYCHOLOGE}>Psychologe</MenuItem>
+                      <MenuItem value={JobTitleEnum.RAUMAUSSTATTER}>Raumausstatter</MenuItem>
+                      <MenuItem value={JobTitleEnum.RUNDFUNKSPRECHER}>Rundfunksprecher</MenuItem>
+                      <MenuItem value={JobTitleEnum.SACHVERSTAENDIGER}>Sachverständiger</MenuItem>
+                      <MenuItem value={JobTitleEnum.STADTPLANER}>Stadtplaner</MenuItem>
+                      <MenuItem value={JobTitleEnum.STATIKER}>Statiker</MenuItem>
+                      <MenuItem value={JobTitleEnum.STEUERBERATER}>Steuerberater</MenuItem>
+                      <MenuItem value={JobTitleEnum.TIERARZT}>Tierarzt</MenuItem>
+                      <MenuItem value={JobTitleEnum.UNTERNEHMENSBERATER}>
+                        Unternehmensberater
+                      </MenuItem>
+                      <MenuItem value={JobTitleEnum.VERMITTLER}>Vermittler</MenuItem>
+                      <MenuItem value={JobTitleEnum.WIRTSCH_BUCHPRUEFER_REVISOR}>
+                        Wirtschafts-/ Buchprüfer/ Revisor
+                      </MenuItem>
+                      <MenuItem value={JobTitleEnum.ZAHNARZT}>Zahnarzt</MenuItem>
+                      <MenuItem value={JobTitleEnum.ZAHNTECHNIKER}>Zahntechniker</MenuItem>
+                      <MenuItem value={JobTitleEnum.SONSTIGES}>Sonstiges</MenuItem>
                     </CsSelectSM>
                   </FormControl>
-                </Grid>
-                {['VISUM', 'AUFENTHALTSERLAUBNIS'].includes(
-                  formik.values.personData?.notEUCitizen?.residencePermit?.['@type']
-                ) && (
-                  <>
-                    <Grid item xs={12} sm={6}>
-                      <Typography as="label" variant="label4" mb={1}>
-                        <Translations text="HOUSEHOLD.LIMITED_UNTILL" />
-                      </Typography>
-                      <CsTextFieldSM
-                        fullWidth
-                        type="date"
-                        className="border_0 c_input"
-                        name="personData.notEUCitizen.residencePermit.limitedTo"
-                        value={serverDateFormat(
-                          formik.values.personData?.notEUCitizen?.residencePermit?.limitedTo
-                        )}
-                        onChange={formik.handleChange}
-                      />
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <Typography as="label" variant="label4" mb={1}>
-                        <Translations text="HOUSEHOLD.WORK_PERMIT" />
-                      </Typography>
-                      <FormControl fullWidth>
-                        <CsSelectSM
-                          className="border_0 c_input"
-                          name="personData.notEUCitizen.residencePermit.workPermit['@type']"
-                          value={
-                            formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
-                              '@type'
-                            ]
-                          }
-                          onChange={formik.handleChange}>
-                          <MenuItem value="ARBEITSERLAUBNIS_VORHANDEN">
-                            Work permit available
-                          </MenuItem>
-                          <MenuItem value="KEINE_ARBEITSERLAUBNIS">No work permit</MenuItem>
-                        </CsSelectSM>
-                      </FormControl>
-                    </Grid>
-                    {formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
-                      '@type'
-                    ] === 'ARBEITSERLAUBNIS_VORHANDEN' && (
-                      <Grid item xs={12} sm={6}>
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="HOUSEHOLD.WORK_PERMIT_LIMITED_UNTILL" />
-                        </Typography>
-                        <CsTextFieldSM
-                          fullWidth
-                          type="date"
-                          className="border_0 c_input"
-                          name="personData.notEUCitizen.residencePermit.workPermit.limitedTo"
-                          value={serverDateFormat(
-                            formik.values.personData?.notEUCitizen?.residencePermit?.workPermit
-                              ?.limitedTo
-                          )}
-                          onChange={formik.handleChange}
-                        />
-                      </Grid>
-                    )}
-                  </>
-                )}
-              </>
-            )}
-            <Grid item xs={12}>
-              <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT" />
-              </Typography>
-              <FormControl fullWidth>
-                <CsSelectSM
-                  className="border_0 c_input"
-                  name="financialData.occupation['@type']"
-                  value={formik.values.financialData?.occupation?.['@type'] || ''}
-                  onChange={formik.handleChange}>
-                  <MenuItem value="">
-                    --
-                    <Translations text="COMMON.SELECT" />
-                    --
-                  </MenuItem>
-                  <MenuItem value="ANGESTELLTER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_1" />
-                  </MenuItem>
-                  <MenuItem value="ARBEITER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_2" />
-                  </MenuItem>
-                  <MenuItem value="ARBEITSLOSER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_3" />
-                  </MenuItem>
-                  <MenuItem value="BEAMTER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_4" />
-                  </MenuItem>
-                  <MenuItem value="FREIBERUFLER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_5" />
-                  </MenuItem>
-                  <MenuItem value="HAUSHALTENDE_PERSON">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_6" />
-                  </MenuItem>
-                  <MenuItem value="RENTNER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_7" />
-                  </MenuItem>
-                  <MenuItem value="SELBSTSTAENDIGER">
-                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT_OPTION.OPTION_8" />
-                  </MenuItem>
-                </CsSelectSM>
-              </FormControl>
-            </Grid>
-            <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                {formik.values.financialData?.occupation?.['@type'] === 'RENTNER' && (
-                  <Translations text="HOUSEHOLD.STATE_PENSION" />
-                )}
-                {(formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER' ||
-                  formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER') && (
-                  <Translations text="HOUSEHOLD.OTHER_REGULAR_INCOME" />
-                )}
-
-                {(formik.values.financialData?.occupation?.['@type'] === 'FREIBERUFLER' ||
-                  formik.values.financialData?.occupation?.['@type'] === 'SELBSTSTAENDIGER') && (
-                  <Translations text="HOUSEHOLD.NET_INCOME_PA" />
-                )}
-                {formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
-                  formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
-                  formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' &&
-                  formik.values.financialData?.occupation?.['@type'] !== 'FREIBERUFLER' &&
-                  formik.values.financialData?.occupation?.['@type'] !== 'SELBSTSTAENDIGER' && (
-                    <Translations text="HOUSEHOLD.NET_INCOME" />
-                  )}
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="border_0 c_input"
-                name={`financialData.monthlyIncome`}
-                value={formik.values.financialData?.monthlyIncome}
-                onChange={formik.handleChange}
-                sx={{ maxWidth: '100px' }}
-              />
-            </Grid>
-            {[
-              'ANGESTELLTER',
-              'ARBEITER',
-              'ARBEITSLOSER',
-              'BEAMTER',
-              'FREIBERUFLER',
-              'HAUSHALTENDE_PERSON',
-              'SELBSTSTAENDIGER'
-            ].includes(formik.values.financialData?.occupation?.['@type']) && (
-              <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.PROFESSION" />
-                </Typography>
-                <CsTextFieldSM
-                  fullWidth
-                  className="border_0 c_input"
-                  name="financialData.occupation.profession"
-                  value={formik.values.financialData?.occupation?.profession}
-                  onChange={formik.handleChange}
-                />
-              </Grid>
-            )}
-            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
-            ) && (
-              <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.NO_SALRIES_PER_YEAR" />
-                </Typography>
-                <FormControl fullWidth>
-                  <CsSelectSM
-                    className="border_0 c_input"
-                    name="financialData.occupation.employmentType.noOfSalriesPerYear"
-                    value={
-                      formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
-                    }
-                    onChange={formik.handleChange}>
-                    <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF}>12</MenuItem>
-                    <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF_EINHALB}>12,5</MenuItem>
-                    <MenuItem value={NoOfSalariesPerYearEnum.DREIZEHN}>13</MenuItem>
-                    <MenuItem value={NoOfSalariesPerYearEnum.DREIZEHN_EINHALB}>13,5</MenuItem>
-                    <MenuItem value={NoOfSalariesPerYearEnum.VIERZEHN}>14</MenuItem>
-                    <MenuItem value={NoOfSalariesPerYearEnum.VIERZEHN_EINHALB}>14,5</MenuItem>
-                    <MenuItem value={NoOfSalariesPerYearEnum.FUENFZEHN}>15</MenuItem>
-                  </CsSelectSM>
-                </FormControl>
-              </Grid>
-            )}
-            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
-            ) && (
-              <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.EMPLOYER" />
-                </Typography>
-                <CsTextFieldSM
-                  fullWidth
-                  type="text"
-                  className="border_0 c_input"
-                  name="financialData.occupation.employmentType.employer.name"
-                  value={formik.values.financialData?.occupation?.employmentType?.employer?.name}
-                  onChange={formik.handleChange}
-                />
-              </Grid>
-            )}
-            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
-            ) && (
-              <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.IS_EMPLOYER_BASED_GERMANY" />
-                </Typography>
-                <FormControl>
-                  <RadioGroup
-                    row
-                    aria-labelledby="emplyoye-row-radio-buttons-group-label"
-                    name="financialData.occupation.employmentType.employer.inGermany"
-                    value={
-                      formik.values.financialData?.occupation?.employmentType?.employer?.inGermany
-                    }
-                    onChange={formik.handleChange}>
-                    <FormControlLabel
-                      sx={{ fontSize: '14px' }}
-                      value={true}
-                      control={<Radio />}
-                      label={<Translations text="COMMON.YES" />}
-                    />
-                    <FormControlLabel
-                      sx={{ fontSize: '14px' }}
-                      value={false}
-                      control={<Radio />}
-                      label={<Translations text="COMMON.NO" />}
-                    />
-                  </RadioGroup>
-                </FormControl>
-              </Grid>
-            )}
-            {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
-            ) && (
-              <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.EMPLOYED_SINCE" />
-                </Typography>
-                <CsTextFieldSM
-                  fullWidth
-                  type="date"
-                  className="border_0 c_input"
-                  name="financialData.occupation.employmentType.employmentSince"
-                  value={serverDateFormat(
-                    formik.values.financialData?.occupation?.employmentType?.employmentSince
-                  )}
-                  onChange={formik.handleChange}
-                />
-              </Grid>
-            )}
-            {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
-              formik.values.financialData?.occupation?.['@type']
-            ) && (
-              <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.JOB_TITLE" />
-                </Typography>
-                <FormControl fullWidth>
-                  <CsSelectSM
-                    name="financialData.occupation.independentActivity.jobTitle"
-                    value={formik.values.financialData?.occupation?.independentActivity?.jobTitle}
-                    onChange={formik.handleChange}>
-                    <MenuItem value="">Wähle bitte ...</MenuItem>
-                    <MenuItem value={JobTitleEnum.ALTENPFLEGER}>Altenpfleger</MenuItem>
-                    <MenuItem value={JobTitleEnum.AMBULANTER_KRANKENPFLEGER}>
-                      Ambulanter Krankenpfleger
-                    </MenuItem>
-                    <MenuItem value={JobTitleEnum.ANWALT}>Anwalt</MenuItem>
-                    <MenuItem value={JobTitleEnum.APOTHEKER}>Apotheker</MenuItem>
-                    <MenuItem value={JobTitleEnum.ARCHITEKT}>Architekt</MenuItem>
-                    <MenuItem value={JobTitleEnum.ARZT}>Arzt</MenuItem>
-                    <MenuItem value={JobTitleEnum.BESTATTER}>Bestatter</MenuItem>
-                    <MenuItem value={JobTitleEnum.DATENSCHUTZBEAUFTRAGTER}>
-                      Datenschutzbeauftragter
-                    </MenuItem>
-                    <MenuItem value={JobTitleEnum.DEKORATEUR}>Dekorateur</MenuItem>
-                    <MenuItem value={JobTitleEnum.DIAETASSISTENT}>Diätassistent</MenuItem>
-                    <MenuItem value={JobTitleEnum.DOLMETSCHER}>Dolmetscher</MenuItem>
-                    <MenuItem value={JobTitleEnum.EDV_BERATER}>EDV-Berater</MenuItem>
-                    <MenuItem value={JobTitleEnum.ERGOTHERAPEUT}>Ergotherapeut</MenuItem>
-                    <MenuItem value={JobTitleEnum.ERNAEHRUNGSBERATER}>Ernährungsberater</MenuItem>
-                    <MenuItem value={JobTitleEnum.FOTOGRAF}>Fotograf</MenuItem>
-                    <MenuItem value={JobTitleEnum.GEOGRAF}>Geograf</MenuItem>
-                    <MenuItem value={JobTitleEnum.GRAFIKDESIGNER}>Grafikdesigner</MenuItem>
-                    <MenuItem value={JobTitleEnum.GRAFIKER}>Grafiker</MenuItem>
-                    <MenuItem value={JobTitleEnum.HEBAMME}>Hebamme</MenuItem>
-                    <MenuItem value={JobTitleEnum.HEILMASSEUR}>Heilmasseur</MenuItem>
-                    <MenuItem value={JobTitleEnum.HEILPRAKTIKER}>Heilpraktiker</MenuItem>
-                    <MenuItem value={JobTitleEnum.HISTORIKER}>Historiker</MenuItem>
-                    <MenuItem value={JobTitleEnum.INFORMATIKER}>Informatiker</MenuItem>
-                    <MenuItem value={JobTitleEnum.INGENIEUR}>Ingenieur</MenuItem>
-                    <MenuItem value={JobTitleEnum.INSOLVENZVERWALTER}>Insolvenzverwalter</MenuItem>
-                    <MenuItem value={JobTitleEnum.JOURNALIST}>Journalist</MenuItem>
-                    <MenuItem value={JobTitleEnum.KLASSISCHER_KONZERTMUSIKER}>
-                      Klassischer Konzertmusiker
-                    </MenuItem>
-                    <MenuItem value={JobTitleEnum.KONSTRUKTEUR}>Konstrukteur</MenuItem>
-                    <MenuItem value={JobTitleEnum.KRANKENGYMNAST}>Krankengymnast</MenuItem>
-                    <MenuItem value={JobTitleEnum.KRANKENPFLEGER}>Krankenpfleger</MenuItem>
-                    <MenuItem value={JobTitleEnum.KRANKENSCHWESTER}>Krankenschwester</MenuItem>
-                    <MenuItem value={JobTitleEnum.LOGOPAEDE}>Logopäde</MenuItem>
-                    <MenuItem value={JobTitleEnum.MEDIZINISCH_TECHN_ASSISTENT}>
-                      Medizinisch-technischer Assistent
-                    </MenuItem>
-                    <MenuItem value={JobTitleEnum.NOTAR}>Notar</MenuItem>
-                    <MenuItem value={JobTitleEnum.OPERNSAENGER}>Opernsaenger</MenuItem>
-                    <MenuItem value={JobTitleEnum.PERSONALBERATER}>Personalberater</MenuItem>
-                    <MenuItem value={JobTitleEnum.PHYSIOTHERAPEUT}>Physiotherapeut</MenuItem>
-                    <MenuItem value={JobTitleEnum.PSYCHOLOGE}>Psychologe</MenuItem>
-                    <MenuItem value={JobTitleEnum.RAUMAUSSTATTER}>Raumausstatter</MenuItem>
-                    <MenuItem value={JobTitleEnum.RUNDFUNKSPRECHER}>Rundfunksprecher</MenuItem>
-                    <MenuItem value={JobTitleEnum.SACHVERSTAENDIGER}>Sachverständiger</MenuItem>
-                    <MenuItem value={JobTitleEnum.STADTPLANER}>Stadtplaner</MenuItem>
-                    <MenuItem value={JobTitleEnum.STATIKER}>Statiker</MenuItem>
-                    <MenuItem value={JobTitleEnum.STEUERBERATER}>Steuerberater</MenuItem>
-                    <MenuItem value={JobTitleEnum.TIERARZT}>Tierarzt</MenuItem>
-                    <MenuItem value={JobTitleEnum.UNTERNEHMENSBERATER}>
-                      Unternehmensberater
-                    </MenuItem>
-                    <MenuItem value={JobTitleEnum.VERMITTLER}>Vermittler</MenuItem>
-                    <MenuItem value={JobTitleEnum.WIRTSCH_BUCHPRUEFER_REVISOR}>
-                      Wirtschafts-/ Buchprüfer/ Revisor
-                    </MenuItem>
-                    <MenuItem value={JobTitleEnum.ZAHNARZT}>Zahnarzt</MenuItem>
-                    <MenuItem value={JobTitleEnum.ZAHNTECHNIKER}>Zahntechniker</MenuItem>
-                    <MenuItem value={JobTitleEnum.SONSTIGES}>Sonstiges</MenuItem>
-                  </CsSelectSM>
-                </FormControl>
+                </FieldWithTooltip>
               </Grid>
             )}
             {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
@@ -1055,38 +1259,59 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             ) && (
               <>
                 <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    {formik.values.financialData?.occupation?.['@type'] === 'FREIBERUFLER' && (
-                      <Translations text="HOUSEHOLD.ACTIVE_SINCE" />
-                    )}
-                    {formik.values.financialData?.occupation?.['@type'] === 'SELBSTSTAENDIGER' && (
-                      <Translations text="HOUSEHOLD.FRELANCER_SINCE" />
-                    )}
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="date"
-                    className="border_0 c_input"
-                    name="financialData.occupation.independentActivity.workingSince"
-                    value={serverDateFormat(
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`financialData.occupation.independentActivity.workingSince`}
+                    label={
+                      <>
+                        {formik.values.financialData?.occupation?.['@type'] === 'FREIBERUFLER' && (
+                          <Translations text="HOUSEHOLD.ACTIVE_SINCE" />
+                        )}
+                        {formik.values.financialData?.occupation?.['@type'] ===
+                          'SELBSTSTAENDIGER' && <Translations text="HOUSEHOLD.FRELANCER_SINCE" />}
+                      </>
+                    }
+                    serverData={
                       formik.values.financialData?.occupation?.independentActivity?.workingSince
-                    )}
-                    onChange={formik.handleChange}
-                  />
+                    }
+                    thirdPartyData={
+                      secondApplicantNewData?.financialData?.occupation?.independentActivity
+                        ?.workingSince
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="date"
+                      className="border_0 c_input"
+                      name="financialData.occupation.independentActivity.workingSince"
+                      value={serverDateFormat(
+                        formik.values.financialData?.occupation?.independentActivity?.workingSince
+                      )}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
 
                 <Grid item xs={12} sm={6}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.COMPANY" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="border_0 c_input"
-                    name="financialData.occupation.independentActivity.company"
-                    value={formik.values.financialData?.occupation?.independentActivity?.company}
-                    onChange={formik.handleChange}
-                  />
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`financialData.occupation.independentActivity.company`}
+                    label={<Translations text="HOUSEHOLD.COMPANY" />}
+                    serverData={
+                      formik.values.financialData?.occupation?.independentActivity?.company
+                    }
+                    thirdPartyData={
+                      secondApplicantNewData?.financialData?.occupation?.independentActivity
+                        ?.company
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="text"
+                      className="border_0 c_input"
+                      name="financialData.occupation.independentActivity.company"
+                      value={formik.values.financialData?.occupation?.independentActivity?.company}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
               </>
             )}
@@ -1094,59 +1319,76 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  &nbsp;
-                </Typography>
-                <Checkbox
-                  sx={{ marginTop: '-10px' }}
-                  checked={
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.employmentType.probationaryPeriod`}
+                  label={''}
+                  serverData={
                     formik.values.financialData?.occupation?.employmentType?.probationaryPeriod
                   }
-                  name="financialData.occupation.employmentType.probationaryPeriod"
-                  id="probationaryPeriod"
-                  onChange={(e) =>
-                    formik.setFieldValue(
-                      'financialData.occupation.employmentType.probationaryPeriod',
-                      e.target.checked
-                    )
-                  }
-                />
-                <label
-                  className="f15w400"
-                  style={{ marginLeft: '5px' }}
-                  htmlFor="probationaryPeriod">
-                  <Translations text="HOUSEHOLD.PROBATION_PERIOD" />
-                </label>
+                  thirdPartyData={
+                    secondApplicantNewData?.financialData?.occupation?.employmentType
+                      ?.probationaryPeriod
+                  }>
+                  <>
+                    <Checkbox
+                      sx={{ marginTop: '-10px' }}
+                      checked={
+                        formik.values.financialData?.occupation?.employmentType?.probationaryPeriod
+                      }
+                      name="financialData.occupation.employmentType.probationaryPeriod"
+                      id="probationaryPeriod"
+                      onChange={(e) =>
+                        formik.setFieldValue(
+                          'financialData.occupation.employmentType.probationaryPeriod',
+                          e.target.checked
+                        )
+                      }
+                    />
+                    <label
+                      className="f15w400"
+                      style={{ marginLeft: '5px' }}
+                      htmlFor="probationaryPeriod">
+                      <Translations text="HOUSEHOLD.PROBATION_PERIOD" />
+                    </label>
+                  </>
+                </FieldWithTooltip>
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER'].includes(
               formik.values.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="HOUSEHOLD.EMPLOYMENT_STATUS" />
-                </Typography>
-                <FormControl>
-                  <RadioGroup
-                    row
-                    aria-labelledby="emplyoye-row-radio-buttons-group-label"
-                    name="financialData.occupation.employmentStatus"
-                    value={formik.values.financialData?.occupation?.employmentStatus}
-                    onChange={formik.handleChange}>
-                    <FormControlLabel
-                      sx={{ fontSize: '14px' }}
-                      value={'UNBEFRISTET'}
-                      control={<Radio />}
-                      label={<Translations text="HOUSEHOLD.PERMANENT" />}
-                    />
-                    <FormControlLabel
-                      sx={{ fontSize: '14px' }}
-                      value={'BEFRISTET'}
-                      control={<Radio />}
-                      label={<Translations text="HOUSEHOLD.LIMITED" />}
-                    />
-                  </RadioGroup>
-                </FormControl>
+                <FieldWithTooltip
+                  action={switchValueAction}
+                  name={`financialData.occupation.employmentStatus`}
+                  label={<Translations text="HOUSEHOLD.EMPLOYMENT_STATUS" />}
+                  serverData={formik.values.financialData?.occupation?.employmentStatus}
+                  thirdPartyData={
+                    secondApplicantNewData?.financialData?.occupation?.employmentStatus
+                  }>
+                  <FormControl>
+                    <RadioGroup
+                      row
+                      aria-labelledby="emplyoye-row-radio-buttons-group-label"
+                      name="financialData.occupation.employmentStatus"
+                      value={formik.values.financialData?.occupation?.employmentStatus}
+                      onChange={formik.handleChange}>
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value={'UNBEFRISTET'}
+                        control={<Radio />}
+                        label={<Translations text="HOUSEHOLD.PERMANENT" />}
+                      />
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value={'BEFRISTET'}
+                        control={<Radio />}
+                        label={<Translations text="HOUSEHOLD.LIMITED" />}
+                      />
+                    </RadioGroup>
+                  </FormControl>
+                </FieldWithTooltip>
               </Grid>
             )}
             {formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' && (
@@ -1158,73 +1400,116 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   </Typography>
                 </Grid>
                 <Grid item xs={12} sm={3}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.START_OF_RETIREMENT" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="date"
-                    className="border_0 c_input"
-                    name="financialData.occupation.situationAfterRetirement.retirementDate"
-                    value={serverDateFormat(
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`financialData.occupation.situationAfterRetirement.retirementDate`}
+                    label={<Translations text="HOUSEHOLD.START_OF_RETIREMENT" />}
+                    serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
                         ?.retirementDate
-                    )}
-                    onChange={formik.handleChange}
-                  />
+                    }
+                    thirdPartyData={
+                      secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                        ?.retirementDate
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="date"
+                      className="border_0 c_input"
+                      name="financialData.occupation.situationAfterRetirement.retirementDate"
+                      value={serverDateFormat(
+                        formik.values.financialData?.occupation?.situationAfterRetirement
+                          ?.retirementDate
+                      )}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={3}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
-                      <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
-                    ) : (
-                      <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
-                    )}
-                    {/* <Translations text="HOUSEHOLD.STATTUTORY_PENSION" /> */}
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="border_0 c_input"
-                    name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
-                    value={
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`financialData.occupation.situationAfterRetirement.statutoryPensionMonthly`}
+                    label={
+                      <>
+                        {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                          <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                        ) : (
+                          <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                        )}
+                      </>
+                    }
+                    serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
                         ?.statutoryPensionMonthly
                     }
-                    onChange={formik.handleChange}
-                  />
+                    thirdPartyData={
+                      secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                        ?.statutoryPensionMonthly
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="number"
+                      className="border_0 c_input"
+                      name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
+                      value={
+                        formik.values.financialData?.occupation?.situationAfterRetirement
+                          ?.statutoryPensionMonthly
+                      }
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={3}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.PRIVATE_RENT" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="border_0 c_input"
-                    name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
-                    value={
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`financialData.occupation.situationAfterRetirement.privatePensionMonthly`}
+                    label={<Translations text="HOUSEHOLD.PRIVATE_RENT" />}
+                    serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
                         ?.privatePensionMonthly
                     }
-                    onChange={formik.handleChange}
-                  />
+                    thirdPartyData={
+                      secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                        ?.privatePensionMonthly
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="number"
+                      className="border_0 c_input"
+                      name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
+                      value={
+                        formik.values.financialData?.occupation?.situationAfterRetirement
+                          ?.privatePensionMonthly
+                      }
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={3}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="HOUSEHOLD.OTHER_INCOME" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="number"
-                    className="border_0 c_input"
-                    name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
-                    value={
+                  <FieldWithTooltip
+                    action={switchValueAction}
+                    name={`financialData.occupation.situationAfterRetirement.otherIncomeMonthly`}
+                    label={<Translations text="HOUSEHOLD.OTHER_INCOME" />}
+                    serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
                         ?.otherIncomeMonthly
                     }
-                    onChange={formik.handleChange}
-                  />
+                    thirdPartyData={
+                      secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                        ?.otherIncomeMonthly
+                    }>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="number"
+                      className="border_0 c_input"
+                      name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
+                      value={
+                        formik.values.financialData?.occupation?.situationAfterRetirement
+                          ?.otherIncomeMonthly
+                      }
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Grid>
               </>
             )}
@@ -1235,43 +1520,61 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               </Typography>
             </Grid>
             <Grid item xs={12} sm={5}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="text"
-                className="border_0 c_input"
+              <FieldWithTooltip
+                action={switchValueAction}
                 name={`financialData.otherInfo.socialSecurityNumber`}
-                value={formik.values.financialData?.otherInfo?.socialSecurityNumber}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />}
+                serverData={formik.values.financialData?.otherInfo?.socialSecurityNumber}
+                thirdPartyData={
+                  secondApplicantNewData?.financialData?.otherInfo?.socialSecurityNumber
+                }>
+                <CsTextFieldSM
+                  fullWidth
+                  type="text"
+                  className="border_0 c_input"
+                  name={`financialData.otherInfo.socialSecurityNumber`}
+                  value={formik.values.financialData?.otherInfo?.socialSecurityNumber}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="border_0 c_input"
+              <FieldWithTooltip
+                action={switchValueAction}
                 name={`financialData.otherInfo.prevGrossAnnualIncome`}
-                value={formik.values.financialData?.otherInfo?.prevGrossAnnualIncome}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />}
+                serverData={formik.values.financialData?.otherInfo?.prevGrossAnnualIncome}
+                thirdPartyData={
+                  secondApplicantNewData?.financialData?.otherInfo?.prevGrossAnnualIncome
+                }>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="border_0 c_input"
+                  name={`financialData.otherInfo.prevGrossAnnualIncome`}
+                  value={formik.values.financialData?.otherInfo?.prevGrossAnnualIncome}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />
-              </Typography>
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="border_0 c_input"
+              <FieldWithTooltip
+                action={switchValueAction}
                 name={`financialData.otherInfo.grossAnnualIncomeExpected`}
-                value={formik.values.financialData?.otherInfo?.grossAnnualIncomeExpected}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />}
+                serverData={formik.values.financialData?.otherInfo?.grossAnnualIncomeExpected}
+                thirdPartyData={
+                  secondApplicantNewData?.financialData?.otherInfo?.grossAnnualIncomeExpected
+                }>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="border_0 c_input"
+                  name={`financialData.otherInfo.grossAnnualIncomeExpected`}
+                  value={formik.values.financialData?.otherInfo?.grossAnnualIncomeExpected}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
           </Grid>
         </Box>

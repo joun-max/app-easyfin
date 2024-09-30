@@ -100,3 +100,11 @@ label.required::after {
     color: #FFF!important;
     background-color: #1A83CB!important; 
 } */
+
+/* diffrence box class */
+.diffrence {
+  border: 1px solid rgb(255 171 171);
+  border-radius: 3px;
+  padding: 2px;
+  box-shadow: rgb(255 171 171) 2px 2px 8px 0px;
+}

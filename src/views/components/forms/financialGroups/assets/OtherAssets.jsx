@@ -4,9 +4,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import WithToolTip from '../WithToolTip';
 
 function OtherAssets({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     currentValue: ''
@@ -39,25 +40,36 @@ function OtherAssets({ closeSideBar }) {
     }
   });
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="number"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="currentValue"
-            value={formik.values.currentValue}
-            onChange={formik.handleChange}
-            error={formik.touched.currentValue && Boolean(formik.errors.currentValue)}
-            helperText={formik.touched.currentValue && formik.errors.currentValue}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />}
+            serverData={formik.values.currentValue}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.assets?.totalOtherAssets
+                ?.currentValue
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="number"
+              className="w-100 c_input"
+              name="currentValue"
+              value={formik.values.currentValue}
+              onChange={formik.handleChange}
+              error={formik.touched.currentValue && Boolean(formik.errors.currentValue)}
+              helperText={formik.touched.currentValue && formik.errors.currentValue}
+            />
+          </WithToolTip>
         </Grid>
 
         <Grid item xs={12}>

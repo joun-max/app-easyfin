@@ -4,9 +4,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import WithToolTip from '../WithToolTip';
 
 function StocksForm({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     depositValue: ''
@@ -39,25 +40,37 @@ function StocksForm({ closeSideBar }) {
     }
   });
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="number"
-            className="w-100 c_input"
+
+          <WithToolTip
+            action={switchValueAction}
             name="depositValue"
-            value={formik.values.depositValue}
-            onChange={formik.handleChange}
-            error={formik.touched.depositValue && Boolean(formik.errors.depositValue)}
-            helperText={formik.touched.depositValue && formik.errors.depositValue}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />}
+            serverData={formik.values.depositValue}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets
+                ?.depositValue
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="number"
+              className="w-100 c_input"
+              name="depositValue"
+              value={formik.values.depositValue}
+              onChange={formik.handleChange}
+              error={formik.touched.depositValue && Boolean(formik.errors.depositValue)}
+              helperText={formik.touched.depositValue && formik.errors.depositValue}
+            />
+          </WithToolTip>
         </Grid>
         {/* <Grid item xs={12}>
           <Typography as="label" variant="label1" mb={1}>

@@ -1,0 +1,78 @@
+import React from 'react';
+import { Box, Typography, Tooltip, Stack, IconButton } from '@mui/material';
+import { useRouter } from 'next/router';
+import { Icon } from '@iconify/react';
+
+const WithToolTip = ({ name, label, serverData, thirdPartyData, children, action }) => {
+  const isDifferent = serverData !== thirdPartyData;
+  const router = useRouter();
+  const { caseid, integrationid } = router.query;
+
+  // Check if both caseid and integrationid exist
+  const shouldShowTooltip = caseid && integrationid;
+  return (
+    <>
+      {shouldShowTooltip && isDifferent ? (
+        <Box
+          style={{
+            position: 'relative',
+            border: '1px solid rgb(255 171 171)',
+            borderRadius: '3px',
+            padding: '2px',
+            boxShadow: 'rgb(255 171 171) 2px 2px 8px 0px'
+          }}>
+          <Tooltip
+            title={
+              isDifferent ? (
+                <TitleComponent data={thirdPartyData} action={action} name={name} />
+              ) : (
+                ''
+              )
+            }
+            arrow
+            placement="top-start"
+            disableHoverListener={!isDifferent}>
+            <Stack direction="row" alignItems={'center'} gap={2}>
+              <Typography
+                as="label"
+                variant="label1"
+                mb={1}
+                style={{
+                  fontWeight: isDifferent ? 'bold' : 'normal',
+                  color: isDifferent ? '#f00' : 'inherit'
+                }}>
+                {label ? label : ' '}
+              </Typography>
+              <Icon icon="ic:sharp-info" color="#f00" />
+            </Stack>
+          </Tooltip>
+          {children}
+        </Box>
+      ) : (
+        <>
+          <Typography as="label" variant="label1" mb={1}>
+            {label}
+          </Typography>
+          {children}
+        </>
+      )}
+    </>
+  );
+};
+
+export default WithToolTip;
+
+const TitleComponent = ({ data, action, name }) => {
+  return (
+    <>
+      <Stack direction="row" gap={2} alignItems="center">
+        <Typography as="p" color="common.white" variant="label4">
+          Unterschied: {data}
+        </Typography>
+        <IconButton size="small" onClick={() => action(name, data)}>
+          <Icon icon="icon-park-outline:switch" color="#fff" />
+        </IconButton>
+      </Stack>
+    </>
+  );
+};

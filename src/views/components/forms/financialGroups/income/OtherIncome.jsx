@@ -4,9 +4,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import WithToolTip from '../WithToolTip';
 
 function OtherIncome({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty,importData } = useAuth();
 
   const initialState = {
     amount: ''
@@ -39,25 +40,38 @@ function OtherIncome({ closeSideBar }) {
       closeSideBar();
     }
   });
+
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="number"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="amount"
-            value={formik.values.amount}
-            onChange={formik.handleChange}
-            error={formik.touched.amount && Boolean(formik.errors.amount)}
-            helperText={formik.touched.amount && formik.errors.amount}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
+            serverData={formik.values.amount}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly
+                ?.amount
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="number"
+              className="w-100 c_input"
+              name="amount"
+              value={formik.values.amount}
+              onChange={formik.handleChange}
+              error={formik.touched.amount && Boolean(formik.errors.amount)}
+              helperText={formik.touched.amount && formik.errors.amount}
+            />
+          </WithToolTip>
         </Grid>
 
         <Grid item xs={12}>

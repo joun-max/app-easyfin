@@ -356,6 +356,233 @@ export const removeUndefinedValues = (obj) => {
   return newObj;
 };
 
+export const mergeAndShowDifferences = (arr1 = [], arr2 = [], a) => {
+  if (a) console.log('server', arr1, arr2);
+  const merged = [];
+
+  // Step 1: Create a Map for fast lookup by 'id' from arr1
+  const arr1Map = new Map(arr1.map((item) => [item._id, { ...item, source: 'server' }]));
+
+  // Step 2: Iterate over arr2 and compare with arr1 data
+  arr2.forEach((itemFromArr2) => {
+    const itemFromArr1 = arr1Map.get(itemFromArr2._id);
+
+    if (itemFromArr1) {
+      // Both server and third-party data exist for the same item, show differences
+      merged.push({
+        _id: itemFromArr2._id,
+        serverData: itemFromArr1,
+        thirdPartyData: { ...itemFromArr2, source: 'third-party' },
+        isDifferent: JSON.stringify(itemFromArr1) !== JSON.stringify(itemFromArr2)
+      });
+    } else {
+      // Item only exists in third-party data
+      merged.push({
+        _id: itemFromArr2._id,
+        thirdPartyData: { ...itemFromArr2, source: 'third-party' },
+        isNew: true
+      });
+    }
+  });
+
+  return merged;
+};
+
+export const mergeArrayObjects = (arr1 = [], arr2 = []) => {
+  const merged = [];
+  const maxLength = Math.max(arr1.length, arr2.length);
+
+  // Step 1: Iterate over the larger of the two arrays
+  for (let i = 0; i < maxLength; i++) {
+    const itemFromArr1 = arr1[i] || {}; // Get item from arr1 or empty object
+    const itemFromArr2 = arr2[i] || {}; // Get item from arr2 or empty object
+
+    if (Object.keys(itemFromArr1).length > 0 && Object.keys(itemFromArr2).length > 0) {
+      // Both server and third-party data exist for the same index, compare them
+      merged.push({
+        serverData: { ...itemFromArr1, source: 'server' },
+        thirdPartyData: { ...itemFromArr2, source: 'third-party' },
+        isDifferent: JSON.stringify(itemFromArr1) !== JSON.stringify(itemFromArr2)
+      });
+    } else if (Object.keys(itemFromArr1).length > 0 && Object.keys(itemFromArr2).length === 0) {
+      // Only server data exists, add it and mark it as new
+      merged.push({
+        serverData: { ...itemFromArr1, source: 'server' },
+        isNewInServer: true
+      });
+    } else if (Object.keys(itemFromArr1).length === 0 && Object.keys(itemFromArr2).length > 0) {
+      // Only third-party data exists
+      merged.push({
+        thirdPartyData: { ...itemFromArr2, source: 'third-party' },
+        isNew: true
+      });
+    }
+  }
+
+  return merged;
+};
+
+export const compareObjects = (obj1 = {}, obj2 = {}) => {
+  // Step 1: Combine keys from both objects
+  const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
+
+  // Step 2: Iterate over all keys to find differences
+  for (let key of allKeys) {
+    const val1 = obj1[key];
+    const val2 = obj2[key];
+
+    // Check if values are different or one object is missing a key
+    if (val1 !== val2) {
+      return true; // Difference found, return true
+    }
+  }
+
+  return false; // No differences found
+};
+
+export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
+  if (a) console.log('aaaaaaaaaa', arr1, arr2);
+  // Helper function to check if a value is "empty" (empty string or empty object)
+  const isEmptyValue = (value) => {
+    return (
+      value === '' ||
+      (typeof value === 'object' && value !== null && Object.keys(value).length === 0)
+    );
+  };
+
+  // Step 1: Iterate over arr2 and compare corresponding objects in arr1
+  for (let i = 0; i < arr2.length; i++) {
+    const obj1 = arr1[i] || {}; // If arr1 is shorter, treat missing items as empty objects
+    const obj2 = arr2[i];
+
+    // Get all unique keys from both objects
+    const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
+
+    // Compare all keys and values
+    for (let key of allKeys) {
+      const val1 = obj1[key];
+      const val2 = obj2[key];
+
+      // Ignore the comparison if both values are considered empty
+      if (isEmptyValue(val1) && isEmptyValue(val2)) {
+        continue;
+      }
+
+      // If values are different and not empty, return true
+      if (val1 !== val2) {
+        return true; // Difference found
+      }
+    }
+  }
+
+  return false; // No differences found
+};
+
+export const compareArrays = (arr1 = [], arr2 = []) => {
+  // Step 1: Check if both arrays have the same length
+  if (arr1.length !== arr2.length) {
+    return true; // Arrays are different in length
+  }
+
+  // Step 2: Compare all corresponding elements
+  for (let i = 0; i < arr1.length; i++) {
+    if (arr1[i] !== arr2[i]) {
+      return true; // Difference found, return true
+    }
+  }
+
+  return false; // No differences found
+};
+
+export const mergeArrays = (server = [], thirdPartyData = []) => {
+  const mergedArray = [];
+
+  // Get the maximum length between the two arrays
+  const maxLength = Math.max(server.length, thirdPartyData.length);
+
+  for (let i = 0; i < maxLength; i++) {
+    const serverValue = server[i] !== undefined ? server[i] : null; // Handle missing server values
+    const thirdPartyValue = thirdPartyData[i] !== undefined ? thirdPartyData[i] : null; // Handle missing third-party values
+
+    // Push the comparison result into the merged array
+    mergedArray.push({
+      server: serverValue,
+      thirdPartyData: thirdPartyValue,
+      isDifferent: serverValue !== thirdPartyValue
+    });
+  }
+
+  return mergedArray;
+};
+
+// FUNCTION BASED OF _IDS
+export const mergeArraysWithDiffrences = (serverData, thirdPartyData) => {
+  
+  const mergedData = [];
+  const serverMap = new Map(serverData.map((item) => [item._id, item]));
+
+  // Process thirdPartyData
+  thirdPartyData.forEach((thirdPartyItem) => {
+    const serverItem = serverMap.get(thirdPartyItem._id);
+    let isDifferent = false;
+
+    if (serverItem) {
+      // Normalize date format for comparison
+      const normalizedServerItem = {
+        ...serverItem,
+        dateOfBirth: moment(serverItem.dateOfBirth).format('YYYY-MM-DD')
+      };
+
+      const normalizedThirdPartyItem = {
+        ...thirdPartyItem,
+        dateOfBirth: moment(thirdPartyItem.dateOfBirth).format('YYYY-MM-DD')
+      };
+
+      // Compare values
+      for (const key in normalizedThirdPartyItem) {
+        console.log(
+          'MATCHING',
+          key,
+          normalizedThirdPartyItem[key] !== normalizedServerItem[key],
+          normalizedThirdPartyItem[key],
+          normalizedServerItem[key]
+        );
+        if (key !== '_id' && normalizedThirdPartyItem[key] !== normalizedServerItem[key]) {
+          isDifferent = true;
+          break;
+        }
+      }
+
+      // If there's a difference, include both values in the merged output
+      mergedData.push({
+        isDifferent,
+        _id: thirdPartyItem._id,
+        ...normalizedServerItem, // Include server item values
+        thirdPartyData: normalizedThirdPartyItem // Include third party item values
+      });
+
+      serverMap.delete(thirdPartyItem._id); // Remove matched item from serverMap
+    } else {
+      // If thirdPartyData exists but not in serverData, mark it as isNew
+      mergedData.push({
+        isNew: true,
+        ...thirdPartyItem
+      });
+    }
+  });
+
+  // Remaining items in serverMap are new to thirdPartyData
+  serverMap.forEach((serverItem) => {
+    mergedData.push({
+      isNewServer: true,
+      _id: serverItem._id,
+      ...serverItem,
+      dateOfBirth: moment(serverItem.dateOfBirth).format('YYYY-MM-DD')
+    });
+  });
+  console.log(999999, mergedData);
+  return mergedData;
+};
 export const euCountry = [
   'DE',
   'FR',

@@ -21,7 +21,7 @@ import { TypeOfUseEnum } from '@/utils/LoanAppEnums ';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 
 function PropertyForm({ closeSideBar, mode, editIndex }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty,importData } = useAuth();
   const [cities, setCities] = React.useState([]);
   const [findCity, setFindCity] = React.useState(false);
   const initialState = {

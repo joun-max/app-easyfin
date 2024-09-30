@@ -82,10 +82,11 @@ function ChildrenBlock({
             )}
           </Box>
         </Stack>
-
+    
         {isChild && (
           <>
             {Object.keys(child).map((item, index) => {
+              if (child[item]?.['isRemoved']) return false;
               return (
                 <ChildrenForm
                   key={index}

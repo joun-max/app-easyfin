@@ -4,9 +4,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import WithToolTip from '../WithToolTip';
 
 function SavingsPlans({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     currentValue: '',
@@ -41,41 +42,59 @@ function SavingsPlans({ closeSideBar }) {
     }
   });
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="number"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="currentValue"
-            value={formik.values.currentValue}
-            onChange={formik.handleChange}
-            error={formik.touched.currentValue && Boolean(formik.errors.currentValue)}
-            helperText={formik.touched.currentValue && formik.errors.currentValue}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />}
+            serverData={formik.values.currentValue}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.assets?.totalSavingsPlans
+                ?.currentValue
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="number"
+              className="w-100 c_input"
+              name="currentValue"
+              value={formik.values.currentValue}
+              onChange={formik.handleChange}
+              error={formik.touched.currentValue && Boolean(formik.errors.currentValue)}
+              helperText={formik.touched.currentValue && formik.errors.currentValue}
+            />
+          </WithToolTip>
         </Grid>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.CONTRIBUTION" />
-          </Typography>
-          <TextField
-            fullWidth
-            size="small"
-            type="text"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="amountMonthly"
-            value={formik.values.amountMonthly}
-            onChange={formik.handleChange}
-            error={formik.touched.amountMonthly && Boolean(formik.errors.amountMonthly)}
-            helperText={formik.touched.amountMonthly && formik.errors.amountMonthly}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.CONTRIBUTION" />}
+            serverData={formik.values.amountMonthly}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.assets?.totalSavingsPlans
+                ?.amountMonthly
+            }>
+            <TextField
+              fullWidth
+              size="small"
+              type="text"
+              className="w-100 c_input"
+              name="amountMonthly"
+              value={formik.values.amountMonthly}
+              onChange={formik.handleChange}
+              error={formik.touched.amountMonthly && Boolean(formik.errors.amountMonthly)}
+              helperText={formik.touched.amountMonthly && formik.errors.amountMonthly}
+            />
+          </WithToolTip>
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>

@@ -13,9 +13,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import WithToolTip from '../WithToolTip';
 
 function RentExpences({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     amountMonthly: '',
@@ -50,44 +51,66 @@ function RentExpences({ closeSideBar }) {
       closeSideBar();
     }
   });
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="number"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="amountMonthly"
-            value={formik.values.amountMonthly}
-            onChange={formik.handleChange}
-            error={formik.touched.amountMonthly && Boolean(formik.errors.amountMonthly)}
-            helperText={formik.touched.amountMonthly && formik.errors.amountMonthly}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
+            serverData={formik.values.amountMonthly}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses
+                ?.amountMonthly
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="number"
+              className="w-100 c_input"
+              name="amountMonthly"
+              value={formik.values.amountMonthly}
+              onChange={formik.handleChange}
+              error={formik.touched.amountMonthly && Boolean(formik.errors.amountMonthly)}
+              helperText={formik.touched.amountMonthly && formik.errors.amountMonthly}
+            />
+          </WithToolTip>
         </Grid>
         <Grid item xs={12}>
-          <FormGroup>
-            <FormControlLabel
-              sx={{ fontSize: '14px' }}
-              control={
-                <Checkbox
-                  name="withFinancing"
-                  onChange={formik.handleChange}
-                  checked={formik.values.withFinancing ? true : false}
+          <WithToolTip
+            action={switchValueAction}
+            name="withFinancing"
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
+            serverData={formik.values.withFinancing ? true : false}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses
+                ?.withFinancing
+            }>
+            <>
+              <FormGroup>
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  control={
+                    <Checkbox
+                      name="withFinancing"
+                      onChange={formik.handleChange}
+                      checked={formik.values.withFinancing ? true : false}
+                    />
+                  }
+                  label={<Translations text="HOUSEHOLD.FORM_FIELDS.ELIMINATED_WITH_FINANCING" />}
                 />
-              }
-              label={<Translations text="HOUSEHOLD.FORM_FIELDS.ELIMINATED_WITH_FINANCING" />}
-            />
-          </FormGroup>
+              </FormGroup>
 
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.withFinancing && formik.errors.withFinancing}
-          </Typography>
+              <Typography as="p" fontSize="13px" color="error.main">
+                {formik.touched.withFinancing && formik.errors.withFinancing}
+              </Typography>
+            </>
+          </WithToolTip>
         </Grid>
         <Grid item xs={12}>
           <Box textAlign="right" mt={4}>

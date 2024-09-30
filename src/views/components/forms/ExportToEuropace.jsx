@@ -37,8 +37,10 @@ import { Icon } from '@iconify/react';
 import { getDiffApp, removeUndefinedValues } from '@/utils/hepler';
 import { getDataGridUtilityClass } from '@mui/x-data-grid';
 import Link from 'next/link';
+import { useAuth } from '@/hooks/useAuth';
 
 function ExportToEuropace({ application, close }) {
+  const { importData, setImportData } = useAuth();
   const [europaseAllAccounts, setEuropaceAllAccounts] = useState([]);
   const [europaseAccounts, setEuropaceAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -72,7 +74,6 @@ function ExportToEuropace({ application, close }) {
 
   const exportToEuropace = async (data) => {
     let accounts = data.account;
-    let diffrence = {};
     setCheckStatusData([]);
     for (let index = 0; index < accounts.length; index++) {
       setSaveLoading(true);
@@ -105,11 +106,11 @@ function ExportToEuropace({ application, close }) {
               integration: res.data.integrationId,
               caseid: res.data.caseId
             });
-            if (getDiffrence)
-              if (getDiffrence.message === 'No diffrence') {
-                exportToEuropaceViaPut();
-                return false;
-              }
+
+            if (getDiffrence.message === 'No diffrence') {
+              exportToEuropaceViaPut();
+              return false;
+            }
             if (getDiffrence && Object.keys(getDiffrence.data.diffrence)) {
               setCheckStatusData((prev) => [...prev, res.data]);
               setForReview(true);
@@ -242,7 +243,6 @@ function ExportToEuropace({ application, close }) {
   };
 
   const exportToEuropaceViaPut = async () => {
-    console.log('CHECKSATTUS', checkStatusData);
     if (checkStatusData && checkStatusData.length > 0) {
       for (let index = 0; index < checkStatusData.length; index++) {
         setCheckState(false);
@@ -522,7 +522,7 @@ function ExportToEuropace({ application, close }) {
                   </Button>
 
                   <Link
-                    href={`/dashboard/partner/loan-application/${application.id}?caseid=${caseId}&integrationid=${data.integrationId}`}>
+                    href={`/dashboard/partner/loan-application/${application.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}>
                     <Button
                       variant="contained"
                       disabled={!Boolean(checkStatusData.find((item) => item.replace === true))}

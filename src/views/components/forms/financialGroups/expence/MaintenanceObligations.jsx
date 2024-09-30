@@ -5,9 +5,11 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 import Translations from '@/layouts/components/Translations';
+import { mergeArrays } from '@/utils/hepler';
+import WithToolTip from '../WithToolTip';
 
 function MaintenanceObligations({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     maintenanceObligationsMonthly: [
@@ -91,10 +93,17 @@ function MaintenanceObligations({ closeSideBar }) {
     formik.setFieldValue(`maintenanceObligationsMonthly`, rwv);
   };
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        {formik.values.maintenanceObligationsMonthly?.map((item, index) => {
+        {mergeArrays(
+          formik.values.maintenanceObligationsMonthly,
+          importData?.households?.['0']?.financialSituation?.expenses?.maintenanceObligationsMonthly
+        )?.map((item, index) => {
           return (
             <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
               <Grid container spacing={3}>
@@ -103,7 +112,11 @@ function MaintenanceObligations({ closeSideBar }) {
                     <Typography as="p" variant="body2">
                       <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" /> {index + 1}
                     </Typography>
-                    {formik.values.maintenanceObligationsMonthly.length > 1 && (
+                    {mergeArrays(
+                      formik.values.maintenanceObligationsMonthly,
+                      importData?.households?.['0']?.financialSituation?.expenses
+                        ?.maintenanceObligationsMonthly
+                    ).length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
                         <Icon icon="carbon:trash-can" width={15} />
                       </IconButton>
@@ -111,27 +124,34 @@ function MaintenanceObligations({ closeSideBar }) {
                   </Stack>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-                  </Typography>
-                  <TextField
-                    autoFocus
-                    fullWidth
-                    size="small"
-                    type="text"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`maintenanceObligationsMonthly[${index}].amount`}
-                    value={formik.values.maintenanceObligationsMonthly[index].amount}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.maintenanceObligationsMonthly &&
-                      Boolean(formik.errors.maintenanceObligationsMonthly?.[index]?.amount)
-                    }
-                    helperText={
-                      formik.touched.maintenanceObligationsMonthly &&
-                      formik.errors.maintenanceObligationsMonthly?.[index]?.amount
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
+                    serverData={formik.values?.maintenanceObligationsMonthly?.[index]?.amount}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.expenses
+                        ?.maintenanceObligationsMonthly[index]
+                    }>
+                    <TextField
+                      autoFocus
+                      fullWidth
+                      size="small"
+                      type="text"
+                      className="w-100 c_input"
+                      name={`maintenanceObligationsMonthly[${index}].amount`}
+                      value={formik.values?.maintenanceObligationsMonthly?.[index]?.amount}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.maintenanceObligationsMonthly &&
+                        Boolean(formik.errors.maintenanceObligationsMonthly?.[index]?.amount)
+                      }
+                      helperText={
+                        formik.touched.maintenanceObligationsMonthly &&
+                        formik.errors.maintenanceObligationsMonthly?.[index]?.amount
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
               </Grid>
             </Grid>

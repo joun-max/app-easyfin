@@ -4,9 +4,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import WithToolTip from '../WithToolTip';
 
 function SpouceSupport({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     totalSpousalSupport: ''
@@ -41,25 +42,36 @@ function SpouceSupport({ closeSideBar }) {
       closeSideBar();
     }
   });
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="numer"
-            className="w-100 c_input"
+          <WithToolTip
+            action={switchValueAction}
             name="totalSpousalSupport"
-            value={formik.values.totalSpousalSupport}
-            onChange={formik.handleChange}
-            error={formik.touched.totalSpousalSupport && Boolean(formik.errors.totalSpousalSupport)}
-            helperText={formik.touched.totalSpousalSupport && formik.errors.totalSpousalSupport}
-          />
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
+            serverData={formik.values.totalSpousalSupport}
+            thirdPartyData={
+              importData.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport
+            }>
+            <TextField
+              autoFocus
+              fullWidth
+              size="small"
+              type="numer"
+              className="w-100 c_input"
+              name="totalSpousalSupport"
+              value={formik.values.totalSpousalSupport}
+              onChange={formik.handleChange}
+              error={
+                formik.touched.totalSpousalSupport && Boolean(formik.errors.totalSpousalSupport)
+              }
+              helperText={formik.touched.totalSpousalSupport && formik.errors.totalSpousalSupport}
+            />
+          </WithToolTip>
         </Grid>
 
         <Grid item xs={12}>

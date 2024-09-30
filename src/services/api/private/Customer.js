@@ -1,27 +1,49 @@
 import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
 import axios from 'axios';
+import { useRouter } from 'next/router';
 
 axios.interceptors.response.use(
   (response) => {
+    // console.log('RESPONSE ccccc', response);
+
     return response;
   },
   function (error) {
     const originalRequest = error.config;
+    // console.log('error cccc');
 
     if (error.response.status === 401 && error.response.data?.error?.code === 'TOKEN_EXPIRED') {
       originalRequest._retry = true;
-      const access_token = error.response.data.data.accessToken;
-      LocalServices.setService('token', access_token);
-      axios.options.headers.Authorization = `Bearer ${access_token}`;
-      return axios(originalRequest);
+      const access_token = error?.response?.data?.data?.accessToken;
+      if (access_token) {
+        // console.log('RESPONSE lllllllllllll');
+
+        LocalServices.setService('token', access_token);
+        axios.options.headers.Authorization = `Bearer ${access_token}`;
+        return axios(originalRequest);
+      } else {
+        // console.log('RESPONSE mmmmmmmmmmm');
+
+        redirectToLoginPage();
+      }
     }
     if (error.response.status === 403 && error.response.data?.error?.code === 'TOKEN_REVOKED') {
-      // redirectToLoginPage();
+      // console.log('RESPONSE rrrrrrrrrrr');
+
+      redirectToLoginPage();
     }
     return Promise.reject(error);
   }
 );
+
+function redirectToLoginPage() {
+  // Replace with your logic to redirect to the login page
+  localStorage.removeItem('userData');
+  localStorage.removeItem('accessToken');
+
+  window.location.href = '/signin';
+}
 
 export const CustomerOverview = (id) => {
   const options = {
@@ -181,7 +203,7 @@ export const ListProjects = (id, data) => {
     }
   };
   return axios
-    .get(`${configs.api}/customers/${id}/projects`,  options)
+    .get(`${configs.api}/customers/${id}/projects`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

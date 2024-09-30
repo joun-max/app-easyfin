@@ -18,14 +18,17 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 import Translations from '@/layouts/components/Translations';
+import { mergeAndShowDifferences } from '@/utils/hepler';
+import WithToolTip from '../WithToolTip';
 
-function LifeInsurance({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+function LifeInsurance({ closeSideBar, isDiffrence }) {
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const [moreData, setMoreData] = React.useState({
     0: false,
     1: false,
     2: false
   });
+
   const initialState = {
     lifeOrPensionInsurance: [
       {
@@ -85,6 +88,13 @@ function LifeInsurance({ closeSideBar }) {
     }
   });
 
+  const diffrence = isDiffrence
+    ? mergeAndShowDifferences(
+        applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+        importData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+      )
+    : formik.values.lifeOrPensionInsurance;
+
   const addAnother = () => {
     formik.setTouched({});
     formik.setErrors({});
@@ -103,10 +113,17 @@ function LifeInsurance({ closeSideBar }) {
     formik.setFieldValue(`lifeOrPensionInsurance`, rwv);
   };
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        {formik.values.lifeOrPensionInsurance?.map((item, index) => {
+        {mergeAndShowDifferences(
+          applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+          importData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+        ).map((item, index) => {
           return (
             <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
               <Grid container spacing={3}>
@@ -116,7 +133,12 @@ function LifeInsurance({ closeSideBar }) {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.INSURANCE" />
                       {index + 1}
                     </Typography>
-                    {formik.values.lifeOrPensionInsurance.length > 1 && (
+                    {mergeAndShowDifferences(
+                      applicantData.households?.['0']?.financialSituation?.assets
+                        ?.lifeOrPensionInsurance,
+                      importData.households?.['0']?.financialSituation?.assets
+                        ?.lifeOrPensionInsurance
+                    ).length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
                         <Icon icon="carbon:trash-can" width={15} />
                       </IconButton>
@@ -124,49 +146,63 @@ function LifeInsurance({ closeSideBar }) {
                   </Stack>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.REDEMPTION_VALUE" />
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    autoFocus
-                    size="small"
-                    type="number"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`lifeOrPensionInsurance[${index}].repuchaseValue`}
-                    value={formik.values.lifeOrPensionInsurance[index]?.repuchaseValue}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.lifeOrPensionInsurance &&
-                      Boolean(formik.errors.lifeOrPensionInsurance?.[index]?.repuchaseValue)
-                    }
-                    helperText={
-                      formik.touched.lifeOrPensionInsurance &&
-                      formik.errors.lifeOrPensionInsurance?.[index]?.repuchaseValue
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.REDEMPTION_VALUE" />}
+                    serverData={formik.values.lifeOrPensionInsurance[index]?.repuchaseValue}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.assets
+                        ?.lifeOrPensionInsurance?.[index]?.repuchaseValue
+                    }>
+                    <TextField
+                      fullWidth
+                      autoFocus
+                      size="small"
+                      type="number"
+                      className="w-100 c_input"
+                      name={`lifeOrPensionInsurance[${index}].repuchaseValue`}
+                      value={formik.values.lifeOrPensionInsurance[index]?.repuchaseValue}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.lifeOrPensionInsurance &&
+                        Boolean(formik.errors.lifeOrPensionInsurance?.[index]?.repuchaseValue)
+                      }
+                      helperText={
+                        formik.touched.lifeOrPensionInsurance &&
+                        formik.errors.lifeOrPensionInsurance?.[index]?.repuchaseValue
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.BONUS" />
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    type="number"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`lifeOrPensionInsurance[${index}].premiumMonthly`}
-                    value={formik.values.lifeOrPensionInsurance[index]?.premiumMonthly}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.lifeOrPensionInsurance &&
-                      Boolean(formik.errors.lifeOrPensionInsurance?.[index]?.premiumMonthly)
-                    }
-                    helperText={
-                      formik.touched.lifeOrPensionInsurance &&
-                      formik.errors.lifeOrPensionInsurance?.[index]?.premiumMonthly
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.BONUS" />}
+                    serverData={formik.values.lifeOrPensionInsurance[index]?.premiumMonthly}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.assets
+                        ?.lifeOrPensionInsurance?.[index]?.premiumMonthly
+                    }>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="number"
+                      className="w-100 c_input"
+                      name={`lifeOrPensionInsurance[${index}].premiumMonthly`}
+                      value={formik.values.lifeOrPensionInsurance[index]?.premiumMonthly}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.lifeOrPensionInsurance &&
+                        Boolean(formik.errors.lifeOrPensionInsurance?.[index]?.premiumMonthly)
+                      }
+                      helperText={
+                        formik.touched.lifeOrPensionInsurance &&
+                        formik.errors.lifeOrPensionInsurance?.[index]?.premiumMonthly
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
                 <Grid xs={12} item>
                   <Stack
@@ -194,173 +230,258 @@ function LifeInsurance({ closeSideBar }) {
                       <Typography as="p" mb={3}>
                         Diese Angaben sind nur bei Verwendung als Zusatzsicherheit notwendig.
                       </Typography>
-                      <Typography as="p" variant="label1">
-                        Art der Versicherung
-                      </Typography>
-                      <FormControl>
-                        <RadioGroup
-                          aria-labelledby="demo-radio-buttons-group-label"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.typeOfInsurance`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.typeOfInsurance
-                          }
-                          onChange={formik.handleChange}>
-                          <FormControlLabel
-                            sx={{ fontSize: '14px' }}
-                            value="KAPITALBILDENDE_LEBENSVERSICHERUNG"
-                            control={<Radio />}
-                            label="Kapitalbildende Lebensversicherung"
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.typeOfInsurance`}
+                        label={'Art der Versicherung'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.typeOfInsurance
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.typeOfInsurance
+                        }>
+                        <FormControl>
+                          <RadioGroup
+                            aria-labelledby="demo-radio-buttons-group-label"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.typeOfInsurance`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.typeOfInsurance
+                            }
+                            onChange={formik.handleChange}>
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value="KAPITALBILDENDE_LEBENSVERSICHERUNG"
+                              control={<Radio />}
+                              label="Kapitalbildende Lebensversicherung"
+                            />
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value="FONDSGEBUNDENE_LEBENSVERSICHERUNG"
+                              control={<Radio />}
+                              label="Fondsgebundene Lebensversicherung"
+                            />
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value="KAPITALBILDENDE_RENTENVERSICHERUNG"
+                              control={<Radio />}
+                              label="Kapitalbildende Rentenversicherung"
+                            />
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value="FONDSGEBUNDENE_RENTENVERSICHERUNG"
+                              control={<Radio />}
+                              label="Fondsgebundene Rentenversicherung"
+                            />
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value="RISIKO_LEBENSVERSICHERUNG"
+                              control={<Radio />}
+                              label="Risikolebensversicherung"
+                            />
+                          </RadioGroup>
+                        </FormControl>
+                      </WithToolTip>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.insuranceCompany`}
+                        label={'Versicherungsgesellschaft'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.insuranceCompany
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.insuranceCompany
+                        }>
+                        <FormControl fullWidth>
+                          <TextField
+                            size="small"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.insuranceCompany`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.insuranceCompany
+                            }
+                            onChange={formik.handleChange}
                           />
-                          <FormControlLabel
-                            sx={{ fontSize: '14px' }}
-                            value="FONDSGEBUNDENE_LEBENSVERSICHERUNG"
-                            control={<Radio />}
-                            label="Fondsgebundene Lebensversicherung"
+                        </FormControl>
+                      </WithToolTip>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.sumInsured`}
+                        label={'Versicherungssumme'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.sumInsured
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety?.sumInsured
+                        }>
+                        <FormControl fullWidth>
+                          <TextField
+                            size="small"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.sumInsured`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.sumInsured
+                            }
+                            onChange={formik.handleChange}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
                           />
-                          <FormControlLabel
-                            sx={{ fontSize: '14px' }}
-                            value="KAPITALBILDENDE_RENTENVERSICHERUNG"
-                            control={<Radio />}
-                            label="Kapitalbildende Rentenversicherung"
+                        </FormControl>
+                      </WithToolTip>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.sumInsured`}
+                        label={'Tarif'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.rate
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety?.rate
+                        }>
+                        <FormControl fullWidth>
+                          <TextField
+                            size="small"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.rate`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.rate
+                            }
+                            onChange={formik.handleChange}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
                           />
-                          <FormControlLabel
-                            sx={{ fontSize: '14px' }}
-                            value="FONDSGEBUNDENE_RENTENVERSICHERUNG"
-                            control={<Radio />}
-                            label="Fondsgebundene Rentenversicherung"
+                        </FormControl>
+                      </WithToolTip>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.contractNumber`}
+                        label={'Versicherungsnummer'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.contractNumber
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.contractNumber
+                        }>
+                        <FormControl fullWidth>
+                          <TextField
+                            size="small"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.contractNumber`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.contractNumber
+                            }
+                            onChange={formik.handleChange}
                           />
-                          <FormControlLabel
-                            sx={{ fontSize: '14px' }}
-                            value="RISIKO_LEBENSVERSICHERUNG"
-                            control={<Radio />}
-                            label="Risikolebensversicherung"
+                        </FormControl>
+                      </WithToolTip>
+                    </Grid>
+                    <Grid item xs={6}>
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.contractDate`}
+                        label={'Vertragsbeginn'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.contractDate
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety?.contractDate
+                        }>
+                        <FormControl fullWidth>
+                          <TextField
+                            size="small"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.contractDate`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.contractDate
+                            }
+                            onChange={formik.handleChange}
+                            type="date"
                           />
-                        </RadioGroup>
-                      </FormControl>
+                        </FormControl>
+                      </WithToolTip>
                     </Grid>
                     <Grid item xs={6}>
-                      <Typography as="p" variant="label1" mb={1}>
-                        Versicherungsgesellschaft
-                      </Typography>
-                      <FormControl fullWidth>
-                        <TextField
-                          size="small"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.insuranceCompany`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.insuranceCompany
-                          }
-                          onChange={formik.handleChange}
-                        />
-                      </FormControl>
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.endOfContract`}
+                        label={'Vertragsende'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.endOfContract
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.endOfContract
+                        }>
+                        <FormControl fullWidth>
+                          <TextField
+                            size="small"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.endOfContract`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.endOfContract
+                            }
+                            onChange={formik.handleChange}
+                            type="date"
+                          />
+                        </FormControl>
+                      </WithToolTip>
                     </Grid>
                     <Grid item xs={6}>
-                      <Typography as="p" variant="label1" mb={1}>
-                        Versicherungssumme
-                      </Typography>
-                      <FormControl fullWidth>
-                        <TextField
-                          size="small"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.sumInsured`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.sumInsured
-                          }
-                          onChange={formik.handleChange}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
-                          }}
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={6}>
-                      <Typography as="p" variant="label1" mb={1}>
-                        Tarif
-                      </Typography>
-                      <FormControl fullWidth>
-                        <TextField
-                          size="small"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.rate`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.rate
-                          }
-                          onChange={formik.handleChange}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
-                          }}
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={6}>
-                      <Typography as="p" variant="label1" mb={1}>
-                        Versicherungsnummer
-                      </Typography>
-                      <FormControl fullWidth>
-                        <TextField
-                          size="small"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.contractNumber`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.contractNumber
-                          }
-                          onChange={formik.handleChange}
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={6}>
-                      <Typography as="p" variant="label1" mb={1}>
-                        Vertragsbeginn
-                      </Typography>
-                      <FormControl fullWidth>
-                        <TextField
-                          size="small"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.contractDate`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.contractDate
-                          }
-                          onChange={formik.handleChange}
-                          type="date"
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={6}>
-                      <Typography as="p" variant="label1" mb={1}>
-                        Vertragsende
-                      </Typography>
-                      <FormControl fullWidth>
-                        <TextField
-                          size="small"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.endOfContract`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.endOfContract
-                          }
-                          onChange={formik.handleChange}
-                          type="date"
-                        />
-                      </FormControl>
-                    </Grid>
-                    <Grid item xs={6}>
-                      <Typography as="p" variant="label1" mb={1}>
-                        Verwaltungskosten
-                      </Typography>
-                      <FormControl fullWidth>
-                        <TextField
-                          size="small"
-                          name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.administrateFeesAnnual`}
-                          value={
-                            formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
-                              ?.administrateFeesAnnual
-                          }
-                          onChange={formik.handleChange}
-                          InputProps={{
-                            endAdornment: <InputAdornment position="end">€</InputAdornment>
-                          }}
-                        />
-                      </FormControl>
+                      <WithToolTip
+                        action={switchValueAction}
+                        name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.administrateFeesAnnual`}
+                        label={'Verwaltungskosten'}
+                        serverData={
+                          formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.administrateFeesAnnual
+                        }
+                        thirdPartyData={
+                          importData.households?.['0']?.financialSituation?.assets
+                            ?.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                            ?.administrateFeesAnnual
+                        }>
+                        <FormControl fullWidth>
+                          <TextField
+                            size="small"
+                            name={`lifeOrPensionInsurance[${index}].detailsIfAdditionalSafety.administrateFeesAnnual`}
+                            value={
+                              formik.values.lifeOrPensionInsurance[index]?.detailsIfAdditionalSafety
+                                ?.administrateFeesAnnual
+                            }
+                            onChange={formik.handleChange}
+                            InputProps={{
+                              endAdornment: <InputAdornment position="end">€</InputAdornment>
+                            }}
+                          />
+                        </FormControl>
+                      </WithToolTip>
                     </Grid>
                   </>
                 )}
@@ -370,7 +491,10 @@ function LifeInsurance({ closeSideBar }) {
         })}
 
         <Grid item xs={12}>
-          {formik.values.lifeOrPensionInsurance.length < 3 && (
+          {mergeAndShowDifferences(
+            applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+            importData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+          ).length < 3 && (
             <Button
               size="small"
               variant="text"

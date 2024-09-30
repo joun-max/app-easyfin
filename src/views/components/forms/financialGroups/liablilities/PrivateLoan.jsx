@@ -5,9 +5,11 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 import Translations from '@/layouts/components/Translations';
+import { mergeAndShowDifferences } from '@/utils/hepler';
+import WithToolTip from '../WithToolTip';
 
 function PrivateLoan({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
 
   const initialState = {
     personalLoan: [
@@ -77,10 +79,17 @@ function PrivateLoan({ closeSideBar }) {
     formik.setFieldValue(`personalLoan`, rwv);
   };
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        {formik.values.personalLoan?.map((item, index) => {
+        {mergeAndShowDifferences(
+          formik.values.personalLoan,
+          importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
+        )?.map((item, index) => {
           return (
             <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
               <Grid container spacing={3}>
@@ -89,7 +98,10 @@ function PrivateLoan({ closeSideBar }) {
                     <Typography as="p" variant="body2">
                       <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" /> {index + 1}
                     </Typography>
-                    {formik.values.personalLoan.length > 1 && (
+                    {mergeAndShowDifferences(
+                      formik.values.personalLoan,
+                      importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
+                    ).length > 1 && (
                       <IconButton onClick={() => removeinsurance(index)}>
                         <Icon icon="carbon:trash-can" width={15} />
                       </IconButton>
@@ -97,98 +109,134 @@ function PrivateLoan({ closeSideBar }) {
                   </Stack>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
-                  </Typography>
-                  <TextField
-                    autoFocus
-                    fullWidth
-                    size="small"
-                    type="text"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`personalLoan[${index}].rateMonthly`}
-                    value={formik.values.personalLoan[index].rateMonthly}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.personalLoan &&
-                      Boolean(formik.errors.personalLoan?.[index]?.rateMonthly)
-                    }
-                    helperText={
-                      formik.touched.personalLoan &&
-                      formik.errors.personalLoan?.[index]?.rateMonthly
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />}
+                    serverData={formik.values?.personalLoan?.[index]?.rateMonthly}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
+                        index
+                      ].rateMonthly
+                    }>
+                    <TextField
+                      autoFocus
+                      fullWidth
+                      size="small"
+                      type="text"
+                      className="w-100 c_input"
+                      name={`personalLoan[${index}].rateMonthly`}
+                      value={formik.values?.personalLoan?.[index]?.rateMonthly}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.personalLoan &&
+                        Boolean(formik.errors.personalLoan?.[index]?.rateMonthly)
+                      }
+                      helperText={
+                        formik.touched.personalLoan &&
+                        formik.errors.personalLoan?.[index]?.rateMonthly
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    type="text"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`personalLoan[${index}].creditor`}
-                    value={formik.values.personalLoan[index].creditor}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.personalLoan &&
-                      Boolean(formik.errors.personalLoan?.[index]?.creditor)
-                    }
-                    helperText={
-                      formik.touched.personalLoan && formik.errors.personalLoan?.[index]?.creditor
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />}
+                    serverData={formik.values?.personalLoan?.[index]?.creditor}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
+                        index
+                      ].creditor
+                    }>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="text"
+                      className="w-100 c_input"
+                      name={`personalLoan[${index}].creditor`}
+                      value={formik.values?.personalLoan?.[index]?.creditor}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.personalLoan &&
+                        Boolean(formik.errors.personalLoan?.[index]?.creditor)
+                      }
+                      helperText={
+                        formik.touched.personalLoan && formik.errors.personalLoan?.[index]?.creditor
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    type="text"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`personalLoan[${index}].residualDebt`}
-                    value={formik.values.personalLoan[index].residualDebt}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.personalLoan &&
-                      Boolean(formik.errors.personalLoan?.[index]?.residualDebt)
-                    }
-                    helperText={
-                      formik.touched.personalLoan &&
-                      formik.errors.personalLoan?.[index]?.residualDebt
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />}
+                    serverData={formik.values?.personalLoan?.[index]?.residualDebt}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
+                        index
+                      ].residualDebt
+                    }>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="text"
+                      className="w-100 c_input"
+                      name={`personalLoan[${index}].residualDebt`}
+                      value={formik.values?.personalLoan?.[index]?.residualDebt}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.personalLoan &&
+                        Boolean(formik.errors.personalLoan?.[index]?.residualDebt)
+                      }
+                      helperText={
+                        formik.touched.personalLoan &&
+                        formik.errors.personalLoan?.[index]?.residualDebt
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    type="date"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`personalLoan[${index}].endOfTerm`}
-                    value={formik.values.personalLoan[index].endOfTerm}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.personalLoan &&
-                      Boolean(formik.errors.personalLoan?.[index]?.endOfTerm)
-                    }
-                    helperText={
-                      formik.touched.personalLoan && formik.errors.personalLoan?.[index]?.endOfTerm
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />}
+                    serverData={formik.values?.personalLoan?.[index]?.endOfTerm}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
+                        index
+                      ].endOfTerm
+                    }>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="date"
+                      className="w-100 c_input"
+                      name={`personalLoan[${index}].endOfTerm`}
+                      value={formik.values?.personalLoan?.[index]?.endOfTerm}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.personalLoan &&
+                        Boolean(formik.errors.personalLoan?.[index]?.endOfTerm)
+                      }
+                      helperText={
+                        formik.touched.personalLoan &&
+                        formik.errors.personalLoan?.[index]?.endOfTerm
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
               </Grid>
             </Grid>
           );
         })}
         <Grid item xs={12}>
-          {formik.values.personalLoan.length < 3 && (
+          {mergeAndShowDifferences(
+            formik.values.personalLoan,
+            importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
+          ).length < 3 && (
             <Button
               size="small"
               variant="text"

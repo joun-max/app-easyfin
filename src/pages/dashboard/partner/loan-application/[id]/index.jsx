@@ -45,7 +45,7 @@ import {
   replaceExportToEuropaceApi
 } from '@/services/api/private/Intigrations';
 import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
-import { hasValue } from '@/utils/hepler';
+import { hasValue, mergeAndShowDifferences } from '@/utils/hepler';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -57,7 +57,8 @@ function LoanApplication({ id }) {
   const [goToTab, setGoToTab] = useState(undefined);
   const route = useRouter();
   const { caseid, integrationid } = route.query;
-  const { applicantData, setApplicantData, formDirty, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, formDirty, setFormDirty, importData, setImportData } =
+    useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
   const [childNumber, setChildNumber] = useState({});
@@ -81,6 +82,8 @@ function LoanApplication({ id }) {
       .then((res) => {
         if (res && res.success) {
           setDiffrenceData(res.data.diffrence);
+          setImportData(res.data.importData);
+          setChildren(applicantData, res.data.importData);
           setCaseId(caseid);
         }
       })
@@ -92,7 +95,7 @@ function LoanApplication({ id }) {
     showLoanApplicationApi(id)
       .then((res) => {
         if (res && res.success) {
-          localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+          // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
 
           setApplicantData(res.data.application);
           setChildren(res.data.application);
@@ -107,25 +110,42 @@ function LoanApplication({ id }) {
           });
         }
       })
-      .catch(() => {
+      .catch((err) => {
         setLoading(false);
 
-        toast.error('Somthing went wrong', {
+        toast.error(err, {
           position: toast.POSITION.BOTTOM_LEFT
         });
       });
   };
 
   // function to add child to sate from server
-  const setChildren = (data) => {
-    if (data.households?.['0'].childCapture?.children) {
-      data.households?.['0'].childCapture?.children.map((child, index) => {
+  const setChildren = (data, importD) => {
+    console.log(caseid, integrationid);
+    // debugger;
+    if (caseid && integrationid) {
+      let serverData = data.households?.['0'].childCapture?.children ?? [];
+      let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
+
+      let mergeData = mergeAndShowDifferences(serverData, thirdPartyData);
+      console.log('mergeDat', mergeData);
+      mergeData.map((child, index) => {
         setIsChild(true);
         const childs = {
           [index]: child
         };
         setChildNumber((prev) => ({ ...prev, ...childs }));
       });
+    } else {
+      if (data.households?.['0'].childCapture?.children) {
+        data.households?.['0'].childCapture?.children.map((child, index) => {
+          setIsChild(true);
+          const childs = {
+            [index]: child
+          };
+          setChildNumber((prev) => ({ ...prev, ...childs }));
+        });
+      }
     }
   };
 
@@ -681,7 +701,7 @@ function LoanApplication({ id }) {
           justifySelf={'end'}
           margin="0 auto"
           sx={{ display: { md: 'none', lg: 'block' } }}>
-          {hasValue(diffrenceData) && diffrenceData && caseId && (
+          {/* {hasValue(diffrenceData) && diffrenceData && caseId && (
             <Box
               as={Card}
               boxShadow={4}
@@ -707,8 +727,8 @@ function LoanApplication({ id }) {
 
               <Review data={diffrenceData} />
             </Box>
-          )}
-          {!hasValue(diffrenceData) && !diffrenceData && (
+          )} */}
+          {true && (
             <Box
               as={Card}
               boxShadow={4}
@@ -716,7 +736,8 @@ function LoanApplication({ id }) {
               sx={{
                 marginBottom: '2rem',
                 position: { sm: 'relative', md: 'sticky' },
-                top: !hasValue(diffrenceData) && !diffrenceData ? 0 : 500,
+                // top: !hasValue(diffrenceData) && !diffrenceData ? 0 : 500,
+                top: 0,
                 minHeight: '500px',
                 boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
 

@@ -5,9 +5,11 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { Icon } from '@iconify/react';
 import Translations from '@/layouts/components/Translations';
+import { mergeAndShowDifferences } from '@/utils/hepler';
+import WithToolTip from '../WithToolTip';
 
 function SecondaryEmployment({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty ,importData} = useAuth();
 
   const initialState = {
     incomeFromSidelineActivities: [
@@ -74,10 +76,17 @@ function SecondaryEmployment({ closeSideBar }) {
     formik.setFieldValue(`incomeFromSidelineActivities`, rwv);
   };
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        {formik.values.incomeFromSidelineActivities?.map((item, index) => {
+        {mergeAndShowDifferences(
+          formik.values.incomeFromSidelineActivities,
+          importData?.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities
+        )?.map((item, index) => {
           return (
             <Grid item xs={12} key={index} sx={{ background: '#f7f7f7' }} p={3} mb={2}>
               <Grid container spacing={3}>
@@ -87,7 +96,11 @@ function SecondaryEmployment({ closeSideBar }) {
                       <Translations text="HOUSEHOLD.FORM_FIELDS.EMPLOYMENT" />
                       {index + 1}
                     </Typography>
-                    {formik.values.incomeFromSidelineActivities.length > 1 && (
+                    {mergeAndShowDifferences(
+                      formik.values.incomeFromSidelineActivities,
+                      importData?.households?.['0']?.financialSituation?.incomes
+                        ?.incomeFromSidelineActivities
+                    ).length > 1 && (
                       <IconButton onClick={() => removeItem(index)}>
                         <Icon icon="carbon:trash-can" width={15} />
                       </IconButton>
@@ -95,50 +108,68 @@ function SecondaryEmployment({ closeSideBar }) {
                   </Stack>
                 </Grid>
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-                  </Typography>
-                  <TextField
-                    autoFocus
-                    fullWidth
-                    size="small"
-                    type="number"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`incomeFromSidelineActivities[${index}].amountMonthly`}
-                    value={formik.values?.incomeFromSidelineActivities[index]?.amountMonthly}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.incomeFromSidelineActivities &&
-                      Boolean(formik.errors.incomeFromSidelineActivities?.[index]?.amountMonthly)
-                    }
-                    helperText={
-                      formik.touched.incomeFromSidelineActivities &&
-                      formik.errors.incomeFromSidelineActivities?.[index]?.amountMonthly
-                    }
-                  />
+                    label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
+                    serverData={formik.values?.incomeFromSidelineActivities[index]?.amountMonthly}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.incomes
+                        ?.incomeFromSidelineActivities[index]?.amountMonthly
+                    }>
+                    <TextField
+                      autoFocus
+                      fullWidth
+                      size="small"
+                      type="number"
+                      className="w-100 c_input"
+                      name={`incomeFromSidelineActivities[${index}].amountMonthly`}
+                      value={formik.values?.incomeFromSidelineActivities[index]?.amountMonthly}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.incomeFromSidelineActivities &&
+                        Boolean(formik.errors.incomeFromSidelineActivities?.[index]?.amountMonthly)
+                      }
+                      helperText={
+                        formik.touched.incomeFromSidelineActivities &&
+                        formik.errors.incomeFromSidelineActivities?.[index]?.amountMonthly
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
 
                 <Grid item xs={12}>
-                  <Typography as="label" variant="label1" mb={1}>
-                    <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
-                  </Typography>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    type="date"
-                    className="w-100 c_input"
+                  <WithToolTip
+                    action={switchValueAction}
                     name={`incomeFromSidelineActivities[${index}].startOfActivity`}
-                    value={formik.values.incomeFromSidelineActivities[index]?.startOfActivity}
-                    onChange={formik.handleChange}
-                    error={
-                      formik.touched.incomeFromSidelineActivities &&
-                      Boolean(formik.errors.incomeFromSidelineActivities?.[index]?.startOfActivity)
+                    label={
+                      <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
                     }
-                    helperText={
-                      formik.touched.incomeFromSidelineActivities &&
-                      formik.errors.incomeFromSidelineActivities?.[index]?.startOfActivity
-                    }
-                  />
+                    serverData={formik.values.incomeFromSidelineActivities[index]?.startOfActivity}
+                    thirdPartyData={
+                      importData.households?.['0']?.financialSituation?.incomes
+                        ?.incomeFromSidelineActivities[index]?.startOfActivity
+                    }>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="date"
+                      className="w-100 c_input"
+                      name={`incomeFromSidelineActivities[${index}].startOfActivity`}
+                      value={formik.values.incomeFromSidelineActivities[index]?.startOfActivity}
+                      onChange={formik.handleChange}
+                      error={
+                        formik.touched.incomeFromSidelineActivities &&
+                        Boolean(
+                          formik.errors.incomeFromSidelineActivities?.[index]?.startOfActivity
+                        )
+                      }
+                      helperText={
+                        formik.touched.incomeFromSidelineActivities &&
+                        formik.errors.incomeFromSidelineActivities?.[index]?.startOfActivity
+                      }
+                    />
+                  </WithToolTip>
                 </Grid>
               </Grid>
             </Grid>
