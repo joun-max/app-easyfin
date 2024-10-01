@@ -19,9 +19,16 @@ import Translations from '@/layouts/components/Translations';
 import { zipCity } from '@/data/zipCity';
 import { TypeOfUseEnum } from '@/utils/LoanAppEnums ';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import { mergeArraysWithDiffrences, mergeImmobileWithDifferences } from '@/utils/hepler';
+import FieldWithTooltip from '../FieldWithTooltip';
 
 function PropertyForm({ closeSideBar, mode, editIndex }) {
-  const { applicantData, setApplicantData, setFormDirty,importData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const importImobile = importData?.households?.[
+    '0'
+  ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.find(
+    (item) => item?._id === editIndex
+  );
   const [cities, setCities] = React.useState([]);
   const [findCity, setFindCity] = React.useState(false);
   const initialState = {
@@ -67,17 +74,25 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
   const formik = useFormik({
     initialValues:
       mode === 'edit'
-        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien[editIndex]
+        ? mergeImmobileWithDifferences(
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien,
+            importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien
+          ).find((item) => item._id === editIndex)
         : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      let property =
-        applicantData.households?.[0]?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien;
-      if (editIndex || editIndex === 0) {
-        property[editIndex] = { ...property?.[editIndex], ...values };
-        console.log(property);
+      debugger;
+      let property = mergeImmobileWithDifferences(
+        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien,
+        importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien
+      );
+      let index = property.findIndex((item) => item._id === editIndex);
+      if (index || index === 0) {
+        property[index] = { ...property?.[index], ...values };
 
         setApplicantData((prevData) => ({
           ...prevData,
@@ -128,213 +143,275 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
     setFormDirty(!!formik.dirty);
   }, [formik.dirty]);
 
+  const switchHandler = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(formik.errors)}
+   
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="COMMON.ADDRESS.STREET" />
-          </Typography>
-          <TextField
-            autoFocus
-            fullWidth
-            size="small"
-            type="text"
-            // className="w-100 c_input"
+          <FieldWithTooltip
+            isDifference={formik.values?.isDifferent ?? false}
+            action={switchHandler}
             name="immobilie.address.street"
-            value={formik.values.immobilie?.address?.street}
-            onChange={formik.handleChange}
-            error={
-              formik.touched.immobilie?.address?.street &&
-              Boolean(formik.errors?.immobilie?.address?.street)
-            }
-            helperText={
-              formik.touched?.immobilie?.address?.street && formik.errors?.immobilie?.address.street
-            }
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="COMMON.ADDRESS.HOUSE_NO" />
-          </Typography>
-          <TextField
-            fullWidth
-            size="small"
-            type="text"
-            // className="w-100 c_input"
-            name="immobilie.address.houseNo"
-            value={formik.values.immobilie?.address?.houseNo}
-            onChange={formik.handleChange}
-          />
-          <Typography as="p" fontSize="13px" color="error.main">
-            {formik.touched.no && formik.errors.no}
-          </Typography>
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="COMMON.ADDRESS.ZIP" />
-          </Typography>
-          <TextField
-            fullWidth
-            size="small"
-            type="text"
-            // className="w-100 c_input"
-            name="immobilie.address.plz"
-            value={formik.values.immobilie?.address?.plz}
-            onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
-            onBlur={() => setFindCity((prev) => !prev)}
-            error={
-              formik.touched.immobilie?.address?.plz &&
-              Boolean(formik.errors?.immobilie?.address?.plz)
-            }
-            helperText={
-              formik.touched?.immobilie?.address?.plz && formik.errors?.immobilie?.address.plz
-            }
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="COMMON.ADDRESS.LOCATION" />
-          </Typography>
-          <FormControl fullWidth>
-            <Autocomplete
-              freeSolo
-              name="immobilie.address.ort"
-              onChange={(event, newValue) => {
-                let city = newValue.Ortstteil
-                  ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                  : newValue.Ort;
-                formik.setFieldValue('immobilie.address.ort', city || '');
-              }}
-              inputValue={formik.values.immobilie?.address?.ort}
-              onInputChange={(event, newInputValue) => {
-                formik.setFieldValue('immobilie.address.ort', newInputValue || '');
-              }}
+            label={<Translations text="COMMON.ADDRESS.STREET" />}
+            serverData={formik.values.immobilie?.address?.street}
+            thirdPartyData={importImobile?.immobilie?.address?.street}>
+            <TextField
+              autoFocus
+              fullWidth
               size="small"
-              disablePortal
-              id="city-old"
-              options={cities}
-              getOptionLabel={(option) =>
-                option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
+              type="text"
+              // className="w-100 c_input"
+              name="immobilie.address.street"
+              value={formik.values.immobilie?.address?.street}
+              onChange={formik.handleChange}
+              error={
+                formik.touched.immobilie?.address?.street &&
+                Boolean(formik.errors?.immobilie?.address?.street)
               }
-              renderOption={(props, option) => (
-                <Box component="li" {...props}>
-                  <Typography as="p">
-                    {option.Ort}
-                    {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                  </Typography>
-                </Box>
-              )}
-              renderInput={(params) => <TextField {...params} name="immobilie.address.ort" />}
+              helperText={
+                formik.touched?.immobilie?.address?.street &&
+                formik.errors?.immobilie?.address.street
+              }
             />
-          </FormControl>
+          </FieldWithTooltip>
         </Grid>
         <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
-          </Typography>
-          <TextField
-            fullWidth
-            size="small"
-            type="text"
-            // className="w-100 c_input"
-            name="marketValue"
-            value={formik.values.marketValue}
-            onChange={formik.handleChange}
-            error={formik.touched.marketValue && Boolean(formik.errors.marketValue)}
-            helperText={formik.touched.marketValue && formik.errors.marketValue}
-          />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.TOTAL_LIVING_SPACE" />
-          </Typography>
-          <Box position="relative">
+          <FieldWithTooltip
+            isDifference={formik.values?.isDifferent ?? false}
+            action={switchHandler}
+            name="immobilie.address.houseNo"
+            label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
+            serverData={formik.values.immobilie?.address?.houseNo}
+            thirdPartyData={importImobile?.immobilie?.address?.houseNo}>
             <TextField
               fullWidth
               size="small"
               type="text"
               // className="w-100 c_input"
-              name="immobilie.typ.building.use.reside.totalArea"
-              value={formik.values?.immobilie?.typ?.building?.use?.reside?.totalArea}
+              name="immobilie.address.houseNo"
+              value={formik.values.immobilie?.address?.houseNo}
               onChange={formik.handleChange}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    m<sup>2</sup>
-                  </InputAdornment>
-                )
-              }}
             />
-          </Box>
+          </FieldWithTooltip>
+
+          <Typography as="p" fontSize="13px" color="error.main">
+            {formik.touched.no && formik.errors.no}
+          </Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <FieldWithTooltip
+            isDifference={formik.values?.isDifferent ?? false}
+            action={switchHandler}
+            name="immobilie.address.plz"
+            label={<Translations text="COMMON.ADDRESS.ZIP" />}
+            serverData={formik.values.immobilie?.address?.plz}
+            thirdPartyData={importImobile?.immobilie?.address?.plz}>
+            <TextField
+              fullWidth
+              size="small"
+              type="text"
+              // className="w-100 c_input"
+              name="immobilie.address.plz"
+              value={formik.values.immobilie?.address?.plz}
+              onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
+              onBlur={() => setFindCity((prev) => !prev)}
+              error={
+                formik.touched.immobilie?.address?.plz &&
+                Boolean(formik.errors?.immobilie?.address?.plz)
+              }
+              helperText={
+                formik.touched?.immobilie?.address?.plz && formik.errors?.immobilie?.address.plz
+              }
+            />
+          </FieldWithTooltip>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <FieldWithTooltip
+            isDifference={formik.values?.isDifferent ?? false}
+            action={switchHandler}
+            name="immobilie.address.ort"
+            label={<Translations text="COMMON.ADDRESS.LOCATION" />}
+            serverData={formik.values.immobilie?.address?.ort}
+            thirdPartyData={importImobile?.immobilie?.address?.ort}>
+            <FormControl fullWidth>
+              <Autocomplete
+                freeSolo
+                name="immobilie.address.ort"
+                onChange={(event, newValue) => {
+                  let city = newValue.Ortstteil
+                    ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                    : newValue.Ort;
+                  formik.setFieldValue('immobilie.address.ort', city || '');
+                }}
+                inputValue={formik.values.immobilie?.address?.ort}
+                onInputChange={(event, newInputValue) => {
+                  formik.setFieldValue('immobilie.address.ort', newInputValue || '');
+                }}
+                size="small"
+                disablePortal
+                id="city-old"
+                options={cities}
+                getOptionLabel={(option) =>
+                  option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
+                }
+                renderOption={(props, option) => (
+                  <Box component="li" {...props}>
+                    <Typography as="p">
+                      {option.Ort}
+                      {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                    </Typography>
+                  </Box>
+                )}
+                renderInput={(params) => <TextField {...params} name="immobilie.address.ort" />}
+              />
+            </FormControl>
+          </FieldWithTooltip>
+          <Typography as="label" variant="label1" mb={1}></Typography>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <FieldWithTooltip
+            isDifference={formik.values?.isDifferent ?? false}
+            action={switchHandler}
+            name="marketValue"
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />}
+            serverData={formik.values.marketValue}
+            thirdPartyData={importImobile?.marketValue}>
+            <TextField
+              fullWidth
+              size="small"
+              type="text"
+              // className="w-100 c_input"
+              name="marketValue"
+              value={formik.values.marketValue}
+              onChange={formik.handleChange}
+              error={formik.touched.marketValue && Boolean(formik.errors.marketValue)}
+              helperText={formik.touched.marketValue && formik.errors.marketValue}
+            />
+          </FieldWithTooltip>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <FieldWithTooltip
+            isDifference={formik.values?.isDifferent ?? false}
+            action={switchHandler}
+            name="immobilie.typ.building.use.reside.totalArea"
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.TOTAL_LIVING_SPACE" />}
+            serverData={formik.values.immobilie?.typ?.building?.use?.reside?.totalArea}
+            thirdPartyData={importImobile?.immobilie?.typ?.building?.use?.reside?.totalArea}>
+            <Box position="relative">
+              <TextField
+                fullWidth
+                size="small"
+                type="text"
+                // className="w-100 c_input"
+                name="immobilie.typ.building.use.reside.totalArea"
+                value={formik.values?.immobilie?.typ?.building?.use?.reside?.totalArea}
+                onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      m<sup>2</sup>
+                    </InputAdornment>
+                  )
+                }}
+              />
+            </Box>
+          </FieldWithTooltip>
         </Grid>
         <Grid item xs={12} sm={12}>
-          <Typography as="label" variant="label1" mb={1}>
-            <Translations text="HOUSEHOLD.FORM_FIELDS.HOW_IS_THE_PROPERTY_USES" />
-          </Typography>
-          <FormControl>
-            <RadioGroup
-              row
-              name="immobilie.typ.building.use.reside.typeOfUse['@type']"
-              value={formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']}
-              onChange={formik.handleChange}
-              aria-labelledby="demo-row-radio-buttons-group-label">
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value={TypeOfUseEnum.EIGENGENUTZT}
-                control={<Radio />}
-                label={<Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />}
-              />
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value={TypeOfUseEnum.VERMIETET}
-                control={<Radio />}
-                label={<Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />}
-              />
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value={TypeOfUseEnum.TEILVERMIETET}
-                control={<Radio />}
-                label={<Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />}
-              />
-            </RadioGroup>
-          </FormControl>
+          <FieldWithTooltip
+            isDifference={formik.values?.isDifferent ?? false}
+            action={switchHandler}
+            name="immobilie.typ.building.use.reside.typeOfUse['@type']"
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.HOW_IS_THE_PROPERTY_USES" />}
+            serverData={formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']}
+            thirdPartyData={
+              importImobile?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
+            }>
+            <FormControl>
+              <RadioGroup
+                row
+                name="immobilie.typ.building.use.reside.typeOfUse['@type']"
+                value={formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']}
+                onChange={formik.handleChange}
+                aria-labelledby="demo-row-radio-buttons-group-label">
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  value={TypeOfUseEnum.EIGENGENUTZT}
+                  control={<Radio />}
+                  label={<Translations text="HOUSEHOLD.FORM_FIELDS.SELF_USED" />}
+                />
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  value={TypeOfUseEnum.VERMIETET}
+                  control={<Radio />}
+                  label={<Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />}
+                />
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  value={TypeOfUseEnum.TEILVERMIETET}
+                  control={<Radio />}
+                  label={<Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />}
+                />
+              </RadioGroup>
+            </FormControl>
+          </FieldWithTooltip>
         </Grid>
         {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
           formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label1" mb={1}>
-              <Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />
-            </Typography>
-            <Box position="relative">
-              <TextField
-                size="small"
-                fullWidth
-                type="text"
-                className="w_100 c_input border_0"
-                name="immobilie.typ.building.use.reside.typeOfUse?.rentalIncomeNetColdMonthly"
-                value={
-                  formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse
-                    ?.rentalIncomeNetColdMonthly
-                }
-                onChange={formik.handleChange}
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
-              />
-            </Box>
+            <FieldWithTooltip
+              isDifference={formik.values?.isDifferent ?? false}
+              action={switchHandler}
+              name="immobilie.typ.building.use.reside.typeOfUse?.rentalIncomeNetColdMonthly"
+              label={<Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />}
+              serverData={
+                formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse
+                  ?.rentalIncomeNetColdMonthly
+              }
+              thirdPartyData={
+                importImobile?.immobilie?.typ?.building?.use?.reside?.typeOfUse
+                  ?.rentalIncomeNetColdMonthly
+              }>
+              <Box position="relative">
+                <TextField
+                  size="small"
+                  fullWidth
+                  type="text"
+                  className="w_100 c_input border_0"
+                  name="immobilie.typ.building.use.reside.typeOfUse?.rentalIncomeNetColdMonthly"
+                  value={
+                    formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse
+                      ?.rentalIncomeNetColdMonthly
+                  }
+                  onChange={formik.handleChange}
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
+                />
+              </Box>
+            </FieldWithTooltip>
           </Grid>
         )}
         {[TypeOfUseEnum.TEILVERMIETET].includes(
           formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
-            <>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />
-              </Typography>
+            <FieldWithTooltip
+              isDifference={formik.values?.isDifferent ?? false}
+              action={switchHandler}
+              name="immobilie.typ.building.use.reside.typeOfUse?.rentedSpace"
+              label={<Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />}
+              serverData={
+                formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace
+              }
+              thirdPartyData={
+                importImobile?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace
+              }>
               <Box position="relative">
                 <TextField
                   size="small"
@@ -355,7 +432,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
                   }}
                 />
               </Box>
-            </>
+            </FieldWithTooltip>
           </Grid>
         )}
         <Grid item xs={12}>

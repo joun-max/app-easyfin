@@ -517,7 +517,6 @@ export const mergeArrays = (server = [], thirdPartyData = []) => {
 
 // FUNCTION BASED OF _IDS
 export const mergeArraysWithDiffrences = (serverData, thirdPartyData) => {
-  
   const mergedData = [];
   const serverMap = new Map(serverData.map((item) => [item._id, item]));
 
@@ -583,6 +582,76 @@ export const mergeArraysWithDiffrences = (serverData, thirdPartyData) => {
   console.log(999999, mergedData);
   return mergedData;
 };
+
+// Helper function to deeply compare objects
+function deepCompareValues(serverObj, thirdPartyObj) {
+  if (typeof serverObj !== typeof thirdPartyObj) return true; // Types differ, flag difference
+
+  if (typeof thirdPartyObj === 'object' && thirdPartyObj !== null) {
+    if (Array.isArray(thirdPartyObj)) {
+      if (!Array.isArray(serverObj) || serverObj.length !== thirdPartyObj.length) return true;
+
+      for (let i = 0; i < thirdPartyObj.length; i++) {
+        if (deepCompareValues(serverObj[i], thirdPartyObj[i])) return true;
+      }
+    } else {
+      for (const key in thirdPartyObj) {
+        if (!(key in serverObj)) {
+          return true; // Key is missing on server side
+        }
+        if (deepCompareValues(serverObj[key], thirdPartyObj[key])) {
+          return true; // Recursively compare values
+        }
+      }
+    }
+  } else {
+    return serverObj !== thirdPartyObj; // Primitive comparison
+  }
+
+  return false; // No differences
+}
+
+export const mergeImmobileWithDifferences = (serverData = [], thirdPartyData = []) => {
+  const mergedData = [];
+  const serverMap = new Map(serverData.map((item) => [item._id, item]));
+
+  // Process thirdPartyData
+  thirdPartyData.forEach((thirdPartyItem) => {
+    const serverItem = serverMap.get(thirdPartyItem._id);
+
+    if (serverItem) {
+      // Check for deep differences
+      const isDifferent = thirdPartyItem ? deepCompareValues(serverItem, thirdPartyItem) : false;
+
+      mergedData.push({
+        isDifferent,
+        _id: thirdPartyItem._id,
+        ...serverItem, // Keep server item values
+        thirdPartyData: thirdPartyItem // Include third party item values for reference
+      });
+
+      serverMap.delete(thirdPartyItem._id); // Remove matched item from serverMap
+    } else {
+      // If thirdPartyData exists but not in serverData, mark it as isNew
+      mergedData.push({
+        isNew: true,
+        ...thirdPartyItem
+      });
+    }
+  });
+
+  // Remaining items in serverMap are new to thirdPartyData
+  serverMap.forEach((serverItem) => {
+    mergedData.push({
+      isNewServer: true,
+      _id: serverItem._id,
+      ...serverItem
+    });
+  });
+
+  return mergedData;
+};
+
 export const euCountry = [
   'DE',
   'FR',

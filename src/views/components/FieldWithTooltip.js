@@ -3,7 +3,15 @@ import { Box, Typography, Tooltip, Stack, IconButton } from '@mui/material';
 import { useRouter } from 'next/router';
 import { Icon } from '@iconify/react';
 
-const FieldWithTooltip = ({ name, label, serverData, thirdPartyData, children, action }) => {
+const FieldWithTooltip = ({
+  name,
+  label,
+  serverData,
+  thirdPartyData,
+  children,
+  action,
+  isDifference = true
+}) => {
   const isDifferent = serverData !== thirdPartyData;
   const router = useRouter();
   const { caseid, integrationid } = router.query;
@@ -12,7 +20,7 @@ const FieldWithTooltip = ({ name, label, serverData, thirdPartyData, children, a
   const shouldShowTooltip = caseid && integrationid;
   return (
     <>
-      {shouldShowTooltip && isDifferent ? (
+      {shouldShowTooltip && isDifferent && isDifference ? (
         <Box
           style={{
             position: 'relative',
@@ -69,9 +77,11 @@ const TitleComponent = ({ data, action, name }) => {
         <Typography as="p" color="common.white" variant="label4">
           Unterschied: {data}
         </Typography>
-        <IconButton size="small" onClick={() => action(name, data)}>
-          <Icon icon="icon-park-outline:switch" color="#fff" />
-        </IconButton>
+        {action && (
+          <IconButton size="small" onClick={() => action(name, data)}>
+            <Icon icon="icon-park-outline:switch" color="#fff" />
+          </IconButton>
+        )}
       </Stack>
     </>
   );

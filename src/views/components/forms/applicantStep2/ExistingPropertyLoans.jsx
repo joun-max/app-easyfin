@@ -16,7 +16,8 @@ import {
   Divider,
   InputAdornment,
   Accordion,
-  AccordionSummary
+  AccordionSummary,
+  useTheme
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useFormik } from 'formik';
@@ -32,7 +33,8 @@ import {
 } from '@/utils/LoanAppEnums ';
 
 import Translations from '@/layouts/components/Translations';
-import { getLoanTypeName } from '@/utils/hepler';
+import { getLoanTypeName, mergeImmobileWithDifferences } from '@/utils/hepler';
+import FieldWithTooltip from '../../FieldWithTooltip';
 
 function ExistingPropertyLoans({
   type = undefined,
@@ -44,9 +46,9 @@ function ExistingPropertyLoans({
 
   loanIndex
 }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const [expanded, setExpanded] = React.useState('panel1');
-
+  const theme = useTheme();
   const handleChange = (panel) => (event, newExpanded) => {
     setExpanded(newExpanded ? panel : false);
   };
@@ -74,12 +76,19 @@ function ExistingPropertyLoans({
   const formik = useFormik({
     initialValues:
       type === 'existingProperty'
-        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
+        ? mergeImmobileWithDifferences(
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList,
+            importData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
+          ).length > 0
           ? {
-              loanList:
+              loanList: mergeImmobileWithDifferences(
                 applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                  ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList,
+                importData.households?.['0']?.financialSituation?.existingImmobilienCapture
                   ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
+              )
             }
           : initialState
         : applicantData.financeObject?.loanListCapture?.loanList
@@ -202,9 +211,16 @@ function ExistingPropertyLoans({
     formik.submitForm();
   };
   const [inputValue, setInputValue] = useState('');
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
+  const lenderSwitch = (key, value) => {};
+
   return (
     <>
       <Stack direction="row" alignItems="center" gap={5}>
+        {console.log('654654654', formik.values)}
         <Box>
           <Stack
             direction="row"
@@ -236,13 +252,20 @@ function ExistingPropertyLoans({
               expanded={expanded === `immobilen-loan${index}`}
               onChange={handleChange(`immobilen-loan${index}`)}>
               <AccordionSummary
+                sx={
+                  item?.isNew
+                    ? { background: theme.palette.warning.light }
+                    : item?.isDifferent
+                      ? { background: theme.palette.error.light }
+                      : {}
+                }
                 aria-controls={`immobilen${index}d-content`}
                 id={`immobilen${index}d-header`}>
                 <Icon
                   icon="tabler:chevron-down"
                   width={22}
                   style={
-                    expanded === `immobilen${index}`
+                    expanded === `immobilen-loan${index}`
                       ? { rotate: '360deg', marginRight: '8px' }
                       : { rotate: '180deg', marginRight: '8px' }
                   }
@@ -258,116 +281,146 @@ function ExistingPropertyLoans({
                 paddingRight={2}
                 paddingBottom={2}>
                 <Grid item xs={12} sm={2}>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_TYPE" />
-                  </Typography>
-                  <FormControl fullWidth>
-                    <CsSelectSM
-                      name={`loanList[${index}]['@type']`}
-                      value={item?.['@type']}
-                      onChange={formik.handleChange}>
-                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
-                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN)}
-                      </MenuItem>
-                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}>
-                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN)}
-                      </MenuItem>
-                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}>
-                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN)}
-                      </MenuItem>
-                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}>
-                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN)}
-                      </MenuItem>
-                      <MenuItem value={ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}>
-                        {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN)}
-                      </MenuItem>
-                    </CsSelectSM>
-                  </FormControl>
+                  {console.log('ITEMSSSSSSSSSSS', item)}
+                  <FieldWithTooltip
+                    isDifference={item?.isDifferent ?? false}
+                    action={switchValueAction}
+                    name={`loanList[${index}]['@type']`}
+                    label={<Translations text="REAL_ESTATE.LOAN_FORM.LOAN_TYPE" />}
+                    serverData={item?.['@type']}
+                    thirdPartyData={item?.thirdPartyData?.['@type']}>
+                    <FormControl fullWidth>
+                      <CsSelectSM
+                        name={`loanList[${index}]['@type']`}
+                        value={item?.['@type']}
+                        onChange={formik.handleChange}>
+                        <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
+                          {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN)}
+                        </MenuItem>
+                        <MenuItem value={ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN}>
+                          {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_FOERDERDARLEHEN)}
+                        </MenuItem>
+                        <MenuItem value={ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN}>
+                          {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_IMMOBILIENDARLEHEN)}
+                        </MenuItem>
+                        <MenuItem value={ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN}>
+                          {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_PRIVATDARLEHEN)}
+                        </MenuItem>
+                        <MenuItem value={ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN}>
+                          {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_SONSTIGES_DARLEHEN)}
+                        </MenuItem>
+                      </CsSelectSM>
+                    </FormControl>
+                  </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={9}>
                   <Grid container>
                     <Grid item xs={12} sm={5}>
-                      <Typography as="label" variant="label4" mb={1}>
-                        <Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />
-                      </Typography>
-                      <FormControl fullWidth>
-                        <CsAutoCompleteSM
-                          size="small"
-                          value={
-                            item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              ? {
-                                  label: 'Sonstiger Darlehensgeber',
-                                  value: 'SONSTIGER_DARLEHENSGEBER'
+                      <FieldWithTooltip
+                        isDifference={item?.isDifferent ?? false}
+                        action={null}
+                        name={`loanList[${index}]['@type']`}
+                        label={<Translations text="REAL_ESTATE.LOAN_FORM.LENDER" />}
+                        serverData={
+                          item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
+                            ? 'Sonstiger Darlehensgeber'
+                            : lendersOptions.find(
+                                (option) => option.value === item?.lender?.productProvider
+                              )?.label || ''
+                        }
+                        thirdPartyData={
+                          item?.thirdPartyData?.lender?.['@type'] ===
+                          LenderEnum.SONSTIGER_DARLEHENSGEBER
+                            ? 'Sonstiger Darlehensgeber'
+                            : lendersOptions.find(
+                                (option) =>
+                                  option.value === item?.thirdPartyData?.lender?.productProvider
+                              )?.label || ''
+                        }>
+                        <FormControl fullWidth>
+                          <CsAutoCompleteSM
+                            size="small"
+                            value={
+                              item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
+                                ? {
+                                    label: 'Sonstiger Darlehensgeber',
+                                    value: 'SONSTIGER_DARLEHENSGEBER'
+                                  }
+                                : lendersOptions.find(
+                                    (option) => option.value === item?.lender?.productProvider
+                                  ) || null
+                            }
+                            inputValue={
+                              item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
+                                ? 'Sonstiger Darlehensgeber'
+                                : lendersOptions.find(
+                                    (option) => option.value === item?.lender?.productProvider
+                                  )?.label || ''
+                            }
+                            onChange={(event, newValue) => {
+                              if (newValue) {
+                                if (newValue.value === 'SONSTIGER_DARLEHENSGEBER') {
+                                  formik.setFieldValue(`loanList[${index}].lender`, {
+                                    '@type': LenderEnum.SONSTIGER_DARLEHENSGEBER,
+                                    name: ''
+                                  });
+                                } else {
+                                  formik.setFieldValue(`loanList[${index}].lender`, {
+                                    '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
+                                    productProvider: newValue.value
+                                  });
                                 }
-                              : lendersOptions.find(
-                                  (option) => option.value === item?.lender?.productProvider
-                                ) || null
-                          }
-                          inputValue={
-                            item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER
-                              ? 'Sonstiger Darlehensgeber'
-                              : lendersOptions.find(
-                                  (option) => option.value === item?.lender?.productProvider
-                                )?.label || ''
-                          }
-                          onChange={(event, newValue) => {
-                            if (newValue) {
-                              if (newValue.value === 'SONSTIGER_DARLEHENSGEBER') {
+                              } else {
+                                // Handle clearing the selection
                                 formik.setFieldValue(`loanList[${index}].lender`, {
-                                  '@type': LenderEnum.SONSTIGER_DARLEHENSGEBER,
+                                  '@type': '',
+                                  productProvider: '',
                                   name: ''
                                 });
-                              } else {
-                                formik.setFieldValue(`loanList[${index}].lender`, {
-                                  '@type': LenderEnum.PRODUKTANBIETER_DARLEHENSGEBER,
-                                  productProvider: newValue.value
-                                });
                               }
-                            } else {
-                              // Handle clearing the selection
-                              formik.setFieldValue(`loanList[${index}].lender`, {
-                                '@type': '',
-                                productProvider: '',
-                                name: ''
-                              });
-                            }
-                          }}
-                          id="controllable-states-demo"
-                          options={lendersOptions}
-                          getOptionLabel={(option) => (option ? option.label : '')}
-                          isOptionEqualToValue={(option, value) => option.value === value?.value}
-                          sx={{ width: 300 }}
-                          renderOption={(props, option) => {
-                            const { key, ...optionProps } = props;
-                            console.log('option', option);
-                            return (
-                              <Box key={key} component="li" {...optionProps}>
-                                {option.label}
-                              </Box>
-                            );
-                          }}
-                          renderInput={(params) => (
-                            <TextField
-                              sx={{ background: '#fff' }}
-                              name={`loanList[${index}].lender`}
-                              {...params}
-                              placeholder="Select bank"
-                            />
-                          )}
-                        />
-                      </FormControl>
+                            }}
+                            id="controllable-states-demo"
+                            options={lendersOptions}
+                            getOptionLabel={(option) => (option ? option.label : '')}
+                            isOptionEqualToValue={(option, value) => option.value === value?.value}
+                            sx={{ width: 300 }}
+                            renderOption={(props, option) => {
+                              const { key, ...optionProps } = props;
+                              console.log('option', option);
+                              return (
+                                <Box key={key} component="li" {...optionProps}>
+                                  {option.label}
+                                </Box>
+                              );
+                            }}
+                            renderInput={(params) => (
+                              <TextField
+                                sx={{ background: '#fff' }}
+                                name={`loanList[${index}].lender`}
+                                {...params}
+                                placeholder="Select bank"
+                              />
+                            )}
+                          />
+                        </FormControl>
+                      </FieldWithTooltip>
                     </Grid>
                     <Grid item xs={12} sm={4}>
                       {item.lender?.['@type'] === LenderEnum.SONSTIGER_DARLEHENSGEBER && (
                         <FormControl fullWidth>
-                          <Typography as="label" variant="label4" mb={1}>
-                            Sonstiger Darlehensgeber
-                          </Typography>
-                          <CsTextFieldSM
+                          <FieldWithTooltip
+                            isDifference={item?.isDifferent ?? false}
+                            action={switchValueAction}
                             name={`loanList[${index}].lender.name`}
-                            value={item.lender?.name}
-                            onChange={formik.handleChange}
-                          />
+                            label={' Sonstiger Darlehensgeber'}
+                            serverData={item?.lender?.name}
+                            thirdPartyData={item?.thirdPartyData?.lender?.name}>
+                            <CsTextFieldSM
+                              name={`loanList[${index}].lender.name`}
+                              value={item.lender?.name}
+                              onChange={formik.handleChange}
+                            />
+                          </FieldWithTooltip>
                         </FormControl>
                       )}
                     </Grid>
@@ -376,174 +429,229 @@ function ExistingPropertyLoans({
                   <Box mt={4}>
                     <Stack direction="row" alignItems="center" gap={3} flexWrap="wrap">
                       <Box flexBasis="15%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.MORTGAGE" />
-                        </Typography>
-                        <Box position="relative">
-                          <CsTextFieldSM
-                            fullWidth
-                            type="number"
-                            className="w_100 c_input border_0"
-                            name={`loanList[${index}].mortgage`}
-                            value={item.mortgage}
-                            onChange={formik.handleChange}
-                            InputProps={{
-                              endAdornment: <InputAdornment position="end">€</InputAdornment>
-                            }}
-                          />
-                        </Box>
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
+                          name={`loanList[${index}].mortgage`}
+                          label={<Translations text="REAL_ESTATE.LOAN_FORM.MORTGAGE" />}
+                          serverData={item?.mortgage}
+                          thirdPartyData={item?.thirdPartyData?.mortgage}>
+                          <Box position="relative">
+                            <CsTextFieldSM
+                              fullWidth
+                              type="number"
+                              className="w_100 c_input border_0"
+                              name={`loanList[${index}].mortgage`}
+                              value={item.mortgage}
+                              onChange={formik.handleChange}
+                              InputProps={{
+                                endAdornment: <InputAdornment position="end">€</InputAdornment>
+                              }}
+                            />
+                          </Box>
+                        </FieldWithTooltip>
                       </Box>
                       <Box flexBasis="15%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_AMOUNT" />
-                        </Typography>
-                        <Box position="relative">
-                          <CsTextFieldSM
-                            fullWidth
-                            type="number"
-                            className="w_100 c_input border_0"
-                            name={`loanList[${index}].loanAmount`}
-                            value={item.loanAmount}
-                            onChange={formik.handleChange}
-                            InputProps={{
-                              endAdornment: <InputAdornment position="end">€</InputAdornment>
-                            }}
-                          />
-                        </Box>
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
+                          name={`loanList[${index}].mortgage`}
+                          label={<Translations text="REAL_ESTATE.LOAN_FORM.LOAN_AMOUNT" />}
+                          serverData={item?.loanAmount}
+                          thirdPartyData={item?.thirdPartyData?.loanAmount}>
+                          <Box position="relative">
+                            <CsTextFieldSM
+                              fullWidth
+                              type="number"
+                              className="w_100 c_input border_0"
+                              name={`loanList[${index}].loanAmount`}
+                              value={item.loanAmount}
+                              onChange={formik.handleChange}
+                              InputProps={{
+                                endAdornment: <InputAdornment position="end">€</InputAdornment>
+                              }}
+                            />
+                          </Box>
+                        </FieldWithTooltip>
                       </Box>
                       <Box flexBasis="15%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.RATE" />
-                        </Typography>
-                        <Box position="relative">
-                          <CsTextFieldSM
-                            fullWidth
-                            type="number"
-                            className="w_100 c_input border_0"
-                            name={`loanList[${index}].monthlyRate`}
-                            value={item.monthlyRate}
-                            onChange={formik.handleChange}
-                            InputProps={{
-                              endAdornment: <InputAdornment position="end">€</InputAdornment>
-                            }}
-                          />
-                        </Box>
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
+                          name={`loanList[${index}].monthlyRate`}
+                          label={<Translations text="REAL_ESTATE.LOAN_FORM.RATE" />}
+                          serverData={item?.monthlyRate}
+                          thirdPartyData={item?.thirdPartyData?.monthlyRate}>
+                          <Box position="relative">
+                            <CsTextFieldSM
+                              fullWidth
+                              type="number"
+                              className="w_100 c_input border_0"
+                              name={`loanList[${index}].monthlyRate`}
+                              value={item.monthlyRate}
+                              onChange={formik.handleChange}
+                              InputProps={{
+                                endAdornment: <InputAdornment position="end">€</InputAdornment>
+                              }}
+                            />
+                          </Box>
+                        </FieldWithTooltip>
                       </Box>
                       <Box flexBasis="15%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.DEBIT_INTEREST" />
-                        </Typography>
-                        <Box position="relative">
-                          <CsTextFieldSM
-                            fullWidth
-                            type="number"
-                            className="w_100 c_input border_0"
-                            name={`loanList[${index}].targetInterest`}
-                            value={item.targetInterest}
-                            onChange={formik.handleChange}
-                            InputProps={{
-                              endAdornment: <InputAdornment position="end">%</InputAdornment>
-                            }}
-                          />
-                        </Box>
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
+                          name={`loanList[${index}].targetInterest`}
+                          label={<Translations text="REAL_ESTATE.LOAN_FORM.DEBIT_INTEREST" />}
+                          serverData={item?.targetInterest}
+                          thirdPartyData={item?.thirdPartyData?.targetInterest}>
+                          <Box position="relative">
+                            <CsTextFieldSM
+                              fullWidth
+                              type="number"
+                              className="w_100 c_input border_0"
+                              name={`loanList[${index}].targetInterest`}
+                              value={item.targetInterest}
+                              onChange={formik.handleChange}
+                              InputProps={{
+                                endAdornment: <InputAdornment position="end">%</InputAdornment>
+                              }}
+                            />
+                          </Box>
+                        </FieldWithTooltip>
                       </Box>
                       <Box flexBasis="15%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.INTEREST_RATE_FIXED_UNTIL" />
-                        </Typography>
-
-                        <CsTextFieldSM
-                          fullWidth
-                          type="date"
-                          className="w_100 c_input border_0"
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
                           name={`loanList[${index}].interestRateFixedUntil`}
-                          value={item.interestRateFixedUntil}
-                          onChange={formik.handleChange}
-                        />
+                          label={
+                            <Translations text="REAL_ESTATE.LOAN_FORM.INTEREST_RATE_FIXED_UNTIL" />
+                          }
+                          serverData={item?.interestRateFixedUntil}
+                          thirdPartyData={item?.thirdPartyData?.interestRateFixedUntil}>
+                          <CsTextFieldSM
+                            fullWidth
+                            type="date"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].interestRateFixedUntil`}
+                            value={item.interestRateFixedUntil}
+                            onChange={formik.handleChange}
+                          />
+                        </FieldWithTooltip>
                       </Box>
                       <Box flexBasis="15%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.END_OF_TERM" />
-                        </Typography>
-
-                        <CsTextFieldSM
-                          fullWidth
-                          type="date"
-                          className="w_100 c_input border_0"
-                          name={`loanList[${index}].endOfTerm`}
-                          value={item.endOfTerm}
-                          onChange={formik.handleChange}
-                        />
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
+                          name={`loanList[${index}].interestRateFixedUntil`}
+                          label={<Translations text="REAL_ESTATE.LOAN_FORM.END_OF_TERM" />}
+                          serverData={item?.endOfTerm}
+                          thirdPartyData={item?.thirdPartyData?.endOfTerm}>
+                          <CsTextFieldSM
+                            fullWidth
+                            type="date"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].endOfTerm`}
+                            value={item.endOfTerm}
+                            onChange={formik.handleChange}
+                          />
+                        </FieldWithTooltip>
                       </Box>
                       <Box flexBasis="15%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.CURRENT_REMAINING_DET" />
-                        </Typography>
-
-                        <CsTextFieldSM
-                          fullWidth
-                          type="number"
-                          className="w_100 c_input border_0"
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
                           name={`loanList[${index}].residualDebt.current`}
-                          value={item.residualDebt?.current}
-                          onChange={formik.handleChange}
-                        />
+                          label={
+                            <Translations text="REAL_ESTATE.LOAN_FORM.CURRENT_REMAINING_DET" />
+                          }
+                          serverData={item?.residualDebt?.current}
+                          thirdPartyData={item?.thirdPartyData?.residualDebt?.current}>
+                          <CsTextFieldSM
+                            fullWidth
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].residualDebt.current`}
+                            value={item.residualDebt?.current}
+                            onChange={formik.handleChange}
+                          />
+                        </FieldWithTooltip>
                       </Box>
                       <Box flexBasis="25%">
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.REMAINING_DEBT_AT_REDEMPTION_DATE" />
-                        </Typography>
-
-                        <CsTextFieldSM
-                          fullWidth
-                          type="number"
-                          className="w_100 c_input border_0"
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
                           name={`loanList[${index}].residualDebt.forTheReplacementDate`}
-                          value={item.residualDebt?.forTheReplacementDate}
-                          onChange={formik.handleChange}
-                        />
-                      </Box>
-                      <Box>
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.LOAN_ACCOUNT_NUMBER" />
-                        </Typography>
-
-                        <CsTextFieldSM
-                          fullWidth
-                          type="text"
-                          className="w_100 c_input border_0"
-                          name={`loanList[${index}].loanAccountNumber`}
-                          value={item.loanAccountNumber}
-                          onChange={formik.handleChange}
-                        />
-                      </Box>
-                      <Box>
-                        <Typography as="label" variant="label4" mb={1}>
-                          <Translations text="REAL_ESTATE.LOAN_FORM.PRIMARY_SCHOOL_TYPE" />
-                        </Typography>
-                        <FormControl>
-                          <RadioGroup
-                            row
-                            name={`loanList[${index}].primaryDebtType`}
-                            value={item.primaryDebtType}
+                          label={
+                            <Translations text="REAL_ESTATE.LOAN_FORM.REMAINING_DEBT_AT_REDEMPTION_DATE" />
+                          }
+                          serverData={item?.residualDebt?.forTheReplacementDate}
+                          thirdPartyData={
+                            item?.thirdPartyData?.residualDebt?.forTheReplacementDate
+                          }>
+                          <CsTextFieldSM
+                            fullWidth
+                            type="number"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].residualDebt.forTheReplacementDate`}
+                            value={item.residualDebt?.forTheReplacementDate}
                             onChange={formik.handleChange}
-                            aria-labelledby="demo-row-radio-buttons-group-label">
-                            <FormControlLabel
-                              sx={{ fontSize: '14px' }}
-                              value="BRIEF_GRUNDSCHULD"
-                              control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                              label={<Translations text="REAL_ESTATE.LOAN_FORM.LETTER_MORTGAGE" />}
-                            />
-                            <FormControlLabel
-                              sx={{ fontSize: '14px' }}
-                              value="BUCH_GRUNDSCHULD"
-                              control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                              label={
-                                <Translations text="REAL_ESTATE.LOAN_FORM.REGISTERED_MORTGAGE" />
-                              }
-                            />
-                          </RadioGroup>
-                        </FormControl>
+                          />
+                        </FieldWithTooltip>
+                      </Box>
+                      <Box>
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
+                          name={`loanList[${index}].loanAccountNumber`}
+                          label={<Translations text="REAL_ESTATE.LOAN_FORM.LOAN_ACCOUNT_NUMBER" />}
+                          serverData={item?.loanAccountNumber}
+                          thirdPartyData={item?.thirdPartyData?.loanAccountNumber}>
+                          <CsTextFieldSM
+                            fullWidth
+                            type="text"
+                            className="w_100 c_input border_0"
+                            name={`loanList[${index}].loanAccountNumber`}
+                            value={item.loanAccountNumber}
+                            onChange={formik.handleChange}
+                          />
+                        </FieldWithTooltip>
+                      </Box>
+                      <Box>
+                        <FieldWithTooltip
+                          isDifference={item?.isDifferent ?? false}
+                          action={switchValueAction}
+                          name={`loanList[${index}].primaryDebtType`}
+                          label={<Translations text="REAL_ESTATE.LOAN_FORM.PRIMARY_SCHOOL_TYPE" />}
+                          serverData={item?.primaryDebtType}
+                          thirdPartyData={item?.thirdPartyData?.primaryDebtType}>
+                          <FormControl>
+                            <RadioGroup
+                              row
+                              name={`loanList[${index}].primaryDebtType`}
+                              value={item.primaryDebtType}
+                              onChange={formik.handleChange}
+                              aria-labelledby="demo-row-radio-buttons-group-label">
+                              <FormControlLabel
+                                sx={{ fontSize: '14px' }}
+                                value="BRIEF_GRUNDSCHULD"
+                                control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                                label={
+                                  <Translations text="REAL_ESTATE.LOAN_FORM.LETTER_MORTGAGE" />
+                                }
+                              />
+                              <FormControlLabel
+                                sx={{ fontSize: '14px' }}
+                                value="BUCH_GRUNDSCHULD"
+                                control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                                label={
+                                  <Translations text="REAL_ESTATE.LOAN_FORM.REGISTERED_MORTGAGE" />
+                                }
+                              />
+                            </RadioGroup>
+                          </FormControl>
+                        </FieldWithTooltip>
                       </Box>
                     </Stack>
                   </Box>

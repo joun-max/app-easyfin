@@ -46,21 +46,21 @@ const DefaultPalette = (mode, skin) => {
       contrastText: whiteColor
     },
     error: {
-      light: '#ED6F70',
+      light: '#fca2a3',
       main: '#EA5455',
       dark: '#CE4A4B',
       contrastText: whiteColor
     },
     warning: {
-      light: '#FFAB5A',
+      light: '#ff9f4352',
       main: '#FF9F43',
-      dark: '#E08C3B',
+      dark: '#ff7d00',
       contrastText: whiteColor
     },
     info: {
-      light: '#1FD5EB',
-      main: '#00CFE8',
-      dark: '#00B6CC',
+      light: '#00cfe84f',
+      main: '#5ae4f4',
+      dark: '#00e4ff',
       contrastText: whiteColor
     },
     success: {
