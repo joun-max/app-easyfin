@@ -165,7 +165,7 @@ function PropertyBlock({ submitForms, collectData }) {
 
   const removeProperty = (index) => {
     // debugger; 
-      let refApplicant =
+    let refApplicant =
       applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
         ?.existingImmobilien;
     let remainImobile = refApplicant?.filter((immo, i) => immo?._id !== index);
