@@ -12,9 +12,15 @@ import {
 } from '@/utils/LoanAppEnums ';
 import { concat } from 'lodash';
 import Translations from '@/layouts/components/Translations';
+import {
+  mergeArrayObjects,
+  mergeImmobileWithDifferences,
+  newMerge,
+  parkingObjectMerge
+} from '@/utils/hepler';
 
 function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
-  const { applicantData, setApplicantData } = useAuth();
+  const { applicantData, setApplicantData, importData } = useAuth();
   const [captureParking, setCaptureParking] = useState(false);
   const handleCaptureParking = () => {
     setCaptureParking(true);
@@ -41,51 +47,93 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
   const setFieldFirstTime = () => {
     let space;
     if (type) {
-      space =
-        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien?.[editIndex].immobilie?.parkingSpacesCapture;
+      space = parkingObjectMerge(
+        applicantData.households?.[
+          '0'
+        ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien?.find(
+          (item) => item._id === editIndex
+        )?.immobilie?.parkingSpacesCapture,
+        importData.households?.[
+          '0'
+        ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien?.find(
+          (item) => item._id === editIndex
+        )?.immobilie?.parkingSpacesCapture
+      );
     } else {
-      space = applicantData.financeObject?.immobilie?.parkingSpacesCapture;
+      space = parkingObjectMerge(
+        applicantData?.financeObject?.immobilie?.parkingSpacesCapture,
+        importData?.financeObject?.immobilie?.parkingSpacesCapture
+      );
     }
-    if (space?.['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE) {
+    console.log('SPACE', space);
+    if (
+      space?.['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE ||
+      space?.['@type']?.thirdPartyData === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE
+    ) {
       setCaptureParking(true);
+      let parkingMap = space?.parkingSpaces?.isNew
+        ? space?.parkingSpaces?.thirdPartyData
+        : space?.parkingSpaces;
 
-      space?.parkingSpaces.map((parking) => {
+      console.log('SPACE', parkingMap);
+      parkingMap.map((parking) => {
         if (parking.typ === ParkingSpaceTypEnum.STELLPLATZ) {
           formik.setFieldValue(
             'parkingSpace',
-            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.STELLPLATZ)
+            parkingMap.filter(
+              (item) =>
+                item.typ === ParkingSpaceTypEnum.STELLPLATZ ||
+                item?.thirdPartyData?.typ === ParkingSpaceTypEnum.STELLPLATZ
+            )
           );
         }
         if (parking.typ === ParkingSpaceTypEnum.CARPORT) {
           formik.setFieldValue(
             'carport',
-            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.CARPORT)
+            parkingMap.filter(
+              (item) =>
+                item.typ === ParkingSpaceTypEnum.CARPORT ||
+                item?.thirdPartyData?.typ === ParkingSpaceTypEnum.CARPORT
+            )
           );
         }
         if (parking.typ === ParkingSpaceTypEnum.GARAGE) {
           formik.setFieldValue(
             'garage',
-            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.GARAGE)
+            parkingMap.filter(
+              (item) =>
+                item.typ === ParkingSpaceTypEnum.GARAGE ||
+                item?.thirdPartyData?.typ === ParkingSpaceTypEnum.GARAGE
+            )
           );
         }
         if (parking.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE) {
           formik.setFieldValue(
             'doubleGarage',
-            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE)
+            parkingMap.filter(
+              (item) =>
+                item.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE ||
+                item?.thirdPartyData?.typ === ParkingSpaceTypEnum.DOPPEL_GARAGE
+            )
           );
         }
         if (parking.typ === ParkingSpaceTypEnum.KELLER_GARAGE) {
           formik.setFieldValue(
             'basementGarage',
-            space?.parkingSpaces.filter((item) => item.typ === ParkingSpaceTypEnum.KELLER_GARAGE)
+            parkingMap.filter(
+              (item) =>
+                item.typ === ParkingSpaceTypEnum.KELLER_GARAGE ||
+                item?.thirdPartyData?.typ === ParkingSpaceTypEnum.KELLER_GARAGE
+            )
           );
         }
         if (parking.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ) {
           formik.setFieldValue(
             'undergroundParkingSpace',
-            space?.parkingSpaces.filter(
-              (item) => item.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ
+            parkingMap.filter(
+              (item) =>
+                item.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ ||
+                item?.thirdPartyData?.typ === ParkingSpaceTypEnum.TIEFGARAGEN_STELLPLATZ
             )
           );
         }

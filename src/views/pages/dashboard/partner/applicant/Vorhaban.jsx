@@ -30,6 +30,9 @@ import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBloc
 import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
 import { FormatNumber } from '@/utils/Formator';
 import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
+import { newMerge } from '@/utils/hepler';
+import FieldWithTooltip from '@/views/components/FieldWithTooltip';
+import { useRouter } from 'next/router';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const {
@@ -39,8 +42,11 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     financialNeedsCalculation,
     calculationResults,
     setCaculationResults,
-    getFianance
+    getFianance,
+    importData
   } = useAuth();
+  const route = useRouter();
+  let { caseid } = route.query;
 
   const [loanType, setLoanType] = useState('KAUF_NEUBAU_VOM_BAUTRAEGER');
   const [accordian, setAccordian] = useState({
@@ -152,13 +158,15 @@ function Vorhaban({ submitForms, setSubmitForms }) {
 
   // })
   const formik = useFormik({
-    initialValues: applicantData?.financeRequirement
-      ? applicantData?.financeRequirement
-      : initialState,
+    initialValues:
+      applicantData?.financeRequirement || importData?.financeRequirement
+        ? caseid
+          ? newMerge(applicantData?.financeRequirement, importData?.financeRequirement)
+          : applicantData?.financeRequirement
+        : initialState,
     //   validationSchema: Schema,
     onSubmit: (values) => {
       if (submitForms) {
-        console.log('asd', values);
         setApplicantData((prevState) => ({
           ...prevState,
           financeRequirement: {
@@ -275,34 +283,38 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           </Stack>
           <Box sx={accordian.financialNeed ? { display: 'block' } : { display: 'none' }}>
             <Box sx={{ background: '#fff', p: 3 }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
-              </Typography>
-              <FormControl sx={{ minWidth: '300px' }}>
-                <CsSelectSM
-                  className="border_0"
-                  value={formik.values.finPurpose?.['@type']}
-                  onChange={loanTypeHandler}>
-                  <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
-                  </MenuItem>
-                  <MenuItem value="KAUF">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
-                  </MenuItem>
-                  <MenuItem value="NEUBAU">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-                  </MenuItem>
-                  <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-                  </MenuItem>
-                  <MenuItem value="ANSCHLUSSFINANZIERUNG">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-                  </MenuItem>
-                  <MenuItem value="KAPITALBESCHAFFUNG">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-                  </MenuItem>
-                </CsSelectSM>
-              </FormControl>
+              <FieldWithTooltip
+                action={loanTypeHandler}
+                name=""
+                label={<Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />}
+                serverData={formik.values.finPurpose?.['@type']}
+                thirdPartyData={importData?.financeRequirement?.finPurpose?.['@type']}>
+                <FormControl sx={{ minWidth: '300px' }}>
+                  <CsSelectSM
+                    className="border_0"
+                    value={formik.values.finPurpose?.['@type']}
+                    onChange={loanTypeHandler}>
+                    <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+                    </MenuItem>
+                    <MenuItem value="KAUF">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+                    </MenuItem>
+                    <MenuItem value="NEUBAU">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                    </MenuItem>
+                    <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                    </MenuItem>
+                    <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                    </MenuItem>
+                    <MenuItem value="KAPITALBESCHAFFUNG">
+                      <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                    </MenuItem>
+                  </CsSelectSM>
+                </FormControl>
+              </FieldWithTooltip>
             </Box>
             <Box mt={4}>
               {getLoanTypeForm()}

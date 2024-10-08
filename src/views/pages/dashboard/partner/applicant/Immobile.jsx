@@ -16,12 +16,15 @@ import ImmoFormModernization from '@/views/components/forms/applicantStep2/ImmoF
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 
 function Immobile({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData } = useAuth();
+  const { applicantData, importData } = useAuth();
   const [destroyUse, setDestroyUse] = React.useState(false);
   const [haveLoans, setHaveLoans] = useState(false);
 
   useEffect(() => {
-    if (applicantData.financeObject?.loanListCapture?.loanList) {
+    if (
+      applicantData.financeObject?.loanListCapture?.loanList ||
+      importData?.financeObject?.loanListCapture?.loanList
+    ) {
       setHaveLoans(true);
     }
   }, []);

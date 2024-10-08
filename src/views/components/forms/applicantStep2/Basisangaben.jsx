@@ -26,6 +26,8 @@ import { zipCity } from '@/data/zipCity';
 import Translations from '@/layouts/components/Translations';
 import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
 import { Icon } from '@iconify/react';
+import { mergeImmobileObjects, mergeImmobileWithDifferences } from '@/utils/hepler';
+import FieldWithTooltip from '../../FieldWithTooltip';
 
 function Basisangaben({
   type,
@@ -35,19 +37,33 @@ function Basisangaben({
   submitForms,
   setSubmitForms
 }) {
-  const { applicantData, setApplicantData, setFormDirty } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const [findCity, setFindCity] = React.useState(false);
   const [cities, setCities] = React.useState([]);
   const formik = useFormik({
     initialValues:
       type === 'existingProperty'
-        ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien?.[editIndex]
-          ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-              ?.existingImmobilien?.[editIndex]
+        ? mergeImmobileWithDifferences(
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien,
+            importData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien
+          ).length > 0
+          ? mergeImmobileObjects(
+              applicantData.households?.[
+                '0'
+              ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.find(
+                (item) => item._id === editIndex
+              ),
+              importData.households?.[
+                '0'
+              ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.find(
+                (item) => item._id === editIndex
+              )
+            )
           : {}
-        : applicantData.financeObject
-          ? applicantData.financeObject
+        : applicantData.financeObject || importData.financeObject
+          ? mergeImmobileObjects(applicantData.financeObject, importData.financeObject)
           : {},
 
     onSubmit: (values) => {
@@ -87,8 +103,20 @@ function Basisangaben({
     formik.submitForm();
   };
 
+  const switchValueAction = (key, value) => {
+    if (name === "immobilie.typ['@type']") {
+      if (value === 'BAUGRUNDSTUECK') {
+        handleDestroyUse(true);
+      } else {
+        handleDestroyUse(false);
+      }
+    }
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form>
+      
       <Grid
         container
         columnSpacing={2}
@@ -97,134 +125,161 @@ function Basisangaben({
         width="100%"
         className={type ? 'bg_main applicant_form' : ''}>
         <Grid item xs={12} sm={5}>
-          <Typography as="label" variant="label4" mb={1}>
-            <Translations text="COMMON.ADDRESS.STREET" />
-          </Typography>
-          <CsTextFieldSM
-            fullWidth
-            type="text"
+          <FieldWithTooltip
+            isDifference={formik.values?.immobilie?.isDifferent ?? false}
+            action={switchValueAction}
             name="immobilie.address.street"
-            value={formik.values?.immobilie?.address?.street}
-            onChange={formik.handleChange}
-          />
+            label={<Translations text="COMMON.ADDRESS.STREET" />}
+            serverData={formik.values?.immobilie?.address?.street}
+            thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.street}>
+            <CsTextFieldSM
+              fullWidth
+              type="text"
+              name="immobilie.address.street"
+              value={formik.values?.immobilie?.address?.street}
+              onChange={formik.handleChange}
+            />
+          </FieldWithTooltip>
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.street && formik.errors.street}
           </Typography>
         </Grid>
         <Grid item xs={12} sm={1}>
-          <Typography as="label" variant="label4" mb={1}>
-            <Translations text="COMMON.ADDRESS.HOUSE_NO" />
-          </Typography>
-          <CsTextFieldSM
-            fullWidth
-            type="text"
+          <FieldWithTooltip
+            isDifference={formik.values?.immobilie?.isDifferent ?? false}
+            action={switchValueAction}
             name="immobilie.address.houseNo"
-            value={formik.values?.immobilie?.address?.houseNo}
-            onChange={formik.handleChange}
-          />
+            label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
+            serverData={formik.values?.immobilie?.address?.houseNo}
+            thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.houseNo}>
+            <Typography as="label" variant="label4" mb={1}></Typography>
+            <CsTextFieldSM
+              fullWidth
+              type="text"
+              name="immobilie.address.houseNo"
+              value={formik.values?.immobilie?.address?.houseNo}
+              onChange={formik.handleChange}
+            />
+          </FieldWithTooltip>
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.no && formik.errors.no}
           </Typography>
         </Grid>
         <Grid item xs={12} sm={2}>
-          <Typography as="label" variant="label4" mb={1}>
-            <Translations text="COMMON.ADDRESS.ZIP" />
-          </Typography>
-          <CsTextFieldSM
-            fullWidth
-            type="text"
+          <FieldWithTooltip
+            isDifference={formik.values?.immobilie?.isDifferent ?? false}
+            action={switchValueAction}
             name="immobilie.address.plz"
-            value={formik.values?.immobilie?.address?.plz}
-            onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
-            onBlur={() => setFindCity((prev) => !prev)}
-          />
+            label={<Translations text="COMMON.ADDRESS.ZIP" />}
+            serverData={formik.values?.immobilie?.address?.plz}
+            thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.plz}>
+            <CsTextFieldSM
+              fullWidth
+              type="text"
+              name="immobilie.address.plz"
+              value={formik.values?.immobilie?.address?.plz}
+              onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
+              onBlur={() => setFindCity((prev) => !prev)}
+            />
+          </FieldWithTooltip>
+
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.zipcode && formik.errors.zipcode}
           </Typography>
         </Grid>
         <Grid item xs={12} sm={4}>
-          <Typography as="label" variant="label4" mb={1}>
-            <Translations text="COMMON.ADDRESS.CITY" />
-          </Typography>
-
-          <CsAutoCompleteSM
-            freeSolo
+          <FieldWithTooltip
+            isDifference={formik.values?.immobilie?.isDifferent ?? false}
+            action={switchValueAction}
             name="immobilie.address.ort"
-            onChange={(event, newValue) => {
-              let city = newValue.Ortstteil
-                ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                : newValue.Ort;
-              formik.setFieldValue('immobilie.address.ort', city || '');
-            }}
-            inputValue={formik.values?.immobilie?.address?.ort}
-            onInputChange={(event, newInputValue) => {
-              formik.setFieldValue('immobilie.address.ort', newInputValue || '');
-            }}
-            size="small"
-            disablePortal
-            id="city-old"
-            options={cities}
-            getOptionLabel={(option) =>
-              option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
-            }
-            renderOption={(props, option) => (
-              <Box component="li" {...props}>
-                <Typography as="p">
-                  {option.Ort}
-                  {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                </Typography>
-              </Box>
-            )}
-            renderInput={(params) => <CsTextFieldSM {...params} name="immobilie.address.ort" />}
-          />
+            label={<Translations text="COMMON.ADDRESS.CITY" />}
+            serverData={formik.values?.immobilie?.address?.ort}
+            thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.ort}>
+            <CsAutoCompleteSM
+              freeSolo
+              name="immobilie.address.ort"
+              onChange={(event, newValue) => {
+                let city = newValue.Ortstteil
+                  ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                  : newValue.Ort;
+                formik.setFieldValue('immobilie.address.ort', city || '');
+              }}
+              inputValue={formik.values?.immobilie?.address?.ort}
+              onInputChange={(event, newInputValue) => {
+                formik.setFieldValue('immobilie.address.ort', newInputValue || '');
+              }}
+              size="small"
+              disablePortal
+              id="city-old"
+              options={cities}
+              getOptionLabel={(option) =>
+                option.Ortstteil ? option.Ort + '(' + option.Ortstteil + ')' : option.Ort || ''
+              }
+              renderOption={(props, option) => (
+                <Box component="li" {...props}>
+                  <Typography as="p">
+                    {option.Ort}
+                    {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                  </Typography>
+                </Box>
+              )}
+              renderInput={(params) => <CsTextFieldSM {...params} name="immobilie.address.ort" />}
+            />
+          </FieldWithTooltip>
+
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.city && formik.errors.city}
           </Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
-          <Typography as="label" variant="label4" mb={1}>
-            <Translations text="REAL_ESTATE.BASIC_INFO.TYPE_OF_PROPERTY" />
-          </Typography>
-          <FormControl fullWidth>
-            <CsSelectSM
-              name="immobilie.typ['@type']"
-              value={formik.values?.immobilie?.typ?.['@type']}
-              onChange={(e) => {
-                formik.setFieldValue(`immobilie.typ['@type']`, e.target.value);
-                if (e.target.value === 'BAUGRUNDSTUECK') {
-                  handleDestroyUse(true);
-                } else {
-                  handleDestroyUse(false);
-                }
-              }}>
-              <MenuItem value="">--select--</MenuItem>
-              <MenuItem value="EINFAMILIENHAUS">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
-              </MenuItem>
-              <MenuItem value="EIGENTUMSWOHNUNG">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
-              </MenuItem>
-              <MenuItem value="REIHENHAUS">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
-              </MenuItem>
-              <MenuItem value="DOPPELHAUSHAELFTE">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
-              </MenuItem>
-              <MenuItem value="ZWEIFAMILIENHAUS">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
-              </MenuItem>
-              {/* <MenuItem value="IMMOBILIE_OHNE_TYP">
+          <FieldWithTooltip
+            isDifference={formik.values?.immobilie?.isDifferent ?? false}
+            action={switchValueAction}
+            name="immobilie.typ['@type']"
+            label={<Translations text="REAL_ESTATE.BASIC_INFO.TYPE_OF_PROPERTY" />}
+            serverData={formik.values?.immobilie?.typ?.['@type']}
+            thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.['@type']}>
+            <FormControl fullWidth>
+              <CsSelectSM
+                name="immobilie.typ['@type']"
+                value={formik.values?.immobilie?.typ?.['@type']}
+                onChange={(e) => {
+                  formik.setFieldValue(`immobilie.typ['@type']`, e.target.value);
+                  if (e.target.value === 'BAUGRUNDSTUECK') {
+                    handleDestroyUse(true);
+                  } else {
+                    handleDestroyUse(false);
+                  }
+                }}>
+                <MenuItem value="EINFAMILIENHAUS">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
+                </MenuItem>
+                <MenuItem value="EIGENTUMSWOHNUNG">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
+                </MenuItem>
+                <MenuItem value="REIHENHAUS">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
+                </MenuItem>
+                <MenuItem value="DOPPELHAUSHAELFTE">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
+                </MenuItem>
+                <MenuItem value="ZWEIFAMILIENHAUS">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
+                </MenuItem>
+                {/* <MenuItem value="IMMOBILIE_OHNE_TYP">
                   <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
                 </MenuItem> */}
-              <MenuItem value="MEHRFAMILIENHAUS">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
-              </MenuItem>
+                <MenuItem value="MEHRFAMILIENHAUS">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
+                </MenuItem>
 
-              <MenuItem value="BAUGRUNDSTUECK">
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
-              </MenuItem>
-            </CsSelectSM>
-          </FormControl>
+                <MenuItem value="BAUGRUNDSTUECK">
+                  <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
+                </MenuItem>
+              </CsSelectSM>
+            </FormControl>
+          </FieldWithTooltip>
+
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.immobilie?.typ?.['@type'] &&
               formik.errors.immobilie?.typ?.['@type'].message}
@@ -232,26 +287,32 @@ function Basisangaben({
         </Grid>
         {/* plot size */}
         <Grid item xs={12} sm={3}>
-          <Typography as="label" variant="label4" mb={1}>
-            <Translations text="REAL_ESTATE.BASIC_INFO.PLOT_SIZE" />
-          </Typography>
-          <Box position="relative">
-            <CsTextFieldSM
-              fullWidth
-              type="text"
-              className="w_100 c_input border_0"
-              name="immobilie.typ.plotSize"
-              value={formik.values?.immobilie?.typ?.plotSize}
-              onChange={formik.handleChange}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    m<sup>2</sup>
-                  </InputAdornment>
-                )
-              }}
-            />
-          </Box>
+          <FieldWithTooltip
+            isDifference={formik.values?.immobilie?.isDifferent ?? false}
+            action={switchValueAction}
+            name="immobilie.typ.plotSize"
+            label={<Translations text="REAL_ESTATE.BASIC_INFO.PLOT_SIZE" />}
+            serverData={formik.values?.immobilie?.typ?.plotSize}
+            thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.plotSize}>
+            <Box position="relative">
+              <CsTextFieldSM
+                fullWidth
+                type="text"
+                className="w_100 c_input border_0"
+                name="immobilie.typ.plotSize"
+                value={formik.values?.immobilie?.typ?.plotSize}
+                onChange={formik.handleChange}
+                InputProps={{
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      m<sup>2</sup>
+                    </InputAdornment>
+                  )
+                }}
+              />
+            </Box>
+          </FieldWithTooltip>
+
           <Typography as="p" fontSize="13px" color="error.main">
             {formik.touched.plotSize && formik.errors.plotSize}
           </Typography>
@@ -259,52 +320,59 @@ function Basisangaben({
         {/* property type */}
         {['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.PROPERTY_TYPE" />
-            </Typography>
-            <FormControl>
-              <RadioGroup
-                name="immobilie.typ.propertyType"
-                value={formik.values?.immobilie?.typ?.propertyType}
-                onChange={formik.handleChange}>
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="UNBEBAUTES_WOHNGRUNDSTUECK"
-                  control={<Radio sx={{ padding: '5px' }} />}
-                  label={
-                    <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_RESIDENCIAL_PLOT" />
-                  }
-                />
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="UNBEBAUTES_MISCHGRUNDSTUECK"
-                  control={<Radio sx={{ padding: '5px' }} />}
-                  label={
-                    <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_MIXED_PLOT" />
-                  }
-                />
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="UNBEBAUTES_GEWERBEGRUNDSTUECK"
-                  control={<Radio sx={{ padding: '5px' }} />}
-                  label={
-                    <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_COMMERCIAL_PLOT" />
-                  }
-                />
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="LANDWIRTSCHAFTLICHES_GRUNDSTUECK"
-                  control={<Radio sx={{ padding: '5px' }} />}
-                  label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.AGRICULTURAL_PLOT" />}
-                />
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value="SONSTIGES_GRUNDSTUECK"
-                  control={<Radio sx={{ padding: '5px' }} />}
-                  label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.OTHER_TYPE" />}
-                />
-              </RadioGroup>
-            </FormControl>
+            <FieldWithTooltip
+              isDifference={formik.values?.immobilie?.isDifferent ?? false}
+              action={switchValueAction}
+              name="immobilie.typ.propertyType"
+              label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.PROPERTY_TYPE" />}
+              serverData={formik.values?.immobilie?.typ?.propertyType}
+              thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.propertyType}>
+              <FormControl>
+                <RadioGroup
+                  name="immobilie.typ.propertyType"
+                  value={formik.values?.immobilie?.typ?.propertyType}
+                  onChange={formik.handleChange}>
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="UNBEBAUTES_WOHNGRUNDSTUECK"
+                    control={<Radio sx={{ padding: '5px' }} />}
+                    label={
+                      <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_RESIDENCIAL_PLOT" />
+                    }
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="UNBEBAUTES_MISCHGRUNDSTUECK"
+                    control={<Radio sx={{ padding: '5px' }} />}
+                    label={
+                      <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_MIXED_PLOT" />
+                    }
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="UNBEBAUTES_GEWERBEGRUNDSTUECK"
+                    control={<Radio sx={{ padding: '5px' }} />}
+                    label={
+                      <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.UNBUILD_COMMERCIAL_PLOT" />
+                    }
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="LANDWIRTSCHAFTLICHES_GRUNDSTUECK"
+                    control={<Radio sx={{ padding: '5px' }} />}
+                    label={
+                      <Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.AGRICULTURAL_PLOT" />
+                    }
+                  />
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="SONSTIGES_GRUNDSTUECK"
+                    control={<Radio sx={{ padding: '5px' }} />}
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.OTHER_TYPE" />}
+                  />
+                </RadioGroup>
+              </FormControl>
+            </FieldWithTooltip>
           </Grid>
         )}
         {/* building object */}
@@ -329,16 +397,23 @@ function Basisangaben({
           ].includes(formik.values?.immobilie?.typ?.['@type']) && (
             <>
               <Grid item xs={12} sm={3}>
-                <Typography as="label" variant="label4" mb={1}>
-                  <Translations text="REAL_ESTATE.BASIC_INFO.YEAR_OF_CONSTRUCTION" />
-                </Typography>
-                <CsTextFieldSM
-                  fullWidth
-                  type="number"
+                <FieldWithTooltip
+                  isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                  action={switchValueAction}
                   name="immobilie.typ.building.constructionYear"
-                  value={formik.values?.immobilie?.typ?.building?.constructionYear}
-                  onChange={formik.handleChange}
-                />
+                  label={<Translations text="REAL_ESTATE.BASIC_INFO.YEAR_OF_CONSTRUCTION" />}
+                  serverData={formik.values?.immobilie?.typ?.building?.constructionYear}
+                  thirdPartyData={
+                    formik.values?.immobilie?.thirdParty?.typ?.building?.constructionYear
+                  }>
+                  <CsTextFieldSM
+                    fullWidth
+                    type="number"
+                    name="immobilie.typ.building.constructionYear"
+                    value={formik.values?.immobilie?.typ?.building?.constructionYear}
+                    onChange={formik.handleChange}
+                  />
+                </FieldWithTooltip>
               </Grid>
             </>
           )}
@@ -348,37 +423,41 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.HOUSE_TYPE" />
-            </Typography>
-
-            <RadioGroup
-              row
-              onChange={formik.handleChange}
+            <FieldWithTooltip
+              isDifference={formik.values?.immobilie?.isDifferent ?? false}
+              action={switchValueAction}
               name="immobilie.typ.houseType"
-              value={formik.values?.immobilie?.typ?.houseType}>
-              {formik.values?.immobilie?.typ?.['@type'] !== 'REIHENHAUS' && (
+              label={<Translations text="REAL_ESTATE.BASIC_INFO.HOUSE_TYPE" />}
+              serverData={formik.values?.immobilie?.typ?.houseType}
+              thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.houseType}>
+              <RadioGroup
+                row
+                onChange={formik.handleChange}
+                name="immobilie.typ.houseType"
+                value={formik.values?.immobilie?.typ?.houseType}>
+                {formik.values?.immobilie?.typ?.['@type'] !== 'REIHENHAUS' && (
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    value="FREISTEHEND"
+                    control={<Radio sx={{ padding: '5px' }} />}
+                    label={<Translations text="REAL_ESTATE.BASIC_INFO.DETACHED_HOUSE" />}
+                  />
+                )}
+
                 <FormControlLabel
                   sx={{ fontSize: '14px' }}
-                  value="FREISTEHEND"
+                  value="KOPFHAUS"
                   control={<Radio sx={{ padding: '5px' }} />}
-                  label={<Translations text="REAL_ESTATE.BASIC_INFO.DETACHED_HOUSE" />}
+                  label={<Translations text="REAL_ESTATE.BASIC_INFO.END_OF_TERRACE_HOUSE" />}
                 />
-              )}
-
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value="KOPFHAUS"
-                control={<Radio sx={{ padding: '5px' }} />}
-                label={<Translations text="REAL_ESTATE.BASIC_INFO.END_OF_TERRACE_HOUSE" />}
-              />
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value="MITTELHAUS"
-                control={<Radio sx={{ padding: '5px' }} />}
-                label={<Translations text="REAL_ESTATE.BASIC_INFO.MID_TERRACE_HOUSE" />}
-              />
-            </RadioGroup>
+                <FormControlLabel
+                  sx={{ fontSize: '14px' }}
+                  value="MITTELHAUS"
+                  control={<Radio sx={{ padding: '5px' }} />}
+                  label={<Translations text="REAL_ESTATE.BASIC_INFO.MID_TERRACE_HOUSE" />}
+                />
+              </RadioGroup>
+            </FieldWithTooltip>
           </Grid>
         )}
         {/* Granny flat */}
@@ -386,30 +465,35 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.GRANNY_FLAT" />
-            </Typography>
-            <FormControl>
-              <RadioGroup
-                row
-                onChange={formik.handleChange}
-                aria-labelledby="demo-row-radio-buttons-group-label"
-                name="immobilie.typ.grannyFlatPresent"
-                value={formik.values?.immobilie?.typ?.grannyFlatPresent}>
-                <CsFomControlLabel
-                  sx={{ fontSize: '12px !important' }}
-                  value={true}
-                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label={<Translations text="COMMON.YES" />}
-                />
-                <CsFomControlLabel
-                  sx={{ fontSize: '12px !important' }}
-                  value={false}
-                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label={<Translations text="COMMON.NO" />}
-                />
-              </RadioGroup>
-            </FormControl>
+            <FieldWithTooltip
+              isDifference={formik.values?.immobilie?.isDifferent ?? false}
+              action={switchValueAction}
+              name="immobilie.typ.grannyFlatPresent"
+              label={<Translations text="REAL_ESTATE.BASIC_INFO.GRANNY_FLAT" />}
+              serverData={formik.values?.immobilie?.typ?.grannyFlatPresent}
+              thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.grannyFlatPresent}>
+              <FormControl>
+                <RadioGroup
+                  row
+                  onChange={formik.handleChange}
+                  aria-labelledby="demo-row-radio-buttons-group-label"
+                  name="immobilie.typ.grannyFlatPresent"
+                  value={formik.values?.immobilie?.typ?.grannyFlatPresent}>
+                  <CsFomControlLabel
+                    sx={{ fontSize: '12px !important' }}
+                    value={true}
+                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                    label={<Translations text="COMMON.YES" />}
+                  />
+                  <CsFomControlLabel
+                    sx={{ fontSize: '12px !important' }}
+                    value={false}
+                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                    label={<Translations text="COMMON.NO" />}
+                  />
+                </RadioGroup>
+              </FormControl>
+            </FieldWithTooltip>
           </Grid>
         )}
         {[
@@ -423,45 +507,58 @@ function Basisangaben({
         ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_FLOORS" />
-              </Typography>
-
-              <CsTextFieldSM
-                type="text"
-                className="w_100 c_input border_0"
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
                 name="immobilie.typ.building.numberOfFloors"
-                value={formik.values?.immobilie?.typ?.building?.numberOfFloors}
-                onChange={formik.handleChange}
-                sx={{ maxWidth: { xs: '100%', sm: '30%' } }}
-              />
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_FLOORS" />}
+                serverData={formik.values?.immobilie?.typ?.building?.numberOfFloors}
+                thirdPartyData={
+                  formik.values?.immobilie?.thirdParty?.typ?.building?.numberOfFloors
+                }>
+                <CsTextFieldSM
+                  type="text"
+                  className="w_100 c_input border_0"
+                  name="immobilie.typ.building.numberOfFloors"
+                  value={formik.values?.immobilie?.typ?.building?.numberOfFloors}
+                  onChange={formik.handleChange}
+                  sx={{ maxWidth: { xs: '100%', sm: '30%' } }}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={3}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.CONSTRUCTION_METHOD" />
-              </Typography>
-              <FormControl fullwidth>
-                <CsSelectSM
-                  name="immobilie.typ.building.constructionMethod"
-                  value={formik.values?.immobilie?.typ?.building?.constructionMethod}
-                  onChange={formik.handleChange}>
-                  <MenuItem value="MASSIV">
-                    <Translations text="REAL_ESTATE.BASIC_INFO.SOLID" />
-                  </MenuItem>
-                  <MenuItem value="HOLZ">
-                    <Translations text="REAL_ESTATE.BASIC_INFO.WOOD" />
-                  </MenuItem>
-                  <MenuItem value="GLAS_STAHL">
-                    <Translations text="REAL_ESTATE.BASIC_INFO.GLASS_STEEL" />
-                  </MenuItem>
-                  <MenuItem value="FACHWERK_MIT_ZIEGELN">
-                    <Translations text="REAL_ESTATE.BASIC_INFO.TIMBER_BRICKS" />
-                  </MenuItem>
-                  <MenuItem value="FACHWERK_MIT_STROH_LEHM">
-                    <Translations text="REAL_ESTATE.BASIC_INFO.TIMBER_STRAW_CLAY" />
-                  </MenuItem>
-                </CsSelectSM>
-              </FormControl>
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
+                name="immobilie.typ.building.constructionMethod"
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.CONSTRUCTION_METHOD" />}
+                serverData={formik.values?.immobilie?.typ?.building?.constructionMethod}
+                thirdPartyData={
+                  formik.values?.immobilie?.thirdParty?.typ?.building?.constructionMethod
+                }>
+                <FormControl fullwidth>
+                  <CsSelectSM
+                    name="immobilie.typ.building.constructionMethod"
+                    value={formik.values?.immobilie?.typ?.building?.constructionMethod}
+                    onChange={formik.handleChange}>
+                    <MenuItem value="MASSIV">
+                      <Translations text="REAL_ESTATE.BASIC_INFO.SOLID" />
+                    </MenuItem>
+                    <MenuItem value="HOLZ">
+                      <Translations text="REAL_ESTATE.BASIC_INFO.WOOD" />
+                    </MenuItem>
+                    <MenuItem value="GLAS_STAHL">
+                      <Translations text="REAL_ESTATE.BASIC_INFO.GLASS_STEEL" />
+                    </MenuItem>
+                    <MenuItem value="FACHWERK_MIT_ZIEGELN">
+                      <Translations text="REAL_ESTATE.BASIC_INFO.TIMBER_BRICKS" />
+                    </MenuItem>
+                    <MenuItem value="FACHWERK_MIT_STROH_LEHM">
+                      <Translations text="REAL_ESTATE.BASIC_INFO.TIMBER_STRAW_CLAY" />
+                    </MenuItem>
+                  </CsSelectSM>
+                </FormControl>
+              </FieldWithTooltip>
             </Grid>
           </>
         )}
@@ -471,30 +568,35 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.PREFABRICATED_HOUSE" />
-            </Typography>
-            <FormControl>
-              <RadioGroup
-                row
-                onChange={formik.handleChange}
-                aria-labelledby="demo-row-radio-buttons-group-label"
-                name="immobilie.typ.prefabHouse"
-                value={formik.values?.immobilie?.typ?.prefabHouse}>
-                <CsFomControlLabel
-                  sx={{ fontSize: '12px !important' }}
-                  value="true"
-                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label={<Translations text="COMMON.YES" />}
-                />
-                <CsFomControlLabel
-                  sx={{ fontSize: '12px !important' }}
-                  value="false"
-                  control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                  label={<Translations text="COMMON.NO" />}
-                />
-              </RadioGroup>
-            </FormControl>
+            <FieldWithTooltip
+              isDifference={formik.values?.immobilie?.isDifferent ?? false}
+              action={switchValueAction}
+              name="immobilie.typ.prefabHouse"
+              label={<Translations text="REAL_ESTATE.BASIC_INFO.PREFABRICATED_HOUSE" />}
+              serverData={formik.values?.immobilie?.typ?.prefabHouse}
+              thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.prefabHouse}>
+              <FormControl>
+                <RadioGroup
+                  row
+                  onChange={formik.handleChange}
+                  aria-labelledby="demo-row-radio-buttons-group-label"
+                  name="immobilie.typ.prefabHouse"
+                  value={formik.values?.immobilie?.typ?.prefabHouse}>
+                  <CsFomControlLabel
+                    sx={{ fontSize: '12px !important' }}
+                    value="true"
+                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                    label={<Translations text="COMMON.YES" />}
+                  />
+                  <CsFomControlLabel
+                    sx={{ fontSize: '12px !important' }}
+                    value="false"
+                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                    label={<Translations text="COMMON.NO" />}
+                  />
+                </RadioGroup>
+              </FormControl>
+            </FieldWithTooltip>
           </Grid>
         )}
         {/* Useable areas */}
@@ -508,72 +610,82 @@ function Basisangaben({
           <>
             <Grid item xs={12}></Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.ATTIC" />
-              </Typography>
-              <FormControl fullWidth>
-                <RadioGroup
-                  aria-labelledby="demo-controlled-radio-buttons-group"
-                  name="immobilie.typ.usableSpace.topFloor"
-                  value={formik.values?.immobilie?.typ?.usableSpace?.topFloor}
-                  onChange={formik.handleChange}>
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value="VOLL_AUSGEBAUT"
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="REAL_ESTATE.BASIC_INFO.FULLY_DEVELOPED" />}
-                  />
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value="TEILWEISE_AUSGEBAUT"
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="REAL_ESTATE.BASIC_INFO.PARTIALLY_DEVELOPED" />}
-                  />
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value="NICHT_AUSGEBAUT"
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="REAL_ESTATE.BASIC_INFO.NOT_DEVELOPED" />}
-                  />
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value="FLACHDACH"
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="REAL_ESTATE.BASIC_INFO.FLAT_ROOF" />}
-                  />
-                </RadioGroup>
-              </FormControl>
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
+                name="immobilie.typ.usableSpace.topFloor"
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.ATTIC" />}
+                serverData={formik.values?.immobilie?.typ?.usableSpace?.topFloor}
+                thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.usableSpace?.topFloor}>
+                <FormControl fullWidth>
+                  <RadioGroup
+                    aria-labelledby="demo-controlled-radio-buttons-group"
+                    name="immobilie.typ.usableSpace.topFloor"
+                    value={formik.values?.immobilie?.typ?.usableSpace?.topFloor}
+                    onChange={formik.handleChange}>
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value="VOLL_AUSGEBAUT"
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="REAL_ESTATE.BASIC_INFO.FULLY_DEVELOPED" />}
+                    />
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value="TEILWEISE_AUSGEBAUT"
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="REAL_ESTATE.BASIC_INFO.PARTIALLY_DEVELOPED" />}
+                    />
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value="NICHT_AUSGEBAUT"
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="REAL_ESTATE.BASIC_INFO.NOT_DEVELOPED" />}
+                    />
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value="FLACHDACH"
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="REAL_ESTATE.BASIC_INFO.FLAT_ROOF" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />
-              </Typography>
-              <FormControl fullWidth>
-                <RadioGroup
-                  aria-labelledby="demo-controlled-radio-buttons-group"
-                  name="immobilie.typ.usableSpace.basement"
-                  value={formik.values?.immobilie?.typ?.usableSpace?.basement}
-                  onChange={formik.handleChange}>
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value="UNTERKELLERT"
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />}
-                  />
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value="TEILWEISE_UNTERKELLERT"
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="REAL_ESTATE.BASIC_INFO.PARTIALLY_BASEMENT" />}
-                  />
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value="NICHT_UNTERKELLERT"
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_BASEMENT" />}
-                  />
-                </RadioGroup>
-              </FormControl>
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
+                name="immobilie.typ.usableSpace.basement"
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />}
+                serverData={formik.values?.immobilie?.typ?.usableSpace?.basement}
+                thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.usableSpace?.basement}>
+                <FormControl fullWidth>
+                  <RadioGroup
+                    aria-labelledby="demo-controlled-radio-buttons-group"
+                    name="immobilie.typ.usableSpace.basement"
+                    value={formik.values?.immobilie?.typ?.usableSpace?.basement}
+                    onChange={formik.handleChange}>
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value="UNTERKELLERT"
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />}
+                    />
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value="TEILWEISE_UNTERKELLERT"
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="REAL_ESTATE.BASIC_INFO.PARTIALLY_BASEMENT" />}
+                    />
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value="NICHT_UNTERKELLERT"
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_BASEMENT" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </FieldWithTooltip>
             </Grid>
           </>
         )}
@@ -583,7 +695,7 @@ function Basisangaben({
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#222', borderWidth: '1px' }} />
             </Grid>
-            <Grid item xs={12} sx={{display:"flex",flexDirection:"row",gap:2}}>
+            <Grid item xs={12} sx={{ display: 'flex', flexDirection: 'row', gap: 2 }}>
               <Typography as="p" variant="label1">
                 <Translations text="REAL_ESTATE.BASIC_INFO.CO_OWNERSHIP" />
               </Typography>
@@ -596,18 +708,24 @@ function Basisangaben({
               </Tooltip>
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.PROPORTION" />
-              </Typography>
-
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="w_100 c_input border_0"
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
                 name="immobilie.typ.coOwnershipShare.portion"
-                value={formik.values?.immobilie?.typ?.coOwnershipShare?.portion}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.PROPORTION" />}
+                serverData={formik.values?.immobilie?.typ?.coOwnershipShare?.portion}
+                thirdPartyData={
+                  formik.values?.immobilie?.thirdParty?.typ?.coOwnershipShare?.portion
+                }>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="w_100 c_input border_0"
+                  name="immobilie.typ.coOwnershipShare.portion"
+                  value={formik.values?.immobilie?.typ?.coOwnershipShare?.portion}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={1}>
               <Typography as="p" variant="label1">
@@ -623,18 +741,22 @@ function Basisangaben({
               </Typography>
             </Grid>
             <Grid item xs={12} sm={4}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.TOTALLY" />
-              </Typography>
-
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="w_100 c_input border_0"
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
                 name="immobilie.typ.coOwnershipShare.total"
-                value={formik.values?.immobilie?.typ?.coOwnershipShare?.total}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.TOTALLY" />}
+                serverData={formik.values?.immobilie?.typ?.coOwnershipShare?.total}
+                thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.coOwnershipShare?.total}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="w_100 c_input border_0"
+                  name="immobilie.typ.coOwnershipShare.total"
+                  value={formik.values?.immobilie?.typ?.coOwnershipShare?.total}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#222', borderWidth: '1px' }} />
@@ -646,18 +768,22 @@ function Basisangaben({
         ) && (
           <>
             <Grid item xs={12} sm={6}>
-              <Typography as="label" variant="label4" mb={1}>
-                <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_RESIDENTIAL_UNITS" />
-              </Typography>
-
-              <CsTextFieldSM
-                fullWidth
-                type="number"
-                className="w_100 c_input border_0"
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
                 name="immobilie.typ.noOfResiUnitsInProperty"
-                value={formik.values?.immobilie?.typ?.noOfResiUnitsInProperty}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_RESIDENTIAL_UNITS" />}
+                serverData={formik.values?.immobilie?.typ?.noOfResiUnitsInProperty}
+                thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.noOfResiUnitsInProperty}>
+                <CsTextFieldSM
+                  fullWidth
+                  type="number"
+                  className="w_100 c_input border_0"
+                  name="immobilie.typ.noOfResiUnitsInProperty"
+                  value={formik.values?.immobilie?.typ?.noOfResiUnitsInProperty}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </Grid>
           </>
         )}
@@ -665,33 +791,42 @@ function Basisangaben({
           formik.values?.immobilie?.typ?.['@type']
         ) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_COMMERCIAL_UNITS" />
-            </Typography>
-
-            <CsTextFieldSM
-              fullWidth
-              type="number"
-              className="w_100 c_input border_0"
-              name="immobilie.typ.noOfCommUnitsInProperty"
-              value={formik.values?.immobilie?.typ?.noOfCommUnitsInProperty}
-              onChange={formik.handleChange}
-            />
+            <FieldWithTooltip
+              isDifference={formik.values?.immobilie?.isDifferent ?? false}
+              action={switchValueAction}
+              name="immobilie.typ.noOfResiUnitsInProperty"
+              label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_COMMERCIAL_UNITS" />}
+              serverData={formik.values?.immobilie?.typ?.noOfCommUnitsInProperty}
+              thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.noOfCommUnitsInProperty}>
+              <CsTextFieldSM
+                fullWidth
+                type="number"
+                className="w_100 c_input border_0"
+                name="immobilie.typ.noOfCommUnitsInProperty"
+                value={formik.values?.immobilie?.typ?.noOfCommUnitsInProperty}
+                onChange={formik.handleChange}
+              />
+            </FieldWithTooltip>
           </Grid>
         )}
         {['EIGENTUMSWOHNUNG'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="REAL_ESTATE.BASIC_INFO.DESIGNATION_HOUSING_UNIT" />
-            </Typography>
-            <CsTextFieldSM
-              fullWidth
-              type="text"
-              className="w_100 c_input border_0"
+            <FieldWithTooltip
+              isDifference={formik.values?.immobilie?.isDifferent ?? false}
+              action={switchValueAction}
               name="immobilie.typ.designationResiUnit"
-              value={formik.values?.immobilie?.typ?.designationResiUnit}
-              onChange={formik.handleChange}
-            />
+              label={<Translations text="REAL_ESTATE.BASIC_INFO.DESIGNATION_HOUSING_UNIT" />}
+              serverData={formik.values?.mmobilie?.typ?.designationResiUnit}
+              thirdPartyData={formik.values?.thirdParty?.mmobilie?.typ?.designationResiUnit}>
+              <CsTextFieldSM
+                fullWidth
+                type="text"
+                className="w_100 c_input border_0"
+                name="immobilie.typ.designationResiUnit"
+                value={formik.values?.immobilie?.typ?.designationResiUnit}
+                onChange={formik.handleChange}
+              />
+            </FieldWithTooltip>
           </Grid>
         )}
       </Grid>

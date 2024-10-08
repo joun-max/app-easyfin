@@ -17,17 +17,27 @@ import FinanceRequestPopup from '@/views/components/FinanceRequestPopup';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
+import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 
-function AnnuityLoan({ close, editKey = undefined, amount }) {
-  const { applicantData, setApplicantData, calculationResults, setCaculationResults, getFianance } =
-    useAuth();
+function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
+  const {
+    applicantData,
+    setApplicantData,
+    calculationResults,
+    setCaculationResults,
+    getFianance,
+    importData
+  } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {
     setAnchorEl(event.currentTarget);
     setOpen((previousOpen) => !previousOpen);
   };
-
+  let finId = editKey ? applicantData?.financeRequirement?.financingModules?.[editKey]._id : null;
+  const importDetails = finId
+    ? importData?.financeRequirement?.financingModules.find((item) => item._id === finId)
+    : null;
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
@@ -123,8 +133,13 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
     }
   };
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <>
+      {console.log('fmodule', fmodule)}
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography as="p" variant="h5">
           <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />
@@ -137,47 +152,52 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
         <Grid container spacing={4} mt={3}>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="loanAmount"
-                value={formik.values?.loanAmount}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />}
+                serverData={formik.values?.loanAmount}
+                thirdPartyData={fmodule?.thirdPartyData?.loanAmount}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
+                  name="loanAmount"
+                  value={formik.values?.loanAmount}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <Translations text="COMMON.YEARS" />
-                    </InputAdornment>
-                  )
-                }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="annuityDetails.fixedInterestInyears"
-                value={formik.values?.annuityDetails?.fixedInterestInyears}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />}
+                serverData={formik.values?.annuityDetails?.fixedInterestInyears}
+                thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.fixedInterestInyears}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Translations text="COMMON.YEARS" />
+                      </InputAdornment>
+                    )
+                  }}
+                  name="annuityDetails.fixedInterestInyears"
+                  value={formik.values?.annuityDetails?.fixedInterestInyears}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.REPAYMENT_REQUEST" />
-              </Typography>
               <Box
                 onClick={handlePoper}
                 sx={{
@@ -226,72 +246,90 @@ function AnnuityLoan({ close, editKey = undefined, amount }) {
             </FormControl>
           </Grid>
           <Grid item xs={12}>
-            <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.SPECIAL_REPAYMENT" />
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">%</InputAdornment>
-                }}
-                name="annuityDetails.specialRepaymentAnnual"
-                value={formik.values?.annuityDetails?.specialRepaymentAnnual}
-                onChange={formik.handleChange}
-              />
-            </FormControl>
+            <FieldWithTooltip
+              action={switchValueAction}
+              name="annuityDetails.specialRepaymentAnnual"
+              label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.SPECIAL_REPAYMENT" />}
+              serverData={formik.values?.annuityDetails?.specialRepaymentAnnual}
+              thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.specialRepaymentAnnual}>
+              <FormControl sx={{ minWidth: '300px' }}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">%</InputAdornment>
+                  }}
+                  name="annuityDetails.specialRepaymentAnnual"
+                  value={formik.values?.annuityDetails?.specialRepaymentAnnual}
+                  onChange={formik.handleChange}
+                />
+              </FormControl>
+            </FieldWithTooltip>
+          </Grid>
+          <Grid item xs={12}>
+            <FieldWithTooltip
+              action={switchValueAction}
+              name="annuityDetails.payoutDate"
+              label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />}
+              serverData={formik.values?.annuityDetails?.payoutDate}
+              thirdPartyData={fmodule?.thirdPartyData?.annuityDetails?.payoutDate}>
+              <FormControl sx={{ minWidth: '300px' }}>
+                <CsTextField
+                  fullWidth
+                  type="date"
+                  name="annuityDetails.payoutDate"
+                  value={formik.values?.annuityDetails?.payoutDate}
+                  onChange={formik.handleChange}
+                />
+              </FormControl>
+            </FieldWithTooltip>
           </Grid>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="date"
-                name="annuityDetails.payoutDate"
-                value={formik.values?.annuityDetails?.payoutDate}
-                onChange={formik.handleChange}
-              />
-            </FormControl>
-          </Grid>
-          <Grid item xs={12}>
-            <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: (
-                    <InputAdornment position="end">
-                      <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.MONTHS" />
-                    </InputAdornment>
-                  )
-                }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="interestFreePeriodInmonths"
-                value={formik.values?.interestFreePeriodInmonths}
-                onChange={formik.handleChange}
-              />
+                label={
+                  <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
+                }
+                serverData={formik.values?.interestFreePeriodInmonths}
+                thirdPartyData={fmodule?.thirdPartyData?.interestFreePeriodInmonths}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.MONTHS" />
+                      </InputAdornment>
+                    )
+                  }}
+                  name="interestFreePeriodInmonths"
+                  value={formik.values?.interestFreePeriodInmonths}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                Provision
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">%</InputAdornment>
-                }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="provision"
-                value={formik.values?.provision}
-                onChange={formik.handleChange}
-              />
+                label={'Provision'}
+                serverData={formik.values?.provision}
+                thirdPartyData={fmodule?.thirdPartyData?.provision}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">%</InputAdornment>
+                  }}
+                  name="provision"
+                  value={formik.values?.provision}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>

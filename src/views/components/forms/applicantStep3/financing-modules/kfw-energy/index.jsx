@@ -25,10 +25,11 @@ import {
   KfwProgramEnum
 } from '@/utils/LoanAppEnums ';
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
+import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 
 // Program 261
-function KfwEnergy({ close, editKey = undefined, amount }) {
- const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
+function KfwEnergy({ close, editKey = undefined, amount, fmodule }) {
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handlePoper = (event) => {
@@ -96,7 +97,9 @@ function KfwEnergy({ close, editKey = undefined, amount }) {
       }
     }
   });
-
+const switchValueAction = (key, value) => {
+  formik.setFieldValue(key, value);
+};
   return (
     <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -112,19 +115,23 @@ function KfwEnergy({ close, editKey = undefined, amount }) {
         <Grid container spacing={4} mt={3}>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="loanAmount"
-                value={formik.values?.loanAmount}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />}
+                serverData={formik.values?.loanAmount}
+                thirdPartyData={fmodule?.thirdPartyData?.loanAmount}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
+                  name="loanAmount"
+                  value={formik.values?.loanAmount}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>
@@ -192,63 +199,77 @@ function KfwEnergy({ close, editKey = undefined, amount }) {
           </Grid>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENCY_HOUSE" />
-              </Typography>
-              <CsSelect
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="program.kfwEnergyEfficiencyStandard"
-                value={formik.values?.program?.kfwEnergyEfficiencyStandard}
-                onChange={formik.handleChange}>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_40_EEK}>
-                  Effizienzhaus 40 EEK
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_40}>
-                  Effizienzhaus 40
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_55_EEK}>
-                  Effizienzhaus 55 EEK
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_55}>
-                  Effizienzhaus 55
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_70_EEK}>
-                  Effizienzhaus 70 EEK
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_70}>
-                  Effizienzhaus 70
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_85_EEK}>
-                  Effizienzhaus 85 EEK
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_85}>
-                  Effizienzhaus 85
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_DENKMAL_EEK}>
-                  Effizienzhaus Denkmal EEK
-                </MenuItem>
-                <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_DENKMAL}>
-                  Effizienzhaus Denkmal
-                </MenuItem>
-              </CsSelect>
+                label={<Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENCY_HOUSE" />}
+                serverData={formik.values?.program?.kfwEnergyEfficiencyStandard}
+                thirdPartyData={fmodule?.thirdPartyData?.program?.kfwEnergyEfficiencyStandard}>
+                <CsSelect
+                  name="program.kfwEnergyEfficiencyStandard"
+                  value={formik.values?.program?.kfwEnergyEfficiencyStandard}
+                  onChange={formik.handleChange}>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_40_EEK}>
+                    Effizienzhaus 40 EEK
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_40}>
+                    Effizienzhaus 40
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_55_EEK}>
+                    Effizienzhaus 55 EEK
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_55}>
+                    Effizienzhaus 55
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_70_EEK}>
+                    Effizienzhaus 70 EEK
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_70}>
+                    Effizienzhaus 70
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_85_EEK}>
+                    Effizienzhaus 85 EEK
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_85}>
+                    Effizienzhaus 85
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_DENKMAL_EEK}>
+                    Effizienzhaus Denkmal EEK
+                  </MenuItem>
+                  <MenuItem value={KfwEnergyEfficiencyStandardEnum.STANDARD_DENKMAL}>
+                    Effizienzhaus Denkmal
+                  </MenuItem>
+                </CsSelect>
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <FormGroup>
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  control={
-                    <Checkbox
-                      name="program.kfwRenovationRoadmapAhead"
-                      onChange={(e) =>
-                        formik.setFieldValue('program.kfwRenovationRoadmapAhead', e.target.checked)
-                      }
-                      checked={formik.values?.program?.kfwRenovationRoadmapAhead}
-                    />
-                  }
-                  label={<Translations text="PLAN_OBJECT_DATA.KFW.SERIAL_RENOVATION" />}
-                />
-              </FormGroup>
+              <FieldWithTooltip
+                action={switchValueAction}
+                name="program.kfwRenovationRoadmapAhead"
+                label={''}
+                serverData={formik.values?.program?.kfwRenovationRoadmapAhead}
+                thirdPartyData={fmodule?.thirdPartyData?.program?.kfwRenovationRoadmapAhead}>
+                <FormGroup>
+                  <FormControlLabel
+                    sx={{ fontSize: '14px' }}
+                    control={
+                      <Checkbox
+                        name="program.kfwRenovationRoadmapAhead"
+                        onChange={(e) =>
+                          formik.setFieldValue(
+                            'program.kfwRenovationRoadmapAhead',
+                            e.target.checked
+                          )
+                        }
+                        checked={formik.values?.program?.kfwRenovationRoadmapAhead}
+                      />
+                    }
+                    label={<Translations text="PLAN_OBJECT_DATA.KFW.SERIAL_RENOVATION" />}
+                  />
+                </FormGroup>
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>

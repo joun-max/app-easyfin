@@ -163,7 +163,6 @@ function LoanApplication({ id }) {
   };
 
   const addChildren = (item, i) => {
-  
     setChildNumber((prevState) => ({ ...prevState, [i]: item }));
   };
 
@@ -313,7 +312,7 @@ function LoanApplication({ id }) {
 
   useEffect(() => {
     // console.log('TRUE', , submitForms, applicantData);
-    if (submitForms && isDataCollected) {
+    if (submitForms) {
       setSaving(true);
       setSubmitForms(false);
       saveLoanApplicationApi(id, applicantData)
@@ -358,7 +357,7 @@ function LoanApplication({ id }) {
       // setLoading(false);
       setSubmitForms(false);
     }
-  }, [submitForms, isDataCollected]);
+  }, [submitForms, isDataCollected, applicantData]);
 
   const cancel = () => {
     window.location.reload();
@@ -604,7 +603,6 @@ function LoanApplication({ id }) {
                         <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
                       </Typography>
                       <FormControl sx={{ minWidth: '300px' }}>
-                        {console.log('000', applicantData)}
                         <CsSelectSM
                           className="border_0"
                           value={applicantData?.financeRequirement?.finPurpose?.['@type']}

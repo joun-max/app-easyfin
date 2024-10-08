@@ -17,8 +17,9 @@ import FinanceRequestPopup from '@/views/components/FinanceRequestPopup';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
+import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 
-function VariableLoan({ close, editKey = undefined, amount }) {
+function VariableLoan({ close, editKey = undefined, amount, fmodule }) {
   const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -131,7 +132,9 @@ function VariableLoan({ close, editKey = undefined, amount }) {
       return '%';
     }
   };
-
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
   return (
     <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -146,19 +149,23 @@ function VariableLoan({ close, editKey = undefined, amount }) {
         <Grid container spacing={4} mt={3}>
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">€</InputAdornment>
-                }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="loanAmount"
-                value={formik.values?.loanAmount}
-                onChange={formik.handleChange}
-              />
+                label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />}
+                serverData={formik.values?.loanAmount}
+                thirdPartyData={fmodule?.thirdPartyData?.loanAmount}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
+                  name="loanAmount"
+                  value={formik.values?.loanAmount}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
 
@@ -217,19 +224,23 @@ function VariableLoan({ close, editKey = undefined, amount }) {
 
           <Grid item xs={12}>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                Provision
-              </Typography>
-              <CsTextField
-                fullWidth
-                type="number"
-                InputProps={{
-                  endAdornment: <InputAdornment position="end">%</InputAdornment>
-                }}
+              <FieldWithTooltip
+                action={switchValueAction}
                 name="provision"
-                value={formik.values?.provision}
-                onChange={formik.handleChange}
-              />
+                label={'Provision'}
+                serverData={formik.values?.provision}
+                thirdPartyData={fmodule?.thirdPartyData?.provision}>
+                <CsTextField
+                  fullWidth
+                  type="number"
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">%</InputAdornment>
+                  }}
+                  name="provision"
+                  value={formik.values?.provision}
+                  onChange={formik.handleChange}
+                />
+              </FieldWithTooltip>
             </FormControl>
           </Grid>
           <Grid item xs={12}>

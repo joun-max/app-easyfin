@@ -12,8 +12,10 @@ import Bank3 from '@/images/bank3.svg';
 import Bank4 from '@/images/bank4.svg';
 import Image from 'next/image';
 import AditionalInfoForm from '@/views/components/forms/banks/AditionalInfoForm';
+import { useAuth } from '@/hooks/useAuth';
 
 const AdditionalInformation = ({ submitForms, setSubmitForms }) => {
+  const { applicantData } = useAuth();
   const [expanded, setExpanded] = React.useState('');
 
   const handleChange = (panel) => (event, newExpanded) => {
@@ -46,11 +48,14 @@ const AdditionalInformation = ({ submitForms, setSubmitForms }) => {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            <AditionalInfoForm
-              submitForms={submitForms}
-              setSubmitForms={setSubmitForms}
-              name="secondApplicant"
-            />
+            {applicantData?.households?.['0']?.applicants?.secondApplicant &&
+              applicantData?.households?.['0']?.applicants?.secondApplicant?.id && (
+                <AditionalInfoForm
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                  name="secondApplicant"
+                />
+              )}
           </Grid>
         </Grid>
       </AccordionDetails>

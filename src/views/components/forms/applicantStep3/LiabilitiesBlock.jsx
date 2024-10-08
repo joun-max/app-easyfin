@@ -2,6 +2,7 @@ import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { FormatNumber } from '@/utils/Formator';
+import { externalLoansMerge, mergeArraysWithDiffrences, newMerge } from '@/utils/hepler';
 import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
 import {
   Stack,
@@ -13,6 +14,7 @@ import {
   Divider
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
+import FieldWithTooltip from '../../FieldWithTooltip';
 
 function LiabilitiesBlock() {
   const {
@@ -20,7 +22,8 @@ function LiabilitiesBlock() {
     setApplicantData,
     setFormDirty,
     liabilityCostCalculation,
-    calculationResults
+    calculationResults,
+    importData
   } = useAuth();
   const [detach, setDetach] = useState({
     installmentLoans: {
@@ -43,10 +46,14 @@ function LiabilitiesBlock() {
       (item, i) => {
         setDetach((prev) => ({
           ...prev,
-          installmentLoans: { ...prev.installmentLoans, [i]: item.isRemoved }
+          installmentLoans: {
+            ...prev.installmentLoans,
+            [i]: item.isRemoved ? item.isRemoved : item?.thirdPartyData?.isRemoved
+          }
         }));
       }
     );
+
     applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan?.map(
       (item, i) => {
         setDetach((prev) => ({
@@ -82,7 +89,7 @@ function LiabilitiesBlock() {
         ...prevState,
         households: prevState.households.map((household) => ({
           ...household,
-          financialSituation: {
+          financpersonalLoanialSituation: {
             ...household?.financialSituation,
             liabilities: {
               ...household?.financialSituation?.liabilities,
@@ -136,7 +143,7 @@ function LiabilitiesBlock() {
     if (name === 'installmentLoans') {
       let asset =
         applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
-      asset[i]['residualDebt'] = e.target.value;
+      asset[i]['residualDebt'] = e;
       // liabilityCostCalculation(e.target.value);
       setApplicantData((prevState) => ({
         ...prevState,
@@ -155,7 +162,7 @@ function LiabilitiesBlock() {
     }
     if (name === 'personalLoan') {
       let asset = applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan;
-      asset[i]['residualDebt'] = e.target.value;
+      asset[i]['residualDebt'] = e;
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -174,7 +181,7 @@ function LiabilitiesBlock() {
     if (name === 'otherLiabilities') {
       let asset =
         applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities;
-      asset['residualDebt'] = e.target.value;
+      asset['residualDebt'] = e;
       // liabilityCostCalculation(e.target.value);
 
       setApplicantData((prevState) => ({
@@ -208,9 +215,10 @@ function LiabilitiesBlock() {
                   Abzulösende Restschulden:{FormatNumber(calculationResults.liabilityCost)} €
                 </Typography>
               </Stack>
+
               {applicantData.households?.[
                 '0'
-              ]?.financialSituation?.liabilities?.installmentLoans.map((item, index) => {
+              ]?.financialSituation?.liabilities?.installmentLoans?.map((item, index) => {
                 return (
                   <Stack
                     direction="row"
@@ -222,7 +230,11 @@ function LiabilitiesBlock() {
                         ?.installmentLoans.length -
                         1 >
                       index
-                        ? { borderBottom: '1px solid #000' }
+                        ? {
+                            borderBottom: '1px solid #000',
+                            margin: '10px 0',
+                            paddingBottom: '10px'
+                          }
                         : {}
                     }>
                     <Box flexBasis={'8%'}>
@@ -247,47 +259,75 @@ function LiabilitiesBlock() {
                       </Typography>
                     </Box>
                     <Box>
-                      <Typography as="label" variant="label4" mb={1}>
-                        Ablösen?
-                      </Typography>
-
-                      <RadioGroup
-                        size="small"
-                        row
-                        name="detach"
-                        value={detach['installmentLoans']?.[index]}
-                        onChange={(e) =>
-                          detachHandler(e.target.value === 'true', 'installmentLoans', index)
-                        }>
-                        <FormControlLabel
-                          sx={{ fontSize: '14px' }}
-                          checked={detach['installmentLoans']?.[index] === true}
-                          value={true}
-                          control={<Radio size="small" />}
-                          label={<Translations text="COMMON.YES" />}
-                        />
-                        <FormControlLabel
-                          sx={{ fontSize: '14px' }}
-                          checked={detach['installmentLoans']?.[index] === false}
-                          value={false}
-                          control={<Radio size="small" />}
-                          label={<Translations text="COMMON.NO" />}
-                        />
-                      </RadioGroup>
+                      <FieldWithTooltip
+                        isDifference={item.isNew || item.isDifferent ? true : false}
+                        label="Ablösen?"
+                        maction={() =>
+                          detachHandler(item?.thirdPartyData?.isRemoved, 'installmentLoans', index)
+                        }
+                        serverData={detach['installmentLoans']?.[index]}
+                        thirdPartyData={item?.thirdPartyData?.isRemoved}>
+                        <RadioGroup
+                          size="small"
+                          row
+                          name="detach"
+                          value={
+                            detach['installmentLoans']?.[index] ||
+                            item?.isRemoved ||
+                            Boolean(item?.residualDebt)
+                          }
+                          onChange={(e) =>
+                            detachHandler(e.target.value === 'true', 'installmentLoans', index)
+                          }>
+                          <FormControlLabel
+                            sx={{ fontSize: '14px' }}
+                            checked={
+                              detach['installmentLoans']?.[index] === true ||
+                              item?.isRemoved === true ||
+                              Boolean(item?.residualDebt)
+                            }
+                            value={true}
+                            control={<Radio size="small" />}
+                            label={<Translations text="COMMON.YES" />}
+                          />
+                          <FormControlLabel
+                            sx={{ fontSize: '14px' }}
+                            checked={
+                              detach['installmentLoans']?.[index] === false ||
+                              item?.isRemoved === false
+                            }
+                            value={false}
+                            control={<Radio size="small" />}
+                            label={<Translations text="COMMON.NO" />}
+                          />
+                        </RadioGroup>
+                      </FieldWithTooltip>
                     </Box>
                     <Box
                       sx={
-                        detach['installmentLoans']?.[index] === true
+                        detach['installmentLoans']?.[index] === true ||
+                        item?.isRemoved === true ||
+                        Boolean(item?.residualDebt)
                           ? { opacity: '1' }
                           : { opacity: '0' }
                       }>
-                      <Typography as="label" variant="label4" mb={1}>
-                        <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
-                      </Typography>
-                      <CsTextFieldSM
-                        value={item.residualDebt}
-                        onChange={(e) => handlechange(e, index, 'installmentLoans')}
-                      />
+                      <FieldWithTooltip
+                        isDifference={item.isDifferent ? true : false}
+                        label={<Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />}
+                        maction={() =>
+                          handlechange(
+                            item?.thirdPartyData?.residualDebt,
+                            index,
+                            'installmentLoans'
+                          )
+                        }
+                        serverData={item.residualDebt}
+                        thirdPartyData={item?.thirdPartyData?.residualDebt}>
+                        <CsTextFieldSM
+                          value={item.residualDebt}
+                          onChange={(e) => handlechange(e.target.value, index, 'installmentLoans')}
+                        />
+                      </FieldWithTooltip>
                     </Box>
                   </Stack>
                 );
@@ -381,7 +421,7 @@ function LiabilitiesBlock() {
                           </Typography>
                           <CsTextFieldSM
                             value={item.residualDebt}
-                            onChange={(e) => handlechange(e, index, 'personalLoan')}
+                            onChange={(e) => handlechange(e.target.value, index, 'personalLoan')}
                           />
                         </Box>
                       </Stack>
@@ -465,7 +505,7 @@ function LiabilitiesBlock() {
                       applicantData.households?.['0']?.financialSituation?.liabilities
                         ?.otherLiabilities.residualDebt
                     }
-                    onChange={(e) => handlechange(e, 0, 'otherLiabilities')}
+                    onChange={(e) => handlechange(e.target.value, 0, 'otherLiabilities')}
                   />
                 </Box>
               </Stack>

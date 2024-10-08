@@ -43,7 +43,6 @@ function ExistingPropertyLoans({
   haveLoans = false,
   lendersOptions,
   submitForms,
-
   loanIndex
 }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
@@ -78,32 +77,45 @@ function ExistingPropertyLoans({
       type === 'existingProperty'
         ? mergeImmobileWithDifferences(
             applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-              ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList,
+              ?.existingImmobilien?.[loanIndex]?.loanListCapture?.loanList,
             importData.households?.['0']?.financialSituation?.existingImmobilienCapture
-              ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
+              ?.existingImmobilien?.[loanIndex]?.loanListCapture?.loanList
           ).length > 0
-          ? {
-              loanList: mergeImmobileWithDifferences(
-                applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-                  ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList,
-                importData.households?.['0']?.financialSituation?.existingImmobilienCapture
-                  ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
-              )
-            }
+          ? applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien?.[loanIndex]?._id
+            ? {
+                loanList: mergeImmobileWithDifferences(
+                  applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                    ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList,
+                  importData.households?.[
+                    '0'
+                  ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien?.find(
+                    (item) =>
+                      item._id ===
+                      applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                        ?.existingImmobilien?.[loanIndex]?._id
+                  )?.loanListCapture?.loanList
+                )
+              }
+            : initialState
           : initialState
         : applicantData.financeObject?.loanListCapture?.loanList
           ? { loanList: applicantData.financeObject?.loanListCapture?.loanList }
           : initialState,
     onSubmit: (values) => {
+      debugger;
       if (Object.keys(loanCapture).length === 0 && !haveLoans) {
         let sendData = {
           '@type': ExistLoanRecordDARLEnum.KEINE_BESTEHENDEN_DARLEHEN
         };
         if (submitForms) {
           if (type) {
-            let property =
+            let property = mergeImmobileWithDifferences(
               applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-                ?.existingImmobilien;
+                ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList,
+              importData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                ?.existingImmobilien?.[loanIndex].loanListCapture?.loanList
+            );
 
             property[loanIndex] = { ...property?.[loanIndex], loanListCapture: sendData };
             setApplicantData((prevData) => ({
@@ -195,8 +207,8 @@ function ExistingPropertyLoans({
     formik.setFieldValue(`loanList`, rwv);
   };
 
-  const handleNoloans = () => {
-    handleNoLoans();
+  const handleNoloans = (i) => {
+    handleNoLoans(i);
   };
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -210,17 +222,20 @@ function ExistingPropertyLoans({
   const submit = () => {
     formik.submitForm();
   };
-  const [inputValue, setInputValue] = useState('');
+
   const switchValueAction = (key, value) => {
     formik.setFieldValue(key, value);
   };
 
-  const lenderSwitch = (key, value) => {};
-
   return (
     <>
+      {console.log(
+        'EXISTING LOANSA',
+        loanIndex,
+        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+          ?.existingImmobilien?.[loanIndex]
+      )}
       <Stack direction="row" alignItems="center" gap={5}>
-        {console.log('654654654', formik.values)}
         <Box>
           <Stack
             direction="row"
@@ -240,7 +255,7 @@ function ExistingPropertyLoans({
         </Box>
         <Box></Box>
         <Box marginLeft="auto">
-          <Button variant="outlined" size="small" onClick={handleNoloans}>
+          <Button variant="outlined" size="small" onClick={() => handleNoloans(loanIndex)}>
             <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
           </Button>
         </Box>
@@ -281,7 +296,6 @@ function ExistingPropertyLoans({
                 paddingRight={2}
                 paddingBottom={2}>
                 <Grid item xs={12} sm={2}>
-                  {console.log('ITEMSSSSSSSSSSS', item)}
                   <FieldWithTooltip
                     isDifference={item?.isDifferent ?? false}
                     action={switchValueAction}

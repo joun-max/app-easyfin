@@ -26,9 +26,15 @@ import Kfw298 from './financing-modules/kfw-298';
 import Kfw300 from './financing-modules/kfw-300';
 import Kfw159 from './financing-modules/kfw159';
 import { toast } from 'react-toastify';
+import { mergeArraysWithDiffrences, mergeImmobileWithDifferences } from '@/utils/hepler';
+import WithoutToolTip from '../../WithoutToolTip';
+import { useRouter } from 'next/router';
 
 function FinanceRequest({ finAmount }) {
-  const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
+  const { applicantData, setApplicantData, calculationResults, setCaculationResults, importData } =
+    useAuth();
+  const route = useRouter();
+  let { caseid } = route.query;
   const [editKey, setEditKey] = useState(undefined);
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -47,6 +53,24 @@ function FinanceRequest({ finAmount }) {
     'Kfw-300',
     'Kfw-159'
   ];
+
+  useEffect(() => {
+    if (importData?.financeRequirement?.financingModules?.length > 0 && caseid) {
+      let mergeData = mergeImmobileWithDifferences(
+        applicantData?.financeRequirement?.financingModules,
+        importData?.financeRequirement?.financingModules
+      );
+      console.log('FINANCE_REQUIREMENT', mergeData);
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev.financeRequirement,
+          financingModules: mergeData
+        }
+      }));
+    }
+  }, []);
+
   const handlePoper = (event) => {
     setAnchorEl(event.currentTarget);
     setOpen((previousOpen) => !previousOpen);
@@ -67,11 +91,12 @@ function FinanceRequest({ finAmount }) {
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
-  const handleSideBar = (comp, mode = undefined) => {
+  const handleSideBar = (comp, mode = undefined, modul = undefined) => {
     if (applicantData?.financeRequirement?.financingModules?.length < 5) {
       setSideBar(true);
       setActiveComponent(comp);
       setOpen(false);
+      setFinance(modul);
     } else {
       toast.info('Only five item can be added');
       setOpen(false);
@@ -86,51 +111,68 @@ function FinanceRequest({ finAmount }) {
 
   const getComponent = () => {
     if (activeComponent === components[0]) {
-      return <AnnuityLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return (
+        <AnnuityLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+      );
     } else if (activeComponent === components[1]) {
-      return <ForwardLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return (
+        <ForwardLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+      );
     } else if (activeComponent === components[2]) {
-      return <PersonalLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return (
+        <PersonalLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+      );
     } else if (activeComponent === components[3]) {
-      return <VariableLoan close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return (
+        <VariableLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+      );
     } else if (activeComponent === components[4]) {
-      return <KfwHomeOwnership close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return (
+        <KfwHomeOwnership
+          close={closeSideBar}
+          editKey={editKey}
+          amount={finAmount}
+          fmodule={finance}
+        />
+      );
     } else if (activeComponent === components[5]) {
-      return <KfwEnergy close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return (
+        <KfwEnergy close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+      );
     } else if (activeComponent === components[6]) {
-      return <Kfw297 close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return <Kfw297 close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />;
     } else if (activeComponent === components[7]) {
-      return <Kfw298 close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return <Kfw298 close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />;
     } else if (activeComponent === components[8]) {
-      return <Kfw300 close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return <Kfw300 close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />;
     } else if (activeComponent === components[9]) {
-      return <Kfw159 close={closeSideBar} editKey={editKey} amount={finAmount} />;
+      return <Kfw159 close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />;
     }
   };
 
   const handleModulesEdit = (modul, i) => {
     setEditKey(i);
     if (modul?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN) {
-      handleSideBar(components[0], 'edit');
+      handleSideBar(components[0], 'edit', modul);
     } else if (modul?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) {
-      handleSideBar(components[1], 'edit');
+      handleSideBar(components[1], 'edit', modul);
     } else if (modul?.['@type'] === FinancingModulesEnum.PRIVATDARLEHEN) {
-      handleSideBar(components[2], 'edit');
+      handleSideBar(components[2], 'edit', modul);
     } else if (modul?.['@type'] === FinancingModulesEnum.VARIABLES_DARLEHEN) {
-      handleSideBar(components[3], 'edit');
+      handleSideBar(components[3], 'edit', modul);
     } else if (modul?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN) {
       if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_124) {
-        handleSideBar(components[4], 'edit');
+        handleSideBar(components[4], 'edit', modul);
       } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG) {
-        handleSideBar(components[5], 'edit');
+        handleSideBar(components[5], 'edit', modul);
       } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_297) {
-        handleSideBar(components[6], 'edit');
+        handleSideBar(components[6], 'edit', modul);
       } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_298) {
-        handleSideBar(components[7], 'edit');
+        handleSideBar(components[7], 'edit', modul);
       } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_300) {
-        handleSideBar(components[8], 'edit');
+        handleSideBar(components[8], 'edit', modul);
       } else if (modul?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_159) {
-        handleSideBar(components[9], 'edit');
+        handleSideBar(components[9], 'edit', modul);
       }
     }
   };
@@ -256,7 +298,6 @@ function FinanceRequest({ finAmount }) {
   return (
     <>
       <Box>
-        {console.log('loanAmount', finAmount)}
         <Box mb={5}>
           {applicantData?.financeRequirement?.financingModules.length > 0 && (
             <>
@@ -268,35 +309,62 @@ function FinanceRequest({ finAmount }) {
                         {getTitle(financingModule)}
                       </Typography>
 
-                      <Stack direction="row" gap={5}>
+                      <Stack
+                        direction="row"
+                        gap={5}
+                        className={financingModule.isNew ? 'diffrence' : ''}>
                         <Box>
-                          <Typography as="label" variant="label4" mb={1}>
-                            <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
-                          </Typography>
-                          <Typography as="p" variant="label2" mb={1}>
-                            {financingModule?.loanAmount}
-                          </Typography>
+                          <WithoutToolTip
+                            isDiffrence={financingModule.isDifferent}
+                            label={
+                              <Typography as="label" variant="label4" mb={1}>
+                                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
+                              </Typography>
+                            }
+                            serverData={financingModule?.loanAmount}
+                            thirdPartyData={financingModule?.thirdPartyData?.loanAmount}>
+                            <Typography as="p" variant="label2" mb={1}>
+                              {financingModule?.loanAmount}
+                            </Typography>
+                          </WithoutToolTip>
                         </Box>
                         {financingModule?.['@type'] === FinancingModulesEnum.PRIVATDARLEHEN && (
                           <Box>
-                            <Typography as="label" variant="label4" mb={1}>
-                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.DURATION" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {financingModule?.termInMonths}
-                            </Typography>
+                            <WithoutToolTip
+                              isDiffrence={financingModule.isDifferent}
+                              label={
+                                <Typography as="label" variant="label4" mb={1}>
+                                  <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.DURATION" />
+                                </Typography>
+                              }
+                              serverData={financingModule?.termInMonths}
+                              thirdPartyData={financingModule?.thirdPartyData?.termInMonths}>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {financingModule?.termInMonths}
+                              </Typography>
+                            </WithoutToolTip>
                           </Box>
                         )}
                         {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
                           financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
                           <Box>
-                            <Typography as="label" variant="label4" mb={1}>
-                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {financingModule?.annuityDetails?.fixedInterestInyears}
-                              <Translations text="COMMON.YEARS" />
-                            </Typography>
+                            <WithoutToolTip
+                              isDiffrence={financingModule.isDifferent}
+                              label={
+                                <Typography as="label" variant="label4" mb={1}>
+                                  <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FIXED_INTEREST_RATE" />
+                                </Typography>
+                              }
+                              serverData={financingModule?.annuityDetails?.fixedInterestInyears}
+                              thirdPartyData={
+                                financingModule?.thirdPartyData?.annuityDetails
+                                  ?.fixedInterestInyears
+                              }>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {financingModule?.annuityDetails?.fixedInterestInyears}
+                                <Translations text="COMMON.YEARS" />
+                              </Typography>
+                            </WithoutToolTip>
                           </Box>
                         )}
                         {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
@@ -304,74 +372,126 @@ function FinanceRequest({ finAmount }) {
                           financingModule?.['@type'] ===
                             FinancingModulesEnum.VARIABLES_DARLEHEN) && (
                           <Box>
-                            <Typography as="label" variant="label4" mb={1}>
-                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.REPAYMENT_REQUEST" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {showRepaymentRequestValue(financingModule)}
-                            </Typography>
+                            <WithoutToolTip
+                              isDiffrence={financingModule.isDifferent}
+                              label={
+                                <Typography as="label" variant="label4" mb={1}>
+                                  <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.REPAYMENT_REQUEST" />
+                                </Typography>
+                              }
+                              serverData={financingModule?.annuityDetails?.fixedInterestInyears}
+                              thirdPartyData={
+                                financingModule?.thirdPartyData?.annuityDetails
+                                  ?.fixedInterestInyears
+                              }>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {showRepaymentRequestValue(financingModule)}
+                              </Typography>
+                            </WithoutToolTip>
                           </Box>
                         )}
                         {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
                           financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
                           <Box>
-                            <Typography as="label" variant="label4" mb={1}>
-                              <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.SPECIAL_REPAYMENT" />
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {financingModule?.annuityDetails?.specialRepaymentAnnual} %
-                            </Typography>
+                            <WithoutToolTip
+                              isDiffrence={financingModule.isDifferent}
+                              label={
+                                <Typography as="label" variant="label4" mb={1}>
+                                  <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.SPECIAL_REPAYMENT" />
+                                </Typography>
+                              }
+                              serverData={financingModule?.annuityDetails?.specialRepaymentAnnual}
+                              thirdPartyData={
+                                financingModule?.thirdPartyData?.annuityDetails
+                                  ?.specialRepaymentAnnual
+                              }>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {financingModule?.annuityDetails?.specialRepaymentAnnual} %
+                              </Typography>
+                            </WithoutToolTip>
                           </Box>
                         )}
                         {(financingModule?.['@type'] === FinancingModulesEnum.ANNUITAETENDARLEHEN ||
                           financingModule?.['@type'] === FinancingModulesEnum.FORWARDDARLEHEN) && (
                           <>
                             <Box>
-                              <Typography as="label" variant="label4" mb={1}>
-                                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />
-                              </Typography>
-                              <Typography as="p" variant="label2" mb={1}>
-                                {financingModule?.annuityDetails?.payoutDate}
-                              </Typography>
+                              <WithoutToolTip
+                                isDiffrence={financingModule.isDifferent}
+                                label={
+                                  <Typography as="label" variant="label4" mb={1}>
+                                    <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.PAYOUT_TIME" />
+                                  </Typography>
+                                }
+                                serverData={financingModule?.annuityDetails?.payoutDate}
+                                thirdPartyData={
+                                  financingModule?.thirdPartyData?.annuityDetails?.payoutDate
+                                }>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {financingModule?.annuityDetails?.payoutDate}
+                                </Typography>
+                              </WithoutToolTip>
                             </Box>
                             <Box>
-                              <Typography as="label" variant="label4" mb={1}>
-                                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
-                              </Typography>
-                              <Typography as="p" variant="label2" mb={1}>
-                                {financingModule?.interestFreePeriodInmonths}{' '}
-                                <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.MONTHS" />
-                              </Typography>
+                              <WithoutToolTip
+                                isDiffrence={financingModule.isDifferent}
+                                label={
+                                  <Typography as="label" variant="label4" mb={1}>
+                                    <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.COMMITMENT_INTEREST_FREE_PERIOD" />
+                                  </Typography>
+                                }
+                                serverData={financingModule?.interestFreePeriodInmonths}
+                                thirdPartyData={
+                                  financingModule?.thirdPartyData?.interestFreePeriodInmonths
+                                }>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {financingModule?.interestFreePeriodInmonths}{' '}
+                                  <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.MONTHS" />
+                                </Typography>
+                              </WithoutToolTip>
                             </Box>
                           </>
                         )}
                         {financingModule?.['@type'] !== FinancingModulesEnum.KFW_DARLEHEN && (
                           <Box>
-                            <Typography as="label" variant="label4" mb={1}>
-                              Provision
-                            </Typography>
-                            <Typography as="p" variant="label2" mb={1}>
-                              {financingModule?.provision} %
-                            </Typography>
+                            <WithoutToolTip
+                              isDiffrence={financingModule.isDifferent}
+                              label={
+                                <Typography as="label" variant="label4" mb={1}>
+                                  Provision
+                                </Typography>
+                              }
+                              serverData={financingModule?.provision}
+                              thirdPartyData={financingModule?.thirdPartyData?.provision}>
+                              <Typography as="p" variant="label2" mb={1}>
+                                {financingModule?.provision} %
+                              </Typography>
+                            </WithoutToolTip>
                           </Box>
                         )}
                         {financingModule?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN && (
                           <>
                             <Box>
-                              <Typography as="label" variant="label4" mb={1}>
-                                <Translations text="PLAN_OBJECT_DATA.KFW.TERM_RATE_FIXATION" />
-                              </Typography>
-                              <Typography as="p" variant="label2" mb={1}>
-                                {financingModule?.program?.termInyears
-                                  ? financingModule?.program?.termInyears + 'LZ /'
-                                  : ''}
-                                {financingModule?.program?.fixedInterestInyears
-                                  ? financingModule?.program?.fixedInterestInyears + 'ZB /'
-                                  : ''}
-                                {financingModule?.program?.repaymentFreeStartupYears
-                                  ? financingModule?.program?.repaymentFreeStartupYears + 'TA'
-                                  : ''}
-                              </Typography>
+                              <WithoutToolTip
+                                isDiffrence={financingModule.isDifferent}
+                                label={
+                                  <Typography as="label" variant="label4" mb={1}>
+                                    <Translations text="PLAN_OBJECT_DATA.KFW.TERM_RATE_FIXATION" />
+                                  </Typography>
+                                }
+                                serverData={financingModule?.provision}
+                                thirdPartyData={financingModule?.thirdPartyData?.provision}>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {financingModule?.program?.termInyears
+                                    ? financingModule?.program?.termInyears + 'LZ /'
+                                    : ''}
+                                  {financingModule?.program?.fixedInterestInyears
+                                    ? financingModule?.program?.fixedInterestInyears + 'ZB /'
+                                    : ''}
+                                  {financingModule?.program?.repaymentFreeStartupYears
+                                    ? financingModule?.program?.repaymentFreeStartupYears + 'TA'
+                                    : ''}
+                                </Typography>
+                              </WithoutToolTip>
                             </Box>
                             {financingModule?.program?.['@type'] ===
                               KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG && (

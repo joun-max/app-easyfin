@@ -423,10 +423,15 @@ export const mergeArrayObjects = (arr1 = [], arr2 = []) => {
 };
 
 export const compareObjects = (obj1 = {}, obj2 = {}) => {
-  // Step 1: Combine keys from both objects
+  // Step 1: Check if both inputs are valid objects
+  if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
+    return true; // If either is not a valid object, consider them different
+  }
+
+  // Step 2: Combine keys from both objects
   const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
 
-  // Step 2: Iterate over all keys to find differences
+  // Step 3: Iterate over all keys to find differences
   for (let key of allKeys) {
     const val1 = obj1[key];
     const val2 = obj2[key];
@@ -452,8 +457,8 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
 
   // Step 1: Iterate over arr2 and compare corresponding objects in arr1
   for (let i = 0; i < arr2.length; i++) {
-    const obj1 = arr1[i] || {}; // If arr1 is shorter, treat missing items as empty objects
-    const obj2 = arr2[i];
+    const obj1 = arr1?.[i] || {}; // If arr1 is shorter, treat missing items as empty objects
+    const obj2 = arr2?.[i];
 
     // Get all unique keys from both objects
     const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
@@ -479,12 +484,17 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
 };
 
 export const compareArrays = (arr1 = [], arr2 = []) => {
-  // Step 1: Check if both arrays have the same length
+  // Step 1: Check if both inputs are valid arrays
+  if (!Array.isArray(arr1) || !Array.isArray(arr2)) {
+    return true; // If either is not a valid array, consider them different
+  }
+
+  // Step 2: Check if both arrays have the same length
   if (arr1.length !== arr2.length) {
     return true; // Arrays are different in length
   }
 
-  // Step 2: Compare all corresponding elements
+  // Step 3: Compare all corresponding elements
   for (let i = 0; i < arr1.length; i++) {
     if (arr1[i] !== arr2[i]) {
       return true; // Difference found, return true
@@ -650,6 +660,60 @@ export const mergeImmobileWithDifferences = (serverData = [], thirdPartyData = [
   });
 
   return mergedData;
+};
+
+export const mergeImmobileObjects = (serverObj = {}, thirdPartyObj = {}) => {
+  const excludedKeys = [
+    'isDifferent',
+    'thirdPartyData',
+    'isNew',
+    'isNewServer',
+    'thirdPartyValue',
+    '_id'
+  ];
+  const mergedObject = {};
+
+  // Function to check if the key should be excluded
+  const shouldExcludeKey = (key) => excludedKeys.includes(key);
+
+  // Process each key in thirdPartyObj
+  for (const key in thirdPartyObj) {
+    if (shouldExcludeKey(key)) continue; // Skip the excluded keys
+
+    if (serverObj.hasOwnProperty(key) && !shouldExcludeKey(key)) {
+      // If key exists in both objects, check for deep differences
+      const isDifferent = deepCompareValues(serverObj[key], thirdPartyObj[key]);
+
+      // Merge the data, and mark if it's different
+      mergedObject[key] = {
+        isDifferent,
+        server: serverObj[key],
+        thirdParty: thirdPartyObj[key],
+        ...serverObj[key]
+      };
+    } else {
+      // If the key exists in thirdPartyObj but not in serverObj, mark it as new
+      mergedObject[key] = {
+        isNew: true,
+        server: '',
+        thirdParty: thirdPartyObj[key]
+      };
+    }
+  }
+
+  // Process remaining keys in serverObj that were not in thirdPartyObj
+  for (const key in serverObj) {
+    if (!thirdPartyObj.hasOwnProperty(key) && !shouldExcludeKey(key)) {
+      // If the key exists in serverObj but not in thirdPartyObj, mark it as new from the server side
+      mergedObject[key] = {
+        isNewServer: true,
+        server: serverObj[key],
+        ...serverObj[key]
+      };
+    }
+  }
+
+  return mergedObject;
 };
 
 export const euCountry = [
@@ -1152,4 +1216,182 @@ export const germanLabels = {
   bic: 'BIC',
   accountHolderName: 'KontoinhaberName'
   // }
+};
+
+export const newMerge = (serverObj = {}, thirdPartyObj = {}) => {
+  const mergedObj = {};
+
+  // Helper function to exclude specific keys
+  const excludedKeys = ['isDifferent', 'isNew', 'isServerNew', 'thirdPartyData'];
+  const keys = new Set([...Object.keys(serverObj), ...Object.keys(thirdPartyObj)]);
+
+  keys.forEach((key) => {
+    if (key === 'unsecuredExternalLoans') {
+      return;
+    }
+    if (key === 'finPurpose') {
+      mergedObj[key] = serverObj[key]; // Keep finPurpose unchanged
+      return;
+    }
+    if (excludedKeys.includes(key)) return;
+
+    const serverValue = serverObj[key];
+    const thirdPartyValue = thirdPartyObj[key];
+
+    if (Array.isArray(serverValue) && Array.isArray(thirdPartyValue)) {
+      // Merge arrays based on _id
+      mergedObj[key] = externalLoansMerge(serverValue, thirdPartyValue);
+    } else if (
+      typeof serverValue === 'object' &&
+      typeof thirdPartyValue === 'object' &&
+      serverValue !== null &&
+      thirdPartyValue !== null
+    ) {
+      // Recursively merge objects
+      mergedObj[key] = newMerge(serverValue, thirdPartyValue);
+    } else if (thirdPartyValue === undefined) {
+      // Key only exists in server, take server value and add isServerNew flag
+      mergedObj[key] = { ...serverValue, isServerNew: true };
+    } else if (serverValue === undefined) {
+      // Key only exists in third party, take third party value and add isNew flag
+      mergedObj[key] = { thirdPartyData: thirdPartyValue, isNew: true };
+    } else {
+      // Key exists in both, compare values
+      const isDifferent = deepCompareValues(serverValue, thirdPartyValue);
+      mergedObj[key] = isDifferent
+        ? { value: serverValue, isDifferent: true, thirdPartyData: thirdPartyValue } // Keep values together
+        : serverValue;
+    }
+  });
+
+  return mergedObj;
+};
+
+// Function to merge arrays based on _id
+const mergeArrayWithDifferences = (serverArray = [], thirdPartyArray = []) => {
+  const mergedArray = [];
+  const serverMap = new Map(serverArray.map((item) => [item._id, item]));
+
+  thirdPartyArray.forEach((thirdPartyItem) => {
+    const serverItem = serverMap.get(thirdPartyItem._id);
+
+    if (serverItem) {
+      // Merge objects within the array and add isDifferent if necessary
+      const isDifferent = deepCompareValues(serverItem, thirdPartyItem);
+      mergedArray.push(
+        isDifferent
+          ? { ...newMerge(serverItem, thirdPartyItem), isDifferent: true }
+          : { ...newMerge(serverItem, thirdPartyItem) }
+      );
+
+      serverMap.delete(thirdPartyItem._id); // Remove matched item from serverMap
+    } else {
+      // Only in thirdPartyArray, mark as new
+      mergedArray.push({ ...thirdPartyItem, isNew: true });
+    }
+  });
+
+  // Remaining items in serverArray are new to thirdPartyArray
+  serverMap.forEach((serverItem) => {
+    mergedArray.push({ ...serverItem, isServerNew: true });
+  });
+
+  return mergedArray;
+};
+
+export const externalLoansMerge = (serverArray = [], thirdPartyArray = []) => {
+  const mergedArray = [];
+  const serverMap = new Map(serverArray.map((item) => [item.typ, item]));
+
+  thirdPartyArray.forEach((thirdPartyItem) => {
+    const serverItem = serverMap.get(thirdPartyItem.typ);
+
+    if (serverItem) {
+      // Compare values for differences
+      const isDifferent = deepCompareValues(serverItem, thirdPartyItem);
+
+      // Push merged item with isDifferent flag if a difference is found
+      mergedArray.push({
+        ...serverItem,
+        ...(isDifferent ? { isDifferent, thirdPartyData: thirdPartyItem } : {})
+      });
+
+      serverMap.delete(thirdPartyItem.typ); // Remove matched item from serverMap
+    } else {
+      // Mark third-party item as new if no match is found in serverArray
+      mergedArray.push({
+        isNew: true,
+        ...thirdPartyItem
+      });
+    }
+  });
+
+  // Add remaining items from the serverArray as new on the server side
+  serverMap.forEach((serverItem) => {
+    mergedArray.push({
+      isNewServer: true,
+      ...serverItem
+    });
+  });
+
+  return mergedArray;
+};
+
+export const parkingObjectMerge = (serverObj = {}, thirdPartyObj = {}) => {
+  const mergedObj = {};
+
+  // Helper function to exclude specific keys
+  const excludedKeys = ['isDifferent', 'isNew', 'isServerNew', 'thirdPartyData'];
+  const keys = new Set([...Object.keys(serverObj), ...Object.keys(thirdPartyObj)]);
+
+  keys.forEach((key) => {
+    if (excludedKeys.includes(key)) return;
+
+    const serverValue = serverObj[key];
+    const thirdPartyValue = thirdPartyObj[key];
+
+    if (Array.isArray(serverValue) && Array.isArray(thirdPartyValue)) {
+      // Merge arrays based on _id
+      mergedObj[key] = parkingArrayMerge(serverValue, thirdPartyValue);
+    } else if (
+      typeof serverValue === 'object' &&
+      typeof thirdPartyValue === 'object' &&
+      serverValue !== null &&
+      thirdPartyValue !== null
+    ) {
+      // Recursively merge objects
+      mergedObj[key] = newMerge(serverValue, thirdPartyValue);
+    } else if (thirdPartyValue === undefined) {
+      // Key only exists in server, take server value and add isServerNew flag
+      mergedObj[key] = { ...serverValue, isServerNew: true };
+    } else if (serverValue === undefined) {
+      // Key only exists in third party, take third party value and add isNew flag
+      mergedObj[key] = { thirdPartyData: thirdPartyValue, isNew: true };
+    } else {
+      // Key exists in both, compare values
+      const isDifferent = deepCompareValues(serverValue, thirdPartyValue);
+      mergedObj[key] = isDifferent
+        ? { value: serverValue, isDifferent: true, thirdPartyData: thirdPartyValue } // Keep values together
+        : serverValue;
+    }
+  });
+
+  return mergedObj;
+};
+
+export const parkingArrayMerge = (original = [], thirdParty = []) => {
+  // Add source flag to the original items
+  const originalWithSource = original.map((item) => ({
+    ...item,
+    source: 'server'
+  }));
+
+  // Add source flag to the thirdParty items
+  const thirdPartyWithSource = thirdParty.map((item) => ({
+    ...item,
+    source: 'thirdParty'
+  }));
+
+  // Combine both arrays
+  return [...originalWithSource, ...thirdPartyWithSource];
 };

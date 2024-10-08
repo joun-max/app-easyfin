@@ -5,6 +5,9 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
+import { externalLoansMerge, mergeArraysWithDiffrences } from '@/utils/hepler';
+import FieldWithTooltip from '../../FieldWithTooltip';
+import moment from 'moment';
 
 function ExternalLoans({ submitForms, setSubmitForms }) {
   const [showCapture, setShowCapture] = useState(false);
@@ -20,7 +23,8 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
     setFormDirty,
     unSecuredLoanCalculation,
     calculationResults,
-    setCaculationResults
+    setCaculationResults,
+    importData
   } = useAuth();
   const initialState = {
     unsecuredExternalLoans: []
@@ -28,8 +32,15 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
 
   const formik = useFormik({
     initialValues:
-      applicantData?.financeRequirement?.unsecuredExternalLoans?.length > 0
-        ? { unsecuredExternalLoans: applicantData?.financeRequirement?.unsecuredExternalLoans }
+      applicantData?.financeRequirement?.unsecuredExternalLoans?.length > 0 ||
+      (importData?.financeRequirement?.unsecuredExternalLoans &&
+        importData?.financeRequirement?.unsecuredExternalLoans.length > 0)
+        ? {
+            unsecuredExternalLoans: externalLoansMerge(
+              applicantData?.financeRequirement?.unsecuredExternalLoans,
+              importData?.financeRequirement?.unsecuredExternalLoans
+            )
+          }
         : initialState,
     //   validationSchema: Schema,
     onSubmit: (values) => {
@@ -46,9 +57,17 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
   });
 
   useEffect(() => {
-    if (applicantData?.financeRequirement?.unsecuredExternalLoans?.length > 0) {
+    if (
+      externalLoansMerge(
+        applicantData?.financeRequirement?.unsecuredExternalLoans,
+        importData?.financeRequirement?.unsecuredExternalLoans
+      )?.length > 0
+    ) {
       setShowCapture(true);
-      applicantData?.financeRequirement?.unsecuredExternalLoans.map((item) => {
+      externalLoansMerge(
+        applicantData?.financeRequirement?.unsecuredExternalLoans,
+        importData?.financeRequirement?.unsecuredExternalLoans
+      ).map((item) => {
         if (item.typ === 'ARBEITGEBERDARLEHEN') {
           setLoansBtnShow((prevState) => ({ ...prevState, ARBEITGEBERDARLEHEN: false }));
         }
@@ -128,8 +147,19 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
     }
   };
 
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
+
   return (
     <form>
+      {console.log(
+        'unsecuredExternalLoans:',
+        externalLoansMerge(
+          applicantData?.financeRequirement?.unsecuredExternalLoans,
+          importData?.financeRequirement?.unsecuredExternalLoans
+        )
+      )}
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Translations text="PLAN_OBJECT_DATA.UNSECURED_TITILE" />
@@ -263,89 +293,123 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
           )}
           {formik.values?.unsecuredExternalLoans?.map((p, i) => {
             return (
-              <Stack direction="row" gap={'1.5rem'} key={i} m={3}>
+              <Stack
+                direction="row"
+                gap={'.85rem'}
+                key={i}
+                m={3}
+                className={p.isNew ? 'diffrence' : ''}>
                 <Box flexBasis={'20%'}>
                   <Typography as="label" variant="label4" mb={1}>
                     <Translations text={`PLAN_OBJECT_DATA.UNSECURED_LOANS.${p.typ}`} />
                   </Typography>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="PLAN_OBJECT_DATA.LENDER" />
-                  </Typography>
-                  <CsTextFieldSM
-                    fullWidth
-                    type="text"
-                    className="w_100 c_input border_0"
+                  <FieldWithTooltip
+                    isDifference={p.isDifferent ? true : false}
+                    action={switchValueAction}
                     name={`unsecuredExternalLoans[${i}].lender`}
-                    value={p.lender}
-                    onChange={formik.handleChange}
-                  />
-                </Box>
-                <Box>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_AMOUNT" />
-                  </Typography>
-                  <Box position="relative">
+                    label={<Translations text="PLAN_OBJECT_DATA.LENDER" />}
+                    serverData={p.lender}
+                    thirdPartyData={p?.thirdPartyData?.lender}>
                     <CsTextFieldSM
                       fullWidth
-                      type="number"
+                      type="text"
                       className="w_100 c_input border_0"
-                      name={`unsecuredExternalLoans[${i}].amount`}
-                      value={p.amount}
+                      name={`unsecuredExternalLoans[${i}].lender`}
+                      value={p.lender}
                       onChange={formik.handleChange}
-                      onBlur={() => unSecuredLoanCalculation(formik)}
-                      InputProps={{
-                        endAdornment: <InputAdornment position="end">€</InputAdornment>
-                      }}
                     />
-                  </Box>
+                  </FieldWithTooltip>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_INSTALLMENT" />
-                  </Typography>
-                  <Box position="relative">
-                    <CsTextFieldSM
-                      fullWidth
-                      type="number"
-                      className="w_100 c_input border_0"
-                      name={`unsecuredExternalLoans[${i}].rateMonthly`}
-                      value={p.rateMonthly}
-                      onChange={formik.handleChange}
-                      InputProps={{
-                        endAdornment: <InputAdornment position="end">€</InputAdornment>
-                      }}
-                    />
-                  </Box>
+                  <FieldWithTooltip
+                    isDifference={p.isDifferent ? true : false}
+                    action={switchValueAction}
+                    name={`unsecuredExternalLoans[${i}].amount`}
+                    label={<Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_AMOUNT" />}
+                    serverData={p.amount}
+                    thirdPartyData={p?.thirdPartyData?.amount}>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name={`unsecuredExternalLoans[${i}].amount`}
+                        value={p.amount}
+                        onChange={formik.handleChange}
+                        onBlur={() => unSecuredLoanCalculation(formik)}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </FieldWithTooltip>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="PLAN_OBJECT_DATA.INTEREST_RATE_TILL" />
-                  </Typography>
-
-                  <CsTextFieldSM
-                    fullWidth
-                    type="date"
-                    className="w_100 c_input border_0"
+                  <FieldWithTooltip
+                    isDifference={p.isDifferent ? true : false}
+                    action={switchValueAction}
+                    name={`unsecuredExternalLoans[${i}].rateMonthly`}
+                    label={
+                      <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN_OBJ.LOAN_INSTALLMENT" />
+                    }
+                    serverData={p.rateMonthly}
+                    thirdPartyData={p?.thirdPartyData?.rateMonthly}>
+                    <Box position="relative">
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="w_100 c_input border_0"
+                        name={`unsecuredExternalLoans[${i}].rateMonthly`}
+                        value={p.rateMonthly}
+                        onChange={formik.handleChange}
+                        InputProps={{
+                          endAdornment: <InputAdornment position="end">€</InputAdornment>
+                        }}
+                      />
+                    </Box>
+                  </FieldWithTooltip>
+                </Box>
+                <Box>
+                  <FieldWithTooltip
+                    isDifference={p.isDifferent ? true : false}
+                    action={switchValueAction}
                     name={`unsecuredExternalLoans[${i}].endOfFixedIntPeriod`}
-                    value={p.endOfFixedIntPeriod}
-                    onChange={formik.handleChange}
-                  />
+                    label={<Translations text="PLAN_OBJECT_DATA.INTEREST_RATE_TILL" />}
+                    serverData={
+                      p.endOfFixedIntPeriod
+                        ? moment(p.endOfFixedIntPeriod).format('YYYY-MM-DD')
+                        : ''
+                    }
+                    thirdPartyData={p?.thirdPartyData?.endOfFixedIntPeriod ?? ''}>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="date"
+                      className="w_100 c_input border_0"
+                      name={`unsecuredExternalLoans[${i}].endOfFixedIntPeriod`}
+                      value={p.endOfFixedIntPeriod}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Box>
                 <Box>
-                  <Typography as="label" variant="label4" mb={1}>
-                    <Translations text="PLAN_OBJECT_DATA.DURATION_UNTIL" />
-                  </Typography>
-
-                  <CsTextFieldSM
-                    fullWidth
-                    type="date"
-                    className="w_100 c_input border_0"
+                  <FieldWithTooltip
+                    isDifference={p.isDifferent ? true : false}
+                    action={switchValueAction}
                     name={`unsecuredExternalLoans[${i}].endOfTerm`}
-                    value={p.endOfTerm}
-                    onChange={formik.handleChange}
-                  />
+                    label={<Translations text="PLAN_OBJECT_DATA.DURATION_UNTIL" />}
+                    serverData={p.endOfTerm ? moment(p.endOfTerm).format('YYYY-MM-DD') : ''}
+                    thirdPartyData={p?.thirdPartyData?.endOfTerm ?? ''}>
+                    <CsTextFieldSM
+                      fullWidth
+                      type="date"
+                      className="w_100 c_input border_0"
+                      name={`unsecuredExternalLoans[${i}].endOfTerm`}
+                      value={p.endOfTerm}
+                      onChange={formik.handleChange}
+                    />
+                  </FieldWithTooltip>
                 </Box>
                 <Box marginLeft="auto">
                   <IconButton sx={{ padding: 0 }} onClick={() => removeExternalLoans(p.typ, i)}>

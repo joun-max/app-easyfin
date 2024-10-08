@@ -9,7 +9,8 @@ import {
   RadioGroup,
   TextField,
   Typography,
-  Autocomplete
+  Autocomplete,
+  FormHelperText
 } from '@mui/material';
 import React from 'react';
 import { useFormik } from 'formik';
@@ -79,34 +80,51 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
               ?.existingImmobilien,
             importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien
-          ).find((item) => item._id === editIndex)
+          ).find((item) => item._id === editIndex) ??
+          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien[editIndex]
         : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
-      debugger;
-      let property = mergeImmobileWithDifferences(
-        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien,
-        importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien
-      );
-      let index = property.findIndex((item) => item._id === editIndex);
-      if (index || index === 0) {
-        property[index] = { ...property?.[index], ...values };
+      if (mode !== 'add') {
+        let property =
+          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien;
+        let index = property.findIndex((item) => item._id === editIndex);
+        console.log('index', index);
+        if (index >= 0) {
+          property[index] = { ...property?.[index], ...values };
 
-        setApplicantData((prevData) => ({
-          ...prevData,
-          households: prevData.households.map((household) => ({
-            ...household,
-            financialSituation: {
-              ...household.financialSituation,
-              existingImmobilienCapture: {
-                '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
-                existingImmobilien: property
+          setApplicantData((prevData) => ({
+            ...prevData,
+            households: prevData.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: {
+                  '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
+                  existingImmobilien: property
+                }
               }
-            }
-          }))
-        }));
+            }))
+          }));
+        } else {
+          property[editIndex] = { ...property?.[editIndex], ...values };
+
+          setApplicantData((prevData) => ({
+            ...prevData,
+            households: prevData.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: {
+                  '@type': 'VORHANDENE_BESTEHENDE_IMMOBILIEN',
+                  existingImmobilien: property
+                }
+              }
+            }))
+          }));
+        }
       } else {
         setApplicantData((prevData) => ({
           ...prevData,
@@ -149,7 +167,17 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-   
+      {/* {console.log(
+        'mode',
+        mergeImmobileWithDifferences(
+          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien,
+          importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien
+        ).find((item) => item._id === editIndex) ??
+          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+            ?.existingImmobilien[editIndex]
+      )} */}
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
           <FieldWithTooltip
@@ -237,15 +265,24 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             label={<Translations text="COMMON.ADDRESS.LOCATION" />}
             serverData={formik.values.immobilie?.address?.ort}
             thirdPartyData={importImobile?.immobilie?.address?.ort}>
-            <FormControl fullWidth>
+            <FormControl
+              fullWidth
+              error={
+                formik.touched?.immobilie?.address?.ort &&
+                Boolean(formik.errors?.immobilie?.address.ort)
+              }>
               <Autocomplete
                 freeSolo
                 name="immobilie.address.ort"
                 onChange={(event, newValue) => {
-                  let city = newValue.Ortstteil
-                    ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                    : newValue.Ort;
-                  formik.setFieldValue('immobilie.address.ort', city || '');
+                  if (newValue) {
+                    let city = newValue.Ortstteil
+                      ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                      : newValue.Ort;
+                    formik.setFieldValue('immobilie.address.ort', city || '');
+                  } else {
+                    formik.setFieldValue('immobilie.address.ort', '');
+                  }
                 }}
                 inputValue={formik.values.immobilie?.address?.ort}
                 onInputChange={(event, newInputValue) => {
@@ -268,9 +305,11 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
                 )}
                 renderInput={(params) => <TextField {...params} name="immobilie.address.ort" />}
               />
+              {formik.touched?.immobilie?.address?.ort && formik.errors?.immobilie?.address.ort && (
+                <FormHelperText error>{formik.errors?.immobilie?.address.ort}</FormHelperText>
+              )}
             </FormControl>
           </FieldWithTooltip>
-          <Typography as="label" variant="label1" mb={1}></Typography>
         </Grid>
         <Grid item xs={12} sm={6}>
           <FieldWithTooltip
@@ -367,7 +406,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             <FieldWithTooltip
               isDifference={formik.values?.isDifferent ?? false}
               action={switchHandler}
-              name="immobilie.typ.building.use.reside.typeOfUse?.rentalIncomeNetColdMonthly"
+              name="immobilie.typ.building.use.reside.typeOfUse.rentalIncomeNetColdMonthly"
               label={<Translations text="REAL_ESTATE.USE.RENTAL_INCOME" />}
               serverData={
                 formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse
@@ -383,7 +422,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
                   fullWidth
                   type="text"
                   className="w_100 c_input border_0"
-                  name="immobilie.typ.building.use.reside.typeOfUse?.rentalIncomeNetColdMonthly"
+                  name="immobilie.typ.building.use.reside.typeOfUse.rentalIncomeNetColdMonthly"
                   value={
                     formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse
                       ?.rentalIncomeNetColdMonthly
@@ -404,7 +443,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
             <FieldWithTooltip
               isDifference={formik.values?.isDifferent ?? false}
               action={switchHandler}
-              name="immobilie.typ.building.use.reside.typeOfUse?.rentedSpace"
+              name="immobilie.typ.building.use.reside.typeOfUse.rentedSpace"
               label={<Translations text="REAL_ESTATE.USE.RENTED_LIVING_AVAILABLE" />}
               serverData={
                 formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace
@@ -418,7 +457,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
                   fullWidth
                   type="text"
                   className="w_100 c_input border_0"
-                  name="immobilie.typ.building.use.reside.typeOfUse?.rentedSpace"
+                  name="immobilie.typ.building.use.reside.typeOfUse.rentedSpace"
                   value={
                     formik.values.immobilie?.typ?.building?.use?.reside?.typeOfUse?.rentedSpace
                   }

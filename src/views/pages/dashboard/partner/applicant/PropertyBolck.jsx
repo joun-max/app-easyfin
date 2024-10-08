@@ -85,12 +85,9 @@ function PropertyBlock({ submitForms, collectData }) {
     );
 
     if (property && Array.isArray(property)) {
+      setHaveProperty(true);
       property.map((item, index) => {
-        if (
-          item.loanListCapture?.loanList ||
-          importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien[index].loanListCapture?.loanList
-        ) {
+        if (item.loanListCapture?.loanList) {
           setLoanCapture((prev) => ({
             ...prev,
             [index]: true
@@ -98,9 +95,10 @@ function PropertyBlock({ submitForms, collectData }) {
         }
       });
     }
-  }, [applicantData]);
+  }, []);
 
   const collectAdditionalData = (type, data) => {
+    console.log('EXISTING LOANSA', data);
     if (type === 'building') {
       let existeingProperty =
         applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
@@ -127,6 +125,7 @@ function PropertyBlock({ submitForms, collectData }) {
     setHaveProperty(is);
   };
   const clearProperty = () => {
+    setLoanCapture({});
     setApplicantData((prevData) => ({
       ...prevData,
       households: prevData?.households?.map((household) => ({
@@ -164,7 +163,7 @@ function PropertyBlock({ submitForms, collectData }) {
   };
 
   const removeProperty = (index) => {
-    // debugger; 
+    // debugger;
     let refApplicant =
       applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
         ?.existingImmobilien;
@@ -189,8 +188,9 @@ function PropertyBlock({ submitForms, collectData }) {
     setLoanCapture((prev) => ({ ...prev, [i]: !prev[i] }));
     setEditIndex(i);
   };
-  const handleNoLoans = () => {
-    setLoanCapture({});
+  const handleNoLoans = (i) => {
+    console.log('HAVE NO LOAN');
+    setLoanCapture((prev) => ({ ...prev, [i]: !prev[i] }));
     setEditIndex(null);
   };
 
@@ -210,6 +210,7 @@ function PropertyBlock({ submitForms, collectData }) {
 
   return (
     <>
+      {console.log('EXISTING LOANSA', loanCapture)}
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>
@@ -255,7 +256,7 @@ function PropertyBlock({ submitForms, collectData }) {
       </Box>
 
       {applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-        ?.existingImmobilien.length > 0 && (
+        ?.existingImmobilien && (
         <>
           {applicantData.households?.[
             '0'
@@ -401,7 +402,7 @@ function PropertyBlock({ submitForms, collectData }) {
                               </Typography>
                             </WithoutToolTip>
                           </Grid>
-                          <Grid item xs={12} sm={3}>
+                          <Grid item xs={12} sm={5}>
                             <WithoutToolTip
                               isDiffrence={item.isDifferent}
                               label={
@@ -425,8 +426,12 @@ function PropertyBlock({ submitForms, collectData }) {
                                     '@type'
                                   ] === TypeOfUseEnum.TEILVERMIETET ? (
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.BOTH" />
-                                ) : (
+                                ) : item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.[
+                                    '@type'
+                                  ] === TypeOfUseEnum.VERMIETET ? (
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.RENTED" />
+                                ) : (
+                                  ''
                                 )}
                               </Typography>
                             </WithoutToolTip>
@@ -434,7 +439,7 @@ function PropertyBlock({ submitForms, collectData }) {
                           {[TypeOfUseEnum.VERMIETET, TypeOfUseEnum.TEILVERMIETET].includes(
                             item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
                           ) && (
-                            <Grid item xs={12} sm={2}>
+                            <Grid item xs={12} sm={3}>
                               <WithoutToolTip
                                 isDiffrence={item.isDifferent}
                                 label={
@@ -463,7 +468,7 @@ function PropertyBlock({ submitForms, collectData }) {
                           {[TypeOfUseEnum.TEILVERMIETET].includes(
                             item?.immobilie?.typ?.building?.use?.reside?.typeOfUse?.['@type']
                           ) && (
-                            <Grid item xs={12} sm={3}>
+                            <Grid item xs={12} sm={4}>
                               <WithoutToolTip
                                 isDiffrence={item.isDifferent}
                                 label={
@@ -490,11 +495,11 @@ function PropertyBlock({ submitForms, collectData }) {
                             </Grid>
                           )}
 
-                          <Grid item xs={12} sm={4}>
+                          <Grid item xs={12} sm={8}>
                             <Button
                               variant="text"
                               size="small"
-                              onClick={() => openModal(index)}
+                              onClick={() => openModal(item?._id)}
                               sx={{ alignItems: 'center' }}>
                               <Icon
                                 icon="carbon:document"

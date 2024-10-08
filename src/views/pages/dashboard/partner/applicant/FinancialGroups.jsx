@@ -31,12 +31,15 @@ import {
   formatDate,
   mergeAndShowDifferences
 } from '@/utils/hepler';
+import { useRouter } from 'next/router';
 
 function FinancialGroups() {
   const [sideBar, setSideBar] = useState(false);
   const [activeComponent, setActiveComponent] = useState(null);
   const [editIndex, setEditIndex] = useState(null);
   const { applicantData, setApplicantData, importData } = useAuth();
+  const route = useRouter();
+  let { caseid } = route.query;
   const closeSideBar = () => {
     setSideBar(false);
     // setActiveComponent(null)
@@ -49,10 +52,13 @@ function FinancialGroups() {
       component: (
         <SavingBalanceForm closeSideBar={closeSideBar} index={editIndex} importData={importData} />
       ),
-      isDiffrence: compareObjects(
-        applicantData?.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance,
-        importData?.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData?.households?.['0']?.financialSituation?.assets
+              ?.totalBankAndSavingsBalance,
+            importData?.households?.['0']?.financialSituation?.assets?.totalBankAndSavingsBalance
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.SECURITY_STOCKS" />,
@@ -61,10 +67,12 @@ function FinancialGroups() {
       ),
       key: 'securitiesStocks',
       group: 'assets',
-      isDiffrence: compareObjects(
-        applicantData?.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets,
-        importData?.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData?.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets,
+            importData?.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />,
@@ -77,10 +85,12 @@ function FinancialGroups() {
       ),
       key: 'buildingSavingContract',
       group: 'assets',
-      isDiffrence: compareArrayOfObjects(
-        applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
-        importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
-      )
+      isDiffrence: caseid
+        ? compareArrayOfObjects(
+            applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
+            importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />,
@@ -89,18 +99,25 @@ function FinancialGroups() {
           closeSideBar={closeSideBar}
           index={editIndex}
           importData={importData}
-          isDiffrence={compareArrayOfObjects(
-            applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
-            importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
-          )}
+          isDiffrence={
+            caseid
+              ? compareArrayOfObjects(
+                  applicantData.households?.['0']?.financialSituation?.assets
+                    ?.lifeOrPensionInsurance,
+                  importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+                )
+              : false
+          }
         />
       ),
       key: 'lifeInsurance',
       group: 'assets',
-      isDiffrence: compareArrayOfObjects(
-        applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
-        importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
-      )
+      isDiffrence: caseid
+        ? compareArrayOfObjects(
+            applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+            importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.SAVINGS_PLANS" />,
@@ -109,10 +126,12 @@ function FinancialGroups() {
       ),
       key: 'savingsPlans',
       group: 'assets',
-      isDiffrence: compareObjects(
-        applicantData?.households?.['0']?.financialSituation?.assets?.totalSavingsPlans,
-        importData?.households?.['0']?.financialSituation?.assets?.totalSavingsPlans
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData?.households?.['0']?.financialSituation?.assets?.totalSavingsPlans,
+            importData?.households?.['0']?.financialSituation?.assets?.totalSavingsPlans
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.ASSETS.OTHER_ASSETS" />,
@@ -121,10 +140,13 @@ function FinancialGroups() {
       ),
       key: 'otherAssets',
       group: 'assets',
-      isDiffrence: compareObjects(
-        applicantData?.households?.['0']?.financialSituation?.assets?.incomeFromSidelineActivities,
-        importData?.households?.['0']?.financialSituation?.assets?.incomeFromSidelineActivities
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData?.households?.['0']?.financialSituation?.assets
+              ?.incomeFromSidelineActivities,
+            importData?.households?.['0']?.financialSituation?.assets?.incomeFromSidelineActivities
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.INCOME_FROM_SECONDARY_EMPLOYMENT" />,
@@ -137,10 +159,13 @@ function FinancialGroups() {
       ),
       key: 'secondaryEmplyment',
       group: 'income',
-      isDiffrence: compareArrayOfObjects(
-        applicantData.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities,
-        importData?.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities
-      )
+      isDiffrence: caseid
+        ? compareArrayOfObjects(
+            applicantData.households?.['0']?.financialSituation?.incomes
+              ?.incomeFromSidelineActivities,
+            importData?.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.PERMANENT_PENSION" />,
@@ -149,12 +174,14 @@ function FinancialGroups() {
       ),
       key: 'permanentPension',
       group: 'income',
-      isDiffrence: compareObjects(
-        applicantData?.households?.['0']?.financialSituation?.incomes
-          ?.totalUnlimitedSupplementaryPensionsMonthly,
-        importData?.households?.['0']?.financialSituation?.incomes
-          ?.totalUnlimitedSupplementaryPensionsMonthly
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData?.households?.['0']?.financialSituation?.incomes
+              ?.totalUnlimitedSupplementaryPensionsMonthly,
+            importData?.households?.['0']?.financialSituation?.incomes
+              ?.totalUnlimitedSupplementaryPensionsMonthly
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.SPOUSAL_SUPPORT" />,
@@ -163,9 +190,10 @@ function FinancialGroups() {
       ),
       key: 'spousalSupport',
       group: 'income',
-      isDiffrence:
-        applicantData?.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport !==
-        importData?.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport
+      isDiffrence: caseid
+        ? applicantData?.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport !==
+          importData?.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.VAIABLE_INCOME" />,
@@ -174,10 +202,11 @@ function FinancialGroups() {
       ),
       key: 'variableIncome',
       group: 'income',
-      isDiffrence:
-        applicantData?.households?.['0']?.financialSituation?.incomes
-          ?.totalVariableIncomeMonthly !==
-        importData?.households?.['0']?.financialSituation?.incomes?.totalVariableIncomeMonthly
+      isDiffrence: caseid
+        ? applicantData?.households?.['0']?.financialSituation?.incomes
+            ?.totalVariableIncomeMonthly !==
+          importData?.households?.['0']?.financialSituation?.incomes?.totalVariableIncomeMonthly
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.INCOME.OTHER_REVENUE" />,
@@ -186,10 +215,12 @@ function FinancialGroups() {
       ),
       key: 'otherRevenue',
       group: 'income',
-      isDiffrence: compareObjects(
-        applicantData?.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly,
-        importData?.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData?.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly,
+            importData?.households?.['0']?.financialSituation?.incomes?.totalOtherIncomeMonthly
+          )
+        : false
     },
 
     {
@@ -199,10 +230,12 @@ function FinancialGroups() {
       ),
       key: 'rentExpenses',
       group: 'expence',
-      isDiffrence: compareObjects(
-        applicantData?.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses,
-        importData?.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData?.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses,
+            importData?.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" />,
@@ -215,11 +248,14 @@ function FinancialGroups() {
       ),
       key: 'maintenanceObligations',
       group: 'expence',
-      isDiffrence: compareArrays(
-        applicantData?.households?.['0']?.financialSituation?.expenses
-          ?.maintenanceObligationsMonthly,
-        importData?.households?.['0']?.financialSituation?.expenses?.maintenanceObligationsMonthly
-      )
+      isDiffrence: caseid
+        ? compareArrays(
+            applicantData?.households?.['0']?.financialSituation?.expenses
+              ?.maintenanceObligationsMonthly,
+            importData?.households?.['0']?.financialSituation?.expenses
+              ?.maintenanceObligationsMonthly
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.PRIVATE_HEALTH_INSURANCE" />,
@@ -232,11 +268,12 @@ function FinancialGroups() {
       ),
       key: 'privateHealthInsurance',
       group: 'expence',
-      isDiffrence:
-        applicantData?.households?.['0']?.financialSituation?.expenses
-          ?.totalPrivateHealthInsurancesMonthly !==
-        importData?.households?.['0']?.financialSituation?.expenses
-          ?.totalPrivateHealthInsurancesMonthly
+      isDiffrence: caseid
+        ? applicantData?.households?.['0']?.financialSituation?.expenses
+            ?.totalPrivateHealthInsurancesMonthly !==
+          importData?.households?.['0']?.financialSituation?.expenses
+            ?.totalPrivateHealthInsurancesMonthly
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.OTHER_EXPENSES" />,
@@ -245,10 +282,13 @@ function FinancialGroups() {
       ),
       key: 'otherExpenses',
       group: 'expence',
-      isDiffrence: compareArrays(
-        applicantData?.households?.['0']?.financialSituation?.expenses?.totalOtherExpensesMonthly,
-        importData?.households?.['0']?.financialSituation?.expenses?.totalOtherExpensesMonthly
-      )
+      isDiffrence: caseid
+        ? compareArrays(
+            applicantData?.households?.['0']?.financialSituation?.expenses
+              ?.totalOtherExpensesMonthly,
+            importData?.households?.['0']?.financialSituation?.expenses?.totalOtherExpensesMonthly
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.EXPENSE.OTHER_INSURANCE_EXPENSE" />,
@@ -261,12 +301,14 @@ function FinancialGroups() {
       ),
       key: 'otherInsuranceExpenses',
       group: 'expence',
-      isDiffrence: compareArrays(
-        applicantData?.households?.['0']?.financialSituation?.expenses
-          ?.totalOtherInsuranceExpensesMonthly,
-        importData?.households?.['0']?.financialSituation?.expenses
-          ?.totalOtherInsuranceExpensesMonthly
-      )
+      isDiffrence: caseid
+        ? compareArrays(
+            applicantData?.households?.['0']?.financialSituation?.expenses
+              ?.totalOtherInsuranceExpensesMonthly,
+            importData?.households?.['0']?.financialSituation?.expenses
+              ?.totalOtherInsuranceExpensesMonthly
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />,
@@ -275,10 +317,12 @@ function FinancialGroups() {
       ),
       key: 'installmentLoad',
       group: 'liability',
-      isDiffrence: compareArrayOfObjects(
-        applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans,
-        importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans
-      )
+      isDiffrence: caseid
+        ? compareArrayOfObjects(
+            applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans,
+            importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />,
@@ -287,10 +331,12 @@ function FinancialGroups() {
       ),
       key: 'privateLoan',
       group: 'liability',
-      isDiffrence: compareArrayOfObjects(
-        applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan,
-        importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
-      )
+      isDiffrence: caseid
+        ? compareArrayOfObjects(
+            applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan,
+            importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
+          )
+        : false
     },
     {
       name: <Translations text="HOUSEHOLD.LIABILITIES.OTHER_LIABILITIES" />,
@@ -299,10 +345,12 @@ function FinancialGroups() {
       ),
       key: 'otherLiablities',
       group: 'liability',
-      isDiffrence: compareObjects(
-        applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities,
-        importData?.households?.['0']?.financialSituation?.liabilities?.otherLiabilities
-      )
+      isDiffrence: caseid
+        ? compareObjects(
+            applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities,
+            importData?.households?.['0']?.financialSituation?.liabilities?.otherLiabilities
+          )
+        : false
     }
   ];
   const showComponent = (item, index) => {
@@ -478,6 +526,7 @@ function FinancialGroups() {
                     key={item?.key}
                     mb={1}>
                     <Box>
+                      {console.log('ACTIONS', `${item.isDiffrence ? 'diffrence' : ''}`)}
                       <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
                     </Box>
                     <Box>

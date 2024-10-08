@@ -44,7 +44,6 @@ function InstallmentLoan({ closeSideBar }) {
     validationSchema: Schema,
     onSubmit: (values) => {
       setFormDirty(!!formik.dirty);
-
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({

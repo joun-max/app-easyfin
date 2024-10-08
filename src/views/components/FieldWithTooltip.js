@@ -10,6 +10,7 @@ const FieldWithTooltip = ({
   thirdPartyData,
   children,
   action,
+  maction,
   isDifference = true
 }) => {
   const isDifferent = serverData !== thirdPartyData;
@@ -32,7 +33,12 @@ const FieldWithTooltip = ({
           <Tooltip
             title={
               isDifferent ? (
-                <TitleComponent data={thirdPartyData} action={action} name={name} />
+                <TitleComponent
+                  data={thirdPartyData}
+                  action={action}
+                  maction={maction}
+                  name={name}
+                />
               ) : (
                 ''
               )
@@ -41,16 +47,30 @@ const FieldWithTooltip = ({
             placement="top"
             disableHoverListener={!isDifferent}>
             <Stack direction="row" alignItems={'center'} gap={2}>
-              <Typography
-                as="label"
-                variant="label4"
-                mb={1}
-                style={{
-                  fontWeight: isDifferent ? 'bold' : 'normal',
-                  color: isDifferent ? '#f00' : 'inherit'
-                }}>
-                {label ? label : ' '}
-              </Typography>
+              {label ? (
+                <Typography
+                  as="label"
+                  variant="label4"
+                  mb={1}
+                  style={{
+                    fontWeight: isDifferent ? 'bold' : 'normal',
+                    color: isDifferent ? '#f00' : 'inherit'
+                  }}>
+                  {label}
+                </Typography>
+              ) : (
+                <Typography
+                  as="label"
+                  variant="label4"
+                  mb={1}
+                  style={{
+                    fontWeight: isDifferent ? 'bold' : 'normal',
+                    color: isDifferent ? '#f00' : 'inherit'
+                  }}>
+                  &nbsp;
+                </Typography>
+              )}
+
               <Icon icon="ic:sharp-info" color="#f00" />
             </Stack>
           </Tooltip>
@@ -70,15 +90,15 @@ const FieldWithTooltip = ({
 
 export default FieldWithTooltip;
 
-const TitleComponent = ({ data, action, name }) => {
+const TitleComponent = ({ data, action, name, maction }) => {
   return (
     <>
       <Stack direction="row" gap={2} alignItems="center">
         <Typography as="p" color="common.white" variant="label4">
           Unterschied: {data}
         </Typography>
-        {action && (
-          <IconButton size="small" onClick={() => action(name, data)}>
+        {(action || maction) && (
+          <IconButton size="small" onClick={action ? () => action(name, data) : () => maction()}>
             <Icon icon="icon-park-outline:switch" color="#fff" />
           </IconButton>
         )}
