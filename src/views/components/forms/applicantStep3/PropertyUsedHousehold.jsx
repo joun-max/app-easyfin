@@ -114,8 +114,8 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                   gap={5}>
                   <Box flexBasis={'20%'}>
                     <Typography as="p" mb={1}>
-                      {property.immobilie.address.street} {property.immobilie.address.houseNo},{' '}
-                      {property.immobilie.address.plz} {property.immobilie.address.ort}
+                      {property?.immobilie?.address?.street} {property?.immobilie?.address?.houseNo}
+                      , {property?.immobilie?.address?.plz} {property?.immobilie?.address?.ort}
                     </Typography>
                     <Typography as="p" variant="label1" fontWeight={600}>
                       Grundschuld:{' '}
@@ -127,7 +127,7 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                       €
                     </Typography>
                   </Box>
-                  {console.log('property', property)}
+
                   <Box flexBasis={'10%'}>
                     <Typography as="p" variant="label1" fontWeight={600} mb={1}>
                       Marktwert
