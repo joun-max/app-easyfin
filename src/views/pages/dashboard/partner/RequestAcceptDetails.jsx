@@ -349,7 +349,7 @@ function RequestAcceptDetails({ id }) {
               </Box>
               <Box>
                 <Button variant="contained" onClick={handleDownloadPdf}>
-                  <Icon icon="uil:export" fontSize={18} style={{ marginRight: '5px' }} />
+                  <Icon icon="tabler:download" fontSize={18} style={{ marginRight: '5px' }} />
                   Exportieren
                 </Button>
               </Box>
