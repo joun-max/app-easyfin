@@ -185,12 +185,12 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     }, 0);
     // setCaculationResults((prev) => ({ ...prev, loanAmount: sum }));aa
     let finA = getFianance();
-    console.log(33333333, finA);
     setFinAmount(finA - sum);
   }, [calculationResults]);
 
   const loanTypeHandler = (e) => {
-    let val = e.target.value;
+    debugger;
+    let val = e;
     setLoanType(val);
     formik.setFieldValue('finPurpose', {});
     formik.setFieldValue('finPurpose["@type"]', val);
@@ -284,7 +284,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           <Box sx={accordian.financialNeed ? { display: 'block' } : { display: 'none' }}>
             <Box sx={{ background: '#fff', p: 3 }}>
               <FieldWithTooltip
-                action={loanTypeHandler}
+                maction={() =>
+                  loanTypeHandler(importData?.financeRequirement?.finPurpose?.['@type'])
+                }
                 name=""
                 label={<Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />}
                 serverData={formik.values.finPurpose?.['@type']}
@@ -293,7 +295,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
                   <CsSelectSM
                     className="border_0"
                     value={formik.values.finPurpose?.['@type']}
-                    onChange={loanTypeHandler}>
+                    onChange={(e) => loanTypeHandler(e.target.value)}>
                     <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
                       <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
                     </MenuItem>
@@ -391,7 +393,8 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           {[
             FinancePurposeEnum.KAUF_NEUBAU_VOM_BAUTRAEGER,
             FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU,
-            FinancePurposeEnum.NEUBAU
+            FinancePurposeEnum.NEUBAU,
+            FinancePurposeEnum.KAUF
           ].includes(formik.values.finPurpose?.['@type']) && (
             <Box mt={4}>
               <PersonContribution submitForms={submitForms} setSubmitForms={setSubmitForms} />

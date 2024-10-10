@@ -73,6 +73,21 @@ export const EurospaceAccountAdd = (data) => {
     });
 };
 
+export const EurospaceAccountEnvMode = (id,data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/integrations/europace/${id}/mode`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
 export const EurospaceAccountCallBack = (data) => {
   const options = {
     headers: {

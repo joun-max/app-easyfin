@@ -77,6 +77,16 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
       formik.submitForm();
     }
   };
+
+  const getTotalMortgae = (loans) => {
+    const totalMortgage = loans.reduce((sum, item) => {
+      // Check if rentCapture and rentMonthly exist, if not return sum unchanged
+      return sum + (item.mortgage || 0);
+    }, 0);
+
+    return totalMortgage;
+  };
+
   return (
     <>
       {formik.values?.ExistingImmobilien?.length > 0 && (
@@ -108,9 +118,16 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                       {property.immobilie.address.plz} {property.immobilie.address.ort}
                     </Typography>
                     <Typography as="p" variant="label1" fontWeight={600}>
-                      Grundschuld: 0 €
+                      Grundschuld:{' '}
+                      {getTotalMortgae(
+                        property?.loanListCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_DARLEHEN'
+                          ? property?.loanListCapture?.loanList
+                          : []
+                      )}{' '}
+                      €
                     </Typography>
                   </Box>
+                  {console.log('property', property)}
                   <Box flexBasis={'10%'}>
                     <Typography as="p" variant="label1" fontWeight={600} mb={1}>
                       Marktwert
@@ -178,7 +195,13 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                           value={
                             property?.maxAmountToBePaidOnSale
                               ? property?.maxAmountToBePaidOnSale
-                              : property?.marketValue
+                              : property?.marketValue -
+                                getTotalMortgae(
+                                  property?.loanListCapture?.['@type'] ===
+                                    'VORHANDENE_BESTEHENDE_DARLEHEN'
+                                    ? property?.loanListCapture?.loanList
+                                    : []
+                                )
                           }
                           onChange={formik.handleChange}
                           onBlur={() => propertyUseCalculation(formik)}

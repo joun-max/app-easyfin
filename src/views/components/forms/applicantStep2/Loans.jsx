@@ -104,7 +104,7 @@ function Loans({
               }
           : initialState,
     onSubmit: (values) => {
-      debugger;
+   
 
       if (Object.keys(loanCapture).length === 0 && !haveLoans) {
         let sendData = {
@@ -229,7 +229,7 @@ function Loans({
   };
   return (
     <>
-      {console.log('2222222222', Object.keys(loanCapture).length === 0, !haveLoans)}
+
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Stack

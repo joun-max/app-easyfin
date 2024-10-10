@@ -11,7 +11,10 @@ import {
   Box,
   TextField,
   Backdrop,
-  CircularProgress
+  CircularProgress,
+  Grid,
+  Tooltip,
+  Switch
 } from '@mui/material';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
@@ -22,6 +25,7 @@ import { Icon } from '@iconify/react';
 import {
   EurospaceAccountAdd,
   EurospaceAccountDelete,
+  EurospaceAccountEnvMode,
   EurospaceIntigrationLists
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
@@ -58,9 +62,18 @@ function EuropaceIntigrations() {
   const [reload, setReload] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const router = useRouter();
+  const [envState, setEnvState] = useState({});
   const schema = yup.object({
     name: yup.string().required('Feild is required')
   });
+
+  useEffect(() => {
+    if (intigrationAccounts.length > 0) {
+      intigrationAccounts.map((intigration) => {
+        setEnvState((prev) => ({ ...prev, [intigration?.settings?.partnerId]: false }));
+      });
+    }
+  }, [intigrationAccounts]);
 
   const formik = useFormik({
     initialValues: { name: '' },
@@ -154,6 +167,26 @@ function EuropaceIntigrations() {
       });
   };
 
+  const handleModeChange = async (e) => {
+    let checked = e.target.checked;
+    let value = e.target.value;
+    console.log(checked);
+    setLoading(true);
+    try {
+      let res = await EurospaceAccountEnvMode(value, { mode: checked });
+      if (res && res.success) {
+        getEuropaceAccountList();
+      } else {
+        setLoading(false);
+        toast.error('Aktualisierung des Umgebungsmodus fehlgeschlagen');
+      }
+    } catch (error) {
+      console.error(error);
+      setLoading(false);
+      toast.error('Aktualisierung des Umgebungsmodus fehlgeschlagen');
+    }
+  };
+
   return (
     <>
       <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
@@ -201,56 +234,79 @@ function EuropaceIntigrations() {
               <>
                 {intigrationAccounts.map((item, index) => {
                   return (
-                    <Stack
-                      direction="row"
-                      // justifyContent="space-between"
-                      gap={2}
+                    <Grid
+                      container
                       alignItems="center"
+                      direction="row"
                       key={index}
                       mb={3}
-                      flexWrap="wrap"
                       borderBottom="1px solid #999"
                       pb={3}>
-                      <Box>
+                      <Grid item xs={4}>
                         <Typography as="p" variant="label2">
                           {item?.settings?.label}
                         </Typography>
-                      </Box>
-                      {item?.settings?.services?.baufismart && (
-                        <Box marginLeft="auto">
+                      </Grid>
+                      {/* {item?.settings?.services?.baufismart && ( */}
+                      {/* <Box marginLeft="auto">
                           <Chip
                             color="warning"
                             label="Baufismart"
                             size="small"
                             sx={{ borderRadius: '5px', fontSize: '13px' }}
                           />
-                        </Box>
-                      )}
-                      {item?.settings?.services?.kreditsmart && (
-                        <Box marginLeft="auto">
+                        </Box> */}
+                      {/* // )} */}
+                      {/* {item?.settings?.services?.kreditsmart && ( */}
+                      {/* <Box marginLeft="auto">
                           <Chip
                             color="info"
                             label="Kreditsmart"
                             size="small"
                             sx={{ borderRadius: '5px', fontSize: '13px' }}
                           />
-                        </Box>
-                      )}
+                        </Box> */}
+                      {/* )} */}
 
-                      <Box marginLeft="auto">
+                      <Grid item xs={2} marginLeft="auto">
                         <Typography as="p" variant="subtitle1">
                           {item?.settings?.partnerId}
                         </Typography>
-                      </Box>
-                      <Box marginLeft="auto">
+                      </Grid>
+                      <Grid item xs={5}>
+                        <Tooltip placement="top" title="Enviroment" arrow>
+                          <Stack direction="row" alignItems="center">
+                            <Typography
+                              as="p"
+                              variant="label4"
+                              color={item?.settings?.mode === true ? 'secondary' : 'success'}>
+                              Test
+                            </Typography>
+                            <Switch
+                              defaultChecked
+                              color="success"
+                              value={item?._id}
+                              checked={item?.settings?.mode}
+                              onChange={handleModeChange}
+                            />
+                            <Typography
+                              as="p"
+                              variant="label4"
+                              color={item?.settings?.mode === false ? 'secondary' : 'success.main'}>
+                              Live
+                            </Typography>
+                          </Stack>
+                        </Tooltip>
+                      </Grid>
+                      <Grid item xs={1} marginLeft="auto">
                         <Icon
                           icon="tabler:trash"
                           color="#F00"
                           style={{ cursor: 'pointer' }}
                           onClick={() => removeintigrationAccounts(item._id)}
                         />
-                      </Box>
-                    </Stack>
+                      </Grid>
+                    </Grid>
                   );
                 })}
               </>

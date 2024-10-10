@@ -472,6 +472,15 @@ const AuthProvider = ({ children }) => {
     let total1 = 0;
     let total2 = 0;
 
+    const getTotalMortgae = (loans) => {
+      const totalMortgage = loans.reduce((sum, item) => {
+        // Check if rentCapture and rentMonthly exist, if not return sum unchanged
+        return sum + (item.mortgage || 0);
+      }, 0);
+
+      return totalMortgage;
+    };
+
     if (formik.values.ExistingImmobilien.length > 0) {
       formik.values.ExistingImmobilien.map((property) => {
         if (property.use === ExistingImmobilienUseEnum.VERKAUFEN) {
@@ -479,7 +488,12 @@ const AuthProvider = ({ children }) => {
             total1 +
             (property?.maxAmountToBePaidOnSale
               ? property?.maxAmountToBePaidOnSale
-              : property.marketValue);
+              : property.marketValue) -
+            getTotalMortgae(
+              property?.loanListCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_DARLEHEN'
+                ? property?.loanListCapture?.loanList
+                : []
+            );
         } else if (property.use === ExistingImmobilienUseEnum.ALS_ZUSATZSICHERHEIT) {
           total2 = total2 + property.marketValue;
         }
@@ -665,7 +679,6 @@ const AuthProvider = ({ children }) => {
         (calculationResults.assetUsed +
           calculationResults.externalLoanTotal +
           calculationResults.propertySell +
-          calculationResults.additional +
           calculationResults.loanAmount +
           calculationResults.personalContribution) <
       0
@@ -674,7 +687,6 @@ const AuthProvider = ({ children }) => {
         calculationResults.assetUsed +
         calculationResults.externalLoanTotal +
         calculationResults.propertySell +
-        calculationResults.additional +
         calculationResults.loanAmount +
         calculationResults.personalContribution;
       let result = calculationResults.total - subtractionPart + calculationResults.financeAmount;
@@ -684,7 +696,6 @@ const AuthProvider = ({ children }) => {
         calculationResults.assetUsed +
         calculationResults.externalLoanTotal +
         calculationResults.propertySell +
-        calculationResults.additional +
         calculationResults.loanAmount +
         calculationResults.personalContribution;
       let result = calculationResults.total - subtractionPart - calculationResults.financeAmount;

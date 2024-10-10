@@ -501,16 +501,18 @@ function CostsPurchase({ formik }) {
               <Grid item xs={12} sm={3}>
                 <FieldWithTooltip
                   action={switchValueAction}
-                  name="personalContribution"
-                  label={<Translations text="PLAN_OBJECT_DATA.FINANCE.PERSONAL_CONTRIUTION" />}
-                  serverData={''}
-                  thirdPartyData={''}>
+                  name="finPurpose.modernizationCostsCapture.endEneryPlant"
+                  label={'Endenergie (geplant)'}
+                  serverData={formik.values?.finPurpose?.modernizationCostsCapture?.endEneryPlant}
+                  thirdPartyData={thirdParty?.modernizationCostsCapture?.endEneryPlant}>
                   <Box position="relative">
                     <CsTextFieldSM
                       fullWidth
                       type="text"
                       className="w_100 c_input border_0"
-                      name="personalContribution"
+                      name="finPurpose.modernizationCostsCapture.endEneryPlant"
+                      value={formik.values?.finPurpose?.modernizationCostsCapture?.endEneryPlant}
+                      onChange={formik.handleChange}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end">

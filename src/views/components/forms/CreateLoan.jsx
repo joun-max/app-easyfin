@@ -87,7 +87,7 @@ function CreateLoan({ close, customers, reload, partners }) {
     CreateLoanApplicationApi(values.customer, sentData)
       .then((res) => {
         if (res && res.success) {
-          toast.success('Loan application created successfully', {
+          toast.success('Darlehensantrag erfolgreich erstellt', {
             position: toast.POSITION.BOTTOM_LEFT
           });
           setTimeout(() => {
@@ -95,7 +95,7 @@ function CreateLoan({ close, customers, reload, partners }) {
             reload((prev) => !prev);
           }, 1200);
         } else {
-          toast.error('Loan application creatation failed.', {
+          toast.error('Die Erstellung eines Darlehensantrags ist fehlgeschlagen.', {
             position: toast.POSITION.BOTTOM_LEFT
           });
         }
@@ -108,12 +108,12 @@ function CreateLoan({ close, customers, reload, partners }) {
   };
 
   const getAdvisorName = () => {
-    let match = partners.find((partner) => partner.id === formik.values.advisor);
+    let match = partners.find((partner) => partner?.id === formik.values?.advisor);
 
     if (match) {
-      return match.name;
+      return match?.name;
     }
-    if (formik.values.advisor === LocalServices.getServices('user').id) {
+    if (formik?.values?.advisor === LocalServices.getServices('user').id) {
       return LocalServices.getServices('user').name;
     }
   };
@@ -123,43 +123,48 @@ function CreateLoan({ close, customers, reload, partners }) {
       <form onSubmit={formik.handleSubmit}>
         <Grid container spacing={3}>
           <Grid item xs={12}>
-            <CsFormLabel className="required">
-              <Translations text="APPLICANT_FORM.CUSTOMERS" />
-            </CsFormLabel>
-            <FormControl
-              size="small"
-              fullWidth
-              error={formik.touched.customer && Boolean(formik.errors.customer)}>
-              <Autocomplete
-                name="customer"
-                onChange={(event, newValue) => {
-                  formik.setFieldValue('customer', newValue.id || '');
-                }}
-                size="small"
-                disablePortal
-                id="customers"
-                options={customers}
-                getOptionLabel={(option) => option.name || ''}
-                renderOption={(props, option) => (
-                  <Box component="li" {...props}>
-                    <Typography as="p">{option.name}</Typography>
-                    <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
-                      ({option.email})
-                    </Typography>
-                  </Box>
-                )}
-                renderInput={(params) => (
-                  <TextField
-                    {...params}
+            {customers && customers.length > 0 && (
+              <>
+                <CsFormLabel className="required">
+                  <Translations text="APPLICANT_FORM.CUSTOMERS" />
+                </CsFormLabel>
+
+                <FormControl
+                  size="small"
+                  fullWidth
+                  error={formik.touched.customer && Boolean(formik.errors.customer)}>
+                  <Autocomplete
                     name="customer"
-                    error={formik.touched.customer && Boolean(formik.errors.customer)}
+                    onChange={(event, newValue) => {
+                      formik.setFieldValue('customer', newValue.id || '');
+                    }}
+                    size="small"
+                    disablePortal
+                    id="customers"
+                    options={customers}
+                    getOptionLabel={(option) => option.name || ''}
+                    renderOption={(props, option) => (
+                      <Box component="li" {...props}>
+                        <Typography as="p">{option.name}</Typography>
+                        <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
+                          ({option.email})
+                        </Typography>
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        name="customer"
+                        error={formik.touched.customer && Boolean(formik.errors.customer)}
+                      />
+                    )}
                   />
-                )}
-              />
-              <FormHelperText className="form_error_absolute">
-                {formik.touched.customer && formik.errors.customer}
-              </FormHelperText>
-            </FormControl>
+                  <FormHelperText className="form_error_absolute">
+                    {formik.touched.customer && formik.errors.customer}
+                  </FormHelperText>
+                </FormControl>
+              </>
+            )}
           </Grid>
           <Grid item xs={12}>
             <Typography as="h6" variant="body2" mt={5}>
@@ -194,7 +199,6 @@ function CreateLoan({ close, customers, reload, partners }) {
             </FormControl>
           </Grid>
           <Grid item xs={6}>
-            {console.log(partners)}
             <CsFormLabel className="required">
               <Translations text="APPLICANT_FORM.ADVISOR" />
             </CsFormLabel>
@@ -204,7 +208,7 @@ function CreateLoan({ close, customers, reload, partners }) {
               position="relative"
               error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
               <Select name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
-                <MenuItem value={LocalServices.getServices('user').id}>
+                <MenuItem value={LocalServices.getServices('user').roleId}>
                   {LocalServices.getServices('user').name}
                 </MenuItem>
                 {partners &&

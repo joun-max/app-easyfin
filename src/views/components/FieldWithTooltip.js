@@ -13,7 +13,7 @@ const FieldWithTooltip = ({
   maction,
   isDifference = true
 }) => {
-  const isDifferent = serverData !== thirdPartyData;
+  const isDifferent = thirdPartyData && serverData !== thirdPartyData;
   const router = useRouter();
   const { caseid, integrationid } = router.query;
 

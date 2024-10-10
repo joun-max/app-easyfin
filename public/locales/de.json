@@ -26,7 +26,7 @@
   "MENU": {
     "HOME": "Dashboard",
     "LOAN_APPLICATION": "Kreditantrag",
-    "PARTNER": "Partner",
+    "PARTNER": "Bearbeiter",
     "CUSTOMERS": "Kunden",
     "SETTINGS": "Einstellungen",
     "INVITES": "Einladungen",
@@ -113,7 +113,7 @@
     "DO_FILL_LOAN_APPLICATION": "Antrag hinzufügen",
     "LOAN_APPLICATION_DETAILS": "Kreditantragsdetails",
     "APPLYING_ALONE": "Alleine bewerben",
-    "ADVISOR": "Berater",
+    "ADVISOR": "Bearbeiter",
     "EXTERNAL_ID": "Externe ID",
     "PROPERTY_FOUND": "Gefundene Immobilien",
     "PROPERTY_TYPE": "Art der Immobilie",
