@@ -20,11 +20,13 @@ import {
   Typography
 } from '@mui/material';
 import moment from 'moment';
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 
 import { PartnerStatusApi, showPartnerApi } from '@/services/api/private';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
@@ -73,6 +75,48 @@ function RequestAcceptDetails({ id }) {
       items: []
     }
   });
+
+  const divRef = useRef();
+
+  const handleDownloadPdf = async () => {
+    const div = divRef.current;
+
+    // Use html2canvas to capture the div content as a canvas
+    const canvas = await html2canvas(div, {
+      scrollY: -window.scrollY, // Ensure scrolling is taken into account
+      useCORS: true // Ensure cross-origin images are allowed
+    });
+
+    const imgData = canvas.toDataURL('image/png');
+
+    const pdf = new jsPDF('p', 'mm', 'a4'); // Create a new PDF document in portrait mode
+    const pdfWidth = pdf.internal.pageSize.getWidth(); // A4 width in mm
+    const pdfHeight = pdf.internal.pageSize.getHeight(); // A4 height in mm
+
+    const imgWidth = canvas.width; // Image width in pixels
+    const imgHeight = canvas.height; // Image height in pixels
+
+    // Calculate the aspect ratio of the canvas to fit in the PDF
+    const ratio = imgWidth / pdfWidth;
+    const newHeight = imgHeight / ratio;
+
+    let heightLeft = newHeight;
+    let position = 0;
+
+    // Add the first page
+    pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, newHeight);
+    heightLeft -= pdfHeight;
+
+    // Loop over to add additional pages if the content height exceeds one page
+    while (heightLeft > 0) {
+      position -= pdfHeight; // Move the position upwards by the height of the page
+      pdf.addPage(); // Add a new page
+      pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, newHeight);
+      heightLeft -= pdfHeight;
+    }
+
+    pdf.save('download.pdf'); // Download the PDF file
+  };
 
   const handleSideBarClose = () => {
     setActiveSection('');
@@ -287,15 +331,28 @@ function RequestAcceptDetails({ id }) {
   return (
     <>
       {!loading && Object.keys(data).length > 0 && (
-        <Box position="relative">
+        <Box position="relative" ref={divRef} style={{ padding: 20, background: '#f5f5f5' }}>
           <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
-            <Stack direction="row" alignItems="center" gap="5px" mb={4}>
-              <Typography variant="h4">
-                <Translations text="COMMON.AGENT_INFO" />
-              </Typography>
-              <Typography variant="h4">
-                {data.firstName} {data.lastName}
-              </Typography>
+            <Stack
+              direction="row"
+              alignItems="center"
+              gap="5px"
+              mb={4}
+              justifyContent="space-between">
+              <Box sx={{ display: 'flex', gap: 4 }}>
+                <Typography variant="h4">
+                  <Translations text="COMMON.AGENT_INFO" />
+                </Typography>
+                <Typography variant="h4">
+                  {data.firstName} {data.lastName}
+                </Typography>
+              </Box>
+              <Box>
+                <Button variant="contained" onClick={handleDownloadPdf}>
+                  <Icon icon="uil:export" fontSize={18} style={{ marginRight: '5px' }} />
+                  Exportieren
+                </Button>
+              </Box>
             </Stack>
           </Card>
 
