@@ -38,7 +38,7 @@ import { Icon } from '@iconify/react';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
 
-function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding }) {
+function ProfileForm({ profileData, toggleSideBar, setPartnerOnboarding }) {
   const [loading, setLoading] = useState(false);
   const { user } = useAuth();
 
@@ -67,34 +67,32 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
     setValue,
     formState: { errors, isDirty }
   } = useForm({
-    defaultValues: partnerOnboarding,
+    defaultValues: profileData,
     mode: 'onBlur',
     resolver: yupResolver(schema)
   });
 
   useEffect(() => {
-    setValue('firstName', partnerOnboarding?.firstName);
-    setValue('lastName', partnerOnboarding?.lastName);
-    setValue('dob', partnerOnboarding?.dob);
-    setValue('phoneNumber', partnerOnboarding?.phoneNumber);
-    setValue('email', partnerOnboarding?.email);
-    setValue('fax', partnerOnboarding?.fax);
-    setValue('building', partnerOnboarding?.address?.building);
-    setValue('street', partnerOnboarding?.address?.street);
-    setValue('city', partnerOnboarding?.address?.city);
-    setValue('state', partnerOnboarding?.address?.state);
-    setValue('zipCode', partnerOnboarding?.address?.zipCode);
-    setValue('country', partnerOnboarding?.address?.country);
-  }, [partnerOnboarding]);
+    setValue('firstName', profileData?.firstName);
+    setValue('lastName', profileData?.lastName);
+    setValue('dob', profileData?.dob);
+    setValue('phoneNumber', profileData?.phoneNumber);
+    setValue('email', profileData?.email);
+    setValue('fax', profileData?.fax);
+    setValue('building', profileData?.address?.building);
+    setValue('street', profileData?.address?.street);
+    setValue('city', profileData?.address?.city);
+    setValue('state', profileData?.address?.state);
+    setValue('zipCode', profileData?.address?.zipCode);
+    setValue('country', profileData?.address?.country);
+  }, [profileData]);
 
   const submit = (data) => {
     setLoading(true);
     let sentData = {
       firstName: data.firstName,
       lastName: data.lastName,
-      dob: data.dob,
       phoneNumber: data.phoneNumber,
-      fax: data.fax,
       address: {
         building: data.building,
         street: data.street,
@@ -361,9 +359,9 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
                       id="demo-simple-select"
                       value={value}
                       onChange={onChange}>
-                      {countryList.map((item, key) => {
+                      {countryList.map((item) => {
                         return (
-                          <MenuItem value={item.code3} key={key}>
+                          <MenuItem value={item.code3} key={item.code3}>
                             {item.name}
                           </MenuItem>
                         );
