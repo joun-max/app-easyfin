@@ -14,7 +14,26 @@ export const getPartnerProfile = (id) => {
     .get(`${configs.api}/partner/${id}/profile`, options)
     .then((res) => res.data)
     .catch((err) => {
-      console.log('ERRRRR', err);
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+
+export const saveBasicInfo = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .post(`${configs.api}/partner/${id}/profileUpdate`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
       if (err.response) {
         return err.response.data;
       } else {

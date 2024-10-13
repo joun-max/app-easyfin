@@ -31,16 +31,16 @@ import {
   CsDatepicker,
   CsFormLabel
 } from '@/@core/components/styledComponents';
-import { useAuth } from '@/hooks/useAuth';
 import FormError from '@/views/components/FormError';
 // import { ApiOnboarding } from "@/services/api/ApiOnboarding";
 import { Icon } from '@iconify/react';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
+import { saveBasicInfo } from '@/services/api/private/profile';
+import { LoadingButton } from '@mui/lab';
 
-function ProfileForm({ profileData, toggleSideBar, setPartnerOnboarding }) {
+function ProfileForm({ profileData, user }) {
   const [loading, setLoading] = useState(false);
-  const { user } = useAuth();
 
   const schema = yup.object().shape({
     firstName: yup.string().required(errorTransaltion.required),
@@ -90,28 +90,28 @@ function ProfileForm({ profileData, toggleSideBar, setPartnerOnboarding }) {
   const submit = (data) => {
     setLoading(true);
     let sentData = {
-      firstName: data.firstName,
-      lastName: data.lastName,
-      phoneNumber: data.phoneNumber,
-      address: {
-        building: data.building,
-        street: data.street,
-        city: data.city,
-        state: data.state,
-        zipCode: data.zipCode,
-        country: data.country
+      basicInfo: {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phoneNumber: data.phoneNumber,
+        address: {
+          building: data.building,
+          street: data.street,
+          city: data.city,
+          state: data.state,
+          zipCode: data.zipCode,
+          country: data.country
+        }
       }
     };
     if (isDirty) {
-      setPartnerOnboarding({ ...partnerOnboarding, ...sentData });
-      ApiOnboarding.saveBasicInfo(user.id, sentData)
+      saveBasicInfo(user.roleId, sentData)
         .then((res) => {
           if (res && res.code === 200) {
             setLoading(false);
           } else {
             setLoading(false);
-
-            toast.error('Somthing went wrong', {
+            toast.error('Profile updation failed', {
               position: toast.POSITION.BOTTOM_LEFT
             });
           }
@@ -142,10 +142,10 @@ function ProfileForm({ profileData, toggleSideBar, setPartnerOnboarding }) {
                     padding: '10px'
                   }}>
                   <Image
-                    src="https://placehold.co/300X300/png"
+                    src={profileData?.partnerPicture?.viewUrl}
                     fill={1}
                     size={150}
-                    alt="profile picture"
+                    alt={profileData?.partnerPicture?.name}
                   />
                 </Box>
                 <Box>
@@ -361,7 +361,10 @@ function ProfileForm({ profileData, toggleSideBar, setPartnerOnboarding }) {
                       onChange={onChange}>
                       {countryList.map((item) => {
                         return (
-                          <MenuItem value={item.code3} key={item.code3}>
+                          <MenuItem
+                            value={item.code3}
+                            key={item.code3}
+                            selected={value === item.code3}>
                             {item.name}
                           </MenuItem>
                         );
@@ -375,9 +378,17 @@ function ProfileForm({ profileData, toggleSideBar, setPartnerOnboarding }) {
           </Grid>
         </Grid>
         <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
-          <Button variant="contained" type="submit" size="medium">
-            <Translations text="COMMON.SUBMIT" />
-          </Button>
+          {!loading && (
+            <Button variant="contained" type="submit" size="medium">
+              <Translations text="COMMON.SUBMIT" />
+            </Button>
+          )}
+          {loading && (
+            <Button variant="outlined" size="medium">
+              <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
+              <Translations text="COMMON.SUBMIT" />
+            </Button>
+          )}
         </Grid>
       </Grid>
     </form>

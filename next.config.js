@@ -19,6 +19,12 @@ module.exports = {
         hostname: 'placehold.co',
         port: '',
         pathname: '/**'
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '7001',
+        pathname: '/**'
       }
     ]
   },

@@ -43,11 +43,11 @@ function PersonalData() {
               <CircularProgress />
             </Stack>
           )}
-          {!loading && <ProfileForm profileData={userData} />}
+          {!loading && <ProfileForm profileData={userData} user={user} />}
         </ErrorBoundary>
       </AccordianComp>
 
-      <Qualification profileData={userData} />
+      <Qualification profileData={userData} user={user} />
     </>
   );
 }
