@@ -324,16 +324,16 @@ function LoanApplication({ id }) {
                 integration: integrationid,
                 caseId: caseid
               };
-              // replaceExportToEuropaceApi(id, sentData)
-              //   .then((res) => {
-              //     if (res && res.success) {
-              //       route.push('/dashboard/partner/applicants');
-              //     } else {
-              //       toast.error('Failed to export');
-              //     }
-              //     setIsExport(false);
-              //   })
-              //   .catch((err) => toast.error('Failed to export'));
+              replaceExportToEuropaceApi(id, sentData)
+                .then((res) => {
+                  if (res && res.success) {
+                    route.push('/dashboard/partner/applicants');
+                  } else {
+                    toast.error('Failed to export');
+                  }
+                  setIsExport(false);
+                })
+                .catch((err) => toast.error('Failed to export'));
             }
             localStorage.setItem('applicationData', JSON.stringify(res.data.application));
             setSaving(false);
