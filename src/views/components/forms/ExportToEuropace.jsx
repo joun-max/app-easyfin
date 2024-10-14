@@ -37,10 +37,8 @@ import { Icon } from '@iconify/react';
 import { getDiffApp, removeUndefinedValues } from '@/utils/hepler';
 import { getDataGridUtilityClass } from '@mui/x-data-grid';
 import Link from 'next/link';
-import { useAuth } from '@/hooks/useAuth';
 
 function ExportToEuropace({ application, close }) {
-  const { importData, setImportData } = useAuth();
   const [europaseAllAccounts, setEuropaceAllAccounts] = useState([]);
   const [europaseAccounts, setEuropaceAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -50,10 +48,11 @@ function ExportToEuropace({ application, close }) {
   const loadApplicant = open && options.length === 0;
   const [exportProgress, setExportProgress] = useState([]);
   const [uploading, setUploading] = useState(false);
-  const [checkState, setCheckState] = useState(false);
+  const [checkState, setCheckState] = useState([]);
   const [checkStatusData, setCheckStatusData] = useState([]);
   const [forReview, setForReview] = useState(false);
   const [caseId, setCaseId] = useState(null);
+  const [checkboxStates, setCheckboxStates] = useState(Array(checkStatusData.length).fill(false));
   const initialState = {
     service: 'BAUFI_SMART',
     account: [],
@@ -72,68 +71,187 @@ function ExportToEuropace({ application, close }) {
     }
   });
 
+  const handleCheckboxChange = (index) => {
+    setCheckboxStates((prev) => {
+      const newStates = [...prev];
+      newStates[index] = !newStates[index]; // Toggle the checkbox state
+      return newStates;
+    });
+  };
+
+  // const exportToEuropace = async (data) => {
+
+  //   let accounts = data.account;
+  //   setCheckStatusData([]);
+  //   for (let index = 0; index < accounts.length; index++) {
+  //     setSaveLoading(true);
+  //     setUploading(true);
+  //     setExportProgress((prevProgress) => {
+  //       const newProgress = [...prevProgress];
+  //       newProgress[index] = { ...newProgress[index], loading: true, success: false, error: null };
+  //       return newProgress;
+  //     });
+  //     let sentData = {
+  //       service: data.service,
+  //       integration: data.account[index]
+  //     };
+  //     try {
+  //       let res = await exportToEuropaceApi(data.applicant.id, sentData, (progress) =>
+  //         updateProgress(index, progress)
+  //       );
+  //       if (res && res.success) {
+  //         setSaveLoading(false);
+  //         if (res.message === 'Already exported') {
+  //           console.log('RES>DATA', res.data);
+  //           // setCheckStatusData((prev) => [...prev, res.data]);
+  //           // let getDataFromEuropace = await ImportFromEuropaceApi({
+  //           //   integrationId: res.data.integrationId,
+  //           //   caseId: res.data.caseId
+  //           // });
+  //           setCaseId(res.data.caseId);
+  //           // let getDataFromEasyFin = await showLoanApplicationApi(data.applicant.id);
+  //           let getDiffrence = await getDiffrenceLoanAppApi(data.applicant.id, {
+  //             integration: res.data.integrationId,
+  //             caseid: res.data.caseId
+  //           });
+
+  //           if (getDiffrence.message === 'No diffrence') {
+  //             exportToEuropaceViaPut();
+  //             return false;
+  //           }
+  //           if (getDiffrence && Object.keys(getDiffrence.data.diffrence)) {
+  //             setCheckStatusData((prev) => [...prev, res.data]);
+  //             setForReview(true);
+  //           }
+  //           setUploading(false);
+  //         } else {
+  //           setExportProgress((prevProgress) => {
+  //             const newProgress = [...prevProgress];
+  //             newProgress[index] = {
+  //               ...newProgress[index],
+  //               loading: false,
+  //               success: true,
+  //               error: null
+  //             };
+  //             return newProgress;
+  //           });
+  //           toast.success('Successfully Exported to europace', {
+  //             position: toast.POSITION.BOTTOM_LEFT
+  //           });
+  //         }
+  //         formik.resetForm();
+  //       } else {
+  //         setSaveLoading(false);
+  //         setExportProgress((prevProgress) => {
+  //           const newProgress = [...prevProgress];
+  //           newProgress[index] = {
+  //             ...newProgress[index],
+  //             loading: false,
+  //             success: false,
+  //             error: 'Export failed'
+  //           };
+  //           return newProgress;
+  //         });
+  //         toast.error('Exported to europace failed', {
+  //           position: toast.POSITION.BOTTOM_LEFT
+  //         });
+  //       }
+  //     } catch (error) {
+  //       console.log(error);
+  //       setSaveLoading(false);
+  //       setExportProgress((prevProgress) => {
+  //         const newProgress = [...prevProgress];
+  //         newProgress[index] = {
+  //           ...newProgress[index],
+  //           loading: false,
+  //           success: false,
+  //           error: JSON.stringify(error)
+  //         };
+  //         return newProgress;
+  //       });
+  //       toast.error(JSON.stringify(error), {
+  //         position: toast.POSITION.BOTTOM_LEFT
+  //       });
+  //     }
+  //   }
+  //   setCheckState(true);
+  //   // close();
+  // };
+
   const exportToEuropace = async (data) => {
     let accounts = data.account;
-    setCheckStatusData([]);
+    setCheckStatusData([]); // Reset the check status data at the beginning
+    setSaveLoading(true); // Set loading state for the entire process
+    setUploading(true); // Show uploading state during API calls
+    console.log('progress', europaseAccounts);
+    // Initialize progress for all accounts at once
+    setExportProgress(
+      accounts.map((item, index) => ({
+        index,
+        loading: true,
+        success: false,
+        error: null,
+        account: item
+      }))
+    );
+
+    // Initialize check state for all accounts
+    const initialCheckState = accounts.map(() => false);
+    setCheckState(initialCheckState); // Set initial check state for each account
+
     for (let index = 0; index < accounts.length; index++) {
-      setSaveLoading(true);
-      setUploading(true);
-      setExportProgress((prevProgress) => {
-        const newProgress = [...prevProgress];
-        newProgress[index] = { ...newProgress[index], loading: true, success: false, error: null };
-        return newProgress;
-      });
       let sentData = {
         service: data.service,
         integration: data.account[index]
       };
+
       try {
         let res = await exportToEuropaceApi(data.applicant.id, sentData, (progress) =>
           updateProgress(index, progress)
         );
+
         if (res && res.success) {
-          setSaveLoading(false);
           if (res.message === 'Already exported') {
-            console.log('RES>DATA', res.data);
-            // setCheckStatusData((prev) => [...prev, res.data]);
-            // let getDataFromEuropace = await ImportFromEuropaceApi({
-            //   integrationId: res.data.integrationId,
-            //   caseId: res.data.caseId
-            // });
             setCaseId(res.data.caseId);
-            // let getDataFromEasyFin = await showLoanApplicationApi(data.applicant.id);
+
             let getDiffrence = await getDiffrenceLoanAppApi(data.applicant.id, {
               integration: res.data.integrationId,
               caseid: res.data.caseId
             });
 
             if (getDiffrence.message === 'No diffrence') {
-              exportToEuropaceViaPut();
-              return false;
+              await exportToEuropaceViaPut();
+              // Update check state for this account to false (no need for review)
+              handleCheckStateChange(index, false);
+            } else if (getDiffrence && Object.keys(getDiffrence.data.diffrence).length) {
+              setCheckStatusData((prev) => [...prev, res.data]); // Add to check status data
+              handleCheckStateChange(index, true); // Set check state to true (requires review)
+              setForReview(true); // Enable review mode if there are differences
             }
-            if (getDiffrence && Object.keys(getDiffrence.data.diffrence)) {
-              setCheckStatusData((prev) => [...prev, res.data]);
-              setForReview(true);
-            }
-            setUploading(false);
           } else {
-            setExportProgress((prevProgress) => {
-              const newProgress = [...prevProgress];
-              newProgress[index] = {
-                ...newProgress[index],
-                loading: false,
-                success: true,
-                error: null
-              };
-              return newProgress;
-            });
             toast.success('Successfully Exported to europace', {
               position: toast.POSITION.BOTTOM_LEFT
             });
           }
-          formik.resetForm();
+
+          // Update progress on success
+          setExportProgress((prevProgress) => {
+            const newProgress = [...prevProgress];
+            newProgress[index] = {
+              ...newProgress[index],
+              loading: false,
+              success: true,
+              error: null
+            };
+            return newProgress;
+          });
         } else {
-          setSaveLoading(false);
+          // Handle failure case
+          toast.error('Export to europace failed', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+
+          // Update progress with error
           setExportProgress((prevProgress) => {
             const newProgress = [...prevProgress];
             newProgress[index] = {
@@ -144,13 +262,14 @@ function ExportToEuropace({ application, close }) {
             };
             return newProgress;
           });
-          toast.error('Exported to europace failed', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
+
+          handleCheckStateChange(index, false); // Set check state to false for failed export
         }
       } catch (error) {
-        console.log(error);
-        setSaveLoading(false);
+        // Catch and handle errors
+        console.error(error);
+
+        // Update progress with error
         setExportProgress((prevProgress) => {
           const newProgress = [...prevProgress];
           newProgress[index] = {
@@ -161,13 +280,26 @@ function ExportToEuropace({ application, close }) {
           };
           return newProgress;
         });
-        toast.error(JSON.stringify(error), {
+
+        toast.error(`Error: ${JSON.stringify(error)}`, {
           position: toast.POSITION.BOTTOM_LEFT
         });
+
+        handleCheckStateChange(index, false); // Set check state to false for accounts with error
       }
     }
-    setCheckState(true);
-    // close();
+
+    // Mark all iterations as completed
+    setSaveLoading(false);
+    setUploading(false); // Turn off uploading state after all API calls finish
+  };
+
+  const handleCheckStateChange = (index, value) => {
+    setCheckState((prevState) => {
+      const newState = [...prevState];
+      newState[index] = value; // Set checkState for the specific account
+      return newState;
+    });
   };
   const updateProgress = (index, progress) => {
     setExportProgress((prevProgress) => {
@@ -328,7 +460,7 @@ function ExportToEuropace({ application, close }) {
   return (
     <>
       <SideBarHeader title="Export to europace" close={close} />
-
+      {console.log('APPLICATION', application)}
       {!loading ? (
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={5} mt={4}>
@@ -487,53 +619,66 @@ function ExportToEuropace({ application, close }) {
         </Stack>
       )}
 
-      {checkState && checkStatusData.length > 0 && (
+      {checkStatusData.length > 0 && (
         <>
           {checkStatusData.map((data, index) => {
             return (
               <>
-                <Box sx={{ marginTop: '2rem' }} key={index}>
-                  {data.caseId && (
-                    <Stack direction="row" alignItems="center" gap={1}>
-                      <Box sx={{ width: '50px' }}>
-                        <Checkbox
-                          id={`${data.caseId}`}
-                          size="small"
-                          onChange={(e) => handleExportCheckbox(data, e, index)}
-                        />
-                      </Box>
-                      <Box>
-                        <Typography as="label" fontSize={'14px'} htmlFor={`${data.caseId}`}>
-                          we find some diffrence in {data.label} in data of what in europace, review
-                          before export.
-                        </Typography>
-                      </Box>
-                    </Stack>
-                  )}
-                </Box>
-                <Stack direction="row" justifyContent="space-between" alignItems="center" mt={5}>
-                  <Button
-                    size="small"
-                    sx={{ minWidth: '200px' }}
-                    variant="outlined"
-                    color="error"
-                    onClick={() => setCheckState(false)}>
-                    Cancel
-                  </Button>
+                {checkState[index] && (
+                  <>
+                    <Box sx={{ marginTop: '2rem' }} key={index}>
+                      {data.caseId && (
+                        <Stack direction="row" alignItems="center" gap={1}>
+                          <Box sx={{ width: '50px' }}>
+                            <Checkbox
+                              id={`${data.caseId}`}
+                              size="small"
+                              checked={checkboxStates[index]} // Set checkbox state
+                              onChange={() => handleCheckboxChange(index)} // Handle checkbox change
+                            />
+                          </Box>
+                          <Box>
+                            <Typography as="label" fontSize={'14px'} htmlFor={`${data.caseId}`}>
+                              we find some diffrence in{' '}
+                              <Typography as="span" fontWeight={600}>
+                                {data.label}
+                              </Typography>{' '}
+                              in data of what in europace, review before export.
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      )}
+                    </Box>
+                    <Stack
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                      mt={5}>
+                      <Button
+                        size="small"
+                        sx={{ minWidth: '200px' }}
+                        variant="outlined"
+                        color="error"
+                        onClick={() => setCheckState(false)}>
+                        Cancel
+                      </Button>
 
-                  <Link
-                    href={`/dashboard/partner/loan-application/${application.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}>
-                    <Button
-                      variant="contained"
-                      disabled={!Boolean(checkStatusData.find((item) => item.replace === true))}
-                      size="small"
-                      sx={{ minWidth: '200px' }}
-                      // onClick={exportToEuropaceViaPut}
-                    >
-                      Continue & Review
-                    </Button>
-                  </Link>
-                </Stack>
+                      <Link
+                        href={`/dashboard/partner/loan-application/${application?.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}
+                        target="_blank">
+                        <Button
+                          variant="contained"
+                          disabled={!checkboxStates[index]}
+                          size="small"
+                          sx={{ minWidth: '200px' }}
+                          // onClick={exportToEuropaceViaPut}
+                        >
+                          Continue & Review
+                        </Button>
+                      </Link>
+                    </Stack>
+                  </>
+                )}
               </>
             );
           })}
@@ -549,7 +694,7 @@ function ExportToEuropace({ application, close }) {
             mt={6}>
             <Stack direction="row" alignItems="center" gap={'5px'}>
               <Box>
-                {progress.success && (
+                {progress.success && !checkState[index] && (
                   <Icon
                     icon="game-icons:check-mark"
                     width="2.0em"
@@ -559,9 +704,16 @@ function ExportToEuropace({ application, close }) {
                 )}
               </Box>
               <Box>
-                <Typography variant="body1" style={{ marginBottom: 0 }}>
-                  Exporting to {progress?.intigration?.settings?.label} :
-                </Typography>
+                {!checkState[index] && (
+                  <Typography variant="body1" style={{ marginBottom: 0 }}>
+                    Exporting to{' '}
+                    {
+                      europaseAccounts.find((item) => item?._id === progress?.account)?.settings
+                        ?.label
+                    }{' '}
+                    :
+                  </Typography>
+                )}
               </Box>
             </Stack>
 
@@ -569,7 +721,7 @@ function ExportToEuropace({ application, close }) {
               <Box sx={{ flex: 1 }}>
                 <LinearProgress style={{ flex: 1, marginRight: 8 }} />
               </Box>
-            ) : progress.success ? (
+            ) : progress.success && !checkState[index] ? (
               <Box
                 sx={{
                   flex: 1,
