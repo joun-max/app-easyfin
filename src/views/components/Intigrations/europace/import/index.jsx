@@ -340,7 +340,6 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
               <Icon icon="lets-icons:user-fill" width={22} />
             </Box>
             <Box>
-              {console.log(newData)}
               <Typography as="p">
                 {
                   newData.households?.['0']?.applicants?.firstApplicant?.personData?.person
