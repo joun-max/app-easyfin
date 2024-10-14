@@ -109,6 +109,7 @@ function ProfileForm({ profileData, user }) {
         .then((res) => {
           if (res && res.code === 200) {
             setLoading(false);
+            toast.success('Profile updated successfully');
           } else {
             setLoading(false);
             toast.error('Profile updation failed', {
