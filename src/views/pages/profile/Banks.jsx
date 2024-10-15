@@ -40,7 +40,7 @@ const Banks = ({ editBank, editIndex, update, saveNew, data }) => {
       const errors = {};
       // Custom validation for bank name
       const checkVal = data.find((item) => item.providerName === values.providerName);
-      console.log('1111111111111', editIndex);
+
       if (checkVal && (editIndex === null || editIndex < 0)) {
         errors.providerName = 'Bank existiert bereits';
       }
@@ -60,7 +60,12 @@ const Banks = ({ editBank, editIndex, update, saveNew, data }) => {
       formik.setFieldValue('providerName', editBank?.providerName);
       formik.setFieldValue('expectations', editBank?.expectations);
       formik.setFieldValue('currentProvision', editBank?.currentProvision);
-      formik.setFieldValue('currentProvisionProof', null);
+      formik.setFieldValue(
+        'currentProvisionProof',
+        editBank?.currentProvisionProof && Object.keys(editBank?.currentProvisionProof).length > 0
+          ? editBank?.currentProvisionProof
+          : null
+      );
     }
   }, []);
 
