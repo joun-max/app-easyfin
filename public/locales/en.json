@@ -70,6 +70,17 @@
     "WITH_SOMEONE": "With someone",
     "SELECT": "Select"
   },
+  "COMPANY_FORM_OPTIONS": {
+    "OPTION1": "one-man business",
+    "OPTION2": "Civil law partnership (GbR)",
+    "OPTION3": "Registered merchant (e.K.)",
+    "OPTION4": "General partnership (OHG)",
+    "OPTION5": "Limited partnership (KG)",
+    "OPTION6": "Limited liability company (GmbH) or",
+    "OPTION7": "Entrepreneurial company (limited liability)",
+    "OPTION8": "Joint-stock company)",
+    "OPTION9": "GmbH & Co. KG"
+  },
   "ERRORS": {
     "INVALID_EMAIL": "Invalid email",
     "EMAIL_REQUIRED": "Email field is required",

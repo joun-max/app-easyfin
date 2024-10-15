@@ -7,7 +7,7 @@ module.exports = {
   reactStrictMode: false,
   env: {
     // API_URL:"https://kh24.api.healthywealthyzone.com/v1"
-    API_URL_APP: 'https://api.app.dev.easyfin.io/v1',
+    API_URL_APP: 'http://localhost:7001/v1',
     API_URL: 'https://api.dev.easyfin.io/v1',
     APP_URL: 'https://app.demo.easyfin.io',
     PUBLIC_URL: 'https://www.easyfin.io'
@@ -18,6 +18,12 @@ module.exports = {
         protocol: 'https',
         hostname: 'placehold.co',
         port: '',
+        pathname: '/**'
+      },
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '7001',
         pathname: '/**'
       }
     ]

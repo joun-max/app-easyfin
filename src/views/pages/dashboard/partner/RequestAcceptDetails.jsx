@@ -81,20 +81,21 @@ function RequestAcceptDetails({ id }) {
   const handleDownloadPdf = async () => {
     const div = divRef.current;
 
-    // Use html2canvas to capture the div content as a canvas
+    // Use html2canvas to capture the div content as a canvas with reduced quality
     const canvas = await html2canvas(div, {
-      scrollY: -window.scrollY, // Ensure scrolling is taken into account
-      useCORS: true // Ensure cross-origin images are allowed
+      scrollY: -window.scrollY,
+      useCORS: true, // Ensure cross-origin images are allowed
+      scale: 2 // Reduce scaling for better quality (1-2 range)
     });
 
-    const imgData = canvas.toDataURL('image/png');
+    const imgData = canvas.toDataURL('image/jpeg', 0.6); // Adjust quality to 0.6 (60% quality)
 
     const pdf = new jsPDF('p', 'mm', 'a4'); // Create a new PDF document in portrait mode
-    const pdfWidth = pdf.internal.pageSize.getWidth(); // A4 width in mm
-    const pdfHeight = pdf.internal.pageSize.getHeight(); // A4 height in mm
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
 
-    const imgWidth = canvas.width; // Image width in pixels
-    const imgHeight = canvas.height; // Image height in pixels
+    const imgWidth = canvas.width;
+    const imgHeight = canvas.height;
 
     // Calculate the aspect ratio of the canvas to fit in the PDF
     const ratio = imgWidth / pdfWidth;
@@ -104,18 +105,18 @@ function RequestAcceptDetails({ id }) {
     let position = 0;
 
     // Add the first page
-    pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, newHeight);
+    pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, newHeight, undefined, 'FAST'); // Use JPEG and 'FAST' compression
     heightLeft -= pdfHeight;
 
     // Loop over to add additional pages if the content height exceeds one page
     while (heightLeft > 0) {
-      position -= pdfHeight; // Move the position upwards by the height of the page
-      pdf.addPage(); // Add a new page
-      pdf.addImage(imgData, 'PNG', 0, position, pdfWidth, newHeight);
+      position -= pdfHeight;
+      pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', 0, position, pdfWidth, newHeight, undefined, 'FAST'); // Add the remaining pages
       heightLeft -= pdfHeight;
     }
 
-    pdf.save('download.pdf'); // Download the PDF file
+    pdf.save(`Easyfin-${data.firstName}-${data.lastName}.pdf`); // Download the PDF file
   };
 
   const handleSideBarClose = () => {

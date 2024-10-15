@@ -1,61 +1,218 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import AccordianComp from '@/views/components/AccordianComp';
-import ProfileForm from '@/views/components/forms/profile/ProfileForm';
-import { Typography ,Box, TextField, FormControl,Button} from '@mui/material';
-import Translations from '@/layouts/components/Translations';
 
-function Qualification() {
+import { Typography, Box, TextField, FormControl, Button } from '@mui/material';
+import Translations from '@/layouts/components/Translations';
+import * as yup from 'yup';
+import { useFormik } from 'formik';
+import { saveBasicInfo } from '@/services/api/private/profile';
+import { toast } from 'react-toastify';
+
+function Qualification({ profileData, user }) {
+  const [loading, setLoading] = useState(false);
+
+  const yupSchema = yup.object().shape({
+    licenceNo34F: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    licenceNo34D: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    licenceNo34I: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    authority34C: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    address34C: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+  });
+
+  const formik = useFormik({
+    initialValues: {
+      licenceNo34F: '',
+      licenceNo34D: '',
+      licenceNo34I: '',
+      authority34C: '',
+      address34C: '',
+      authority34f: '',
+      authority34i: ''
+    },
+    onSubmit: (values) => {
+      saveProfile(values);
+    }
+  });
+
+  useEffect(() => {
+    formik.setFieldValue('licenceNo34F', profileData?.licenceNo34f);
+    formik.setFieldValue('licenceNo34D', profileData?.licenceNo34d);
+    formik.setFieldValue('licenceNo34I', profileData?.licenceNo34i);
+    formik.setFieldValue('authority34C', profileData?.approvalAuth34c);
+    formik.setFieldValue('address34C', profileData?.addRegAuth34c);
+    formik.setFieldValue('authority34f', profileData?.addRegAuth34f);
+    formik.setFieldValue('authority34i', profileData?.address?.addRegAuth34i);
+  }, [profileData]);
+
+  const saveProfile = async (values) => {
+    try {
+      let sentData = {
+        licence: {
+          approvalAuth34c: values?.authority34C,
+          addRegAuth34c: values?.address34C,
+          licenceNo34d: values?.licenceNo34D,
+          licenceNo34f: values?.licenceNo34F,
+          addRegAuth34f: values?.authority34f,
+          licenceNo34i: values?.licenceNo34I,
+          addRegAuth34i: values?.authority34i
+        }
+      };
+
+      saveBasicInfo(user.roleId, sentData)
+        .then((res) => {
+          if (res && res.code === 200) {
+            setLoading(false);
+            toast.success('Profile updated successfully');
+          } else {
+            setLoading(false);
+            toast.error('Profile updation failed', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        })
+        .catch((err) => {
+          setLoading(false);
+
+          toast.error('Somthing went wrong', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        });
+    } catch (error) {}
+  };
+
   return (
-    <>
+    <form onSubmit={formik.handleSubmit}>
       <AccordianComp id="panel2" header="Qualifikation">
         <Box mb={4}>
-            <Typography as="p" variant='h6' fontWeight={600}>§34d Versicherungsvermittlung</Typography>
-            <Typography>Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner Registrierungsnummer</Typography>
-            <Typography as="label" mt={3} display="block" mb={1}>Registrierungsnummer</Typography>
-            <FormControl>
-
-            <TextField size='small'/>
-            </FormControl>
+          <Typography as="p" variant="h6" fontWeight={600}>
+            §34d Versicherungsvermittlung
+          </Typography>
+          <Typography>
+            Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner
+            Registrierungsnummer
+          </Typography>
+          <Typography as="label" mt={3} display="block" mb={1}>
+            Registrierungsnummer
+          </Typography>
+          <FormControl>
+            <TextField
+              size="small"
+              name="licenceNo34D"
+              value={formik.values.licenceNo34D}
+              onChange={formik.handleChange}
+              error={formik.touched.licenceNo34D && Boolean(formik.errors.licenceNo34D)}
+              helperText={formik.touched.licenceNo34D && formik.errors.licenceNo34D}
+            />
+          </FormControl>
         </Box>
         <Box mb={4}>
-            <Typography as="p" variant='h6' fontWeight={600}>§34i Immobiliendarlehensvermittlung</Typography>
-            <Typography>Bitte bestätige deine Gewerbeerlaubnis nach §34i Gewerbeordnung mit deiner Registrierungsnummer</Typography>
-            <Typography as="label" mt={3} display="block" mb={1}>Registrierungsnummer</Typography>
-            <FormControl>
-
-            <TextField size='small'/>
-            </FormControl>
+          <Typography as="p" variant="h6" fontWeight={600}>
+            §34i Immobiliendarlehensvermittlung
+          </Typography>
+          <Typography>
+            Bitte bestätige deine Gewerbeerlaubnis nach §34i Gewerbeordnung mit deiner
+            Registrierungsnummer
+          </Typography>
+          <Typography as="label" mt={3} display="block" mb={1}>
+            Registrierungsnummer
+          </Typography>
+          <FormControl>
+            <TextField
+              size="small"
+              name="licenceNo34I"
+              value={formik.values.licenceNo34I}
+              onChange={formik.handleChange}
+              error={formik.touched.licenceNo34I && Boolean(formik.errors.licenceNo34I)}
+              helperText={formik.touched.licenceNo34I && formik.errors.licenceNo34I}
+            />
+          </FormControl>
+          <Typography as="label" mt={3} display="block" mb={1}>
+            34i zuständige Aufsichtsbehörde (IHK)
+          </Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="authority34i"
+              value={formik.values.authority34i}
+              onChange={formik.handleChange}
+              error={formik.touched.authority34i && Boolean(formik.errors.authority34i)}
+              helperText={formik.touched.authority34i && formik.errors.authority34i}
+            />
+          </FormControl>
         </Box>
         <Box mb={4}>
-            <Typography as="p" variant='h6' fontWeight={600}>§34c Immobiliendarlehensvermittlung</Typography>
-            <Typography>Bitte bestätige deine Gewerbeerlaubnis nach §34c Gewerbeordnung mit deiner Registrierungsnummer</Typography>
-            <Typography as="label" mt={3} display="block" mb={1}>Registrierungsnummer</Typography>
-            <FormControl>
-
-            <TextField size='small'/>
-            </FormControl>
-            <Typography mt={3}> Aufsichtsbehörde</Typography>
-            <FormControl fullWidth>
-            <TextField size='small'/>
-            </FormControl>
+          <Typography as="p" variant="h6" fontWeight={600}>
+            §34c Immobiliendarlehensvermittlung
+          </Typography>
+          <Typography>
+            Bitte bestätige deine Gewerbeerlaubnis nach §34c Gewerbeordnung mit deiner
+            Registrierungsnummer
+          </Typography>
+          <Typography as="label" mt={3} display="block" mb={1}>
+            Aufsichtsbehörde
+          </Typography>
+          <FormControl>
+            <TextField
+              size="small"
+              name="authority34C"
+              value={formik.values.authority34C}
+              onChange={formik.handleChange}
+              error={formik.touched.authority34C && Boolean(formik.errors.authority34C)}
+              helperText={formik.touched.authority34C && formik.errors.authority34C}
+            />
+          </FormControl>
+          <Typography mt={3}> Adresse der Zulassungsbehörde für 34c</Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="address34C"
+              value={formik.values.address34C}
+              onChange={formik.handleChange}
+              error={formik.touched.address34C && Boolean(formik.errors.address34C)}
+              helperText={formik.touched.address34C && formik.errors.address34C}
+            />
+          </FormControl>
         </Box>
         <Box mb={4}>
-            <Typography as="p" variant='h6' fontWeight={600}>§34f Immobiliendarlehensvermittlung</Typography>
-            <Typography>Bitte bestätige deine Gewerbeerlaubnis nach §34f Gewerbeordnung mit deiner Registrierungsnummer</Typography>
-            <Typography as="label" mt={3} display="block" mb={1}>Registrierungsnummer</Typography>
-            <FormControl>
-
-            <TextField size='small'/>
-            </FormControl>
-          
+          <Typography as="p" variant="h6" fontWeight={600}>
+            §34f Immobiliendarlehensvermittlung
+          </Typography>
+          <Typography>
+            Bitte bestätige deine Gewerbeerlaubnis nach §34f Gewerbeordnung mit deiner
+            Registrierungsnummer
+          </Typography>
+          <Typography as="label" mt={3} display="block" mb={1}>
+            Registrierungsnummer
+          </Typography>
+          <FormControl>
+            <TextField
+              size="small"
+              name="licenceNo34F"
+              value={formik.values.licenceNo34F}
+              onChange={formik.handleChange}
+              error={formik.touched.licenceNo34F && Boolean(formik.errors.licenceNo34F)}
+              helperText={formik.touched.licenceNo34F && formik.errors.licenceNo34F}
+            />
+          </FormControl>
+          <Typography mt={3}>34f zuständige Aufsichtsbehörde (IHK)</Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="authority34f"
+              value={formik.values.authority34f}
+              onChange={formik.handleChange}
+              error={formik.touched.authority34f && Boolean(formik.errors.authority34f)}
+              helperText={formik.touched.authority34f && formik.errors.authority34f}
+            />
+          </FormControl>
         </Box>
         <Box textAlign="right">
-          <Button variant="contained">
-          <Translations text="COMMON.SUBMIT"/>
+          <Button variant="contained" type="submit">
+            <Translations text="COMMON.SUBMIT" />
           </Button>
         </Box>
       </AccordianComp>
-    </>
+    </form>
   );
 }
 

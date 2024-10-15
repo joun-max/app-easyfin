@@ -31,16 +31,16 @@ import {
   CsDatepicker,
   CsFormLabel
 } from '@/@core/components/styledComponents';
-import { useAuth } from '@/hooks/useAuth';
 import FormError from '@/views/components/FormError';
 // import { ApiOnboarding } from "@/services/api/ApiOnboarding";
 import { Icon } from '@iconify/react';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
+import { saveBasicInfo } from '@/services/api/private/profile';
+import { LoadingButton } from '@mui/lab';
 
-function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding }) {
+function ProfileForm({ profileData, user }) {
   const [loading, setLoading] = useState(false);
-  const { user } = useAuth();
 
   const schema = yup.object().shape({
     firstName: yup.string().required(errorTransaltion.required),
@@ -67,53 +67,67 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
     setValue,
     formState: { errors, isDirty }
   } = useForm({
-    defaultValues: partnerOnboarding,
+    defaultValues: {
+      gender: '',
+      firstName: '',
+      lastName: '',
+      dob: '',
+      phoneNumber: '',
+      fax: '',
+      building: '',
+      street: '',
+      city: '',
+      state: '',
+      zipCode: '',
+      country: ''
+    },
     mode: 'onBlur',
     resolver: yupResolver(schema)
   });
 
   useEffect(() => {
-    setValue('firstName', partnerOnboarding?.firstName);
-    setValue('lastName', partnerOnboarding?.lastName);
-    setValue('dob', partnerOnboarding?.dob);
-    setValue('phoneNumber', partnerOnboarding?.phoneNumber);
-    setValue('email', partnerOnboarding?.email);
-    setValue('fax', partnerOnboarding?.fax);
-    setValue('building', partnerOnboarding?.address?.building);
-    setValue('street', partnerOnboarding?.address?.street);
-    setValue('city', partnerOnboarding?.address?.city);
-    setValue('state', partnerOnboarding?.address?.state);
-    setValue('zipCode', partnerOnboarding?.address?.zipCode);
-    setValue('country', partnerOnboarding?.address?.country);
-  }, [partnerOnboarding]);
+    setValue('gender', profileData?.gender);
+    setValue('firstName', profileData?.firstName);
+    setValue('lastName', profileData?.lastName);
+    setValue('dob', profileData?.dob);
+    setValue('phoneNumber', profileData?.phoneNumber);
+    setValue('email', profileData?.email);
+    setValue('fax', profileData?.fax);
+    setValue('building', profileData?.address?.building);
+    setValue('street', profileData?.address?.street);
+    setValue('city', profileData?.address?.city);
+    setValue('state', profileData?.address?.state);
+    setValue('zipCode', profileData?.address?.zipCode);
+    setValue('country', profileData?.address?.country);
+  }, [profileData]);
 
   const submit = (data) => {
     setLoading(true);
     let sentData = {
-      firstName: data.firstName,
-      lastName: data.lastName,
-      dob: data.dob,
-      phoneNumber: data.phoneNumber,
-      fax: data.fax,
-      address: {
-        building: data.building,
-        street: data.street,
-        city: data.city,
-        state: data.state,
-        zipCode: data.zipCode,
-        country: data.country
+      basicInfo: {
+        gender: data?.gender,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        phoneNumber: data.phoneNumber,
+        address: {
+          building: data.building,
+          street: data.street,
+          city: data.city,
+          state: data.state,
+          zipCode: data.zipCode,
+          country: data.country
+        }
       }
     };
     if (isDirty) {
-      setPartnerOnboarding({ ...partnerOnboarding, ...sentData });
-      ApiOnboarding.saveBasicInfo(user.id, sentData)
+      saveBasicInfo(user.roleId, sentData)
         .then((res) => {
           if (res && res.code === 200) {
             setLoading(false);
+            toast.success('Profile updated successfully');
           } else {
             setLoading(false);
-
-            toast.error('Somthing went wrong', {
+            toast.error('Profile updation failed', {
               position: toast.POSITION.BOTTOM_LEFT
             });
           }
@@ -144,10 +158,10 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
                     padding: '10px'
                   }}>
                   <Image
-                    src="https://placehold.co/300X300/png"
+                    src={profileData?.partnerPicture?.viewUrl}
                     fill={1}
                     size={150}
-                    alt="profile picture"
+                    alt={profileData?.partnerPicture?.name}
                   />
                 </Box>
                 <Box>
@@ -168,31 +182,38 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
               </Stack>
             </Grid>
             <Grid item xs={12}>
-              <FormControl>
-                <RadioGroup
-                  row
-                  aria-labelledby="demo-row-radio-buttons-group-label"
-                  name="row-radio-buttons-group">
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="Herr"
-                    control={<Radio />}
-                    label="Herr"
-                  />
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="Frau"
-                    control={<Radio />}
-                    label="Frau"
-                  />
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="Divers"
-                    control={<Radio />}
-                    label="Divers"
-                  />
-                </RadioGroup>
-              </FormControl>
+              <Controller
+                name="gender"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <FormControl>
+                    <RadioGroup
+                      row
+                      aria-labelledby="demo-row-radio-buttons-group-label"
+                      value={value}
+                      onChange={onChange}>
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value="Herr"
+                        control={<Radio />}
+                        label="Herr"
+                      />
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value="Frau"
+                        control={<Radio />}
+                        label="Frau"
+                      />
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value="Divers"
+                        control={<Radio />}
+                        label="Divers"
+                      />
+                    </RadioGroup>
+                  </FormControl>
+                )}
+              />
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormGroup>
@@ -361,9 +382,12 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
                       id="demo-simple-select"
                       value={value}
                       onChange={onChange}>
-                      {countryList.map((item, key) => {
+                      {countryList.map((item) => {
                         return (
-                          <MenuItem value={item.code3} key={key}>
+                          <MenuItem
+                            value={item.code3}
+                            key={item.code3}
+                            selected={value === item.code3}>
                             {item.name}
                           </MenuItem>
                         );
@@ -377,9 +401,17 @@ function ProfileForm({ partnerOnboarding, toggleSideBar, setPartnerOnboarding })
           </Grid>
         </Grid>
         <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
-          <Button variant="contained" type="submit" size="medium">
-            <Translations text="COMMON.SUBMIT" />
-          </Button>
+          {!loading && (
+            <Button variant="contained" type="submit" size="medium">
+              <Translations text="COMMON.SUBMIT" />
+            </Button>
+          )}
+          {loading && (
+            <Button variant="outlined" size="medium">
+              <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
+              <Translations text="COMMON.SUBMIT" />
+            </Button>
+          )}
         </Grid>
       </Grid>
     </form>
