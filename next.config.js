@@ -13,6 +13,7 @@ module.exports = {
     PUBLIC_URL: 'https://www.easyfin.io'
   },
   images: {
+    domains: ['api.app.easyfin.io'],
     remotePatterns: [
       {
         protocol: 'https',
