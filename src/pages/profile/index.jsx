@@ -56,45 +56,41 @@ function Profile() {
                   textColor="inherit"
                   variant="fullWidth"
                   aria-label="full width tabs example">
-                  <Tab sx={{height:"60px"}} label="Personendaten" {...a11yProps(0)} />
-                  <Tab sx={{height:"60px"}} label="Vorlagen" {...a11yProps(1)} />
-                  <Tab sx={{height:"60px"}} label="Provision" {...a11yProps(2)} />
-                  <Tab sx={{height:"60px"}} label="Rechte" {...a11yProps(3)} />
-                  <Tab sx={{height:"60px"}} label="Handel" {...a11yProps(4)} />
-                  <Tab sx={{height:"60px"}} label="Informationen" {...a11yProps(5)} />
+                  <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
+                  <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
+                  <Tab sx={{ height: '60px' }} label="Provision" {...a11yProps(2)} />
+                  <Tab sx={{ height: '60px' }} label="Rechte" {...a11yProps(3)} />
+                  <Tab sx={{ height: '60px' }} label="Handel" {...a11yProps(4)} />
+                  <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
                 </Tabs>
               </Box>
               <CustomTabPanel value={value} index={0}>
                 <PersonalData />
-                <Qualification/>
+                {/* <Qualification/> */}
               </CustomTabPanel>
               <CustomTabPanel value={value} index={1}>
                 <AccordianComp id="panel2" header="Vorlagen">
-               <Logo/>
+                  <Logo />
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={2}>
-                
                 <AccordianComp id="panel3" header="Provision">
-                 <Typography variant='h4'>Coming soon</Typography>
+                  <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={3}>
-                
-                     
                 <AccordianComp id="panel4" header="Rechte">
-                 <Typography variant='h4'>Coming soon</Typography>
+                  <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={4}>
-                
                 <AccordianComp id="panel4" header="Handel">
-                 <Typography variant='h4'>Coming soon</Typography>
+                  <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={5}>
-              <AccordianComp id="panel4" header="Informationen">
-                 <Typography variant='h4'>Coming soon</Typography>
+                <AccordianComp id="panel4" header="Informationen">
+                  <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>
             </Box>
