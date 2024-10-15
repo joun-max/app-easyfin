@@ -23,8 +23,11 @@ function Qualification({ profileData, user }) {
     initialValues: {
       licenceNo34F: '',
       licenceNo34D: '',
+      ihk34d: '',
       licenceNo34I: '',
       authority34C: '',
+      taxId34c: '',
+      vatId: '',
       address34C: '',
       authority34f: '',
       authority34i: ''
@@ -37,11 +40,14 @@ function Qualification({ profileData, user }) {
   useEffect(() => {
     formik.setFieldValue('licenceNo34F', profileData?.licenceNo34f);
     formik.setFieldValue('licenceNo34D', profileData?.licenceNo34d);
+    formik.setFieldValue('ihk34d', profileData?.ihk34d);
     formik.setFieldValue('licenceNo34I', profileData?.licenceNo34i);
     formik.setFieldValue('authority34C', profileData?.approvalAuth34c);
     formik.setFieldValue('address34C', profileData?.addRegAuth34c);
+    formik.setFieldValue('taxId34c', profileData?.taxId34c);
+    formik.setFieldValue('vatId', profileData?.vatId);
     formik.setFieldValue('authority34f', profileData?.addRegAuth34f);
-    formik.setFieldValue('authority34i', profileData?.address?.addRegAuth34i);
+    formik.setFieldValue('authority34i', profileData?.addRegAuth34i);
   }, [profileData]);
 
   const saveProfile = async (values) => {
@@ -50,7 +56,10 @@ function Qualification({ profileData, user }) {
         licence: {
           approvalAuth34c: values?.authority34C,
           addRegAuth34c: values?.address34C,
+          taxId34c: values?.taxId34c,
           licenceNo34d: values?.licenceNo34D,
+          ihk34d: values?.ihk34d,
+          vatId: values?.vatId,
           licenceNo34f: values?.licenceNo34F,
           addRegAuth34f: values?.authority34f,
           licenceNo34i: values?.licenceNo34I,
@@ -102,6 +111,19 @@ function Qualification({ profileData, user }) {
               onChange={formik.handleChange}
               error={formik.touched.licenceNo34D && Boolean(formik.errors.licenceNo34D)}
               helperText={formik.touched.licenceNo34D && formik.errors.licenceNo34D}
+            />
+          </FormControl>
+          <Typography as="label" mt={3} display="block" mb={1}>
+            Welche Erlaubnis der Tätigkeit nach §34d GewO haben Sie
+          </Typography>
+          <FormControl>
+            <TextField
+              size="small"
+              name="ihk34d"
+              value={formik.values.ihk34d}
+              onChange={formik.handleChange}
+              error={formik.touched.ihk34d && Boolean(formik.errors.ihk34d)}
+              helperText={formik.touched.ihk34d && formik.errors.ihk34d}
             />
           </FormControl>
         </Box>
@@ -170,6 +192,28 @@ function Qualification({ profileData, user }) {
               onChange={formik.handleChange}
               error={formik.touched.address34C && Boolean(formik.errors.address34C)}
               helperText={formik.touched.address34C && formik.errors.address34C}
+            />
+          </FormControl>
+          <Typography mt={3}> Steuernummer</Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="taxId34c"
+              value={formik.values.taxId34c}
+              onChange={formik.handleChange}
+              error={formik.touched.taxId34c && Boolean(formik.errors.taxId34c)}
+              helperText={formik.touched.taxId34c && formik.errors.taxId34c}
+            />
+          </FormControl>
+          <Typography mt={3}> Umsatzsteuer-lD</Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="vatId"
+              value={formik.values.vatId}
+              onChange={formik.handleChange}
+              error={formik.touched.vatId && Boolean(formik.errors.vatId)}
+              helperText={formik.touched.vatId && formik.errors.vatId}
             />
           </FormControl>
         </Box>

@@ -179,6 +179,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   });
 
   useEffect(() => {
+    
     let financingModules = applicantData?.financeRequirement?.financingModules;
     let sum = financingModules.reduce((sum, loan) => {
       return sum + (loan.loanAmount || 0);
@@ -189,7 +190,6 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   }, [calculationResults]);
 
   const loanTypeHandler = (e) => {
-    debugger;
     let val = e;
     setLoanType(val);
     formik.setFieldValue('finPurpose', {});

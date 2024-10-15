@@ -25,7 +25,6 @@ import Banks from './Banks';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 
-
 const Provision = ({ profileData, user }) => {
   const [loading, setLoading] = useState(false);
   const [bankAdd, setBankAdd] = useState(false);
@@ -65,7 +64,14 @@ const Provision = ({ profileData, user }) => {
   useEffect(() => {
     if (profileData?.workingFinAgent && profileData?.workingFinAgent.length > 0) {
       formik.setFieldValue('haveProvision', true);
-      formik.setFieldValue('workingFinAgent', profileData?.workingFinAgent);
+      formik.setFieldValue(
+        'workingFinAgent',
+        profileData?.workingFinAgent.map((item) => ({
+          ...item,
+          currentProvisionProof:
+            Object.keys(item.currentProvisionProof).length > 0 ? item.currentProvisionProof : null
+        }))
+      );
     }
     formik.setFieldValue('baufinexStatus', profileData?.baufinexStatus);
     formik.setFieldValue('forumStatus', profileData?.forumStatus);
@@ -349,26 +355,34 @@ const Provision = ({ profileData, user }) => {
                         row
                         value={formik.values?.isInsuranceWorker}
                         name="isInsuranceWorker"
-                        onChange={formik.handleChange}
+                        onChange={(e) => {
+                          formik.setFieldValue('isInsuranceWorker', e.target.value === 'true');
+                          if (e.target.value === 'false') {
+                            formik.setFieldValue('insurencePercent', '');
+                          }
+                        }}
                         aria-label="simple-radio">
                         <FormControlLabel value={true} control={<Radio />} label="Ja" />
                         <FormControlLabel value={false} control={<Radio />} label="Nein" />
                       </RadioGroup>
                     </FormControl>
                   </Grid>
-                  <Grid item xs={12} sm={12} md={6}>
-                    <Typography as="label" display="block" mb={2}>
-                      Provisionsvereinbarung in %
-                    </Typography>
-                    <FormControl fullWidth>
-                      <TextField
-                        size="small"
-                        name="insurencePercent"
-                        value={formik.values?.insurencePercent}
-                        onChange={formik.handleChange}
-                      />
-                    </FormControl>
-                  </Grid>
+                  {console.log(formik.values?.isInsuranceWorker)}
+                  {formik.values?.isInsuranceWorker && (
+                    <Grid item xs={12} sm={12} md={6}>
+                      <Typography as="label" display="block" mb={2}>
+                        Provisionsvereinbarung in %
+                      </Typography>
+                      <FormControl fullWidth>
+                        <TextField
+                          size="small"
+                          name="insurencePercent"
+                          value={formik.values?.insurencePercent}
+                          onChange={formik.handleChange}
+                        />
+                      </FormControl>
+                    </Grid>
+                  )}
                 </>
               )}
               <Grid item xs={12}>
