@@ -67,12 +67,26 @@ function ProfileForm({ profileData, user }) {
     setValue,
     formState: { errors, isDirty }
   } = useForm({
-    defaultValues: profileData,
+    defaultValues: {
+      gender: '',
+      firstName: '',
+      lastName: '',
+      dob: '',
+      phoneNumber: '',
+      fax: '',
+      building: '',
+      street: '',
+      city: '',
+      state: '',
+      zipCode: '',
+      country: ''
+    },
     mode: 'onBlur',
     resolver: yupResolver(schema)
   });
 
   useEffect(() => {
+    setValue('gender', profileData?.gender);
     setValue('firstName', profileData?.firstName);
     setValue('lastName', profileData?.lastName);
     setValue('dob', profileData?.dob);
@@ -91,6 +105,7 @@ function ProfileForm({ profileData, user }) {
     setLoading(true);
     let sentData = {
       basicInfo: {
+        gender: data?.gender,
         firstName: data.firstName,
         lastName: data.lastName,
         phoneNumber: data.phoneNumber,
@@ -167,31 +182,38 @@ function ProfileForm({ profileData, user }) {
               </Stack>
             </Grid>
             <Grid item xs={12}>
-              <FormControl>
-                <RadioGroup
-                  row
-                  aria-labelledby="demo-row-radio-buttons-group-label"
-                  name="row-radio-buttons-group">
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="Herr"
-                    control={<Radio />}
-                    label="Herr"
-                  />
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="Frau"
-                    control={<Radio />}
-                    label="Frau"
-                  />
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="Divers"
-                    control={<Radio />}
-                    label="Divers"
-                  />
-                </RadioGroup>
-              </FormControl>
+              <Controller
+                name="gender"
+                control={control}
+                render={({ field: { value, onChange, onBlur } }) => (
+                  <FormControl>
+                    <RadioGroup
+                      row
+                      aria-labelledby="demo-row-radio-buttons-group-label"
+                      value={value}
+                      onChange={onChange}>
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value="Herr"
+                        control={<Radio />}
+                        label="Herr"
+                      />
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value="Frau"
+                        control={<Radio />}
+                        label="Frau"
+                      />
+                      <FormControlLabel
+                        sx={{ fontSize: '14px' }}
+                        value="Divers"
+                        control={<Radio />}
+                        label="Divers"
+                      />
+                    </RadioGroup>
+                  </FormControl>
+                )}
+              />
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormGroup>
