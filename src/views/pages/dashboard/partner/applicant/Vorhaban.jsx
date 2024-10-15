@@ -84,6 +84,16 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             !applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax
               ?.worth
           ) {
+            formik.setFieldValue(
+              'finPurpose.incidentalCosts.realEstateTransferTax.worth',
+              Number(rate.rate)
+            );
+            formik.setFieldValue(
+              'finPurpose.incidentalCosts.realEstateTransferTax.unit',
+              'PROZENT'
+            );
+            formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.worth', 2);
+            formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
             setApplicantData((prevData) => ({
               ...prevData,
               financeRequirement: {
@@ -114,6 +124,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           !applicantData?.financeRequirement?.finPurpose?.incidentalCosts?.realEstateTransferTax
             ?.worth
         ) {
+          formik.setFieldValue('finPurpose.incidentalCosts.realEstateTransferTax.worth', 6);
+          formik.setFieldValue('finPurpose.incidentalCosts.realEstateTransferTax.unit', 'PROZENT');
+          formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.worth', 2);
+          formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
           setApplicantData((prevData) => ({
             ...prevData,
             financeRequirement: {
@@ -140,7 +154,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
         }
       }
     }
-  }, [applicantData]);
+  }, []);
 
   const initialState = {
     finPurpose: {
@@ -179,7 +193,6 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   });
 
   useEffect(() => {
-    
     let financingModules = applicantData?.financeRequirement?.financingModules;
     let sum = financingModules.reduce((sum, loan) => {
       return sum + (loan.loanAmount || 0);
