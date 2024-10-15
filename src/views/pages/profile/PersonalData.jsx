@@ -2,12 +2,16 @@ import React, { useEffect, useState } from 'react';
 import AccordianComp from '@/views/components/AccordianComp';
 import ProfileForm from '@/views/components/forms/profile/ProfileForm';
 import { useAuth } from '@/hooks/useAuth';
-import toast from 'react-hot-toast';
+import { toast } from 'react-toastify';
 import Loading from '@/views/layouts/Loading';
 import { getPartnerProfile } from '@/services/api/private/profile';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import { CircularProgress, Stack } from '@mui/material';
 import Qualification from './Qualification';
+import SteuerInformation from './SteuerInformation';
+import Documents from './Documents';
+import Provision from './Provision';
+import Organization from './Organization';
 
 function PersonalData() {
   const [loading, setLoading] = useState(true);
@@ -48,6 +52,13 @@ function PersonalData() {
       </AccordianComp>
 
       <Qualification profileData={userData} user={user} />
+
+      <SteuerInformation profileData={userData} user={user} />
+
+      <Documents profileData={userData} user={user} />
+
+      <Provision profileData={userData} user={user} />
+      <Organization profileData={userData} user={user} />
     </>
   );
 }

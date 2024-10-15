@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import AccordianComp from '@/views/components/AccordianComp';
-import ProfileForm from '@/views/components/forms/profile/ProfileForm';
+
 import { Typography, Box, TextField, FormControl, Button } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { saveBasicInfo } from '@/services/api/private/profile';
+import { toast } from 'react-toastify';
 
 function Qualification({ profileData, user }) {
   const [loading, setLoading] = useState(false);
@@ -28,7 +29,7 @@ function Qualification({ profileData, user }) {
       authority34f: '',
       authority34i: ''
     },
-    onSubmit: (value) => {
+    onSubmit: (values) => {
       saveProfile(values);
     }
   });
