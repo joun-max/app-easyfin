@@ -71,6 +71,17 @@
     "WITH_SOMEONE": "Mit jemandem",
     "SELECT": "Wähle bitte"
   },
+  "COMPANY_FORM_OPTIONS": {
+    "OPTION1": "Einzelunternehmen",
+    "OPTION2": "Gesellschaft bürgerlichen Rechts (GbR)",
+    "OPTION3": "Eingetragener Kaufmann (e.K.)",
+    "OPTION4": "Offene Handelsgesellschaft (OHG)",
+    "OPTION5": "Kommanditgesellschaft (KG)",
+    "OPTION6": "GmbH",
+    "OPTION7": "UG",
+    "OPTION8": "Aktiengesellschaft (AG)",
+    "OPTION9": "GmbH & Co KG"
+  },
   "ERRORS": {
     "INVALID_EMAIL": "Ungültige E-Mail",
     "EMAIL_REQUIRED": "E-Mail-Feld ist erforderlich",

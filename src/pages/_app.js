@@ -57,8 +57,7 @@ import 'src/iconify-bundle/icons-bundle-react';
 import 'react-toastify/dist/ReactToastify.css';
 import { useEffect } from 'react';
 import configs from '@/configs/config';
-import { Provider } from 'react-redux';
-import Store from '@/redux/Store';
+import { reduxWrapper } from '@/redux/Store';
 
 // ** Global css styles
 // import '../../styles/globals.css'
@@ -134,35 +133,34 @@ const App = (props) => {
 
           <meta name="viewport" content="initial-scale=1, width=device-width" />
         </Head>
-        <Provider store={Store}>
-          <AuthProvider>
-            <SettingsProvider {...(setConfig ? { pageSettings: setConfig() } : {})}>
-              <SettingsConsumer>
-                {({ settings }) => {
-                  return (
-                    <ThemeComponent settings={settings}>
-                      <WindowWrapper>
-                        <Guard authGuard={authGuard} guestGuard={guestGuard}>
-                          <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
-                            {/* Render 404 page without UserLayout */}
-                            {is404Page ? (
-                              <Component {...pageProps} />
-                            ) : (
-                              getLayout(<Component {...pageProps} />)
-                            )}
-                          </AclGuard>
-                        </Guard>
-                      </WindowWrapper>
-                    </ThemeComponent>
-                  );
-                }}
-              </SettingsConsumer>
-            </SettingsProvider>
-          </AuthProvider>
-        </Provider>
+
+        <AuthProvider>
+          <SettingsProvider {...(setConfig ? { pageSettings: setConfig() } : {})}>
+            <SettingsConsumer>
+              {({ settings }) => {
+                return (
+                  <ThemeComponent settings={settings}>
+                    <WindowWrapper>
+                      <Guard authGuard={authGuard} guestGuard={guestGuard}>
+                        <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
+                          {/* Render 404 page without UserLayout */}
+                          {is404Page ? (
+                            <Component {...pageProps} />
+                          ) : (
+                            getLayout(<Component {...pageProps} />)
+                          )}
+                        </AclGuard>
+                      </Guard>
+                    </WindowWrapper>
+                  </ThemeComponent>
+                );
+              }}
+            </SettingsConsumer>
+          </SettingsProvider>
+        </AuthProvider>
       </CacheProvider>
     </>
   );
 };
 
-export default App;
+export default reduxWrapper.withRedux(App);
