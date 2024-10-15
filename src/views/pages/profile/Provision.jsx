@@ -100,7 +100,15 @@ const Provision = ({ profileData, user }) => {
     try {
       let sentData = {
         provision: {
-          workingFinAgent: values?.workingFinAgent,
+          workingFinAgent:
+            values?.workingFinAgent &&
+            values?.workingFinAgent.map((item) => ({
+              ...item,
+              currentProvisionProof:
+                item?.currentProvisionProof && item?.currentProvisionProof.id
+                  ? item?.currentProvisionProof.id
+                  : null
+            })),
           baufinexStatus: values?.baufinexStatus,
           forumStatus: values?.forumStatus,
           ehypStatus: values?.ehypStatus,
