@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import Translations from '@/layouts/components/Translations';
 import {
   Button,
+  CircularProgress,
   FormControl,
   FormHelperText,
   Grid,
@@ -12,25 +13,31 @@ import {
   TextField,
   Typography
 } from '@mui/material';
+import { uploadProvisionDoc } from '@/services/api/private/profile';
+import { toast } from 'react-toastify';
 
-const Banks = ({ editBank, editIndex, update, saveNew, data }) => {
+const Banks = ({ editBank, editIndex, update, saveNew, data, profileId }) => {
   const initialValue = {
     providerName: '',
     expectations: '',
     currentProvision: '',
     currentProvisionProof: null
   };
-
+  const [docName, setDocName] = useState('');
+  const [fileLoader, setFileLoader] = useState(false);
   const schema = yup.object().shape({
     providerName: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     expectations: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
-    currentProvision: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
-    // currentProvisionProof: yup
-    //   .mixed()
-    //   .test('required', <Translations text="ERRORS.PROVIDE_FILE" />, (file) => {
-    //     if (file) return true;
-    //     return false;
-    //   })
+    currentProvision: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    currentProvisionProof: yup
+      .object()
+      .shape({
+        id: yup
+          .string()
+          .required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+          .typeError(<Translations text="ERRORS.FEILD_REQUIRED" />)
+      })
+      .typeError(<Translations text="ERRORS.FEILD_REQUIRED" />)
   });
 
   const formik = useFormik({
@@ -66,22 +73,97 @@ const Banks = ({ editBank, editIndex, update, saveNew, data }) => {
           ? editBank?.currentProvisionProof
           : null
       );
+      setDocName(
+        editBank?.currentProvisionProof && Object.keys(editBank?.currentProvisionProof).length > 0
+          ? editBank?.currentProvisionProof.name
+          : ''
+      );
     }
   }, []);
 
-  const bankHandler = (e) => {
-    debugger;
-    let val = e.target.value;
-    let checkVal = data && data?.find((item) => item.providerName === val);
+  const handleProvisionDocumnt = async (e) => {
+    e.preventDefault();
+    const file = e.target.files[0];
 
-    if (checkVal) {
-      formik.setFieldValue('providerName', val);
-      formik.setFieldError('providerName', 'Banky already exists');
-    } else {
-      formik.setFieldValue('providerName', val);
-      formik.setFieldError('providerName', '');
+    if (!file) {
+      toast.error('Bitte wählen Sie eine Datei');
+      return;
     }
-    formik.setFieldTouched('providerName', true);
+
+    // Check file type (mime type)
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'application/pdf'];
+
+    if (!allowedTypes.includes(file.type)) {
+      toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+      return;
+    }
+
+    // Check file size (max 2MB for example)
+    const maxSizeInMB = 2;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+    if (file.size > maxSizeInBytes) {
+      toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+      return;
+    }
+    try {
+      setFileLoader(true);
+      let formData = new FormData();
+      formData.append('currentProvisionProof', file);
+      let res = await uploadProvisionDoc(profileId, formData);
+
+      if (res && res.success) {
+        // Success feedback to user
+        setDocName(res?.data?.file?.name);
+        formik.setFieldValue('currentProvisionProof', res.data?.file ?? null);
+        toast.success('Erfolgreich hochgeladen ', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setFileLoader(false);
+      } else if (res.code === 400) {
+        // Bad request handling
+        toast.error('Ungültige Daten übermittelt', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (res.code === 401) {
+        // Unauthorized error
+        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Handle other status codes
+        toast.error('Profilaktualisierung fehlgeschlagen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+      setFileLoader(false);
+    } catch (err) {
+      setFileLoader(false);
+      if (err.response && err.response.status === 500) {
+        // Server error
+        toast.error('Server error occurred', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.message === 'Network Error') {
+        // Network error handling
+        toast.error('Netzwerkfehler, bitte überprüfen Sie Ihre Verbindung', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.code === 'ECONNABORTED') {
+        // Timeout error
+        toast.error('Zeitüberschreitung der Anfrage', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Generic error
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+
+      // Log error details for debugging
+      console.error('Error details:', err);
+    }
+    e.target.value = '';
   };
 
   return (
@@ -151,14 +233,54 @@ const Banks = ({ editBank, editIndex, update, saveNew, data }) => {
             />
           </FormControl>
         </Grid>
-        {/* <Grid item xs={12}>
+        <Grid item xs={12}>
           <Typography as="p" mb={1}>
             Provision document
           </Typography>
-          <FormControl fullWidth size="small"></FormControl>
-        </Grid> */}
+          <label htmlFor="bankProvisionPoof" style={{ cursor: 'pointer' }}>
+            <input
+              type="file"
+              style={{ display: 'none' }}
+              id="bankProvisionPoof"
+              onChange={(e) => {
+                handleProvisionDocumnt(e);
+              }}
+            />
+            <Typography
+              sx={(theme) => ({
+                border: `1px solid ${theme.palette.primary.main}`,
+                borderRadius: '4px',
+                padding: '2px 8px',
+                color: 'primary.main',
+                '&:hover': { backgroundColor: theme.palette.primary.light, color: '#fff' }
+              })}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1.2em"
+                height="1.2em"
+                viewBox="0 0 24 24"
+                style={{ marginRight: '5px' }}>
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.1}
+                  d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
+              </svg>
+              <Typography as="span" color="inherit">
+                Auswählen...
+              </Typography>
+            </Typography>
+          </label>
+          <Typography as="span" marginRight={5} ml={3} mt={1}>
+            {fileLoader && <CircularProgress size={20} />}
+            {docName}
+          </Typography>
+          <FormHelperText error>{formik.errors?.currentProvisionProof}</FormHelperText>
+        </Grid>
         <Grid item xs={12} textAlign="right">
-          <Button variant="contained" type="submit">
+          <Button variant="contained" type="submit" disabled={fileLoader}>
             <Translations text="COMMON.SUBMIT" />
           </Button>
         </Grid>
