@@ -43,7 +43,7 @@ function Profile() {
       <>
         <Box position="relative">
           <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
-            <CardHeader title={`Profile`} />
+            {/* <CardHeader title={`Profile`} /> */}
           </Card>
 
           <Card>

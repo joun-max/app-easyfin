@@ -36,12 +36,12 @@ import FormError from '@/views/components/FormError';
 import { Icon } from '@iconify/react';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
-import { saveBasicInfo } from '@/services/api/private/profile';
+import { saveBasicInfo, updateProfilePicture } from '@/services/api/private/profile';
 import { LoadingButton } from '@mui/lab';
 
-function ProfileForm({ profileData, user }) {
+function ProfileForm({ profileData, user, profileId }) {
   const [loading, setLoading] = useState(false);
-
+  const [profileImage, setProfileImage] = useState(null);
   const schema = yup.object().shape({
     firstName: yup.string().required(errorTransaltion.required),
     lastName: yup.string().required(errorTransaltion.required),
@@ -99,6 +99,7 @@ function ProfileForm({ profileData, user }) {
     setValue('state', profileData?.address?.state);
     setValue('zipCode', profileData?.address?.zipCode);
     setValue('country', profileData?.address?.country);
+    setProfileImage(profileData?.partnerPicture?.viewUrl);
   }, [profileData]);
 
   const submit = (data) => {
@@ -122,7 +123,7 @@ function ProfileForm({ profileData, user }) {
     if (isDirty) {
       saveBasicInfo(user.roleId, sentData)
         .then((res) => {
-          if (res && res.code === 200) {
+          if (res && res.success) {
             setLoading(false);
             toast.success('Profile updated successfully');
           } else {
@@ -141,6 +142,90 @@ function ProfileForm({ profileData, user }) {
         });
     }
   };
+
+  const handleProfilePicture = async (e) => {
+    e.preventDefault();
+    const file = e.target.files[0];
+
+    if (!file) {
+      toast.error('Please select a file');
+      return;
+    }
+
+    // Check file type (mime type)
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif'];
+    if (!allowedTypes.includes(file.type)) {
+      toast.error('Invalid file type. Only JPEG, PNG, and jpg files are allowed.');
+      return;
+    }
+
+    // Check file size (max 2MB for example)
+    const maxSizeInMB = 2;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+    if (file.size > maxSizeInBytes) {
+      toast.error(`File size exceeds ${maxSizeInMB} MB.`);
+      return;
+    }
+    try {
+      setLoading(true);
+      let formData = new FormData();
+      formData.append('avatar', file);
+      let res = await updateProfilePicture(profileId, formData);
+
+      if (res && res.success) {
+        console.log('profilke', res);
+        // Success feedback to user
+        setProfileImage(res?.data?.file?.viewUrl);
+        toast.success('Profile updated successfully', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setLoading(false);
+      } else if (res.code === 400) {
+        // Bad request handling
+        toast.error('Invalid data submitted', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (res.code === 401) {
+        // Unauthorized error
+        toast.error('You are not authorized to perform this action', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Handle other status codes
+        toast.error('Profile update failed', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+      setLoading(false);
+    } catch (err) {
+      if (err.response && err.response.status === 500) {
+        // Server error
+        toast.error('Server error occurred', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.message === 'Network Error') {
+        // Network error handling
+        toast.error('Network error, please check your connection', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.code === 'ECONNABORTED') {
+        // Timeout error
+        toast.error('Request timed out', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Generic error
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+
+      // Log error details for debugging
+      console.error('Error details:', err);
+    }
+    e.target.value = '';
+  };
+
   return (
     <form onSubmit={handleSubmit(submit)}>
       <Grid container spacing={3}>
@@ -157,17 +242,28 @@ function ProfileForm({ profileData, user }) {
                     position: 'relative',
                     padding: '10px'
                   }}>
-                  <Image
-                    src={profileData?.partnerPicture?.viewUrl}
-                    fill={1}
-                    size={150}
-                    alt={profileData?.partnerPicture?.name}
-                  />
+                  {profileImage ? (
+                    <Image
+                      src={profileData?.partnerPicture?.viewUrl}
+                      fill={1}
+                      size={150}
+                      alt={profileData?.partnerPicture?.name}
+                    />
+                  ) : (
+                    <CircularProgress />
+                  )}
                 </Box>
                 <Box>
                   <Typography>Bild einstellen</Typography>
-                  <Typography as="label" htmlFor="profilePic">
-                    <input type="file" style={{ display: 'none' }} id="profilePic" />
+                  <label htmlFor="profilePic" style={{ cursor: 'pointer' }}>
+                    <input
+                      type="file"
+                      style={{ display: 'none' }}
+                      id="profilePic"
+                      onChange={(e) => {
+                        handleProfilePicture(e);
+                      }}
+                    />
                     <Typography
                       sx={(theme) => ({
                         border: `1px solid ${theme.palette.primary.main}`,
@@ -177,7 +273,7 @@ function ProfileForm({ profileData, user }) {
                       })}>
                       Auswählen...
                     </Typography>
-                  </Typography>
+                  </label>
                 </Box>
               </Stack>
             </Grid>

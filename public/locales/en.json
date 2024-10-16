@@ -81,6 +81,15 @@
     "OPTION8": "Joint-stock company)",
     "OPTION9": "GmbH & Co. KG"
   },
+  "IHK_34d_option": {
+    "option1": "Which activities are subject to the authorization requirement according to Section 34d GewO?",
+    "option2": "Insurance intermediaries with permission in accordance with Section 34d Paragraph 1 GewO",
+    "option3": "Insurance advisor according to Section 34d Paragraph 2 GewO",
+    "option4": "Insurance intermediaries with the exception of de",
+    "option5": "Permission requirement according to Section 34d Paragraph 6 GewO",
+    "option6": "Tied insurance agents in accordance with Section 34d Paragraph 7 Number 1 GewO",
+    "option7": "Annex broker according to Section 34d Paragraph 8 GewO"
+  },
   "ERRORS": {
     "INVALID_EMAIL": "Invalid email",
     "EMAIL_REQUIRED": "Email field is required",

@@ -82,6 +82,15 @@
     "OPTION8": "Aktiengesellschaft (AG)",
     "OPTION9": "GmbH & Co KG"
   },
+  "IHK_34d_option": {
+    "option1": " Welche Tätigkeiten fallen unter die Erlaubnispflicht nach § 34d GewO?",
+    "option2": " Versicherungsvermittler mit Erlaubnis nach § 34d Absatz 1 GewO",
+    "option3": "Versicherungsberater nach § 34d Absatz 2 GewO",
+    "option4": "Versicherungsvermittler mit Ausnahme von de",
+    "option5": "Erlaubnispflicht nach § 34d Absatz 6 GewO",
+    "option6": "Gebundene Versicherungsvertreter nach § 34d Absatz 7 Nummer 1 GewO",
+    "option7": " Annexvermittler nach § 34d Absatz 8 GewO"
+  },
   "ERRORS": {
     "INVALID_EMAIL": "Ungültige E-Mail",
     "EMAIL_REQUIRED": "E-Mail-Feld ist erforderlich",

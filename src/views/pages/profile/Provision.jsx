@@ -15,22 +15,29 @@ import {
   Select,
   Drawer,
   Stack,
-  IconButton
+  IconButton,
+  CircularProgress
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
-import { saveBasicInfo } from '@/services/api/private/profile';
+import {
+  saveBasicInfo,
+  uploadBaufinexStatus,
+  uploadForumStatus
+} from '@/services/api/private/profile';
 import Banks from './Banks';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 
-const Provision = ({ profileData, user }) => {
+const Provision = ({ profileData, user, profileId }) => {
   const [loading, setLoading] = useState(false);
   const [bankAdd, setBankAdd] = useState(false);
   const [editBank, setEditBank] = useState(null);
   const [editBankIndex, setEditBankIndex] = useState(null);
-
+  const [fileLoader, setFileLoader] = useState(false);
+  const [baufixDoc, setBaufixDoc] = useState(null);
+  const [forumnDoc, setForumnDoc] = useState(null);
   const handleEditBank = (e, i) => {
     setEditBank(e);
     setEditBankIndex(i);
@@ -78,6 +85,10 @@ const Provision = ({ profileData, user }) => {
     formik.setFieldValue('ehypStatus', profileData?.ehypStatus);
     formik.setFieldValue('isInsuranceWorker', Boolean(profileData?.insurencePercent));
     formik.setFieldValue('insurencePercent', profileData?.insurencePercent);
+    setBaufixDoc(
+      profileData?.baufinexStatusProof?.viewUrl ? profileData?.baufinexStatusProof : null
+    );
+    setForumnDoc(profileData?.forumStatusProof?.viewUrl ? profileData?.forumStatusProof : null);
   }, [profileData]);
 
   // Function to add a new financial agent
@@ -115,10 +126,10 @@ const Provision = ({ profileData, user }) => {
           insurencePercent: values?.insurencePercent
         }
       };
-
+      setLoading(true);
       saveBasicInfo(user.roleId, sentData)
         .then((res) => {
-          if (res && res.code === 200) {
+          if (res && res.success) {
             setLoading(false);
             toast.success('Profile updated successfully');
           } else {
@@ -138,9 +149,175 @@ const Provision = ({ profileData, user }) => {
     } catch (error) {}
   };
 
+  const handleForumStatus = async (e) => {
+    e.preventDefault();
+    const file = e.target.files[0];
+
+    if (!file) {
+      toast.error('Bitte wählen Sie eine Datei');
+      return;
+    }
+
+    // Check file type (mime type)
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'application/pdf'];
+
+    if (!allowedTypes.includes(file.type)) {
+      toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+      return;
+    }
+
+    // Check file size (max 2MB for example)
+    const maxSizeInMB = 2;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+    if (file.size > maxSizeInBytes) {
+      toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+      return;
+    }
+    try {
+      setFileLoader(true);
+      let formData = new FormData();
+      formData.append('forumStatusProof', file);
+      let res = await uploadForumStatus(profileId, formData);
+
+      if (res && res.success) {
+        // Success feedback to user
+        setForumnDoc(res.data.file);
+        toast.success('Erfolgreich hochgeladen ', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setFileLoader(false);
+      } else if (res.code === 400) {
+        // Bad request handling
+        toast.error('Ungültige Daten übermittelt', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (res.code === 401) {
+        // Unauthorized error
+        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Handle other status codes
+        toast.error('Profilaktualisierung fehlgeschlagen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+      setFileLoader(false);
+    } catch (err) {
+      setFileLoader(false);
+      if (err.response && err.response.status === 500) {
+        // Server error
+        toast.error('Server error occurred', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.message === 'Network Error') {
+        // Network error handling
+        toast.error('Netzwerkfehler, bitte überprüfen Sie Ihre Verbindung', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.code === 'ECONNABORTED') {
+        // Timeout error
+        toast.error('Zeitüberschreitung der Anfrage', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Generic error
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+
+      // Log error details for debugging
+      console.error('Error details:', err);
+    }
+    e.target.value = '';
+  };
+  const handleBaufinexStatus = async (e) => {
+    e.preventDefault();
+    const file = e.target.files[0];
+
+    if (!file) {
+      toast.error('Bitte wählen Sie eine Datei');
+      return;
+    }
+
+    // Check file type (mime type)
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'application/pdf'];
+
+    if (!allowedTypes.includes(file.type)) {
+      toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+      return;
+    }
+
+    // Check file size (max 2MB for example)
+    const maxSizeInMB = 2;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+    if (file.size > maxSizeInBytes) {
+      toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+      return;
+    }
+    try {
+      setFileLoader(true);
+      let formData = new FormData();
+      formData.append('baufinexStatusProof', file);
+      let res = await uploadBaufinexStatus(profileId, formData);
+
+      if (res && res.success) {
+        // Success feedback to user
+        setBaufixDoc(res.data.file);
+        toast.success('Erfolgreich hochgeladen ', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setFileLoader(false);
+      } else if (res.code === 400) {
+        // Bad request handling
+        toast.error('Ungültige Daten übermittelt', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (res.code === 401) {
+        // Unauthorized error
+        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Handle other status codes
+        toast.error('Profilaktualisierung fehlgeschlagen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+      setFileLoader(false);
+    } catch (err) {
+      setFileLoader(false);
+      if (err.response && err.response.status === 500) {
+        // Server error
+        toast.error('Server error occurred', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.message === 'Network Error') {
+        // Network error handling
+        toast.error('Netzwerkfehler, bitte überprüfen Sie Ihre Verbindung', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.code === 'ECONNABORTED') {
+        // Timeout error
+        toast.error('Zeitüberschreitung der Anfrage', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Generic error
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+
+      // Log error details for debugging
+      console.error('Error details:', err);
+    }
+    e.target.value = '';
+  };
+
   return (
     <>
-      {console.log(formik.values)}
       <form onSubmit={formik.handleSubmit}>
         <AccordianComp id="panel5" header="Provision">
           <Box>
@@ -199,13 +376,38 @@ const Provision = ({ profileData, user }) => {
                               {item?.currentProvision}
                             </Typography>
                           </Grid>
-                          <Grid item xs={12} sm={3} md={3}></Grid>
+                          <Grid item xs={12} sm={3} md={3}>
+                            <Typography as="p"> Provision document</Typography>
+                            {item?.currentProvisionProof?.viewUrl ? (
+                              <Link href={item?.currentProvisionProof?.viewUrl} target="_blank">
+                                <Button variant="outlined" size="small">
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="1.5em"
+                                    height="1.5em"
+                                    style={{ marginRight: '5px' }}
+                                    viewBox="0 0 24 24">
+                                    <path
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={1.1}
+                                      d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
+                                  </svg>
+                                  Datei anzeigen
+                                </Button>
+                              </Link>
+                            ) : (
+                              'Kein Dokument gefunden'
+                            )}
+                          </Grid>
                           <Grid item xs={12} sm={3} md={2}>
                             <Stack direction="row" alignItems="center" gap={4}>
                               <IconButton onClick={() => handleEditBank(item, index)}>
                                 <svg
                                   xmlns="http://www.w3.org/2000/svg"
-                                  width="1em"
+                                  width="1.5em"
                                   height="1.5em"
                                   viewBox="0 0 24 24">
                                   <g
@@ -244,9 +446,10 @@ const Provision = ({ profileData, user }) => {
                       <Button variant="outlined" onClick={() => setBankAdd(true)}>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          width="1em"
+                          width="1.5em"
                           height="1.5em"
-                          viewBox="0 0 24 24">
+                          viewBox="0 0 24 24"
+                          style={{ marginRight: '5px' }}>
                           <path
                             fill="none"
                             stroke="currentColor"
@@ -279,26 +482,125 @@ const Provision = ({ profileData, user }) => {
                     <Typography as="label" display="block" mb={2}>
                       Baufinex Status Bild
                     </Typography>
-                    <FormControl fullWidth size="small">
-                      <Link target="_blank" href={profileData?.baufinexStatusProof ?? '#'}>
-                        <Button variant="outlined">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1.5em"
-                            height="1.5em"
-                            style={{ marginRight: '5px' }}
-                            viewBox="0 0 24 24">
-                            <path
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.1}
-                              d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
-                          </svg>
-                          Datei anzeigen
-                        </Button>
-                      </Link>
+                    <FormControl size="small">
+                      {baufixDoc ? (
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          justifyContent="space-between"
+                          gap={4}
+                          flexWrap="wrap">
+                          <Box>
+                            <Link target="_blank" href={baufixDoc?.viewUrl}>
+                              <Button variant="outlined">
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1.5em"
+                                  height="1.5em"
+                                  style={{ marginRight: '5px' }}
+                                  viewBox="0 0 24 24">
+                                  <path
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}
+                                    d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
+                                </svg>
+                                Datei anzeigen
+                              </Button>
+                            </Link>
+                          </Box>
+                          <Box>{fileLoader ? <CircularProgress size={20} /> : baufixDoc?.name}</Box>
+                          <Box>
+                            <label htmlFor="baufixProof" style={{ cursor: 'pointer' }}>
+                              <input
+                                type="file"
+                                style={{ display: 'none' }}
+                                id="baufixProof"
+                                onChange={(e) => {
+                                  handleBaufinexStatus(e);
+                                }}
+                              />
+                              <Typography
+                                sx={(theme) => ({
+                                  border: `1px solid ${theme.palette.primary.main}`,
+                                  borderRadius: '4px',
+                                  padding: '2px 8px',
+                                  color: 'primary.main',
+                                  '&:hover': {
+                                    backgroundColor: theme.palette.primary.light,
+                                    color: '#fff'
+                                  }
+                                })}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1.2em"
+                                  height="1.2em"
+                                  viewBox="0 0 24 24"
+                                  style={{ marginRight: '5px' }}>
+                                  <path
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}
+                                    d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
+                                </svg>
+                                <Typography as="span" color="inherit">
+                                  Auswählen...
+                                </Typography>
+                              </Typography>
+                            </label>
+                          </Box>
+                        </Stack>
+                      ) : (
+                        <>
+                          <label htmlFor="baufixProof" style={{ cursor: 'pointer' }}>
+                            <input
+                              type="file"
+                              style={{ display: 'none' }}
+                              id="baufixProof"
+                              onChange={(e) => {
+                                handleBaufinexStatus(e);
+                              }}
+                            />
+                            <Typography
+                              sx={(theme) => ({
+                                border: `1px solid ${theme.palette.primary.main}`,
+                                borderRadius: '4px',
+                                padding: '2px 8px',
+                                color: 'primary.main',
+                                '&:hover': {
+                                  backgroundColor: theme.palette.primary.light,
+                                  color: '#fff'
+                                }
+                              })}>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="1.2em"
+                                height="1.2em"
+                                viewBox="0 0 24 24"
+                                style={{ marginRight: '5px' }}>
+                                <path
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={1.1}
+                                  d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
+                              </svg>
+                              <Typography as="span" color="inherit">
+                                Auswählen...
+                              </Typography>
+                            </Typography>
+                          </label>
+                          <Typography as="span" marginRight={5} ml={3} mt={1}>
+                            {fileLoader && <CircularProgress size={20} />}
+                            {baufixDoc?.name}
+                          </Typography>
+                        </>
+                      )}
                     </FormControl>
                   </Grid>
 
@@ -319,26 +621,125 @@ const Provision = ({ profileData, user }) => {
                     <Typography as="label" display="block" mb={2}>
                       Forum Status Bild
                     </Typography>
-                    <FormControl fullWidth>
-                      <Link target="_blank" href={profileData?.forumStatusProof ?? '#'}>
-                        <Button variant="outlined">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1.5em"
-                            height="1.5em"
-                            style={{ marginRight: '5px' }}
-                            viewBox="0 0 24 24">
-                            <path
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.1}
-                              d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
-                          </svg>
-                          Datei anzeigen
-                        </Button>
-                      </Link>
+                    <FormControl>
+                      {forumnDoc ? (
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          justifyContent="space-between"
+                          gap={4}
+                          flexWrap="wrap">
+                          <Box>
+                            <Link target="_blank" href={forumnDoc?.viewUrl}>
+                              <Button variant="outlined">
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1.5em"
+                                  height="1.5em"
+                                  style={{ marginRight: '5px' }}
+                                  viewBox="0 0 24 24">
+                                  <path
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}
+                                    d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
+                                </svg>
+                                Datei anzeigen
+                              </Button>
+                            </Link>
+                          </Box>
+                          <Box>{fileLoader ? <CircularProgress size={20} /> : forumnDoc?.name}</Box>
+                          <Box>
+                            <label htmlFor="forumnProof" style={{ cursor: 'pointer' }}>
+                              <input
+                                type="file"
+                                style={{ display: 'none' }}
+                                id="forumnProof"
+                                onChange={(e) => {
+                                  handleForumStatus(e);
+                                }}
+                              />
+                              <Typography
+                                sx={(theme) => ({
+                                  border: `1px solid ${theme.palette.primary.main}`,
+                                  borderRadius: '4px',
+                                  padding: '2px 8px',
+                                  color: 'primary.main',
+                                  '&:hover': {
+                                    backgroundColor: theme.palette.primary.light,
+                                    color: '#fff'
+                                  }
+                                })}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1.2em"
+                                  height="1.2em"
+                                  viewBox="0 0 24 24"
+                                  style={{ marginRight: '5px' }}>
+                                  <path
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}
+                                    d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
+                                </svg>
+                                <Typography as="span" color="inherit">
+                                  Auswählen...
+                                </Typography>
+                              </Typography>
+                            </label>
+                          </Box>
+                        </Stack>
+                      ) : (
+                        <>
+                          <label htmlFor="forumnProof" style={{ cursor: 'pointer' }}>
+                            <input
+                              type="file"
+                              style={{ display: 'none' }}
+                              id="forumnProof"
+                              onChange={(e) => {
+                                handleForumStatus(e);
+                              }}
+                            />
+                            <Typography
+                              sx={(theme) => ({
+                                border: `1px solid ${theme.palette.primary.main}`,
+                                borderRadius: '4px',
+                                padding: '2px 8px',
+                                color: 'primary.main',
+                                '&:hover': {
+                                  backgroundColor: theme.palette.primary.light,
+                                  color: '#fff'
+                                }
+                              })}>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="1.2em"
+                                height="1.2em"
+                                viewBox="0 0 24 24"
+                                style={{ marginRight: '5px' }}>
+                                <path
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={1.1}
+                                  d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
+                              </svg>
+                              <Typography as="span" color="inherit">
+                                Auswählen...
+                              </Typography>
+                            </Typography>
+                          </label>
+                          <Typography as="span" marginRight={5} ml={3} mt={1}>
+                            {fileLoader && <CircularProgress size={20} />}
+                            {forumnDoc?.name}
+                          </Typography>
+                        </>
+                      )}
                     </FormControl>
                   </Grid>
                   <Grid item xs={12} sm={12} md={6}>
@@ -395,7 +796,8 @@ const Provision = ({ profileData, user }) => {
               )}
               <Grid item xs={12}>
                 <Box textAlign="right">
-                  <Button variant="contained" type="submit">
+                  <Button variant="contained" type="submit" disabled={loading || fileLoader}>
+                    {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
                     <Translations text="COMMON.SUBMIT" />
                   </Button>
                 </Box>
@@ -439,6 +841,7 @@ const Provision = ({ profileData, user }) => {
             data={formik.values?.workingFinAgent}
             update={updateFinancialAgent}
             saveNew={addFinancialAgent}
+            profileId={profileId}
           />
         </Box>
       </Drawer>

@@ -1,7 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import AccordianComp from '@/views/components/AccordianComp';
 
-import { Typography, Box, TextField, FormControl, Button } from '@mui/material';
+import {
+  Typography,
+  Box,
+  TextField,
+  FormControl,
+  Button,
+  Select,
+  FormHelperText,
+  MenuItem,
+  CircularProgress
+} from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
@@ -66,10 +76,10 @@ function Qualification({ profileData, user }) {
           addRegAuth34i: values?.authority34i
         }
       };
-
+      setLoading(true);
       saveBasicInfo(user.roleId, sentData)
         .then((res) => {
-          if (res && res.code === 200) {
+          if (res && res.success) {
             setLoading(false);
             toast.success('Profile updated successfully');
           } else {
@@ -116,15 +126,33 @@ function Qualification({ profileData, user }) {
           <Typography as="label" mt={3} display="block" mb={1}>
             Welche Erlaubnis der Tätigkeit nach §34d GewO haben Sie
           </Typography>
-          <FormControl>
-            <TextField
-              size="small"
-              name="ihk34d"
-              value={formik.values.ihk34d}
-              onChange={formik.handleChange}
-              error={formik.touched.ihk34d && Boolean(formik.errors.ihk34d)}
-              helperText={formik.touched.ihk34d && formik.errors.ihk34d}
-            />
+          <FormControl
+            fullWidth
+            size="small"
+            error={formik.touched.ihk34d && Boolean(formik.errors.ihk34d)}>
+            <Select name="ihk34d" value={formik.values.ihk34d} onChange={formik.handleChange}>
+              <MenuItem value="Versicherungsvermittler mit Erlaubnis nach § 34d Absatz 1 GewO">
+                <Translations text="IHK_34d_option.option2" />
+              </MenuItem>
+              <MenuItem value="Versicherungsberater nach § 34d Absatz 2 GewO">
+                <Translations text="IHK_34d_option.option3" />
+              </MenuItem>
+              <MenuItem value="Versicherungsvermittler mit Ausnahme von de">
+                <Translations text="IHK_34d_option.option4" />
+              </MenuItem>
+              <MenuItem value="Erlaubnispflicht nach § 34d Absatz 6 GewO ">
+                <Translations text="IHK_34d_option.option5" />
+              </MenuItem>
+              <MenuItem value="Gebundene Versicherungsvertreter nach § 34d Absatz 7 Nummer 1 GewO">
+                <Translations text="IHK_34d_option.option6" />
+              </MenuItem>
+              <MenuItem value="Annexvermittler nach § 34d Absatz 8 GewO">
+                <Translations text="IHK_34d_option.option7" />
+              </MenuItem>
+            </Select>
+            {formik.touched.ihk34d && formik.errors.ihk34d && (
+              <FormHelperText error>{formik.errors.ihk34d}</FormHelperText>
+            )}
           </FormControl>
         </Box>
         <Box mb={4}>
@@ -251,7 +279,8 @@ function Qualification({ profileData, user }) {
           </FormControl>
         </Box>
         <Box textAlign="right">
-          <Button variant="contained" type="submit">
+          <Button variant="contained" type="submit" disabled={loading}>
+            {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
             <Translations text="COMMON.SUBMIT" />
           </Button>
         </Box>
