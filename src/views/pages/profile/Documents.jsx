@@ -10,7 +10,8 @@ import {
   Grid,
   RadioGroup,
   Radio,
-  FormControlLabel
+  FormControlLabel,
+  CircularProgress
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
@@ -45,10 +46,10 @@ const Documents = ({ profileData, user }) => {
           haveTradeRegistered: values?.haveTradeRegistered
         }
       };
-
+      setLoading(true);
       saveBasicInfo(user.roleId, sentData)
         .then((res) => {
-          if (res && res.code === 200) {
+          if (res && res.success) {
             setLoading(false);
             toast.success('Profile updated successfully');
           } else {
@@ -277,7 +278,8 @@ const Documents = ({ profileData, user }) => {
             </Grid>
             <Grid item xs={12}>
               <Box textAlign="right">
-                <Button variant="contained" type="submit">
+                <Button variant="contained" type="submit" disabled={loading}>
+                  {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
                   <Translations text="COMMON.SUBMIT" />
                 </Button>
               </Box>
