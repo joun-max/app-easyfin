@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { FormatNumber } from '@/utils/Formator';
 import { getLoanTypeName } from '@/utils/hepler';
-import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
+import { ExisitingLoanEnum, parsedLenders } from '@/utils/LoanAppEnums ';
 import { Stack, Typography, Box, RadioGroup, FormControlLabel, Radio } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 
@@ -124,7 +124,9 @@ function ImmobileBlocks() {
                           Darlehensgeber
                         </Typography>
                         <Typography as="p" variant="label2">
-                          {item?.loan?.lender?.productProvider}
+                          {parsedLenders[item?.loan?.lender?.productProvider]
+                            ? parsedLenders[item?.loan?.lender?.productProvider]
+                            : parsedLenders[item?.loan?.lender?.productProvider]}
                         </Typography>
                       </Box>
                       <Box>
