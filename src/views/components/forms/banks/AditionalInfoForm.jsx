@@ -88,7 +88,6 @@ const AditionalInfoForm = ({ submitForms, setSubmitForms, name }) => {
   return (
     <>
       <Typography as="p" variant="label3" mb={4}>
-        {console.log('BANKING', formik.values)}
         Antragsteller: {getFullName()}
       </Typography>
       <form onSubmit={formik.handleSubmit} style={{ background: '#f4f2f2', padding: '4px' }}>

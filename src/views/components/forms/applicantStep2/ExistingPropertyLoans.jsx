@@ -229,12 +229,6 @@ function ExistingPropertyLoans({
 
   return (
     <>
-      {console.log(
-        'EXISTING LOANSA',
-        loanIndex,
-        applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-          ?.existingImmobilien?.[loanIndex]
-      )}
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Stack

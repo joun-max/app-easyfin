@@ -121,14 +121,14 @@ function LoanApplication({ id }) {
 
   // function to add child to sate from server
   const setChildren = (data, importD) => {
-    console.log(caseid, integrationid);
+    
     // debugger;
     if (caseid && integrationid) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
 
       let mergeData = mergeAndShowDifferences(serverData, thirdPartyData);
-      console.log('mergeDat', mergeData);
+    
       mergeData.map((child, index) => {
         setIsChild(true);
         const childs = {
@@ -150,7 +150,7 @@ function LoanApplication({ id }) {
   };
 
   const addChildren = (item, i) => {
-    console.log('CHILD BLOCK');
+
     setChildNumber((prevState) => ({ ...prevState, [i]: item }));
   };
 
@@ -596,7 +596,7 @@ function LoanApplication({ id }) {
                         <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
                       </Typography>
                       <FormControl sx={{ minWidth: '300px' }}>
-                        {console.log('000', applicantData)}
+                        
                         <CsSelectSM
                           className="border_0"
                           value={applicantData?.financeRequirement?.finPurpose?.['@type']}
