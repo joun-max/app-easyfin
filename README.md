@@ -63,7 +63,7 @@ You can start editing the page by modifying `pages/index.js`. The page auto-upda
 &nbsp;&nbsp;&nbsp;&nbsp;de.jons \
 &nbsp;&nbsp;&nbsp;&nbsp;en.json \
 \src \
-&nbsp;&nbsp\pages #all routes \
+&nbsp;&nbsp;\pages #all routes \
 &nbsp;&nbsp;&nbsp;&nbsp;\_app.js \
 &nbsp;&nbsp;&nbsp;&nbsp;index.js \
 &nbsp;&nbsp;&nbsp;&nbsp;\dashboard \
