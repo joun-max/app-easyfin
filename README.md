@@ -58,16 +58,16 @@ You can start editing the page by modifying `pages/index.js`. The page auto-upda
 
 ## Project directory
 
-\public
-&nbsp;\locales
-&nbsp;&nbsp;de.jons
-&nbsp;&nbsp;en.json
-\src
-&nbsp;\pages #all routes
-&nbsp;&nbsp;\_app.js
-&nbsp;&nbsp;index.js
-&nbsp;&nbsp;\dashboard
-&nbsp;\services
-&nbsp;&nbsp;\api
-&nbsp;\views
-&nbsp;&nbsp;\components
+\public \
+&nbsp;\locales \
+&nbsp;&nbsp;de.jons \
+&nbsp;&nbsp;en.json \
+\src \
+&nbsp;\pages #all routes \
+&nbsp;&nbsp;\_app.js \
+&nbsp;&nbsp;index.js \
+&nbsp;&nbsp;\dashboard \
+&nbsp;\services \
+&nbsp;&nbsp;\api \
+&nbsp;\views \
+&nbsp;&nbsp;\components \
