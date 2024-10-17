@@ -37,7 +37,7 @@ import {
 import AccordianComp from '@/views/components/AccordianComp';
 import Image from 'next/image';
 import DefaultLogo from '@/images/default/defaultLogo.svg';
-import DefaultImage from '@/images/default/buildingImage.svg';
+import DefaultImage from '@/images/default/buildingimage.svg';
 
 // import { setLocale } from 'yup';
 
