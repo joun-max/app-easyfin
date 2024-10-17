@@ -49,25 +49,25 @@ Open [http://localhost:4000](http://localhost:4000) with your browser to see the
 ## Project configs
 
 Api URl configs will be found in
-\src\configs\config.js
+`src/configs/config.js`
 
 Rest configs can find on
-\next.config.js
+`next.config.js`
 
 You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
 
 ## Project directory
 
-\public \
-&nbsp;&nbsp;\locales \
+/public \
+&nbsp;&nbsp;/locales \
 &nbsp;&nbsp;&nbsp;&nbsp;de.jons \
 &nbsp;&nbsp;&nbsp;&nbsp;en.json \
-\src \
-&nbsp;&nbsp;\pages #all routes \
+/src \
+&nbsp;&nbsp;/pages #all routes \
 &nbsp;&nbsp;&nbsp;&nbsp;\_app.js \
 &nbsp;&nbsp;&nbsp;&nbsp;index.js \
-&nbsp;&nbsp;&nbsp;&nbsp;\dashboard \
-&nbsp;&nbsp;\services \
-&nbsp;&nbsp;&nbsp;&nbsp;\api \
-&nbsp;&nbsp;\views \
-&nbsp;&nbsp;&nbsp;&nbsp;\components \
+&nbsp;&nbsp;&nbsp;&nbsp;/dashboard \
+&nbsp;&nbsp;/services \
+&nbsp;&nbsp;&nbsp;&nbsp;/api \
+&nbsp;&nbsp;/views \
+&nbsp;&nbsp;&nbsp;&nbsp;/components \
