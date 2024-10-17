@@ -80,7 +80,6 @@ const SteuerInformation = ({ profileData, user }) => {
   };
   return (
     <form onSubmit={formik.handleSubmit}>
-      <AccordianComp id="panel3" header="Steuer Informationen">
         <Grid container spacing={4}>
           <Grid item xs={12} sm={12} md={6}>
             <Typography as="label" display="block">
@@ -193,7 +192,7 @@ const SteuerInformation = ({ profileData, user }) => {
             </Box>
           </Grid>
         </Grid>
-      </AccordianComp>
+   
     </form>
   );
 };

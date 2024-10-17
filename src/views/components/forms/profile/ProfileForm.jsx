@@ -25,6 +25,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { errorTransaltion, countryList } from '@/helper';
+import DefaultProfile from '@/images/default/defaultProfile.png';
 import {
   CsTextField,
   CsSelect,
@@ -36,7 +37,11 @@ import FormError from '@/views/components/FormError';
 import { Icon } from '@iconify/react';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
-import { saveBasicInfo, updateProfilePicture } from '@/services/api/private/profile';
+import {
+  deleteProfilePicture,
+  saveBasicInfo,
+  updateProfilePicture
+} from '@/services/api/private/profile';
 import { LoadingButton } from '@mui/lab';
 
 function ProfileForm({ profileData, user, profileId }) {
@@ -226,6 +231,58 @@ function ProfileForm({ profileData, user, profileId }) {
     e.target.value = '';
   };
 
+  const removePicture = async () => {
+    setLoading(true);
+    try {
+      let res = await deleteProfilePicture(profileId);
+      if (res && res.success) {
+        setLoading(false);
+        setProfileImage(null);
+      } else if (res.code === 400) {
+        // Bad request handling
+        toast.error('Ungültige Daten übermittelt', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (res.code === 401) {
+        // Unauthorized error
+        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Handle other status codes
+        toast.error('Profilaktualisierung fehlgeschlagen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+    } catch (error) {
+      setLoading(false);
+      if (err.response && err.response.status === 500) {
+        // Server error
+        toast.error('Server error occurred', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.message === 'Network Error') {
+        // Network error handling
+        toast.error('Netzwerkfehler, bitte überprüfen Sie Ihre Verbindung', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.code === 'ECONNABORTED') {
+        // Timeout error
+        toast.error('Zeitüberschreitung der Anfrage', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Generic error
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+
+      // Log error details for debugging
+      console.error('Error details:', err);
+    }
+  };
+
   return (
     <form onSubmit={handleSubmit(submit)}>
       <Grid container spacing={3}>
@@ -237,24 +294,71 @@ function ProfileForm({ profileData, user, profileId }) {
                   sx={{
                     width: '150px',
                     height: '150px',
-                    border: '1px solid #ccc',
+                    border: '1px solid rgba(34,34,34,.4)',
                     borderRadius: '4px',
                     position: 'relative',
                     padding: '10px'
                   }}>
                   {profileImage ? (
-                    <Image
-                      src={profileData?.partnerPicture?.viewUrl}
-                      fill={1}
-                      size={150}
-                      alt={profileData?.partnerPicture?.name}
-                    />
+                    <>
+                      <Image
+                        src={
+                          profileImage?.viewUrl
+                            ? profileData?.partnerPicture?.viewUrl
+                            : DefaultProfile
+                        }
+                        fill={1}
+                        size={150}
+                        alt={'Profile picture'}
+                        style={{ padding: '6px' }}
+                      />
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          bottom: '2px',
+                          right: '2px',
+                          zIndcex: 1,
+                          background: '#f1f1f1',
+                          borderRadius: '50%'
+                        }}>
+                        <IconButton onClick={removePicture}>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width=".81em"
+                            height=".81em"
+                            viewBox="0 0 24 24">
+                            <path
+                              fill="none"
+                              stroke="#ff0000"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.1}
+                              d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                          </svg>
+                        </IconButton>
+                      </Box>
+                    </>
                   ) : (
-                    <CircularProgress />
+                    <>
+                      {loading && (
+                        <Stack direction="column" justifyContent="center" alignItems="center">
+                          <CircularProgress />
+                        </Stack>
+                      )}
+                      {!loading && (
+                        <Image
+                          src={DefaultProfile}
+                          fill={1}
+                          size={150}
+                          alt={'default'}
+                          style={{ padding: '6px' }}
+                        />
+                      )}
+                    </>
                   )}
                 </Box>
                 <Box>
-                  <Typography>Bild einstellen</Typography>
+                  <Typography>Bild einstellen (500X500)</Typography>
                   <label htmlFor="profilePic" style={{ cursor: 'pointer' }}>
                     <input
                       type="file"

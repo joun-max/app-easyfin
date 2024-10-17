@@ -66,6 +66,16 @@ export const updateProfilePicture = (id, data) => {
       return handleError(err);
     });
 };
+export const deleteProfilePicture = (id, data) => {
+  const options = getAxiosOptions();
+
+  return axios
+    .delete(`${configs.api}/partner/${id}/delete/profile-picture`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
 
 export const uploadProvisionDoc = (id, data) => {
   const options = {
