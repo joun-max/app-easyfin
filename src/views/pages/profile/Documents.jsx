@@ -70,7 +70,7 @@ const Documents = ({ profileData, user }) => {
   };
 
   return (
-    <AccordianComp id="panel4" header="Dokumente">
+   
       <form onSubmit={formik.handleSubmit}>
         <Box>
           <Grid conatiner spacing={4}>
@@ -287,7 +287,7 @@ const Documents = ({ profileData, user }) => {
           </Grid>
         </Box>
       </form>
-    </AccordianComp>
+ 
   );
 };
 

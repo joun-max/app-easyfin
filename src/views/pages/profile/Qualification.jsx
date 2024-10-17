@@ -101,7 +101,7 @@ function Qualification({ profileData, user }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      <AccordianComp id="panel2" header="Qualifikation">
+      
         <Box mb={4}>
           <Typography as="p" variant="h6" fontWeight={600}>
             §34d Versicherungsvermittlung
@@ -284,7 +284,7 @@ function Qualification({ profileData, user }) {
             <Translations text="COMMON.SUBMIT" />
           </Button>
         </Box>
-      </AccordianComp>
+      
     </form>
   );
 }

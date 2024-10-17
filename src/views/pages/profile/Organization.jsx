@@ -19,7 +19,8 @@ import {
   Backdrop,
   CircularProgress,
   Divider,
-  TextField
+  TextField,
+  IconButton
 } from '@mui/material';
 import { useAuth } from '@/hooks/useAuth';
 import * as yup from 'yup';
@@ -34,6 +35,9 @@ import {
   uploadCompanyLogo
 } from '@/services/api/private/profile';
 import AccordianComp from '@/views/components/AccordianComp';
+import Image from 'next/image';
+import DefaultLogo from '@/images/default/defaultLogo.svg';
+import DefaultImage from '@/images/default/buildingImage.svg';
 
 // import { setLocale } from 'yup';
 
@@ -332,499 +336,367 @@ const Organization = ({ profileData, user, profileId }) => {
     e.target.value = '';
   };
   return (
-    <AccordianComp id="panel6" header="Unternehmen">
-      <form onSubmit={formik.handleSubmit} style={{ padding: '1rem' }}>
-        <Grid container spacing={3}>
-          <Grid item xs={12}>
-            <FormControl>
+    <form onSubmit={formik.handleSubmit} style={{ padding: '1rem' }}>
+      <Grid container spacing={3}>
+        <Grid item xs={12}>
+          <FormControl>
+            <Typography as="p" mb={1}>
+              Hast du eine eigene Marke?
+            </Typography>
+
+            <RadioGroup
+              row
+              value={formik.values?.haveCompany}
+              name="haveCompany"
+              onChange={(e) => formik.setFieldValue('haveCompany', e.target.value === 'true')}
+              aria-label="simple-radio">
+              <FormControlLabel
+                value={true}
+                control={<Radio />}
+                label={<Translations text="COMMON.YES" />}
+              />
+              <FormControlLabel
+                value={false}
+                control={<Radio />}
+                label={<Translations text="COMMON.NO" />}
+              />
+            </RadioGroup>
+          </FormControl>
+          {/* <FormError errors={errors} name='isCompany' /> */}
+        </Grid>
+
+        <>
+          <Grid item xs={12} sm={12} md={6}>
+            <FormGroup>
               <Typography as="p" mb={1}>
-                Hast du eine eigene Marke?
+                Impressum Link
               </Typography>
 
-              <RadioGroup
-                row
-                value={formik.values?.haveCompany}
-                name="haveCompany"
-                onChange={(e) => formik.setFieldValue('haveCompany', e.target.value === 'true')}
-                aria-label="simple-radio">
-                <FormControlLabel
-                  value={true}
-                  control={<Radio />}
-                  label={<Translations text="COMMON.YES" />}
-                />
-                <FormControlLabel
-                  value={false}
-                  control={<Radio />}
-                  label={<Translations text="COMMON.NO" />}
-                />
-              </RadioGroup>
-            </FormControl>
-            {/* <FormError errors={errors} name='isCompany' /> */}
+              <TextField
+                name="impressumLink"
+                size="small"
+                value={formik.values?.impressumLink}
+                onChange={formik.handleChange}
+              />
+            </FormGroup>
           </Grid>
+          <Grid item xs={12}>
+            <FormGroup>
+              <Typography as="p" mb={1}>
+                Impressum
+              </Typography>
+              <TextField
+                size="small"
+                name="impressum"
+                multiline
+                rows={4}
+                value={formik.values?.impressum}
+                onChange={formik.handleChange}
+              />
+            </FormGroup>
+          </Grid>
+        </>
 
+        {formik.values?.haveCompany && (
           <>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Impressum Link
-                </Typography>
+                <Typography className="required">Name des Unternehmens</Typography>
 
                 <TextField
-                  name="impressumLink"
+                  name="orgName"
                   size="small"
-                  value={formik.values?.impressumLink}
+                  type="text"
+                  value={formik.values?.orgName}
                   onChange={formik.handleChange}
                 />
               </FormGroup>
             </Grid>
-            <Grid item xs={12}>
+            <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
                 <Typography as="p" mb={1}>
-                  Impressum
+                  Website-URL
                 </Typography>
+
                 <TextField
+                  name="orgWebsite"
                   size="small"
-                  name="impressum"
-                  multiline
-                  rows={4}
-                  value={formik.values?.impressum}
+                  type="text"
+                  value={formik.values?.orgWebsite}
                   onChange={formik.handleChange}
                 />
               </FormGroup>
             </Grid>
-          </>
-
-          {formik.values?.haveCompany && (
-            <>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography className="required">Name des Unternehmens</Typography>
-
-                  <TextField
-                    name="orgName"
-                    size="small"
-                    type="text"
-                    value={formik.values?.orgName}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Website-URL
-                  </Typography>
-
-                  <TextField
-                    name="orgWebsite"
-                    size="small"
-                    type="text"
-                    value={formik.values?.orgWebsite}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Rufnummer
-                  </Typography>
-
-                  <TextField
-                    name="phone"
-                    size="small"
-                    type="number"
-                    value={formik.values?.phone}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    E-Mail des Unternehmens
-                  </Typography>
-
-                  <TextField
-                    name="email"
-                    size="small"
-                    type="email"
-                    value={formik.values?.email}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Adresse des Unternehmens
-                  </Typography>
-
-                  <TextField
-                    name="address"
-                    size="small"
-                    type="text"
-                    value={formik.values?.address}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Kammernummer der Organisation
-                  </Typography>
-                  <TextField
-                    name="orgComNumber"
-                    size="small"
-                    type="text"
-                    value={formik.values?.orgComNumber}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12}>
-                <Typography className="required">Firmenlogo</Typography>
-                {logo ? (
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="start"
-                    gap={4}
-                    flexWrap="wrap">
-                    <Box>
-                      <Link target="_blank" href={logo?.viewUrl}>
-                        <Button variant="outlined">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1.5em"
-                            height="1.5em"
-                            style={{ marginRight: '5px' }}
-                            viewBox="0 0 24 24">
-                            <path
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.1}
-                              d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
-                          </svg>
-                          Datei anzeigen
-                        </Button>
-                      </Link>
-                    </Box>
-                    <Box>{fileUplading.logo ? <CircularProgress size={20} /> : logo?.name}</Box>
-                    <Box>
-                      <label htmlFor="firmLogo" style={{ cursor: 'pointer' }}>
-                        <input
-                          type="file"
-                          style={{ display: 'none' }}
-                          id="firmLogo"
-                          onChange={(e) => {
-                            handleCompanyLogo(e);
-                          }}
-                        />
-                        <Typography
-                          sx={(theme) => ({
-                            border: `1px solid ${theme.palette.primary.main}`,
-                            borderRadius: '4px',
-                            padding: '2px 8px',
-                            color: 'primary.main',
-                            '&:hover': {
-                              backgroundColor: theme.palette.primary.light,
-                              color: '#fff'
-                            }
-                          })}>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1.2em"
-                            height="1.2em"
-                            viewBox="0 0 24 24"
-                            style={{ marginRight: '5px' }}>
-                            <path
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.1}
-                              d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
-                          </svg>
-                          <Typography as="span" color="inherit">
-                            Auswählen...
-                          </Typography>
-                        </Typography>
-                      </label>
-                    </Box>
-                  </Stack>
-                ) : (
-                  <>
-                    <label htmlFor="firmLogo" style={{ cursor: 'pointer' }}>
-                      <input
-                        type="file"
-                        style={{ display: 'none' }}
-                        id="firmLogo"
-                        onChange={(e) => {
-                          handleCompanyLogo(e);
-                        }}
-                      />
-                      <Typography
-                        sx={(theme) => ({
-                          border: `1px solid ${theme.palette.primary.main}`,
-                          borderRadius: '4px',
-                          padding: '2px 8px',
-                          color: 'primary.main',
-                          '&:hover': {
-                            backgroundColor: theme.palette.primary.light,
-                            color: '#fff'
-                          }
-                        })}>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="1.2em"
-                          height="1.2em"
-                          viewBox="0 0 24 24"
-                          style={{ marginRight: '5px' }}>
-                          <path
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.1}
-                            d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
-                        </svg>
-                        <Typography as="span" color="inherit">
-                          Auswählen...
-                        </Typography>
-                      </Typography>
-                    </label>
-                    <Typography as="span" marginRight={5} ml={3} mt={1}>
-                      {fileUplading.logo && <CircularProgress size={20} />}
-                      {logo?.name}
-                    </Typography>
-                  </>
-                )}
-              </Grid>
-              <Grid item xs={12}>
-                <Divider />
-              </Grid>
-              <Grid item xs={12}>
-                <Typography as="p">Rechtliche Einzelheiten</Typography>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Geschäftsführender Direktor
-                  </Typography>
-                  <TextField
-                    name="manDirector"
-                    size="small"
-                    type="text"
-                    value={formik.values?.manDirector}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Registrierungsnummer des Maklers
-                  </Typography>
-                  <TextField
-                    name="brokerRegNumber"
-                    size="small"
-                    type="text"
-                    value={formik.values?.brokerRegNumber}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Organisation Industrie- und Handelskammer
-                  </Typography>
-                  <TextField
-                    name="orgChCommerce"
-                    size="small"
-                    type="text"
-                    value={formik.values?.orgChCommerce}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Link zur Datenschutzrichtlinie
-                  </Typography>
-                  <TextField
-                    name="policylink"
-                    size="small"
-                    type="text"
-                    value={formik.values?.policylink}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-              <Grid item xs={12} sm={12} md={6}>
-                <FormGroup>
-                  <Typography as="p" mb={1}>
-                    Link zu den Allgemeinen Geschäftsbedingungen
-                  </Typography>
-                  <TextField
-                    name="tnclink"
-                    size="small"
-                    type="text"
-                    value={formik.values?.tnclink}
-                    onChange={formik.handleChange}
-                  />
-                </FormGroup>
-              </Grid>
-
-              <Grid item xs={12}>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
                 <Typography as="p" mb={1}>
-                  üroaußenaufnahme - (Falls du ein eigenes Büro hast, lade uns bitte ein Außenbild
-                  deines Büro hoch.)
+                  Rufnummer
                 </Typography>
-                {buildingImage ? (
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="start"
-                    gap={4}
-                    flexWrap="wrap">
-                    <Box>
-                      <Link target="_blank" href={buildingImage?.viewUrl}>
-                        <Button variant="outlined">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1.5em"
-                            height="1.5em"
-                            style={{ marginRight: '5px' }}
-                            viewBox="0 0 24 24">
-                            <path
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.1}
-                              d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
-                          </svg>
-                          Datei anzeigen
-                        </Button>
-                      </Link>
-                    </Box>
-                    <Box>
-                      {fileUplading.building ? <CircularProgress size={20} /> : buildingImage?.name}
-                    </Box>
-                    <Box>
-                      <label htmlFor="buildingPicture" style={{ cursor: 'pointer' }}>
-                        <input
-                          type="file"
-                          style={{ display: 'none' }}
-                          id="buildingPicture"
-                          onChange={(e) => {
-                            handleBuildingImage(e);
-                          }}
-                        />
-                        <Typography
-                          sx={(theme) => ({
-                            border: `1px solid ${theme.palette.primary.main}`,
-                            borderRadius: '4px',
-                            padding: '2px 8px',
-                            color: 'primary.main',
-                            '&:hover': {
-                              backgroundColor: theme.palette.primary.light,
-                              color: '#fff'
-                            }
-                          })}>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1.2em"
-                            height="1.2em"
-                            viewBox="0 0 24 24"
-                            style={{ marginRight: '5px' }}>
-                            <path
-                              fill="none"
-                              stroke="currentColor"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.1}
-                              d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
-                          </svg>
-                          <Typography as="span" color="inherit">
-                            Auswählen...
-                          </Typography>
-                        </Typography>
-                      </label>
-                    </Box>
-                  </Stack>
-                ) : (
-                  <>
-                    <label htmlFor="buildingPicture" style={{ cursor: 'pointer' }}>
-                      <input
-                        type="file"
-                        style={{ display: 'none' }}
-                        id="buildingPicture"
-                        onChange={(e) => {
-                          handleBuildingImage(e);
-                        }}
-                      />
-                      <Typography
-                        sx={(theme) => ({
-                          border: `1px solid ${theme.palette.primary.main}`,
-                          borderRadius: '4px',
-                          padding: '2px 8px',
-                          color: 'primary.main',
-                          '&:hover': {
-                            backgroundColor: theme.palette.primary.light,
-                            color: '#fff'
-                          }
-                        })}>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="1.2em"
-                          height="1.2em"
-                          viewBox="0 0 24 24"
-                          style={{ marginRight: '5px' }}>
-                          <path
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.1}
-                            d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
-                        </svg>
-                        <Typography as="span" color="inherit">
-                          Auswählen...
-                        </Typography>
-                      </Typography>
-                    </label>
-                    <Typography as="span" marginRight={5} ml={3} mt={1}>
-                      {fileUplading.building && <CircularProgress size={20} />}
-                      {buildingImage?.name}
-                    </Typography>
-                  </>
-                )}
-              </Grid>
-            </>
-          )}
 
-          <Grid item xs={12} textAlign="right">
-            <Box textAlign="right">
-              <Button
-                variant="contained"
-                type="submit"
-                disabled={loading || fileUplading.logo || fileUplading.building}>
-                {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-                <Translations text="COMMON.SUBMIT" />
-              </Button>
-            </Box>
-          </Grid>
+                <TextField
+                  name="phone"
+                  size="small"
+                  type="number"
+                  value={formik.values?.phone}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  E-Mail des Unternehmens
+                </Typography>
+
+                <TextField
+                  name="email"
+                  size="small"
+                  type="email"
+                  value={formik.values?.email}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  Adresse des Unternehmens
+                </Typography>
+
+                <TextField
+                  name="address"
+                  size="small"
+                  type="text"
+                  value={formik.values?.address}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  Kammernummer der Organisation
+                </Typography>
+                <TextField
+                  name="orgComNumber"
+                  size="small"
+                  type="text"
+                  value={formik.values?.orgComNumber}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+            <Grid item xs={12} sm={12}>
+              <Typography className="required">Firmenlogo</Typography>
+              <Box style={{ position: 'relative', maxWidth: 300, maxHeight: 150 }}>
+                <Image
+                  src={logo?.viewUrl ? logo.viewUrl : DefaultLogo}
+                  width={300}
+                  height={150}
+                  alt="logo"
+                  style={{
+                    width: '100%',
+                    maxWidth: '300px',
+                    height: 'auto',
+                    maxHeight: '150px',
+                    border: '1px solid rgba(34, 34, 34,.4)',
+                    borderRadius: '6px',
+                    padding: '6px'
+                  }}
+                />
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    bottom: '2px',
+                    right: '2px',
+                    background: '#eee',
+                    borderRadius: '50%',
+                    zIndex: 1,
+                    padding: '6px'
+                  }}>
+                  <label htmlFor="buildingPicture" style={{ cursor: 'pointer' }}>
+                    <input
+                      accept="image/*"
+                      type="file"
+                      style={{ display: 'none' }}
+                      id="buildingPicture"
+                      onChange={(e) => {
+                        handleCompanyLogo(e);
+                      }}
+                    />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1.2em"
+                      height="1.2em"
+                      viewBox="0 0 24 24">
+                      <g
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.1}>
+                        <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                        <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                      </g>
+                    </svg>
+                  </label>
+                </Box>
+              </Box>
+            </Grid>
+            <Grid item xs={12}>
+              <Divider />
+            </Grid>
+            <Grid item xs={12}>
+              <Typography as="p">Rechtliche Einzelheiten</Typography>
+            </Grid>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  Geschäftsführender Direktor
+                </Typography>
+                <TextField
+                  name="manDirector"
+                  size="small"
+                  type="text"
+                  value={formik.values?.manDirector}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  Registrierungsnummer des Maklers
+                </Typography>
+                <TextField
+                  name="brokerRegNumber"
+                  size="small"
+                  type="text"
+                  value={formik.values?.brokerRegNumber}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  Organisation Industrie- und Handelskammer
+                </Typography>
+                <TextField
+                  name="orgChCommerce"
+                  size="small"
+                  type="text"
+                  value={formik.values?.orgChCommerce}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  Link zur Datenschutzrichtlinie
+                </Typography>
+                <TextField
+                  name="policylink"
+                  size="small"
+                  type="text"
+                  value={formik.values?.policylink}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+            <Grid item xs={12} sm={12} md={6}>
+              <FormGroup>
+                <Typography as="p" mb={1}>
+                  Link zu den Allgemeinen Geschäftsbedingungen
+                </Typography>
+                <TextField
+                  name="tnclink"
+                  size="small"
+                  type="text"
+                  value={formik.values?.tnclink}
+                  onChange={formik.handleChange}
+                />
+              </FormGroup>
+            </Grid>
+
+            <Grid item xs={12}>
+              <Typography as="p" mb={1}>
+                üroaußenaufnahme - (Falls du ein eigenes Büro hast, lade uns bitte ein Außenbild
+                deines Büro hoch.)
+              </Typography>
+              <Box style={{ position: 'relative', maxWidth: 300, maxHeight: 150 }}>
+                <Image
+                  src={buildingImage?.viewUrl ? buildingImage.viewUrl : DefaultImage}
+                  width={300}
+                  height={150}
+                  alt="logo"
+                  style={{
+                    width: '100%',
+                    maxWidth: '300px',
+                    height: 'auto',
+                    maxHeight: '150px',
+                    border: '1px solid rgba(34, 34, 34,.4)',
+                    borderRadius: '6px',
+                    padding: '6px'
+                  }}
+                />
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    bottom: '2px',
+                    right: '2px',
+                    background: '#eee',
+                    borderRadius: '50%',
+                    zIndex: 1,
+                    padding: '6px'
+                  }}>
+                  <label htmlFor="buildingPicture" style={{ cursor: 'pointer' }}>
+                    <input
+                      accept="image/*"
+                      type="file"
+                      style={{ display: 'none' }}
+                      id="buildingPicture"
+                      onChange={(e) => {
+                        handleBuildingImage(e);
+                      }}
+                    />
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1.2em"
+                      height="1.2em"
+                      viewBox="0 0 24 24">
+                      <g
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.1}>
+                        <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                        <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                      </g>
+                    </svg>
+                  </label>
+                </Box>
+              </Box>
+            </Grid>
+          </>
+        )}
+
+        <Grid item xs={12} textAlign="right">
+          <Box textAlign="right">
+            <Button
+              variant="contained"
+              type="submit"
+              disabled={loading || fileUplading.logo || fileUplading.building}>
+              {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+              <Translations text="COMMON.SUBMIT" />
+            </Button>
+          </Box>
         </Grid>
-      </form>
-    </AccordianComp>
+      </Grid>
+    </form>
   );
 };
 
