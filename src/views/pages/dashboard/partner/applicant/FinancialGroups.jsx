@@ -526,7 +526,6 @@ function FinancialGroups() {
                     key={item?.key}
                     mb={1}>
                     <Box>
-                      {console.log('ACTIONS', `${item.isDiffrence ? 'diffrence' : ''}`)}
                       <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
                     </Box>
                     <Box>

@@ -6,7 +6,6 @@ const WithoutToolTip = ({ isDiffrence, label, children, serverData, thirdPartyDa
   const isDifferent = serverData !== thirdPartyData;
   return (
     <Box className={isDifferent && isDiffrence ? 'diffrence' : ''}>
-      {console.log('isDiffrence', isDiffrence)}
       <Stack direction="row" alignItems="center" gap={1}>
         {label} {isDifferent && isDiffrence ? <Icon icon="ic:sharp-info" color="#f00" /> : null}
       </Stack>

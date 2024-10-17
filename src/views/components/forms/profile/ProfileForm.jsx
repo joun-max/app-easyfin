@@ -104,7 +104,7 @@ function ProfileForm({ profileData, user, profileId }) {
     setValue('state', profileData?.address?.state);
     setValue('zipCode', profileData?.address?.zipCode);
     setValue('country', profileData?.address?.country);
-    setProfileImage(profileData?.partnerPicture?.viewUrl);
+    setProfileImage(profileData?.partnerPicture);
   }, [profileData]);
 
   const submit = (data) => {
@@ -178,9 +178,8 @@ function ProfileForm({ profileData, user, profileId }) {
       let res = await updateProfilePicture(profileId, formData);
 
       if (res && res.success) {
-        console.log('profilke', res);
         // Success feedback to user
-        setProfileImage(res?.data?.file?.viewUrl);
+        setProfileImage(res?.data?.file);
         toast.success('Profile updated successfully', {
           position: toast.POSITION.BOTTOM_LEFT
         });
@@ -302,11 +301,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   {profileImage ? (
                     <>
                       <Image
-                        src={
-                          profileImage?.viewUrl
-                            ? profileData?.partnerPicture?.viewUrl
-                            : DefaultProfile
-                        }
+                        src={profileImage?.viewUrl ? profileImage?.viewUrl : DefaultProfile}
                         fill={1}
                         size={150}
                         alt={'Profile picture'}
