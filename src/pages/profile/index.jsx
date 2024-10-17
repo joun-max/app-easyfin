@@ -33,7 +33,9 @@ import Logo from '@/views/pages/profile/Logo';
 function Profile() {
   const [loading, setLoading] = useState(false);
   const [value, setValue] = React.useState(0);
-
+  const tabs = ['personendaten', 'vorlagen', 'provision', 'rechte', 'handel', 'informationen'];
+  const router = useRouter();
+  const { slug } = router.query;
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -54,19 +56,31 @@ function Profile() {
                   onChange={handleChange}
                   indicatorColor="primary"
                   textColor="inherit"
-                  variant="fullWidth"
-                  aria-label="full width tabs example">
-                  <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
-                  <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
-                  <Tab sx={{ height: '60px' }} label="Provision" {...a11yProps(2)} />
-                  <Tab sx={{ height: '60px' }} label="Rechte" {...a11yProps(3)} />
-                  <Tab sx={{ height: '60px' }} label="Handel" {...a11yProps(4)} />
-                  <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
+                  variant="scrollable"
+                  scrollButtons="auto"
+                  aria-label="scrollable auto tabs example">
+                  <Link href="/profile/personendaten">
+                    <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
+                  </Link>
+                  <Link href="/profile/vorlagen">
+                    <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
+                  </Link>
+                  <Link href="/profile/provision">
+                    <Tab sx={{ height: '60px' }} label="Provision" {...a11yProps(2)} />
+                  </Link>
+                  <Link href="/profile/rechte">
+                    <Tab sx={{ height: '60px' }} label="Rechte" {...a11yProps(3)} />
+                  </Link>
+                  <Link href="/profile/handel">
+                    <Tab sx={{ height: '60px' }} label="Handel" {...a11yProps(4)} />
+                  </Link>
+                  <Link href="/profile/informationen">
+                    <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
+                  </Link>
                 </Tabs>
               </Box>
               <CustomTabPanel value={value} index={0}>
                 <PersonalData />
-                {/* <Qualification/> */}
               </CustomTabPanel>
               <CustomTabPanel value={value} index={1}>
                 <AccordianComp id="panel2" header="Vorlagen">

@@ -232,7 +232,7 @@ function ProfileForm({ profileData, user, profileId }) {
         <Grid item xs={12} sm={6}>
           <Grid container spacing={4}>
             <Grid item xs={12}>
-              <Stack direction="row" gap={10}>
+              <Stack direction="row" gap={10} flexWrap="wrap">
                 <Box
                   sx={{
                     width: '150px',
@@ -282,7 +282,7 @@ function ProfileForm({ profileData, user, profileId }) {
                 name="gender"
                 control={control}
                 render={({ field: { value, onChange, onBlur } }) => (
-                  <FormControl>
+                  <FormControl fullWidth>
                     <RadioGroup
                       row
                       aria-labelledby="demo-row-radio-buttons-group-label"
@@ -318,7 +318,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="firstName"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -331,7 +337,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="lastName"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -349,6 +361,7 @@ function ProfileForm({ profileData, user, profileId }) {
                       <CsDatepicker
                         value={dayjs(value)}
                         onChange={(newValue) => onChange(newValue)}
+                        fullWidth
                       />
                     )}
                   />
@@ -364,7 +377,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="phoneNumber"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="number" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="number"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -372,7 +391,7 @@ function ProfileForm({ profileData, user, profileId }) {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={1} sm={6}>
+        <Grid item xs={12} sm={6}>
           <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
               <FormGroup>
@@ -381,7 +400,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="fax"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="number" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="number"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -394,7 +419,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="email"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="email" value={value} disabled />
+                    <CsTextField type="email" value={value} disabled fullWidth />
                   )}
                 />
               </FormGroup>
@@ -407,7 +432,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="building"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -420,7 +451,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="city"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -433,7 +470,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="street"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -447,7 +490,13 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="state"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
@@ -460,14 +509,20 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="zipCode"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="text" value={value} onChange={onChange} onBlur={onBlur} />
+                    <CsTextField
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
                   )}
                 />
               </FormGroup>
               <FormError errors={errors} name="zipCode" />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <FormGroup>
+              <FormControl fullWidth>
                 <CsFormLabel className="required">Country</CsFormLabel>
                 <Controller
                   name="country"
@@ -491,7 +546,7 @@ function ProfileForm({ profileData, user, profileId }) {
                     </CsSelect>
                   )}
                 />
-              </FormGroup>
+              </FormControl>
               <FormError errors={errors} name="country" />
             </Grid>
           </Grid>
