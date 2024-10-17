@@ -59,15 +59,15 @@ You can start editing the page by modifying `pages/index.js`. The page auto-upda
 ## Project directory
 
 \public
-&emps;\locales
-&emps;&emps;de.jons
-&emps;&emps;en.json
+&nbsp;\locales
+&nbsp;&nbsp;de.jons
+&nbsp;&nbsp;en.json
 \src
-&emps;\pages #all routes
-&emps;&emps;\_app.js
-&emps;&emps;index.js
-&emps;&emps;\dashboard
-&emps;\services
-&emps;&emps;\api
-&emps;\views
-&emps;&emps;\components
+&nbsp;\pages #all routes
+&nbsp;&nbsp;\_app.js
+&nbsp;&nbsp;index.js
+&nbsp;&nbsp;\dashboard
+&nbsp;\services
+&nbsp;&nbsp;\api
+&nbsp;\views
+&nbsp;&nbsp;\components
