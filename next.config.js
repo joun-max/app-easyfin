@@ -30,7 +30,7 @@ module.exports = {
     ]
   },
   compiler: {
-    removeConsole: false
+    removeConsole: process.env.NODE_ENV === 'development' ? true : false
   },
   eslint: {
     ignoreDuringBuilds: true
