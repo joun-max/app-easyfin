@@ -13,7 +13,7 @@ module.exports = {
     PUBLIC_URL: 'https://www.easyfin.io'
   },
   images: {
-    domains: ['api.app.easyfin.io'],
+    domains: ['api.app.easyfin.io', 'placehold.co'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -30,7 +30,7 @@ module.exports = {
     ]
   },
   compiler: {
-    removeConsole: process.env.NODE_ENV === 'development' ? true : false
+    removeConsole: process.env.NODE_ENV === 'development' ? false : true
   },
   eslint: {
     ignoreDuringBuilds: true

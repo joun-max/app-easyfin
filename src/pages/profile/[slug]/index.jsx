@@ -35,6 +35,14 @@ function Profile() {
   const tabs = ['personendaten', 'vorlagen', 'provision', 'rechte', 'handel', 'informationen'];
   const router = useRouter();
   const { slug } = router.query;
+
+  const [expanded, setExpanded] = React.useState('panel1');
+
+  const handleAccordianChange = (panel) => (event, newExpanded) => {
+    console.log(panel, newExpanded);
+    setExpanded(newExpanded ? panel : false);
+  };
+
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -53,7 +61,6 @@ function Profile() {
   return (
     <Container>
       <>
-        {console.log(router)}
         <Box position="relative">
           <Card sx={{ background: 'transparent', boxShadow: 'unset' }}>
             <CardHeader title={`Profile`} />
@@ -94,27 +101,47 @@ function Profile() {
                 <PersonalData />
               </CustomTabPanel>
               <CustomTabPanel value={value} index={1}>
-                <AccordianComp id="panel2" header="Logo und Farbgebung">
+                <AccordianComp
+                  id="panel2"
+                  header="Logo und Farbgebung"
+                  expanded={expanded}
+                  handleChange={handleAccordianChange}>
                   <Logo />
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={2}>
-                <AccordianComp id="panel3" header="Provision">
+                <AccordianComp
+                  id="panel3"
+                  header="Provision"
+                  expanded={expanded}
+                  handleChange={handleAccordianChange}>
                   <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={3}>
-                <AccordianComp id="panel4" header="Rechte">
+                <AccordianComp
+                  id="panel4"
+                  header="Rechte"
+                  expanded={expanded}
+                  handleChange={handleAccordianChange}>
                   <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={4}>
-                <AccordianComp id="panel4" header="Handel">
+                <AccordianComp
+                  id="panel4"
+                  header="Handel"
+                  expanded={expanded}
+                  handleChange={handleAccordianChange}>
                   <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={5}>
-                <AccordianComp id="panel4" header="Informationen">
+                <AccordianComp
+                  id="panel4"
+                  header="Informationen"
+                  expanded={expanded}
+                  handleChange={handleAccordianChange}>
                   <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel>

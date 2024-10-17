@@ -12,12 +12,41 @@ import SteuerInformation from './SteuerInformation';
 import Documents from './Documents';
 import Provision from './Provision';
 import Organization from './Organization';
+import { useRouter } from 'next/router';
 
 function PersonalData() {
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState(null);
   const [profileId, setProfileId] = useState(null);
   const { user } = useAuth();
+  const router = useRouter();
+  const { q, slug } = router.query;
+
+  const [expanded, setExpanded] = React.useState('panel1');
+
+  const handleChange = (panel) => (event, newExpanded) => {
+    setExpanded(newExpanded ? panel : false);
+    if (slug) {
+      router.push({
+        pathname: `/profile/${slug}`,
+        query: { q: panel }
+      });
+    } else {
+      router.push({
+        pathname: '/profile',
+        query: { q: panel }
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (q) {
+      setExpanded(q);
+    } else {
+      setExpanded('personen-kontaktdaten');
+    }
+  }, [q]);
+
   const getData = async () => {
     try {
       let roleId = user.roleId;
@@ -43,7 +72,11 @@ function PersonalData() {
 
   return (
     <>
-      <AccordianComp id="panel1" header="Personen- und Kontaktdaten">
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="personen-kontaktdaten"
+        header="Personen- und Kontaktdaten">
         <ErrorBoundary>
           {loading && (
             <Stack direction="column" minHeight="250px" justifyContent="center" alignItems="center">
@@ -53,15 +86,42 @@ function PersonalData() {
           {!loading && <ProfileForm profileData={userData} user={user} profileId={profileId} />}
         </ErrorBoundary>
       </AccordianComp>
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="qualifikation"
+        header="Qualifikation">
+        <Qualification profileData={userData} user={user} />
+      </AccordianComp>
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="steuer-informationen"
+        header="Steuer Informationen">
+        <SteuerInformation profileData={userData} user={user} />
+      </AccordianComp>
 
-      <Qualification profileData={userData} user={user} />
-
-      <SteuerInformation profileData={userData} user={user} />
-
-      <Documents profileData={userData} user={user} profileId={profileId} />
-
-      <Provision profileData={userData} user={user} profileId={profileId} />
-      <Organization profileData={userData} user={user} profileId={profileId} />
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="dokumente"
+        header="Dokumente">
+        <Documents profileData={userData} user={user} profileId={profileId} />
+      </AccordianComp>
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="provision"
+        header="Provision">
+        <Provision profileData={userData} user={user} profileId={profileId} />
+      </AccordianComp>
+      <AccordianComp
+        expanded={expanded}
+        handleChange={handleChange}
+        id="unternehmen"
+        header="Unternehmen">
+        <Organization profileData={userData} user={user} profileId={profileId} />
+      </AccordianComp>
       <ToastContainer
         position="bottom-left"
         autoClose={5000}

@@ -21,17 +21,17 @@ const Accordion = styled((props) => (
 
 const AccordionSummary = styled((props) => (
   <MuiAccordionSummary
-    expandIcon={<Icon icon="iconamoon:arrow-down-2-light" width="35" height="35" color='#fff'/>}
+    expandIcon={<Icon icon="iconamoon:arrow-down-2-light" width="35" height="35" color="#fff" />}
     {...props}
   />
 ))(({ theme }) => ({
   backgroundColor:
     theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, .05)' : theme.palette.primary.main,
-    color:"#fff",
+  color: '#fff',
   flexDirection: 'row-reverse',
   '& .MuiAccordionSummary-expandIconWrapper.Mui-expanded': {
     transform: 'rotate(-180deg)',
-    color:"#fff"
+    color: '#fff'
   },
   '& .MuiAccordionSummary-content': {
     marginLeft: theme.spacing(1)
@@ -40,20 +40,21 @@ const AccordionSummary = styled((props) => (
 
 const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
   padding: theme.spacing(4),
-  marginTop:"2rem",
+  marginTop: '2rem'
   // borderTop: '1px solid rgba(0, 0, 0, .125)'
 }));
 
-function AccordianComp({ children, id, header }) {
-  const [expanded, setExpanded] = React.useState('panel1');
+function AccordianComp({ children, id, header, expanded, handleChange }) {
+  // const [expanded, setExpanded] = React.useState('panel1');
 
-  const handleChange = (panel) => (event, newExpanded) => {
-    setExpanded(newExpanded ? panel : false);
-  };
+  // const handleChange = (panel) => (event, newExpanded) => {
+  //   console.log(panel, newExpanded);
+  //   setExpanded(newExpanded ? panel : false);
+  // };
 
   return (
-    <Accordion expanded={expanded === id} onChange={handleChange(id)} >
-      <AccordionSummary aria-controls={`${id}-content`} id={`${id}-header`}>
+    <Accordion expanded={expanded === id} onChange={handleChange(id)}>
+      <AccordionSummary aria-controls={`${id}d-content`} id={`${id}d-header`}>
         {header}
       </AccordionSummary>
       <AccordionDetails>{children}</AccordionDetails>
