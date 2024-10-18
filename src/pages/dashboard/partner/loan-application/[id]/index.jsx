@@ -46,6 +46,7 @@ import {
 } from '@/services/api/private/Intigrations';
 import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
 import { hasValue, mergeAndShowDifferences } from '@/utils/hepler';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -121,14 +122,13 @@ function LoanApplication({ id }) {
 
   // function to add child to sate from server
   const setChildren = (data, importD) => {
-    
     // debugger;
     if (caseid && integrationid) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
 
       let mergeData = mergeAndShowDifferences(serverData, thirdPartyData);
-    
+
       mergeData.map((child, index) => {
         setIsChild(true);
         const childs = {
@@ -150,7 +150,6 @@ function LoanApplication({ id }) {
   };
 
   const addChildren = (item, i) => {
-
     setChildNumber((prevState) => ({ ...prevState, [i]: item }));
   };
 
@@ -384,89 +383,101 @@ function LoanApplication({ id }) {
                 zIndex: 1,
                 background: '#fff'
               }}>
-              <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
-                <Tab
-                  label={<Translations text="APPLICANT" />}
-                  icon={<Icon icon="carbon:user" />}
-                  iconPosition="start"
-                  {...a11yProps(0)}
-                />
-                <Tab
-                  label={<Translations text="REAL_ESTATE_TAB" />}
-                  icon={<Icon icon="carbon:home" />}
-                  iconPosition="start"
-                  {...a11yProps(1)}
-                />
-                <Tab
-                  label={<Translations text="PLAN" />}
-                  icon={<Icon icon="mdi:home-clock-outline" />}
-                  iconPosition="start"
-                  {...a11yProps(2)}
-                />
-              </Tabs>
+              <ErrorBoundary>
+                <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+                  <Tab
+                    label={<Translations text="APPLICANT" />}
+                    icon={<Icon icon="carbon:user" />}
+                    iconPosition="start"
+                    {...a11yProps(0)}
+                  />
+                  <Tab
+                    label={<Translations text="REAL_ESTATE_TAB" />}
+                    icon={<Icon icon="carbon:home" />}
+                    iconPosition="start"
+                    {...a11yProps(1)}
+                  />
+                  <Tab
+                    label={<Translations text="PLAN" />}
+                    icon={<Icon icon="mdi:home-clock-outline" />}
+                    iconPosition="start"
+                    {...a11yProps(2)}
+                  />
+                </Tabs>
+              </ErrorBoundary>
             </Box>
             {!loading && Object.keys(applicantData).length > 0 ? (
               <>
                 <CustomTabPanel value={tabValue} index={0}>
                   <Box>
                     <Box>
-                      <Stack
-                        direction="row"
-                        className="acc-head"
-                        mb={3}
-                        borderRadius={0.5}
-                        alignItems="center"
-                        color="#fff"
-                        p={2}
-                        sx={{
-                          backgroundColor: 'primary.main',
-                          cursor: 'pointer'
-                        }}
-                        onClick={() =>
-                          setAccordian((prevState) => ({
-                            ...prevState,
-                            household: !prevState.household
-                          }))
-                        }>
-                        <Icon
-                          icon="tabler:chevron-down"
-                          width={22}
-                          style={!accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }}
-                        />
-                        <Typography as="h4" color="inherit">
-                          <Translations text="HOUSEHOLD.HOUSEHOLD" />
-                        </Typography>
-                      </Stack>
+                      <ErrorBoundary>
+                        <Stack
+                          direction="row"
+                          className="acc-head"
+                          mb={3}
+                          borderRadius={0.5}
+                          alignItems="center"
+                          color="#fff"
+                          p={2}
+                          sx={{
+                            backgroundColor: 'primary.main',
+                            cursor: 'pointer'
+                          }}
+                          onClick={() =>
+                            setAccordian((prevState) => ({
+                              ...prevState,
+                              household: !prevState.household
+                            }))
+                          }>
+                          <Icon
+                            icon="tabler:chevron-down"
+                            width={22}
+                            style={
+                              !accordian.household ? { rotate: '360deg' } : { rotate: '180deg' }
+                            }
+                          />
+                          <Typography as="h4" color="inherit">
+                            <Translations text="HOUSEHOLD.HOUSEHOLD" />
+                          </Typography>
+                        </Stack>
+                      </ErrorBoundary>
                     </Box>
                     <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
                       <Grid container columnSpacing={2} rowSpacing={2}>
                         <Grid item xs={12} sm={6}>
-                          <Applicant1
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                          />
+                          <ErrorBoundary>
+                            <Applicant1
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12} sm={6}>
-                          <Applicant2
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                          />
+                          <ErrorBoundary>
+                            <Applicant2
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12}>
-                          <ChildrenBlock
-                            child={childNumber}
-                            addChildren={addChildren}
-                            setChildValue={setChildValue}
-                            removeChild={removeChild}
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                            isChild={isChild}
-                            noChildren={clearChild}
-                            addIsChild={addIsChild}
-                          />
+                          <ErrorBoundary>
+                            <ChildrenBlock
+                              child={childNumber}
+                              addChildren={addChildren}
+                              setChildValue={setChildValue}
+                              removeChild={removeChild}
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                              isChild={isChild}
+                              noChildren={clearChild}
+                              addIsChild={addIsChild}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12}>
                           <Box mt={2}>
@@ -480,26 +491,28 @@ function LoanApplication({ id }) {
                             </Typography>
                           </Box>
                           <Box className="bg_main">
-                            <FormControl>
-                              <RadioGroup
-                                row
-                                aria-labelledby="demo-row-radio-buttons-group-label"
-                                value={applicantData?.households?.['0']?.expRealEstateFin}
-                                onChange={changeExpReactEstate}>
-                                <FormControlLabel
-                                  sx={{ fontSize: '14px' }}
-                                  value={true}
-                                  control={<Radio />}
-                                  label={<Translations text="COMMON.YES" />}
-                                />
-                                <FormControlLabel
-                                  sx={{ fontSize: '14px' }}
-                                  value={false}
-                                  control={<Radio />}
-                                  label={<Translations text="COMMON.NO" />}
-                                />
-                              </RadioGroup>
-                            </FormControl>
+                            <ErrorBoundary>
+                              <FormControl>
+                                <RadioGroup
+                                  row
+                                  aria-labelledby="demo-row-radio-buttons-group-label"
+                                  value={applicantData?.households?.['0']?.expRealEstateFin}
+                                  onChange={changeExpReactEstate}>
+                                  <FormControlLabel
+                                    sx={{ fontSize: '14px' }}
+                                    value={true}
+                                    control={<Radio />}
+                                    label={<Translations text="COMMON.YES" />}
+                                  />
+                                  <FormControlLabel
+                                    sx={{ fontSize: '14px' }}
+                                    value={false}
+                                    control={<Radio />}
+                                    label={<Translations text="COMMON.NO" />}
+                                  />
+                                </RadioGroup>
+                              </FormControl>
+                            </ErrorBoundary>
                           </Box>
                         </Grid>
                         <Grid item xs={12}>
@@ -510,17 +523,21 @@ function LoanApplication({ id }) {
                               </span>
                             </Typography>
                             <Box>
-                              <FinancialGroups />
+                              <ErrorBoundary>
+                                <FinancialGroups />
+                              </ErrorBoundary>
                             </Box>
                           </Box>
                         </Grid>
                         <Grid item xs={12}>
                           <Box mt={4}>
-                            <PropertyBlock
-                              submitForms={submitForms}
-                              setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                            />
+                            <ErrorBoundary>
+                              <PropertyBlock
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                                collectData={collectData}
+                              />
+                            </ErrorBoundary>
                           </Box>
                         </Grid>
                         <Grid item xs={12}>
@@ -529,10 +546,12 @@ function LoanApplication({ id }) {
                               <Translations text="ADDITIONAL_INFORMATION" />
                             </Typography>
                             <Box bgcolor={'#fff'} mb={3}>
-                              <AdditionalInformation
-                                submitForms={submitForms}
-                                setSubmitForms={setSubmitForms}
-                              />
+                              <ErrorBoundary>
+                                <AdditionalInformation
+                                  submitForms={submitForms}
+                                  setSubmitForms={setSubmitForms}
+                                />
+                              </ErrorBoundary>
                             </Box>
                           </Box>
                         </Grid>
@@ -568,88 +587,97 @@ function LoanApplication({ id }) {
                       </Typography>
                     </Stack>
                     <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
-                      <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                      <ErrorBoundary>
+                        <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                      </ErrorBoundary>
                     </Box>
                   </Box>
                 </CustomTabPanel>
-                <CustomTabPanel value={tabValue} index={1}>
-                  <Box>
-                    <Stack
-                      direction="row"
-                      className="acc-head"
-                      mb={3}
-                      borderRadius={0.5}
-                      alignItems="center"
-                      color="#fff"
-                      p={2}
-                      sx={{
-                        backgroundColor: 'primary.main',
-                        cursor: 'pointer'
-                      }}>
-                      <Icon icon="tabler:chevron-down" width={22} />
-                      <Typography as="h4" color="inherit">
-                        <Translations text="PROPERTY_OBJECT_DATA" />
-                      </Typography>
-                    </Stack>
-                    <Box className="bg_main">
-                      <Typography as="label" variant="label1" mb={1}>
-                        <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
-                      </Typography>
-                      <FormControl sx={{ minWidth: '300px' }}>
-                        
-                        <CsSelectSM
-                          className="border_0"
-                          value={applicantData?.financeRequirement?.finPurpose?.['@type']}
-                          onChange={loanTypeHandler}>
-                          <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
-                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
-                          </MenuItem>
-                          <MenuItem value="KAUF">
-                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
-                          </MenuItem>
-                          <MenuItem value="NEUBAU">
-                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-                          </MenuItem>
-                          <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
-                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-                          </MenuItem>
-                          <MenuItem value="ANSCHLUSSFINANZIERUNG">
-                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-                          </MenuItem>
-                          <MenuItem value="KAPITALBESCHAFFUNG">
-                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-                          </MenuItem>
-                        </CsSelectSM>
-                      </FormControl>
-                    </Box>
-                    <Divider sx={{ margin: '12px 0' }} />
+                <ErrorBoundary>
+                  <CustomTabPanel value={tabValue} index={1}>
                     <Box>
-                      <Immobile
-                        submitForms={submitForms}
-                        setSubmitForms={setSubmitForms}
-                        collectData={collectData}
-                      />
+                      <Stack
+                        direction="row"
+                        className="acc-head"
+                        mb={3}
+                        borderRadius={0.5}
+                        alignItems="center"
+                        color="#fff"
+                        p={2}
+                        sx={{
+                          backgroundColor: 'primary.main',
+                          cursor: 'pointer'
+                        }}>
+                        <Icon icon="tabler:chevron-down" width={22} />
+                        <Typography as="h4" color="inherit">
+                          <Translations text="PROPERTY_OBJECT_DATA" />
+                        </Typography>
+                      </Stack>
+                      <Box className="bg_main">
+                        <Typography as="label" variant="label1" mb={1}>
+                          <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
+                        </Typography>
+                        <FormControl sx={{ minWidth: '300px' }}>
+                          <CsSelectSM
+                            className="border_0"
+                            value={applicantData?.financeRequirement?.finPurpose?.['@type']}
+                            onChange={loanTypeHandler}>
+                            <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+                            </MenuItem>
+                            <MenuItem value="KAUF">
+                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+                            </MenuItem>
+                            <MenuItem value="NEUBAU">
+                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                            </MenuItem>
+                            <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                            </MenuItem>
+                            <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                            </MenuItem>
+                            <MenuItem value="KAPITALBESCHAFFUNG">
+                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                            </MenuItem>
+                          </CsSelectSM>
+                        </FormControl>
+                      </Box>
+                      <Divider sx={{ margin: '12px 0' }} />
+                      <Box>
+                        <Immobile
+                          submitForms={submitForms}
+                          setSubmitForms={setSubmitForms}
+                          collectData={collectData}
+                        />
+                      </Box>
                     </Box>
-                  </Box>
-                </CustomTabPanel>
-                <CustomTabPanel value={tabValue} index={2}>
-                  <Box>
+                  </CustomTabPanel>
+                </ErrorBoundary>
+                <ErrorBoundary>
+                  <CustomTabPanel value={tabValue} index={2}>
                     <Box>
-                      <Vorhaban
-                        submitForms={submitForms}
-                        setSubmitForms={setSubmitForms}
-                        collectData={collectData}
-                      />
+                      <Box>
+                        <ErrorBoundary>
+                          <Vorhaban
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                          />
+                        </ErrorBoundary>
+                      </Box>
                     </Box>
-                  </Box>
-                </CustomTabPanel>
-                <FixedFooter
-                  cancel={cancel}
-                  save={handleSave}
-                  saving={saving}
-                  caseId={caseid}
-                  integration={integrationid}
-                />
+                  </CustomTabPanel>
+                </ErrorBoundary>
+                <ErrorBoundary>
+                  <FixedFooter
+                    cancel={cancel}
+                    save={handleSave}
+                    saving={saving}
+                    caseId={caseid}
+                    integration={integrationid}
+                  />
+                </ErrorBoundary>
               </>
             ) : (
               <Stack

@@ -10,10 +10,12 @@ import WithToolTip from '../WithToolTip';
 
 function InstallmentLoan({ closeSideBar }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
-
+  const importDataLiability =
+    importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
   const initialState = {
     installmentLoans: [
       {
+        _id: '',
         rateMonthly: '',
         creditor: '',
         residualDebt: '',
@@ -52,7 +54,14 @@ function InstallmentLoan({ closeSideBar }) {
             ...household?.financialSituation,
             liabilities: {
               ...household?.financialSituation?.liabilities,
-              installmentLoans: values.installmentLoans
+              installmentLoans: {
+                ...values.installmentLoans,
+                _id: values?._id
+                  ? values?._id === importDataLiability?._id
+                    ? values?._id
+                    : importDataLiability?._id
+                  : importDataLiability?._id
+              }
             }
           }
         }))

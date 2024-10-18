@@ -1,5 +1,6 @@
 import { useAuth } from '@/hooks/useAuth';
 import { allCustomerApi, partnerAllActiveApi } from '@/services/api/private';
+import ErrorBoundary from '@/services/ErrorBoundary';
 import LoanApplications from '@/views/pages/partnerDashboard/leads/LoanApplications';
 // import { Card, Skeleton } from '@mui/material';
 import { useEffect, useState } from 'react';
@@ -55,7 +56,9 @@ const Applicants = () => {
 
   return (
     <>
-      <LoanApplications customers={customers} partners={partners} />
+      <ErrorBoundary>
+        <LoanApplications customers={customers} partners={partners} />
+      </ErrorBoundary>
       {/*     {loading && (
         <Card sx={{ minHeight: '450px', padding: '1rem' }}>
           <Skeleton animation="wave" height={'40px'} />

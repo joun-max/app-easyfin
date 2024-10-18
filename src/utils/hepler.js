@@ -1,12 +1,16 @@
 import moment from 'moment';
 import _ from 'lodash';
 
-export const isDate = (d) => d instanceof Date;
+// export const isDate = (d) => d instanceof Date;
 export const isEmpty = (o) => Object.keys(o).length === 0;
 export const isObject = (o) => o != null && typeof o === 'object';
 export const hasOwnProperty = (o, ...args) => Object.prototype.hasOwnProperty.call(o, ...args);
 export const isEmptyObject = (o) => isObject(o) && isEmpty(o);
 export const makeObjectWithoutPrototype = () => Object.create(null);
+export const isValidDate = (value) => {
+  const date = new Date(value);
+  return !isNaN(date.getTime()); // Returns true if the value is a valid date
+};
 
 export const hasValue = (obj) => {
   if (typeof obj !== 'object' || obj === null) {
@@ -446,7 +450,15 @@ export const compareObjects = (obj1 = {}, obj2 = {}) => {
 };
 
 export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
-  if (a) console.log('aaaaaaaaaa', arr1, arr2);
+  console.log('aaaaaaaaaa', arr1, arr2);
+  // Return false if either array is null or undefined
+  if (!arr1) {
+    return true; // diffrence if arr1 empty
+  }
+  if (!arr2) {
+    return false; // No comparison if one of the arrays is null or undefined
+  }
+
   // Helper function to check if a value is "empty" (empty string or empty object)
   const isEmptyValue = (value) => {
     return (
@@ -455,10 +467,12 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
     );
   };
 
-  // Step 1: Iterate over arr2 and compare corresponding objects in arr1
-  for (let i = 0; i < arr2.length; i++) {
-    const obj1 = arr1?.[i] || {}; // If arr1 is shorter, treat missing items as empty objects
-    const obj2 = arr2?.[i];
+  // Step 1: Create a map for arr1 based on '_id'
+  const arr1Map = new Map(arr1.map((item) => [item._id, item]));
+
+  // Step 2: Iterate over arr2 and compare corresponding objects in arr1Map by '_id'
+  for (let obj2 of arr2) {
+    const obj1 = arr1Map.get(obj2._id) || {}; // Get matching object by '_id' from arr1, or treat as empty object if not found
 
     // Get all unique keys from both objects
     const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
