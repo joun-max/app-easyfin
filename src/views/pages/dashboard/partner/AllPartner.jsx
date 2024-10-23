@@ -7,6 +7,8 @@ import {
   CardHeader,
   Drawer,
   IconButton,
+  Menu,
+  MenuItem,
   Stack,
   TextField,
   Typography
@@ -17,21 +19,32 @@ import Link from 'next/link';
 import { dateFormat } from '../../../../utils/hepler';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
-import { partnerActiveApi, sendPartnerInviteApi } from '@/services/api/private';
+import { partnerActiveApi, sendPartnerInviteApi, switchUser } from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
+import { useRouter } from 'next/router';
+import { useAuth } from '@/hooks/useAuth';
 
 const AllPartners = () => {
+  const { setUser, setImpersonated } = useAuth();
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
-
+  const [anchorEl, setAnchorEl] = React.useState({});
+  const [activeRow, setActiveRow] = useState(null);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [page, setPage] = useState(0);
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
-
+  const router = useRouter();
   useEffect(() => {
     getActiveList(0);
   }, []);
+
+  const handleActionClose = (id) => {
+    setAnchorEl((prev) => ({ ...prev, [id]: null }));
+  };
+  const handleActionClick = (id, event) => {
+    setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
 
   const getActiveList = (p) => {
     setLoading(true);
@@ -104,6 +117,39 @@ const AllPartners = () => {
       });
   };
 
+  const switchAccount = async (roleId, userId) => {
+    setLoading(true);
+    try {
+      let res = await switchUser(roleId, userId);
+      if (res && res.success) {
+        let ownerData = localStorage.getItem('userData');
+        let ownerToken = localStorage.getItem('accessToken');
+        localStorage.setItem('userParentData', ownerData);
+        localStorage.setItem('userParentToken', ownerToken);
+        localStorage.setItem('userData', JSON.stringify(res.data.user));
+
+        localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
+        setImpersonated(true);
+        setUser({
+          ...res.data.user,
+          accessToken: res.data.accessToken,
+          role: 'admin'
+        });
+        setTimeout(() => {
+          router.reload();
+        }, 500);
+      } else {
+        setLoading(false);
+        toast.error('Failed to switch account');
+      }
+    } catch (error) {
+      console.log(error);
+      setLoading(false);
+
+      toast.error('Failed to switch account');
+    }
+  };
+
   const columns = [
     {
       field: 'id',
@@ -129,13 +175,77 @@ const AllPartners = () => {
       width: 200,
       renderCell: ({ row }) => {
         return (
-          <Stack direction="row" alignItems="center">
-            <Link href={`/dashboard/partner/${row.id}/active/show`}>
-              <IconButton>
-                <Icon icon="tabler:eye" />
-              </IconButton>
-            </Link>
-          </Stack>
+          <>
+            <IconButton id="basic-button" onClick={(e) => handleActionClick(row.id, e)}>
+              <Icon icon="bi:three-dots-vertical" />
+            </IconButton>
+            <Menu
+              id={`b-${row.id}`}
+              anchorEl={anchorEl[row.id]}
+              open={Boolean(anchorEl[row.id])}
+              onClose={(e) => handleActionClose(row.id, e)}
+              MenuListProps={{
+                'aria-labelledby': 'basic-button'
+              }}>
+              <Link href={`/partner/${row.id}/active/show`} style={{ display: 'block' }}>
+                <MenuItem
+                  sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                  onClick={(e) => {
+                    setActiveRow(row);
+                    // setExportSideBar(true);
+                    handleActionClose(row.id, e);
+                  }}>
+                  <Typography>
+                    {' '}
+                    <Icon icon="tabler:eye" style={{ marginRight: '5px' }} width="22" /> Ansehen
+                  </Typography>
+                </MenuItem>
+              </Link>
+              <MenuItem
+                sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                onClick={(e) => {
+                  setActiveRow(row);
+                  switchAccount(row.id, row.userId);
+                  handleActionClose(row.id, e);
+                }}>
+                <Typography>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1.2em"
+                    height="1.2em"
+                    viewBox="0 0 36 36"
+                    style={{ marginRight: '5px' }}>
+                    <path
+                      fill="currentColor"
+                      d="M5.71 14h15.21v-2H5.71l3.71-3.73A1 1 0 1 0 8 6.86L1.89 13L8 19.14a1 1 0 1 0 1.42-1.4Z"
+                      className="clr-i-outline clr-i-outline-path-1"></path>
+                    <path
+                      fill="currentColor"
+                      d="M23 12h3v2h-3z"
+                      className="clr-i-outline clr-i-outline-path-2"></path>
+                    <path
+                      fill="currentColor"
+                      d="M28 12h2v2h-2z"
+                      className="clr-i-outline clr-i-outline-path-3"></path>
+                    <path
+                      fill="currentColor"
+                      d="M27.92 17.86a1 1 0 0 0-1.42 1.41L30.21 23H15v2h15.21l-3.71 3.74a1 1 0 1 0 1.42 1.4L34 24Z"
+                      className="clr-i-outline clr-i-outline-path-4"></path>
+                    <path
+                      fill="currentColor"
+                      d="M10 23h3v2h-3z"
+                      className="clr-i-outline clr-i-outline-path-5"></path>
+                    <path
+                      fill="currentColor"
+                      d="M6 23h2v2H6z"
+                      className="clr-i-outline clr-i-outline-path-6"></path>
+                    <path fill="none" d="M0 0h36v36H0z"></path>
+                  </svg>
+                  Switch account
+                </Typography>
+              </MenuItem>
+            </Menu>
+          </>
         );
       }
     }

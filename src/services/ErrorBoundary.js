@@ -21,6 +21,7 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       // You can render any custom fallback UI
+
       return (
         <Typography as="h5" variant="h5">
           Something went wrong.

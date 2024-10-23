@@ -518,122 +518,130 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   )}
                 </Grid>
               )}
-            {showPreviousAddress && (
-              <>
-                <Grid item xs={12}>
-                  <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
-                </Grid>
-                <Grid item xs={12}>
-                  <Typography as="label" fontWeight={600} variant="body1" mb={1}>
-                    <Translations text="COMMON.ADDRESS.PREVIOUS_ADDRESS" />
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={5}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name="livingSituation.previousAddress.street"
-                    label={<Translations text="COMMON.ADDRESS.STREET" />}
-                    serverData={formik.values?.livingSituation?.previousAddress?.street}
-                    thirdPartyData={
-                      secondApplicantNewData?.livingSituation?.previousAddress?.street
-                    }>
-                    <CsTextFieldSM
-                      fullWidth
-                      type="text"
-                      className="border_0 c_input"
+            {(showPreviousAddress ||
+              new Date().getFullYear() -
+                moment(formik.values.livingSituation?.residenseSince).format('YYYY') <=
+                2) &&
+              formik.values.livingSituation?.residenseSince && (
+                <>
+                  <Grid item xs={12}>
+                    <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Typography as="label" fontWeight={600} variant="body1" mb={1}>
+                      <Translations text="COMMON.ADDRESS.PREVIOUS_ADDRESS" />
+                    </Typography>
+                  </Grid>
+                  <Grid item xs={12} sm={5}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
                       name="livingSituation.previousAddress.street"
-                      value={formik.values.livingSituation?.previousAddress?.street}
-                      onChange={formik.handleChange}
-                    />
-                  </FieldWithTooltip>
-                </Grid>
-                <Grid item xs={12} sm={1}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name="livingSituation.previousAddress.houseNo"
-                    label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
-                    serverData={formik.values?.livingSituation?.previousAddress?.houseNo}
-                    thirdPartyData={
-                      secondApplicantNewData?.livingSituation?.previousAddress?.houseNo
-                    }>
-                    <CsTextFieldSM
-                      fullWidth
-                      type="text"
-                      className="border_0 c_input"
+                      label={<Translations text="COMMON.ADDRESS.STREET" />}
+                      serverData={formik.values?.livingSituation?.previousAddress?.street}
+                      thirdPartyData={
+                        secondApplicantNewData?.livingSituation?.previousAddress?.street
+                      }>
+                      <CsTextFieldSM
+                        fullWidth
+                        type="text"
+                        className="border_0 c_input"
+                        name="livingSituation.previousAddress.street"
+                        value={formik.values.livingSituation?.previousAddress?.street}
+                        onChange={formik.handleChange}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
+                  <Grid item xs={12} sm={1}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
                       name="livingSituation.previousAddress.houseNo"
-                      value={formik.values.livingSituation?.previousAddress?.houseNo}
-                      onChange={formik.handleChange}
-                    />
-                  </FieldWithTooltip>
-                </Grid>
-                <Grid item xs={12} sm={2}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name="livingSituation.previousAddress.plz"
-                    label={<Translations text="COMMON.ADDRESS.ZIP" />}
-                    serverData={formik.values?.livingSituation?.previousAddress?.plz}
-                    thirdPartyData={secondApplicantNewData?.livingSituation?.previousAddress?.plz}>
-                    <CsTextFieldSM
-                      fullWidth
-                      type="text"
-                      className="border_0 c_input"
+                      label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
+                      serverData={formik.values?.livingSituation?.previousAddress?.houseNo}
+                      thirdPartyData={
+                        secondApplicantNewData?.livingSituation?.previousAddress?.houseNo
+                      }>
+                      <CsTextFieldSM
+                        fullWidth
+                        type="text"
+                        className="border_0 c_input"
+                        name="livingSituation.previousAddress.houseNo"
+                        value={formik.values.livingSituation?.previousAddress?.houseNo}
+                        onChange={formik.handleChange}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
+                  <Grid item xs={12} sm={2}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
                       name="livingSituation.previousAddress.plz"
-                      value={formik.values.livingSituation?.previousAddress?.plz}
-                      onChange={(e) =>
-                        e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-                      }
-                      onBlur={() => setFindOldCity((prev) => !prev)}
-                    />
-                  </FieldWithTooltip>
-                </Grid>
-                <Grid item xs={12} sm={4}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name="livingSituation.previousAddress.ort"
-                    label={<Translations text="COMMON.ADDRESS.CITY" />}
-                    serverData={formik.values?.livingSituation?.previousAddress?.plz}
-                    thirdPartyData={secondApplicantNewData?.livingSituation?.previousAddress?.plz}>
-                    <CsAutoCompleteSM
-                      freeSolo
+                      label={<Translations text="COMMON.ADDRESS.ZIP" />}
+                      serverData={formik.values?.livingSituation?.previousAddress?.plz}
+                      thirdPartyData={
+                        secondApplicantNewData?.livingSituation?.previousAddress?.plz
+                      }>
+                      <CsTextFieldSM
+                        fullWidth
+                        type="text"
+                        className="border_0 c_input"
+                        name="livingSituation.previousAddress.plz"
+                        value={formik.values.livingSituation?.previousAddress?.plz}
+                        onChange={(e) =>
+                          e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
+                        }
+                        onBlur={() => setFindOldCity((prev) => !prev)}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
                       name="livingSituation.previousAddress.ort"
-                      onChange={(event, newValue) => {
-                        let city = newValue.Ortstteil
-                          ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                          : newValue.Ort;
-                        formik.setFieldValue('livingSituation.previousAddress.ort', city || '');
-                      }}
-                      inputValue={formik.values?.livingSituation?.previousAddress?.ort}
-                      onInputChange={(event, newInputValue) => {
-                        formik.setFieldValue(
-                          'livingSituation.previousAddress.ort',
-                          newInputValue || ''
-                        );
-                      }}
-                      size="small"
-                      disablePortal
-                      id="city-old"
-                      options={oldcities}
-                      getOptionLabel={(option) =>
-                        option.Ortstteil
-                          ? option.Ort + '(' + option.Ortstteil + ')'
-                          : option.Ort || ''
-                      }
-                      renderOption={(props, option) => (
-                        <Box component="li" {...props}>
-                          <Typography as="p">
-                            {option.Ort}
-                            {option.Ortstteil ? `(${option.Ortstteil})` : ''}
-                          </Typography>
-                        </Box>
-                      )}
-                      renderInput={(params) => (
-                        <CsTextFieldSM {...params} name="livingSituation.previousAddress.ort" />
-                      )}
-                    />
-                  </FieldWithTooltip>
-                </Grid>
-              </>
-            )}
+                      label={<Translations text="COMMON.ADDRESS.CITY" />}
+                      serverData={formik.values?.livingSituation?.previousAddress?.plz}
+                      thirdPartyData={
+                        secondApplicantNewData?.livingSituation?.previousAddress?.plz
+                      }>
+                      <CsAutoCompleteSM
+                        freeSolo
+                        name="livingSituation.previousAddress.ort"
+                        onChange={(event, newValue) => {
+                          let city = newValue.Ortstteil
+                            ? newValue.Ort + '(' + newValue.Ortstteil + ')'
+                            : newValue.Ort;
+                          formik.setFieldValue('livingSituation.previousAddress.ort', city || '');
+                        }}
+                        inputValue={formik.values?.livingSituation?.previousAddress?.ort}
+                        onInputChange={(event, newInputValue) => {
+                          formik.setFieldValue(
+                            'livingSituation.previousAddress.ort',
+                            newInputValue || ''
+                          );
+                        }}
+                        size="small"
+                        disablePortal
+                        id="city-old"
+                        options={oldcities}
+                        getOptionLabel={(option) =>
+                          option.Ortstteil
+                            ? option.Ort + '(' + option.Ortstteil + ')'
+                            : option.Ort || ''
+                        }
+                        renderOption={(props, option) => (
+                          <Box component="li" {...props}>
+                            <Typography as="p">
+                              {option.Ort}
+                              {option.Ortstteil ? `(${option.Ortstteil})` : ''}
+                            </Typography>
+                          </Box>
+                        )}
+                        renderInput={(params) => (
+                          <CsTextFieldSM {...params} name="livingSituation.previousAddress.ort" />
+                        )}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
+                </>
+              )}
             <Grid item xs={12}>
               <Divider sx={{ borderColor: '#444', borderWidth: '1px', margin: '8px 0' }} />
             </Grid>

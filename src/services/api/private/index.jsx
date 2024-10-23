@@ -264,7 +264,7 @@ export const PartnerStatusApi = (id, status) => {
  * Switch dashboard
  *
  */
-export const switchAccount = (id) => {
+export const switchDashboard = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -563,6 +563,27 @@ export const recommendationApi = (data) => {
   };
   return axios
     .post(`${configs.api}/partners/recommend`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Switch account
+ *
+ *
+ */
+
+export const switchUser = (roleId, partnerId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/switch-partner/${roleId}/${partnerId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

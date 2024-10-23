@@ -183,7 +183,7 @@ function ExportToEuropace({ application, close }) {
     setCheckStatusData([]); // Reset the check status data at the beginning
     setSaveLoading(true); // Set loading state for the entire process
     setUploading(true); // Show uploading state during API calls
-    console.log('progress', europaseAccounts);
+
     // Initialize progress for all accounts at once
     setExportProgress(
       accounts.map((item, index) => ({
@@ -460,7 +460,7 @@ function ExportToEuropace({ application, close }) {
   return (
     <>
       <SideBarHeader title="Export to europace" close={close} />
-      {console.log('APPLICATION', application)}
+
       {!loading ? (
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={5} mt={4}>

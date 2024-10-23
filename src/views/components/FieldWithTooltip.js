@@ -2,6 +2,8 @@ import React from 'react';
 import { Box, Typography, Tooltip, Stack, IconButton } from '@mui/material';
 import { useRouter } from 'next/router';
 import { Icon } from '@iconify/react';
+import { isValidDate } from '@/utils/hepler';
+import moment from 'moment';
 
 const FieldWithTooltip = ({
   name,
@@ -13,7 +15,13 @@ const FieldWithTooltip = ({
   maction,
   isDifference = true
 }) => {
-  const isDifferent = thirdPartyData && serverData !== thirdPartyData;
+  let isDateThirdParty = isValidDate(thirdPartyData);
+  let isDateServer = isValidDate(serverData);
+
+  const isDifferent =
+    thirdPartyData &&
+    (isDateServer ? moment(serverData).format('DD/MM/YYYY') : thirdPartyData) !==
+      (isDateThirdParty ? moment(thirdPartyData).format('DD/MM/YYYY') : thirdPartyData);
   const router = useRouter();
   const { caseid, integrationid } = router.query;
 

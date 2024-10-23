@@ -10,6 +10,8 @@ import WithToolTip from '../WithToolTip';
 
 function InstallmentLoan({ closeSideBar }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const importDataLiability =
+    importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
 
   const initialState = {
     installmentLoans: [
@@ -52,7 +54,14 @@ function InstallmentLoan({ closeSideBar }) {
             ...household?.financialSituation,
             liabilities: {
               ...household?.financialSituation?.liabilities,
-              installmentLoans: values.installmentLoans
+              installmentLoans: values.installmentLoans.map((installment, index) => ({
+                ...installment,
+                _id: installment?._id
+                  ? installment?._id === importDataLiability[index]?._id
+                    ? installment?._id
+                    : importDataLiability[index]?._id
+                  : importDataLiability[index]?._id
+              }))
             }
           }
         }))
@@ -85,6 +94,7 @@ function InstallmentLoan({ closeSideBar }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
+      {console.log('#####', importDataLiability)}
       <Grid container spacing={4}>
         {mergeAndShowDifferences(
           formik.values.installmentLoans,

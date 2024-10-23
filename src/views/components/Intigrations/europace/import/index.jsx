@@ -111,7 +111,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             close();
             setReload((prev) => !prev);
           } else {
-            router.push('/dashboard/partner/applicants');
+            router.push('/partner/applicants');
           }
         } else {
           setSaveLoading(false);

@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
-import { toast } from 'react-hot-toast';
+// import { toast } from 'react-hot-toast';
 import Link from 'next/link';
 
 import { partnerRequestApi } from '@/services/api/private';
@@ -133,7 +133,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/dashboard/partner/${row.id}/show`}>
+            <Link href={`/partner/${row.id}/show`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>

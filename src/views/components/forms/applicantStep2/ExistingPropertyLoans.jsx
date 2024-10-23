@@ -103,7 +103,6 @@ function ExistingPropertyLoans({
           ? { loanList: applicantData.financeObject?.loanListCapture?.loanList }
           : initialState,
     onSubmit: (values) => {
-      debugger;
       if (Object.keys(loanCapture).length === 0 && !haveLoans) {
         let sendData = {
           '@type': ExistLoanRecordDARLEnum.KEINE_BESTEHENDEN_DARLEHEN
@@ -258,6 +257,7 @@ function ExistingPropertyLoans({
         {formik.values.loanList.map((item, index) => {
           return (
             <Accordion
+              key={`immobilen-loan${index}`}
               expanded={expanded === `immobilen-loan${index}`}
               onChange={handleChange(`immobilen-loan${index}`)}>
               <AccordionSummary

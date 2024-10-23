@@ -46,6 +46,7 @@ const AuthProvider = ({ children }) => {
   const [importData, setImportData] = useState(defaultProvider.importData);
   const [user, setUser] = useState(defaultProvider.user);
   const [loading, setLoading] = useState(defaultProvider.loading);
+  const [impersonated, setImpersonated] = useState(false);
   const [calculationResults, setCaculationResults] = useState({
     total: 0,
     financialNeeds: 0,
@@ -92,9 +93,6 @@ const AuthProvider = ({ children }) => {
                   'userData',
                   JSON.stringify({ ...res.data.user, role: 'admin' })
                 );
-                // if (!res.data.user.roleId) {
-                //   router.push('/companies');
-                // }
               } else {
                 setLoading(false);
                 setUser(null);
@@ -121,6 +119,9 @@ const AuthProvider = ({ children }) => {
       }
     };
 
+    if (localStorage.getItem('userParentData')) {
+      setImpersonated(true);
+    }
     // if (path.includes('/dashboard') || path.includes('/companies')) {
     //   initAuth();
     // }
@@ -751,6 +752,10 @@ const AuthProvider = ({ children }) => {
       .catch((err) => (errorCallback ? errorCallback(err) : null));
   };
 
+  const getRole = () => {
+    return user?.roleData?.role;
+  };
+
   const values = {
     isOwner,
     serverApplicantData,
@@ -779,7 +784,10 @@ const AuthProvider = ({ children }) => {
     setFinanceAmount,
     liabilityCostCalculation,
     immobileCostCalculation,
-    personalContricutionCost
+    personalContricutionCost,
+    impersonated,
+    setImpersonated,
+    getRole
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;
