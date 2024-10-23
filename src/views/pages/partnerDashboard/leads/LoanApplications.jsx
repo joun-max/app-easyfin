@@ -191,7 +191,7 @@ const LoanApplications = ({ customers, partners }) => {
   const createNewCustomer = async () => {
     let customer = {
       firstName: activeRow?.firstName,
-      lastName: activerRow?.lastName,
+      lastName: activeRow?.lastName,
       addresses: [
         {
           type: 'FERIENHAUS',

@@ -62,9 +62,16 @@ const ReAssignAgent = ({ application, close, reload, partners }) => {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      <FormControl fullWidth error={formik.touched.advisoryid && Boolean(formik.errors.advisoryid)}>
+      <FormControl
+        size="small"
+        fullWidth
+        error={formik.touched.advisoryid && Boolean(formik.errors.advisoryid)}>
         <Typography as="p">Berater</Typography>
-        <Select name="advisoryid" value={formik.values.advisoryid} onChange={formik.handleChange}>
+        <Select
+          size="small"
+          name="advisoryid"
+          value={formik.values.advisoryid}
+          onChange={formik.handleChange}>
           <MenuItem value={''}>Wählen Sie</MenuItem>
           <MenuItem value={LocalServices.getServices('user').id}>
             {LocalServices.getServices('user').name}

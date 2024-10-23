@@ -119,9 +119,10 @@ function LifeInsurance({ closeSideBar, isDiffrence }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
+      
       <Grid container spacing={4}>
         {mergeAndShowDifferences(
-          applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
+          formik.values.lifeOrPensionInsurance,
           importData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
         ).map((item, index) => {
           return (

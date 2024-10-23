@@ -786,7 +786,7 @@ const Provision = ({ profileData, user, profileId }) => {
                     </RadioGroup>
                   </FormControl>
                 </Grid>
-                {console.log(formik.values?.isInsuranceWorker)}
+               
                 {formik.values?.isInsuranceWorker && (
                   <Grid item xs={12} sm={12} md={6}>
                     <Typography as="label" display="block" mb={2}>

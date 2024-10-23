@@ -139,7 +139,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
 
   return (
     <>
-      {console.log('fmodule', fmodule)}
+    
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography as="p" variant="h5">
           <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />

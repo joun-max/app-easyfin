@@ -25,7 +25,7 @@ import {
   CsAutoCompleteSM
 } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
-import { useFormik } from 'formik';
+import { useFormik, useFormikContext } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { FormInitialstate, applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
@@ -36,6 +36,7 @@ import FieldWithTooltip from '../FieldWithTooltip';
 
 function applicant2({ submitForms, setSubmitForms, collectData }) {
   // eslint
+  const formikContext = useFormikContext();
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const secondApplicantNewData = importData?.households?.[0]?.applicants?.secondApplicant;
   const uid = new ShortUniqueId();
@@ -77,31 +78,39 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     }
   }, [submitForms]);
 
-  const createRefrenceId = (e) => {
-    let val = e.target.value;
-    if (val && !applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
+  const createRefrenceId = () => {
+   
+    // let val = e.target.value;
+    if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
       let ranDomId;
       if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
         ranDomId = uid.rnd();
       } else {
         ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
       }
+      formik.setFieldValue('referenceId', ranDomId);
 
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
           ...household,
           applicants: {
-            ...household.applicants,
+            ...household.applicants, // Preserve other applicants data
             secondApplicant: {
-              ...household?.applicants?.secondApplicant,
-              referenceId: ranDomId
+              ...household.applicants?.secondApplicant, // Preserve other fields in secondApplicant
+              referenceId: ranDomId // Update referenceId only
             }
           }
         }))
       }));
     }
   };
+
+  useEffect(() => {
+    if (formik.dirty) {
+      createRefrenceId();
+    }
+  }, [formik.dirty]);
 
   const submit = () => {
     formik.submitForm();
@@ -214,7 +223,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   name={`personData.person.firstName`}
                   value={formik.values.personData?.person?.firstName}
                   onChange={formik.handleChange}
-                  onBlur={createRefrenceId}
+                  // onBlur={createRefrenceId}
                   error={
                     formik.touched.personData?.person?.firstName &&
                     Boolean(formik.errors.personData?.person?.firstName)

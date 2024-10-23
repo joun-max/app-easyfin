@@ -50,7 +50,7 @@ function LandRegistration({ formik, switchValueAction }) {
 
   return (
     <>
-      {console.log('FORMIL>VALUES', formik.values)}
+    
       <Grid container spacing={2}>
         <Grid item xs={12} sm={4}>
           <FieldWithTooltip

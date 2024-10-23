@@ -394,7 +394,7 @@ function ExistingPropertyLoans({
                             sx={{ width: 300 }}
                             renderOption={(props, option) => {
                               const { key, ...optionProps } = props;
-                              console.log('option', option);
+                           
                               return (
                                 <Box key={key} component="li" {...optionProps}>
                                   {option.label}

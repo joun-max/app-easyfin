@@ -147,7 +147,7 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
             name="furnishing"
             label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.FURNISHING" />}
             serverData={formik.values.furnishing || ''}
-            thirdPartyData={formik.values.furnishing.thirdParty || ''}>
+            thirdPartyData={formik.values.furnishing?.thirdParty || ''}>
             <FormControl fullWidth>
               <CsSelectSM
                 className="w_100 border_0 c_input"
@@ -180,7 +180,7 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
             name="condition"
             label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.CONDITION" />}
             serverData={formik.values.condition || ''}
-            thirdPartyData={formik.values.condition.thirdParty || ''}>
+            thirdPartyData={formik.values.condition?.thirdParty || ''}>
             <FormControl fullWidth>
               <CsSelectSM
                 className="w_100 border_0 c_input"

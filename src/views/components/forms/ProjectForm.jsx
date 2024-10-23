@@ -116,7 +116,7 @@ import {
     };
   
     return (
-      <>{console.log('projects',formik)}
+      <>
         <form onSubmit={formik.handleSubmit}>
           <Grid container spacing={3}>
 

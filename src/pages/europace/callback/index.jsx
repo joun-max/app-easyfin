@@ -65,7 +65,7 @@ function Callback(props) {
         </Typography>
         <Box sx={{ border: '1px solid #f00',maxWidth:{sm:"100%",md:"500px"} }} p={3}>
           <Typography as="p" color="#f00" lineHeight={1.8}>
-            {console.log(errorMessage)}
+           
             {errorMessage}
           </Typography>
         </Box>
