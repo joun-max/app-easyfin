@@ -8,7 +8,7 @@ const navigation = () => {
     },
     {
       title: 'MENU.LOAN_APPLICATION',
-      path: '/dashboard/partner/applicants',
+      path: '/partner/applicants',
       icon: 'ep:list',
       view: 'ALL'
     },
@@ -17,25 +17,25 @@ const navigation = () => {
       path: '/partner',
       icon: 'fa6-solid:handshake',
       badgeColor: 'primary',
-      view: 'OWNER',
+      view: 'All',
       children: [
         {
           title: 'MENU.INVITES',
-          path: '/dashboard/partner/invites'
+          path: '/partner/invites'
         },
         {
           title: 'MENU.ACTIVE_LIST',
-          path: '/dashboard/partner/active'
+          path: '/partner/active'
         },
         {
           title: 'MENU.REQUEST_LIST',
-          path: '/dashboard/partner/request'
+          path: '/partner/request'
         }
       ]
     },
     {
       title: 'MENU.CUSTOMERS',
-      path: '/dashboard/customers',
+      path: '/customers',
       icon: 'fa6-solid:users',
       view: 'ALL'
     },

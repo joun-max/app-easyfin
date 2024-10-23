@@ -27,6 +27,7 @@ import configs from '@/configs/config';
 import {
   compareArrayOfObjects,
   compareArrays,
+  compareArraysOfObject2,
   compareObjects,
   formatDate,
   mergeAndShowDifferences
@@ -113,7 +114,7 @@ function FinancialGroups() {
       key: 'lifeInsurance',
       group: 'assets',
       isDiffrence: caseid
-        ? compareArrayOfObjects(
+        ? compareArraysOfObject2(
             applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
             importData?.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
           )
@@ -160,7 +161,7 @@ function FinancialGroups() {
       key: 'secondaryEmplyment',
       group: 'income',
       isDiffrence: caseid
-        ? compareArrayOfObjects(
+        ? compareArraysOfObject2(
             applicantData.households?.['0']?.financialSituation?.incomes
               ?.incomeFromSidelineActivities,
             importData?.households?.['0']?.financialSituation?.incomes?.incomeFromSidelineActivities
@@ -318,7 +319,7 @@ function FinancialGroups() {
       key: 'installmentLoad',
       group: 'liability',
       isDiffrence: caseid
-        ? compareArrayOfObjects(
+        ? compareArraysOfObject2(
             applicantData.households?.['0']?.financialSituation?.liabilities?.installmentLoans,
             importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans
           )
@@ -332,7 +333,7 @@ function FinancialGroups() {
       key: 'privateLoan',
       group: 'liability',
       isDiffrence: caseid
-        ? compareArrayOfObjects(
+        ? compareArraysOfObject2(
             applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan,
             importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
           )

@@ -1,4 +1,4 @@
-const Switch = theme => {
+const Switch = (theme) => {
   return {
     MuiSwitch: {
       styleOverrides: {
@@ -19,8 +19,9 @@ const Switch = theme => {
           top: 5,
           left: 6,
           padding: `${theme.spacing(2.5)} !important`,
-          color: `rgba(${theme.palette.customColors.main}, 0.6)`,
-          transition: 'left 0.15s ease-in-out, transform 0.15s ease-in-out, color 0.15s ease-in-out',
+          color: `rgba(34,34,34, 0.6)`,
+          transition:
+            'left 0.15s ease-in-out, transform 0.15s ease-in-out, color 0.15s ease-in-out',
           '&:hover': {
             backgroundColor: 'transparent !important'
           },
@@ -45,9 +46,7 @@ const Switch = theme => {
               opacity: 1,
               borderColor: theme.palette.primary.main,
               backgroundColor: theme.palette.primary.main,
-              boxShadow: `0 2px 3px 0 rgba(${
-                theme.palette.mode === 'light' ? theme.palette.customColors.main : '12, 16, 27'
-              }, 0.16)`
+              boxShadow: `0 2px 3px 0 rgba(34,34,34, 0.16)`
             },
             '&.MuiSwitch-colorSecondary + .MuiSwitch-track': {
               borderColor: theme.palette.secondary.main,
@@ -98,7 +97,7 @@ const Switch = theme => {
         }
       }
     }
-  }
-}
+  };
+};
 
-export default Switch
+export default Switch;

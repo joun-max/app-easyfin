@@ -446,22 +446,21 @@ function LoanApplication({ id }) {
                     <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
                       <Grid container columnSpacing={2} rowSpacing={2}>
                         <Grid item xs={12} sm={6}>
-                          <ErrorBoundary>
-                            <Applicant1
-                              submitForms={submitForms}
-                              setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                            />
-                          </ErrorBoundary>
+                          <Applicant1
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                          />
+                          {/* </ErrorBoundary> */}
                         </Grid>
                         <Grid item xs={12} sm={6}>
-                          <ErrorBoundary>
-                            <Applicant2
-                              submitForms={submitForms}
-                              setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                            />
-                          </ErrorBoundary>
+                          {/* <ErrorBoundary> */}
+                          <Applicant2
+                            submitForms={submitForms}
+                            setSubmitForms={setSubmitForms}
+                            collectData={collectData}
+                          />
+                          {/* </ErrorBoundary> */}
                         </Grid>
                         <Grid item xs={12}>
                           <ErrorBoundary>

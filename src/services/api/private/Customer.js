@@ -45,6 +45,20 @@ function redirectToLoginPage() {
   window.location.href = '/signin';
 }
 
+export const createCustomer = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/customers/create`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const CustomerOverview = (id) => {
   const options = {
     headers: {

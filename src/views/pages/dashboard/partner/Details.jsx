@@ -35,12 +35,15 @@ import CommentOnPartnerDetails from '@/views/components/CommentOnPartnerDetails'
 import VerifyContent from '@/views/components/VerifyContent';
 import CommentBox from '@/views/components/CommentBox';
 import DialogAlert from '@/views/components/DialogAlert';
+import { useAuth } from '@/hooks/useAuth';
 // keys = DECLINE,APPROVE,REVISION
 function Details({ id }) {
+  const { getRole, user } = useAuth();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [data, setData] = useState({});
+  const [userRoledata, setUserRoleData] = useState({});
   const [activeSection, setActiveSection] = useState('');
   const [activeKey, setActiveKey] = useState(null);
   const [comment, setComment] = useState('');
@@ -181,6 +184,7 @@ function Details({ id }) {
         setLoading(false);
         if (res && res.success) {
           setData({ ...res.data.partner });
+          setUserRoleData({ ...res.data.userRole });
           setStatusState({ ...res.data.partner.review });
         } else {
           toast.error('Data fetch failed', {
@@ -205,7 +209,7 @@ function Details({ id }) {
         PartnerStatusApi(id, { status: 'DECLINE' }).then((res) => {
           if (res && res.success) {
             toast.success('You have successfully declined the partner request');
-            router.push('/dashboard/partner/list');
+            router.push('/partner/list');
           } else {
             setLoading(false);
             toast.error('Failed to declined the partner request');
@@ -222,7 +226,7 @@ function Details({ id }) {
         PartnerStatusApi(id, { status: 'APPROVE' }).then((res) => {
           if (res && res.success) {
             toast.success('Applicantion successfully approved');
-            router.push('/dashboard/partner/active');
+            router.push('/partner/active');
           } else {
             setLoading(false);
             toast.error('Applicantion failed to approved');
@@ -239,7 +243,7 @@ function Details({ id }) {
         PartnerStatusApi(id, { status: 'REVISION', review: statusState }).then((res) => {
           if (res && res.success) {
             toast.success('Applicantion sent for revision');
-            router.push('/dashboard/partner/request');
+            router.push('/partner/request');
           } else {
             setLoading(false);
             toast.error('Revision operation failed');
@@ -2247,13 +2251,43 @@ function Details({ id }) {
         open={deleteAlert}
         action={() => PartnerStatusChange('DECLINE')}
       />
-      <DialogAlert
-        title="Are you sure, you want this to approve?"
-        subtitle="This action will create the partner to this system."
-        close={() => handleAlertClose('APPROVE')}
-        open={approvAlert}
-        action={() => PartnerStatusChange('APPROVE')}
-      />
+      {/* APPROVE alert */}
+      {console.log(user?.roleId, userRoledata?.parentId, user?.roleId === userRoledata?.parentId)}
+      {user?.roleId === userRoledata?.parentId ? (
+        <DialogAlert
+          title="Are you sure, you want this to approve?"
+          subtitle={
+            getRole() === 'OWNER'
+              ? 'This action will create the partner to this system.'
+              : 'Company will be notified to further approve the partner, after onwards partner will be active.'
+          }
+          close={() => handleAlertClose('APPROVE')}
+          open={approvAlert}
+          action={() => PartnerStatusChange('APPROVE')}
+        />
+      ) : userRoledata?.approvedByPartner === false ? (
+        <DialogAlert
+          title="Partner have not approved it."
+          subtitle="This is sub-partner. Need approval from partner first to approve it"
+          close={() => handleAlertClose('APPROVE')}
+          open={approvAlert}
+          // action={() => {}}
+        />
+      ) : (
+        <DialogAlert
+          title="Are you sure, you want this to approve?"
+          subtitle={
+            getRole() === 'OWNER'
+              ? 'This action will create the partner to this system.'
+              : 'Company will be notified to further approve the partner, after onwards partner will be active.'
+          }
+          close={() => handleAlertClose('APPROVE')}
+          open={approvAlert}
+          action={() => PartnerStatusChange('APPROVE')}
+        />
+      )}
+
+      {/* REVISION alert */}
       <DialogAlert
         title="Are you sure, you want to continoue?"
         subtitle="This action will resend the application for revision"

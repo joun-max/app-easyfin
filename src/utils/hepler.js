@@ -452,7 +452,7 @@ export const compareObjects = (obj1 = {}, obj2 = {}) => {
 export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
   console.log('aaaaaaaaaa', arr1, arr2);
   // Return false if either array is null or undefined
-  if (!arr1) {
+  if (!arr1 || arr1.length <= 0) {
     return true; // diffrence if arr1 empty
   }
   if (!arr2) {
@@ -466,7 +466,7 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
       (typeof value === 'object' && value !== null && Object.keys(value).length === 0)
     );
   };
-
+  console.log('#########', arr1);
   // Step 1: Create a map for arr1 based on '_id'
   const arr1Map = new Map(arr1.map((item) => [item._id, item]));
 
@@ -495,6 +495,30 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
   }
 
   return false; // No differences found
+};
+
+export const compareArraysOfObject2 = (arr1 = [], arr2 = []) => {
+  if (!arr1 || !Array.isArray(arr1)) return true;
+  if (!arr2 || !Array.isArray(arr2)) return true;
+  if (arr1.length !== arr2.length) return true; // If lengths are different, there's a difference
+
+  for (let i = 0; i < arr1.length; i++) {
+    const obj1 = arr1[i];
+    const obj2 = arr2.find((item) => item._id === obj1._id);
+
+    if (!obj2) return true; // If matching _id is not found, there's a difference
+
+    // Compare all properties except _id
+    for (const key in obj1) {
+      if (obj1.hasOwnProperty(key) && obj2.hasOwnProperty(key)) {
+        if (key !== '_id' && obj1[key] !== obj2[key]) {
+          return true; // Difference found
+        }
+      }
+    }
+  }
+
+  return false; // No difference found
 };
 
 export const compareArrays = (arr1 = [], arr2 = []) => {

@@ -141,7 +141,7 @@ function CustomerOnboardingDetails({ slug }) {
                     </Typography>
                 </Grid>
                 <Grid item xs={12} sm={8} textAlign='right'>
-                    <Link href='/dashboard/customer'>Back to dashboard</Link>
+                    <Link href='/customer'>Back to dashboard</Link>
                 </Grid>
             </Grid>
             <Grid container>

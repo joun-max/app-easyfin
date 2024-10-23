@@ -71,6 +71,11 @@ const Login = () => {
         if (res && res.success) {
           setLoging(false);
           if (res.data.user.accountType === 'PARTNER') {
+            console.log('userID', !res.data.user.roleId);
+            if (!res.data.user.roleId) {
+              router.push(`/companies`);
+              return false;
+            }
             localStorage.setItem('userData', JSON.stringify(res.data.user));
             localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
 

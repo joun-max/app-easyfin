@@ -1,41 +1,41 @@
-@import "/node_modules/bootstrap/scss/functions";
+@import '/node_modules/bootstrap/scss/functions';
 // Custom  overrides
-@import "./scss/variables";
-@import "/node_modules/bootstrap/scss/variables";
-@import "/node_modules/bootstrap/scss/variables-dark";
-@import "/node_modules/bootstrap/scss/maps";
-@import "/node_modules/bootstrap/scss/mixins";
-@import "/node_modules/bootstrap/scss/utilities";
+@import './scss/variables';
+@import '/node_modules/bootstrap/scss/variables';
+@import '/node_modules/bootstrap/scss/variables-dark';
+@import '/node_modules/bootstrap/scss/maps';
+@import '/node_modules/bootstrap/scss/mixins';
+@import '/node_modules/bootstrap/scss/utilities';
 $utilities: map-merge(
   $utilities,
   (
-    "cursor": (
+    'cursor': (
       property: cursor,
       class: cursor,
       responsive: true,
-      values: auto pointer grab,
-    ),
+      values: auto pointer grab
+    )
   )
 );
-@import "/node_modules/bootstrap/scss/bootstrap";
-@import "bootstrap-icons/font/bootstrap-icons.css";
+@import '/node_modules/bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
 
 // @import "/node_modules/bootstrap/scss/offcanvas";
 
-@import "./scss/component";
+@import './scss/component';
 
 /*
 Remove junk from below
 */
-@import "./scss/navbar";
-@import "./scss/main";
-@import "./scss/framework";
-@import "./scss/responsive";
-@import "./scss/nice-select";
+@import './scss/navbar';
+@import './scss/main';
+@import './scss/framework';
+@import './scss/responsive';
+@import './scss/nice-select';
 //
-@import "./scss/page";
+@import './scss/page';
 
-p{
+p {
   hyphens: auto;
   margin-bottom: 0;
 }
@@ -50,7 +50,7 @@ p{
   box-shadow: 0 13px 35px -12px rgba(35, 35, 35, 0.1);
 }
 
-.header_logo{
+.header_logo {
   width: 100%;
   height: 70px;
 }
@@ -186,7 +186,7 @@ label.form-label {
 .btn_scroll_top:after {
   position: absolute;
   z-index: -1;
-  content: "";
+  content: '';
   top: 100%;
   left: 5%;
   height: 10px;

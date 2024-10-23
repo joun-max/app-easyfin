@@ -257,6 +257,7 @@ function ExistingPropertyLoans({
         {formik.values.loanList.map((item, index) => {
           return (
             <Accordion
+              key={`immobilen-loan${index}`}
               expanded={expanded === `immobilen-loan${index}`}
               onChange={handleChange(`immobilen-loan${index}`)}>
               <AccordionSummary

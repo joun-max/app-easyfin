@@ -39,6 +39,7 @@ import LocalServices from '@/services/LocalServices';
 import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import SideBarHeader from '@/views/components/SideBarHeader';
 import DialogAlert from '@/views/components/DialogAlert';
+import { createCustomer } from '@/services/api/private/Customer';
 
 const LoanApplications = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
@@ -187,6 +188,38 @@ const LoanApplications = ({ customers, partners }) => {
     }
   };
 
+  const createNewCustomer = async () => {
+    let customer = {
+      firstName: activeRow?.firstName,
+      lastName: activerRow?.lastName,
+      addresses: [
+        {
+          type: 'FERIENHAUS',
+          address1: activeRow?.houseNo,
+          street: activeRow?.street,
+          city: activeRow?.ort,
+          zipCode: activeRow?.plz,
+          country: activeRow?.country,
+          isMain: true
+        }
+      ]
+    };
+    setLoading(true);
+    try {
+      let res = await createCustomer(customer);
+
+      if (res && res.success) {
+        route.push(`/customers/${res?.customer?.profileId}/overview`);
+        setLoading(false);
+      } else {
+        toast.error('Failed to create customer');
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error('Somthing went wrong');
+    }
+  };
+
   const columns = [
     {
       field: 'id',
@@ -329,7 +362,7 @@ const LoanApplications = ({ customers, partners }) => {
         return (
           <>
             <Stack direction="row" alignItems="center">
-              <Link href={`/dashboard/partner/loan-application/${row.id}`}>
+              <Link href={`/partner/loan-application/${row.id}`}>
                 <IconButton>
                   <Icon icon="tabler:edit" />
                 </IconButton>
@@ -337,7 +370,7 @@ const LoanApplications = ({ customers, partners }) => {
               <Box>
                 <IconButton id="basic-button" onClick={(e) => handleActionClick(row.id, e)}>
                   <Icon icon="bi:three-dots-vertical" />
-                </IconButton>{' '}
+                </IconButton>
                 <Menu
                   id={`b-${row.id}`}
                   anchorEl={anchorEl[row.id]}
@@ -346,18 +379,30 @@ const LoanApplications = ({ customers, partners }) => {
                   MenuListProps={{
                     'aria-labelledby': 'basic-button'
                   }}>
-                  <Link
-                    href={`/dashboard/partner/loan-application/${row.id}`}
-                    style={{ display: 'block' }}>
+                  {row?.role === 'CUSTOMER' && row?.profileId ? (
+                    <Link
+                      href={`/customers/${row?.profileId}/overview`}
+                      style={{ display: 'block' }}>
+                      <MenuItem
+                        onClick={(e) => {
+                          setActiveRow(row);
+                          // setExportSideBar(true);
+                          handleActionClose(row.id, e);
+                        }}>
+                        <Icon icon="carbon:view" style={{ marginRight: '8px' }} /> Ansehen
+                      </MenuItem>
+                    </Link>
+                  ) : (
                     <MenuItem
                       onClick={(e) => {
                         setActiveRow(row);
-                        setExportSideBar(true);
+                        createNewCustomer(row);
                         handleActionClose(row.id, e);
                       }}>
                       <Icon icon="carbon:view" style={{ marginRight: '8px' }} /> Ansehen
                     </MenuItem>
-                  </Link>
+                  )}
+
                   <MenuItem
                     onClick={(e) => {
                       setActiveRow(row);

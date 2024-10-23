@@ -29,9 +29,11 @@ const DialogAlert = ({ title, subtitle, open, close, primaryBtnText = undefined,
         <Button onClick={close} variant="outlined" size="small">
           <Translations text="COMMON.CANCEL" />
         </Button>
-        <Button onClick={action} autoFocus variant="contained" size="small">
-          {primaryBtnText ?? 'Continue'}
-        </Button>
+        {action && (
+          <Button onClick={action} autoFocus variant="contained" size="small">
+            {primaryBtnText ?? 'Continue'}
+          </Button>
+        )}
       </DialogActions>
     </Dialog>
   );

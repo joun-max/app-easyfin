@@ -1,4 +1,4 @@
-import { switchAccount } from '@/services/api/private';
+import { switchDashboard } from '@/services/api/private';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
@@ -15,7 +15,7 @@ function verify({ id }) {
 
   const accountSwitch = () => {
     setLoading(true);
-    switchAccount(id)
+    switchDashboard(id)
       .then((res) => {
         if (res && res.success) {
           setLoading(false);

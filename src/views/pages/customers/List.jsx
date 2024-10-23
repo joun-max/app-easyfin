@@ -13,7 +13,7 @@ import {
 
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
-import { toast } from 'react-hot-toast';
+// import { toast } from 'react-hot-toast';
 
 import LeadForm from '@/views/components/forms/LeadForm';
 import { customersListApi } from '@/services/api/private';
@@ -131,7 +131,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/dashboard/customers/${row._id}/overview`}>
+            <Link href={`/customers/${row._id}/overview`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>

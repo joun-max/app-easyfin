@@ -20,7 +20,7 @@ import { useDropzone } from 'react-dropzone';
 import { DropBox } from '@/@core/components/styledComponents';
 
 import moment from 'moment';
-import toast from 'react-hot-toast';
+//import toast from 'react-hot-toast';
 import BasicForm from '@/views/components/forms/profile/BasicForm';
 import LicanceForm from '@/views/components/forms/profile/LicanceForm';
 import TaxInfoForm from '@/views/components/forms/profile/TaxInfoForm';

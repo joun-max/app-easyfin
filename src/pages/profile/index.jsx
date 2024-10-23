@@ -20,7 +20,7 @@ import {
 import { Icon } from '@iconify/react';
 
 import moment from 'moment';
-import toast from 'react-hot-toast';
+//import toast from 'react-hot-toast';
 import BasicForm from '@/views/components/forms/profile/BasicForm';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
