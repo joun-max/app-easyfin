@@ -1,9 +1,7 @@
-import Edit from "../../../views/pages/partnerDashboard/profile/edit"
+import Edit from '@/views/pages/partnerDashboard/profile/edit';
 
 const EditProfile = () => {
-    return(
-        <Edit />
-    )
-}
+  return <Edit />;
+};
 
-export default EditProfile
+export default EditProfile;

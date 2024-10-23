@@ -517,7 +517,7 @@ const Organization = ({ profileData, user, profileId }) => {
                         maxWidth: '300px',
                         height: 'auto',
                         maxHeight: '150px',
-
+                        objectFit: 'contain',
                         padding: '6px'
                       }}
                     />
@@ -673,7 +673,7 @@ const Organization = ({ profileData, user, profileId }) => {
                         maxWidth: '300px',
                         height: 'auto',
                         maxHeight: '150px',
-
+                        objectFit: 'contain',
                         padding: '6px'
                       }}
                     />

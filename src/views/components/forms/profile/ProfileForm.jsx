@@ -305,7 +305,7 @@ function ProfileForm({ profileData, user, profileId }) {
                         fill={1}
                         size={150}
                         alt={'Profile picture'}
-                        style={{ padding: '6px' }}
+                        style={{ padding: '6px', objectFit: 'contain' }}
                       />
                       <Box
                         sx={{
@@ -346,7 +346,7 @@ function ProfileForm({ profileData, user, profileId }) {
                           fill={1}
                           size={150}
                           alt={'default'}
-                          style={{ padding: '6px' }}
+                          style={{ padding: '6px', objectFit: 'contain' }}
                         />
                       )}
                     </>

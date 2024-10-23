@@ -664,7 +664,7 @@ function ExportToEuropace({ application, close }) {
                       </Button>
 
                       <Link
-                        href={`/dashboard/partner/loan-application/${application?.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}
+                        href={`/partner/loan-application/${application?.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}
                         target="_blank">
                         <Button
                           variant="contained"

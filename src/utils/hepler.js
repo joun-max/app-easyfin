@@ -1,7 +1,7 @@
 import moment from 'moment';
 import _ from 'lodash';
 
-// export const isDate = (d) => d instanceof Date;
+export const isDate = (d) => d instanceof Date;
 export const isEmpty = (o) => Object.keys(o).length === 0;
 export const isObject = (o) => o != null && typeof o === 'object';
 export const hasOwnProperty = (o, ...args) => Object.prototype.hasOwnProperty.call(o, ...args);

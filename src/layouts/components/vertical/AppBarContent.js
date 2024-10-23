@@ -74,7 +74,7 @@ const AppBarContent = (props) => {
           </FormControl>
         </Box>
         <Box marginLeft={'1.5rem'}>
-          <Link href="/dashboard/customers/new">
+          <Link href="/customers/new">
             <Button
               variant="contained"
               size="small"

@@ -723,7 +723,7 @@ const AuthProvider = ({ children }) => {
         localStorage.setItem('userData', JSON.stringify({ ...response.data.data, role: 'admin' }));
         localStorage.setItem('accessToken', response.data.accessToken);
 
-        router.push('/dashboard/partner');
+        router.push('/partner');
       })
       .catch((err) => {
         if (errorCallback) errorCallback(err);

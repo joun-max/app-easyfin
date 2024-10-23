@@ -327,7 +327,7 @@ function LoanApplication({ id }) {
               replaceExportToEuropaceApi(id, sentData)
                 .then((res) => {
                   if (res && res.success) {
-                    route.push('/dashboard/partner/applicants');
+                    route.push('/partner/applicants');
                   } else {
                     toast.error('Failed to export');
                   }
