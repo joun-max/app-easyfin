@@ -14,7 +14,7 @@ const configs = {
     currency: '€'
   },
   production: {
-    api: 'https://api.app.easyfin/io/v1',
+    api: 'https://api.app.easyfin.io/v1',
     appURL: 'https://app.easyfin.io',
     publicURL: 'https://www.easyfin.io',
     currency: '€'
