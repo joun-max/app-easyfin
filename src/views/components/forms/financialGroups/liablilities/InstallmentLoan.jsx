@@ -57,10 +57,10 @@ function InstallmentLoan({ closeSideBar }) {
               installmentLoans: values.installmentLoans.map((installment, index) => ({
                 ...installment,
                 _id: installment?._id
-                  ? installment?._id === importDataLiability[index]?._id
+                  ? installment?._id === importDataLiability?.[index]?._id
                     ? installment?._id
-                    : importDataLiability[index]?._id
-                  : importDataLiability[index]?._id
+                    : importDataLiability?.[index]?._id
+                  : importDataLiability?.[index]?._id
               }))
             }
           }
@@ -94,7 +94,7 @@ function InstallmentLoan({ closeSideBar }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log('#####', importDataLiability)}
+    
       <Grid container spacing={4}>
         {mergeAndShowDifferences(
           formik.values.installmentLoans,

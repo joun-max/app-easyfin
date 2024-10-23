@@ -13,7 +13,7 @@ const CardStatsHorizontal = props => {
   const {icon, stats, title } = props.data
 
   return (
-    <Card >{console.log(icon,stats)}
+    <Card >
       <CardContent sx={{ gap: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
           <Typography as="h6" variant='h4' mb={3}>{stats}</Typography>

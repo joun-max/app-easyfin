@@ -168,7 +168,7 @@ const Banks = ({ editBank, editIndex, update, saveNew, data, profileId }) => {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(formik.errors)}
+      
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" mb={1}>

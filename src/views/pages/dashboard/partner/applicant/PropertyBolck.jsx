@@ -98,7 +98,7 @@ function PropertyBlock({ submitForms, collectData }) {
   }, []);
 
   const collectAdditionalData = (type, data) => {
-    console.log('EXISTING LOANSA', data);
+ 
     if (type === 'building') {
       let existeingProperty =
         applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
@@ -210,7 +210,7 @@ function PropertyBlock({ submitForms, collectData }) {
 
   return (
     <>
-      {console.log('EXISTING LOANSA', loanCapture)}
+      
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>

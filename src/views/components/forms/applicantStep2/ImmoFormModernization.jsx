@@ -85,7 +85,7 @@ function ImmoFormModernization() {
 
   return (
     <Stack direction="row" alignItems="start" gap={4}>
-      {console.log('applicantData', applicantData)}
+  
       <Box>
         <Typography as="label" variant="label4" mb={1}>
           Wurde das Objekt in der <br />

@@ -361,9 +361,13 @@ export const removeUndefinedValues = (obj) => {
 };
 
 export const mergeAndShowDifferences = (arr1 = [], arr2 = [], a) => {
+
   if (a) console.log('server', arr1, arr2);
   const merged = [];
 
+  if (arr2 && arr2.length === 0) return arr1;
+  if (arr1 && arr1.length === 0 && arr2) return arr2;
+  if (!arr1 && !arr2) return [];
   // Step 1: Create a Map for fast lookup by 'id' from arr1
   const arr1Map = new Map(arr1.map((item) => [item._id, { ...item, source: 'server' }]));
 

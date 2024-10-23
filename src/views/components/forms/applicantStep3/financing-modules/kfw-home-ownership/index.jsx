@@ -151,7 +151,7 @@ const switchValueAction = (key, value) => {
                   sx={{ marginTop: '-5px' }}>
                   <Box textAlign="right" alignSelf="flex-end" flex={1}>
                     <Typography as="p" textAlign="right">
-                      {console.log('FORMIK>VALUES', formik.values)}
+                     
                       {formik.values?.program?.termInyears
                         ? formik.values?.program?.termInyears + 'LZ /'
                         : ''}

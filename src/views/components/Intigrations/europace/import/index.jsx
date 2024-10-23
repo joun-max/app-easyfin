@@ -272,7 +272,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             </Box>
             <Box mt={4}>
               <Stack direction="row" justifyContent="flex-end" gap={3}>
-                <Button variant="outlined" size="small" color="error">
+                <Button variant="outlined" size="small" onClick={close}>
                   <Translations text="COMMON.CANCEL" />
                 </Button>
                 <Button

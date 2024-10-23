@@ -74,7 +74,7 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                 leaseholdCapture: values
               }
             };
-            console.log('property', property);
+           
 
             setApplicantData((prevState) => ({
               ...prevState,

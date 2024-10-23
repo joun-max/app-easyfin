@@ -154,7 +154,7 @@ function Workflow() {
                   </Box>
                   <Box flexBasis="43%">
                     <FormGroup>
-                      {console.log(item.status)}
+                    
                       <FormControlLabel
                         sx={{ fontSize: '14px' }}
                         control={

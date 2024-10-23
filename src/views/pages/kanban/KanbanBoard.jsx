@@ -189,7 +189,7 @@ function KanbanBoard() {
                 tasks={tasks.filter((task) => task.columnId === activeColumn.id)}
               />
             )}
-            {console.log('activeTask', activeTask)}
+            
             {activeTask && (
               <StatusCard
                 task={activeTask}

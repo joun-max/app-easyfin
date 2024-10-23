@@ -105,7 +105,7 @@ function AddNewAddress({ id, close, editAddress }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log('editADDRESS', editAddress)}
+      
       <Typography as="label">Art</Typography>
       <FormControl
         fullWidth
