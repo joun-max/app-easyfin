@@ -30,7 +30,7 @@ function index(props) {
 
   const nextStep = (loanId) => {
     if (step == 1) {
-      router.push(`/dashboard/partner/loan-application/${loanId}`);
+      router.push(`/partner/loan-application/${loanId}`);
     } else {
       setStep((prev) => ++prev);
     }

@@ -68,7 +68,7 @@ function StatusCard({ task, deleteTask, updateTask }) {
                 setMouseIsOver(false);
             }}
         >
-            <Link href="/dashboard/partner/loan-application">
+            <Link href="/partner/loan-application">
             <Box padding={"12px 0 0 12px"}>
 
             {task.tag==='new' && <Chip color="primary"  label={task.tag} size='small'/>}
