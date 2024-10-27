@@ -22,8 +22,8 @@ function CostsModernization({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />: €
-            {FormatNumber(calculationResults.cTotal)}
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />:
+            {FormatNumber(calculationResults.cTotal)} €
           </Typography>
         </Box>
       </Stack>
@@ -172,7 +172,7 @@ function CostsModernization({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-              € {FormatNumber(calculationResults.financialNeeds)}
+              {FormatNumber(calculationResults.financialNeeds)} €
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>

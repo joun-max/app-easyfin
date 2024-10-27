@@ -338,10 +338,14 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             </Box>
 
             <Box my={4}>
-              <ImmobileBlocks ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
+              <ErrorBoundary>
+                <ImmobileBlocks ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
+              </ErrorBoundary>
             </Box>
             <Box my={5}>
-              <LiabilitiesBlock ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
+              <ErrorBoundary>
+                <LiabilitiesBlock ubmitForms={submitForms} setSubmitForms={setSubmitForms} />
+              </ErrorBoundary>
             </Box>
 
             {loanType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
@@ -410,7 +414,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             FinancePurposeEnum.KAUF
           ].includes(formik.values.finPurpose?.['@type']) && (
             <Box mt={4}>
-              <PersonContribution submitForms={submitForms} setSubmitForms={setSubmitForms} />
+              <ErrorBoundary>
+                <PersonContribution submitForms={submitForms} setSubmitForms={setSubmitForms} />
+              </ErrorBoundary>
             </Box>
           )}
 
@@ -420,7 +426,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             </ErrorBoundary>
           </Box>
           <Box mt={4}>
-            <PropertyUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} />
+            <ErrorBoundary>
+              <PropertyUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} />
+            </ErrorBoundary>
           </Box>
           <Box mt={4}>
             <ErrorBoundary>

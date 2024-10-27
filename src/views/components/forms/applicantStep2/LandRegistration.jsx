@@ -50,7 +50,6 @@ function LandRegistration({ formik, switchValueAction }) {
 
   return (
     <>
-    
       <Grid container spacing={2}>
         <Grid item xs={12} sm={4}>
           <FieldWithTooltip
@@ -337,7 +336,7 @@ function LandRegistration({ formik, switchValueAction }) {
                         type="text"
                         className="w_100 c_input border_0"
                         name={`hallways[${i}].share.portion`}
-                        value={hall?.share.portion}
+                        value={hall?.share?.portion}
                         onChange={formik.handleChange}
                       />
                     </FieldWithTooltip>
@@ -364,7 +363,7 @@ function LandRegistration({ formik, switchValueAction }) {
                         className="w_100 c_input border_0"
                         name={`hallways[${i}].share.total`}
                         onChange={formik.handleChange}
-                        value={hall?.share.total}
+                        value={hall?.share?.total}
                       />
                     </FieldWithTooltip>
                   </Box>
@@ -466,7 +465,7 @@ function LandRegistration({ formik, switchValueAction }) {
                 name={`rightsInDivision2Capture.sum`}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
                 serverData={formik.values?.rightsInDivision2Capture?.sum}
-                thirdPartyData={formik.values?.rightsInDivision2Capture?.sum.thirdPartyData || ''}>
+                thirdPartyData={formik.values?.rightsInDivision2Capture?.sum?.thirdPartyData || ''}>
                 <Box position="relative">
                   <CsTextFieldSM
                     fullWidth
@@ -479,7 +478,7 @@ function LandRegistration({ formik, switchValueAction }) {
                         ? ''
                         : formik.values?.rightsInDivision2Capture.sum?.isDifferent
                           ? formik.values?.rightsInDivision2Capture.sum?.value
-                          : formik.values?.rightsInDivision2Capture.sum
+                          : formik.values?.rightsInDivision2Capture?.sum
                     }
                     InputProps={{
                       endAdornment: <InputAdornment position="end">€</InputAdornment>

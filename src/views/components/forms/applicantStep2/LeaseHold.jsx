@@ -74,7 +74,6 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                 leaseholdCapture: values
               }
             };
-           
 
             setApplicantData((prevState) => ({
               ...prevState,
@@ -132,6 +131,8 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
 
   return (
     <form>
+      
+
       <Grid
         container
         spacing={2}
@@ -146,14 +147,22 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
             action={switchValueAction}
             name={'@type'}
             label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.LEASEHOLD" />}
-            serverData={formik.values?.['@type']}
-            thirdPartyData={formik.values?.['@type'].thirdParty || ''}>
+            serverData={
+              formik.values?.['@type']?.value
+                ? formik.values?.['@type']?.value
+                : formik.values?.['@type']
+            }
+            thirdPartyData={formik.values?.['@type']?.thirdParty || ''}>
             <FormControl fullWidth>
               <RadioGroup
                 row
                 onChange={formik.handleChange}
                 name={'@type'}
-                value={formik.values?.['@type']}
+                value={
+                  formik.values?.['@type']?.value
+                    ? formik.values?.['@type']?.value
+                    : formik.values?.['@type']
+                }
                 aria-labelledby="demo-row-radio-buttons-group-label">
                 <FormControlLabel
                   sx={{ fontSize: '14px' }}
@@ -171,7 +180,8 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
             </FormControl>
           </FieldWithTooltip>
         </Grid>
-        {formik.values?.['@type'] === 'VORHANDENES_ERBBAURECHT' && (
+        {(formik.values?.['@type'] === 'VORHANDENES_ERBBAURECHT' ||
+          formik.values?.['@type']?.value === 'VORHANDENES_ERBBAURECHT') && (
           <Grid item xs={12} sm={4}>
             <Stack direction="column" gap={3}>
               <Box>
@@ -186,15 +196,23 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                   label={
                     <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.GROUND_RENT_ANNULY" />
                   }
-                  serverData={formik.values?.groundRentAnnual}
-                  thirdPartyData={formik.values.groundRentAnnual.thirdParty || ''}>
+                  serverData={
+                    formik.values?.groundRentAnnual?.value
+                      ? formik.values?.groundRentAnnual?.value
+                      : formik.values.groundRentAnnual || ''
+                  }
+                  thirdPartyData={formik.values.groundRentAnnual?.thirdParty || ''}>
                   <Box position="relative">
                     <CsTextFieldSM
                       fullWidth
                       type="number"
                       className="w_100 c_input border_0"
                       name="groundRentAnnual"
-                      value={formik.values?.groundRentAnnual}
+                      value={
+                        formik.values?.groundRentAnnual?.value
+                          ? formik.values?.groundRentAnnual?.value
+                          : formik.values.groundRentAnnual || ''
+                      }
                       onChange={formik.handleChange}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -213,14 +231,22 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                   action={switchValueAction}
                   name="propertyOwner"
                   label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.PROPERTY_OWNER" />}
-                  serverData={formik.values?.propertyOwner}
-                  thirdPartyData={formik.values.propertyOwner.thirdParty || ''}>
+                  serverData={
+                    formik.values?.propertyOwner?.value
+                      ? formik.values?.propertyOwner?.value
+                      : formik.values.propertyOwner || ''
+                  }
+                  thirdPartyData={formik.values.propertyOwner?.thirdParty || ''}>
                   <FormControl>
                     <RadioGroup
                       aria-labelledby="demo-radio-buttons-group-label"
                       defaultValue="female"
                       name="propertyOwner"
-                      value={formik.values.propertyOwner}
+                      value={
+                        formik.values?.propertyOwner?.value
+                          ? formik.values?.propertyOwner?.value
+                          : formik.values.propertyOwner || ''
+                      }
                       onChange={formik.handleChange}>
                       <FormControlLabel
                         sx={{ fontSize: '14px' }}
@@ -249,7 +275,11 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                   action={switchValueAction}
                   name="termUntil"
                   label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.DURATION_UNTILL" />}
-                  serverData={formik.values?.termUntil}
+                  serverData={
+                    formik.values?.termUntil?.value
+                      ? formik.values?.termUntil?.value
+                      : formik.values.termUntil || ''
+                  }
                   thirdPartyData={formik.values?.termUntil?.thirdParty || ''}>
                   <Box position="relative">
                     <CsTextFieldSM
@@ -257,7 +287,11 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
                       type="number"
                       className="w_100 c_input border_0"
                       name="termUntil"
-                      value={formik.values?.termUntil || ''}
+                      value={
+                        formik.values?.termUntil?.value
+                          ? formik.values?.termUntil?.value
+                          : formik.values.termUntil || ''
+                      }
                       onChange={formik.handleChange}
                     />
                   </Box>

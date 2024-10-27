@@ -14,6 +14,7 @@ import Translations from '@/layouts/components/Translations';
 import { FinancePurposeEnum, parsedLenders } from '@/utils/LoanAppEnums ';
 import ImmoFormModernization from '@/views/components/forms/applicantStep2/ImmoFormModernization';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 function Immobile({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, importData } = useAuth();
@@ -113,13 +114,15 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               sx={{ background: '#fff' }}
               className="bg_main applicant_form">
               <Grid item xs={12}>
-                <Nutzung
-                  formik={formik}
-                  destroy={destroyUse}
-                  collectData={collectData}
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                />
+                <ErrorBoundary>
+                  <Nutzung
+                    formik={formik}
+                    destroy={destroyUse}
+                    collectData={collectData}
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                  />
+                </ErrorBoundary>
               </Grid>
             </Grid>
 
@@ -134,24 +137,28 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               sx={{ background: '#fff' }}
               className="bg_main applicant_form">
               <Grid item xs={12}>
-                <Additional
-                  destroy={destroyUse}
-                  collectData={collectData}
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                />
+                <ErrorBoundary>
+                  <Additional
+                    destroy={destroyUse}
+                    collectData={collectData}
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                  />
+                </ErrorBoundary>
               </Grid>
 
               <Grid item xs={12}>
                 <Divider sx={{ borderColor: '#000', borderWidth: '1px' }} />
               </Grid>
               <Grid item xs={12}>
-                <LeaseHold
-                  destroy={destroyUse}
-                  collectData={collectData}
-                  submitForms={submitForms}
-                  setSubmitForms={setSubmitForms}
-                />
+                <ErrorBoundary>
+                  <LeaseHold
+                    destroy={destroyUse}
+                    collectData={collectData}
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                  />
+                </ErrorBoundary>
               </Grid>
 
               {(applicantData?.financeRequirement?.finPurpose?.['@type'] ===
@@ -167,12 +174,14 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
                     <Divider sx={{ borderColor: '#000', borderWidth: '1px' }} />
                   </Grid>
                   <Grid item xs={12}>
-                    <ImmoFormModernization
-                      destroy={destroyUse}
-                      collectData={collectData}
-                      submitForms={submitForms}
-                      setSubmitForms={setSubmitForms}
-                    />
+                    <ErrorBoundary>
+                      <ImmoFormModernization
+                        destroy={destroyUse}
+                        collectData={collectData}
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                      />
+                    </ErrorBoundary>
                   </Grid>
                 </>
               )}
@@ -207,11 +216,13 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             </Typography>
           </Box> */}
           <Box className="bg_main" mt={2} p={3} sx={{ background: '#fff' }}>
-            <ParkingSpaces
-              collectData={collectData}
-              submitForms={submitForms}
-              setSubmitForms={setSubmitForms}
-            />
+            <ErrorBoundary>
+              <ParkingSpaces
+                collectData={collectData}
+                submitForms={submitForms}
+                setSubmitForms={setSubmitForms}
+              />
+            </ErrorBoundary>
           </Box>
         </Grid>
         <Grid item xs={12}>
@@ -221,11 +232,13 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             </Typography>
           </Box> */}
           <Box className="bg_main applicant_form" mt={2} mb={3} p={3} sx={{ background: '#fff' }}>
-            <LandRegister
-              collectData={collectData}
-              submitForms={submitForms}
-              setSubmitForms={setSubmitForms}
-            />
+            <ErrorBoundary>
+              <LandRegister
+                collectData={collectData}
+                submitForms={submitForms}
+                setSubmitForms={setSubmitForms}
+              />
+            </ErrorBoundary>
           </Box>
         </Grid>
         <Grid item xs={12}>
@@ -249,17 +262,19 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               </Button>
             </Stack>
           )}
-          {haveLoans && (
-            <Loans
-              formik={formik}
-              haveLoans={haveLoans}
-              handleNoLoans={handleNoLoans}
-              collectData={collectData}
-              submitForms={submitForms}
-              setSubmitForms={setSubmitForms}
-              lendersOptions={lendersOptions}
-            />
-          )}
+          
+            <ErrorBoundary>
+              <Loans
+                formik={formik}
+                haveLoans={haveLoans}
+                handleNoLoans={handleNoLoans}
+                collectData={collectData}
+                submitForms={submitForms}
+                setSubmitForms={setSubmitForms}
+                lendersOptions={lendersOptions}
+              />
+            </ErrorBoundary>
+        
         </Grid>
       </Grid>
     </>

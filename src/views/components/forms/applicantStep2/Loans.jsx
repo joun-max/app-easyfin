@@ -104,8 +104,6 @@ function Loans({
               }
           : initialState,
     onSubmit: (values) => {
-   
-
       if (Object.keys(loanCapture).length === 0 && !haveLoans) {
         let sendData = {
           '@type': ExistLoanRecordObjectEnum.KEINE_BESTEHENDE_DARLEHEN_DES_FINANZIERUNGSOBJEKTES
@@ -210,8 +208,9 @@ function Loans({
     formik.setFieldValue(`loanList`, rwv);
   };
 
-  const handleNoloans = () => {
+  const Noloans = () => {
     handleNoLoans();
+    formik.setFieldValue(`loanList`, []);
   };
 
   React.useEffect(() => {
@@ -229,34 +228,37 @@ function Loans({
   };
   return (
     <>
+      {haveLoans && (
+        <Stack direction="row" alignItems="center" gap={5}>
+          <Box>
+            <Stack
+              direction="row"
+              alignItems="center"
+              gap={2}
+              sx={{ cursor: 'pointer' }}
+              onClick={() => addToFieldArray()}>
+              <Box>
+                <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
+              </Box>
+              <Box>
+                <Typography as="p" color="primary.main" variant="body1">
+                  <Translations text="REAL_ESTATE.CAPTURE_ANOTHER_LOAN" />
+                </Typography>
+              </Box>
+            </Stack>
+          </Box>
+          <Box></Box>
+          <Box marginLeft="auto">
+            <Button variant="outlined" size="small" onClick={Noloans}>
+              <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
+            </Button>
+          </Box>
+        </Stack>
+      )}
 
-      <Stack direction="row" alignItems="center" gap={5}>
-        <Box>
-          <Stack
-            direction="row"
-            alignItems="center"
-            gap={2}
-            sx={{ cursor: 'pointer' }}
-            onClick={() => addToFieldArray()}>
-            <Box>
-              <Icon icon="typcn:plus" className="plus_icon" width={15} height={15} />
-            </Box>
-            <Box>
-              <Typography as="p" color="primary.main" variant="body1">
-                <Translations text="REAL_ESTATE.CAPTURE_ANOTHER_LOAN" />
-              </Typography>
-            </Box>
-          </Stack>
-        </Box>
-        <Box></Box>
-        <Box marginLeft="auto">
-          <Button variant="outlined" size="small" onClick={handleNoloans}>
-            <Translations text="REAL_ESTATE.NO_LOAN_AVAILABLE" />
-          </Button>
-        </Box>
-      </Stack>
       <form style={{ marginTop: '0.5rem' }}>
         {formik.values.loanList &&
+          haveLoans &&
           formik.values.loanList.map((item, index) => {
             return (
               <>

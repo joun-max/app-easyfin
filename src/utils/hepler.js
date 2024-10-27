@@ -361,7 +361,6 @@ export const removeUndefinedValues = (obj) => {
 };
 
 export const mergeAndShowDifferences = (arr1 = [], arr2 = [], a) => {
-
   if (a) console.log('server', arr1, arr2);
   const merged = [];
 
@@ -718,45 +717,45 @@ export const mergeImmobileObjects = (serverObj = {}, thirdPartyObj = {}) => {
   // Function to check if the key should be excluded
   const shouldExcludeKey = (key) => excludedKeys.includes(key);
 
+  // Helper function to deeply clone objects to avoid mutation of originals
+  const deepClone = (value) => {
+    return typeof value === 'object' && value !== null ? JSON.parse(JSON.stringify(value)) : value;
+  };
+
   // Process each key in thirdPartyObj
   for (const key in thirdPartyObj) {
-    if (shouldExcludeKey(key)) continue; // Skip the excluded keys
+    if (shouldExcludeKey(key)) continue;
 
-    if (serverObj.hasOwnProperty(key) && !shouldExcludeKey(key)) {
-      // If key exists in both objects, check for deep differences
+    if (serverObj.hasOwnProperty(key)) {
       const isDifferent = deepCompareValues(serverObj[key], thirdPartyObj[key]);
 
-      // Merge the data, and mark if it's different
-      mergedObject[key] = {
-        isDifferent,
-        server: serverObj[key],
-        thirdParty: thirdPartyObj[key],
-        ...serverObj[key]
-      };
+      // If the values differ, mark as different and copy server and third party values
+      mergedObject[key] = isDifferent
+        ? { isDifferent, server: deepClone(serverObj[key]), thirdParty: thirdPartyObj[key] }
+        : deepClone(serverObj[key]);
     } else {
-      // If the key exists in thirdPartyObj but not in serverObj, mark it as new
-      mergedObject[key] = {
-        isNew: true,
-        server: '',
-        thirdParty: thirdPartyObj[key]
-      };
+      // Key exists only in thirdPartyObj, so mark it as new
+      mergedObject[key] = { isNew: true, thirdParty: thirdPartyObj[key] };
     }
   }
 
   // Process remaining keys in serverObj that were not in thirdPartyObj
   for (const key in serverObj) {
     if (!thirdPartyObj.hasOwnProperty(key) && !shouldExcludeKey(key)) {
-      // If the key exists in serverObj but not in thirdPartyObj, mark it as new from the server side
+      // If the value is an object, spread it; otherwise, assign directly
       mergedObject[key] = {
         isNewServer: true,
-        server: serverObj[key],
-        ...serverObj[key]
+        ...(typeof serverObj[key] === 'object' && serverObj[key] !== null
+          ? deepClone(serverObj[key])
+          : { value: serverObj[key] })
       };
     }
   }
 
   return mergedObject;
 };
+
+
 
 export const euCountry = [
   'DE',
