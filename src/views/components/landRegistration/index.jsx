@@ -16,8 +16,8 @@ import {
 import { useRouter } from 'next/router';
 
 function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms }) {
+  const { applicantData, setApplicantData, importData, setFormDirty } = useAuth();
   const [captureLandRegister, setCaptureLandRegister] = useState(true);
-  const { applicantData, setApplicantData, importData } = useAuth();
   const route = useRouter();
   let { caseid } = route.query;
 
@@ -98,6 +98,7 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
           : initialState,
     //   validationSchema: Schema,
     onSubmit: (values) => {
+      // debugger;
       if (submitForms) {
         if (type) {
           let property = mergeImmobileWithDifferences(
@@ -131,20 +132,37 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
             }));
           }
         } else {
-          setApplicantData((prevState) => ({
-            ...prevState,
-            financeObject: {
-              ...prevState.financeObject,
-              immobilie: {
-                ...prevState.financeObject.immobilie,
-                landRegInfoCapture: values
+          if (values?.['@type'] === 'KEINE_GRUNDBUCHANGABE') {
+            setApplicantData((prevState) => ({
+              ...prevState,
+              financeObject: {
+                ...prevState.financeObject,
+                immobilie: {
+                  ...prevState.financeObject.immobilie,
+                  landRegInfoCapture: { '@type': 'KEINE_GRUNDBUCHANGABE' }
+                }
               }
-            }
-          }));
+            }));
+          } else {
+            setApplicantData((prevState) => ({
+              ...prevState,
+              financeObject: {
+                ...prevState.financeObject,
+                immobilie: {
+                  ...prevState.financeObject.immobilie,
+                  landRegInfoCapture: values
+                }
+              }
+            }));
+          }
         }
       }
     }
   });
+
+  useEffect(() => {
+    setFormDirty(!!formik.dirty);
+  }, [formik.dirty]);
 
   React.useEffect(() => {
     if (submitForms) {
@@ -165,12 +183,6 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
 
   return (
     <form>
-      {console.log(
-        'FORMIK>VALUES',
-
-        formik.values
-      )}
-
       <Box mt={4}>
         <Typography as="h4" variant="body2" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>

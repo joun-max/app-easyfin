@@ -85,143 +85,148 @@ function ImmobileBlocks() {
 
   return (
     <>
-      {applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
-        <>
-          <Stack direction="row" justifyContent="space-between">
-            <Typography as="p">Darlehen des Finanzierungsobjekts</Typography>
-            <Typography as="p">
-              Abzulösende Restschulden:{FormatNumber(calculationResults.immobileCost)} €
-            </Typography>
-          </Stack>
-          <Box background="common.white" mt={1} mb={3}>
-            {applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
-              <Box>
-                {applicantData?.financeObject?.loanListCapture?.loanList.map((item, index) => {
-                  return (
-                    <Stack
-                      direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
-                      sx={{ background: '#fff', padding: '10px' }}>
-                      <Box>
-                        <Typography as="label" variant="label4" mb={1}>
-                          Darlehensart
-                        </Typography>
-                        <Typography as="p" variant="label2" mt={2}>
-                          {getLoanTypeName(item?.loan?.['@type'])}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography as="label" variant="label4" mb={1}>
-                          Rate (monatlich)
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.loan?.monthlyRate}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography as="label" variant="label4" mb={1}>
-                          Darlehensgeber
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {parsedLenders[item?.loan?.lender?.productProvider]
-                            ? parsedLenders[item?.loan?.lender?.productProvider]
-                            : parsedLenders[item?.loan?.lender?.name]}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography as="label" variant="label4" mb={1}>
-                          Zinsbindung bis
-                        </Typography>
-                        <Typography as="p" variant="label2">
-                          {item?.loan?.interestRateFixedUntil}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <Typography as="label" variant="label4" mb={1}>
-                          Ablösen?
-                        </Typography>
-                        <RadioGroup
-                          size="small"
-                          row
-                          name="detach"
-                          value={
-                            detach?.[index] ||
-                            Boolean(item?.loan?.residualDebt?.forTheReplacementDate)
-                          }
-                          onChange={(e) =>
-                            setDetach((prev) => ({ ...prev, [index]: e.target.value === 'true' }))
+      {applicantData?.financeObject?.loanListCapture?.loanList &&
+        applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
+          <>
+            <Stack direction="row" justifyContent="space-between">
+              <Typography as="p">Darlehen des Finanzierungsobjekts</Typography>
+              <Typography as="p">
+                Abzulösende Restschulden:{FormatNumber(calculationResults.immobileCost)} €
+              </Typography>
+            </Stack>
+            <Box background="common.white" mt={1} mb={3}>
+              {applicantData?.financeObject?.loanListCapture?.loanList.length > 0 && (
+                <Box>
+                  {applicantData?.financeObject?.loanListCapture?.loanList.map((item, index) => {
+                    return (
+                      <Stack
+                        direction="row"
+                        justifyContent="space-between"
+                        alignItems="center"
+                        sx={{ background: '#fff', padding: '10px' }}>
+                        <Box>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Darlehensart
+                          </Typography>
+                          <Typography as="p" variant="label2" mt={2}>
+                            {getLoanTypeName(item?.loan?.['@type'])}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Rate (monatlich)
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {item?.loan?.monthlyRate}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Darlehensgeber
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {parsedLenders[item?.loan?.lender?.productProvider]
+                              ? parsedLenders[item?.loan?.lender?.productProvider]
+                              : parsedLenders[item?.loan?.lender?.name]}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Zinsbindung bis
+                          </Typography>
+                          <Typography as="p" variant="label2">
+                            {item?.loan?.interestRateFixedUntil}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Ablösen?
+                          </Typography>
+                          <RadioGroup
+                            size="small"
+                            row
+                            name="detach"
+                            value={
+                              detach?.[index] ||
+                              Boolean(item?.loan?.residualDebt?.forTheReplacementDate)
+                            }
+                            onChange={(e) =>
+                              setDetach((prev) => ({ ...prev, [index]: e.target.value === 'true' }))
+                            }>
+                            <FormControlLabel
+                              checked={detach?.[index] === true}
+                              sx={{ fontSize: '14px' }}
+                              value={true}
+                              control={<Radio size="small" />}
+                              label={<Translations text="COMMON.YES" />}
+                            />
+                            <FormControlLabel
+                              checked={detach?.[index] === false}
+                              sx={{ fontSize: '14px' }}
+                              value={false}
+                              control={<Radio size="small" />}
+                              label={<Translations text="COMMON.NO" />}
+                            />
+                          </RadioGroup>
+                        </Box>
+                        {/* {detach == 'true' && ( */}
+                        <Box
+                          minWidth={150}
+                          width="150px"
+                          sx={
+                            detach?.[index] === true ? { diaplay: 'block' } : { display: 'none' }
                           }>
-                          <FormControlLabel
-                            checked={detach?.[index] === true}
-                            sx={{ fontSize: '14px' }}
-                            value={true}
-                            control={<Radio size="small" />}
-                            label={<Translations text="COMMON.YES" />}
-                          />
-                          <FormControlLabel
-                            checked={detach?.[index] === false}
-                            sx={{ fontSize: '14px' }}
-                            value={false}
-                            control={<Radio size="small" />}
-                            label={<Translations text="COMMON.NO" />}
-                          />
-                        </RadioGroup>
-                      </Box>
-                      {/* {detach == 'true' && ( */}
-                      <Box
-                        minWidth={150}
-                        width="150px"
-                        sx={detach?.[index] === true ? { diaplay: 'block' } : { display: 'none' }}>
-                        <Typography as="label" variant="label4" mb={1}>
-                          Abzulösender Betrag
-                        </Typography>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Abzulösender Betrag
+                          </Typography>
 
-                        <CsTextFieldSM
-                          value={item?.loan?.residualDebt?.forTheReplacementDate}
-                          onChange={(e) => handleBetrag(e, index)}
-                        />
-                      </Box>
-                      {/* )} */}
-                      {/* {detach == 'false' && ( */}
-                      <Box
-                        minWidth={150}
-                        width={'150px'}
-                        sx={detach?.[index] === false ? { diaplay: 'block' } : { display: 'none' }}>
-                        <Typography as="label" variant="label4" mb={1}>
-                          Tritt im Rang zurück?
-                        </Typography>
-                        <RadioGroup
-                          row
-                          name="detachTime"
-                          value={detachTime?.[index]}
-                          onChange={(e) => {
-                            setDetachTime((prev) => ({ ...prev, [index]: e.target.value }));
-                            saveDetachTime(e, index, item);
-                          }}>
-                          <FormControlLabel
-                            sx={{ fontSize: '14px' }}
-                            value={true}
-                            control={<Radio size="small" />}
-                            label={<Translations text="COMMON.YES" />}
+                          <CsTextFieldSM
+                            value={item?.loan?.residualDebt?.forTheReplacementDate}
+                            onChange={(e) => handleBetrag(e, index)}
                           />
-                          <FormControlLabel
-                            sx={{ fontSize: '14px' }}
-                            value={false}
-                            control={<Radio size="small" />}
-                            label={<Translations text="COMMON.NO" />}
-                          />
-                        </RadioGroup>
-                      </Box>
-                      {/* )} */}
-                    </Stack>
-                  );
-                })}
-              </Box>
-            )}
-          </Box>
-        </>
-      )}
+                        </Box>
+                        {/* )} */}
+                        {/* {detach == 'false' && ( */}
+                        <Box
+                          minWidth={150}
+                          width={'150px'}
+                          sx={
+                            detach?.[index] === false ? { diaplay: 'block' } : { display: 'none' }
+                          }>
+                          <Typography as="label" variant="label4" mb={1}>
+                            Tritt im Rang zurück?
+                          </Typography>
+                          <RadioGroup
+                            row
+                            name="detachTime"
+                            value={detachTime?.[index]}
+                            onChange={(e) => {
+                              setDetachTime((prev) => ({ ...prev, [index]: e.target.value }));
+                              saveDetachTime(e, index, item);
+                            }}>
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value={true}
+                              control={<Radio size="small" />}
+                              label={<Translations text="COMMON.YES" />}
+                            />
+                            <FormControlLabel
+                              sx={{ fontSize: '14px' }}
+                              value={false}
+                              control={<Radio size="small" />}
+                              label={<Translations text="COMMON.NO" />}
+                            />
+                          </RadioGroup>
+                        </Box>
+                        {/* )} */}
+                      </Stack>
+                    );
+                  })}
+                </Box>
+              )}
+            </Box>
+          </>
+        )}
     </>
   );
 }

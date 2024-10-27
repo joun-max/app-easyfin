@@ -87,9 +87,11 @@ function Basisangaben({
       setCities(zipCity.filter((item) => item.PLZ === formik.values?.immobilie?.address?.plz));
     }
   }, [findCity]);
+
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);
   }, [formik.dirty]);
+
   React.useEffect(() => {
     if (submitForms) {
       submit();
@@ -116,7 +118,6 @@ function Basisangaben({
 
   return (
     <form>
-      
       <Grid
         container
         columnSpacing={2}
@@ -130,13 +131,21 @@ function Basisangaben({
             action={switchValueAction}
             name="immobilie.address.street"
             label={<Translations text="COMMON.ADDRESS.STREET" />}
-            serverData={formik.values?.immobilie?.address?.street}
+            serverData={
+              formik.values?.immobilie?.server
+                ? formik.values?.immobilie?.server?.address?.street
+                : formik.values?.immobilie?.address?.street
+            }
             thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.street}>
             <CsTextFieldSM
               fullWidth
               type="text"
               name="immobilie.address.street"
-              value={formik.values?.immobilie?.address?.street}
+              value={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.address?.street
+                  : formik.values?.immobilie?.address?.street
+              }
               onChange={formik.handleChange}
             />
           </FieldWithTooltip>
@@ -150,14 +159,22 @@ function Basisangaben({
             action={switchValueAction}
             name="immobilie.address.houseNo"
             label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
-            serverData={formik.values?.immobilie?.address?.houseNo}
+            serverData={
+              formik.values?.immobilie?.server
+                ? formik.values?.immobilie?.server?.address?.houseNo
+                : formik.values?.immobilie?.address?.houseNo
+            }
             thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.houseNo}>
             <Typography as="label" variant="label4" mb={1}></Typography>
             <CsTextFieldSM
               fullWidth
               type="text"
               name="immobilie.address.houseNo"
-              value={formik.values?.immobilie?.address?.houseNo}
+              value={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.address?.houseNo
+                  : formik.values?.immobilie?.address?.houseNo
+              }
               onChange={formik.handleChange}
             />
           </FieldWithTooltip>
@@ -171,13 +188,21 @@ function Basisangaben({
             action={switchValueAction}
             name="immobilie.address.plz"
             label={<Translations text="COMMON.ADDRESS.ZIP" />}
-            serverData={formik.values?.immobilie?.address?.plz}
+            serverData={
+              formik.values?.immobilie?.server
+                ? formik.values?.immobilie?.server?.address?.plz
+                : formik.values?.immobilie?.address?.plz
+            }
             thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.plz}>
             <CsTextFieldSM
               fullWidth
               type="text"
               name="immobilie.address.plz"
-              value={formik.values?.immobilie?.address?.plz}
+              value={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.address?.plz
+                  : formik.values?.immobilie?.address?.plz
+              }
               onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
               onBlur={() => setFindCity((prev) => !prev)}
             />
@@ -193,7 +218,11 @@ function Basisangaben({
             action={switchValueAction}
             name="immobilie.address.ort"
             label={<Translations text="COMMON.ADDRESS.CITY" />}
-            serverData={formik.values?.immobilie?.address?.ort}
+            serverData={
+              formik.values?.immobilie?.server
+                ? formik.values?.immobilie?.server?.address?.ort
+                : formik.values?.immobilie?.address?.ort
+            }
             thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.ort}>
             <CsAutoCompleteSM
               freeSolo
@@ -204,7 +233,11 @@ function Basisangaben({
                   : newValue.Ort;
                 formik.setFieldValue('immobilie.address.ort', city || '');
               }}
-              inputValue={formik.values?.immobilie?.address?.ort}
+              inputValue={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.address?.ort
+                  : formik.values?.immobilie?.address?.ort
+              }
               onInputChange={(event, newInputValue) => {
                 formik.setFieldValue('immobilie.address.ort', newInputValue || '');
               }}
@@ -237,12 +270,20 @@ function Basisangaben({
             action={switchValueAction}
             name="immobilie.typ['@type']"
             label={<Translations text="REAL_ESTATE.BASIC_INFO.TYPE_OF_PROPERTY" />}
-            serverData={formik.values?.immobilie?.typ?.['@type']}
+            serverData={
+              formik.values?.immobilie?.server
+                ? formik.values?.immobilie?.server?.typ?.['@type']
+                : formik.values?.immobilie?.typ?.['@type']
+            }
             thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.['@type']}>
             <FormControl fullWidth>
               <CsSelectSM
                 name="immobilie.typ['@type']"
-                value={formik.values?.immobilie?.typ?.['@type']}
+                value={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.['@type']
+                    : formik.values?.immobilie?.typ?.['@type']
+                }
                 onChange={(e) => {
                   formik.setFieldValue(`immobilie.typ['@type']`, e.target.value);
                   if (e.target.value === 'BAUGRUNDSTUECK') {
@@ -292,7 +333,11 @@ function Basisangaben({
             action={switchValueAction}
             name="immobilie.typ.plotSize"
             label={<Translations text="REAL_ESTATE.BASIC_INFO.PLOT_SIZE" />}
-            serverData={formik.values?.immobilie?.typ?.plotSize}
+            serverData={
+              formik.values?.immobilie?.server
+                ? formik.values?.immobilie?.server?.typ?.plotSize
+                : formik.values?.immobilie?.typ?.plotSize
+            }
             thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.plotSize}>
             <Box position="relative">
               <CsTextFieldSM
@@ -300,7 +345,11 @@ function Basisangaben({
                 type="text"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.plotSize"
-                value={formik.values?.immobilie?.typ?.plotSize}
+                value={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.plotSize
+                    : formik.values?.immobilie?.typ?.plotSize
+                }
                 onChange={formik.handleChange}
                 InputProps={{
                   endAdornment: (
@@ -325,12 +374,20 @@ function Basisangaben({
               action={switchValueAction}
               name="immobilie.typ.propertyType"
               label={<Translations text="REAL_ESTATE.BASIC_INFO.LAND_TYPE.PROPERTY_TYPE" />}
-              serverData={formik.values?.immobilie?.typ?.propertyType}
+              serverData={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.typ?.propertyType
+                  : formik.values?.immobilie?.typ?.propertyType
+              }
               thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.propertyType}>
               <FormControl>
                 <RadioGroup
                   name="immobilie.typ.propertyType"
-                  value={formik.values?.immobilie?.typ?.propertyType}
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.propertyType
+                      : formik.values?.immobilie?.typ?.propertyType
+                  }
                   onChange={formik.handleChange}>
                   <FormControlLabel
                     sx={{ fontSize: '14px' }}
@@ -402,7 +459,11 @@ function Basisangaben({
                   action={switchValueAction}
                   name="immobilie.typ.building.constructionYear"
                   label={<Translations text="REAL_ESTATE.BASIC_INFO.YEAR_OF_CONSTRUCTION" />}
-                  serverData={formik.values?.immobilie?.typ?.building?.constructionYear}
+                  serverData={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.building?.constructionYear
+                      : formik.values?.immobilie?.typ?.building?.constructionYear
+                  }
                   thirdPartyData={
                     formik.values?.immobilie?.thirdParty?.typ?.building?.constructionYear
                   }>
@@ -410,7 +471,11 @@ function Basisangaben({
                     fullWidth
                     type="number"
                     name="immobilie.typ.building.constructionYear"
-                    value={formik.values?.immobilie?.typ?.building?.constructionYear}
+                    value={
+                      formik.values?.immobilie?.server
+                        ? formik.values?.immobilie?.server?.typ?.building?.constructionYear
+                        : formik.values?.immobilie?.typ?.building?.constructionYear
+                    }
                     onChange={formik.handleChange}
                   />
                 </FieldWithTooltip>
@@ -428,13 +493,21 @@ function Basisangaben({
               action={switchValueAction}
               name="immobilie.typ.houseType"
               label={<Translations text="REAL_ESTATE.BASIC_INFO.HOUSE_TYPE" />}
-              serverData={formik.values?.immobilie?.typ?.houseType}
+              serverData={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.typ?.houseType
+                  : formik.values?.immobilie?.typ?.houseType
+              }
               thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.houseType}>
               <RadioGroup
                 row
                 onChange={formik.handleChange}
                 name="immobilie.typ.houseType"
-                value={formik.values?.immobilie?.typ?.houseType}>
+                value={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.houseType
+                    : formik.values?.immobilie?.typ?.houseType
+                }>
                 {formik.values?.immobilie?.typ?.['@type'] !== 'REIHENHAUS' && (
                   <FormControlLabel
                     sx={{ fontSize: '14px' }}
@@ -470,7 +543,11 @@ function Basisangaben({
               action={switchValueAction}
               name="immobilie.typ.grannyFlatPresent"
               label={<Translations text="REAL_ESTATE.BASIC_INFO.GRANNY_FLAT" />}
-              serverData={formik.values?.immobilie?.typ?.grannyFlatPresent}
+              serverData={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.typ?.grannyFlatPresent
+                  : formik.values?.immobilie?.typ?.grannyFlatPresent
+              }
               thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.grannyFlatPresent}>
               <FormControl>
                 <RadioGroup
@@ -478,7 +555,11 @@ function Basisangaben({
                   onChange={formik.handleChange}
                   aria-labelledby="demo-row-radio-buttons-group-label"
                   name="immobilie.typ.grannyFlatPresent"
-                  value={formik.values?.immobilie?.typ?.grannyFlatPresent}>
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.grannyFlatPresent
+                      : formik.values?.immobilie?.typ?.grannyFlatPresent
+                  }>
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
                     value={true}
@@ -512,7 +593,11 @@ function Basisangaben({
                 action={switchValueAction}
                 name="immobilie.typ.building.numberOfFloors"
                 label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_FLOORS" />}
-                serverData={formik.values?.immobilie?.typ?.building?.numberOfFloors}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.building?.numberOfFloors
+                    : formik.values?.immobilie?.typ?.building?.numberOfFloors
+                }
                 thirdPartyData={
                   formik.values?.immobilie?.thirdParty?.typ?.building?.numberOfFloors
                 }>
@@ -520,7 +605,11 @@ function Basisangaben({
                   type="text"
                   className="w_100 c_input border_0"
                   name="immobilie.typ.building.numberOfFloors"
-                  value={formik.values?.immobilie?.typ?.building?.numberOfFloors}
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.building?.numberOfFloors
+                      : formik.values?.immobilie?.typ?.building?.numberOfFloors
+                  }
                   onChange={formik.handleChange}
                   sx={{ maxWidth: { xs: '100%', sm: '30%' } }}
                 />
@@ -532,14 +621,22 @@ function Basisangaben({
                 action={switchValueAction}
                 name="immobilie.typ.building.constructionMethod"
                 label={<Translations text="REAL_ESTATE.BASIC_INFO.CONSTRUCTION_METHOD" />}
-                serverData={formik.values?.immobilie?.typ?.building?.constructionMethod}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.building?.constructionMethod
+                    : formik.values?.immobilie?.typ?.building?.constructionMethod
+                }
                 thirdPartyData={
                   formik.values?.immobilie?.thirdParty?.typ?.building?.constructionMethod
                 }>
                 <FormControl fullwidth>
                   <CsSelectSM
                     name="immobilie.typ.building.constructionMethod"
-                    value={formik.values?.immobilie?.typ?.building?.constructionMethod}
+                    value={
+                      formik.values?.immobilie?.server
+                        ? formik.values?.immobilie?.server?.typ?.building?.constructionMethod
+                        : formik.values?.immobilie?.typ?.building?.constructionMethod
+                    }
                     onChange={formik.handleChange}>
                     <MenuItem value="MASSIV">
                       <Translations text="REAL_ESTATE.BASIC_INFO.SOLID" />
@@ -573,7 +670,11 @@ function Basisangaben({
               action={switchValueAction}
               name="immobilie.typ.prefabHouse"
               label={<Translations text="REAL_ESTATE.BASIC_INFO.PREFABRICATED_HOUSE" />}
-              serverData={formik.values?.immobilie?.typ?.prefabHouse}
+              serverData={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.typ?.prefabHouse
+                  : formik.values?.immobilie?.typ?.prefabHouse
+              }
               thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.prefabHouse}>
               <FormControl>
                 <RadioGroup
@@ -581,7 +682,11 @@ function Basisangaben({
                   onChange={formik.handleChange}
                   aria-labelledby="demo-row-radio-buttons-group-label"
                   name="immobilie.typ.prefabHouse"
-                  value={formik.values?.immobilie?.typ?.prefabHouse}>
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.prefabHouse
+                      : formik.values?.immobilie?.typ?.prefabHouse
+                  }>
                   <CsFomControlLabel
                     sx={{ fontSize: '12px !important' }}
                     value="true"
@@ -615,13 +720,21 @@ function Basisangaben({
                 action={switchValueAction}
                 name="immobilie.typ.usableSpace.topFloor"
                 label={<Translations text="REAL_ESTATE.BASIC_INFO.ATTIC" />}
-                serverData={formik.values?.immobilie?.typ?.usableSpace?.topFloor}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.usableSpace?.topFloor
+                    : formik.values?.immobilie?.typ?.usableSpace?.topFloor
+                }
                 thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.usableSpace?.topFloor}>
                 <FormControl fullWidth>
                   <RadioGroup
                     aria-labelledby="demo-controlled-radio-buttons-group"
                     name="immobilie.typ.usableSpace.topFloor"
-                    value={formik.values?.immobilie?.typ?.usableSpace?.topFloor}
+                    value={
+                      formik.values?.immobilie?.server
+                        ? formik.values?.immobilie?.server?.typ?.usableSpace?.topFloor
+                        : formik.values?.immobilie?.typ?.usableSpace?.topFloor
+                    }
                     onChange={formik.handleChange}>
                     <CsFomControlLabel
                       sx={{ fontSize: '12px !important' }}
@@ -657,13 +770,21 @@ function Basisangaben({
                 action={switchValueAction}
                 name="immobilie.typ.usableSpace.basement"
                 label={<Translations text="REAL_ESTATE.BASIC_INFO.BASEMENT" />}
-                serverData={formik.values?.immobilie?.typ?.usableSpace?.basement}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.usableSpace?.basement
+                    : formik.values?.immobilie?.typ?.usableSpace?.basement
+                }
                 thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.usableSpace?.basement}>
                 <FormControl fullWidth>
                   <RadioGroup
                     aria-labelledby="demo-controlled-radio-buttons-group"
                     name="immobilie.typ.usableSpace.basement"
-                    value={formik.values?.immobilie?.typ?.usableSpace?.basement}
+                    value={
+                      formik.values?.immobilie?.server
+                        ? formik.values?.immobilie?.server?.typ?.usableSpace?.basement
+                        : formik.values?.immobilie?.typ?.usableSpace?.basement
+                    }
                     onChange={formik.handleChange}>
                     <CsFomControlLabel
                       sx={{ fontSize: '12px !important' }}
@@ -713,7 +834,11 @@ function Basisangaben({
                 action={switchValueAction}
                 name="immobilie.typ.coOwnershipShare.portion"
                 label={<Translations text="REAL_ESTATE.BASIC_INFO.PROPORTION" />}
-                serverData={formik.values?.immobilie?.typ?.coOwnershipShare?.portion}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.coOwnershipShare?.portion
+                    : formik.values?.immobilie?.typ?.coOwnershipShare?.portion
+                }
                 thirdPartyData={
                   formik.values?.immobilie?.thirdParty?.typ?.coOwnershipShare?.portion
                 }>
@@ -722,7 +847,11 @@ function Basisangaben({
                   type="number"
                   className="w_100 c_input border_0"
                   name="immobilie.typ.coOwnershipShare.portion"
-                  value={formik.values?.immobilie?.typ?.coOwnershipShare?.portion}
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.coOwnershipShare?.portion
+                      : formik.values?.immobilie?.typ?.coOwnershipShare?.portion
+                  }
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -746,14 +875,22 @@ function Basisangaben({
                 action={switchValueAction}
                 name="immobilie.typ.coOwnershipShare.total"
                 label={<Translations text="REAL_ESTATE.BASIC_INFO.TOTALLY" />}
-                serverData={formik.values?.immobilie?.typ?.coOwnershipShare?.total}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.coOwnershipShare?.total
+                    : formik.values?.immobilie?.typ?.coOwnershipShare?.total
+                }
                 thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.coOwnershipShare?.total}>
                 <CsTextFieldSM
                   fullWidth
                   type="number"
                   className="w_100 c_input border_0"
                   name="immobilie.typ.coOwnershipShare.total"
-                  value={formik.values?.immobilie?.typ?.coOwnershipShare?.total}
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.coOwnershipShare?.total
+                      : formik.values?.immobilie?.typ?.coOwnershipShare?.total
+                  }
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -773,14 +910,22 @@ function Basisangaben({
                 action={switchValueAction}
                 name="immobilie.typ.noOfResiUnitsInProperty"
                 label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_RESIDENTIAL_UNITS" />}
-                serverData={formik.values?.immobilie?.typ?.noOfResiUnitsInProperty}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.noOfResiUnitsInProperty
+                    : formik.values?.immobilie?.typ?.noOfResiUnitsInProperty
+                }
                 thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.noOfResiUnitsInProperty}>
                 <CsTextFieldSM
                   fullWidth
                   type="number"
                   className="w_100 c_input border_0"
                   name="immobilie.typ.noOfResiUnitsInProperty"
-                  value={formik.values?.immobilie?.typ?.noOfResiUnitsInProperty}
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.noOfResiUnitsInProperty
+                      : formik.values?.immobilie?.typ?.noOfResiUnitsInProperty
+                  }
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -796,14 +941,22 @@ function Basisangaben({
               action={switchValueAction}
               name="immobilie.typ.noOfResiUnitsInProperty"
               label={<Translations text="REAL_ESTATE.BASIC_INFO.NO_OF_COMMERCIAL_UNITS" />}
-              serverData={formik.values?.immobilie?.typ?.noOfCommUnitsInProperty}
+              serverData={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.typ?.noOfCommUnitsInProperty
+                  : formik.values?.immobilie?.typ?.noOfCommUnitsInProperty
+              }
               thirdPartyData={formik.values?.immobilie?.thirdParty?.typ?.noOfCommUnitsInProperty}>
               <CsTextFieldSM
                 fullWidth
                 type="number"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.noOfCommUnitsInProperty"
-                value={formik.values?.immobilie?.typ?.noOfCommUnitsInProperty}
+                value={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.noOfCommUnitsInProperty
+                    : formik.values?.immobilie?.typ?.noOfCommUnitsInProperty
+                }
                 onChange={formik.handleChange}
               />
             </FieldWithTooltip>
@@ -816,14 +969,22 @@ function Basisangaben({
               action={switchValueAction}
               name="immobilie.typ.designationResiUnit"
               label={<Translations text="REAL_ESTATE.BASIC_INFO.DESIGNATION_HOUSING_UNIT" />}
-              serverData={formik.values?.mmobilie?.typ?.designationResiUnit}
+              serverData={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.typ?.designationResiUnit
+                  : formik.values?.immobilie?.typ?.designationResiUnit
+              }
               thirdPartyData={formik.values?.thirdParty?.mmobilie?.typ?.designationResiUnit}>
               <CsTextFieldSM
                 fullWidth
                 type="text"
                 className="w_100 c_input border_0"
                 name="immobilie.typ.designationResiUnit"
-                value={formik.values?.immobilie?.typ?.designationResiUnit}
+                value={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.designationResiUnit
+                    : formik.values?.immobilie?.typ?.designationResiUnit
+                }
                 onChange={formik.handleChange}
               />
             </FieldWithTooltip>

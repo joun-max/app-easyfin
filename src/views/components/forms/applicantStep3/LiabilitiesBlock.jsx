@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import FieldWithTooltip from '../../FieldWithTooltip';
+import configs from '@/configs/config';
 
 function LiabilitiesBlock() {
   const {
@@ -247,7 +248,7 @@ function LiabilitiesBlock() {
                         <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                       </Typography>
                       <Typography as="p" variant="label2" mb={1}>
-                        {item.rateMonthly}
+                        {item.rateMonthly} €
                       </Typography>
                     </Box>
                     <Box>
@@ -370,7 +371,7 @@ function LiabilitiesBlock() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                           </Typography>
                           <Typography as="p" variant="label2" mb={1}>
-                            {item.rateMonthly}
+                            {item.rateMonthly} €
                           </Typography>
                         </Box>
                         <Box>
@@ -451,7 +452,8 @@ function LiabilitiesBlock() {
                     {
                       applicantData.households?.['0']?.financialSituation?.liabilities
                         ?.otherLiabilities.rateMonthly
-                    }
+                    }{' '}
+                    €
                   </Typography>
                 </Box>
                 <Box>

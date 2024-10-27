@@ -275,7 +275,7 @@ function EuropaceIntigrations() {
                         </Typography>
                       </Grid>
                       <Grid item xs={5}>
-                        <Tooltip placement="top" title="Enviroment" arrow>
+                        <Tooltip placement="top-start" title="Environment" arrow>
                           <Stack direction="row" alignItems="center">
                             <Typography
                               as="p"

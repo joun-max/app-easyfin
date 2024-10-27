@@ -131,7 +131,7 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
 
   return (
     <form>
-  
+    
       <Grid
         container
         spacing={2}
@@ -146,14 +146,22 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
             action={switchValueAction}
             name="furnishing"
             label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.FURNISHING" />}
-            serverData={formik.values.furnishing || ''}
+            serverData={
+              formik.values?.furnishing?.value
+                ? formik.values?.furnishing?.value
+                : formik.values.furnishing || ''
+            }
             thirdPartyData={formik.values.furnishing?.thirdParty || ''}>
             <FormControl fullWidth>
               <CsSelectSM
                 className="w_100 border_0 c_input"
                 onChange={formik.handleChange}
                 name="furnishing"
-                value={formik.values.furnishing || ''}>
+                value={
+                  formik.values?.furnishing?.value
+                    ? formik.values?.furnishing?.value
+                    : formik.values.furnishing || ''
+                }>
                 <MenuItem value="">--select--</MenuItem>
                 <MenuItem value={BuildingFurnishingEnum.STARK_GEHOBEN}>
                   <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_OPTIONS.OPTION_1" />
@@ -179,14 +187,22 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
             action={switchValueAction}
             name="condition"
             label={<Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.CONDITION" />}
-            serverData={formik.values.condition || ''}
+            serverData={
+              formik.values?.condition?.value
+                ? formik.values?.condition?.value
+                : formik.values.condition || ''
+            }
             thirdPartyData={formik.values.condition?.thirdParty || ''}>
             <FormControl fullWidth>
               <CsSelectSM
                 className="w_100 border_0 c_input"
                 onChange={formik.handleChange}
                 name="condition"
-                value={formik.values.condition || ''}>
+                value={
+                  formik.values?.condition?.value
+                    ? formik.values?.condition?.value
+                    : formik.values.condition || ''
+                }>
                 <MenuItem value="">--select--</MenuItem>
                 <MenuItem value={BuildingConditionEnum.SEHR_GUT}>
                   <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.VERY_GOOD" />

@@ -446,21 +446,22 @@ function LoanApplication({ id }) {
                     <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
                       <Grid container columnSpacing={2} rowSpacing={2}>
                         <Grid item xs={12} sm={6}>
-                          <Applicant1
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                          />
-                          {/* </ErrorBoundary> */}
+                          <ErrorBoundary>
+                            <Applicant1
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12} sm={6}>
-                          {/* <ErrorBoundary> */}
-                          <Applicant2
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                          />
-                          {/* </ErrorBoundary> */}
+                          <ErrorBoundary>
+                            <Applicant2
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12}>
                           <ErrorBoundary>
@@ -592,82 +593,79 @@ function LoanApplication({ id }) {
                     </Box>
                   </Box>
                 </CustomTabPanel>
-                <ErrorBoundary>
-                  <CustomTabPanel value={tabValue} index={1}>
-                    <Box>
-                      <Stack
-                        direction="row"
-                        className="acc-head"
-                        mb={3}
-                        borderRadius={0.5}
-                        alignItems="center"
-                        color="#fff"
-                        p={2}
-                        sx={{
-                          backgroundColor: 'primary.main',
-                          cursor: 'pointer'
-                        }}>
-                        <Icon icon="tabler:chevron-down" width={22} />
-                        <Typography as="h4" color="inherit">
-                          <Translations text="PROPERTY_OBJECT_DATA" />
-                        </Typography>
-                      </Stack>
-                      <Box className="bg_main">
-                        <Typography as="label" variant="label1" mb={1}>
-                          <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
-                        </Typography>
-                        <FormControl sx={{ minWidth: '300px' }}>
-                          <CsSelectSM
-                            className="border_0"
-                            value={applicantData?.financeRequirement?.finPurpose?.['@type']}
-                            onChange={loanTypeHandler}>
-                            <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
-                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
-                            </MenuItem>
-                            <MenuItem value="KAUF">
-                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
-                            </MenuItem>
-                            <MenuItem value="NEUBAU">
-                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-                            </MenuItem>
-                            <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
-                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-                            </MenuItem>
-                            <MenuItem value="ANSCHLUSSFINANZIERUNG">
-                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-                            </MenuItem>
-                            <MenuItem value="KAPITALBESCHAFFUNG">
-                              <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-                            </MenuItem>
-                          </CsSelectSM>
-                        </FormControl>
-                      </Box>
-                      <Divider sx={{ margin: '12px 0' }} />
-                      <Box>
-                        <Immobile
-                          submitForms={submitForms}
-                          setSubmitForms={setSubmitForms}
-                          collectData={collectData}
-                        />
-                      </Box>
+
+                <CustomTabPanel value={tabValue} index={1}>
+                  <Box>
+                    <Stack
+                      direction="row"
+                      className="acc-head"
+                      mb={3}
+                      borderRadius={0.5}
+                      alignItems="center"
+                      color="#fff"
+                      p={2}
+                      sx={{
+                        backgroundColor: 'primary.main',
+                        cursor: 'pointer'
+                      }}>
+                      <Icon icon="tabler:chevron-down" width={22} />
+                      <Typography as="h4" color="inherit">
+                        <Translations text="PROPERTY_OBJECT_DATA" />
+                      </Typography>
+                    </Stack>
+                    <Box className="bg_main">
+                      <Typography as="label" variant="label1" mb={1}>
+                        <Translations text="PLAN_OBJECT_DATA.WHAT_WILL_BE_LOAN_USED_FOR" />
+                      </Typography>
+                      <FormControl sx={{ minWidth: '300px' }}>
+                        <CsSelectSM
+                          className="border_0"
+                          value={applicantData?.financeRequirement?.finPurpose?.['@type']}
+                          onChange={loanTypeHandler}>
+                          <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+                          </MenuItem>
+                          <MenuItem value="KAUF">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+                          </MenuItem>
+                          <MenuItem value="NEUBAU">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                          </MenuItem>
+                          <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                          </MenuItem>
+                          <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                          </MenuItem>
+                          <MenuItem value="KAPITALBESCHAFFUNG">
+                            <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                          </MenuItem>
+                        </CsSelectSM>
+                      </FormControl>
                     </Box>
-                  </CustomTabPanel>
-                </ErrorBoundary>
-                <ErrorBoundary>
-                  <CustomTabPanel value={tabValue} index={2}>
+                    <Divider sx={{ margin: '12px 0' }} />
                     <Box>
-                      <Box>
-                        <ErrorBoundary>
-                          <Vorhaban
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                          />
-                        </ErrorBoundary>
-                      </Box>
+                      <Immobile
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
                     </Box>
-                  </CustomTabPanel>
-                </ErrorBoundary>
+                  </Box>
+                </CustomTabPanel>
+
+                <CustomTabPanel value={tabValue} index={2}>
+                  <Box>
+                    <Box>
+                      <Vorhaban
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                        collectData={collectData}
+                      />
+                    </Box>
+                  </Box>
+                </CustomTabPanel>
+
                 <ErrorBoundary>
                   <FixedFooter
                     cancel={cancel}

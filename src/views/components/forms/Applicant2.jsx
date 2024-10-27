@@ -67,6 +67,9 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   });
   useEffect(() => {
     setFormDirty(!!formik.dirty);
+    if (formik.dirty) {
+      createRefrenceId();
+    }
   }, [formik.dirty]);
   useEffect(() => {
     if (submitForms) {
@@ -79,7 +82,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   }, [submitForms]);
 
   const createRefrenceId = () => {
-   
     // let val = e.target.value;
     if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
       let ranDomId;
@@ -106,12 +108,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     }
   };
 
-  useEffect(() => {
-    if (formik.dirty) {
-      createRefrenceId();
-    }
-  }, [formik.dirty]);
-
   const submit = () => {
     formik.submitForm();
   };
@@ -128,7 +124,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     }
   }, [findOldCity]);
   const resetSecondApplicant = () => {
-    formik.resetForm(FormInitialstate.applicant);
+    formik.resetForm({});
     setApplicantData((prevState) => ({
       ...prevState,
       households: prevState.households.map((houshold) => ({
@@ -1423,11 +1419,16 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     label={<Translations text="HOUSEHOLD.START_OF_RETIREMENT" />}
                     serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
-                        ?.retirementDate
+                        ?.retirementDate || ''
                     }
                     thirdPartyData={
                       secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
                         ?.retirementDate
+                        ? moment(
+                            secondApplicantNewData?.financialData?.occupation
+                              ?.situationAfterRetirement?.retirementDate
+                          )
+                        : ''
                     }>
                     <CsTextFieldSM
                       fullWidth
@@ -1436,7 +1437,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       name="financialData.occupation.situationAfterRetirement.retirementDate"
                       value={serverDateFormat(
                         formik.values.financialData?.occupation?.situationAfterRetirement
-                          ?.retirementDate
+                          ?.retirementDate || ''
                       )}
                       onChange={formik.handleChange}
                     />
@@ -1457,7 +1458,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     }
                     serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
-                        ?.statutoryPensionMonthly
+                        ?.statutoryPensionMonthly || ''
                     }
                     thirdPartyData={
                       secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
@@ -1470,7 +1471,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
                       value={
                         formik.values.financialData?.occupation?.situationAfterRetirement
-                          ?.statutoryPensionMonthly
+                          ?.statutoryPensionMonthly || ''
                       }
                       onChange={formik.handleChange}
                     />
@@ -1483,7 +1484,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     label={<Translations text="HOUSEHOLD.PRIVATE_RENT" />}
                     serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
-                        ?.privatePensionMonthly
+                        ?.privatePensionMonthly || ''
                     }
                     thirdPartyData={
                       secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
@@ -1496,20 +1497,24 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
                       value={
                         formik.values.financialData?.occupation?.situationAfterRetirement
-                          ?.privatePensionMonthly
+                          ?.privatePensionMonthly || ''
                       }
                       onChange={formik.handleChange}
                     />
                   </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={3}>
+                  {console.log(
+                    'formik.values.financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly',
+                    formik.values
+                  )}
                   <FieldWithTooltip
                     action={switchValueAction}
                     name={`financialData.occupation.situationAfterRetirement.otherIncomeMonthly`}
                     label={<Translations text="HOUSEHOLD.OTHER_INCOME" />}
                     serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
-                        ?.otherIncomeMonthly
+                        ?.otherIncomeMonthly || ''
                     }
                     thirdPartyData={
                       secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
@@ -1522,7 +1527,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
                       value={
                         formik.values.financialData?.occupation?.situationAfterRetirement
-                          ?.otherIncomeMonthly
+                          ?.otherIncomeMonthly || ''
                       }
                       onChange={formik.handleChange}
                     />
