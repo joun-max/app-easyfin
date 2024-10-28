@@ -65,7 +65,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
         importData?.financeObject?.immobilie?.parkingSpacesCapture
       );
     }
-    console.log('SPACE', space);
+   
     if (
       space?.['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE ||
       space?.['@type']?.thirdPartyData === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE
@@ -75,7 +75,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
         ? space?.parkingSpaces?.thirdPartyData
         : space?.parkingSpaces;
 
-      console.log('SPACE', parkingMap);
+     
       parkingMap.map((parking) => {
         if (parking.typ === ParkingSpaceTypEnum.STELLPLATZ) {
           formik.setFieldValue(

@@ -65,10 +65,8 @@ const AuthProvider = ({ children }) => {
   const path = router.pathname;
 
   useEffect(() => {
-    console.log('LOGIN SYSTEM');
     const handleAppMessage = (event) => {
       if (event.origin === `${configs.publicURL}`) {
-        console.log('LOGIN SYSTEM 1111');
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
       }
@@ -78,7 +76,6 @@ const AuthProvider = ({ children }) => {
 
     const initAuth = async () => {
       const storedToken = window.localStorage.getItem('accessToken');
-      console.log('LOGIN SYSTEM 1111', storedToken);
 
       if (storedToken) {
         setLoading(true);
@@ -553,7 +550,7 @@ const AuthProvider = ({ children }) => {
     let LiabilityTotal = calculateTotalResidualDebt(
       data.households?.['0']?.financialSituation?.liabilities
     );
-    console.log('333', LiabilityTotal);
+
     setCaculationResults((prev) => {
       let t = prev.total + (LiabilityTotal.totalResidualDebt - LiabilityTotal.toRemove);
 
@@ -674,7 +671,6 @@ const AuthProvider = ({ children }) => {
   };
 
   const getFianance = (loanAmount = 0) => {
-    console.log('3333', calculationResults);
     if (
       calculationResults.total -
         (calculationResults.assetUsed +
@@ -717,9 +713,8 @@ const AuthProvider = ({ children }) => {
           ? localStorage.setItem(authConfig.storageTokenKeyName, response.data.accessToken)
           : null;
 
-        console.log(response.data.data);
         setUser({ ...response.data.data, role: 'admin' });
-        console.log('here');
+
         localStorage.setItem('userData', JSON.stringify({ ...response.data.data, role: 'admin' }));
         localStorage.setItem('accessToken', response.data.accessToken);
 

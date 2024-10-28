@@ -189,6 +189,7 @@ function LoanApplication({ id }) {
       setTabValue(newValue);
       setGoToTab(newValue);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' }); // Smoothly scrolls to the top
     // setTabValue(newValue);
   };
 
@@ -725,7 +726,7 @@ function LoanApplication({ id }) {
           xl={2}
           justifySelf={'end'}
           margin="0 auto"
-          sx={{ display: { md: 'none', lg: 'block' } }}>
+          sx={{ display: { xs: 'none', sm: 'none', md: 'none', lg: 'block' } }}>
           {/* {hasValue(diffrenceData) && diffrenceData && caseId && (
             <Box
               as={Card}

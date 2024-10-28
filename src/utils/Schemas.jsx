@@ -186,10 +186,28 @@ export const createLoanSchema = yup.object({
   customer: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
   applyingAlone: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
   financingType: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
-  // purchasePrice: yup.number().when('financingType', (showFinance, schema) => {
-  //   if (showFinance) return schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />);
-  //   return schema;
-  // }),
+  advisor: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+  // purchasePrice: yup
+  //   .number()
+  //   .nullable()
+  //   .when('financingType', (showFinance, schema) => {
+  //     if (showFinance) return schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />);
+  //     return schema;
+  //   }),
+  // constructionCost: yup
+  //   .number()
+  //   .nullable()
+  //   .when('financingType', (showFinance, schema) => {
+  //     if (showFinance) return schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />);
+  //     return schema;
+  //   }),
+  // modernizationCost: yup
+  //   .number()
+  //   .nullable()
+  //   .when('financingType', (showFinance, schema) => {
+  //     if (showFinance) return schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />);
+  //     return schema;
+  //   }),
   // maxDownPayment: yup.number().when('financingType', (showFinance, schema) => {
   //   if (showFinance) return schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />);
   //   return schema;

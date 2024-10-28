@@ -53,7 +53,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
       Object.keys(applicantData?.households?.[0]?.applicants?.secondApplicant).length > 0
         ? applicantData?.households?.[0]?.applicants?.secondApplicant
         : FormInitialstate.applicant,
-    enableReinitialize: true,
+    // enableReinitialize: true,
     onSubmit: (values) => {
       // debugger
       let ranDomId;
@@ -67,7 +67,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   });
   useEffect(() => {
     setFormDirty(!!formik.dirty);
-    if (formik.dirty) {
+    if (formik.dirty && !formik.values?.referenceId) {
       createRefrenceId();
     }
   }, [formik.dirty]);
@@ -109,6 +109,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   };
 
   const submit = () => {
+    console.log(3333333333);
     formik.submitForm();
   };
   useEffect(() => {
@@ -124,17 +125,19 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     }
   }, [findOldCity]);
   const resetSecondApplicant = () => {
-    formik.resetForm({});
     setApplicantData((prevState) => ({
       ...prevState,
       households: prevState.households.map((houshold) => ({
         ...houshold,
         applicants: {
           ...houshold.applicants,
-          secondApplicant: {}
+          secondApplicant: {} // Clear secondApplicant data
         }
       }))
     }));
+
+    // Now reset the form with the blank initial state
+    formik.resetForm({ values: FormInitialstate.applicant });
   };
   const switchValueAction = (name, value) => {
     formik.setFieldValue(name, value);
@@ -429,9 +432,15 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                       name="livingSituation.address.plz"
                       value={formik.values.livingSituation?.address?.plz}
                       onBlur={() => setFindCity((prev) => !prev)}
-                      onChange={(e) =>
-                        e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-                      }
+                      onChange={(e) => {
+                        if (e.target.value.length <= 5) {
+                          formik.handleChange(e);
+                          // setFindCity(false);
+                          formik.setFieldValue('livingSituation.address.ort', '');
+                        } else {
+                          return () => {};
+                        }
+                      }}
                     />
                   </FieldWithTooltip>
                 </Grid>
@@ -443,12 +452,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     serverData={formik.values?.livingSituation?.address?.ort}
                     thirdPartyData={secondApplicantNewData?.livingSituation?.address?.ort}>
                     <CsAutoCompleteSM
+                      key={formik.values.livingSituation?.address?.plz}
                       freeSolo
                       name="livingSituation.address.ort"
                       onChange={(event, newValue) => {
-                        let city = newValue.Ortstteil
-                          ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                          : newValue.Ort;
+                        let city = newValue?.Ortstteil
+                          ? newValue?.Ort + '(' + newValue?.Ortstteil + ')'
+                          : newValue?.Ort;
                         formik.setFieldValue('livingSituation.address.ort', city || '');
                       }}
                       inputValue={formik.values?.livingSituation?.address?.ort}
@@ -590,9 +600,15 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                         className="border_0 c_input"
                         name="livingSituation.previousAddress.plz"
                         value={formik.values.livingSituation?.previousAddress?.plz}
-                        onChange={(e) =>
-                          e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-                        }
+                        onChange={(e) => {
+                          if (e.target.value.length <= 5) {
+                            formik.handleChange(e);
+
+                            formik.setFieldValue('livingSituation.previousAddress.ort', '');
+                          } else {
+                            return () => {};
+                          }
+                        }}
                         onBlur={() => setFindOldCity((prev) => !prev)}
                       />
                     </FieldWithTooltip>
@@ -607,12 +623,13 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                         secondApplicantNewData?.livingSituation?.previousAddress?.plz
                       }>
                       <CsAutoCompleteSM
+                        key={formik.values.livingSituation?.previousAddress?.plz}
                         freeSolo
                         name="livingSituation.previousAddress.ort"
                         onChange={(event, newValue) => {
-                          let city = newValue.Ortstteil
-                            ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                            : newValue.Ort;
+                          let city = newValue?.Ortstteil
+                            ? newValue?.Ort + '(' + newValue?.Ortstteil + ')'
+                            : newValue?.Ort;
                           formik.setFieldValue('livingSituation.previousAddress.ort', city || '');
                         }}
                         inputValue={formik.values?.livingSituation?.previousAddress?.ort}
@@ -661,7 +678,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   <CsSelectSM
                     className="border_0 c_input"
                     name="personData.maritalStatus['@type']"
-                    value={formik.values.personData?.maritalStatus?.['@type']}
+                    value={formik.values.personData?.maritalStatus?.['@type'] || ''}
                     onChange={formik.handleChange}>
                     <MenuItem value="">
                       --
@@ -1504,10 +1521,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   </FieldWithTooltip>
                 </Grid>
                 <Grid item xs={12} sm={3}>
-                  {console.log(
-                    'formik.values.financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly',
-                    formik.values
-                  )}
                   <FieldWithTooltip
                     action={switchValueAction}
                     name={`financialData.occupation.situationAfterRetirement.otherIncomeMonthly`}

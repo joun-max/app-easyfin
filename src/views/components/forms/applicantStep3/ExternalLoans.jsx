@@ -153,13 +153,6 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
 
   return (
     <form>
-      {console.log(
-        'unsecuredExternalLoans:',
-        externalLoansMerge(
-          applicantData?.financeRequirement?.unsecuredExternalLoans,
-          importData?.financeRequirement?.unsecuredExternalLoans
-        )
-      )}
       <Stack direction="row" alignItems="center" gap={5}>
         <Box>
           <Translations text="PLAN_OBJECT_DATA.UNSECURED_TITILE" />

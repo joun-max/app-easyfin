@@ -75,14 +75,14 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
   const formik = useFormik({
     initialValues:
       mode === 'edit'
-        ? mergeImmobileWithDifferences(
+        ? (mergeImmobileWithDifferences(
             applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien,
             importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
               ?.existingImmobilien
           ).find((item) => item._id === editIndex) ??
           applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien[editIndex]
+            ?.existingImmobilien[editIndex])
         : initialState,
     validationSchema: Schema,
     onSubmit: (values) => {
@@ -245,7 +245,15 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
               // className="w-100 c_input"
               name="immobilie.address.plz"
               value={formik.values.immobilie?.address?.plz}
-              onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
+              onChange={(e) => {
+                if (e.target.value.length <= 5) {
+                  formik.handleChange(e);
+                  // setFindCity(false);
+                  formik.setFieldValue('immobilie.address.ort', '');
+                } else {
+                  return () => {};
+                }
+              }}
               onBlur={() => setFindCity((prev) => !prev)}
               error={
                 formik.touched.immobilie?.address?.plz &&
@@ -272,13 +280,14 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
                 Boolean(formik.errors?.immobilie?.address.ort)
               }>
               <Autocomplete
+                key={formik.values.immobilie?.address?.plz}
                 freeSolo
                 name="immobilie.address.ort"
                 onChange={(event, newValue) => {
                   if (newValue) {
-                    let city = newValue.Ortstteil
-                      ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                      : newValue.Ort;
+                    let city = newValue?.Ortstteil
+                      ? newValue?.Ort + '(' + newValue?.Ortstteil + ')'
+                      : newValue?.Ort;
                     formik.setFieldValue('immobilie.address.ort', city || '');
                   } else {
                     formik.setFieldValue('immobilie.address.ort', '');

@@ -46,6 +46,7 @@ import {
 } from '@/services/api/private/Intigrations';
 import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
 import { hasValue, mergeAndShowDifferences, mergeArraysWithDiffrences } from '@/utils/hepler';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -202,6 +203,8 @@ function LoanApplication({ id }) {
       setTabValue(newValue);
       setGoToTab(newValue);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' }); // Smoothly scrolls to the top
+
     // setTabValue(newValue);
   };
 
@@ -448,32 +451,38 @@ function LoanApplication({ id }) {
                     <Box sx={accordian.household ? { display: 'block' } : { display: 'none' }}>
                       <Grid container columnSpacing={2} rowSpacing={2}>
                         <Grid item xs={12} sm={6}>
-                          <Applicant1
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                          />
+                          <ErrorBoundary>
+                            <Applicant1
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12} sm={6}>
-                          <Applicant2
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                          />
+                          <ErrorBoundary>
+                            <Applicant2
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12}>
-                          <ChildrenBlock
-                            child={childNumber}
-                            addChildren={addChildren}
-                            setChildValue={setChildValue}
-                            removeChild={removeChild}
-                            submitForms={submitForms}
-                            setSubmitForms={setSubmitForms}
-                            collectData={collectData}
-                            isChild={isChild}
-                            noChildren={clearChild}
-                            addIsChild={addIsChild}
-                          />
+                          <ErrorBoundary>
+                            <ChildrenBlock
+                              child={childNumber}
+                              addChildren={addChildren}
+                              setChildValue={setChildValue}
+                              removeChild={removeChild}
+                              submitForms={submitForms}
+                              setSubmitForms={setSubmitForms}
+                              collectData={collectData}
+                              isChild={isChild}
+                              noChildren={clearChild}
+                              addIsChild={addIsChild}
+                            />
+                          </ErrorBoundary>
                         </Grid>
                         <Grid item xs={12}>
                           <Box mt={2}>
@@ -517,17 +526,21 @@ function LoanApplication({ id }) {
                               </span>
                             </Typography>
                             <Box>
-                              <FinancialGroups />
+                              <ErrorBoundary>
+                                <FinancialGroups />
+                              </ErrorBoundary>
                             </Box>
                           </Box>
                         </Grid>
                         <Grid item xs={12}>
                           <Box mt={4}>
-                            <PropertyBlock
-                              submitForms={submitForms}
-                              setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                            />
+                            <ErrorBoundary>
+                              <PropertyBlock
+                                submitForms={submitForms}
+                                setSubmitForms={setSubmitForms}
+                                collectData={collectData}
+                              />
+                            </ErrorBoundary>
                           </Box>
                         </Grid>
                         <Grid item xs={12}>
@@ -536,10 +549,12 @@ function LoanApplication({ id }) {
                               <Translations text="ADDITIONAL_INFORMATION" />
                             </Typography>
                             <Box bgcolor={'#fff'} mb={3}>
-                              <AdditionalInformation
-                                submitForms={submitForms}
-                                setSubmitForms={setSubmitForms}
-                              />
+                              <ErrorBoundary>
+                                <AdditionalInformation
+                                  submitForms={submitForms}
+                                  setSubmitForms={setSubmitForms}
+                                />
+                              </ErrorBoundary>
                             </Box>
                           </Box>
                         </Grid>
@@ -575,7 +590,9 @@ function LoanApplication({ id }) {
                       </Typography>
                     </Stack>
                     <Box sx={accordian.banking ? { display: 'block' } : { display: 'none' }}>
-                      <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                      <ErrorBoundary>
+                        <BankDetails submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                      </ErrorBoundary>
                     </Box>
                   </Box>
                 </CustomTabPanel>
@@ -706,7 +723,7 @@ function LoanApplication({ id }) {
           xl={2}
           justifySelf={'end'}
           margin="0 auto"
-          sx={{ display: { md: 'none', lg: 'block' } }}>
+          sx={{ display: { xs: 'none', sm: 'none', md: 'none', lg: 'block' } }}>
           {/* {hasValue(diffrenceData) && diffrenceData && caseId && (
             <Box
               as={Card}
