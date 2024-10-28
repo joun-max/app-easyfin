@@ -37,9 +37,10 @@ const AppBarContent = (props) => {
           accessToken: res.data.accessToken,
           role: 'admin'
         });
+        router.push('/dashboard');
         setTimeout(() => {
           router.reload();
-        }, 500);
+        }, 1500);
       } else {
         setLoading(false);
         toast.error('Failed to switch account');

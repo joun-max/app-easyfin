@@ -24,7 +24,6 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
   const [findCity, setFindCity] = useState(false);
   useEffect(() => {
     if (formik.values.zip) {
-      console.log('formik.values', formik.values.zip);
       setCities(zipCity.filter((item) => item.PLZ === formik.values.zip));
     }
   }, [findCity]);
@@ -260,7 +259,11 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
                   type="text"
                   name="zip"
                   value={formik.values.zip}
-                  onChange={formik.handleChange}
+                  onChange={(e) => {
+                    formik.handleChange(e);
+                    setFindCity(false);
+                    formik.setFieldValue('city', '');
+                  }}
                   onBlur={(e) => {
                     formik.handleBlur(e);
                     setFindCity((prev) => !prev);
@@ -275,34 +278,18 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
               <CsFormLabel className="required">
                 <Translations text="APPLICANT_FORM.CITY" />
               </CsFormLabel>
-
-              {/* <CsSelect
-                  name="city"
-                  value={formik.values.city}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}>
-                  {cities.map((item, index) => {
-                    return (
-                      <MenuItem
-                        key={item.PLZ + '_' + index}
-                        value={item.Ortstteil ? item.Ortstteil : item.Ort}>
-                        {item.Ort}
-                        {item.Ortstteil ? `(${item.Ortstteil})` : ''}
-                      </MenuItem>
-                    );
-                  })}
-                </CsSelect> */}
               <FormControl
                 size="small"
                 fullWidth
                 error={formik.touched.city && Boolean(formik.errors.city)}>
                 <Autocomplete
+                  key={formik.values.zip}
                   freeSolo
                   name="city"
                   onChange={(event, newValue) => {
-                    let city = newValue.Ortstteil
-                      ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                      : newValue.Ort;
+                    let city = newValue?.Ortstteil
+                      ? newValue?.Ort + '(' + newValue?.Ortstteil + ')'
+                      : newValue?.Ort;
                     formik.setFieldValue('city', city || '');
                   }}
                   onInputChange={(event, newInputValue) => {

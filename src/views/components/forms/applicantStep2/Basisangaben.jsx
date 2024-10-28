@@ -203,7 +203,15 @@ function Basisangaben({
                   ? formik.values?.immobilie?.server?.address?.plz
                   : formik.values?.immobilie?.address?.plz
               }
-              onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
+              onChange={(e) => {
+                if (e.target.value.length <= 5) {
+                  formik.handleChange(e);
+                  // setFindCity(false);
+                  formik.setFieldValue('immobilie.address.ort', '');
+                } else {
+                  return () => {};
+                }
+              }}
               onBlur={() => setFindCity((prev) => !prev)}
             />
           </FieldWithTooltip>
@@ -225,12 +233,13 @@ function Basisangaben({
             }
             thirdPartyData={formik.values?.immobilie?.thirdParty?.address?.ort}>
             <CsAutoCompleteSM
+              key={formik.values?.immobilie?.address?.plz}
               freeSolo
               name="immobilie.address.ort"
               onChange={(event, newValue) => {
-                let city = newValue.Ortstteil
-                  ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                  : newValue.Ort;
+                let city = newValue?.Ortstteil
+                  ? newValue?.Ort + '(' + newValue?.Ortstteil + ')'
+                  : newValue?.Ort;
                 formik.setFieldValue('immobilie.address.ort', city || '');
               }}
               inputValue={

@@ -60,7 +60,7 @@ function FinanceRequest({ finAmount }) {
         applicantData?.financeRequirement?.financingModules,
         importData?.financeRequirement?.financingModules
       );
-      console.log('FINANCE_REQUIREMENT', mergeData);
+      
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -288,7 +288,7 @@ function FinanceRequest({ finAmount }) {
         ? finModule?.repaymentRequest?.RepaymentRateInPercent + ' %'
         : '';
     } else {
-      console.log(finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent);
+  
       return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
         ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %'
         : '';

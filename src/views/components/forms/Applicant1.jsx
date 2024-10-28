@@ -368,7 +368,15 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   name="livingSituation.address.plz"
                   value={formik.values.livingSituation?.address?.plz}
                   onBlur={() => setFindCity((prev) => !prev)}
-                  onChange={(e) => (e.target.value.length <= 5 ? formik.handleChange(e) : () => {})}
+                  onChange={(e) => {
+                    if (e.target.value.length <= 5) {
+                      formik.handleChange(e);
+                      // setFindCity(false);
+                      formik.setFieldValue('livingSituation.address.ort', '');
+                    } else {
+                      return () => {};
+                    }
+                  }}
                 />
               </FieldWithTooltip>
             </Grid>
@@ -380,12 +388,13 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 serverData={formik.values?.livingSituation?.address?.ort}
                 thirdPartyData={firstApplicantNewData?.livingSituation?.address?.ort}>
                 <CsAutoCompleteSM
+                  key={formik.values.livingSituation?.address?.plz}
                   freeSolo
                   name="livingSituation.address.ort"
                   onChange={(event, newValue) => {
-                    let city = newValue.Ortstteil
-                      ? newValue.Ort + '(' + newValue.Ortstteil + ')'
-                      : newValue.Ort;
+                    let city = newValue?.Ortstteil
+                      ? newValue?.Ort + '(' + newValue?.Ortstteil + ')'
+                      : newValue?.Ort;
                     formik.setFieldValue('livingSituation.address.ort', city || '');
                   }}
                   inputValue={formik.values?.livingSituation?.address?.ort}
@@ -517,9 +526,15 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         className="border_0 c_input"
                         name="livingSituation.previousAddress.plz"
                         value={formik.values.livingSituation?.previousAddress?.plz}
-                        onChange={(e) =>
-                          e.target.value.length <= 5 ? formik.handleChange(e) : () => {}
-                        }
+                        onChange={(e) => {
+                          if (e.target.value.length <= 5) {
+                            formik.handleChange(e);
+                            // setOldCities(false);
+                            formik.setFieldValue('livingSituation.previousAddress.ort', '');
+                          } else {
+                            return () => {};
+                          }
+                        }}
                         onBlur={() => setFindOldCity((prev) => !prev)}
                       />
                     </FieldWithTooltip>
@@ -532,6 +547,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       serverData={formik.values?.livingSituation?.previousAddress?.plz}
                       thirdPartyData={firstApplicantNewData?.livingSituation?.previousAddress?.plz}>
                       <CsAutoCompleteSM
+                        key={formik.values.livingSituation?.previousAddress?.plz}
                         freeSolo
                         name="livingSituation.previousAddress.ort"
                         onChange={(event, newValue) => {

@@ -188,28 +188,29 @@ const LoanApplications = ({ customers, partners }) => {
     }
   };
 
-  const createNewCustomer = async () => {
+  const createNewCustomer = async (row) => {
+    console.log('ACTIVE ROE', row);
     let customer = {
-      firstName: activeRow?.firstName,
-      lastName: activeRow?.lastName,
+      firstName: row?.firstName,
+      lastName: row?.lastName,
       addresses: [
         {
           type: 'FERIENHAUS',
-          address1: activeRow?.houseNo,
-          street: activeRow?.street,
-          city: activeRow?.ort,
-          zipCode: activeRow?.plz,
-          country: activeRow?.country,
+          address1: row?.address?.houseNo,
+          street: row?.address?.street,
+          city: row?.address?.ort,
+          zipCode: row?.address?.plz,
+          country: row?.address?.country,
           isMain: true
         }
       ]
     };
     setLoading(true);
     try {
-      let res = await createCustomer(customer);
+      let res = await createCustomer({ customer, appId: row?.id });
 
       if (res && res.success) {
-        route.push(`/customers/${res?.customer?.profileId}/overview`);
+        route.push(`/customers/${res?.data?.customer?._id}/overview`);
         setLoading(false);
       } else {
         toast.error('Failed to create customer');
