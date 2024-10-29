@@ -40,6 +40,7 @@ import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import SideBarHeader from '@/views/components/SideBarHeader';
 import DialogAlert from '@/views/components/DialogAlert';
 import { createCustomer } from '@/services/api/private/Customer';
+import LeadForm from '@/views/components/forms/LeadForm';
 
 const LoanApplications = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
@@ -546,12 +547,16 @@ const LoanApplications = ({ customers, partners }) => {
             </IconButton>
           </Box>
         </Stack>
-        <CreateLoan
-          close={newApplicantForm}
-          reload={setReload}
-          customers={customers}
-          partners={partners}
-        />
+        {customers && customers.length > 0 ? (
+          <CreateLoan
+            close={newApplicantForm}
+            reload={setReload}
+            customers={customers}
+            partners={partners}
+          />
+        ) : (
+          <LeadForm close={newApplicantForm} reload={setReload} />
+        )}
       </Drawer>
 
       {/* Export to europase */}
