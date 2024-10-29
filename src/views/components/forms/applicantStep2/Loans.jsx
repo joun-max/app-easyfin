@@ -300,9 +300,14 @@ function Loans({
                         </Typography>
                         <FormControl fullWidth>
                           <CsSelectSM
+                            placeholder="Wähle bitte"
                             name={`loanList[${index}].loan['@type']`}
                             value={item?.loan['@type']}
+                            displayEmpty
                             onChange={formik.handleChange}>
+                            <MenuItem value="">
+                              <Translations text="COMMON.SELECT" />
+                            </MenuItem>
                             <MenuItem value={ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN}>
                               {getLoanTypeName(ExisitingLoanEnum.BESTEHENDES_BAUSPARDARLEHEN)}
                             </MenuItem>
@@ -386,7 +391,7 @@ function Loans({
                                       sx={{ background: '#fff' }}
                                       name={`loanList[${index}].loan.lender`}
                                       {...params}
-                                      placeholder="Select bank"
+                                      placeholder="Wähle bitte"
                                     />
                                   )}
                                 />

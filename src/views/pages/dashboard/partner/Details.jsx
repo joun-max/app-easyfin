@@ -164,8 +164,8 @@ function Details({ id }) {
       setRevisionAlert(false);
       setStatusState((prev) => ({
         ...prev,
-        [revisionSectionKey]: {
-          ...prev[revisionSectionKey],
+        [key]: {
+          ...prev[key],
           isVerified: false
         }
       }));
@@ -2237,29 +2237,29 @@ function Details({ id }) {
       </Popover>
       {/* Review approve dialog */}
       <DialogAlert
-        title="Are you sure, you want to verify this section"
-        subtitle="'All comment will be removed after verifing it'"
+        title="Sind Sie sicher, dass Sie diesen Abschnitt überprüfen möchten?"
+        subtitle="Alle Kommentare werden nach Überprüfung entfernt."
         close={() => verifyToggler('', false)}
         open={revisionAlert}
         action={() => finalSubmitComment(revisionSectionKey)}
       />
       {/* DECLINE alert */}
       <DialogAlert
-        title="Are you sure, you want this to decline?"
-        subtitle="This action is irreversible, you will not be undo this after deletion process."
+        title="Sind Sie sicher, dass Sie das ablehnen wollen?"
+        subtitle="Dieser Vorgang ist irreversibel, Sie können ihn nach dem Löschvorgang nicht mehr rückgängig machen."
         close={() => handleAlertClose('DECLINE')}
         open={deleteAlert}
         action={() => PartnerStatusChange('DECLINE')}
       />
       {/* APPROVE alert */}
-      {console.log(user?.roleId, userRoledata?.parentId, user?.roleId === userRoledata?.parentId)}
+
       {user?.roleId === userRoledata?.parentId ? (
         <DialogAlert
-          title="Are you sure, you want this to approve?"
+          title="Sind Sie sicher, dass Sie das genehmigen wollen?"
           subtitle={
             getRole() === 'OWNER'
-              ? 'This action will create the partner to this system.'
-              : 'Company will be notified to further approve the partner, after onwards partner will be active.'
+              ? 'Mit dieser Aktion wird der Partner zu diesem System erstellt.'
+              : 'Das Unternehmen wird benachrichtigt, um den Partner weiter zu genehmigen, danach wird der Partner aktiv.'
           }
           close={() => handleAlertClose('APPROVE')}
           open={approvAlert}
@@ -2267,19 +2267,19 @@ function Details({ id }) {
         />
       ) : userRoledata?.approvedByPartner === false ? (
         <DialogAlert
-          title="Partner have not approved it."
-          subtitle="This is sub-partner. Need approval from partner first to approve it"
+          title="Partner haben es nicht genehmigt."
+          subtitle="Dies ist ein Unterpartner. Benötigt zuerst die Zustimmung des Partners, um es zu genehmigen"
           close={() => handleAlertClose('APPROVE')}
           open={approvAlert}
           // action={() => {}}
         />
       ) : (
         <DialogAlert
-          title="Are you sure, you want this to approve?"
+          title="Sind Sie sicher, dass Sie das genehmigen wollen?"
           subtitle={
             getRole() === 'OWNER'
-              ? 'This action will create the partner to this system.'
-              : 'Company will be notified to further approve the partner, after onwards partner will be active.'
+              ? 'Mit dieser Aktion wird der Partner zu diesem System erstellt.'
+              : 'Das Unternehmen wird benachrichtigt, um den Partner weiter zu genehmigen, danach wird der Partner aktiv.'
           }
           close={() => handleAlertClose('APPROVE')}
           open={approvAlert}
@@ -2289,8 +2289,8 @@ function Details({ id }) {
 
       {/* REVISION alert */}
       <DialogAlert
-        title="Are you sure, you want to continoue?"
-        subtitle="This action will resend the application for revision"
+        title="Sind Sie sicher, dass Sie weitermachen wollen?"
+        subtitle="Mit dieser Aktion wird der Antrag zur Überarbeitung weitergeleitet."
         close={() => handleAlertClose('REVISION')}
         open={reviewAlert}
         action={() => PartnerStatusChange('REVISION')}

@@ -190,7 +190,6 @@ const LoanApplications = ({ customers, partners }) => {
   };
 
   const createNewCustomer = async (row) => {
-    console.log('ACTIVE ROE', row);
     let customer = {
       firstName: row?.firstName,
       lastName: row?.lastName,

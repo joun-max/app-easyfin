@@ -56,7 +56,12 @@ function BankDetails({ submitForms, setSubmitForms }) {
       name: applicantData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
         ?.firstName
     };
-    let owr = [applicantOne, applicantTwo];
+    let owr;
+    if (applicantTwo?.name) {
+      owr = [applicantOne, applicantTwo];
+    } else {
+      owr = [applicantOne, applicantTwo];
+    }
     setOwners(owr);
   }, []);
 
@@ -82,13 +87,18 @@ function BankDetails({ submitForms, setSubmitForms }) {
   };
   return (
     <form>
+      {console.log('OWNER', owners)}
       <Grid container spacing={4}>
         <Grid item xs={12} sm={5}>
           <Typography as="label" variant="label1" mb={1}>
             <Translations text="ACCOUNT_OWNER" />
           </Typography>
-          
+
           <Autocomplete
+            key={
+              applicantData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                ?.firstName
+            }
             multiple
             size="small"
             sx={{ width: 300 }}

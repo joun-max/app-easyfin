@@ -10,13 +10,17 @@ function VerifyContent({ statusState, section, keyItem, saveStatus }) {
           size="small"
           className="verified"
           onClick={() => saveStatus(section, keyItem, true)}>
+          {console.log()}
           <Icon
             icon="lets-icons:check-fill"
             width={30}
             color={
               statusState?.[section]?.items.find((k) => k.key === keyItem && k.isVerified === true)
                 ? '#2fa12f'
-                : statusState?.[section]?.['isVerified'] === true
+                : statusState?.[section]?.['isVerified'] === true &&
+                    !statusState?.[section]?.items.find(
+                      (k) => k.key === keyItem && k.isVerified === false
+                    )
                   ? '#2fa12f'
                   : ''
             }

@@ -471,6 +471,7 @@ const AuthProvider = ({ children }) => {
     let total2 = 0;
 
     const getTotalMortgae = (loans) => {
+      if (!loans) return 0;
       const totalMortgage = loans.reduce((sum, item) => {
         // Check if rentCapture and rentMonthly exist, if not return sum unchanged
         return sum + (item.mortgage || 0);

@@ -125,9 +125,10 @@ function ImmobileBlocks() {
                             Darlehensgeber
                           </Typography>
                           <Typography as="p" variant="label2">
+                            
                             {parsedLenders[item?.loan?.lender?.productProvider]
                               ? parsedLenders[item?.loan?.lender?.productProvider]
-                              : parsedLenders[item?.loan?.lender?.name]}
+                              : item?.loan?.lender?.name}
                           </Typography>
                         </Box>
                         <Box>

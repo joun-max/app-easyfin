@@ -55,13 +55,19 @@ const Dashboard = () => {
     <>
       <Grid container spacing={8} mb={12}>
         <Grid item xs={12} sm={4}>
-          <AnalyticCard title="Anträge" subtitle="" percentage="6" />
+          <ErrorBoundary>
+            <AnalyticCard title="Anträge" subtitle="" percentage="6" />
+          </ErrorBoundary>
         </Grid>
         <Grid item xs={12} sm={4}>
-          <AnalyticCard title="Bestandsübertragungen" percentage="85" />
+          <ErrorBoundary>
+            <AnalyticCard title="Bestandsübertragungen" percentage="85" />
+          </ErrorBoundary>
         </Grid>
         <Grid item xs={12} sm={4}>
-          <AnalyticCard title="Ranking" percentage="90" />
+          <ErrorBoundary>
+            <AnalyticCard title="Ranking" percentage="90" />
+          </ErrorBoundary>
         </Grid>
       </Grid>
       <Grid container spacing={8} mb={12}>

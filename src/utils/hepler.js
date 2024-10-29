@@ -361,7 +361,6 @@ export const removeUndefinedValues = (obj) => {
 };
 
 export const mergeAndShowDifferences = (arr1 = [], arr2 = [], a) => {
-  if (a) console.log('server', arr1, arr2);
   const merged = [];
 
   if (arr2 && arr2.length === 0) return arr1;
@@ -453,7 +452,6 @@ export const compareObjects = (obj1 = {}, obj2 = {}) => {
 };
 
 export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
-  console.log('aaaaaaaaaa', arr1, arr2);
   // Return false if either array is null or undefined
   if (!arr1 || arr1.length <= 0) {
     return true; // diffrence if arr1 empty
@@ -469,7 +467,7 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
       (typeof value === 'object' && value !== null && Object.keys(value).length === 0)
     );
   };
-  console.log('#########', arr1);
+
   // Step 1: Create a map for arr1 based on '_id'
   const arr1Map = new Map(arr1.map((item) => [item._id, item]));
 
@@ -590,13 +588,6 @@ export const mergeArraysWithDiffrences = (serverData, thirdPartyData) => {
 
       // Compare values
       for (const key in normalizedThirdPartyItem) {
-        console.log(
-          'MATCHING',
-          key,
-          normalizedThirdPartyItem[key] !== normalizedServerItem[key],
-          normalizedThirdPartyItem[key],
-          normalizedServerItem[key]
-        );
         if (key !== '_id' && normalizedThirdPartyItem[key] !== normalizedServerItem[key]) {
           isDifferent = true;
           break;
@@ -630,7 +621,7 @@ export const mergeArraysWithDiffrences = (serverData, thirdPartyData) => {
       dateOfBirth: moment(serverItem.dateOfBirth).format('YYYY-MM-DD')
     });
   });
-  console.log(999999, mergedData);
+
   return mergedData;
 };
 
@@ -663,6 +654,7 @@ function deepCompareValues(serverObj, thirdPartyObj) {
 }
 
 export const mergeImmobileWithDifferences = (serverData = [], thirdPartyData = []) => {
+  if (serverData.length > 0 && thirdPartyData.length === 0) return serverData;
   const mergedData = [];
   const serverMap = new Map(serverData.map((item) => [item._id, item]));
 
@@ -754,8 +746,6 @@ export const mergeImmobileObjects = (serverObj = {}, thirdPartyObj = {}) => {
 
   return mergedObject;
 };
-
-
 
 export const euCountry = [
   'DE',
