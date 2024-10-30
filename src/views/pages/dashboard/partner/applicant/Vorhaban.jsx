@@ -205,7 +205,17 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   const loanTypeHandler = (e) => {
     let val = e;
     setLoanType(val);
-    formik.setFieldValue('finPurpose', {});
+    if (val !== FinancePurposeEnum.KAUF && val !== FinancePurposeEnum.KAUF_NEUBAU_VOM_BAUTRAEGER) {
+      if (val === FinancePurposeEnum.NEUBAU) {
+        formik.setFieldValue('finPurpose', {});
+        formik.setFieldValue('finPurpose.incidentalCosts.realEstateTransferTax.worth', 6);
+        formik.setFieldValue('finPurpose.incidentalCosts.realEstateTransferTax.unit', 'PROZENT');
+        formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.worth', 2);
+        formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
+      } else {
+        formik.setFieldValue('finPurpose', {});
+      }
+    }
     formik.setFieldValue('finPurpose["@type"]', val);
 
     financialNeedsCalculation(formik, val);
