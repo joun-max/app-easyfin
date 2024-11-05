@@ -73,7 +73,7 @@ export const EurospaceAccountAdd = (data) => {
     });
 };
 
-export const EurospaceAccountEnvMode = (id,data) => {
+export const EurospaceAccountEnvMode = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -184,6 +184,19 @@ export const getDiffrenceLoanAppApi = (id, data) => {
   };
   return axios
     .post(`${configs.api}/integrations/${id}/europace/export/difference`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const ExportLists = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/loan-applications/${id}/export-details`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

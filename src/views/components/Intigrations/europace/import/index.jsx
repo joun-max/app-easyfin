@@ -34,6 +34,7 @@ import Imp3 from '@/images/mat4.png';
 import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private/Intigrations';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import moment from 'moment';
 
 function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);
@@ -99,6 +100,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
   };
 
   const importData = async () => {
+    console.log('importId', importId);
     try {
       setSaveLoading(true);
       if (importId) {
@@ -380,6 +382,26 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
             </Box>
           )}
         </Grid>
+
+        {newData?.households?.['0']?.childCapture?.children &&
+          newData?.households?.['0']?.childCapture?.children.length > 0 && (
+            <Grid item xs={6}>
+              <Box border="1px solid #c7c4c4" borderRadius={1} p={2}>
+                <Typography as="p" variant="label1">
+                  Kinder
+                </Typography>
+                <Box mt={4}>
+                  {newData?.households?.['0']?.childCapture?.children.map((child, index) => {
+                    return (
+                      <Typography as="p">
+                        {child?.name} ({moment(child?.dateOfBirth).format('DD-MM-YYYY')})
+                      </Typography>
+                    );
+                  })}
+                </Box>
+              </Box>
+            </Grid>
+          )}
         {!!Object.values(newData.financeObject?.immobilie?.address) && (
           <>
             <Grid item xs={12}>

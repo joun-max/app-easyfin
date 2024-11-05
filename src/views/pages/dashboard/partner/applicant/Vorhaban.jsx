@@ -214,6 +214,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
         formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
       } else {
         formik.setFieldValue('finPurpose', {});
+        formik.setFieldValue('finPurpose.incidentalCosts.realEstateTransferTax.worth', 6);
+        formik.setFieldValue('finPurpose.incidentalCosts.realEstateTransferTax.unit', 'PROZENT');
+        formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.worth', 2);
+        formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'PROZENT');
       }
     }
     formik.setFieldValue('finPurpose["@type"]', val);

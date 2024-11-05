@@ -428,7 +428,7 @@ export const mergeArrayObjects = (arr1 = [], arr2 = []) => {
   return merged;
 };
 
-export const compareObjects = (obj1 = {}, obj2 = {}) => {
+export const compareObjects = (obj1 = {}, obj2 = {}, a) => {
   // Step 1: Check if both inputs are valid objects
   if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
     return true; // If either is not a valid object, consider them different
@@ -442,8 +442,17 @@ export const compareObjects = (obj1 = {}, obj2 = {}) => {
     const val1 = obj1[key];
     const val2 = obj2[key];
 
-    // Check if values are different or one object is missing a key
-    if (val1 !== val2) {
+    // Check if values are objects themselves
+    const areObjects =
+      typeof val1 === 'object' && val1 !== null && typeof val2 === 'object' && val2 !== null;
+
+    if (areObjects) {
+      // Recursive comparison for nested objects
+      if (compareObjects(val1, val2)) {
+        return true; // Difference found in nested object, return true
+      }
+    } else if (val1 !== val2) {
+      // Direct comparison for non-object values
       return true; // Difference found, return true
     }
   }
@@ -452,12 +461,15 @@ export const compareObjects = (obj1 = {}, obj2 = {}) => {
 };
 
 export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
-  // Return false if either array is null or undefined
+  if (a) debugger;
+
+  // Return true if arr1 is empty (considered different if no items to compare)
   if (!arr1 || arr1.length <= 0) {
-    return true; // diffrence if arr1 empty
+    return true;
   }
+  // Return false if arr2 is null or undefined (nothing to compare against)
   if (!arr2) {
-    return false; // No comparison if one of the arrays is null or undefined
+    return false;
   }
 
   // Helper function to check if a value is "empty" (empty string or empty object)
@@ -468,6 +480,32 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
     );
   };
 
+  // Helper function to compare two objects recursively
+  const compareObjects = (obj1, obj2) => {
+    if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
+      return obj1 !== obj2; // Directly compare if not both are objects
+    }
+
+    const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
+
+    for (let key of allKeys) {
+      const val1 = obj1[key];
+      const val2 = obj2[key];
+
+      const areObjects =
+        typeof val1 === 'object' && val1 !== null && typeof val2 === 'object' && val2 !== null;
+
+      if (areObjects) {
+        if (compareObjects(val1, val2)) {
+          return true; // Difference found in nested object
+        }
+      } else if (val1 !== val2 && !(isEmptyValue(val1) && isEmptyValue(val2))) {
+        return true; // Difference found
+      }
+    }
+    return false;
+  };
+
   // Step 1: Create a map for arr1 based on '_id'
   const arr1Map = new Map(arr1.map((item) => [item._id, item]));
 
@@ -475,28 +513,15 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
   for (let obj2 of arr2) {
     const obj1 = arr1Map.get(obj2._id) || {}; // Get matching object by '_id' from arr1, or treat as empty object if not found
 
-    // Get all unique keys from both objects
-    const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
-
-    // Compare all keys and values
-    for (let key of allKeys) {
-      const val1 = obj1[key];
-      const val2 = obj2[key];
-
-      // Ignore the comparison if both values are considered empty
-      if (isEmptyValue(val1) && isEmptyValue(val2)) {
-        continue;
-      }
-
-      // If values are different and not empty, return true
-      if (val1 !== val2) {
-        return true; // Difference found
-      }
+    // Check for differences between obj1 and obj2 recursively
+    if (compareObjects(obj1, obj2)) {
+      return true; // Difference found
     }
   }
 
   return false; // No differences found
 };
+
 
 export const compareArraysOfObject2 = (arr1 = [], arr2 = []) => {
   if (!arr1 || !Array.isArray(arr1)) return true;

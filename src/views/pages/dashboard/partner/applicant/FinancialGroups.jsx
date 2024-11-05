@@ -89,7 +89,8 @@ function FinancialGroups() {
       isDiffrence: caseid
         ? compareArrayOfObjects(
             applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
-            importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
+            importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
+            true
           )
         : false
     },
@@ -505,6 +506,10 @@ function FinancialGroups() {
 
   return (
     <>
+      {console.log(
+        applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
+        importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
+      )}
       <Stack
         direction="row"
         justifyContent="space-between"

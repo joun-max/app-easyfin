@@ -17,11 +17,11 @@ import {
   ListItemText,
   Button,
   FormHelperText,
-  LinearProgress
+  LinearProgress,
+  FormGroup
 } from '@mui/material';
 import { CsAutoComplete, CsSelect, CsTextField } from '@/@core/components/styledComponents';
 import {
-  EurospaceExportCheck,
   replaceExportToEuropaceApi,
   EurospaceIntigrationLists,
   ImportFromEuropaceApi,
@@ -56,7 +56,8 @@ function ExportToEuropace({ application, close }) {
   const initialState = {
     service: 'BAUFI_SMART',
     account: [],
-    applicant: ''
+    applicant: '',
+    isNew: false
   };
 
   const schema = yup.object({
@@ -202,7 +203,8 @@ function ExportToEuropace({ application, close }) {
     for (let index = 0; index < accounts.length; index++) {
       let sentData = {
         service: data.service,
-        integration: data.account[index]
+        integration: data.account[index],
+        isNew: data.isNew
       };
 
       try {
@@ -592,23 +594,47 @@ function ExportToEuropace({ application, close }) {
               </FormControl>
             </Grid>
             <Grid item xs={12}>
-              <Stack direction="row" gap={5} justifyContent="flex-end" mt={5}>
-                <Button variant="outlined" onClick={close}>
-                  <Translations text="COMMON.CANCEL" />
-                </Button>
-                {saveLoading ? (
-                  <LoadingButton
-                    loading
-                    loadingPosition="start"
-                    variant="outlined"
-                    sx={{ width: '105.7px', color: '#222' }}>
-                    Save
-                  </LoadingButton>
-                ) : (
-                  <Button variant="contained" type="submit">
-                    <Translations text="COMMON.SAVE" />
+              <Stack direction="row" gap={5} mt={5}>
+                <Box>
+                  <FormGroup>
+                    <FormControlLabel
+                      name="isNew"
+                      control={
+                        <Checkbox
+                          name="isNew"
+                          value={formik.values.isNew}
+                          onChange={(e) => formik.setFieldValue('isNew', e.target.checked === true)}
+                        />
+                      }
+                      label="Export as new"
+                    />
+                  </FormGroup>
+                </Box>
+                <Box
+                  ml="auto"
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 5
+                  }}>
+                  <Button variant="outlined" onClick={close}>
+                    <Translations text="COMMON.CANCEL" />
                   </Button>
-                )}
+                  {saveLoading ? (
+                    <LoadingButton
+                      loading
+                      loadingPosition="start"
+                      variant="outlined"
+                      sx={{ width: '105.7px', color: '#222' }}>
+                      Save
+                    </LoadingButton>
+                  ) : (
+                    <Button variant="contained" type="submit">
+                      <Translations text="COMMON.SAVE" />
+                    </Button>
+                  )}
+                </Box>
               </Stack>
             </Grid>
           </Grid>
