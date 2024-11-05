@@ -136,8 +136,9 @@ const LoanListHeader = (props) => {
                   <Box
                     key={filter}
                     sx={{ background: '#d1d1d1', borderRadius: '3px', padding: '0px 5px' }}>
+                    {console.log(filter)}
                     <Typography as="span" fontSize="12px" mr={2}>
-                      {finPurposeTypeMap(filters[filter])}
+                      {filter === 'purpose' ? finPurposeTypeMap(filters[filter]) : filters[filter]}
                     </Typography>
                     <Typography
                       as="span"
