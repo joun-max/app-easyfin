@@ -79,12 +79,16 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
   };
 
   const getTotalMortgae = (loans) => {
-    const totalMortgage = loans.reduce((sum, item) => {
-      // Check if rentCapture and rentMonthly exist, if not return sum unchanged
-      return sum + (item.mortgage || 0);
-    }, 0);
+    if (loans) {
+      const totalMortgage = loans.reduce((sum, item) => {
+        // Check if rentCapture and rentMonthly exist, if not return sum unchanged
+        return sum + (item.mortgage || 0);
+      }, 0);
 
-    return totalMortgage;
+      return totalMortgage;
+    } else {
+      return 0;
+    }
   };
 
   return (
