@@ -136,7 +136,7 @@ function CreateLoan({ close, customers, reload, partners }) {
                   <Autocomplete
                     name="customer"
                     onChange={(event, newValue) => {
-                      formik.setFieldValue('customer', newValue.id || '');
+                      formik.setFieldValue('customer', newValue?.id || '');
                     }}
                     size="small"
                     disablePortal

@@ -386,19 +386,33 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
         {newData?.households?.['0']?.childCapture?.children &&
           newData?.households?.['0']?.childCapture?.children.length > 0 && (
             <Grid item xs={6}>
-              <Box border="1px solid #c7c4c4" borderRadius={1} p={2}>
-                <Typography as="p" variant="label1">
-                  Kinder
-                </Typography>
-                <Box mt={4}>
-                  {newData?.households?.['0']?.childCapture?.children.map((child, index) => {
-                    return (
+              <Typography as="p" variant="label1" mb={2}>
+                Kinder
+              </Typography>
+              <Box mt={4}>
+                {newData?.households?.['0']?.childCapture?.children.map((child, index) => {
+                  return (
+                    <Box
+                      border="1px solid #c7c4c4"
+                      borderRadius={1}
+                      p={2}
+                      mb={2}
+                      sx={{ display: 'flex', direction: 'row', gap: 2 }}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="1.5em"
+                        height="1.5em"
+                        viewBox="0 0 24 24">
+                        <path
+                          fill="black"
+                          d="M7.5 2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2M6 7h3a2 2 0 0 1 2 2v5.5H9.5V22h-4v-7.5H4V9a2 2 0 0 1 2-2m8.5 5a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-1 3h6v4H18v3h-3v-3h-1.5z"></path>
+                      </svg>
                       <Typography as="p">
                         {child?.name} ({moment(child?.dateOfBirth).format('DD-MM-YYYY')})
                       </Typography>
-                    );
-                  })}
-                </Box>
+                    </Box>
+                  );
+                })}
               </Box>
             </Grid>
           )}

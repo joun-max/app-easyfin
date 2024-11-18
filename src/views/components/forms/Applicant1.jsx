@@ -44,14 +44,16 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
   const [findOldCity, setFindOldCity] = useState(false);
   const [showPreviousAddress, setShowPreviousAddress] = useState(false);
   useEffect(() => {
-    if (formik.values.livingSituation?.address?.plz) {
-      setCities(zipCity.filter((item) => item.PLZ === formik.values.livingSituation?.address?.plz));
+    if (formik.values?.livingSituation?.address?.plz) {
+      setCities(
+        zipCity.filter((item) => item.PLZ === formik.values?.livingSituation?.address?.plz)
+      );
     }
   }, [findCity]);
   useEffect(() => {
-    if (formik.values.livingSituation?.previousAddress?.plz) {
+    if (formik.values?.livingSituation?.previousAddress?.plz) {
       setOldCities(
-        zipCity.filter((item) => item.PLZ === formik.values.livingSituation?.previousAddress?.plz)
+        zipCity.filter((item) => item.PLZ === formik.values?.livingSituation?.previousAddress?.plz)
       );
     }
   }, [findOldCity]);
@@ -109,7 +111,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     row
                     aria-labelledby="demo-row-radio-buttons-group-label"
                     name={`personData.person.gender`}
-                    value={formik.values.personData?.person?.gender}
+                    value={formik.values?.personData?.person?.gender}
                     onChange={formik.handleChange}>
                     <FormControlLabel
                       sx={{ fontSize: '14px' }}
@@ -132,7 +134,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       formik.setFieldValue('personData.person.title.prof', e.target.checked)
                     }
                     name="personData.person.title.prof"
-                    checked={formik.values.personData?.person?.title?.prof}
+                    checked={formik.values?.personData?.person?.title?.prof}
                     control={<Checkbox />}
                     label="Prof."
                   />
@@ -142,7 +144,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       formik.setFieldValue('personData.person.title.dr', e.target.checked)
                     }
                     name="personData.person.title.dr"
-                    checked={formik.values.personData?.person?.title?.dr}
+                    checked={formik.values?.personData?.person?.title?.dr}
                     control={<Checkbox />}
                     label="Dr."
                   />
@@ -154,12 +156,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`personData.person.firstName`}
                 label={<Translations text="COMMON.FIRST_NAME" />}
-                serverData={formik.values.personData?.person?.firstName}
+                serverData={formik.values?.personData?.person?.firstName}
                 thirdPartyData={firstApplicantNewData?.personData?.person?.firstName}>
                 <CsTextFieldSM
                   fullWidth
                   name={`personData.person.firstName`}
-                  value={formik.values.personData?.person?.firstName}
+                  value={formik.values?.personData?.person?.firstName}
                   onChange={formik.handleChange}
                   error={
                     formik.touched.personData?.person?.firstName &&
@@ -177,12 +179,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`personData.person.lastName`}
                 label={<Translations text="COMMON.LAST_NAME" />}
-                serverData={formik.values.personData?.person?.lastName}
+                serverData={formik.values?.personData?.person?.lastName}
                 thirdPartyData={firstApplicantNewData?.personData?.person?.lastName}>
                 <CsTextFieldSM
                   fullWidth
                   name={`personData.person.lastName`}
-                  value={formik.values.personData?.person?.lastName}
+                  value={formik.values?.personData?.person?.lastName}
                   className="border_0 c_input"
                   onChange={formik.handleChange}
                   error={
@@ -201,14 +203,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`contactInfo.telephone.phonePrefix`}
                 label={<Translations text="COMMON.PHONE" />}
-                serverData={formik.values.contactInfo?.telephone?.phonePrefix}
+                serverData={formik.values?.contactInfo?.telephone?.phonePrefix}
                 thirdPartyData={firstApplicantNewData?.contactInfo?.telephone?.phonePrefix}>
                 <CsTextFieldSM
                   fullWidth
                   type="number"
                   className="border_0 c_input"
                   name={`contactInfo.telephone.phonePrefix`}
-                  value={formik.values.contactInfo?.telephone?.phonePrefix}
+                  value={formik.values?.contactInfo?.telephone?.phonePrefix}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -223,14 +225,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`contactInfo.telephone.phoneNumber`}
                 label={''}
-                serverData={formik.values.contactInfo?.telephone?.phoneNumber}
+                serverData={formik.values?.contactInfo?.telephone?.phoneNumber}
                 thirdPartyData={firstApplicantNewData?.contactInfo?.telephone?.phoneNumber}>
                 <CsTextFieldSM
                   fullWidth
                   type="number"
                   className="border_0 c_input"
                   name={`contactInfo.telephone.phoneNumber`}
-                  value={formik.values.contactInfo?.telephone?.phoneNumber}
+                  value={formik.values?.contactInfo?.telephone?.phoneNumber}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -240,13 +242,13 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`contactInfo.email`}
                 label={<Translations text="COMMON.EMAIL" />}
-                serverData={formik.values.contactInfo?.email}
+                serverData={formik.values?.contactInfo?.email}
                 thirdPartyData={firstApplicantNewData?.contactInfo?.email}>
                 <CsTextFieldSM
                   fullWidth
                   type="email"
                   name={`contactInfo.email`}
-                  value={formik.values.contactInfo?.email}
+                  value={formik.values?.contactInfo?.email}
                   className="border_0 c_input"
                   onChange={formik.handleChange}
                   error={
@@ -261,14 +263,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`personData.dob`}
                 label={<Translations text="HOUSEHOLD.DOB" />}
-                serverData={formik.values.personData?.dob}
+                serverData={formik.values?.personData?.dob}
                 thirdPartyData={firstApplicantNewData?.personData?.dob}>
                 <CsTextFieldSM
                   fullWidth
                   type="date"
                   className="border_0 c_input"
                   name={`personData.dob`}
-                  value={serverDateFormat(formik.values.personData?.dob)}
+                  value={serverDateFormat(formik.values?.personData?.dob)}
                   onChange={formik.handleChange}
                   inputProps={{
                     max: moment().format('YYYY-MM-DD')
@@ -281,14 +283,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`personData.birthPlace`}
                 label={<Translations text="HOUSEHOLD.BIRTH_PLACE" />}
-                serverData={formik.values.personData?.birthPlace}
+                serverData={formik.values?.personData?.birthPlace}
                 thirdPartyData={firstApplicantNewData?.personData?.birthPlace}>
                 <CsTextFieldSM
                   fullWidth
                   type="text"
                   className="border_0 c_input"
                   name={`personData.birthPlace`}
-                  value={formik.values.personData?.birthPlace}
+                  value={formik.values?.personData?.birthPlace}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -298,7 +300,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`contactInfo.additionalInfo`}
                 label={<Translations text="HOUSEHOLD.FURTHER_CONTACT_OPTION" />}
-                serverData={formik.values.contactInfo?.additionalInfo}
+                serverData={formik.values?.contactInfo?.additionalInfo}
                 thirdPartyData={firstApplicantNewData?.contactInfo?.additionalInfo}>
                 <CsTextAreaSM
                   fullWidth
@@ -306,7 +308,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   rows={1}
                   sx={{ minHeight: '30px' }}
                   name={`contactInfo.additionalInfo`}
-                  value={formik.values.contactInfo?.additionalInfo}
+                  value={formik.values?.contactInfo?.additionalInfo}
                   className="text_area"
                   onChange={formik.handleChange}
                 />
@@ -325,14 +327,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name="livingSituation.address.street"
                 label={<Translations text="COMMON.ADDRESS.STREET" />}
-                serverData={formik.values.livingSituation?.address?.street}
+                serverData={formik.values?.livingSituation?.address?.street}
                 thirdPartyData={firstApplicantNewData?.livingSituation?.address?.street}>
                 <CsTextFieldSM
                   fullWidth
                   type="text"
                   className="border_0 c_input"
                   name="livingSituation.address.street"
-                  value={formik.values.livingSituation?.address?.street}
+                  value={formik.values?.livingSituation?.address?.street}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -342,14 +344,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name="livingSituation.address.houseNo"
                 label={<Translations text="COMMON.ADDRESS.HOUSE_NO" />}
-                serverData={formik.values.livingSituation?.address?.houseNo}
+                serverData={formik.values?.livingSituation?.address?.houseNo}
                 thirdPartyData={firstApplicantNewData?.livingSituation?.address?.houseNo}>
                 <CsTextFieldSM
                   fullWidth
                   type="text"
                   className="border_0 c_input"
                   name="livingSituation.address.houseNo"
-                  value={formik.values.livingSituation?.address?.houseNo}
+                  value={formik.values?.livingSituation?.address?.houseNo}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -359,14 +361,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name="livingSituation.address.plz"
                 label={<Translations text="COMMON.ADDRESS.ZIP" />}
-                serverData={formik.values.livingSituation?.address?.plz}
+                serverData={formik.values?.livingSituation?.address?.plz}
                 thirdPartyData={firstApplicantNewData?.livingSituation?.address?.plz}>
                 <CsTextFieldSM
                   fullWidth
                   type="text"
                   className="border_0 c_input"
                   name="livingSituation.address.plz"
-                  value={formik.values.livingSituation?.address?.plz}
+                  value={formik.values?.livingSituation?.address?.plz}
                   onBlur={() => setFindCity((prev) => !prev)}
                   onChange={(e) => {
                     if (e.target.value.length <= 5) {
@@ -388,7 +390,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 serverData={formik.values?.livingSituation?.address?.ort}
                 thirdPartyData={firstApplicantNewData?.livingSituation?.address?.ort}>
                 <CsAutoCompleteSM
-                  key={formik.values.livingSituation?.address?.plz}
+                  key={formik.values?.livingSituation?.address?.plz}
                   freeSolo
                   name="livingSituation.address.ort"
                   onChange={(event, newValue) => {
@@ -432,18 +434,18 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   type="date"
                   className="border_0 c_input"
                   name="livingSituation.residenseSince"
-                  value={serverDateFormat(formik.values.livingSituation?.residenseSince)}
+                  value={serverDateFormat(formik.values?.livingSituation?.residenseSince)}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
             </Grid>
 
-            {serverDateFormat(formik.values.livingSituation?.residenseSince) &&
+            {serverDateFormat(formik.values?.livingSituation?.residenseSince) &&
             !showPreviousAddress ? (
               <Grid item xs={12} sm={7}>
                 <Typography as="p">&nbsp;</Typography>
                 {new Date().getFullYear() -
-                  moment(formik.values.livingSituation?.residenseSince).format('YYYY') >=
+                  moment(formik.values?.livingSituation?.residenseSince).format('YYYY') >=
                   3 && (
                   <Button
                     variant="outlined"
@@ -463,9 +465,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
 
             {(showPreviousAddress ||
               new Date().getFullYear() -
-                moment(formik.values.livingSituation?.residenseSince).format('YYYY') <=
+                moment(formik.values?.livingSituation?.residenseSince).format('YYYY') <=
                 2) &&
-              formik.values.livingSituation?.residenseSince && (
+              formik.values?.livingSituation?.residenseSince && (
                 <>
                   <Grid item xs={12}>
                     <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
@@ -489,7 +491,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         type="text"
                         className="border_0 c_input"
                         name="livingSituation.previousAddress.street"
-                        value={formik.values.livingSituation?.previousAddress?.street}
+                        value={formik.values?.livingSituation?.previousAddress?.street}
                         onChange={formik.handleChange}
                       />
                     </FieldWithTooltip>
@@ -508,7 +510,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         type="text"
                         className="border_0 c_input"
                         name="livingSituation.previousAddress.houseNo"
-                        value={formik.values.livingSituation?.previousAddress?.houseNo}
+                        value={formik.values?.livingSituation?.previousAddress?.houseNo}
                         onChange={formik.handleChange}
                       />
                     </FieldWithTooltip>
@@ -525,7 +527,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         type="text"
                         className="border_0 c_input"
                         name="livingSituation.previousAddress.plz"
-                        value={formik.values.livingSituation?.previousAddress?.plz}
+                        value={formik.values?.livingSituation?.previousAddress?.plz}
                         onChange={(e) => {
                           if (e.target.value.length <= 5) {
                             formik.handleChange(e);
@@ -547,7 +549,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       serverData={formik.values?.livingSituation?.previousAddress?.plz}
                       thirdPartyData={firstApplicantNewData?.livingSituation?.previousAddress?.plz}>
                       <CsAutoCompleteSM
-                        key={formik.values.livingSituation?.previousAddress?.plz}
+                        key={formik.values?.livingSituation?.previousAddress?.plz}
                         freeSolo
                         name="livingSituation.previousAddress.ort"
                         onChange={(event, newValue) => {
@@ -603,7 +605,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   <CsSelectSM
                     className="border_0 c_input"
                     name="personData.maritalStatus['@type']"
-                    value={formik.values.personData?.maritalStatus?.['@type']}
+                    value={formik.values?.personData?.maritalStatus?.['@type']}
                     onChange={formik.handleChange}>
                     <MenuItem value="">
                       --
@@ -634,7 +636,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               {['GETRENNT_LEBEND', 'LEBENSPARTNERSCHAFT', 'VERHEIRATET'].includes(
-                formik.values.personData?.maritalStatus?.['@type']
+                formik.values?.personData?.maritalStatus?.['@type']
               ) && (
                 <>
                   <FieldWithTooltip
@@ -650,7 +652,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         row
                         aria-labelledby="demo-row-radio-buttons-group-label"
                         name={`personData.maritalStatus.separateGoodAgreed`}
-                        value={formik.values.personData?.maritalStatus?.separateGoodAgreed}
+                        value={formik.values?.personData?.maritalStatus?.separateGoodAgreed}
                         onChange={formik.handleChange}>
                         <FormControlLabel
                           sx={{ fontSize: '14px' }}
@@ -681,7 +683,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   <CsSelectSM
                     className="border_0 c_input"
                     name="personData.nationality"
-                    value={formik.values.personData?.nationality}
+                    value={formik.values?.personData?.nationality}
                     onChange={formik.handleChange}>
                     {countries.map((country) => {
                       return (
@@ -699,26 +701,26 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`financialData.taxId`}
                 label={<Translations text="HOUSEHOLD.TAX_ID" />}
-                serverData={formik.values.financialData?.taxId}
+                serverData={formik.values?.financialData?.taxId}
                 thirdPartyData={firstApplicantNewData?.financialData?.taxId}>
                 <CsTextFieldSM
                   fullWidth
                   type="text"
                   className="border_0 c_input"
                   name="financialData.taxId"
-                  value={formik.values.financialData?.taxId}
+                  value={formik.values?.financialData?.taxId}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
             </Grid>
-            {!euCountry.includes(formik.values.personData?.nationality) && (
+            {!euCountry.includes(formik.values?.personData?.nationality) && (
               <>
                 <Grid item xs={12} sm={4}>
                   <FieldWithTooltip
                     action={switchValueAction}
                     name={`personData.notEUCitizen.inGermanySince`}
                     label={<Translations text="HOUSEHOLD.IN_GERMANY_SINCE" />}
-                    serverData={formik.values.personData?.notEUCitizen?.inGermanySince}
+                    serverData={formik.values?.personData?.notEUCitizen?.inGermanySince}
                     thirdPartyData={
                       firstApplicantNewData?.personData?.notEUCitizen?.inGermanySince
                     }>
@@ -728,7 +730,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       className="border_0 c_input"
                       name="personData.notEUCitizen.inGermanySince"
                       value={serverDateFormat(
-                        formik.values.personData?.notEUCitizen?.inGermanySince
+                        formik.values?.personData?.notEUCitizen?.inGermanySince
                       )}
                       onChange={formik.handleChange}
                     />
@@ -739,7 +741,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     action={switchValueAction}
                     name={`personData.notEUCitizen.residencePermit['@type']`}
                     label={<Translations text="HOUSEHOLD.RESIDENCE_PERMIT" />}
-                    serverData={formik.values.personData?.notEUCitizen?.residencePermit?.['@type']}
+                    serverData={formik.values?.personData?.notEUCitizen?.residencePermit?.['@type']}
                     thirdPartyData={
                       firstApplicantNewData?.personData?.notEUCitizen?.residencePermit?.['@type']
                     }>
@@ -748,7 +750,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         className="border_0 c_input"
                         name="personData.notEUCitizen.residencePermit['@type']"
                         value={
-                          formik.values.personData?.notEUCitizen?.residencePermit?.['@type'] || ''
+                          formik.values?.personData?.notEUCitizen?.residencePermit?.['@type'] || ''
                         }
                         onChange={formik.handleChange}>
                         <MenuItem value="">
@@ -771,7 +773,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   </FieldWithTooltip>
                 </Grid>
                 {['VISUM', 'AUFENTHALTSERLAUBNIS'].includes(
-                  formik.values.personData?.notEUCitizen?.residencePermit?.['@type']
+                  formik.values?.personData?.notEUCitizen?.residencePermit?.['@type']
                 ) && (
                   <>
                     <Grid item xs={12} sm={6}>
@@ -780,7 +782,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         name={`personData.notEUCitizen.residencePermit.limitedTo`}
                         label={<Translations text="HOUSEHOLD.LIMITED_UNTILL" />}
                         serverData={
-                          formik.values.personData?.notEUCitizen?.residencePermit?.limitedTo
+                          formik.values?.personData?.notEUCitizen?.residencePermit?.limitedTo
                         }
                         thirdPartyData={
                           firstApplicantNewData?.personData?.notEUCitizen?.residencePermit
@@ -792,7 +794,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                           className="border_0 c_input"
                           name="personData.notEUCitizen.residencePermit.limitedTo"
                           value={serverDateFormat(
-                            formik.values.personData?.notEUCitizen?.residencePermit?.limitedTo
+                            formik.values?.personData?.notEUCitizen?.residencePermit?.limitedTo
                           )}
                           onChange={formik.handleChange}
                         />
@@ -804,7 +806,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         name={`personData.notEUCitizen.residencePermit.workPermit['@type']`}
                         label={<Translations text="HOUSEHOLD.WORK_PERMIT" />}
                         serverData={
-                          formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
+                          formik.values?.personData?.notEUCitizen?.residencePermit?.workPermit?.[
                             '@type'
                           ]
                         }
@@ -817,9 +819,8 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                             className="border_0 c_input"
                             name="personData.notEUCitizen.residencePermit.workPermit['@type']"
                             value={
-                              formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
-                                '@type'
-                              ]
+                              formik.values?.personData?.notEUCitizen?.residencePermit
+                                ?.workPermit?.['@type']
                             }
                             onChange={formik.handleChange}>
                             <MenuItem value="ARBEITSERLAUBNIS_VORHANDEN">
@@ -830,7 +831,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         </FormControl>
                       </FieldWithTooltip>
                     </Grid>
-                    {formik.values.personData?.notEUCitizen?.residencePermit?.workPermit?.[
+                    {formik.values?.personData?.notEUCitizen?.residencePermit?.workPermit?.[
                       '@type'
                     ] === 'ARBEITSERLAUBNIS_VORHANDEN' && (
                       <Grid item xs={12} sm={6}>
@@ -839,7 +840,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                           name={`personData.notEUCitizen.residencePermit.workPermit.limitedTo`}
                           label={<Translations text="HOUSEHOLD.WORK_PERMIT_LIMITED_UNTILL" />}
                           serverData={
-                            formik.values.personData?.notEUCitizen?.residencePermit?.workPermit
+                            formik.values?.personData?.notEUCitizen?.residencePermit?.workPermit
                               ?.limitedTo
                           }
                           thirdPartyData={
@@ -852,7 +853,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                             className="border_0 c_input"
                             name="personData.notEUCitizen.residencePermit.workPermit.limitedTo"
                             value={serverDateFormat(
-                              formik.values.personData?.notEUCitizen?.residencePermit?.workPermit
+                              formik.values?.personData?.notEUCitizen?.residencePermit?.workPermit
                                 ?.limitedTo
                             )}
                             onChange={formik.handleChange}
@@ -873,13 +874,13 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`financialData.occupation['@type']`}
                 label={<Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT" />}
-                serverData={formik.values.financialData?.occupation?.['@type']}
+                serverData={formik.values?.financialData?.occupation?.['@type']}
                 thirdPartyData={firstApplicantNewData?.financialData?.occupation?.['@type']}>
                 <FormControl fullWidth>
                   <CsSelectSM
                     className="border_0 c_input"
                     name="financialData.occupation['@type']"
-                    value={formik.values.financialData?.occupation?.['@type'] || ''}
+                    value={formik.values?.financialData?.occupation?.['@type'] || ''}
                     onChange={formik.handleChange}>
                     <MenuItem value="">
                       --
@@ -920,34 +921,33 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 name={`financialData.monthlyIncome`}
                 label={
                   <>
-                    {formik.values.financialData?.occupation?.['@type'] === 'RENTNER' && (
+                    {formik.values?.financialData?.occupation?.['@type'] === 'RENTNER' && (
                       <Translations text="HOUSEHOLD.STATE_PENSION" />
                     )}
-                    {(formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER' ||
-                      formik.values.financialData?.occupation?.['@type'] === 'ARBEITSLOSER') && (
+                    {(formik.values?.financialData?.occupation?.['@type'] === 'ARBEITSLOSER' ||
+                      formik.values?.financialData?.occupation?.['@type'] === 'ARBEITSLOSER') && (
                       <Translations text="HOUSEHOLD.OTHER_REGULAR_INCOME" />
                     )}
 
-                    {(formik.values.financialData?.occupation?.['@type'] === 'FREIBERUFLER' ||
-                      formik.values.financialData?.occupation?.['@type'] ===
+                    {(formik.values?.financialData?.occupation?.['@type'] === 'FREIBERUFLER' ||
+                      formik.values?.financialData?.occupation?.['@type'] ===
                         'SELBSTSTAENDIGER') && <Translations text="HOUSEHOLD.NET_INCOME_PA" />}
-                    {formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
-                      formik.values.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
-                      formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' &&
-                      formik.values.financialData?.occupation?.['@type'] !== 'FREIBERUFLER' &&
-                      formik.values.financialData?.occupation?.['@type'] !== 'SELBSTSTAENDIGER' && (
-                        <Translations text="HOUSEHOLD.NET_INCOME" />
-                      )}
+                    {formik.values?.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
+                      formik.values?.financialData?.occupation?.['@type'] !== 'ARBEITSLOSER' &&
+                      formik.values?.financialData?.occupation?.['@type'] !== 'RENTNER' &&
+                      formik.values?.financialData?.occupation?.['@type'] !== 'FREIBERUFLER' &&
+                      formik.values?.financialData?.occupation?.['@type'] !==
+                        'SELBSTSTAENDIGER' && <Translations text="HOUSEHOLD.NET_INCOME" />}
                   </>
                 }
-                serverData={formik.values.financialData?.monthlyIncome}
+                serverData={formik.values?.financialData?.monthlyIncome}
                 thirdPartyData={firstApplicantNewData?.financialData?.monthlyIncome}>
                 <CsTextFieldSM
                   fullWidth
                   type="number"
                   className="border_0 c_input"
                   name={`financialData.monthlyIncome`}
-                  value={formik.values.financialData?.monthlyIncome}
+                  value={formik.values?.financialData?.monthlyIncome}
                   onChange={formik.handleChange}
                   sx={{ maxWidth: '100px' }}
                   InputProps={{
@@ -964,26 +964,26 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               'FREIBERUFLER',
               'HAUSHALTENDE_PERSON',
               'SELBSTSTAENDIGER'
-            ].includes(formik.values.financialData?.occupation?.['@type']) && (
+            ].includes(formik.values?.financialData?.occupation?.['@type']) && (
               <Grid item xs={12} sm={6}>
                 <FieldWithTooltip
                   action={switchValueAction}
                   name={`financialData.occupation.profession`}
                   label={<Translations text="HOUSEHOLD.PROFESSION" />}
-                  serverData={formik.values.financialData?.occupation?.profession}
+                  serverData={formik.values?.financialData?.occupation?.profession}
                   thirdPartyData={firstApplicantNewData?.financialData?.occupation?.profession}>
                   <CsTextFieldSM
                     fullWidth
                     className="border_0 c_input"
                     name="financialData.occupation.profession"
-                    value={formik.values.financialData?.occupation?.profession}
+                    value={formik.values?.financialData?.occupation?.profession}
                     onChange={formik.handleChange}
                   />
                 </FieldWithTooltip>
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <FieldWithTooltip
@@ -991,7 +991,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   name={`financialData.occupation.employmentType.noOfSalriesPerYear`}
                   label={<Translations text="HOUSEHOLD.NO_SALRIES_PER_YEAR" />}
                   serverData={
-                    formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
+                    formik.values?.financialData?.occupation?.employmentType?.noOfSalriesPerYear
                   }
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.employmentType
@@ -1002,7 +1002,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       className="border_0 c_input"
                       name="financialData.occupation.employmentType.noOfSalriesPerYear"
                       value={
-                        formik.values.financialData?.occupation?.employmentType?.noOfSalriesPerYear
+                        formik.values?.financialData?.occupation?.employmentType?.noOfSalriesPerYear
                       }
                       onChange={formik.handleChange}>
                       <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF}>12</MenuItem>
@@ -1018,7 +1018,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <FieldWithTooltip
@@ -1026,7 +1026,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   name={`financialData.occupation.employmentType.employer.name`}
                   label={<Translations text="HOUSEHOLD.EMPLOYER" />}
                   serverData={
-                    formik.values.financialData?.occupation?.employmentType?.employer?.name
+                    formik.values?.financialData?.occupation?.employmentType?.employer?.name
                   }
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.employmentType?.employer?.name
@@ -1036,14 +1036,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     type="text"
                     className="border_0 c_input"
                     name="financialData.occupation.employmentType.employer.name"
-                    value={formik.values.financialData?.occupation?.employmentType?.employer?.name}
+                    value={formik.values?.financialData?.occupation?.employmentType?.employer?.name}
                     onChange={formik.handleChange}
                   />
                 </FieldWithTooltip>
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <FieldWithTooltip
@@ -1051,7 +1051,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   name={`financialData.occupation.employmentType.employer.inGermany`}
                   label={<Translations text="HOUSEHOLD.IS_EMPLOYER_BASED_GERMANY" />}
                   serverData={
-                    formik.values.financialData?.occupation?.employmentType?.employer?.inGermany
+                    formik.values?.financialData?.occupation?.employmentType?.employer?.inGermany
                   }
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.employmentType?.employer
@@ -1063,7 +1063,8 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       aria-labelledby="emplyoye-row-radio-buttons-group-label"
                       name="financialData.occupation.employmentType.employer.inGermany"
                       value={
-                        formik.values.financialData?.occupation?.employmentType?.employer?.inGermany
+                        formik.values?.financialData?.occupation?.employmentType?.employer
+                          ?.inGermany
                       }
                       onChange={formik.handleChange}>
                       <FormControlLabel
@@ -1084,7 +1085,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <FieldWithTooltip
@@ -1092,7 +1093,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   name={`financialData.occupation.employmentType.employmentSince`}
                   label={
                     <>
-                      {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                      {formik.values?.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
                         <Translations text="HOUSEHOLD.EMPLOYED_SINCE" />
                       ) : (
                         <Translations text="HOUSEHOLD.EMPLOYED_SINCE_O" />
@@ -1100,7 +1101,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     </>
                   }
                   serverData={
-                    formik.values.financialData?.occupation?.employmentType?.employmentSince
+                    formik.values?.financialData?.occupation?.employmentType?.employmentSince
                   }
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.employmentType
@@ -1112,7 +1113,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     className="border_0 c_input"
                     name="financialData.occupation.employmentType.employmentSince"
                     value={serverDateFormat(
-                      formik.values.financialData?.occupation?.employmentType?.employmentSince
+                      formik.values?.financialData?.occupation?.employmentType?.employmentSince
                     )}
                     onChange={formik.handleChange}
                   />
@@ -1120,7 +1121,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <FieldWithTooltip
@@ -1128,7 +1129,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   name={`financialData.occupation.independentActivity.jobTitle`}
                   label={<Translations text="HOUSEHOLD.JOB_TITLE" />}
                   serverData={
-                    formik.values.financialData?.occupation?.independentActivity?.jobTitle
+                    formik.values?.financialData?.occupation?.independentActivity?.jobTitle
                   }
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.independentActivity?.jobTitle
@@ -1136,7 +1137,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   <FormControl fullWidth>
                     <CsSelectSM
                       name="financialData.occupation.independentActivity.jobTitle"
-                      value={formik.values.financialData?.occupation?.independentActivity?.jobTitle}
+                      value={
+                        formik.values?.financialData?.occupation?.independentActivity?.jobTitle
+                      }
                       onChange={formik.handleChange}>
                       <MenuItem value="">Wähle bitte ...</MenuItem>
                       <MenuItem value={JobTitleEnum.ALTENPFLEGER}>Altenpfleger</MenuItem>
@@ -1210,7 +1213,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <>
                 <Grid item xs={12} sm={6}>
@@ -1219,15 +1222,15 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     name={`financialData.occupation.independentActivity.workingSince`}
                     label={
                       <>
-                        {formik.values.financialData?.occupation?.['@type'] === 'FREIBERUFLER' && (
+                        {formik.values?.financialData?.occupation?.['@type'] === 'FREIBERUFLER' && (
                           <Translations text="HOUSEHOLD.ACTIVE_SINCE" />
                         )}
-                        {formik.values.financialData?.occupation?.['@type'] ===
+                        {formik.values?.financialData?.occupation?.['@type'] ===
                           'SELBSTSTAENDIGER' && <Translations text="HOUSEHOLD.FRELANCER_SINCE" />}
                       </>
                     }
                     serverData={
-                      formik.values.financialData?.occupation?.independentActivity?.workingSince
+                      formik.values?.financialData?.occupation?.independentActivity?.workingSince
                     }
                     thirdPartyData={
                       firstApplicantNewData?.financialData?.occupation?.independentActivity
@@ -1239,7 +1242,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       className="border_0 c_input"
                       name="financialData.occupation.independentActivity.workingSince"
                       value={serverDateFormat(
-                        formik.values.financialData?.occupation?.independentActivity?.workingSince
+                        formik.values?.financialData?.occupation?.independentActivity?.workingSince
                       )}
                       onChange={formik.handleChange}
                     />
@@ -1252,7 +1255,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     name={`financialData.occupation.independentActivity.company`}
                     label={<Translations text="HOUSEHOLD.COMPANY" />}
                     serverData={
-                      formik.values.financialData?.occupation?.independentActivity?.company
+                      formik.values?.financialData?.occupation?.independentActivity?.company
                     }
                     thirdPartyData={
                       firstApplicantNewData?.financialData?.occupation?.independentActivity?.company
@@ -1262,7 +1265,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       type="text"
                       className="border_0 c_input"
                       name="financialData.occupation.independentActivity.company"
-                      value={formik.values.financialData?.occupation?.independentActivity?.company}
+                      value={formik.values?.financialData?.occupation?.independentActivity?.company}
                       onChange={formik.handleChange}
                     />
                   </FieldWithTooltip>
@@ -1271,7 +1274,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             )}
 
             {['ANGESTELLTER', 'ARBEITER', 'BEAMTER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6} sx={{ alignSelf: 'end' }}>
                 <FieldWithTooltip
@@ -1279,7 +1282,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   name={`financialData.occupation.employmentType.probationaryPeriod`}
                   label={''}
                   serverData={
-                    formik.values.financialData?.occupation?.employmentType?.probationaryPeriod
+                    formik.values?.financialData?.occupation?.employmentType?.probationaryPeriod
                   }
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.employmentType
@@ -1289,7 +1292,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     <Checkbox
                       sx={{ marginTop: '-10px' }}
                       checked={
-                        formik.values.financialData?.occupation?.employmentType?.probationaryPeriod
+                        formik.values?.financialData?.occupation?.employmentType?.probationaryPeriod
                       }
                       name="financialData.occupation.employmentType.probationaryPeriod"
                       id="probationaryPeriod"
@@ -1311,14 +1314,14 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {['ANGESTELLTER', 'ARBEITER'].includes(
-              formik.values.financialData?.occupation?.['@type']
+              formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
                 <FieldWithTooltip
                   action={switchValueAction}
                   name={`financialData.occupation.employmentStatus`}
                   label={<Translations text="HOUSEHOLD.EMPLOYMENT_STATUS" />}
-                  serverData={formik.values.financialData?.occupation?.employmentStatus}
+                  serverData={formik.values?.financialData?.occupation?.employmentStatus}
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.employmentStatus
                   }>
@@ -1327,7 +1330,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       row
                       aria-labelledby="emplyoye-row-radio-buttons-group-label"
                       name="financialData.occupation.employmentStatus"
-                      value={formik.values.financialData?.occupation?.employmentStatus}
+                      value={formik.values?.financialData?.occupation?.employmentStatus}
                       onChange={formik.handleChange}>
                       <FormControlLabel
                         sx={{ fontSize: '14px' }}
@@ -1346,7 +1349,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </FieldWithTooltip>
               </Grid>
             )}
-            {formik.values.financialData?.occupation?.['@type'] !== 'RENTNER' && (
+            {formik.values?.financialData?.occupation?.['@type'] !== 'RENTNER' && (
               <>
                 <Grid item xs={12}>
                   <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
@@ -1360,7 +1363,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     name={`financialData.occupation.situationAfterRetirement.retirementDate`}
                     label={<Translations text="HOUSEHOLD.START_OF_RETIREMENT" />}
                     serverData={
-                      formik.values.financialData?.occupation?.situationAfterRetirement
+                      formik.values?.financialData?.occupation?.situationAfterRetirement
                         ?.retirementDate
                     }
                     thirdPartyData={
@@ -1373,7 +1376,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       className="border_0 c_input"
                       name="financialData.occupation.situationAfterRetirement.retirementDate"
                       value={serverDateFormat(
-                        formik.values.financialData?.occupation?.situationAfterRetirement
+                        formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.retirementDate
                       )}
                       onChange={formik.handleChange}
@@ -1386,7 +1389,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     name={`financialData.occupation.situationAfterRetirement.statutoryPensionMonthly`}
                     label={
                       <>
-                        {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                        {formik.values?.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
                           <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
                         ) : (
                           <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
@@ -1394,7 +1397,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       </>
                     }
                     serverData={
-                      formik.values.financialData?.occupation?.situationAfterRetirement
+                      formik.values?.financialData?.occupation?.situationAfterRetirement
                         ?.statutoryPensionMonthly
                     }
                     thirdPartyData={
@@ -1407,7 +1410,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       className="border_0 c_input"
                       name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
                       value={
-                        formik.values.financialData?.occupation?.situationAfterRetirement
+                        formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.statutoryPensionMonthly
                       }
                       onChange={formik.handleChange}
@@ -1420,7 +1423,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     name={`financialData.occupation.situationAfterRetirement.privatePensionMonthly`}
                     label={<Translations text="HOUSEHOLD.PRIVATE_RENT" />}
                     serverData={
-                      formik.values.financialData?.occupation?.situationAfterRetirement
+                      formik.values?.financialData?.occupation?.situationAfterRetirement
                         ?.privatePensionMonthly
                     }
                     thirdPartyData={
@@ -1433,7 +1436,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       className="border_0 c_input"
                       name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
                       value={
-                        formik.values.financialData?.occupation?.situationAfterRetirement
+                        formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.privatePensionMonthly
                       }
                       onChange={formik.handleChange}
@@ -1446,7 +1449,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     name={`financialData.occupation.situationAfterRetirement.otherIncomeMonthly`}
                     label={<Translations text="HOUSEHOLD.OTHER_INCOME" />}
                     serverData={
-                      formik.values.financialData?.occupation?.situationAfterRetirement
+                      formik.values?.financialData?.occupation?.situationAfterRetirement
                         ?.otherIncomeMonthly
                     }
                     thirdPartyData={
@@ -1459,7 +1462,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       className="border_0 c_input"
                       name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
                       value={
-                        formik.values.financialData?.occupation?.situationAfterRetirement
+                        formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.otherIncomeMonthly
                       }
                       onChange={formik.handleChange}
@@ -1480,7 +1483,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`financialData.otherInfo.socialSecurityNumber`}
                 label={<Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />}
-                serverData={formik.values.financialData?.otherInfo?.socialSecurityNumber}
+                serverData={formik.values?.financialData?.otherInfo?.socialSecurityNumber}
                 thirdPartyData={
                   firstApplicantNewData?.financialData?.otherInfo?.socialSecurityNumber
                 }>
@@ -1489,7 +1492,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   type="text"
                   className="border_0 c_input"
                   name={`financialData.otherInfo.socialSecurityNumber`}
-                  value={formik.values.financialData?.otherInfo?.socialSecurityNumber}
+                  value={formik.values?.financialData?.otherInfo?.socialSecurityNumber}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -1499,7 +1502,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`financialData.otherInfo.prevGrossAnnualIncome`}
                 label={<Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />}
-                serverData={formik.values.financialData?.otherInfo?.prevGrossAnnualIncome}
+                serverData={formik.values?.financialData?.otherInfo?.prevGrossAnnualIncome}
                 thirdPartyData={
                   firstApplicantNewData?.financialData?.otherInfo?.prevGrossAnnualIncome
                 }>
@@ -1508,7 +1511,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   type="number"
                   className="border_0 c_input"
                   name={`financialData.otherInfo.prevGrossAnnualIncome`}
-                  value={formik.values.financialData?.otherInfo?.prevGrossAnnualIncome}
+                  value={formik.values?.financialData?.otherInfo?.prevGrossAnnualIncome}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>
@@ -1518,7 +1521,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name={`financialData.otherInfo.grossAnnualIncomeExpected`}
                 label={<Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />}
-                serverData={formik.values.financialData?.otherInfo?.grossAnnualIncomeExpected}
+                serverData={formik.values?.financialData?.otherInfo?.grossAnnualIncomeExpected}
                 thirdPartyData={
                   firstApplicantNewData?.financialData?.otherInfo?.grossAnnualIncomeExpected
                 }>
@@ -1527,7 +1530,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                   type="number"
                   className="border_0 c_input"
                   name={`financialData.otherInfo.grossAnnualIncomeExpected`}
-                  value={formik.values.financialData?.otherInfo?.grossAnnualIncomeExpected}
+                  value={formik.values?.financialData?.otherInfo?.grossAnnualIncomeExpected}
                   onChange={formik.handleChange}
                 />
               </FieldWithTooltip>

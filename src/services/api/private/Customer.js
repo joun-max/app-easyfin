@@ -126,7 +126,7 @@ export const DeleteAddress = (id, addressId) => {
     }
   };
   return axios
-    .delete(`${configs.api}/customers/${id}/address/delete/${addressId}`, {}, options)
+    .delete(`${configs.api}/customers/${id}/address/delete/${addressId}`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -188,7 +188,7 @@ export const DeleteContact = (id, contactId) => {
     }
   };
   return axios
-    .delete(`${configs.api}/customers/${id}/contact/delete/${contactId}`, {}, options)
+    .delete(`${configs.api}/customers/${id}/contact/delete/${contactId}`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

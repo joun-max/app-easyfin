@@ -20,6 +20,7 @@ import Icon from 'src/@core/components/icon';
 // ** Context
 import { useAuth } from 'src/hooks/useAuth';
 import { accountName } from '@/utils/hepler';
+import Link from 'next/link';
 
 // ** Styled Components
 const BadgeContentSpan = styled('span')(({ theme }) => ({
@@ -145,76 +146,87 @@ const UserDropdown = (props) => {
           </Box>
         </Box>
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
-        <MenuItemStyled
-          sx={{ p: 0 }}
-          onClick={() => {
-            router.push('/profile');
-            handleDropdownClose();
-          }}>
-          <Box sx={styles}>
-            <Icon icon="tabler:user-check" />
-            My Profile
-          </Box>
-        </MenuItemStyled>
-        <MenuItemStyled
-          sx={{ p: 0 }}
-          onClick={() => {
-            router.push('/partner/organisation-setting');
-            handleDropdownClose();
-          }}>
-          <Box sx={styles}>
-            <Icon icon="ion:business-outline" />
-            Organisation setting
-          </Box>
-        </MenuItemStyled>
-        <MenuItemStyled
-          sx={{ p: 0 }}
-          onClick={() => {
-            router.push('/partner/workflow');
-            handleDropdownClose();
-          }}>
-          <Box sx={styles}>
-            <Icon icon="carbon:network-3" />
-            Workflow
-          </Box>
-        </MenuItemStyled>
-        <MenuItemStyled
-          sx={{ p: 0 }}
-          onClick={() => {
-            router.push('/companies');
-            handleDropdownClose();
-          }}>
-          <Box sx={styles}>
-          <Icon icon="codicon:organization" />
-            Companies
-          </Box>
-        </MenuItemStyled>
-
+        <Link href="/profile" style={{ display: 'block' }}>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              router.push('/profile');
+              handleDropdownClose();
+            }}>
+            <Box sx={styles}>
+              <Icon icon="tabler:user-check" />
+              My Profile
+            </Box>
+          </MenuItemStyled>
+        </Link>
+        <Link href="/partner/organisation-setting" style={{ display: 'block' }}>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              router.push('/partner/organisation-setting');
+              handleDropdownClose();
+            }}>
+            <Box sx={styles}>
+              <Icon icon="ion:business-outline" />
+              Organisation setting
+            </Box>
+          </MenuItemStyled>
+        </Link>
+        <Link href="/partner/workflow" style={{ display: 'block' }}>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              router.push('/partner/workflow');
+              handleDropdownClose();
+            }}>
+            <Box sx={styles}>
+              <Icon icon="carbon:network-3" />
+              Workflow
+            </Box>
+          </MenuItemStyled>
+        </Link>
+        <Link href="/companies" style={{ display: 'block' }}>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              router.push('/companies');
+              handleDropdownClose();
+            }}>
+            <Box sx={styles}>
+              <Icon icon="codicon:organization" />
+              Companies
+            </Box>
+          </MenuItemStyled>
+        </Link>
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
-        <MenuItemStyled
-          sx={{ p: 0 }}
-          onClick={() => {
-            router.push('/settings');
-            handleDropdownClose();
-          }}>
-          <Box sx={styles}>
-            <Icon icon="tabler:settings" />
-            Settings
-          </Box>
-        </MenuItemStyled>
-        <MenuItemStyled
-          sx={{ p: 0 }}
-          onClick={() => {
-            router.push('/recommendation');
-            handleDropdownClose();
-          }}>
-          <Box sx={styles}>
-          <Icon icon="carbon:recommend" />
-          Recommend Easyfin to others
-          </Box>
-        </MenuItemStyled>
-
+        <Link href="/settings" style={{ display: 'block' }}>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              router.push('/settings');
+              handleDropdownClose();
+            }}>
+            <Box sx={styles}>
+              <Icon icon="tabler:settings" />
+              Settings
+            </Box>
+          </MenuItemStyled>
+        </Link>
+        <Link href="/recommendation" style={{ display: 'block' }}>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              router.push('/recommendation');
+              handleDropdownClose();
+            }}>
+            <Box sx={styles}>
+              <Icon icon="carbon:recommend" />
+              Recommend Easyfin to others
+            </Box>
+          </MenuItemStyled>
+        </Link>
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
+
         <MenuItemStyled
           onClick={handleLogout}
           sx={{ py: 2, '& svg': { mr: 2, fontSize: '1.375rem' } }}>

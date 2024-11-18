@@ -82,6 +82,7 @@ function Adressen(props) {
       let res = await DeleteAddress(props.id, addressToDelete._id);
       if (res && res.success) {
         setLoading(false);
+        closeDeleteAlert();
         setAddresses((prev) => prev.filter((add) => addressToDelete._id !== add._id));
       } else {
         toast.error('Failed to delete address');

@@ -164,7 +164,8 @@ function Kontaktdaten(props) {
       let res = await DeleteContact(props.id, contactToDelete._id);
       if (res && res.success) {
         setLoading(false);
-        setAddresses((prev) => prev.filter((add) => contactToDelete._id !== add._id));
+        closeDeleteAlert();
+        setContacts((prev) => prev.filter((add) => contactToDelete._id !== add._id));
       } else {
         toast.error('Failed to delete contact');
       }

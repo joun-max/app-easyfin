@@ -1,5 +1,6 @@
 import { ExportLists } from '@/services/api/private/Intigrations';
 import { dateFormat, formatDate } from '@/utils/hepler';
+import { Icon } from '@iconify/react';
 import {
   Button,
   CircularProgress,
@@ -11,8 +12,10 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Typography
+  Typography,
+  useTheme
 } from '@mui/material';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
@@ -21,7 +24,7 @@ const ExportList = ({ id }) => {
   const [loading, setLoading] = useState(true);
   const [lists, setLists] = useState([]);
   const router = useRouter();
-
+  const theme = useTheme();
   useEffect(() => {
     if (id) {
       getExportLists(id);
@@ -68,8 +71,9 @@ const ExportList = ({ id }) => {
               <TableHead>
                 <TableRow>
                   <TableCell as="th">S.No</TableCell>
-                  <TableCell as="th">Name</TableCell>
+                  <TableCell as="th">Integration Name</TableCell>
                   <TableCell as="th">Case Id</TableCell>
+                  <TableCell as="th">Europace Link</TableCell>
                   <TableCell as="th">Partner Id</TableCell>
                   <TableCell as="th">Exported At</TableCell>
                 </TableRow>
@@ -82,7 +86,27 @@ const ExportList = ({ id }) => {
                       <TableRow key={list?._id}>
                         <TableCell as="td">{index + 1}</TableCell>
                         <TableCell as="td">{list?.intigrationId?.settings?.label}</TableCell>
-                        <TableCell as="td">{list?.caseId}</TableCell>
+                        <TableCell as="td">
+                          {list?.caseId}
+                          <Icon
+                            icon="tabler:external-link"
+                            width={22}
+                            style={{ marginTop: '-7px', marginLeft: '5px' }}
+                          />
+                        </TableCell>
+                        <TableCell as="td">
+                          <Link
+                            href={`https://www.europace2.de/vorgang/oeffne/${list?.caseId}`}
+                            target="_blank"
+                            style={{ color: theme.palette.primary.main }}>
+                            {list?.caseId}
+                            <Icon
+                              icon="tabler:external-link"
+                              width={22}
+                              style={{ marginTop: '-7px', marginLeft: '5px' }}
+                            />
+                          </Link>
+                        </TableCell>
                         <TableCell as="td">{list?.intigrationId?.settings?.partnerId}</TableCell>
                         <TableCell as="td">{dateFormat(list?.createdAt)}</TableCell>
                       </TableRow>
@@ -91,7 +115,7 @@ const ExportList = ({ id }) => {
 
                 {lists && lists.length === 0 && (
                   <TableRow alignItems="center">
-                    <TableCell colSpan={4} sx={{ height: '40vh' }}>
+                    <TableCell colSpan={5} sx={{ height: '40vh' }}>
                       <Typography variant="h4" textAlign="center">
                         {' '}
                         No Record Found

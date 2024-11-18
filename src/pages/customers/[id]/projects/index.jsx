@@ -37,12 +37,13 @@ function Projects(props) {
   const [sideDrawer, setSideDrawer] = useState(false);
   const [loading, setLoading] = useState(false);
   const [projects, setProjects] = useState([]);
+  const [reload, setReload] = useState(false);
 
   useEffect(() => {
     if (props.id) {
       getProjects();
     }
-  }, []);
+  }, [reload]);
 
   const getProjects = async () => {
     setLoading(true);
@@ -86,20 +87,21 @@ function Projects(props) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {projects.map((row) => (
-                <TableRow
-                  key={row.DATUM}
-                  sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
-                  <TableCell component="th" scope="row">
-                    {formatAddress(row)}
-                  </TableCell>
-                  <TableCell>{propertyTypeMap(row['@type'])}</TableCell>
-                  <TableCell>{moment(row.createdAt).format('DD - MM - YYYY')}</TableCell>
-                  <TableCell>
-                    <Icon icon="carbon:close-filled" width={25} color="#f00" />
-                  </TableCell>
-                </TableRow>
-              ))}
+              {projects &&
+                projects.map((row) => (
+                  <TableRow
+                    key={row.DATUM}
+                    sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
+                    <TableCell component="th" scope="row">
+                      {formatAddress(row)}
+                    </TableCell>
+                    <TableCell>{propertyTypeMap(row['@type'])}</TableCell>
+                    <TableCell>{moment(row.createdAt).format('DD - MM - YYYY')}</TableCell>
+                    <TableCell>
+                      <Icon icon="carbon:close-filled" width={25} color="#f00" />
+                    </TableCell>
+                  </TableRow>
+                ))}
             </TableBody>
           </Table>
         </TableContainer>

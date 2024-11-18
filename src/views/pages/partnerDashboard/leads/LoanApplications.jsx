@@ -224,13 +224,14 @@ const LoanApplications = ({ customers, partners }) => {
   const columns = [
     {
       field: 'id',
-      headerName: 'S.No',
-      width: 80,
+      headerName: 'ID',
+      width: 100,
       disableColumnMenu: true,
       sortable: false,
-      renderCell: (index) => (
+      renderCell: ({ row }) => (
         <Typography as="p" variant="label2">
-          {index.api.getRowIndex(index.row.id) + 1}
+          {row.caseId}
+          {/* {index.api.getRowIndex(index.row.id) + 1} */}
         </Typography>
       )
     },
@@ -363,7 +364,7 @@ const LoanApplications = ({ customers, partners }) => {
         return (
           <>
             <Stack direction="row" alignItems="center">
-              <Link href={`/partner/loan-application/${row.id}`}>
+              <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
                 <IconButton>
                   <Icon icon="tabler:edit" />
                 </IconButton>
@@ -413,7 +414,9 @@ const LoanApplications = ({ customers, partners }) => {
                     <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
                     europace
                   </MenuItem>
-                  <Link href={`/partner/loan-application/${row.id}/export/list`}>
+                  <Link
+                    href={`/partner/loan-application/${row.id}/export/list`}
+                    style={{ display: 'block' }}>
                     <MenuItem
                       onClick={(e) => {
                         handleActionClose(row.id, e);
