@@ -17,30 +17,27 @@ import {
 } from '../../../@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { FormHelperText } from '@mui/material';
-import { zipCity } from '@/data/zipCity';
+// import { zipCity } from '../../../data/';
 import { debounce } from 'lodash';
 function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
-  const memoizedZipCity = useMemo(() => zipCity, []);
+  // const memoizedZipCity = useMemo(() => zipCity, []);
   const [cities, setCities] = useState([]);
   const [findCity, setFindCity] = useState(false);
 
-  // Debounce function for filtering
-  const filterCities = debounce((plz, setState) => {
-    const filteredCities = memoizedZipCity.filter((item) => item.PLZ === plz);
-    setState(filteredCities);
-  }, 300);
+  const fetchZipCityData = async (plz, setState) => {
+    debugger;
+    const response = await fetch('/data/zipCity.json');
+    const zipCityR = await response.json();
+    console.log('zipCity', zipCityR);
+    const filtered = zipCityR.filter((item) => item.PLZ === plz);
+    console.log(filtered);
+    setState(filtered);
+  };
 
   useEffect(() => {
-    if (formik.values.zip) {
-      filterCities(formik.values.zip, setCities);
-    }
+    const plz = formik.values.zip;
+    if (plz) fetchZipCityData(plz, setCities);
   }, [formik.values.zip]);
-
-  // useEffect(() => {
-  //   if (formik.values.zip) {
-  //     setCities(zipCity.filter((item) => item.PLZ === formik.values.zip));
-  //   }
-  // }, [findCity]);
 
   return (
     <>
