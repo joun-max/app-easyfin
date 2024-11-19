@@ -61,6 +61,7 @@ function EuropaceIntigrations() {
   const [intigrationAccounts, setIntigrationAccounts] = useState([]);
   const [accountModal, setAccountModal] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [bloading, setBLoading] = useState(false);
   const [reload, setReload] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const router = useRouter();
@@ -87,7 +88,7 @@ function EuropaceIntigrations() {
   });
 
   const addEuropaceAccount = (value) => {
-    setLoading(true);
+    setBLoading(true);
     EurospaceAccountAdd(value)
       .then((res) => {
         if (res && res.success) {
@@ -147,15 +148,15 @@ function EuropaceIntigrations() {
   };
 
   const removeintigrationAccounts = (id) => {
-    setLoading(true);
+    setBLoading(true);
     EurospaceAccountDelete(id)
       .then((res) => {
         if (res && res.success) {
-          setLoading(false);
+          setBLoading(false);
           const flt = intigrationAccounts.filter((item) => item._id !== id);
           setIntigrationAccounts([...flt]);
         } else {
-          setLoading(false);
+          setBLoading(false);
 
           toast.error('Account deletion failed', {
             position: toast.POSITION.BOTTOM_LEFT
@@ -166,24 +167,24 @@ function EuropaceIntigrations() {
         toast.error('Somthing went wrong', {
           position: toast.POSITION.BOTTOM_LEFT
         });
-        setLoading(false);
+        setBLoading(false);
       });
   };
 
   const handleModeChange = async (e, value) => {
     let checked = e.target.checked;
-    setLoading(true);
+    setBLoading(true);
     try {
       let res = await EurospaceAccountEnvMode(value, { mode: checked });
       if (res && res.success) {
         getEuropaceAccountList();
       } else {
-        setLoading(false);
+        setBLoading(false);
         toast.error('Aktualisierung des Umgebungsmodus fehlgeschlagen');
       }
     } catch (error) {
       console.error(error);
-      setLoading(false);
+      setBLoading(false);
       toast.error('Aktualisierung des Umgebungsmodus fehlgeschlagen');
     }
   };
@@ -229,27 +230,32 @@ function EuropaceIntigrations() {
               Export
             </Button>
           </Stack>
-
-          <Box>
-            {intigrationAccounts.length > 0 && (
-              <>
-                {intigrationAccounts.map((item, index) => {
-                  return (
-                    <Grid
-                      container
-                      alignItems="center"
-                      direction="row"
-                      key={index}
-                      mb={3}
-                      borderBottom="1px solid #999"
-                      pb={3}>
-                      <Grid item xs={4}>
-                        <Typography as="p" variant="label2">
-                          {item?.settings?.label}
-                        </Typography>
-                      </Grid>
-                      {/* {item?.settings?.services?.baufismart && ( */}
-                      {/* <Box marginLeft="auto">
+          {loading && (
+            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+              <CircularProgress />
+            </Box>
+          )}
+          {!loading && (
+            <Box>
+              {intigrationAccounts.length > 0 && (
+                <>
+                  {intigrationAccounts.map((item, index) => {
+                    return (
+                      <Grid
+                        container
+                        alignItems="center"
+                        direction="row"
+                        key={index}
+                        mb={3}
+                        borderBottom="1px solid #999"
+                        pb={3}>
+                        <Grid item xs={4}>
+                          <Typography as="p" variant="label2">
+                            {item?.settings?.label}
+                          </Typography>
+                        </Grid>
+                        {/* {item?.settings?.services?.baufismart && ( */}
+                        {/* <Box marginLeft="auto">
                           <Chip
                             color="warning"
                             label="Baufismart"
@@ -257,9 +263,9 @@ function EuropaceIntigrations() {
                             sx={{ borderRadius: '5px', fontSize: '13px' }}
                           />
                         </Box> */}
-                      {/* // )} */}
-                      {/* {item?.settings?.services?.kreditsmart && ( */}
-                      {/* <Box marginLeft="auto">
+                        {/* // )} */}
+                        {/* {item?.settings?.services?.kreditsmart && ( */}
+                        {/* <Box marginLeft="auto">
                           <Chip
                             color="info"
                             label="Kreditsmart"
@@ -267,63 +273,64 @@ function EuropaceIntigrations() {
                             sx={{ borderRadius: '5px', fontSize: '13px' }}
                           />
                         </Box> */}
-                      {/* )} */}
+                        {/* )} */}
 
-                      <Grid item xs={2} marginLeft="auto">
-                        <Typography as="p" variant="subtitle1">
-                          {item?.settings?.partnerId}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={5}>
-                        <Tooltip placement="top-start" title="Environment" arrow>
-                          <Stack direction="row" alignItems="center">
-                            <Typography
-                              as="p"
-                              variant="label4"
-                              color={item?.settings?.mode === true ? 'secondary' : 'success'}>
-                              Test
-                            </Typography>
-                            {/* <Switch
+                        <Grid item xs={2} marginLeft="auto">
+                          <Typography as="p" variant="subtitle1">
+                            {item?.settings?.partnerId}
+                          </Typography>
+                        </Grid>
+                        <Grid item xs={5}>
+                          <Tooltip placement="top-start" title="Environment" arrow>
+                            <Stack direction="row" alignItems="center">
+                              <Typography
+                                as="p"
+                                variant="label4"
+                                color={item?.settings?.mode === true ? 'secondary' : 'success'}>
+                                Test
+                              </Typography>
+                              {/* <Switch
                               color="success"
                               value={item?._id}
                               checked={item?.settings?.mode}
                               onChange={handleModeChange}
                             /> */}
-                            <Switch
-                              checked={item?.settings?.mode}
-                              onChange={(e) => handleModeChange(e, item?._id)}
-                              slots={{
-                                root: Root
-                              }}
-                              {...label}
-                            />
-                            <Typography
-                              as="p"
-                              variant="label4"
-                              color={
-                                item?.settings?.mode === false || !item?.settings?.mode
-                                  ? 'secondary'
-                                  : 'success.main'
-                              }>
-                              Live
-                            </Typography>
-                          </Stack>
-                        </Tooltip>
+                              <Switch
+                                checked={item?.settings?.mode}
+                                onChange={(e) => handleModeChange(e, item?._id)}
+                                slots={{
+                                  root: Root
+                                }}
+                                {...label}
+                              />
+                              <Typography
+                                as="p"
+                                variant="label4"
+                                color={
+                                  item?.settings?.mode === false || !item?.settings?.mode
+                                    ? 'secondary'
+                                    : 'success.main'
+                                }>
+                                Live
+                              </Typography>
+                            </Stack>
+                          </Tooltip>
+                        </Grid>
+                        <Grid item xs={1} marginLeft="auto">
+                          <Icon
+                            icon="tabler:trash"
+                            color="#F00"
+                            style={{ cursor: 'pointer' }}
+                            onClick={() => removeintigrationAccounts(item._id)}
+                          />
+                        </Grid>
                       </Grid>
-                      <Grid item xs={1} marginLeft="auto">
-                        <Icon
-                          icon="tabler:trash"
-                          color="#F00"
-                          style={{ cursor: 'pointer' }}
-                          onClick={() => removeintigrationAccounts(item._id)}
-                        />
-                      </Grid>
-                    </Grid>
-                  );
-                })}
-              </>
-            )}
-          </Box>
+                    );
+                  })}
+                </>
+              )}
+            </Box>
+          )}
         </CardContent>
         <CardActions sx={{ padding: '1rem 0 0 0', justifyContent: 'end' }}>
           <Button
@@ -381,7 +388,7 @@ function EuropaceIntigrations() {
           </form>
         </Box>
       </Modal>
-      <Backdrop sx={{ zIndex: '99999' }} open={loading}>
+      <Backdrop sx={{ zIndex: '99999' }} open={bloading}>
         <CircularProgress />
       </Backdrop>
       <ToastContainer />

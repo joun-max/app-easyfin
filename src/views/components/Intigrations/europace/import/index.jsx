@@ -80,7 +80,8 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
       caseId: formik.values.caseId
     };
     let data = await ImportFromEuropaceApi(sendData);
-    if (data) {
+
+    if (data && data.success) {
       setLoading(false);
       setNext(true);
       // toast.success(
@@ -344,10 +345,10 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
             <Box>
               <Typography as="p">
                 {
-                  newData.households?.['0']?.applicants?.firstApplicant?.personData?.person
+                  newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person
                     ?.firstName
                 }{' '}
-                {newData.households?.[0]?.applicants?.firstApplicant?.personData?.person?.lastName}
+                {newData?.households?.[0]?.applicants?.firstApplicant?.personData?.person?.lastName}
               </Typography>
               <Typography as="p" variant="label4" color="secondary">
                 <Translations text="APPLICANT" /> 1
@@ -356,7 +357,7 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
           </Box>
         </Grid>
         <Grid item xs={12} sm={6}>
-          {newData.households?.['0']?.applicants?.secondApplicant?.personData?.person
+          {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
             ?.firstName && (
             <Box
               border="1px solid #c7c4c4"
@@ -369,10 +370,10 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
               <Box>
                 <Typography as="p">
                   {
-                    newData.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                    newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
                       ?.firstName
                   }{' '}
-                  {newData.households?.[0]?.applicants?.secondApplicant?.personData?.person
+                  {newData?.households?.[0]?.applicants?.secondApplicant?.personData?.person
                     ?.lastName ?? ''}
                 </Typography>
                 <Typography as="p" variant="label4" color="secondary">
@@ -416,7 +417,7 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
               </Box>
             </Grid>
           )}
-        {!!Object.values(newData.financeObject?.immobilie?.address) && (
+        {!!Object.values(newData?.financeObject?.immobilie?.address) && (
           <>
             <Grid item xs={12}>
               <Typography as="p" variant="label1">
@@ -434,12 +435,12 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
                 </Box>
                 <Box>
                   <Typography as="p">
-                    {newData.financeObject?.immobilie?.address.street ?? ''}{' '}
-                    {newData.financeObject?.immobilie?.address.houseNo ?? ''}
+                    {newData?.financeObject?.immobilie?.address.street ?? ''}{' '}
+                    {newData?.financeObject?.immobilie?.address.houseNo ?? ''}
                   </Typography>
                   <Typography as="p" variant="label3" color="">
-                    {newData.financeObject?.immobilie?.address.plz ?? ''}{' '}
-                    {newData.financeObject?.immobilie?.address.ort ?? ''}
+                    {newData?.financeObject?.immobilie?.address.plz ?? ''}{' '}
+                    {newData?.financeObject?.immobilie?.address.ort ?? ''}
                   </Typography>
                 </Box>
               </Box>

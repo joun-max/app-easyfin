@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   FormControl,
   Grid,
@@ -18,15 +18,29 @@ import {
 import Translations from '@/layouts/components/Translations';
 import { FormHelperText } from '@mui/material';
 import { zipCity } from '@/data/zipCity';
-
+import { debounce } from 'lodash';
 function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
+  const memoizedZipCity = useMemo(() => zipCity, []);
   const [cities, setCities] = useState([]);
   const [findCity, setFindCity] = useState(false);
+
+  // Debounce function for filtering
+  const filterCities = debounce((plz, setState) => {
+    const filteredCities = memoizedZipCity.filter((item) => item.PLZ === plz);
+    setState(filteredCities);
+  }, 300);
+
   useEffect(() => {
     if (formik.values.zip) {
-      setCities(zipCity.filter((item) => item.PLZ === formik.values.zip));
+      filterCities(formik.values.zip, setCities);
     }
-  }, [findCity]);
+  }, [formik.values.zip]);
+
+  // useEffect(() => {
+  //   if (formik.values.zip) {
+  //     setCities(zipCity.filter((item) => item.PLZ === formik.values.zip));
+  //   }
+  // }, [findCity]);
 
   return (
     <>

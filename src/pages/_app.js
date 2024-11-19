@@ -55,9 +55,10 @@ import 'react-perfect-scrollbar/dist/css/styles.css';
 import 'src/iconify-bundle/icons-bundle-react';
 // import BlankLayout from '@/@core/layouts/BlankLayout';
 import 'react-toastify/dist/ReactToastify.css';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import configs from '@/configs/config';
 import { reduxWrapper } from '@/redux/Store';
+import { Backdrop, CircularProgress } from '@mui/material';
 
 // ** Global css styles
 // import '../../styles/globals.css'
@@ -65,17 +66,17 @@ import { reduxWrapper } from '@/redux/Store';
 const clientSideEmotionCache = createEmotionCache();
 
 // ** Pace Loader
-if (themeConfig.routingLoader) {
-  Router.events.on('routeChangeStart', () => {
-    NProgress.start();
-  });
-  Router.events.on('routeChangeError', () => {
-    NProgress.done();
-  });
-  Router.events.on('routeChangeComplete', () => {
-    NProgress.done();
-  });
-}
+// if (themeConfig.routingLoader) {
+//   Router.events.on('routeChangeStart', () => {
+//     NProgress.start();
+//   });
+//   Router.events.on('routeChangeError', () => {
+//     NProgress.done();
+//   });
+//   Router.events.on('routeChangeComplete', () => {
+//     NProgress.done();
+//   });
+// }
 
 const Guard = ({ children, authGuard, guestGuard }) => {
   if (guestGuard) {
@@ -90,15 +91,34 @@ const Guard = ({ children, authGuard, guestGuard }) => {
 // ** Configure JSS & ClassName
 const App = (props) => {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    // Show loader when route change starts
+    const handleRouteChangeStart = () => setLoading(true);
+    // Hide loader when route change finishes
+    const handleRouteChangeComplete = () => setLoading(false);
+    const handleRouteChangeError = () => setLoading(false);
+
+    // Add event listeners
+    router.events.on('routeChangeStart', handleRouteChangeStart);
+    router.events.on('routeChangeComplete', handleRouteChangeComplete);
+    router.events.on('routeChangeError', handleRouteChangeError);
+
+    // Cleanup listeners on unmount
+    return () => {
+      router.events.off('routeChangeStart', handleRouteChangeStart);
+      router.events.off('routeChangeComplete', handleRouteChangeComplete);
+      router.events.off('routeChangeError', handleRouteChangeError);
+    };
+  }, [router]);
 
   useEffect(() => {
     const handleAppMessage = (event) => {
-      
-
       if (event.origin === `${configs.publicURL}`) {
         localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
-        
       }
     };
 
@@ -108,7 +128,7 @@ const App = (props) => {
       window.removeEventListener('message', handleAppMessage);
     };
   }, []);
-  const router = useRouter();
+
   // Check if the current page is a 404 page
   const is404Page = router.pathname === '/404' || pageProps.statusCode === 404;
   // Variables
@@ -117,7 +137,18 @@ const App = (props) => {
   const getLayout =
     Component.getLayout ??
     ((page) => {
-      return <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>;
+      return (
+        <>
+          {loading && (
+            <Backdrop
+              open={loading}
+              sx={{ zIndex: 9999999, color: '#fff', background: 'rgba(255,255,255,.5)' }}>
+              <CircularProgress sx={{ color: '#1A83CB' }} />
+            </Backdrop>
+          )}
+          <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>
+        </>
+      );
     });
   const setConfig = Component.setConfig ?? undefined;
   const authGuard = Component.authGuard ?? true;

@@ -14,6 +14,7 @@ const FallbackSpinner = ({ sx }) => {
         alignItems: 'center',
         flexDirection: 'column',
         justifyContent: 'center',
+        marginRight: '3rem',
         ...sx
       }}>
       <Image src={Logo} alt="logo" width={300} />
