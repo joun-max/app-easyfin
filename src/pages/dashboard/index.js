@@ -82,7 +82,7 @@ const Dashboard = () => {
         })}
       </Grid>
       <ErrorBoundary>
-        <KanbanBoard />;
+        <KanbanBoard />
       </ErrorBoundary>
     </>
   );
