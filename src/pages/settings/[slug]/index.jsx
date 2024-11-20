@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Tabs, Tab, Typography, Box, Stack, CircularProgress } from '@mui/material';
+import { Tabs, Tab, Typography, Box, Stack, CircularProgress, useMediaQuery } from '@mui/material';
 import Intigrations from '@/views/pages/settings/Intigrations';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -12,6 +12,7 @@ function SettingsSlug() {
   const router = useRouter();
   const slug = router.query.slug;
   const tabs = ['integrations', 'imports'];
+  const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
     setTab(newValue);
@@ -22,7 +23,6 @@ function SettingsSlug() {
   }, [slug]);
 
   const mapTab = () => {
-    
     let callBackFun = (element) => element === slug;
     let index = tabs.findIndex(callBackFun);
     setTab(index);
@@ -34,14 +34,14 @@ function SettingsSlug() {
       {!loading ? (
         <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', height: '80vh' }}>
           <Tabs
-            orientation="vertical"
+            orientation={downMd ? 'horizontal' : 'vertical'}
             variant="scrollable"
-            value={tab}
+            value={value}
             onChange={handleChange}
-            aria-label="Vertical tabs example"
-            sx={{ borderRight: 1, borderColor: 'divider', textAlign: 'left' }}>
+            aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
+            sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
             <Link href="/settings/integrations">
-              <Tab label={<Translations text="INTEGRATIONS"/>} {...a11yProps(0)} />
+              <Tab label={<Translations text="INTEGRATIONS" />} {...a11yProps(0)} />
             </Link>
             {/* <Link href="/settings/imports">
               <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />

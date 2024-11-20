@@ -17,26 +17,24 @@ import {
 } from '../../../@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { FormHelperText } from '@mui/material';
-// import { zipCity } from '../../../data/';
-import { debounce } from 'lodash';
+
 function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
   // const memoizedZipCity = useMemo(() => zipCity, []);
   const [cities, setCities] = useState([]);
   const [findCity, setFindCity] = useState(false);
 
   const fetchZipCityData = async (plz, setState) => {
-    debugger;
     const response = await fetch('/data/zipCity.json');
     const zipCityR = await response.json();
-    console.log('zipCity', zipCityR);
+
     const filtered = zipCityR.filter((item) => item.PLZ === plz);
-    console.log(filtered);
+
     setState(filtered);
   };
 
   useEffect(() => {
     const plz = formik.values.zip;
-    if (plz) fetchZipCityData(plz, setCities);
+    if (plz && plz.length > 2) fetchZipCityData(plz, setCities);
   }, [formik.values.zip]);
 
   return (

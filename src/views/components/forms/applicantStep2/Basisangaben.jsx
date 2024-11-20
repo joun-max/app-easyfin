@@ -22,7 +22,7 @@ import {
 import React from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { zipCity } from '@/data/zipCity';
+
 import Translations from '@/layouts/components/Translations';
 import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
 import { Icon } from '@iconify/react';
@@ -40,6 +40,16 @@ function Basisangaben({
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const [findCity, setFindCity] = React.useState(false);
   const [cities, setCities] = React.useState([]);
+
+  const fetchZipCityData = async (plz, setState) => {
+    const response = await fetch('/data/zipCity.json');
+    const zipCityR = await response.json();
+
+    const filtered = zipCityR.filter((item) => item.PLZ === plz);
+
+    setState(filtered);
+  };
+
   const formik = useFormik({
     initialValues:
       type === 'existingProperty'
@@ -82,11 +92,11 @@ function Basisangaben({
       }
     }
   });
+
   React.useEffect(() => {
-    if (formik.values?.immobilie?.address?.plz) {
-      setCities(zipCity.filter((item) => item.PLZ === formik.values?.immobilie?.address?.plz));
-    }
-  }, [findCity]);
+    const plz = formik.values?.immobilie?.address?.plz;
+    if (plz && plz.length > 2) fetchZipCityData(plz, setCities);
+  }, [formik.values?.immobilie?.address?.plz]);
 
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);

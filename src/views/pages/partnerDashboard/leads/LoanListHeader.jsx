@@ -32,7 +32,7 @@ const style1 = {
   top: '50%',
   left: '50%',
   transform: 'translate(-50%, -50%)',
-  width: '60%',
+  width: { xs: '95%', sm: '80%', md: '60%' },
   bgcolor: 'background.paper',
   boxShadow: 24,
   borderRadius: 1,
@@ -43,6 +43,7 @@ const LoanListHeader = (props) => {
   const [filterSideBar, setFilterSideBar] = useState(false);
   const [intigrationAccounts, setIntigrationAccounts] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+  const [clearSearch, setClearSearch] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const router = useRouter();
   const { q } = router.query;
@@ -97,17 +98,20 @@ const LoanListHeader = (props) => {
   const handleSearchFilter = (e) => {
     let val = e.target.value;
     setSearchQuery(val);
+    setClearSearch(false);
   };
 
   const searchGlobal = () => {
     if (searchQuery.length >= 3) {
       router.query.q = searchQuery;
       router.push(router);
+      setClearSearch(true);
     }
   };
 
   const clearQueryFilter = () => {
     setSearchQuery('');
+    setClearSearch(false);
     router.replace(router.pathname, undefined, { shallow: true });
   };
 
@@ -134,17 +138,29 @@ const LoanListHeader = (props) => {
 
   return (
     <>
-      <Stack direction="row" alignItems="center" gap={4} mb={5}>
+      <Stack
+        direction="row"
+        // alignItems="center"
+        gap={4}
+        mb={5}
+        sx={{ flexDirection: { xs: 'column', sm: 'row', md: 'row' } }}>
         <Box>
           <TextField
+            fullWidth
             size="small"
             placeholder="Search"
             value={searchQuery}
             onChange={handleSearchFilter}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && e.target.value) {
+                e.preventDefault(); // Prevent default form submission behavior
+                searchGlobal(); // Call the search function
+              }
+            }}
             InputProps={{
               endAdornment: (
                 <InputAdornment position="end">
-                  {q ? (
+                  {clearSearch ? (
                     <IconButton size="small" onClick={clearQueryFilter}>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -170,96 +186,104 @@ const LoanListHeader = (props) => {
           />
         </Box>
         <Box ml="auto">
-          {Object.keys(filters).length > 0 && (
-            <Stack direction="row" alignItems="center" gap={3}>
-              {console.log(mediaUpLG, mediaDownMD && !mediaBTWSmMd && !mediaDownXS, mediaBTWSmMd)}
-              <ShowFilters
-                show={
-                  mediaUpLG
-                    ? 3
-                    : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
-                      ? 2
-                      : mediaBTWSmMd
-                        ? 0
-                        : 0
-                }
-                filters={filters}
-                finPurposeTypeMap={finPurposeTypeMap}
-                removeFilter={removeFilter}
-              />
-              {Object.keys(filters).length > 3 && (
-                <>
-                  <Box
-                    onClick={handleFilterPoperClick}
-                    sx={{
-                      background: '#d1d1d1',
-                      borderRadius: '3px',
-                      padding: '0px 5px',
-                      width: '35px',
-                      height: '25px',
-                      display: 'flex',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      cursor: 'pointer'
-                    }}>
-                    <Typography as="span" fontSize="12px">
-                      +
-                      {mediaUpLG
-                        ? Object.keys(filters).length - 3
+          <Stack direction="row" alignItems="center" gap={3}>
+            <Box ml="auto">
+              {Object.keys(filters).length > 0 && (
+                <Stack direction="row" alignItems="center" gap={3}>
+                  {console.log(
+                    mediaUpLG,
+                    mediaDownMD && !mediaBTWSmMd && !mediaDownXS,
+                    mediaBTWSmMd
+                  )}
+                  <ShowFilters
+                    show={
+                      mediaUpLG
+                        ? 3
                         : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
-                          ? Object.keys(filters).length - 2
+                          ? 2
                           : mediaBTWSmMd
-                            ? Object.keys(filters).length - 0
-                            : Object.keys(filters).length - 0}
-                    </Typography>
-                  </Box>
-                  <Popper
-                    id={id}
-                    open={openExtraFilter}
-                    anchorEl={anchorEl}
-                    transition
-                    placement="bottom-end">
-                    {({ TransitionProps }) => (
-                      <Fade {...TransitionProps} timeout={350}>
-                        <Stack direction="column" alignItems="center" gap={3}>
-                          <Box sx={{ mb: 2, p: 1, bgcolor: 'background.paper' }}>
-                            <ShowFilters
-                              popup={true}
-                              show={
-                                mediaUpLG
-                                  ? Object.keys(filters).length - 3
-                                  : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
-                                    ? Object.keys(filters).length - 2
-                                    : mediaBTWSmMd
-                                      ? Object.keys(filters).length - 0
-                                      : Object.keys(filters).length - 0
-                              }
-                              filters={filters}
-                              finPurposeTypeMap={finPurposeTypeMap}
-                              removeFilter={removeFilter}
-                              mb={2}
-                            />
-                          </Box>
-                        </Stack>
-                      </Fade>
-                    )}
-                  </Popper>
-                </>
+                            ? 0
+                            : 0
+                    }
+                    filters={filters}
+                    finPurposeTypeMap={finPurposeTypeMap}
+                    removeFilter={removeFilter}
+                  />
+                  {Object.keys(filters).length > 3 && (
+                    <>
+                      <Box
+                        onClick={handleFilterPoperClick}
+                        sx={{
+                          background: '#d1d1d1',
+                          borderRadius: '3px',
+                          padding: '0px 5px',
+                          width: '35px',
+                          height: '25px',
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          cursor: 'pointer'
+                        }}>
+                        <Typography as="span" fontSize="12px">
+                          +
+                          {mediaUpLG
+                            ? Object.keys(filters).length - 3
+                            : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                              ? Object.keys(filters).length - 2
+                              : mediaBTWSmMd
+                                ? Object.keys(filters).length - 0
+                                : Object.keys(filters).length - 0}
+                        </Typography>
+                      </Box>
+                      <Popper
+                        id={id}
+                        open={openExtraFilter}
+                        anchorEl={anchorEl}
+                        transition
+                        placement="bottom-end">
+                        {({ TransitionProps }) => (
+                          <Fade {...TransitionProps} timeout={350}>
+                            <Stack direction="column" alignItems="center" gap={3}>
+                              <Box sx={{ mb: 2, p: 1, bgcolor: 'background.paper' }}>
+                                <ShowFilters
+                                  popup={true}
+                                  show={
+                                    mediaUpLG
+                                      ? Object.keys(filters).length - 3
+                                      : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                                        ? Object.keys(filters).length - 2
+                                        : mediaBTWSmMd
+                                          ? Object.keys(filters).length - 0
+                                          : Object.keys(filters).length - 0
+                                  }
+                                  filters={filters}
+                                  finPurposeTypeMap={finPurposeTypeMap}
+                                  removeFilter={removeFilter}
+                                  mb={2}
+                                />
+                              </Box>
+                            </Stack>
+                          </Fade>
+                        )}
+                      </Popper>
+                    </>
+                  )}
+                </Stack>
               )}
-            </Stack>
-          )}
-        </Box>
-        <Box>
-          <Button variant="outlined" onClick={openFilterSideBar}>
-            <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
-            Filters {Object.keys(filters).length > 0 ? `(${Object.keys(filters).length})` : ''}
-          </Button>
-        </Box>
-        <Box>
-          <Button variant="outlined" onClick={handleImportOpen}>
-            <Icon icon="solar:import-linear" style={{ marginRight: '8px' }} />
-            Import
-          </Button>
+            </Box>
+            <Box>
+              <Button variant="outlined" onClick={openFilterSideBar}>
+                <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
+                Filters {Object.keys(filters).length > 0 ? `(${Object.keys(filters).length})` : ''}
+              </Button>
+            </Box>
+            <Box>
+              <Button variant="outlined" onClick={handleImportOpen}>
+                <Icon icon="solar:import-linear" style={{ marginRight: '8px' }} />
+                Import
+              </Button>
+            </Box>
+          </Stack>
         </Box>
       </Stack>
       <Modal
@@ -341,7 +365,6 @@ const LoanAppFilter = ({ close, setFilters, filters }) => {
   return (
     <>
       <form onSubmit={formik.handleSubmit}>
-        {console.log('filters', filters)}
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             E-mail

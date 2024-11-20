@@ -31,7 +31,7 @@ import { FormInitialstate, applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
 import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums ';
 import ShortUniqueId from 'short-unique-id';
-import { zipCity } from '@/data/zipCity';
+
 import FieldWithTooltip from '../FieldWithTooltip';
 
 function applicant2({ submitForms, setSubmitForms, collectData }) {
@@ -46,6 +46,17 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   const [findOldCity, setFindOldCity] = useState(false);
   const [showPreviousAddress, setShowPreviousAddress] = useState(false);
   const [showAddress, setShowAddress] = useState(false);
+
+  const fetchZipCityData = async (plz, setState) => {
+    const response = await fetch('/data/zipCity.json');
+    const zipCityR = await response.json();
+    console.log('zipCity', zipCityR);
+    const filtered = zipCityR.filter((item) => item.PLZ === plz);
+    console.log(filtered);
+    setState(filtered);
+  };
+
+ 
 
   const formik = useFormik({
     initialValues:
@@ -81,6 +92,15 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     }
   }, [submitForms]);
 
+   useEffect(() => {
+     const plz = formik.values?.livingSituation?.address?.plz;
+     if (plz && plz.length > 2) fetchZipCityData(plz, setCities);
+   }, [formik.values?.livingSituation?.address?.plz]);
+   useEffect(() => {
+     const plz = formik.values?.livingSituation?.previousAddress?.plz;
+     if (plz && plz.length > 2) fetchZipCityData(plz, setOldCities);
+   }, [formik.values?.livingSituation?.previousAddress?.plz]);
+
   const createRefrenceId = () => {
     // let val = e.target.value;
     if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
@@ -112,18 +132,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     console.log(3333333333);
     formik.submitForm();
   };
-  useEffect(() => {
-    if (formik.values.livingSituation?.address?.plz) {
-      setCities(zipCity.filter((item) => item.PLZ === formik.values.livingSituation?.address?.plz));
-    }
-  }, [findCity]);
-  useEffect(() => {
-    if (formik.values.livingSituation?.previousAddress?.plz) {
-      setOldCities(
-        zipCity.filter((item) => item.PLZ === formik.values.livingSituation?.previousAddress?.plz)
-      );
-    }
-  }, [findOldCity]);
+
   const resetSecondApplicant = () => {
     setApplicantData((prevState) => ({
       ...prevState,

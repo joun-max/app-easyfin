@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Tabs, Tab, Typography, Box, Card, CardHeader } from '@mui/material';
+import { Tabs, Tab, Typography, Box, Card, CardHeader, useMediaQuery } from '@mui/material';
 import Intigrations from '@/views/pages/settings/Intigrations';
 import Link from 'next/link';
 import Translations from '@/layouts/components/Translations';
@@ -10,17 +10,20 @@ function Settings(props) {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+  const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
   return (
     <>
-      <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', }}>
+      <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
         <Tabs
-          orientation="vertical"
+          orientation={downMd ? 'horizontal' : 'vertical'}
           variant="scrollable"
           value={value}
           onChange={handleChange}
-          aria-label="Vertical tabs example"
-          sx={{ borderRight: 1, borderColor: 'divider' }}>
-          <Tab label={<Translations text="INTEGRATIONS"/>} {...a11yProps(0)} />
+          aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
+          sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
+          <Tab label={<Translations text="INTEGRATIONS" />} {...a11yProps(0)} />
           {/* <Link href="/settings/imports">
             <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
           </Link> */}

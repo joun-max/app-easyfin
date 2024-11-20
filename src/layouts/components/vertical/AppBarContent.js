@@ -1,6 +1,7 @@
 import { CsTextField } from '@/@core/components/styledComponents';
-import { Button, FormControl, Box, Typography, IconButton } from '@mui/material';
+import { Button, FormControl, Box, Typography, IconButton, SwipeableDrawer } from '@mui/material';
 import LanguageDropdown from 'src/@core/layouts/components/shared-components/LanguageDropdown';
+import useMediaQuery from '@mui/material/useMediaQuery';
 
 // ** Components
 import UserDropdown from 'src/@core/layouts/components/shared-components/UserDropdown';
@@ -14,9 +15,11 @@ import { useRouter } from 'next/router';
 
 const AppBarContent = (props) => {
   const { impersonated, setLoading, loading, setImpersonated, setUser } = useAuth();
+  const [searchBaropen, setSearchBarOpen] = useState(false);
   const router = useRouter();
   // ** Props
   const { hidden, settings, saveSettings, toggleNavVisibility } = props;
+  const hiddenDmd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const switchBack = async () => {
     setLoading(true);
@@ -52,6 +55,13 @@ const AppBarContent = (props) => {
       toast.error('Failed to switch account');
     }
   };
+  const toggleDrawer = (open) => (event) => {
+    if (event && event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
+      return;
+    }
+
+    setSearchBarOpen(open);
+  };
 
   return (
     <>
@@ -69,18 +79,42 @@ const AppBarContent = (props) => {
             </IconButton>
           ) : null}
         </Box>
+
         <Box>
-          <FormControl fullWidth sx={{ minWidth: '400px' }}>
-            <CsTextField placeholder="Suchen" />
-          </FormControl>
+          {hiddenDmd ? (
+            <Button
+              onClick={toggleDrawer(true)}
+              sx={{ height: '38px', width: '30px', padding: '0px !important', fontSize: 'initial' }}
+              variant="outlined"
+              size="small"
+              color="inherit">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1.5em"
+                height="1.5em"
+                viewBox="0 0 24 24">
+                <path
+                  fill="none"
+                  stroke="black"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.1}
+                  d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6"></path>
+              </svg>
+            </Button>
+          ) : (
+            <FormControl fullWidth sx={{ minWidth: '300px' }}>
+              <CsTextField placeholder="Suchen" />
+            </FormControl>
+          )}
         </Box>
         <Box marginLeft={'1.5rem'}>
           <Link href="/customers/new">
             <Button
               variant="contained"
               size="small"
-              sx={{ height: '40px', fontWeight: 600, fontSize: '18px' }}>
-              <Icon icon="tabler:plus" width={25} /> Neuer Kunde
+              sx={{ height: '38px', fontWeight: 400, fontSize: '17px' }}>
+              <Icon icon="tabler:plus" width={25} /> Kunde
             </Button>
           </Link>
         </Box>
@@ -106,6 +140,43 @@ const AppBarContent = (props) => {
           <UserDropdown settings={settings} />
         </Box>
       </Box>
+      <SwipeableDrawer
+        anchor={'top'}
+        open={searchBaropen}
+        onClose={toggleDrawer(false)}
+        onOpen={toggleDrawer(true)}>
+        <Box
+          sx={{
+            padding: '1rem',
+            minHeight: '100px',
+            marginTop: '1rem',
+            display: 'flex',
+            flexDirection: 'row',
+            gap: '10px'
+          }}>
+          <FormControl fullWidth sx={{ minWidth: '300px' }}>
+            <CsTextField placeholder="Suchen" />
+          </FormControl>
+          <Box>
+            <Button variant="contained" sx={{ height: '38px' }}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1.5em"
+                height="1.5em"
+                viewBox="0 0 24 24"
+                style={{ color: '#fff' }}>
+                <path
+                  fill="none"
+                  stroke="#fff"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.1}
+                  d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0m18 11l-6-6"></path>
+              </svg>
+            </Button>
+          </Box>
+        </Box>
+      </SwipeableDrawer>
     </>
   );
 };
