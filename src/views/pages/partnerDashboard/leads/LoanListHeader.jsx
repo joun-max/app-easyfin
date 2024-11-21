@@ -85,6 +85,8 @@ const LoanListHeader = (props) => {
 
   useEffect(() => {
     getEuropaceAccountList();
+    if (q) setSearchQuery(q);
+    if (q) setClearSearch(true);
   }, []);
 
   const closeFilterSideBAr = () => {
@@ -97,15 +99,25 @@ const LoanListHeader = (props) => {
 
   const handleSearchFilter = (e) => {
     let val = e.target.value;
-    setSearchQuery(val);
-    setClearSearch(false);
+    if (val) {
+      setSearchQuery(val);
+      setClearSearch(false);
+      searchGlobal(val);
+    } else {
+      setSearchQuery(val);
+      setClearSearch(false);
+      router.replace(router.pathname, undefined, { shallow: true });
+    }
   };
 
-  const searchGlobal = () => {
-    if (searchQuery.length >= 3) {
-      router.query.q = searchQuery;
+  const searchGlobal = (val) => {
+    // debugger;
+    if (searchQuery.length >= 3 || val.length >= 3) {
+      router.query.q = val || searchQuery;
       router.push(router);
       setClearSearch(true);
+    } else {
+      router.replace(router.pathname, undefined, { shallow: true });
     }
   };
 

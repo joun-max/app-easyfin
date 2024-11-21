@@ -96,10 +96,20 @@ const App = (props) => {
 
   useEffect(() => {
     // Show loader when route change starts
-    const handleRouteChangeStart = () => setLoading(true);
+    let previousUrl = router.asPath;
+
+    // Show loader when route change starts, excluding query-only changes
+    const handleRouteChangeStart = (url) => {
+      const currentPath = url.split('?')[0];
+      const previousPath = previousUrl.split('?')[0];
+
+      if (currentPath !== previousPath) {
+        setLoading(true);
+      }
+    };
     // Hide loader when route change finishes
-    const handleRouteChangeComplete = () => setLoading(false);
-    const handleRouteChangeError = () => setLoading(false);
+    const handleRouteChangeComplete = () => setTimeout(() => setLoading(false), 300);
+    const handleRouteChangeError = () => setTimeout(() => setLoading(false), 300);
 
     // Add event listeners
     router.events.on('routeChangeStart', handleRouteChangeStart);

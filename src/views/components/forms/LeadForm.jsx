@@ -27,6 +27,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
 import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
+import { CustomerProfileApi } from '@/services/api/private/Customer';
 
 function LeadForm({ close, reload }) {
   const { user } = useAuth();
@@ -51,13 +52,13 @@ function LeadForm({ close, reload }) {
       residencyStatus: 'NIEDERLASSUNGSERLAUBNIS'
     };
 
-    InviteCustomerApi(sendData)
+    CustomerProfileApi(sendData)
       .then((res) => {
         if (res && res.success) {
           if (values.doFillLoan) {
             createApplication(values, res.message);
           } else {
-            toast.success('Invite sent successfully', {
+            toast.success('Customer created successfully', {
               position: toast.POSITION.BOTTOM_LEFT
             });
           }
@@ -66,9 +67,16 @@ function LeadForm({ close, reload }) {
             reload((prev) => !prev);
           }, 1200);
         } else {
-          toast.error('Invite sent failed', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
+          console.log(res.data.error.code);
+          if (res.data.error.code === 'ALREADY_INVITED') {
+            toast.error(res.data.error.message, {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Faild to create customer', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
         }
       })
       .catch(() => {

@@ -75,14 +75,14 @@ const LoanApplications = ({ customers, partners }) => {
       let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
       setFilters(filter);
     }
-    getApplications(0);
   }, [reload]);
 
   useEffect(() => {
     getApplications(page);
-  }, [filters, route]);
+  }, [q, filters]);
 
   const getApplications = async (p) => {
+    console.log('0000000000000');
     //mock.restore()
     setLoading(true);
     try {

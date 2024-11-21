@@ -223,3 +223,16 @@ export const ListProjects = (id, data) => {
       return err;
     });
 };
+
+export const CustomerProfileApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/customers/create-profile`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
