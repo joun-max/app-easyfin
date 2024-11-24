@@ -8,254 +8,226 @@ import {
   RadioGroup,
   FormControlLabel,
   Radio,
-  Tooltip
+  Tooltip,
+  TextField,
+  Button
 } from '@mui/material';
-import { CsTextFieldSM } from '@/@core/components/styledComponents';
+// import { TextField } from '@/@core/components/styledComponents';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { serverDateFormat } from '@/utils/hepler';
 import Translations from '@/layouts/components/Translations';
 import moment from 'moment';
 
-function ChildrenForm({ item, setChildValue, i, removeChild }) {
+function ChildrenForm({ formik }) {
   const { applicantData, importData } = useAuth();
+  let item = {};
 
+  const setChildValue = () => {};
   return (
-    <>
-      <Stack
-        direction="row"
-        alignItems="center"
-        gap={2}
-        mt={0.5}
-        mb={'12px'}
-        className={item.isNew ? 'diffrence' : ''}>
-        <Box flexBasis={'20%'}>
-          <WithToolTip
-            label={<Translations text="HOUSEHOLD.NAME" />}
-            action={setChildValue}
-            data={item?.thirdPartyData?.name}
-            isDifferent={item.isDifferent && item?.name !== item?.thirdPartyData?.name}
-            name="name"
-            index={i}
-          />
+    <form onSubmit={formik.handleSubmit}>
+      
+      <Box mb={4}>
+        <WithToolTip
+          label={<Translations text="HOUSEHOLD.NAME" />}
+          action={setChildValue}
+          data={item?.thirdPartyData?.name}
+          isDifferent={item.isDifferent && formik.values?.name !== item?.thirdPartyData?.name}
+          name="name"
+        />
 
-          <CsTextFieldSM
-            type="text"
-            className={`border_0 c_input w-100 ${
-              item.isDifferent && item?.name !== item?.thirdPartyData?.name ? 'diffrence' : ''
-            }`}
-            name="name"
-            value={item?.name}
-            onChange={(e) => {
-              setChildValue(e.target.value, i, 'name');
-            }}
-            error={Boolean(item?.error?.name)}
-            helperText={Boolean(item?.error?.name) && item?.error?.name?.message}
-          />
-        </Box>
-        <Box flexBasis={'13%'}>
-          <WithToolTip
-            label={<Translations text="HOUSEHOLD.DOB" />}
-            action={setChildValue}
-            data={item?.thirdPartyData?.dateOfBirth}
-            isDifferent={
-              item.isDifferent && item?.dateOfBirth !== item?.thirdPartyData?.dateOfBirth
-            }
-            name="dateOfBirth"
-            index={i}
-          />
+        <TextField
+          size="small"
+          fullWidth
+          type="text"
+          className={`border_0 c_input w-100 ${
+            item.isDifferent && item?.name !== item?.thirdPartyData?.name ? 'diffrence' : ''
+          }`}
+          name="name"
+          value={formik.values?.name}
+          onChange={formik.handleChange}
+          error={formik.touched.name && Boolean(formik.errors.name)}
+          helperText={formik.touched.name && formik.errors.name}
+        />
+      </Box>
+      <Box mb={4}>
+        <WithToolTip
+          label={<Translations text="HOUSEHOLD.DOB" />}
+          action={setChildValue}
+          data={formik.values.dateOfBirth}
+          isDifferent={false}
+          name="dateOfBirth"
+        />
 
-          <CsTextFieldSM
-            type="date"
-            className={`border_0 c_input w-100 ${
-              item.isDifferent && item?.dateOfBirth !== item?.thirdPartyData?.dateOfBirth
+        <TextField
+          size="small"
+          fullWidth
+          type="date"
+          className={`border_0 c_input w-100 ${
+            item.isDifferent && item?.dateOfBirth !== item?.thirdPartyData?.dateOfBirth
+              ? 'diffrence'
+              : ''
+          }`}
+          name="dateOfBirth"
+          value={serverDateFormat(formik.values?.dateOfBirth)}
+          onChange={formik.handleChange}
+          inputProps={{
+            max: moment().format('YYYY-MM-DD')
+          }}
+        />
+      </Box>
+      <Box mb={4}>
+        <WithToolTip
+          label={<Translations text="HOUSEHOLD.CILD_BENIFIT" />}
+          action={setChildValue}
+          data={formik.values.childBenefit}
+          isDifferent={false}
+          name="childBenefit"
+        />
+
+        <FormControl fullWidth>
+          <RadioGroup
+            row
+            aria-labelledby="demo-row-radio-buttons-group-label"
+            name={`childBenefit`}
+            className={`${
+              item.isDifferent && item?.childBenefit !== item?.thirdPartyData?.childBenefit
                 ? 'diffrence'
                 : ''
             }`}
-            name="dateOfBirth"
-            value={serverDateFormat(item?.dateOfBirth)}
-            onChange={(e) => {
-              setChildValue(e.target.value, i, 'dateOfBirth');
-            }}
-            inputProps={{
-              max: moment().format('YYYY-MM-DD')
-            }}
-          />
-        </Box>
-        <Box flexBasis={'15%'}>
-          <WithToolTip
-            label={<Translations text="HOUSEHOLD.CILD_BENIFIT" />}
-            action={setChildValue}
-            data={item?.thirdPartyData?.childBenefit}
-            isDifferent={
-              item.isDifferent && item?.childBenefit !== item?.thirdPartyData?.childBenefit
-            }
-            name="childBenefit"
-            index={i}
-          />
+            value={formik.values?.childBenefit || false}
+            onChange={formik.handleChange}>
+            <FormControlLabel
+              sx={{ fontSize: '14px' }}
+              value={false}
+              control={<Radio />}
+              label={<Translations text="COMMON.NO" />}
+            />
+            <FormControlLabel
+              sx={{ fontSize: '14px' }}
+              value={true}
+              control={<Radio />}
+              label={<Translations text="COMMON.YES" />}
+            />
+          </RadioGroup>
+        </FormControl>
+      </Box>
+      <Box mb={4}>
+        <WithToolTip
+          label={<Translations text="HOUSEHOLD.MAINTENAINCE_INCOME" />}
+          action={setChildValue}
+          data={formik.values?.maintenance}
+          isDifferent={false}
+          name="ismaintenance"
+        />
 
-          <FormControl fullWidth>
-            <RadioGroup
-              row
-              aria-labelledby="demo-row-radio-buttons-group-label"
-              name={`childBenefit`}
-              className={`${
-                item.isDifferent && item?.childBenefit !== item?.thirdPartyData?.childBenefit
-                  ? 'diffrence'
-                  : ''
-              }`}
-              value={item?.childBenefit || false}
-              onChange={(e) => {
-                setChildValue(e.target.value, i, 'childBenefit');
-              }}>
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value={false}
-                control={<Radio />}
-                label={<Translations text="COMMON.NO" />}
-              />
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value={true}
-                control={<Radio />}
-                label={<Translations text="COMMON.YES" />}
-              />
-            </RadioGroup>
-          </FormControl>
-        </Box>
-        <Box flexBasis={'15%'}>
-          <WithToolTip
-            label={<Translations text="HOUSEHOLD.MAINTENAINCE_INCOME" />}
-            action={setChildValue}
-            data={item?.thirdPartyData?.maintenance}
-            isDifferent={
+        <FormControl fullWidth>
+          <RadioGroup
+            row
+            aria-labelledby="demo-row-radio-buttons-group-label"
+            className={`${
               item.isDifferent && item?.maintenance !== item?.thirdPartyData?.maintenance
-            }
-            name="ismaintenance"
-            index={i}
-          />
-
-          <FormControl fullWidth>
-            <RadioGroup
-              row
-              aria-labelledby="demo-row-radio-buttons-group-label"
-              className={`${
-                item.isDifferent && item?.maintenance !== item?.thirdPartyData?.maintenance
-                  ? 'diffrence'
-                  : ''
-              }`}
-              name={`ismaintenance`}
-              value={item?.ismaintenance || item?.maintenance || false}
-              onChange={(e) => {
-                setChildValue(e.target.value, i, 'ismaintenance');
-              }}>
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                // checked={item.ismaintenance === false ? true : false}
-                value={false}
-                defaultChecked
-                control={<Radio />}
-                label={<Translations text="COMMON.NO_S" />}
-              />
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                checked={item?.maintenance || item?.ismaintenance === 'true' ? true : false}
-                value={true}
-                control={<Radio />}
-                label={<Translations text="COMMON.YES" />}
-              />
-            </RadioGroup>
-          </FormControl>
-        </Box>
-
-        {(item.ismaintenance === 'true' || item?.maintenance) && (
-          <Box flexBasis={'10%'}>
-            <WithToolTip
-              label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
-              action={setChildValue}
-              data={item?.thirdPartyData?.maintenance}
-              isDifferent={
-                item.isDifferent && item?.maintenance !== item?.thirdPartyData?.maintenance
+                ? 'diffrence'
+                : ''
+            }`}
+            name={`ismaintenance`}
+            value={formik.values?.ismaintenance || formik.values?.maintenance || false}
+            onChange={formik.handleChange}>
+            <FormControlLabel
+              sx={{ fontSize: '14px' }}
+              // checked={formik.values.ismaintenance === false ? true : false}
+              value={false}
+              defaultChecked
+              control={<Radio />}
+              label={<Translations text="COMMON.NO_S" />}
+            />
+            <FormControlLabel
+              sx={{ fontSize: '14px' }}
+              checked={
+                formik.values?.maintenance || formik.values?.ismaintenance === 'true' ? true : false
               }
-              name="maintenance"
-              index={i}
+              value={true}
+              control={<Radio />}
+              label={<Translations text="COMMON.YES" />}
             />
-            <Typography as="label" variant="label4" mb={1}>
-              <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-            </Typography>
-            <CsTextFieldSM
-              type="number"
-              className={`border_0 c_input ${
-                item.isDifferent && item?.maintenance !== item?.thirdPartyData?.maintenance
-                  ? 'diffrence'
-                  : ''
-              }`}
-              name="maintenance"
-              value={item?.maintenance}
-              onChange={(e) => {
-                setChildValue(e.target.value, i, 'maintenance');
-              }}
-            />
-          </Box>
-        )}
-        <Box flex={1} flexBasis={'18%'}>
+          </RadioGroup>
+        </FormControl>
+      </Box>
+
+      {(formik.values.ismaintenance === 'true' || formik.values?.maintenance) && (
+        <Box mb={4}>
           <WithToolTip
-            label={<Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />}
+            label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
             action={setChildValue}
-            data={item?.thirdPartyData?.referenceId}
-            isDifferent={
-              item.isDifferent && item?.referenceId !== item?.thirdPartyData?.referenceId
-            }
-            name="referenceId"
-            index={i}
+            data={formik.values?.maintenance}
+            isDifferent={false}
+            name="maintenance"
           />
 
-          <FormControl fullWidth>
-            <RadioGroup
-              row
-              aria-labelledby="demo-row-radio-buttons-group-label"
-              className={` ${
-                item.isDifferent && item?.referenceId !== item?.thirdPartyData?.referenceId
-                  ? 'diffrence'
-                  : ''
-              }`}
-              name={`referenceId`}
-              value={item?.referenceId || false}
-              onChange={(e) => {
-                setChildValue(e.target.value, i, 'referenceId');
-              }}>
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value={false}
-                control={<Radio />}
-                label={<Translations text="COMMON.NO_S" />}
-              />
-              <FormControlLabel
-                sx={{ fontSize: '14px' }}
-                value={applicantData.households?.['0'].applicants?.firstApplicant?.referenceId}
-                control={<Radio />}
-                label={<Translations text="APPLICANT1" />}
-              />
+          <TextField
+            size="small"
+            fullWidth
+            type="number"
+            className={`border_0 c_input ${
+              item.isDifferent && item?.maintenance !== item?.thirdPartyData?.maintenance
+                ? 'diffrence'
+                : ''
+            }`}
+            name="maintenance"
+            value={item?.maintenance}
+            onChange={formik.handleChange}
+          />
+        </Box>
+      )}
+      <Box mb={4}>
+        <WithToolTip
+          label={<Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />}
+          action={setChildValue}
+          data={formik.values?.referenceId}
+          isDifferent={false}
+          name="referenceId"
+        />
 
-              {applicantData.households?.['0'].applicants?.secondApplicant?.referenceId && (
-                <FormControlLabel
-                  sx={{ fontSize: '14px' }}
-                  value={applicantData.households?.['0'].applicants?.secondApplicant?.referenceId}
-                  control={<Radio />}
-                  label={<Translations text="APPLICANT2" />}
-                />
-              )}
-            </RadioGroup>
-          </FormControl>
-        </Box>
-        <Box flexBasis={'2%'}>
-          <label className="f15w400 label_block">&nbsp;</label>
-          <IconButton sx={{ padding: 0 }} onClick={() => removeChild(i)}>
-            <Icon icon="carbon:trash-can" width={20} height={20} />
-          </IconButton>
-        </Box>
-      </Stack>
-    </>
+        <FormControl fullWidth>
+          <RadioGroup
+            row
+            aria-labelledby="demo-row-radio-buttons-group-label"
+            className={` ${
+              item.isDifferent && item?.referenceId !== item?.thirdPartyData?.referenceId
+                ? 'diffrence'
+                : ''
+            }`}
+            name={`referenceId`}
+            value={formik.values?.referenceId || false}
+            onChange={formik.handleChange}>
+            <FormControlLabel
+              sx={{ fontSize: '14px' }}
+              value={false}
+              control={<Radio />}
+              label={<Translations text="COMMON.NO_S" />}
+            />
+            <FormControlLabel
+              sx={{ fontSize: '14px' }}
+              value={applicantData.households?.['0'].applicants?.firstApplicant?.referenceId}
+              control={<Radio />}
+              label={<Translations text="APPLICANT1" />}
+            />
+
+            <FormControlLabel
+              sx={{ fontSize: '14px' }}
+              value={applicantData.households?.['0'].applicants?.secondApplicant?.referenceId}
+              control={<Radio />}
+              label={<Translations text="APPLICANT2" />}
+            />
+          </RadioGroup>
+        </FormControl>
+      </Box>
+      <Box mt={5} textAlign="right">
+        <Button variant="contained" type="submit">
+          <Translations text="COMMON.SAVE" />
+        </Button>
+      </Box>
+    </form>
   );
 }
 
@@ -297,12 +269,12 @@ const WithToolTip = ({ action, data, name, isDifferent, label, index }) => {
           <Stack direction="row" alignItems={'center'} gap={2}>
             <Typography
               as="label"
-              variant="label4"
+              variant="label1"
               mb={1}
               style={{
                 color: '#f00'
               }}>
-              <Typography as="label" variant="label4" mb={1}>
+              <Typography as="p" variant="label1" mb={2}>
                 {label}
               </Typography>
             </Typography>
@@ -311,7 +283,7 @@ const WithToolTip = ({ action, data, name, isDifferent, label, index }) => {
         </Tooltip>
       ) : (
         <>
-          <Typography as="label" variant="label4" mb={1}>
+          <Typography as="p" variant="label1" mb={2}>
             {label}
           </Typography>
         </>

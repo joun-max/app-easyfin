@@ -14,7 +14,9 @@ import {
   MenuItem,
   Modal,
   useTheme,
-  useMediaQuery
+  useMediaQuery,
+  Autocomplete,
+  FormHelperText
 } from '@mui/material';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -336,7 +338,12 @@ const LoanListHeader = (props) => {
             </IconButton>
           </Box>
         </Stack>
-        <LoanAppFilter setFilters={setFilters} close={closeFilterSideBAr} filters={filters} />
+        <LoanAppFilter
+          setFilters={setFilters}
+          close={closeFilterSideBAr}
+          filters={filters}
+          customers={props.customers}
+        />
       </Drawer>
     </>
   );
@@ -344,10 +351,14 @@ const LoanListHeader = (props) => {
 
 export default LoanListHeader;
 
-const LoanAppFilter = ({ close, setFilters, filters }) => {
+const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
   const filter = {
     email: '',
-    purpose: ''
+    purpose: '',
+    plz: '',
+    phone: '',
+    customerEmail: '',
+    customer: '' //RoleID
   };
 
   const formik = useFormik({
@@ -363,6 +374,10 @@ const LoanAppFilter = ({ close, setFilters, filters }) => {
     if (Object.values(filters)) {
       formik.setFieldValue('email', filters.email);
       formik.setFieldValue('purpose', filters.purpose);
+      formik.setFieldValue('purpose', filters.plz);
+      formik.setFieldValue('purpose', filters.phone);
+      formik.setFieldValue('customerEmail', filters.customerEmail);
+      formik.setFieldValue('customer', filters.customer);
     }
   }, []);
 
@@ -425,7 +440,7 @@ const LoanAppFilter = ({ close, setFilters, filters }) => {
             onChange={formik.handleChange}
           />
         </FormControl>
-        <FormControl fullWidth>
+        <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             Telefon
           </Typography>
@@ -437,6 +452,62 @@ const LoanAppFilter = ({ close, setFilters, filters }) => {
             onChange={formik.handleChange}
           />
         </FormControl>
+        <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+          <Typography as="label" variant="label3" mb={1}>
+            Kunden E-Mail
+          </Typography>
+          <TextField
+            size="small"
+            name="customerEmail"
+            type="email"
+            value={formik.values?.customerEmail}
+            onChange={formik.handleChange}
+          />
+        </FormControl>
+        <Box>
+          {customers && customers.length > 0 && (
+            <>
+              <Typography as="label" variant="label3" mb={1}>
+                <Translations text="APPLICANT_FORM.CUSTOMERS" />
+              </Typography>
+
+              <FormControl
+                size="small"
+                fullWidth
+                error={formik.touched.customer && Boolean(formik.errors.customer)}>
+                <Autocomplete
+                  name="customer"
+                  onChange={(event, newValue) => {
+                    formik.setFieldValue('customer', newValue?.id || '');
+                  }}
+                  size="small"
+                  disablePortal
+                  id="customers"
+                  options={customers}
+                  getOptionLabel={(option) => option.name || ''}
+                  renderOption={(props, option) => (
+                    <Box component="li" {...props}>
+                      <Typography as="p">{option.name}</Typography>
+                      <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
+                        ({option.email})
+                      </Typography>
+                    </Box>
+                  )}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      name="customer"
+                      error={formik.touched.customer && Boolean(formik.errors.customer)}
+                    />
+                  )}
+                />
+                <FormHelperText className="form_error_absolute">
+                  {formik.touched.customer && formik.errors.customer}
+                </FormHelperText>
+              </FormControl>
+            </>
+          )}
+        </Box>
         <Stack direction="row" justifyContent="space-between" textAlign="right" mt={8}>
           <Button variant="contained" type="submit">
             <Translations text="COMMON.SUBMIT" />

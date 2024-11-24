@@ -13,6 +13,7 @@ import {
   MenuItem,
   Select,
   Stack,
+  Tooltip,
   Typography,
   useTheme
 } from '@mui/material';
@@ -41,6 +42,7 @@ import SideBarHeader from '@/views/components/SideBarHeader';
 import DialogAlert from '@/views/components/DialogAlert';
 import { createCustomer } from '@/services/api/private/Customer';
 import LeadForm from '@/views/components/forms/LeadForm';
+import moment from 'moment';
 
 const LoanApplications = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
@@ -82,7 +84,6 @@ const LoanApplications = ({ customers, partners }) => {
   }, [q, filters]);
 
   const getApplications = async (p) => {
-    console.log('0000000000000');
     //mock.restore()
     setLoading(true);
     try {
@@ -223,8 +224,8 @@ const LoanApplications = ({ customers, partners }) => {
 
   const columns = [
     {
-      field: 'id',
-      headerName: 'ID',
+      field: 'caseId',
+      headerName: 'case Id',
       width: 100,
       disableColumnMenu: true,
       sortable: false,
@@ -276,6 +277,21 @@ const LoanApplications = ({ customers, partners }) => {
         return (
           <Typography as="p" variant="label2">
             {row?.phone}{' '}
+          </Typography>
+        );
+      }
+    },
+    {
+      field: 'customerEmail',
+      width: 250,
+      headerName: 'Kunden E-Mail',
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (!row?.customerEmail) return '-';
+        return (
+          <Typography as="p" variant="label2">
+            {row?.customerEmail}
           </Typography>
         );
       }
@@ -349,9 +365,11 @@ const LoanApplications = ({ customers, partners }) => {
       renderCell: ({ row }) => {
         if (!row?.createdAt) return '-';
         return (
-          <Typography as="p" variant="label2">
-            {dateFormat(row?.createdAt)}{' '}
-          </Typography>
+          <Tooltip title={moment(row?.createdAt).format('DD.MM.YYYY')} placement="top" arrow>
+            <Typography as="p" variant="label2">
+              {dateFormat(row?.createdAt)}{' '}
+            </Typography>
+          </Tooltip>
         );
       }
     },
@@ -577,6 +595,7 @@ const LoanApplications = ({ customers, partners }) => {
         setReload={setReload}
         loading={loading}
         setLoading={setLoading}
+        customers={customers}
       />
       <Card>
         <CardContent sx={{ padding: 0, height: '650px' }}>
