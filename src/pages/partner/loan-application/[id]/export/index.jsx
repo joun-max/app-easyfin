@@ -136,7 +136,7 @@ function LoanApplication({ id }) {
   // function to add child to sate from server
   const setChildren = (data, importD) => {
     console.log(caseid, integrationid);
-    // debugger;
+    // // debugger;
     if (caseid && integrationid && importD) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
@@ -168,7 +168,7 @@ function LoanApplication({ id }) {
   };
 
   const setChildValue = (e, i, key) => {
-    // debugger;
+    // // debugger;
     let val = e;
     setChildNumber((prevState) => ({
       ...prevState,
@@ -251,6 +251,19 @@ function LoanApplication({ id }) {
           }))
         }));
       }
+    }
+
+    if (type === 'children') {
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          childCapture: {
+            ...household.childCapture,
+            children: removeKeys(values, ['isDifferent', 'isNew', 'thirdPartyData'])
+          }
+        }))
+      }));
     }
 
     if (isChild) {
@@ -471,16 +484,9 @@ function LoanApplication({ id }) {
                         <Grid item xs={12}>
                           <ErrorBoundary>
                             <ChildrenBlock
-                              child={childNumber}
-                              addChildren={addChildren}
-                              setChildValue={setChildValue}
-                              removeChild={removeChild}
+                              collectData={collectData}
                               submitForms={submitForms}
                               setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                              isChild={isChild}
-                              noChildren={clearChild}
-                              addIsChild={addIsChild}
                             />
                           </ErrorBoundary>
                         </Grid>

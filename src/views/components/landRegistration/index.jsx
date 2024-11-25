@@ -98,7 +98,7 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
           : initialState,
     //   validationSchema: Schema,
     onSubmit: (values) => {
-      // debugger;
+      // // debugger;
       if (submitForms) {
         if (type) {
           let property = mergeImmobileWithDifferences(

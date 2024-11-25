@@ -253,7 +253,7 @@ const Organization = ({ profileData, user, profileId }) => {
   };
 
   const handleBuildingImage = async (e) => {
-    debugger;
+
     e.preventDefault();
     const file = e.target.files[0];
 

@@ -56,8 +56,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     setState(filtered);
   };
 
- 
-
   const formik = useFormik({
     initialValues:
       applicantData?.households?.[0]?.applicants?.secondApplicant &&
@@ -66,7 +64,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
         : FormInitialstate.applicant,
     // enableReinitialize: true,
     onSubmit: (values) => {
-      // debugger
+      // // debugger
       let ranDomId;
       if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
         ranDomId = uid.rnd();
@@ -92,14 +90,14 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     }
   }, [submitForms]);
 
-   useEffect(() => {
-     const plz = formik.values?.livingSituation?.address?.plz;
-     if (plz && plz.length > 2) fetchZipCityData(plz, setCities);
-   }, [formik.values?.livingSituation?.address?.plz]);
-   useEffect(() => {
-     const plz = formik.values?.livingSituation?.previousAddress?.plz;
-     if (plz && plz.length > 2) fetchZipCityData(plz, setOldCities);
-   }, [formik.values?.livingSituation?.previousAddress?.plz]);
+  useEffect(() => {
+    const plz = formik.values?.livingSituation?.address?.plz;
+    if (plz && plz.length > 2) fetchZipCityData(plz, setCities);
+  }, [formik.values?.livingSituation?.address?.plz]);
+  useEffect(() => {
+    const plz = formik.values?.livingSituation?.previousAddress?.plz;
+    if (plz && plz.length > 2) fetchZipCityData(plz, setOldCities);
+  }, [formik.values?.livingSituation?.previousAddress?.plz]);
 
   const createRefrenceId = () => {
     // let val = e.target.value;

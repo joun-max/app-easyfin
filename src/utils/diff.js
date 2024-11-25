@@ -7,7 +7,7 @@ import {
 } from './hepler';
 
 // const diff = (lhs, rhs) => {
-//   // debugger;
+//   // // debugger;
 //   if (lhs === rhs) return {}; // equal return no diff
 
 //   if (!isObject(lhs) || !isObject(rhs)) return rhs; // return updated rhs
@@ -111,9 +111,6 @@ const diff = (lhs, rhs) => {
     if (lhs.valueOf() == rhs.valueOf()) return {};
     return rhs;
   }
-
-
-
 
   // If lhs has the key '@type', include the entire object if any values change
   if (hasOwnProperty(lhs, '@type')) {

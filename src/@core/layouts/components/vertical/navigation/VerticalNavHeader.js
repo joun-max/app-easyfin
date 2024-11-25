@@ -1,18 +1,18 @@
 // ** Next Import
-import Link from 'next/link'
+import Link from 'next/link';
 
 // ** MUI Imports
-import IconButton from '@mui/material/IconButton'
-import Box from '@mui/material/Box'
-import { styled, useTheme } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import Beaber from "@/images/icon.png";
-import Image from 'next/image'
+import IconButton from '@mui/material/IconButton';
+import Box from '@mui/material/Box';
+import { styled, useTheme } from '@mui/material/styles';
+import Typography from '@mui/material/Typography';
+import Beaber from '@/images/icon.png';
+import Image from 'next/image';
 // ** Custom Icon Import
-import Icon from 'src/@core/components/icon'
+import Icon from 'src/@core/components/icon';
 
 // ** Configs
-import themeConfig from 'src/configs/themeConfig'
+import themeConfig from 'src/configs/themeConfig';
 
 // ** Styled Components
 const MenuHeaderWrapper = styled(Box)(({ theme }) => ({
@@ -22,7 +22,7 @@ const MenuHeaderWrapper = styled(Box)(({ theme }) => ({
   paddingRight: theme.spacing(4.5),
   transition: 'padding .25s ease-in-out',
   minHeight: theme.mixins.toolbar.minHeight
-}))
+}));
 
 const HeaderTitle = styled(Typography)(({ theme }) => ({
   fontWeight: 600,
@@ -30,15 +30,15 @@ const HeaderTitle = styled(Typography)(({ theme }) => ({
   fontSize: '1.375rem !important',
   color: theme.palette.text.primary,
   transition: 'opacity .25s ease-in-out, margin .25s ease-in-out'
-}))
+}));
 
 const LinkStyled = styled(Link)({
   display: 'flex',
   alignItems: 'center',
   textDecoration: 'none'
-})
+});
 
-const VerticalNavHeader = props => {
+const VerticalNavHeader = (props) => {
   // ** Props
   const {
     hidden,
@@ -51,24 +51,24 @@ const VerticalNavHeader = props => {
     menuLockedIcon: userMenuLockedIcon,
     navMenuBranding: userNavMenuBranding,
     menuUnlockedIcon: userMenuUnlockedIcon
-  } = props
+  } = props;
 
   // ** Hooks & Vars
-  const theme = useTheme()
-  const { mode, navCollapsed } = settings
-  const menuCollapsedStyles = navCollapsed && !navHover ? { opacity: 0 } : { opacity: 1 }
+  const theme = useTheme();
+  const { mode, navCollapsed } = settings;
+  const menuCollapsedStyles = navCollapsed && !navHover ? { opacity: 0 } : { opacity: 1 };
 
   const menuHeaderPaddingLeft = () => {
     if (navCollapsed && !navHover) {
       if (userNavMenuBranding) {
-        return 0
+        return 0;
       } else {
-        return (collapsedNavWidth - navigationBorderWidth - 50) / 8
+        return (collapsedNavWidth - navigationBorderWidth - 50) / 8;
       }
     } else {
-      return 4.5
+      return 4.5;
     }
-  }
+  };
 
   const conditionalColors = () => {
     if (mode === 'semi-dark') {
@@ -76,26 +76,32 @@ const VerticalNavHeader = props => {
         '& .MuiTypography-root, & .MuiIconButton-root': {
           color: `rgba(${theme.palette.customColors.dark}, 0.87)`
         }
-      }
+      };
     } else {
       return {
         '& .MuiTypography-root, & .MuiIconButton-root': {
           color: 'text.primary'
         }
-      }
+      };
     }
-  }
-  const MenuLockedIcon = () => userMenuLockedIcon || <Icon icon='tabler:circle-dot' />
-  const MenuUnlockedIcon = () => userMenuUnlockedIcon || <Icon icon='tabler:circle' />
+  };
+  const MenuLockedIcon = () =>
+    userMenuLockedIcon || <Icon icon="line-md:arrow-close-left" width="1.2em" height="1.2em" />;
+  const MenuUnlockedIcon = () =>
+    userMenuUnlockedIcon || <Icon icon="line-md:arrow-close-right" width="1.2em" height="1.2em" />;
 
   return (
-    <MenuHeaderWrapper className='nav-header' sx={{ pl: menuHeaderPaddingLeft(), ...conditionalColors() }}>
+    <MenuHeaderWrapper
+      className="nav-header"
+      sx={{ pl: menuHeaderPaddingLeft(), ...conditionalColors() }}>
       {userNavMenuBranding ? (
         userNavMenuBranding(props)
       ) : (
-        <LinkStyled href='/'>
-          <Image src={Beaber} width={50} height={50} alt="logo"/>
-          <HeaderTitle variant='h6' sx={{ ...menuCollapsedStyles, ...(navCollapsed && !navHover ? {} : { ml: 2.5 }) }}>
+        <LinkStyled href="/">
+          <Image src={Beaber} width={50} height={50} alt="logo" />
+          <HeaderTitle
+            variant="h6"
+            sx={{ ...menuCollapsedStyles, ...(navCollapsed && !navHover ? {} : { ml: 2.5 }) }}>
             {themeConfig.templateName}
           </HeaderTitle>
         </LinkStyled>
@@ -110,11 +116,12 @@ const VerticalNavHeader = props => {
             p: 0,
             backgroundColor: 'transparent !important',
             color: `${
-              mode === 'semi-dark' ? `rbga(${theme.palette.customColors.dark}, 0.6)` : theme.palette.text.secondary
+              mode === 'semi-dark'
+                ? `rbga(${theme.palette.customColors.dark}, 0.6)`
+                : theme.palette.text.secondary
             } !important`
-          }}
-        >
-          <Icon icon='tabler:x' fontSize='1.25rem' />
+          }}>
+          <Icon icon="tabler:x" fontSize="1.25rem" />
         </IconButton>
       ) : userMenuLockedIcon === null && userMenuUnlockedIcon === null ? null : (
         <IconButton
@@ -129,13 +136,12 @@ const VerticalNavHeader = props => {
               ...menuCollapsedStyles,
               transition: 'opacity .25s ease-in-out'
             }
-          }}
-        >
+          }}>
           {navCollapsed ? MenuUnlockedIcon() : MenuLockedIcon()}
         </IconButton>
       )}
     </MenuHeaderWrapper>
-  )
-}
+  );
+};
 
-export default VerticalNavHeader
+export default VerticalNavHeader;

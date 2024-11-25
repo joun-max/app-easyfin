@@ -1,5 +1,14 @@
-import { Box, Button, Drawer, Grid, IconButton, Stack, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Drawer,
+  Grid,
+  IconButton,
+  Stack,
+  Typography
+} from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
 import ChildrenForm from '../../../../components/forms/ChildrenForm';
 import Translations from '@/layouts/components/Translations';
@@ -8,23 +17,53 @@ import { useAuth } from '@/hooks/useAuth';
 import configs from '@/configs/config';
 import moment from 'moment';
 import AccordianComp from '@/views/components/AccordianComp';
+import { mergeArraysWithDiffrences } from '@/utils/hepler';
 
-function ChildrenBlock({
-  child,
-  addChildren,
-  setChildValue,
-  removeChild,
-  submitForms,
-  setSubmitForms,
-  collectData,
-  isChild,
-  addIsChild,
-  noChildren
-}) {
+function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
   const [sideBar, setSideBar] = useState(false);
-  const { applicantData } = useAuth();
+  const { applicantData, setApplicantData, importData, submitForm } = useAuth();
   const [expanded, setExpanded] = React.useState('childPanel1');
   const [editChild, setEditChild] = useState(null);
+  const [childs, setChilds] = useState([]);
+
+  const [loading, setLoading] = useState(false);
+
+  const removeKeys = (obj, keysToRemove) => {
+    return Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)));
+  };
+
+  useEffect(() => {
+    if (submitForms) {
+      collectData('children', childs);
+    }
+  }, [submitForms]);
+
+  useEffect(() => {
+    setChilds(
+      mergeArraysWithDiffrences(
+        applicantData?.households?.['0']?.childCapture?.children,
+        importData?.households?.['0']?.childCapture?.children
+      )
+    );
+
+    // setApplicantData((prevState) => ({
+    //   ...prevState,
+    //   households: prevState.households.map((household) => ({
+    //     ...household,
+    //     childCapture: {
+    //       ...household.childCapture,
+    //       children: mergeArraysWithDiffrences(
+    //         ...household.childCapture?.children?.map((child) =>
+    //           removeKeys(child, ['isDifferent', 'isNew', 'thirdPartyData'])
+    //         ),
+    //         importData?.households?.['0']?.childCapture?.children?.map((child) =>
+    //           removeKeys(child, ['isDifferent', 'isNew', 'thirdPartyData'])
+    //         )
+    //       )
+    //     }
+    //   }))
+    // }));
+  }, []);
   const handleSideBarClose = () => {
     setEditChild(null);
     setSideBar(false);
@@ -32,19 +71,6 @@ function ChildrenBlock({
 
   const handleSideBarOpen = () => {
     setSideBar(true);
-  };
-
-  const addChild = () => {
-    const childDataObj = {
-      name: '',
-      dateOfBirth: '',
-      childBenefit: false,
-      ismaintenance: false,
-      maintenance: '',
-      referenceId: false,
-      error: {}
-    };
-    addChildren(childDataObj, Object.keys(child).length);
   };
 
   const handleChange = (panel) => (event, newExpanded) => {
@@ -56,11 +82,16 @@ function ChildrenBlock({
     handleSideBarOpen();
   };
 
-  const handleDeleteChild = (i) => {};
+  const handleDeleteChild = (childIndex) => {
+    setChilds((prevState) => prevState.filter((_, index) => index !== childIndex));
+  };
+
+  const noChildren = (childIndex) => {
+    setChilds([]);
+  };
 
   return (
     <>
-    
       <AccordianComp
         expanded={expanded}
         handleChange={handleChange}
@@ -76,56 +107,64 @@ function ChildrenBlock({
             </Typography>
           </Typography>
         }>
-        <Box sx={{ cursor: 'pointer' }}>
-          <Stack
-            direction="row"
-            gap={2}
-            justifyContent="space-between"
-            alignItems="center"
-            sx={isChild ? { mb: 5 } : {}}>
-            {!isChild && (
-              <Box>
-                <Typography as="p">Keine Kinder vorhanden</Typography>
-              </Box>
-            )}
-
-            <Box
-              sx={{ display: 'flex', flexDirection: 'row', gap: 2, alignItems: 'center' }}
-              onClick={() => {
-                handleSideBarOpen();
-              }}>
-              <Box>
-                <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
-              </Box>
-              <Box>
-                <Typography as="p" color="primary.main">
-                  <Translations text="HOUSEHOLD.CAPTURE_CHILDREN" />
-                </Typography>
-              </Box>
-            </Box>
-            <Box marginLeft="auto">
-              {isChild && (
-                <Button
-                  variant="outlined"
-                  onClick={noChildren}
-                  size="small"
-                  sx={{ textTransform: 'initial' }}>
-                  <Translations text="HOUSEHOLD.NO_CHILDREN" />
-                </Button>
+        {!loading && (
+          <Box sx={{ cursor: 'pointer' }}>
+            <Stack
+              direction="row"
+              gap={2}
+              justifyContent="space-between"
+              alignItems="center"
+              sx={childs && childs.length > 0 ? { mb: 5 } : {}}>
+              {!(childs && childs.length > 0) && (
+                <Box>
+                  <Typography as="p">Keine Kinder vorhanden</Typography>
+                </Box>
               )}
-            </Box>
-          </Stack>
 
-          {applicantData?.households?.['0']?.childCapture?.children &&
-            applicantData?.households?.['0']?.childCapture?.children.length > 0 && (
+              <Box
+                sx={{ display: 'flex', flexDirection: 'row', gap: 2, alignItems: 'center' }}
+                onClick={() => {
+                  handleSideBarOpen();
+                }}>
+                <Box>
+                  <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
+                </Box>
+                <Box>
+                  <Typography as="p" color="primary.main">
+                    <Translations text="HOUSEHOLD.CAPTURE_CHILDREN" />
+                  </Typography>
+                </Box>
+              </Box>
+              <Box marginLeft="auto">
+                {childs && childs.length > 0 && (
+                  <Button
+                    variant="outlined"
+                    onClick={noChildren}
+                    size="small"
+                    sx={{ textTransform: 'initial' }}>
+                    <Translations text="HOUSEHOLD.NO_CHILDREN" />
+                  </Button>
+                )}
+              </Box>
+            </Stack>
+
+            {childs && childs.length > 0 && (
               <>
-                {applicantData?.households?.['0']?.childCapture?.children.map((item, index) => {
+                {childs.map((item, index) => {
                   return (
                     <Grid
-                      key={`child-${index}-${item.name}`}
+                      key={`child-${index}-${item?.name}`}
                       container
                       spacing={2}
-                      sx={{ background: '#fff', border: '1px solid #ddd' }}>
+                      sx={{
+                        background: '#fff',
+                        border: item?.isNew
+                          ? '1px solid #f00'
+                          : item?.isDifferent
+                            ? '1px solid #FF9F43'
+                            : '1px solid #ddd',
+                        marginBottom: '18px'
+                      }}>
                       <Grid item xs={10}>
                         <Stack
                           direction="row"
@@ -134,7 +173,7 @@ function ChildrenBlock({
                           flexWrap={'wrap'}
                           p={2}
                           mb={2}>
-                          <Box mb={3} mt={3}>
+                          <Box mb={3} mt={3} flexBasis={'20%'}>
                             <Typography as="label" variant="label1" mb={1}>
                               <Translations text="HOUSEHOLD.NAME" />
                             </Typography>
@@ -142,15 +181,17 @@ function ChildrenBlock({
                               {item?.name}
                             </Typography>
                           </Box>
-                          <Box mb={3} mt={3}>
+                          <Box mb={3} mt={3} flexBasis={'15%'}>
                             <Typography as="label" variant="label1" mb={1}>
                               <Translations text="HOUSEHOLD.DOB" />
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
-                              {moment(item?.dateOfBirth).format('DD-MM-YYYY')}
+                              {item?.dateOfBirth
+                                ? moment(item?.dateOfBirth).format('DD-MM-YYYY')
+                                : ''}
                             </Typography>
                           </Box>
-                          <Box mb={3} mt={3}>
+                          <Box mb={3} mt={3} flexBasis={'15%'}>
                             <Typography as="label" variant="label1" mb={1}>
                               <Translations text="HOUSEHOLD.CILD_BENIFIT" />
                             </Typography>
@@ -163,20 +204,20 @@ function ChildrenBlock({
                             </Typography>
                           </Box>
 
-                          <Box mb={3} mt={3}>
+                          <Box mb={3} mt={3} flexBasis={'15%'}>
                             <Typography as="label" variant="label1" mb={1}>
                               <Translations text="HOUSEHOLD.MAINTENAINCE_INCOME" />
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
-                              {item?.maintenance || item.ismaintenance ? (
+                              {item?.maintenance || item?.ismaintenance ? (
                                 <Translations text="COMMON.YES" />
                               ) : (
                                 <Translations text="COMMON.NO" />
                               )}
                             </Typography>
                           </Box>
-                          {(item?.maintenance || item.ismaintenance) && (
-                            <Box mb={3} mt={3}>
+                          {(item?.maintenance || item?.ismaintenance) && (
+                            <Box mb={3} mt={3} flexBasis={'15%'}>
                               <Typography as="label" variant="label1" mb={1}>
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                               </Typography>
@@ -185,7 +226,7 @@ function ChildrenBlock({
                               </Typography>
                             </Box>
                           )}
-                          <Box mb={3} mt={3}>
+                          <Box mb={3} mt={3} flexBasis={'20%'}>
                             <Typography as="label" variant="label1" mb={1}>
                               <Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />
                             </Typography>
@@ -203,7 +244,7 @@ function ChildrenBlock({
                         </Stack>
                       </Grid>
                       <Grid item xs={2}>
-                        <Stack direction={'row'}>
+                        <Stack direction={'row'} justifyContent={'end'}>
                           <IconButton onClick={() => handleEditChild(index)}>
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -234,7 +275,13 @@ function ChildrenBlock({
                 })}
               </>
             )}
-        </Box>
+          </Box>
+        )}{' '}
+        {childs && childs.length > 0 && loading && (
+          <Stack direction="row" justifyContent="center" alignItems="center">
+            <CircularProgress />
+          </Stack>
+        )}
       </AccordianComp>
       {/* <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
@@ -256,7 +303,8 @@ function ChildrenBlock({
           '& .MuiDrawer-paper': { width: { xs: '90%', sm: 400 }, padding: '1rem 1rem 2rem 1rem' }
         }}>
         <ChildSideBar
-          child={applicantData?.households?.['0']?.childCapture?.children}
+          childs={childs}
+          setChilds={setChilds}
           close={handleSideBarClose}
           editChildIndex={editChild}
         />

@@ -282,21 +282,6 @@ const LoanApplications = ({ customers, partners }) => {
       }
     },
     {
-      field: 'customerEmail',
-      width: 250,
-      headerName: 'Kunden E-Mail',
-      disableColumnMenu: true,
-      sortable: false,
-      renderCell: ({ row }) => {
-        if (!row?.customerEmail) return '-';
-        return (
-          <Typography as="p" variant="label2">
-            {row?.customerEmail}
-          </Typography>
-        );
-      }
-    },
-    {
       field: 'purpose',
       headerName: <Translations text="COMMON.PURPOSE" />,
       width: 180,

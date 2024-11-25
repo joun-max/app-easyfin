@@ -6,7 +6,7 @@ import { Box, IconButton, Stack, Typography } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
 
-const ChildSideBar = ({ child, close, editChildIndex }) => {
+const ChildSideBar = ({ childs, setChilds, close, editChildIndex }) => {
   const { setApplicantData, applicantData } = useAuth();
   const initialState = {
     name: '',
@@ -22,27 +22,21 @@ const ChildSideBar = ({ child, close, editChildIndex }) => {
   });
 
   const formik = useFormik({
-    initialValues:
-      editChildIndex || editChildIndex === 0
-        ? applicantData?.households?.['0']?.childCapture?.children[editChildIndex]
-        : initialState,
+    initialValues: editChildIndex || editChildIndex === 0 ? childs[editChildIndex] : initialState,
     validationSchema: schema,
     onSubmit: (values) => {
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          childCapture: {
-            ...household.childCapture,
-            children: household.childCapture?.children?.map(
-              (child, index) =>
-                index === editChildIndex
-                  ? values // Update the specific child
-                  : child // Retain other children
-            ) || [...(household.childCapture?.children || []), values] // Add new child if editChildIndex is not valid
-          }
-        }))
-      }));
+      setChilds((prevState) => {
+        if (editChildIndex !== null && editChildIndex !== undefined) {
+          // Update the specific child
+          return prevState.map((child, index) =>
+            index === editChildIndex ? { ...child, ...values } : child
+          );
+        } else {
+          // Add a new child
+          return [...prevState, values];
+        }
+      });
+
       close();
     }
   });
@@ -72,3 +66,4 @@ const ChildSideBar = ({ child, close, editChildIndex }) => {
 };
 
 export default ChildSideBar;
+0

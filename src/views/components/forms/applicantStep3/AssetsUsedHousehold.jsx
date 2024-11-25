@@ -125,7 +125,7 @@ function AssetsUsedHousehold({ submitForms, setSubmitForms }) {
   };
 
   const savingToLocalContaxt = (key, insideKey, index, value) => {
-    // debugger
+    // // debugger
     if (index >= 0 && applicantData.households?.['0']?.financialSituation?.assets?.[key]) {
       let curr = applicantData.households?.['0']?.financialSituation?.assets?.[key];
 

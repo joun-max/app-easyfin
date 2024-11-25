@@ -98,7 +98,6 @@ function PropertyBlock({ submitForms, collectData }) {
   }, []);
 
   const collectAdditionalData = (type, data) => {
- 
     if (type === 'building') {
       let existeingProperty =
         applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
@@ -163,7 +162,7 @@ function PropertyBlock({ submitForms, collectData }) {
   };
 
   const removeProperty = (index) => {
-    // debugger;
+    // // debugger;
     let refApplicant =
       applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
         ?.existingImmobilien;
@@ -210,7 +209,6 @@ function PropertyBlock({ submitForms, collectData }) {
 
   return (
     <>
-      
       <Box mt={2}>
         <Typography as="h4" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>

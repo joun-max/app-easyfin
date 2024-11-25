@@ -461,12 +461,13 @@ export const compareObjects = (obj1 = {}, obj2 = {}, a) => {
 };
 
 export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
-  if (a) debugger;
+  if (a)
+    if (!arr1 || arr1.length <= 0) {
+      // debugger;
 
-  // Return true if arr1 is empty (considered different if no items to compare)
-  if (!arr1 || arr1.length <= 0) {
-    return true;
-  }
+      // Return true if arr1 is empty (considered different if no items to compare)
+      return true;
+    }
   // Return false if arr2 is null or undefined (nothing to compare against)
   if (!arr2) {
     return false;
@@ -521,7 +522,6 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
 
   return false; // No differences found
 };
-
 
 export const compareArraysOfObject2 = (arr1 = [], arr2 = []) => {
   if (!arr1 || !Array.isArray(arr1)) return true;
@@ -590,9 +590,9 @@ export const mergeArrays = (server = [], thirdPartyData = []) => {
 };
 
 // FUNCTION BASED OF _IDS
-export const mergeArraysWithDiffrences = (serverData, thirdPartyData) => {
+export const mergeArraysWithDiffrences = (serverData = [], thirdPartyData = []) => {
   const mergedData = [];
-  const serverMap = new Map(serverData.map((item) => [item._id, item]));
+  const serverMap = new Map(serverData?.map((item) => [item._id, item]));
 
   // Process thirdPartyData
   thirdPartyData.forEach((thirdPartyItem) => {

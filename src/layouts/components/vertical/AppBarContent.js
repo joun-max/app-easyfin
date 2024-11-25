@@ -12,6 +12,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'react-toastify';
 import { switchUser } from '@/services/api/private';
 import { useRouter } from 'next/router';
+import ShortCuts from '@/@core/layouts/components/shared-components/ShortCuts';
 
 const AppBarContent = (props) => {
   const { impersonated, setLoading, loading, setImpersonated, setUser } = useAuth();
@@ -137,6 +138,7 @@ const AppBarContent = (props) => {
           )}
 
           <LanguageDropdown settings={settings} saveSettings={saveSettings} />
+          {/* <ShortCuts settings={settings} /> */}
           <UserDropdown settings={settings} />
         </Box>
       </Box>

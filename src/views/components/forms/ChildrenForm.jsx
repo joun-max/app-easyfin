@@ -24,15 +24,21 @@ function ChildrenForm({ formik }) {
   let item = {};
 
   const setChildValue = () => {};
+
+  const switchHandler = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
   return (
     <form onSubmit={formik.handleSubmit}>
-      
       <Box mb={4}>
         <WithToolTip
           label={<Translations text="HOUSEHOLD.NAME" />}
-          action={setChildValue}
-          data={item?.thirdPartyData?.name}
-          isDifferent={item.isDifferent && formik.values?.name !== item?.thirdPartyData?.name}
+          action={switchHandler}
+          data={formik.values?.thirdPartyData?.name}
+          isDifferent={
+            formik.values?.isDifferent &&
+            formik.values?.name !== formik.values?.thirdPartyData?.name
+          }
           name="name"
         />
 
@@ -53,9 +59,12 @@ function ChildrenForm({ formik }) {
       <Box mb={4}>
         <WithToolTip
           label={<Translations text="HOUSEHOLD.DOB" />}
-          action={setChildValue}
-          data={formik.values.dateOfBirth}
-          isDifferent={false}
+          action={switchHandler}
+          data={formik.values?.thirdPartyData?.dateOfBirth}
+          isDifferent={
+            formik.values?.isDifferent &&
+            formik.values?.dateOfBirth !== formik.values?.thirdPartyData?.dateOfBirth
+          }
           name="dateOfBirth"
         />
 
@@ -79,9 +88,12 @@ function ChildrenForm({ formik }) {
       <Box mb={4}>
         <WithToolTip
           label={<Translations text="HOUSEHOLD.CILD_BENIFIT" />}
-          action={setChildValue}
-          data={formik.values.childBenefit}
-          isDifferent={false}
+          action={switchHandler}
+          data={formik.values?.thirdPartyData?.childBenefit}
+          isDifferent={
+            formik.values?.isDifferent &&
+            formik.values?.childBenefit !== formik.values?.thirdPartyData?.childBenefit
+          }
           name="childBenefit"
         />
 
@@ -115,7 +127,7 @@ function ChildrenForm({ formik }) {
       <Box mb={4}>
         <WithToolTip
           label={<Translations text="HOUSEHOLD.MAINTENAINCE_INCOME" />}
-          action={setChildValue}
+          action={switchHandler}
           data={formik.values?.maintenance}
           isDifferent={false}
           name="ismaintenance"
@@ -158,9 +170,12 @@ function ChildrenForm({ formik }) {
         <Box mb={4}>
           <WithToolTip
             label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
-            action={setChildValue}
-            data={formik.values?.maintenance}
-            isDifferent={false}
+            action={switchHandler}
+            data={formik.values?.thirdPartyData?.maintenance}
+            isDifferent={
+              formik.values?.isDifferent &&
+              formik.values?.maintenance !== formik.values?.thirdPartyData?.maintenance
+            }
             name="maintenance"
           />
 
@@ -182,15 +197,17 @@ function ChildrenForm({ formik }) {
       <Box mb={4}>
         <WithToolTip
           label={<Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />}
-          action={setChildValue}
-          data={formik.values?.referenceId}
-          isDifferent={false}
+          action={switchHandler}
+          data={formik.values?.thirdPartyData?.referenceId}
+          isDifferent={
+            formik.values?.isDifferent &&
+            formik.values?.referenceId !== formik.values?.thirdPartyData?.referenceId
+          }
           name="referenceId"
         />
 
         <FormControl fullWidth>
           <RadioGroup
-            row
             aria-labelledby="demo-row-radio-buttons-group-label"
             className={` ${
               item.isDifferent && item?.referenceId !== item?.thirdPartyData?.referenceId
@@ -239,6 +256,7 @@ const WithToolTip = ({ action, data, name, isDifferent, label, index }) => {
     <>
       {isDifferent ? (
         <Tooltip
+          placement="top-start"
           title={
             <Stack direction="row" gap={2} alignItems="center">
               <Typography as="p" color="common.white" variant="label4">
@@ -254,19 +272,18 @@ const WithToolTip = ({ action, data, name, isDifferent, label, index }) => {
                   : data}
               </Typography>
               {name === 'ismaintenance' ? (
-                <IconButton size="small" onClick={() => action(true, index, name)}>
+                <IconButton size="small" onClick={() => action(name, data)}>
                   <Icon icon="icon-park-outline:switch" color="#fff" />
                 </IconButton>
               ) : (
-                <IconButton size="small" onClick={() => action(data, index, name)}>
+                <IconButton size="small" onClick={() => action(name, data)}>
                   <Icon icon="icon-park-outline:switch" color="#fff" />
                 </IconButton>
               )}
             </Stack>
           }
-          arrow
-          placement="top">
-          <Stack direction="row" alignItems={'center'} gap={2}>
+          arrow>
+          <Stack direction="row" alignItems={'start'} gap={2}>
             <Typography
               as="label"
               variant="label1"

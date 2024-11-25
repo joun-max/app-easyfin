@@ -103,7 +103,7 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule }) {
   });
 
   const paperValueShow = () => {
-    // debugger;
+    // // debugger;
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {

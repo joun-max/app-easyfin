@@ -113,7 +113,7 @@ const LoanListHeader = (props) => {
   };
 
   const searchGlobal = (val) => {
-    // debugger;
+    // // debugger;
     if (searchQuery.length >= 3 || val.length >= 3) {
       router.query.q = val || searchQuery;
       router.push(router);
@@ -204,11 +204,6 @@ const LoanListHeader = (props) => {
             <Box ml="auto">
               {Object.keys(filters).length > 0 && (
                 <Stack direction="row" alignItems="center" gap={3}>
-                  {console.log(
-                    mediaUpLG,
-                    mediaDownMD && !mediaBTWSmMd && !mediaDownXS,
-                    mediaBTWSmMd
-                  )}
                   <ShowFilters
                     show={
                       mediaUpLG
@@ -222,6 +217,7 @@ const LoanListHeader = (props) => {
                     filters={filters}
                     finPurposeTypeMap={finPurposeTypeMap}
                     removeFilter={removeFilter}
+                    customers={props.customers}
                   />
                   {Object.keys(filters).length > 3 && (
                     <>
@@ -274,6 +270,7 @@ const LoanListHeader = (props) => {
                                   finPurposeTypeMap={finPurposeTypeMap}
                                   removeFilter={removeFilter}
                                   mb={2}
+                                  customers={props.customers}
                                 />
                               </Box>
                             </Stack>
@@ -288,7 +285,8 @@ const LoanListHeader = (props) => {
             <Box>
               <Button variant="outlined" onClick={openFilterSideBar}>
                 <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
-                Filters {Object.keys(filters).length > 0 ? `(${Object.keys(filters).length})` : ''}
+                Filters{' '}
+                {Object.values(filters).length > 0 ? `(${Object.values(filters).length})` : ''}
               </Button>
             </Box>
             <Box>
@@ -364,8 +362,13 @@ const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
   const formik = useFormik({
     initialValues: filter,
     onSubmit: (values) => {
-      setFilters(values);
-      window.localStorage.setItem('LoanListFilters', JSON.stringify(values));
+      // Filter out empty values
+      const filteredValues = Object.fromEntries(
+        Object.entries(values).filter(([_, value]) => value.trim() !== '') // Exclude empty strings
+      );
+
+      setFilters(filteredValues);
+      window.localStorage.setItem('LoanListFilters', JSON.stringify(filteredValues));
       close();
     }
   });
@@ -452,7 +455,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
             onChange={formik.handleChange}
           />
         </FormControl>
-        <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+        {/* <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             Kunden E-Mail
           </Typography>
@@ -463,7 +466,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
             value={formik.values?.customerEmail}
             onChange={formik.handleChange}
           />
-        </FormControl>
+        </FormControl> */}
         <Box>
           {customers && customers.length > 0 && (
             <>
@@ -521,12 +524,30 @@ const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
   );
 };
 
-const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, popup = false }) => {
+const ShowFilters = ({
+  filters,
+  finPurposeTypeMap,
+  removeFilter,
+  show,
+  mb = 0,
+  popup = false,
+  customers
+}) => {
   const [iteration, setIteration] = useState(show);
 
   useEffect(() => {
     setIteration(show);
   }, [show]);
+
+  const customerName = () => {
+    let customer = customers.find((customer) => filters['customer'] === customer.id);
+
+    if (customer) {
+      return customer.name;
+    } else {
+      return '';
+    }
+  };
 
   if (popup) {
     return (
@@ -551,7 +572,11 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                   position="top"
                   arrow
                   title={
-                    filter === 'purpose' ? finPurposeTypeMap(filters[filter]) : filters[filter]
+                    filter === 'purpose'
+                      ? finPurposeTypeMap(filters[filter])
+                      : filter === 'customer'
+                        ? customerName()
+                        : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -563,7 +588,11 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       whiteSpace: 'nowrap',
                       textOverflow: 'ellipsis'
                     }}>
-                    {filter === 'purpose' ? finPurposeTypeMap(filters[filter]) : filters[filter]}
+                    {filter === 'purpose'
+                      ? finPurposeTypeMap(filters[filter])
+                      : filter === 'customer'
+                        ? customerName()
+                        : filters[filter]}
                   </Typography>
                 </Tooltip>
 
@@ -584,40 +613,58 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
     <>
       {Object.keys(filters).map((filter, index) => {
         if (index + 1 > show) return <></>;
-        return (
-          <Box
-            key={filter}
-            sx={{
-              background: '#d1d1d1',
-              borderRadius: '3px',
-              padding: '0px 5px',
-              marginBottom: mb,
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}>
-            <Tooltip
-              position="top"
-              arrow
-              title={filter === 'purpose' ? finPurposeTypeMap(filters[filter]) : filters[filter]}>
-              <Typography
-                as="span"
-                fontSize="12px"
-                mr={2}
-                sx={{
-                  maxWidth: '100px',
-                  overflow: 'hidden',
-                  whiteSpace: 'nowrap',
-                  textOverflow: 'ellipsis'
-                }}>
-                {filter === 'purpose' ? finPurposeTypeMap(filters[filter]) : filters[filter]}
-              </Typography>
-            </Tooltip>
 
-            <Typography as="span" sx={{ cursor: 'pointer' }} onClick={() => removeFilter(filter)}>
-              <Icon icon="bytesize:close" width={12} />
-            </Typography>
-          </Box>
+        return (
+          <>
+            {filters[filter] && (
+              <Box
+                key={filter}
+                sx={{
+                  background: '#d1d1d1',
+                  borderRadius: '3px',
+                  padding: '0px 5px',
+                  marginBottom: mb,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                }}>
+                <Tooltip
+                  position="top"
+                  arrow
+                  title={
+                    filter === 'purpose'
+                      ? finPurposeTypeMap(filters[filter])
+                      : filter === 'customer'
+                        ? customerName()
+                        : filters[filter]
+                  }>
+                  <Typography
+                    as="span"
+                    fontSize="12px"
+                    mr={2}
+                    sx={{
+                      maxWidth: '100px',
+                      overflow: 'hidden',
+                      whiteSpace: 'nowrap',
+                      textOverflow: 'ellipsis'
+                    }}>
+                    {filter === 'purpose'
+                      ? finPurposeTypeMap(filters[filter])
+                      : filter === 'customer'
+                        ? customerName()
+                        : filters[filter]}
+                  </Typography>
+                </Tooltip>
+
+                <Typography
+                  as="span"
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => removeFilter(filter)}>
+                  <Icon icon="bytesize:close" width={12} />
+                </Typography>
+              </Box>
+            )}
+          </>
         );
       })}
     </>

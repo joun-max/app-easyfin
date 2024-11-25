@@ -48,7 +48,7 @@ function AddNewProject({id}) {
   });
 
   const submitProject = async (values) => {
-    debugger;
+
     setLoading(true);
     try {
       let res = await AddProject(id, values);

@@ -138,7 +138,7 @@ const AuthProvider = ({ children }) => {
   };
 
   const financialNeedsCalculation = (formik, val = undefined) => {
-    // debugger
+    // // debugger
     let loanType = val ? val : formik.values.finPurpose?.['@type'];
     let total = 0;
     let gTotal = 0;
@@ -410,7 +410,7 @@ const AuthProvider = ({ children }) => {
   };
 
   const AssetsCapitalCalculation = (formik, val = undefined) => {
-    // debugger
+    // // debugger
     const buildingSavingContracts =
       formik.values?.buildingSavingContracts &&
       formik.values?.buildingSavingContracts.reduce(
@@ -466,7 +466,7 @@ const AuthProvider = ({ children }) => {
   };
 
   const propertyUseCalculation = (formik) => {
-    // debugger
+    // // debugger
     let total1 = 0;
     let total2 = 0;
 
@@ -643,7 +643,7 @@ const AuthProvider = ({ children }) => {
           return '';
         }
       } else if (name === 'brokerageFee_EURO') {
-        // debugger
+        // // debugger
         if (formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth) {
           let rate;
           if (

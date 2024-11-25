@@ -45,7 +45,7 @@ import {
   replaceExportToEuropaceApi
 } from '@/services/api/private/Intigrations';
 import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
-import { hasValue, mergeAndShowDifferences } from '@/utils/hepler';
+import { hasValue, mergeAndShowDifferences, mergeArraysWithDiffrences } from '@/utils/hepler';
 import ErrorBoundary from '@/services/ErrorBoundary';
 
 function LoanApplication({ id }) {
@@ -122,7 +122,7 @@ function LoanApplication({ id }) {
 
   // function to add child to sate from server
   const setChildren = (data, importD) => {
-    // debugger;
+    // // debugger;
     if (caseid && integrationid) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
@@ -154,7 +154,7 @@ function LoanApplication({ id }) {
   };
 
   const setChildValue = (e, i, key) => {
-    // debugger;
+    // // debugger;
     let val = e;
     setChildNumber((prevState) => ({
       ...prevState,
@@ -198,6 +198,9 @@ function LoanApplication({ id }) {
     setSaving(true);
     setSubmitForms(true);
   };
+  const removeKeys = (obj, keysToRemove) => {
+    return Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)));
+  };
 
   const collectData = (type, values) => {
     if (type === 'firstApplicant') {
@@ -238,6 +241,18 @@ function LoanApplication({ id }) {
       }
     }
 
+    if (type === 'children') {
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          childCapture: {
+            ...household.childCapture,
+            children: removeKeys(values, ['isDifferent', 'isNew', 'thirdPartyData'])
+          }
+        }))
+      }));
+    }
     if (isChild) {
       let isValide = Object.values(childNumber).map((child, index) => {
         if (!child.name) {
@@ -467,16 +482,9 @@ function LoanApplication({ id }) {
                         <Grid item xs={12}>
                           <ErrorBoundary>
                             <ChildrenBlock
-                              child={childNumber}
-                              addChildren={addChildren}
-                              setChildValue={setChildValue}
-                              removeChild={removeChild}
+                              collectData={collectData}
                               submitForms={submitForms}
                               setSubmitForms={setSubmitForms}
-                              collectData={collectData}
-                              isChild={isChild}
-                              noChildren={clearChild}
-                              addIsChild={addIsChild}
                             />
                           </ErrorBoundary>
                         </Grid>
