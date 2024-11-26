@@ -138,7 +138,7 @@ const AppBarContent = (props) => {
           )}
 
           <LanguageDropdown settings={settings} saveSettings={saveSettings} />
-          {/* <ShortCuts settings={settings} /> */}
+          <ShortCuts settings={settings} />
           <UserDropdown settings={settings} />
         </Box>
       </Box>

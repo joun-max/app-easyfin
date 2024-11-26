@@ -18,6 +18,7 @@ const LanguageDropdown = ({ settings, saveSettings }) => {
   return (
     <OptionsMenu
       iconButtonProps={{ color: 'inherit' }}
+      sx={{ padding: 0, borderRight: '1px solid #bbb' }}
       icon={<Icon fontSize="1.5rem" icon="material-symbols:language" />}
       menuProps={{ sx: { '& .MuiMenu-paper': { mt: 4.5, minWidth: 130 } } }}
       options={[

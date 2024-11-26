@@ -108,3 +108,7 @@ label.required::after {
   padding: 2px;
   box-shadow: rgb(255 171 171) 2px 2px 8px 0px;
 }
+
+.header-grid-menu:hover {
+  background-color: #e3e3e3;
+}

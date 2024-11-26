@@ -273,7 +273,7 @@ function Overview(props) {
             <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'center' }}>
               <Icon icon="gg:profile" width={25} style={{ color: '#9ddf81' }} />
               <Typography variant="h6">
-                {overview?.firstName ? overview?.firstName : 'John'}{' '}
+                {overview?.firstName ? overview?.firstName : 'John'}
                 {overview?.lastName ? overview.lastName : 'doe'}
               </Typography>
             </Box>
@@ -289,10 +289,10 @@ function Overview(props) {
               </Typography>
               <Typography my={6}>Hauptwohnsitz:</Typography>
               <Typography mb={2} variant="label1">
-                von-Martels-Straße
+                Untermarkt 21
               </Typography>
               <Typography mb={2} variant="label1">
-                48683 Ahaus
+                65589 Hadamar
               </Typography>
               <Typography mb={8} variant="label1">
                 Deutschland

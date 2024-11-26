@@ -10,6 +10,7 @@ import WithToolTip from '../WithToolTip';
 
 function MaintenanceObligations({ closeSideBar }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const [forceRerender, setForceRender] = React.useState(0);
 
   const initialState = {
     maintenanceObligationsMonthly: [
@@ -85,6 +86,7 @@ function MaintenanceObligations({ closeSideBar }) {
     formik.setFieldValue(`maintenanceObligationsMonthly[${index}]`, {
       amount: ''
     });
+    setForceRender((prev) => prev + 1);
   };
 
   const removeinsurance = (index) => {

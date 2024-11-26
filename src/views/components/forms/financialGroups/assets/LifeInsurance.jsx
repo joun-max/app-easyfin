@@ -23,6 +23,7 @@ import WithToolTip from '../WithToolTip';
 
 function LifeInsurance({ closeSideBar, isDiffrence }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const [forceRerender, setForceRender] = React.useState(0);
   const [moreData, setMoreData] = React.useState({
     0: false,
     1: false,
@@ -105,6 +106,15 @@ function LifeInsurance({ closeSideBar, isDiffrence }) {
       repuchaseValue: '',
       premiumMonthly: ''
     });
+    if (
+      mergeAndShowDifferences(
+        applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance ?? [],
+        importData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance ?? []
+      ).length < 3
+    ) {
+      // Force re-render
+      setForceRender((prev) => prev + 1);
+    }
   };
 
   const removeinsurance = (index) => {
@@ -119,7 +129,6 @@ function LifeInsurance({ closeSideBar, isDiffrence }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      
       <Grid container spacing={4}>
         {mergeAndShowDifferences(
           formik.values.lifeOrPensionInsurance,
@@ -493,8 +502,9 @@ function LifeInsurance({ closeSideBar, isDiffrence }) {
 
         <Grid item xs={12}>
           {mergeAndShowDifferences(
-            applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance,
-            importData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance
+            applicantData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance ??
+              [],
+            importData.households?.['0']?.financialSituation?.assets?.lifeOrPensionInsurance ?? []
           ).length < 3 && (
             <Button
               size="small"

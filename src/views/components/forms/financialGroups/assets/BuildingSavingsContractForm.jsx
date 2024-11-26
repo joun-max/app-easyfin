@@ -22,6 +22,7 @@ import { mergeAndShowDifferences } from '@/utils/hepler';
 
 function buildingSavingContractsContractForm({ closeSideBar }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const [forceRerender, setForceRender] = useState(0);
   const [moreData, setMoreData] = useState({
     0: false,
     1: false,
@@ -94,6 +95,9 @@ function buildingSavingContractsContractForm({ closeSideBar }) {
       savedAmount: '',
       contributionMonthly: ''
     });
+
+    // Force re-render
+    setForceRender((prev) => prev + 1);
   };
 
   const removeinsurance = (index) => {

@@ -9,7 +9,8 @@ import { mergeAndShowDifferences } from '@/utils/hepler';
 import WithToolTip from '../WithToolTip';
 
 function SecondaryEmployment({ closeSideBar }) {
-  const { applicantData, setApplicantData, setFormDirty ,importData} = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const [forceRerender, setForceRender] = React.useState(0);
 
   const initialState = {
     incomeFromSidelineActivities: [
@@ -68,6 +69,7 @@ function SecondaryEmployment({ closeSideBar }) {
       amountMonthly: '',
       startOfActivity: ''
     });
+    setForceRender((prev) => prev + 1);
   };
 
   const removeItem = (index) => {
@@ -112,10 +114,10 @@ function SecondaryEmployment({ closeSideBar }) {
                     action={switchValueAction}
                     name={`incomeFromSidelineActivities[${index}].amountMonthly`}
                     label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
-                    serverData={formik.values?.incomeFromSidelineActivities[index]?.amountMonthly}
+                    serverData={formik.values?.incomeFromSidelineActivities?.[index]?.amountMonthly}
                     thirdPartyData={
                       importData.households?.['0']?.financialSituation?.incomes
-                        ?.incomeFromSidelineActivities[index]?.amountMonthly
+                        ?.incomeFromSidelineActivities?.[index]?.amountMonthly
                     }>
                     <TextField
                       autoFocus
@@ -124,7 +126,7 @@ function SecondaryEmployment({ closeSideBar }) {
                       type="number"
                       className="w-100 c_input"
                       name={`incomeFromSidelineActivities[${index}].amountMonthly`}
-                      value={formik.values?.incomeFromSidelineActivities[index]?.amountMonthly}
+                      value={formik.values?.incomeFromSidelineActivities?.[index]?.amountMonthly}
                       onChange={formik.handleChange}
                       error={
                         formik.touched.incomeFromSidelineActivities &&
@@ -145,10 +147,12 @@ function SecondaryEmployment({ closeSideBar }) {
                     label={
                       <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
                     }
-                    serverData={formik.values.incomeFromSidelineActivities[index]?.startOfActivity}
+                    serverData={
+                      formik.values.incomeFromSidelineActivities?.[index]?.startOfActivity
+                    }
                     thirdPartyData={
                       importData.households?.['0']?.financialSituation?.incomes
-                        ?.incomeFromSidelineActivities[index]?.startOfActivity
+                        ?.incomeFromSidelineActivities?.[index]?.startOfActivity
                     }>
                     <TextField
                       fullWidth
@@ -156,7 +160,7 @@ function SecondaryEmployment({ closeSideBar }) {
                       type="date"
                       className="w-100 c_input"
                       name={`incomeFromSidelineActivities[${index}].startOfActivity`}
-                      value={formik.values.incomeFromSidelineActivities[index]?.startOfActivity}
+                      value={formik.values.incomeFromSidelineActivities?.[index]?.startOfActivity}
                       onChange={formik.handleChange}
                       error={
                         formik.touched.incomeFromSidelineActivities &&

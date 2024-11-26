@@ -360,18 +360,21 @@ export const removeUndefinedValues = (obj) => {
   return newObj;
 };
 
-export const mergeAndShowDifferences = (arr1 = [], arr2 = [], a) => {
+export const mergeAndShowDifferences = (arr1 = [], arr2 = []) => {
   const merged = [];
 
+  if (!arr1 && !arr2) return [];
   if (arr2 && arr2.length === 0) return arr1;
   if (arr1 && arr1.length === 0 && arr2) return arr2;
-  if (!arr1 && !arr2) return [];
-  // Step 1: Create a Map for fast lookup by 'id' from arr1
+
+  // Step 1: Create a Map for fast lookup by '_id' from arr1
   const arr1Map = new Map(arr1.map((item) => [item._id, { ...item, source: 'server' }]));
 
   // Step 2: Iterate over arr2 and compare with arr1 data
+  const processedIds = new Set(); // Track IDs that are processed from arr2
   arr2.forEach((itemFromArr2) => {
     const itemFromArr1 = arr1Map.get(itemFromArr2._id);
+    processedIds.add(itemFromArr2._id);
 
     if (itemFromArr1) {
       // Both server and third-party data exist for the same item, show differences
@@ -387,6 +390,17 @@ export const mergeAndShowDifferences = (arr1 = [], arr2 = [], a) => {
         _id: itemFromArr2._id,
         thirdPartyData: { ...itemFromArr2, source: 'third-party' },
         isNew: true
+      });
+    }
+  });
+
+  // Step 3: Add items from arr1 that are not in arr2
+  arr1.forEach((itemFromArr1) => {
+    if (!processedIds.has(itemFromArr1._id)) {
+      merged.push({
+        _id: itemFromArr1._id,
+        serverData: { ...itemFromArr1, source: 'server' },
+        isNew: false
       });
     }
   });
@@ -429,6 +443,10 @@ export const mergeArrayObjects = (arr1 = [], arr2 = []) => {
 };
 
 export const compareObjects = (obj1 = {}, obj2 = {}, a) => {
+  if (a) {
+    console.log(4444, 'obj1', obj1);
+    console.log(4444, 'obj2', obj2);
+  }
   // Step 1: Check if both inputs are valid objects
   if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
     return true; // If either is not a valid object, consider them different
@@ -439,6 +457,40 @@ export const compareObjects = (obj1 = {}, obj2 = {}, a) => {
 
   // Step 3: Iterate over all keys to find differences
   for (let key of allKeys) {
+    const val1 = obj1[key];
+    const val2 = obj2[key];
+
+    // Check if values are objects themselves
+    const areObjects =
+      typeof val1 === 'object' && val1 !== null && typeof val2 === 'object' && val2 !== null;
+
+    if (areObjects) {
+      // Recursive comparison for nested objects
+      if (compareObjects(val1, val2)) {
+        return true; // Difference found in nested object, return true
+      }
+    } else if (val1 !== val2) {
+      // Direct comparison for non-object values
+      return true; // Difference found, return true
+    }
+  }
+
+  return false; // No differences found
+};
+
+export const compareObjectsWithoutID = (obj1 = {}, obj2 = {}, a) => {
+  // Step 1: Check if both inputs are valid objects
+  if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
+    return true; // If either is not a valid object, consider them different
+  }
+
+  // Step 2: Combine keys from both objects
+  const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
+
+  // Step 3: Iterate over all keys to find differences
+  for (let key of allKeys) {
+    if (key === '_id') continue; // Ignore `_id` key during comparison
+
     const val1 = obj1[key];
     const val2 = obj2[key];
 
@@ -523,16 +575,21 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
   return false; // No differences found
 };
 
-export const compareArraysOfObject2 = (arr1 = [], arr2 = []) => {
+export const compareArraysOfObject2 = (arr1 = [], arr2 = [], aaa) => {
+  if (aaa) {
+    console.log(33333333, 'arr1', arr1);
+    console.log(33333333, 'arr', arr2);
+  }
   if (!arr1 || !Array.isArray(arr1)) return true;
   if (!arr2 || !Array.isArray(arr2)) return true;
   if (arr1.length !== arr2.length) return true; // If lengths are different, there's a difference
 
   for (let i = 0; i < arr1.length; i++) {
     const obj1 = arr1[i];
-    const obj2 = arr2.find((item) => item._id === obj1._id);
+    // const obj2 = arr2.find((item) => item._id === obj1._id); // If matching _id is not found, there's a difference
+    const obj2 = arr2[i];
 
-    if (!obj2) return true; // If matching _id is not found, there's a difference
+    // if (!obj2) return true; // If matching _id is not found, there's a difference
 
     // Compare all properties except _id
     for (const key in obj1) {

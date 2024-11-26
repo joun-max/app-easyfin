@@ -10,6 +10,7 @@ import WithToolTip from '../WithToolTip';
 
 function PrivateLoan({ closeSideBar }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const [forceRerender, setForceRender] = React.useState(0);
 
   const initialState = {
     personalLoan: [
@@ -71,6 +72,7 @@ function PrivateLoan({ closeSideBar }) {
       repuchaseValue: '',
       premiumMonthly: ''
     });
+    setForceRender((prev) => prev + 1);
   };
 
   const removeinsurance = (index) => {
@@ -117,7 +119,7 @@ function PrivateLoan({ closeSideBar }) {
                     thirdPartyData={
                       importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
                         index
-                      ].rateMonthly
+                      ]?.rateMonthly
                     }>
                     <TextField
                       autoFocus
@@ -148,7 +150,7 @@ function PrivateLoan({ closeSideBar }) {
                     thirdPartyData={
                       importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
                         index
-                      ].creditor
+                      ]?.creditor
                     }>
                     <TextField
                       fullWidth
@@ -177,7 +179,7 @@ function PrivateLoan({ closeSideBar }) {
                     thirdPartyData={
                       importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
                         index
-                      ].residualDebt
+                      ]?.residualDebt
                     }>
                     <TextField
                       fullWidth
@@ -207,7 +209,7 @@ function PrivateLoan({ closeSideBar }) {
                     thirdPartyData={
                       importData.households?.['0']?.financialSituation?.liabilities?.personalLoan[
                         index
-                      ].endOfTerm
+                      ]?.endOfTerm
                     }>
                     <TextField
                       fullWidth

@@ -86,9 +86,9 @@ const VerticalNavHeader = (props) => {
     }
   };
   const MenuLockedIcon = () =>
-    userMenuLockedIcon || <Icon icon="line-md:arrow-close-left" width="1.2em" height="1.2em" />;
+    userMenuLockedIcon || <Icon icon="line-md:arrow-close-left" width="1.2rem" height="1.2rem" />;
   const MenuUnlockedIcon = () =>
-    userMenuUnlockedIcon || <Icon icon="line-md:arrow-close-right" width="1.2em" height="1.2em" />;
+    userMenuUnlockedIcon || <Icon icon="line-md:arrow-close-right" width="1.2rem" height="1.2rem" />;
 
   return (
     <MenuHeaderWrapper

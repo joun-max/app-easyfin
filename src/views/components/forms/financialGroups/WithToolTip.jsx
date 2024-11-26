@@ -3,8 +3,9 @@ import { Box, Typography, Tooltip, Stack, IconButton } from '@mui/material';
 import { useRouter } from 'next/router';
 import { Icon } from '@iconify/react';
 
-const WithToolTip = ({ name, label, serverData, thirdPartyData, children, action }) => {
+const WithToolTip = ({ name, label, serverData = '', thirdPartyData = '', children, action }) => {
   const isDifferent = serverData !== thirdPartyData;
+
   const router = useRouter();
   const { caseid, integrationid } = router.query;
 

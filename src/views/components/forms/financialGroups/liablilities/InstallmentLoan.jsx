@@ -10,6 +10,8 @@ import WithToolTip from '../WithToolTip';
 
 function InstallmentLoan({ closeSideBar }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const [forceRerender, setForceRender] = React.useState(0);
+
   const importDataLiability =
     importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans;
 
@@ -80,6 +82,7 @@ function InstallmentLoan({ closeSideBar }) {
       repuchaseValue: '',
       premiumMonthly: ''
     });
+    setForceRender((prev) => prev + 1);
   };
 
   const removeinsurance = (index) => {
@@ -94,7 +97,13 @@ function InstallmentLoan({ closeSideBar }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-    
+      {console.log(
+        'rerender',
+       
+          formik.values.installmentLoans,
+          importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans
+        
+      )}
       <Grid container spacing={4}>
         {mergeAndShowDifferences(
           formik.values.installmentLoans,

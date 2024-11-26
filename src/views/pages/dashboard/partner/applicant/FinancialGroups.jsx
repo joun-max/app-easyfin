@@ -29,6 +29,7 @@ import {
   compareArrays,
   compareArraysOfObject2,
   compareObjects,
+  compareObjectsWithoutID,
   formatDate,
   mergeAndShowDifferences
 } from '@/utils/hepler';
@@ -336,7 +337,8 @@ function FinancialGroups() {
       isDiffrence: caseid
         ? compareArraysOfObject2(
             applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan,
-            importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan
+            importData?.households?.['0']?.financialSituation?.liabilities?.personalLoan,
+            true
           )
         : false
     },
@@ -348,7 +350,7 @@ function FinancialGroups() {
       key: 'otherLiablities',
       group: 'liability',
       isDiffrence: caseid
-        ? compareObjects(
+        ? compareObjectsWithoutID(
             applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities,
             importData?.households?.['0']?.financialSituation?.liabilities?.otherLiabilities
           )
@@ -506,13 +508,13 @@ function FinancialGroups() {
 
   return (
     <>
-      
       <Stack
         direction="row"
         justifyContent="space-between"
         alignItems="start"
         gap={5}
-        className="bg_main">
+        className="bg_main"
+        flexWrap="wrap">
         <>
           <Box mb={1} flexBasis={'33%'}>
             {actions
