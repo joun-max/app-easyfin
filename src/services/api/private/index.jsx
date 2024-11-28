@@ -58,6 +58,20 @@ export const validateToken = () => {
       return err;
     });
 };
+export const forceValidateToken = (token) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/validate-token`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const rolesApi = () => {
   const options = {
