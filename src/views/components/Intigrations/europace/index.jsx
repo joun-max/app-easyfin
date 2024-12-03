@@ -177,6 +177,7 @@ function EuropaceIntigrations() {
     try {
       let res = await EurospaceAccountEnvMode(value, { mode: checked });
       if (res && res.success) {
+        setBLoading(false);
         getEuropaceAccountList();
       } else {
         setBLoading(false);

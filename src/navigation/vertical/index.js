@@ -167,17 +167,17 @@ const navigation = () => {
           title: 'MENU.INVOICE_MENU.BILLING_ITEMS',
           path: '/invoice-items',
           view: 'ALL'
-        },
-        {
-          title: 'MENU.INVOICE_MENU.RECURRING_ITEMS',
-          path: '/recurring-costs',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.INVOICE_MENU.PAYMENTS',
-          path: '/accounting/payments',
-          view: 'ALL'
         }
+        // {
+        //   title: 'MENU.INVOICE_MENU.RECURRING_ITEMS',
+        //   path: '/recurring-costs',
+        //   view: 'ALL'
+        // },
+        // {
+        //   title: 'MENU.INVOICE_MENU.PAYMENTS',
+        //   path: '/accounting/payments',
+        //   view: 'ALL'
+        // }
       ]
     },
     {
