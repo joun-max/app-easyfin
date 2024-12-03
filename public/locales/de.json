@@ -53,11 +53,13 @@
       "RECURRING_ITEMS": "Wiederkehrende Posten",
       "PAYMENTS": "Zahlungen "
     },
-    "BANKS": "Vermittler & Banken",
+    "BANKS": "Institutionen",
     "BANKS_MENU": {
-      "INTERMEDITARY": "Vermittler",
-      "COMPANIES": "Firmen",
-      "BANKS": "Banken "
+      "BANKS": "Bank",
+      "INTERMEDITARY": "Bausparkasse",
+      "COMPANIES": "Versicherung",
+      "INVESTMENT":"Investmentgesellschaft",
+      "OTHER": "Sonstige Darlehensgeber"
     }
   },
   "COMMON": {

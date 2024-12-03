@@ -235,14 +235,14 @@ const LoanApplications = ({ customers, partners }) => {
             {row.caseId}
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="16px"
-              height="16px"
+              width="12"
+              height="12"
               viewBox="0 0 24 24"
-              style={{ position: 'absolute', top: '-8px' }}>
+              style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
               <path
                 fill="currentColor"
-                fillRule="evenodd"
-                d="M6 8h5v2H6v8h8v-5h2v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2m10.614-2H12V4h8v8h-2V7.442l-5.336 5.336l-1.414-1.414z"></path>
+                d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
+              />
             </svg>
           </Link>
           {/* {index.api.getRowIndex(index.row.id) + 1} */}

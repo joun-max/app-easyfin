@@ -47,20 +47,32 @@ const navigation = () => {
       view: 'ALL',
       children: [
         {
+          title: 'MENU.BANKS_MENU.BANKS',
+          path: '/bank',
+          // icon: 'ant-design:setting-filled',
+          view: 'ALL'
+        },
+        {
           title: 'MENU.BANKS_MENU.INTERMEDITARY',
-          path: '/bank/intermediaries',
+          path: '/bank/building-society',
           // icon: 'ant-design:setting-filled',
           view: 'ALL'
         },
         {
           title: 'MENU.BANKS_MENU.COMPANIES',
-          path: '/bank/companies',
+          path: '/bank/insurance',
           // icon: 'ant-design:setting-filled',
           view: 'ALL'
         },
         {
-          title: 'MENU.BANKS_MENU.institutes',
-          path: '/bank/institutes',
+          title: 'MENU.BANKS_MENU.INVESTMENT',
+          path: '/bank/investment-company',
+          // icon: 'ant-design:setting-filled',
+          view: 'ALL'
+        },
+        {
+          title: 'MENU.BANKS_MENU.OTHER',
+          path: '/bank/other-lenders',
           // icon: 'ant-design:setting-filled',
           view: 'ALL'
         }

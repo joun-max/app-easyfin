@@ -55,9 +55,11 @@
     },
     "BANKS": "Agents & banks",
     "BANKS_MENU": {
-      "INTERMEDITARY": "Intermediaries",
-      "COMPANIES": "Companies",
-      "BANKS": "Banks"
+      "BANKS": "Bank",
+      "INTERMEDITARY": "Building society",
+      "COMPANIES": "Insurance",
+      "INVESTMENT": "Investment company",
+      "OTHER": "Other lenders"
     }
   },
   "COMMON": {
