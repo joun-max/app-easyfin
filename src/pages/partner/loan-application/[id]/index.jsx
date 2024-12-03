@@ -14,7 +14,9 @@ import {
   Card,
   MenuItem,
   Divider,
-  Tooltip
+  Tooltip,
+  IconButton,
+  Menu
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
@@ -29,6 +31,8 @@ import { useAuth } from '@/hooks/useAuth';
 import Immobile from '@/views/pages/dashboard/partner/applicant/Immobile';
 import Vorhaban from '@/views/pages/dashboard/partner/applicant/Vorhaban';
 import {
+  archiveLoanApp,
+  deleteLoanApp,
   exportToEuropaceApi,
   saveLoanApplicationApi,
   showLoanApplicationApi
@@ -47,6 +51,12 @@ import {
 import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
 import { hasValue, mergeAndShowDifferences, mergeArraysWithDiffrences } from '@/utils/hepler';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import Link from 'next/link';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
+import SideBarHeader from '@/views/components/SideBarHeader';
+import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
+import DialogAlert from '@/views/components/DialogAlert';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -67,6 +77,21 @@ function LoanApplication({ id }) {
   const [diffrenceData, setDiffrenceData] = useState(null);
   const [caseId, setCaseId] = useState(null);
   const [isExport, setIsExport] = useState(false);
+  const [anchorElAtion, setAnchorElAction] = React.useState(null);
+  const actionOpen = Boolean(anchorElAtion);
+  const [exportDrawer, setExportDrawer] = useState(false);
+  const [agentSwitch, setAgentSwitch] = useState(false);
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+
+  const handleActionClick = (event) => {
+    setAnchorElAction(event.currentTarget);
+  };
+  const handleActionClose = () => {
+    setAnchorElAction(null);
+  };
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
+  };
 
   useEffect(() => {
     getApplicationData();
@@ -385,6 +410,42 @@ function LoanApplication({ id }) {
     }));
   };
 
+  const deleteApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await deleteLoanApp(id);
+      if (res && res.success) {
+        setDeleteConfermation(false);
+        setLoading(false);
+        toast.success('Successfully deleted the loan application');
+        route.push('/partner/applicants');
+      } else {
+        setLoading(false);
+
+        toast.error('Failed to delete loan application');
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error(error);
+    }
+  };
+
+  const archiveApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await archiveLoanApp(id);
+      if (res && res.success) {
+        setLoading(false);
+        toast.success('Successfully archive the loan application');
+        route.push('/partner/applicants');
+      } else {
+        toast.error('Failed to archive loan application');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+
   return (
     <>
       <Grid container spacing={4}>
@@ -397,31 +458,189 @@ function LoanApplication({ id }) {
                 position: 'sticky',
                 top: '0',
                 zIndex: 1,
-                background: '#fff'
+                background: '#fff',
+                display: 'flex',
+                flexDirection: 'row'
               }}>
-              <ErrorBoundary>
-                <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
-                  <Tab
-                    label={<Translations text="APPLICANT" />}
-                    icon={<Icon icon="carbon:user" />}
-                    iconPosition="start"
-                    {...a11yProps(0)}
-                  />
-                  <Tab
-                    label={<Translations text="REAL_ESTATE_TAB" />}
-                    icon={<Icon icon="carbon:home" />}
-                    iconPosition="start"
-                    {...a11yProps(1)}
-                  />
-                  <Tab
-                    label={<Translations text="PLAN" />}
-                    icon={<Icon icon="mdi:home-clock-outline" />}
-                    iconPosition="start"
-                    {...a11yProps(2)}
-                  />
-                </Tabs>
-              </ErrorBoundary>
+              <Box>
+                <ErrorBoundary>
+                  <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+                    <Tab
+                      label={<Translations text="APPLICANT" />}
+                      icon={<Icon icon="carbon:user" />}
+                      iconPosition="start"
+                      {...a11yProps(0)}
+                      sx={{
+                        padding: {
+                          xs: '0.375rem .325rem',
+                          sm: '0.375rem .625rem',
+                          md: "'0.375rem 1.25rem'"
+                        }
+                      }}
+                    />
+                    <Tab
+                      label={<Translations text="REAL_ESTATE_TAB" />}
+                      icon={<Icon icon="carbon:home" />}
+                      iconPosition="start"
+                      {...a11yProps(1)}
+                      sx={{
+                        padding: {
+                          xs: '0.375rem .325rem',
+                          sm: '0.375rem .625rem',
+                          md: "'0.375rem 1.25rem'"
+                        }
+                      }}
+                    />
+                    <Tab
+                      label={<Translations text="PLAN" />}
+                      icon={<Icon icon="mdi:home-clock-outline" />}
+                      iconPosition="start"
+                      {...a11yProps(2)}
+                      sx={{
+                        padding: {
+                          xs: '0.375rem .325rem',
+                          sm: '0.375rem .625rem',
+                          md: "'0.375rem 1.25rem'"
+                        }
+                      }}
+                    />
+                  </Tabs>
+                </ErrorBoundary>
+              </Box>
+              <Box ml="auto">
+                <IconButton id="basic-button" onClick={(e) => handleActionClick(e)}>
+                  <Icon icon="bi:three-dots-vertical" />
+                </IconButton>
+                <Menu
+                  anchorEl={anchorElAtion}
+                  open={Boolean(actionOpen)}
+                  onClose={(e) => handleActionClose(id, e)}
+                  MenuListProps={{
+                    'aria-labelledby': 'basic-button'
+                  }}>
+                  <MenuItem
+                    onClick={(e) => {
+                      setExportDrawer(true);
+                      handleActionClose(id, e);
+                    }}>
+                    <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
+                    europace
+                  </MenuItem>
+                  <Link
+                    href={`/partner/loan-application/${id}/export/list`}
+                    style={{ display: 'block' }}>
+                    <MenuItem
+                      onClick={(e) => {
+                        handleActionClose(id, e);
+                      }}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="1.2em"
+                        height="1.2em"
+                        viewBox="0 0 24 24"
+                        style={{ marginRight: '8px' }}>
+                        <g
+                          fill="none"
+                          stroke="black"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={1.1}>
+                          <path strokeDasharray={2} strokeDashoffset={2} d="M4 5h0.01">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              dur="0.1s"
+                              values="2;0"></animate>
+                          </path>
+                          <path strokeDasharray={14} strokeDashoffset={14} d="M8 5h12">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.1s"
+                              dur="0.2s"
+                              values="14;0"></animate>
+                          </path>
+                          <path strokeDasharray={2} strokeDashoffset={2} d="M4 10h0.01">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.3s"
+                              dur="0.1s"
+                              values="2;0"></animate>
+                          </path>
+                          <path strokeDasharray={14} strokeDashoffset={14} d="M8 10h12">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.4s"
+                              dur="0.2s"
+                              values="14;0"></animate>
+                          </path>
+                          <path strokeDasharray={2} strokeDashoffset={2} d="M4 15h0.01">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.6s"
+                              dur="0.1s"
+                              values="2;0"></animate>
+                          </path>
+                          <path strokeDasharray={14} strokeDashoffset={14} d="M8 15h12">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.7s"
+                              dur="0.2s"
+                              values="14;0"></animate>
+                          </path>
+                          <path strokeDasharray={2} strokeDashoffset={2} d="M4 20h0.01">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="0.9s"
+                              dur="0.1s"
+                              values="2;0"></animate>
+                          </path>
+                          <path strokeDasharray={14} strokeDashoffset={14} d="M8 20h12">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              begin="1s"
+                              dur="0.2s"
+                              values="14;0"></animate>
+                          </path>
+                        </g>
+                      </svg>{' '}
+                      Export List
+                    </MenuItem>
+                  </Link>
+                  {/* <MenuItem
+                    onClick={(e) => {
+                      setReassignAgent(true);
+                      handleActionClose(id, e);
+                    }}>
+                    <Icon icon="icon-park-outline:switch" style={{ marginRight: '8px' }} />
+                    Bearbeiter neu zuordnen
+                  </MenuItem> */}
+                  <MenuItem
+                    sx={{ color: '#f00' }}
+                    onClick={(e) => {
+                      archiveApp(id);
+                      handleActionClose(id, e);
+                    }}>
+                    <Icon icon="tabler:archive" style={{ marginRight: '8px' }} /> Archive
+                  </MenuItem>
+                  <MenuItem
+                    sx={{ color: '#f00' }}
+                    onClick={(e) => {
+                      handleOpenDeleteConfirmation(true);
+                      handleActionClose(id, e);
+                    }}>
+                    <Icon icon="tabler:trash" style={{ marginRight: '8px' }} /> Delete
+                  </MenuItem>
+                </Menu>
+              </Box>
             </Box>
+            {/* <Typography>sdsdsd</Typography> */}
             {!loading && Object.keys(applicantData).length > 0 ? (
               <>
                 <CustomTabPanel value={tabValue} index={0}>
@@ -807,6 +1026,43 @@ function LoanApplication({ id }) {
           )}
         </Grid>
       </Grid>
+
+      <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>
+        <ExportToEuropace
+          application={{
+            id: id,
+            email: applicantData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email,
+            firstName:
+              applicantData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                ?.firstName,
+            secondName:
+              applicantData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                ?.lastName
+          }}
+          close={() => setExportDrawer(false)}
+        />
+      </MuiDrawer>
+
+      <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>
+        <SideBarHeader title="Bearbeiter neu zuordnen" close={() => setReassignAgent(false)} />
+        {/* <ReAssignAgent
+          application={activeRow}
+          close={() => setReassignAgent(false)}
+          reload={setReload}
+          partners={partners}
+        /> */}
+      </MuiDrawer>
+
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => deleteApp(id)}
+      />
 
       <ToastContainer />
     </>

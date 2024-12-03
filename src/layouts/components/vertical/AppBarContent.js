@@ -115,7 +115,7 @@ const AppBarContent = (props) => {
               variant="contained"
               size="small"
               sx={{ height: '38px', fontWeight: 400, fontSize: '17px' }}>
-              <Icon icon="tabler:plus" width={25} /> Kunde
+              <Icon icon="tabler:plus" width={25} />
             </Button>
           </Link>
         </Box>

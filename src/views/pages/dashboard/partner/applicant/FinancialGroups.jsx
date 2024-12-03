@@ -90,8 +90,7 @@ function FinancialGroups() {
       isDiffrence: caseid
         ? compareArrayOfObjects(
             applicantData.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
-            importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts,
-            true
+            importData?.households?.['0']?.financialSituation?.assets?.buildingSavingContracts
           )
         : false
     },

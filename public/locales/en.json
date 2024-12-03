@@ -31,7 +31,34 @@
     "SETTINGS": "Settings",
     "INVITES": "Invites",
     "ACTIVE_LIST": "Active list",
-    "REQUEST_LIST": "Request list"
+    "REQUEST_LIST": "Request list",
+    "REPORTS": "Reports",
+    "REPORTS_MENU": {
+      "PRODUCTIVITY": "Productivity",
+      "COMMISSION": "Commission",
+      "PROLONGATION": "Prolongation",
+      "PAYOUT": "Payout",
+      "RANKING": "Ranking",
+      "PLAN": "Plan",
+      "SALES_SIMPLE": "Sales Simple",
+      "TURNOVER_COMPANY": "Turnover Company",
+      "TURNOVER_BANK": "Turnover banks",
+      "SALES_CROSSTAB": "Turnover cross table",
+      "SALES_BY_TEAM": "Turnover by team "
+    },
+    "INVOICE": "Accounting",
+    "INVOICE_MENU": {
+      "BILLING": "Billing",
+      "BILLING_ITEMS": "Billing items",
+      "RECURRING_ITEMS": "Recurring items",
+      "PAYMENTS": "Payments "
+    },
+    "BANKS": "Agents & banks",
+    "BANKS_MENU": {
+      "INTERMEDITARY": "Intermediaries",
+      "COMPANIES": "Companies",
+      "BANKS": "Banks"
+    }
   },
   "COMMON": {
     "HERR": "Mr.",
@@ -40,7 +67,7 @@
     "LAST_NAME": "Last name",
     "EMAIL": "Email",
     "PHONE": "Phone",
-    "DOB": " Date of birth",
+    "DOB": "Date of birth",
     "PURPOSE": "Purpose",
     "UPDATED_AT": "Updated at",
     "CREATED_AT": "Created at",
@@ -196,7 +223,7 @@
       "VISA": "Visa",
       "RESIDENCE_PERMIT": "Residence permit",
       "SETTELMENT_PERMIT": "Settlement permit",
-      "PERMANENT_PERMIT": "  Permanent residence permit (EU)"
+      "PERMANENT_PERMIT": " Permanent residence permit (EU)"
     },
     "LIMITED_UNTILL": "Limited until",
     "WORK_PERMIT": "Work permit",
@@ -438,7 +465,7 @@
       "SHEET": "Sheet (Band: optional)",
       "DISTRICT_COURT": "District Court",
       "PARCEL": "Parcels",
-      "WHICH_PARCEL": " Which parcels are available?",
+      "WHICH_PARCEL": "Which parcels are available?",
       "CAPTURE_ANOTHER_PARCEL": "Capture another parcel",
       "CORRIDOR": "Corridor",
       "HALLWAY": "Hallway",
@@ -460,7 +487,7 @@
     "UNSECURED_TITILE": "Unsecured external loans for this project",
     "EXTERNAL_LOAN": "External loan",
     "CAPTURE_EXTERNAL_LOAN": "Capture external loans",
-    "NO_EXTERNAL_LOAN": " No external loans",
+    "NO_EXTERNAL_LOAN": "No external loans",
     "WHAT_WILL_BE_LOAN_USED_FOR": "What will the loan be used for?",
     "UNSECURED_LOANS": {
       "ARBEITGEBERDARLEHEN": "Employer loan",
@@ -513,7 +540,7 @@
     "NOT_AT_ALL": "Not at all",
     "DISSOLVED": "Dissolve",
     "ASSIGNED_REPAYMENT": "Assign/substitute repayment",
-    "MAX_AMOUNT_USED": " Maximum amount to be used",
+    "MAX_AMOUNT_USED": "Maximum amount to be used",
     "FINANCING_MODULE": "Add financing module",
     "FINANCING_MODULE_OPTIONS": {
       "BUILDING_LOAN": "Baudarlehen",
@@ -559,7 +586,7 @@
       "DURATION": "Duration",
       "REPAYMENT_FREE_STARTUP": "Repayment-free start-up year",
       "FIXED_INTEREST_RATE": "Fixed interest rates",
-      "FINAL_DUE": " Final due"
+      "FINAL_DUE": "Final due"
     }
   },
   "PREFERENCE": {

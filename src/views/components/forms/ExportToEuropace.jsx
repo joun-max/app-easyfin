@@ -80,7 +80,7 @@ function ExportToEuropace({ application, close }) {
     });
   };
 
-  // const exportToEuropace = async (data) => {
+
 
   //   let accounts = data.account;
   //   setCheckStatusData([]);

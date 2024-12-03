@@ -31,7 +31,34 @@
     "SETTINGS": "Einstellungen",
     "INVITES": "Einladungen",
     "ACTIVE_LIST": "Aktive Liste",
-    "REQUEST_LIST": "Anforderungsliste"
+    "REQUEST_LIST": "Anforderungsliste",
+    "REPORTS": "Berichte",
+    "REPORTS_MENU": {
+      "PRODUCTIVITY": "Produktivität",
+      "COMMISSION": "Provision",
+      "PROLONGATION": "Prolongation",
+      "PAYOUT": "Auszahlung",
+      "RANKING": "Ranking",
+      "PLAN": "Vorhaben",
+      "SALES_SIMPLE": "Umsatz Einfach",
+      "TURNOVER_COMPANY": "Umsatz Unternehmen",
+      "TURNOVER_BANK": "Umsatz Banken",
+      "SALES_CROSSTAB": "Umsatz Kreuztabelle",
+      "SALES_BY_TEAM": "Umsatz nach Teams "
+    },
+    "INVOICE": "Buchhaltung",
+    "INVOICE_MENU": {
+      "BILLING": "Abrechnungen",
+      "BILLING_ITEMS": "Abrechnungsposten",
+      "RECURRING_ITEMS": "Wiederkehrende Posten",
+      "PAYMENTS": "Zahlungen "
+    },
+    "BANKS": "Vermittler & Banken",
+    "BANKS_MENU": {
+      "INTERMEDITARY": "Vermittler",
+      "COMPANIES": "Firmen",
+      "BANKS": "Banken "
+    }
   },
   "COMMON": {
     "HERR": "Herr",
@@ -83,13 +110,13 @@
     "OPTION9": "GmbH & Co KG"
   },
   "IHK_34d_option": {
-    "option1": " Welche Tätigkeiten fallen unter die Erlaubnispflicht nach § 34d GewO?",
-    "option2": " Versicherungsvermittler mit Erlaubnis nach § 34d Absatz 1 GewO",
+    "option1": "Welche Tätigkeiten fallen unter die Erlaubnispflicht nach § 34d GewO?",
+    "option2": "Versicherungsvermittler mit Erlaubnis nach § 34d Absatz 1 GewO",
     "option3": "Versicherungsberater nach § 34d Absatz 2 GewO",
     "option4": "Versicherungsvermittler mit Ausnahme von de",
     "option5": "Erlaubnispflicht nach § 34d Absatz 6 GewO",
     "option6": "Gebundene Versicherungsvertreter nach § 34d Absatz 7 Nummer 1 GewO",
-    "option7": " Annexvermittler nach § 34d Absatz 8 GewO"
+    "option7": "Annexvermittler nach § 34d Absatz 8 GewO"
   },
   "ERRORS": {
     "INVALID_EMAIL": "Ungültige E-Mail",
@@ -464,7 +491,7 @@
     "EXTERNAL_LOAN": "Externes Darlehen",
     "CAPTURE_EXTERNAL_LOAN": "Externes Darlehen erfassen",
     "NO_EXTERNAL_LOAN": "Keine externen Darlehen",
-    "WHAT_WILL_BE_LOAN_USED_FOR": " Wofür soll das Darlehen verwendet werden?",
+    "WHAT_WILL_BE_LOAN_USED_FOR": "Wofür soll das Darlehen verwendet werden?",
     "UNSECURED_LOANS": {
       "ARBEITGEBERDARLEHEN": "Arbeitgeberdarlehen",
       "OEFFENTLICHES_DARLEHEN": "Öffentliches Darlehen",
@@ -508,7 +535,7 @@
     "LOAN_INSTALLMENT": "Darlehensrate",
     "INTEREST_RATE_TILL": "Zinsbindung bis",
     "DURATION_UNTIL": "Laufzeit bis",
-    "ASSETS_TO_BE_USED": "Einzusetzendes Vermögen Haushalt ",
+    "ASSETS_TO_BE_USED": "Einzusetzendes Vermögen Haushalt",
     "ASSETS_USED": "Eingesetztes Vermögen",
     "ASSIGNED_ASSETS": "Abgetretenes Vermögen",
     "VALUE": "Wert",
@@ -546,10 +573,10 @@
     },
     "KFW": {
       "CREATE_HOME_OWNERSHIP": "Wohneigentum Schaffen",
-      "CREATE_HOME_PROGRAM": "KfW Selbstgenutztes Eigentum (124) ",
+      "CREATE_HOME_PROGRAM": "KfW Selbstgenutztes Eigentum (124)",
       "TERM_RATE_FIXATION": "Laufzeit/Zinsbindung/Tilgungsfrei",
       "ENERGY_EFFICIENT": "Energieeffizient Bauen und Sanieren",
-      "ENERGY_EFFICIENT_PROGRAM": "KfW Sanierung oder Kauf saniertes Eigenheim (261) ",
+      "ENERGY_EFFICIENT_PROGRAM": "KfW Sanierung oder Kauf saniertes Eigenheim (261)",
       "ENERGY_EFFICIENCY_HOUSE": "Energieeffizienzhausklasse",
       "SERIAL_RENOVATION": "serielle Sanierung",
       "ENERGY_EFFICIENT_CONSTRUCTION": "Energieeffizient Bauen",
@@ -557,7 +584,7 @@
       "QNG_AVAILABLE": "QNG vorhanden",
       "PROGRAM_298": "KfW Wohngebäude - Kapitalanleger / Vermietung (298)",
       "PROGRAM_300": "KfW Wohneigentum für Familien (300)",
-      "PROGRAM_159": " KfW Altersgerecht Umbauen (159)",
+      "PROGRAM_159": "KfW Altersgerecht Umbauen (159)",
       "MODERNIZE_YOUR_LIVING": "Wohnraum Modernisieren",
       "DURATION": "Laufzeit",
       "REPAYMENT_FREE_STARTUP": "Tilgungsfreie Anlaufjahre",

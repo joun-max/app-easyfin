@@ -230,8 +230,21 @@ const LoanApplications = ({ customers, partners }) => {
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => (
-        <Typography as="p" variant="label2">
-          {row.caseId}
+        <Typography as="p" variant="label2" color={'primary.main'} sx={{ position: 'relative' }}>
+          <Link href={`/partner/loan-application/${row.id}`}>
+            {row.caseId}
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16px"
+              height="16px"
+              viewBox="0 0 24 24"
+              style={{ position: 'absolute', top: '-8px' }}>
+              <path
+                fill="currentColor"
+                fillRule="evenodd"
+                d="M6 8h5v2H6v8h8v-5h2v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2m10.614-2H12V4h8v8h-2V7.442l-5.336 5.336l-1.414-1.414z"></path>
+            </svg>
+          </Link>
           {/* {index.api.getRowIndex(index.row.id) + 1} */}
         </Typography>
       )
@@ -658,6 +671,7 @@ const LoanApplications = ({ customers, partners }) => {
         sx={{
           '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 2rem' }
         }}>
+        {console.log(activeRow)}
         <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
       </Drawer>
 
