@@ -2,6 +2,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { allCustomerApi, partnerAllActiveApi } from '@/services/api/private';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import LoanApplications from '@/views/pages/partnerDashboard/leads/LoanApplications';
+import NewApplicants from '@/views/pages/partnerDashboard/leads/newApplicants';
 // import { Card, Skeleton } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -57,7 +58,8 @@ const Applicants = () => {
   return (
     <>
       <ErrorBoundary>
-        <LoanApplications customers={customers} partners={partners} />
+        {/* <LoanApplications customers={customers} partners={partners} /> */}
+        <NewApplicants customers={customers} partners={partners} />
       </ErrorBoundary>
       {/*     {loading && (
         <Card sx={{ minHeight: '450px', padding: '1rem' }}>

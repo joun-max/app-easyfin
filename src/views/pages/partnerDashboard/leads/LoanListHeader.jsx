@@ -29,6 +29,7 @@ import Popper from '@mui/material/Popper';
 import Fade from '@mui/material/Fade';
 // ** Icon Imports
 import Icon from 'src/@core/components/icon';
+import LocalServices from '@/services/LocalServices';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -218,6 +219,7 @@ const LoanListHeader = (props) => {
                     finPurposeTypeMap={finPurposeTypeMap}
                     removeFilter={removeFilter}
                     customers={props.customers}
+                    partners={props.partners}
                   />
                   {Object.keys(filters).length > 3 && (
                     <>
@@ -271,6 +273,7 @@ const LoanListHeader = (props) => {
                                   removeFilter={removeFilter}
                                   mb={2}
                                   customers={props.customers}
+                                  partners={props.partners}
                                 />
                               </Box>
                             </Stack>
@@ -341,6 +344,7 @@ const LoanListHeader = (props) => {
           close={closeFilterSideBAr}
           filters={filters}
           customers={props.customers}
+          partners={props.partners}
         />
       </Drawer>
     </>
@@ -349,24 +353,26 @@ const LoanListHeader = (props) => {
 
 export default LoanListHeader;
 
-const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
+const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
   const filter = {
     email: '',
     purpose: '',
     plz: '',
     phone: '',
     customerEmail: '',
-    customer: '' //RoleID
+    customer: '', //RoleID
+    advisor: '' //RoleID
   };
 
   const formik = useFormik({
     initialValues: filter,
     onSubmit: (values) => {
+      debugger;
       // Filter out empty values
       const filteredValues = Object.fromEntries(
-        Object.entries(values).filter(([_, value]) => value.trim() !== '') // Exclude empty strings
+        Object.entries(values).filter(([_, value]) => value.toString().trim() !== '') // Exclude empty strings
       );
-
+      console.log(filteredValues);
       setFilters(filteredValues);
       window.localStorage.setItem('LoanListFilters', JSON.stringify(filteredValues));
       close();
@@ -377,10 +383,11 @@ const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
     if (Object.values(filters)) {
       formik.setFieldValue('email', filters.email);
       formik.setFieldValue('purpose', filters.purpose);
-      formik.setFieldValue('purpose', filters.plz);
-      formik.setFieldValue('purpose', filters.phone);
+      formik.setFieldValue('plz', filters.plz);
+      formik.setFieldValue('phone', filters.phone);
       formik.setFieldValue('customerEmail', filters.customerEmail);
       formik.setFieldValue('customer', filters.customer);
+      formik.setFieldValue('advisor', filters.advisor);
     }
   }, []);
 
@@ -389,6 +396,17 @@ const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
       window.localStorage.removeItem('LoanListFilters');
       setFilters({});
       formik.resetForm();
+    }
+  };
+
+  const getAdvisorName = () => {
+    let match = partners.find((partner) => partner?.id === formik.values?.advisor);
+
+    if (match) {
+      return match?.name;
+    }
+    if (formik?.values?.advisor === LocalServices.getServices('user').id) {
+      return LocalServices.getServices('user').name;
     }
   };
 
@@ -455,18 +473,29 @@ const LoanAppFilter = ({ close, setFilters, filters, customers }) => {
             onChange={formik.handleChange}
           />
         </FormControl>
-        {/* <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+        <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
-            Kunden E-Mail
+            <Translations text="APPLICANT_FORM.ADVISOR" />
           </Typography>
-          <TextField
+          <FormControl
             size="small"
-            name="customerEmail"
-            type="email"
-            value={formik.values?.customerEmail}
-            onChange={formik.handleChange}
-          />
-        </FormControl> */}
+            fullWidth
+            position="relative"
+            error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
+            <Select name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
+              <MenuItem value={LocalServices.getServices('user').roleId}>
+                {LocalServices.getServices('user').name}
+              </MenuItem>
+              {partners &&
+                partners.map((partner) => {
+                  return <MenuItem value={partner.id}>{partner.name}</MenuItem>;
+                })}
+            </Select>
+            <FormHelperText className="form_error_absolute">
+              {formik.touched.advisor && formik.errors.advisor}
+            </FormHelperText>
+          </FormControl>
+        </FormControl>
         <Box>
           {customers && customers.length > 0 && (
             <>
@@ -531,13 +560,26 @@ const ShowFilters = ({
   show,
   mb = 0,
   popup = false,
-  customers
+  customers,
+  partners
 }) => {
   const [iteration, setIteration] = useState(show);
 
   useEffect(() => {
     setIteration(show);
   }, [show]);
+
+  const getAdvisorName = (roleId) => {
+    let match = partners.find((partner) => partner?.id === roleId);
+    console.log('match', match);
+    if (match) {
+      return match?.name;
+    }
+    if (roleId === LocalServices.getServices('user').roleId) {
+      return LocalServices.getServices('user').name;
+    }
+    return '';
+  };
 
   const customerName = () => {
     let customer = customers.find((customer) => filters['customer'] === customer.id);
@@ -576,7 +618,9 @@ const ShowFilters = ({
                       ? finPurposeTypeMap(filters[filter])
                       : filter === 'customer'
                         ? customerName()
-                        : filters[filter]
+                        : filter === 'advisor'
+                          ? getAdvisorName(filters[filter])
+                          : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -592,7 +636,9 @@ const ShowFilters = ({
                       ? finPurposeTypeMap(filters[filter])
                       : filter === 'customer'
                         ? customerName()
-                        : filters[filter]}
+                        : filter === 'advisor'
+                          ? getAdvisorName(filters[filter])
+                          : filters[filter]}
                   </Typography>
                 </Tooltip>
 
@@ -636,7 +682,9 @@ const ShowFilters = ({
                       ? finPurposeTypeMap(filters[filter])
                       : filter === 'customer'
                         ? customerName()
-                        : filters[filter]
+                        : filter === 'advisor'
+                          ? getAdvisorName(filters[filter])
+                          : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -652,7 +700,9 @@ const ShowFilters = ({
                       ? finPurposeTypeMap(filters[filter])
                       : filter === 'customer'
                         ? customerName()
-                        : filters[filter]}
+                        : filter === 'advisor'
+                          ? getAdvisorName(filters[filter])
+                          : filters[filter]}
                   </Typography>
                 </Tooltip>
 

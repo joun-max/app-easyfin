@@ -245,7 +245,6 @@ const LoanApplications = ({ customers, partners }) => {
               />
             </svg>
           </Link>
-          {/* {index.api.getRowIndex(index.row.id) + 1} */}
         </Typography>
       )
     },
@@ -594,6 +593,7 @@ const LoanApplications = ({ customers, partners }) => {
         loading={loading}
         setLoading={setLoading}
         customers={customers}
+        partners={partners}
       />
       <Card>
         <CardContent sx={{ padding: 0, height: '650px' }}>

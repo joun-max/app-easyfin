@@ -26,7 +26,7 @@
   "MENU": {
     "HOME": "Dashboard",
     "LOAN_APPLICATION": "Kreditantrag",
-    "PARTNER": "Bearbeiter",
+    "PARTNER": "Partner",
     "CUSTOMERS": "Kunden",
     "SETTINGS": "Einstellungen",
     "INVITES": "Einladungen",
@@ -58,7 +58,7 @@
       "BANKS": "Bank",
       "INTERMEDITARY": "Bausparkasse",
       "COMPANIES": "Versicherung",
-      "INVESTMENT":"Investmentgesellschaft",
+      "INVESTMENT": "Investmentgesellschaft",
       "OTHER": "Sonstige Darlehensgeber"
     }
   },

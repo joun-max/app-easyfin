@@ -1,0 +1,993 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import { Icon } from '@iconify/react';
+import {
+  Box,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  Drawer,
+  FormControl,
+  IconButton,
+  InputLabel,
+  Menu,
+  MenuItem,
+  Select,
+  Stack,
+  Tooltip,
+  Typography,
+  useTheme
+} from '@mui/material';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TablePagination from '@mui/material/TablePagination';
+import TableRow from '@mui/material/TableRow';
+import TableSortLabel from '@mui/material/TableSortLabel';
+import Toolbar from '@mui/material/Toolbar';
+import Paper from '@mui/material/Paper';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
+// import Switch from '@mui/material/Switch';
+
+import { visuallyHidden } from '@mui/utils';
+import Translations from '@/layouts/components/Translations';
+import { dateFormat, finPurposeTypeMap } from '@/utils/hepler';
+import CreateLoan from '@/views/components/forms/CreateLoan';
+import {
+  archiveLoanApp,
+  deleteLoanApp,
+  exportToEuropaceApi,
+  loanApplicationApi,
+  undoArchiveLoanApp
+} from '@/services/api/private';
+import { ToastContainer, toast } from 'react-toastify';
+import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
+import { useRouter } from 'next/router';
+import { filter } from 'lodash';
+import LocalServices from '@/services/LocalServices';
+import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
+import SideBarHeader from '@/views/components/SideBarHeader';
+import DialogAlert from '@/views/components/DialogAlert';
+import { createCustomer } from '@/services/api/private/Customer';
+import LeadForm from '@/views/components/forms/LeadForm';
+import moment from 'moment';
+import LoanListHeader from './LoanListHeader';
+
+const NewApplicants = ({ customers, partners }) => {
+  const [loading, setLoading] = useState(true);
+  const [totalRow, setTotalRow] = useState(0);
+  const [lastpage, setLastPage] = useState(0);
+  const route = useRouter();
+  const { q } = route.query;
+  const [reload, setReload] = useState(false);
+  const [sideDrawer, setSideDrawer] = useState(false);
+  const [anchorEl, setAnchorEl] = React.useState({});
+  const [activeRow, setActiveRow] = useState(null);
+  const [exportSideBar, setExportSideBar] = useState(false);
+  const [filters, setFilters] = useState({});
+  const [reassignAgent, setReassignAgent] = useState(false);
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+  const [order, setOrder] = React.useState('desc');
+  const [orderBy, setOrderBy] = React.useState('caseId');
+  const [selected, setSelected] = React.useState([]);
+  const [page, setPage] = React.useState(0);
+  const [dense, setDense] = React.useState(false);
+  const [rowsPerPage, setRowsPerPage] = React.useState(25);
+  const [rows, setRows] = React.useState([]);
+
+  const handleActionClick = (id, event) => {
+    setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
+  const handleActionClose = (id) => {
+    setAnchorEl((prev) => ({ ...prev, [id]: null }));
+  };
+
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
+  };
+
+  const handleRequestSort = (event, property) => {
+    const isAsc = orderBy === property && order === 'asc';
+    setOrder(isAsc ? 'desc' : 'asc');
+    setOrderBy(property);
+  };
+
+  const handleSelectAllClick = (event) => {
+    if (event.target.checked) {
+      const newSelected = rows.map((n) => n.id);
+      setSelected(newSelected);
+      return;
+    }
+    setSelected([]);
+  };
+
+  const handleClick = (event, id) => {
+    const selectedIndex = selected.indexOf(id);
+    let newSelected = [];
+
+    if (selectedIndex === -1) {
+      newSelected = newSelected.concat(selected, id);
+    } else if (selectedIndex === 0) {
+      newSelected = newSelected.concat(selected.slice(1));
+    } else if (selectedIndex === selected.length - 1) {
+      newSelected = newSelected.concat(selected.slice(0, -1));
+    } else if (selectedIndex > 0) {
+      newSelected = newSelected.concat(
+        selected.slice(0, selectedIndex),
+        selected.slice(selectedIndex + 1)
+      );
+    }
+    setSelected(newSelected);
+  };
+
+  const handleChangePage = (event, newPage) => {
+    setPage(newPage);
+    getApplications(newPage);
+  };
+
+  const handleChangeRowsPerPage = (event) => {
+    setRowsPerPage(parseInt(event.target.value, 25));
+    setPage(0);
+  };
+
+  // Avoid a layout jump when reaching the last page with empty rows.
+  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+
+  const visibleRows = React.useMemo(
+    () =>
+      [...rows]
+        .sort(getComparator(order, orderBy))
+        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
+    [order, orderBy, page, rowsPerPage]
+  );
+
+  useEffect(() => {
+    if (window.localStorage.getItem('LoanListFilters')) {
+      let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
+      setFilters(filter);
+    }
+  }, [reload]);
+
+  useEffect(() => {
+    getApplications(page);
+  }, [q, filters]);
+
+  const getApplications = async (p) => {
+    //mock.restore()
+    setLoading(true);
+    try {
+      loanApplicationApi(p + 1, q, filters)
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+
+            setRows(res?.data?.applications?.docs);
+            setTotalRow(res?.data?.applications?.totalDocs);
+          }
+        })
+        .catch(() => {
+          setLoading(false);
+
+          toast.error('Failed to fetch applications', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        });
+    } catch (error) {
+      setLoading(false);
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
+  };
+
+  const fetchApplications = async (p) => {
+    //mock.restore()
+    setLoading(true);
+    try {
+      loanApplicationApi(p + 1, q, filter)
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+
+            setRows((prevData) => [...prevData, ...res?.data?.applications?.docs]);
+            setTotalRow(res?.data?.applications?.totalDocs);
+          }
+        })
+        .catch(() => {
+          setLoading(false);
+
+          toast.error('Failed to fetch applications', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        });
+    } catch (error) {
+      setLoading(false);
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
+  };
+
+  const archiveApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await archiveLoanApp(id);
+      if (res && res.success) {
+        setLoading(false);
+        setReload(true);
+        toast.success('Successfully archive the loan application');
+      } else {
+        toast.error('Failed to archive loan application');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+  const undoArchiveApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await undoArchiveLoanApp(id);
+      if (res && res.success) {
+        setLoading(false);
+        setReload(true);
+        toast.success('Successfully restored  the loan application');
+      } else {
+        toast.error('Failed to restore loan application');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+
+  const deleteApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await deleteLoanApp(id);
+      if (res && res.success) {
+        setDeleteConfermation(false);
+        setLoading(false);
+        setReload(true);
+        toast.success('Successfully deleted the loan application');
+      } else {
+        setLoading(false);
+
+        toast.error('Failed to delete loan application');
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error(error);
+    }
+  };
+
+  const createNewCustomer = async (row) => {
+    let customer = {
+      firstName: row?.firstName,
+      lastName: row?.lastName,
+      addresses: [
+        {
+          type: 'FERIENHAUS',
+          address1: row?.address?.houseNo,
+          street: row?.address?.street,
+          city: row?.address?.ort,
+          zipCode: row?.address?.plz,
+          country: row?.address?.country,
+          isMain: true
+        }
+      ]
+    };
+    setLoading(true);
+    try {
+      let res = await createCustomer({ customer, appId: row?.id });
+
+      if (res && res.success) {
+        route.push(`/customers/${res?.data?.customer?._id}/overview`);
+        setLoading(false);
+      } else {
+        toast.error('Failed to create customer');
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error('Somthing went wrong');
+    }
+  };
+
+  const newApplicantForm = useCallback(() => {
+    setSideDrawer((prevState) => !prevState);
+  });
+  const closeExportSideBAr = () => {
+    setExportSideBar((prevState) => !prevState);
+    setActiveRow(null);
+  };
+
+  const handlePageChange = (params) => {
+    setLoading(true);
+    setPage(params);
+    if (params > lastpage) {
+      setLastPage(params);
+      fetchApplications(params);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <Stack direction="row" justifyContent="space-between" mb={5}>
+        <Box>
+          <Typography as="h3" variant="h5">
+            <Translations text="MENU.LOAN_APPLICATION" />
+          </Typography>
+        </Box>
+        <Box>
+          <Button variant="contained" onClick={newApplicantForm} sx={{ textTransform: 'initial' }}>
+            <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
+            <Translations text="COMMON.ADD_NEW" />
+          </Button>
+        </Box>
+      </Stack>
+      <LoanListHeader
+        setFilters={setFilters}
+        filters={filters}
+        reload={reload}
+        setReload={setReload}
+        loading={loading}
+        setLoading={setLoading}
+        customers={customers}
+        partners={partners}
+      />
+      <Paper sx={{ width: '100%', mb: 2, height: '65vh' }}>
+        {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
+        <TableContainer sx={{ height: '65vh' }}>
+          <Table
+            stickyHeader
+            sx={{ minWidth: 750 }}
+            aria-labelledby="tableTitle"
+            size="small">
+            <EnhancedTableHead
+              numSelected={selected.length}
+              order={order}
+              orderBy={orderBy}
+              onSelectAllClick={handleSelectAllClick}
+              onRequestSort={handleRequestSort}
+              rowCount={rows.length}
+            />
+            <TableBody>
+              {rows.map((row, index) => {
+                const isItemSelected = selected.includes(row.id);
+                const labelId = `enhanced-table-checkbox-${index}`;
+
+                return (
+                  <TableRow
+                    // hover
+                    // onClick={(event) => handleClick(event, row.id)}
+                    // role="checkbox"
+                    aria-checked={isItemSelected}
+                    tabIndex={-1}
+                    key={row.id}
+                    selected={isItemSelected}>
+                    {/* <TableCell padding="checkbox">
+                      <Checkbox
+                        color="primary"
+                        checked={isItemSelected}
+                        inputProps={{
+                          'aria-labelledby': labelId
+                        }}
+                      />
+                    </TableCell> */}
+
+                    <TableCell align="left">
+                      <Typography
+                        as="p"
+                        variant="label2"
+                        color={'primary.main'}
+                        sx={{ position: 'relative', width: 'fit-content' }}>
+                        <Link href={`/partner/loan-application/${row.id}`}>
+                          {row.caseId}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
+                            <path
+                              fill="currentColor"
+                              d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
+                            />
+                          </svg>
+                        </Link>
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="left">
+                      {!row?.firstName ? (
+                        '-'
+                      ) : (
+                        <Typography as="p" variant="label2">
+                          {row?.firstName + ' ' + row?.lastName}
+                        </Typography>
+                      )}
+                    </TableCell>
+                    <TableCell align="left">
+                      {!row?.email ? (
+                        '-'
+                      ) : (
+                        <Typography as="p" variant="label2">
+                          {row?.email}
+                        </Typography>
+                      )}
+                    </TableCell>
+                    <TableCell align="left">
+                      {!row?.phone ? (
+                        '-'
+                      ) : (
+                        <Typography as="p" variant="label2">
+                          {row?.phone}{' '}
+                        </Typography>
+                      )}
+                    </TableCell>
+                    <TableCell align="left">
+                      {!row?.purpose ? (
+                        '-'
+                      ) : (
+                        <Tooltip title={finPurposeTypeMap(row?.purpose)} placement="top">
+                          <Typography
+                            as="p"
+                            variant="label2"
+                            sx={{
+                              width: '150px',
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis'
+                            }}>
+                            {finPurposeTypeMap(row?.purpose)}{' '}
+                          </Typography>
+                        </Tooltip>
+                      )}
+                    </TableCell>
+                    <TableCell align="left">
+                      <Typography as="p" variant="label2">
+                        {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
+                        {row?.advisorLastName ? row?.advisorLastName : ''}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="left">
+                      {!row?.address?.plz ? (
+                        '-'
+                      ) : (
+                        <Typography as="p" variant="label2">
+                          {row?.address?.plz}{' '}
+                        </Typography>
+                      )}
+                    </TableCell>
+                    <TableCell align="left">
+                      {!row?.address?.ort ? (
+                        '-'
+                      ) : (
+                        <Typography as="p" variant="label2">
+                          {row?.address?.ort}
+                        </Typography>
+                      )}
+                    </TableCell>
+                    <TableCell align="left">
+                      {!row?.createdAt ? (
+                        '-'
+                      ) : (
+                        <Tooltip
+                          title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')}
+                          placement="top">
+                          <Typography as="p" variant="label2">
+                            {dateFormat(row?.createdAt)}{' '}
+                          </Typography>
+                        </Tooltip>
+                      )}
+                    </TableCell>
+                    <TableCell
+                      align="left"
+                      sx={{
+                        position: 'sticky',
+                        right: 0,
+                        zIndex: 88,
+                        backgroundColor: '#fff',
+                        padding: 0,
+                        paddingRight: '0 !important'
+                      }}>
+                      <>
+                        <Stack
+                          direction="row"
+                          alignItems="center"
+                          sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
+                          <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
+                            <IconButton>
+                              <Icon icon="tabler:edit" />
+                            </IconButton>
+                          </Link>
+                          <Box>
+                            <IconButton
+                              id="basic-button"
+                              onClick={(e) => handleActionClick(row.id, e)}>
+                              <Icon icon="bi:three-dots-vertical" />
+                            </IconButton>
+                            <Menu
+                              id={`b-${row.id}`}
+                              anchorEl={anchorEl[row.id]}
+                              open={Boolean(anchorEl[row.id])}
+                              onClose={(e) => handleActionClose(row.id, e)}
+                              MenuListProps={{
+                                'aria-labelledby': 'basic-button'
+                              }}>
+                              {row?.role === 'CUSTOMER' && row?.profileId ? (
+                                <Link
+                                  href={`/customers/${row?.profileId}/overview`}
+                                  style={{ display: 'block' }}>
+                                  <MenuItem
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      // setExportSideBar(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon icon="carbon:view" style={{ marginRight: '8px' }} />{' '}
+                                    Ansehen
+                                  </MenuItem>
+                                </Link>
+                              ) : (
+                                <MenuItem
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    createNewCustomer(row);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Icon icon="carbon:view" style={{ marginRight: '8px' }} /> Ansehen
+                                </MenuItem>
+                              )}
+
+                              <MenuItem
+                                onClick={(e) => {
+                                  setActiveRow(row);
+                                  setExportSideBar(true);
+                                  handleActionClose(row.id, e);
+                                }}>
+                                <Icon
+                                  icon="carbon:document-export"
+                                  style={{ marginRight: '8px' }}
+                                />{' '}
+                                Export to europace
+                              </MenuItem>
+                              <Link
+                                href={`/partner/loan-application/${row.id}/export/list`}
+                                style={{ display: 'block' }}>
+                                <MenuItem
+                                  onClick={(e) => {
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width="1.2em"
+                                    height="1.2em"
+                                    viewBox="0 0 24 24"
+                                    style={{ marginRight: '8px' }}>
+                                    <g
+                                      fill="none"
+                                      stroke="black"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={1.1}>
+                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 5h0.01">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          dur="0.1s"
+                                          values="2;0"></animate>
+                                      </path>
+                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 5h12">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          begin="0.1s"
+                                          dur="0.2s"
+                                          values="14;0"></animate>
+                                      </path>
+                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 10h0.01">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          begin="0.3s"
+                                          dur="0.1s"
+                                          values="2;0"></animate>
+                                      </path>
+                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 10h12">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          begin="0.4s"
+                                          dur="0.2s"
+                                          values="14;0"></animate>
+                                      </path>
+                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 15h0.01">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          begin="0.6s"
+                                          dur="0.1s"
+                                          values="2;0"></animate>
+                                      </path>
+                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 15h12">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          begin="0.7s"
+                                          dur="0.2s"
+                                          values="14;0"></animate>
+                                      </path>
+                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 20h0.01">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          begin="0.9s"
+                                          dur="0.1s"
+                                          values="2;0"></animate>
+                                      </path>
+                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 20h12">
+                                        <animate
+                                          fill="freeze"
+                                          attributeName="stroke-dashoffset"
+                                          begin="1s"
+                                          dur="0.2s"
+                                          values="14;0"></animate>
+                                      </path>
+                                    </g>
+                                  </svg>{' '}
+                                  Export List
+                                </MenuItem>
+                              </Link>
+                              <MenuItem
+                                onClick={(e) => {
+                                  setActiveRow(row);
+                                  setReassignAgent(true);
+                                  handleActionClose(row.id, e);
+                                }}>
+                                <Icon
+                                  icon="icon-park-outline:switch"
+                                  style={{ marginRight: '8px' }}
+                                />
+                                Bearbeiter neu zuordnen
+                              </MenuItem>
+                              <MenuItem
+                                sx={{ color: '#f00' }}
+                                onClick={(e) => {
+                                  setActiveRow(row);
+                                  archiveApp(row.id);
+                                  handleActionClose(row.id, e);
+                                }}>
+                                <Icon icon="tabler:archive" style={{ marginRight: '8px' }} />{' '}
+                                Archive
+                              </MenuItem>
+                              <MenuItem
+                                sx={{ color: '#f00' }}
+                                onClick={(e) => {
+                                  setActiveRow(row);
+                                  handleOpenDeleteConfirmation(true);
+                                  handleActionClose(row.id, e);
+                                }}>
+                                <Icon icon="tabler:trash" style={{ marginRight: '8px' }} /> Delete
+                              </MenuItem>
+                            </Menu>
+                          </Box>
+                        </Stack>
+                      </>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+              {emptyRows > 0 && (
+                <TableRow
+                  style={{
+                    height: 33 * emptyRows
+                  }}>
+                  <TableCell colSpan={10} />
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+        <TablePagination
+          rowsPerPageOptions={[25, 50, 75, 100]}
+          component="div"
+          count={totalRow}
+          rowsPerPage={rowsPerPage}
+          page={page}
+          onPageChange={handleChangePage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          sx={{
+            background: '#f6f6f7',
+            boxShadow: '0 1px 6px rgba(0, 0, 0, .2)'
+          }}
+        />
+      </Paper>
+
+      {/* New application  */}
+      <Drawer
+        anchor="right"
+        open={sideDrawer}
+        onClose={newApplicantForm}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          marginBottom="1rem">
+          <Box>
+            <Typography as="p" variant="body2">
+              <Translations text="COMMON.CREATE_LOAN_APPLICATION" />
+            </Typography>
+          </Box>
+          <Box>
+            <IconButton onClick={newApplicantForm}>
+              <Icon icon="carbon:close" />
+            </IconButton>
+          </Box>
+        </Stack>
+        {customers && customers.length > 0 ? (
+          <CreateLoan
+            close={newApplicantForm}
+            reload={setReload}
+            customers={customers}
+            partners={partners}
+          />
+        ) : (
+          <LeadForm close={newApplicantForm} reload={setReload} />
+        )}
+      </Drawer>
+
+      {/* Export to europase */}
+      <Drawer
+        anchor="right"
+        open={exportSideBar}
+        onClose={closeExportSideBAr}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 2rem' }
+        }}>
+        <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
+      </Drawer>
+
+      {/* Reassign agent */}
+      <Drawer
+        anchor="right"
+        open={reassignAgent}
+        onClose={() => setReassignAgent(false)}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: '90%', sm: 400 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <SideBarHeader title="Bearbeiter neu zuordnen" close={() => setReassignAgent(false)} />
+        <ReAssignAgent
+          application={activeRow}
+          close={() => setReassignAgent(false)}
+          reload={setReload}
+          partners={partners}
+        />
+      </Drawer>
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => deleteApp(activeRow.id)}
+      />
+      <ToastContainer />
+    </Box>
+  );
+};
+
+export default NewApplicants;
+
+const headCells = [
+  {
+    id: 'caseId',
+    numeric: true,
+    disablePadding: true,
+    sorting: false,
+    label: 'case Id',
+    width: '120px',
+    position: {}
+  },
+  {
+    id: 'firstName',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="APPLICANT" />,
+    width: '170px',
+    position: {}
+  },
+  {
+    id: 'email',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="COMMON.EMAIL" />,
+    width: '250px',
+    position: {}
+  },
+  {
+    id: 'phone',
+    numeric: true,
+    disablePadding: false,
+    sorting: false,
+    label: <Translations text="COMMON.PHONE" />,
+    width: '150px',
+    position: {}
+  },
+  {
+    id: 'purpose',
+    numeric: false,
+    disablePadding: false,
+    sorting: false,
+    label: <Translations text="COMMON.PURPOSE" />,
+    width: '150px',
+    position: {}
+  },
+  {
+    id: 'advisorFirstName',
+    numeric: false,
+    disablePadding: false,
+    sorting: false,
+    label: <Translations text="APPLICANT_FORM.ADVISOR" />,
+    width: '150px',
+    position: {}
+  },
+
+  {
+    id: 'address.plz',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="COMMON.ADDRESS.ZIP" />,
+    width: '100px',
+    position: {}
+  },
+  {
+    id: 'address.ort',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="COMMON.ADDRESS.CITY" />,
+    width: '150px',
+    position: {}
+  },
+  {
+    id: 'createdAt',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="COMMON.CREATED_AT" />,
+    width: '150px',
+    position: {}
+  },
+  {
+    id: 'action',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="COMMON.ACTION" />,
+    width: '80px',
+    position: {
+      position: 'sticky',
+      right: 0,
+      top: 0,
+      zIndex: 90
+      // backgroundColor: '#fff'
+    }
+  }
+];
+
+function EnhancedTableHead(props) {
+  const { onSelectAllClick, order, orderBy, numSelected, rowCount, onRequestSort } = props;
+  const createSortHandler = (property) => (event) => {
+    onRequestSort(event, property);
+  };
+
+  return (
+    <TableHead>
+      <TableRow>
+        {/* <TableCell padding="checkbox">
+          <Checkbox
+            color="primary"
+            indeterminate={numSelected > 0 && numSelected < rowCount}
+            checked={rowCount > 0 && numSelected === rowCount}
+            onChange={onSelectAllClick}
+            inputProps={{
+              'aria-label': 'select all desserts'
+            }}
+          />
+        </TableCell> */}
+        {headCells.map((headCell) => (
+          <TableCell
+            sx={{
+              ...headCell.position,
+              minWidth: headCell.width,
+              maxWidth: headCell.width,
+              padding: '12px 16px'
+            }}
+            key={headCell.id}
+            align={'left'}
+            // padding={headCell.disablePadding ? 'none' : 'normal'}
+            sortDirection={orderBy === headCell.id && headCell.sorting ? order : false}>
+            {headCell.label}
+            {/* <TableSortLabel
+              active={orderBy === headCell.id && headCell.sorting}
+              direction={orderBy === headCell.id ? order : 'asc'}
+              onClick={createSortHandler(headCell.id)}>
+              {orderBy === headCell.id && headCell.sorting ? (
+                <Box component="span" sx={visuallyHidden}>
+                  {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                </Box>
+              ) : null}
+            </TableSortLabel> */}
+          </TableCell>
+        ))}
+      </TableRow>
+    </TableHead>
+  );
+}
+
+// function EnhancedTableToolbar(props) {
+//   const { numSelected } = props;
+//   return (
+//     <Toolbar
+//       sx={[
+//         {
+//           pl: { sm: 2 },
+//           pr: { xs: 1, sm: 1 }
+//         },
+//         numSelected > 0 && {
+//           bgcolor: (theme) =>
+//             alpha(theme.palette.primary.main, theme.palette.action.activatedOpacity)
+//         }
+//       ]}>
+//       {numSelected > 0 ? (
+//         <Typography sx={{ flex: '1 1 100%' }} color="inherit" variant="subtitle1" component="div">
+//           {numSelected} selected
+//         </Typography>
+//       ) : (
+//         <Typography sx={{ flex: '1 1 100%' }} variant="h6" id="tableTitle" component="div">
+//           Nutrition
+//         </Typography>
+//       )}
+//       {numSelected > 0 ? (
+//         <Tooltip title="Delete">
+//           <IconButton>
+//             <DeleteIcon />
+//           </IconButton>
+//         </Tooltip>
+//       ) : (
+//         <Tooltip title="Filter list">
+//           <IconButton>
+//             <FilterListIcon />
+//           </IconButton>
+//         </Tooltip>
+//       )}
+//     </Toolbar>
+//   );
+// }
+
+function descendingComparator(a, b, orderBy) {
+  if (b[orderBy] < a[orderBy]) {
+    return -1;
+  }
+  if (b[orderBy] > a[orderBy]) {
+    return 1;
+  }
+  return 0;
+}
+
+function getComparator(order, orderBy) {
+  return order === 'desc'
+    ? (a, b) => descendingComparator(a, b, orderBy)
+    : (a, b) => -descendingComparator(a, b, orderBy);
+}
