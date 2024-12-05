@@ -97,7 +97,9 @@
     "ACTION": "Action",
     "YEARS": "Years",
     "WITH_SOMEONE": "With someone",
-    "SELECT": "Select"
+    "SELECT": "Select",
+    "OF": "of",
+    "ROW_PER_PAGE": "Rows per page"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "one-man business",

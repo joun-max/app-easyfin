@@ -62,7 +62,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
   const route = useRouter();
-  const { q } = route.query;
+  const { q, limit } = route.query;
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
@@ -130,8 +130,11 @@ const NewApplicants = ({ customers, partners }) => {
   };
 
   const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 25));
+    setRowsPerPage(parseInt(event.target.value));
     setPage(0);
+    let path = route.pathname;
+    let query = route.query;
+    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.
@@ -153,14 +156,15 @@ const NewApplicants = ({ customers, partners }) => {
   }, [reload]);
 
   useEffect(() => {
+    if (limit) setRowsPerPage(limit);
     getApplications(page);
-  }, [q, filters]);
+  }, [q, filters, limit]);
 
   const getApplications = async (p) => {
     //mock.restore()
     setLoading(true);
     try {
-      loanApplicationApi(p + 1, q, filters)
+      loanApplicationApi(p + 1, q, filters, rowsPerPage)
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
@@ -341,11 +345,7 @@ const NewApplicants = ({ customers, partners }) => {
       <Paper sx={{ width: '100%', mb: 2, height: '65vh' }}>
         {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
         <TableContainer sx={{ height: '65vh' }}>
-          <Table
-            stickyHeader
-            sx={{ minWidth: 750 }}
-            aria-labelledby="tableTitle"
-            size="small">
+          <Table stickyHeader sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size="small">
             <EnhancedTableHead
               numSelected={selected.length}
               order={order}
@@ -692,6 +692,10 @@ const NewApplicants = ({ customers, partners }) => {
           </Table>
         </TableContainer>
         <TablePagination
+          labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
+          labelDisplayedRows={({ from, to, count }) =>
+            `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
+          }
           rowsPerPageOptions={[25, 50, 75, 100]}
           component="div"
           count={totalRow}

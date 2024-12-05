@@ -512,16 +512,71 @@ export const compareObjectsWithoutID = (obj1 = {}, obj2 = {}, a) => {
   return false; // No differences found
 };
 
-export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
-  // if (!arr1 || arr1.length <= 0) {
-  //   // debugger;
+// export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
+//   // if (!arr1 || arr1.length <= 0) {
+//   //   // debugger;
 
-  //   // Return true if arr1 is empty (considered different if no items to compare)
-  //   return true;
-  // }
-  // Return false if arr2 is null or undefined (nothing to compare against)
+//   //   // Return true if arr1 is empty (considered different if no items to compare)
+//   //   return true;
+//   // }
+//   // Return false if arr2 is null or undefined (nothing to compare against)
+//   if (!arr2) {
+//     return false;
+//   }
+
+//   // Helper function to check if a value is "empty" (empty string or empty object)
+//   const isEmptyValue = (value) => {
+//     return (
+//       value === '' ||
+//       (typeof value === 'object' && value !== null && Object.keys(value).length === 0)
+//     );
+//   };
+
+//   // Helper function to compare two objects recursively
+//   const compareObjects = (obj1, obj2) => {
+//     if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
+//       return obj1 !== obj2; // Directly compare if not both are objects
+//     }
+
+//     const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
+
+//     for (let key of allKeys) {
+//       const val1 = obj1[key];
+//       const val2 = obj2[key];
+
+//       const areObjects =
+//         typeof val1 === 'object' && val1 !== null && typeof val2 === 'object' && val2 !== null;
+
+//       if (areObjects) {
+//         if (compareObjects(val1, val2)) {
+//           return true; // Difference found in nested object
+//         }
+//       } else if (val1 !== val2 && !(isEmptyValue(val1) && isEmptyValue(val2))) {
+//         return true; // Difference found
+//       }
+//     }
+//     return false;
+//   };
+
+//   // Step 1: Create a map for arr1 based on '_id'
+//   const arr1Map = new Map(arr1.map((item) => [item._id, item]));
+
+//   // Step 2: Iterate over arr2 and compare corresponding objects in arr1Map by '_id'
+//   for (let obj2 of arr2) {
+//     const obj1 = arr1Map.get(obj2._id) || {}; // Get matching object by '_id' from arr1, or treat as empty object if not found
+
+//     // Check for differences between obj1 and obj2 recursively
+//     if (compareObjects(obj1, obj2)) {
+//       return true; // Difference found
+//     }
+//   }
+
+//   return false; // No differences found
+// };
+
+export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
   if (!arr2) {
-    return false;
+    return false; // If arr2 is null or undefined, return false (no comparison possible)
   }
 
   // Helper function to check if a value is "empty" (empty string or empty object)
@@ -541,6 +596,8 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
     const allKeys = new Set([...Object.keys(obj1), ...Object.keys(obj2)]);
 
     for (let key of allKeys) {
+      if (key === '_id') continue; // Skip the `_id` field in comparison
+
       const val1 = obj1[key];
       const val2 = obj2[key];
 
@@ -561,7 +618,7 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
   // Step 1: Create a map for arr1 based on '_id'
   const arr1Map = new Map(arr1.map((item) => [item._id, item]));
 
-  // Step 2: Iterate over arr2 and compare corresponding objects in arr1Map by '_id'
+  // Step 2: Iterate over arr2 and compare corresponding objects in arr1Map
   for (let obj2 of arr2) {
     const obj1 = arr1Map.get(obj2._id) || {}; // Get matching object by '_id' from arr1, or treat as empty object if not found
 

@@ -98,7 +98,9 @@
     "ACTION": "Aktion",
     "YEARS": "Jahre",
     "WITH_SOMEONE": "Mit jemandem",
-    "SELECT": "Wähle bitte"
+    "SELECT": "Wähle bitte",
+    "OF":"von",
+    "ROW_PER_PAGE":"Einträge pro Seite"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",
