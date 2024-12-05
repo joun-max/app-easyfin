@@ -336,7 +336,7 @@ export const CreateLoanApplicationApi = (id, data) => {
  * Loan aplication list
  *
  */
-export const loanApplicationApi = (page, q, filters) => {
+export const loanApplicationApi = (page, q, filters, limit = 25) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -345,7 +345,7 @@ export const loanApplicationApi = (page, q, filters) => {
   };
   return axios
     .post(
-      `${configs.api}/loan-applications/list?page=${page}${q ? '&q=' + q : ''}`,
+      `${configs.api}/loan-applications/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
       filters,
       options
     )

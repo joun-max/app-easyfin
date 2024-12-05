@@ -147,7 +147,7 @@ function LoanApplication({ id }) {
 
   // function to add child to sate from server
   const setChildren = (data, importD) => {
-    // // debugger;
+    // debugger;
     if (caseid && integrationid) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
@@ -223,8 +223,14 @@ function LoanApplication({ id }) {
     setSaving(true);
     setSubmitForms(true);
   };
-  const removeKeys = (obj, keysToRemove) => {
-    return Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)));
+  // const removeKeys = (obj, keysToRemove) => {
+  //   return Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)));
+  // };
+
+  const removeKeys = (arr, keysToRemove) => {
+    return arr.map((obj) =>
+      Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)))
+    );
   };
 
   const collectData = (type, values) => {
@@ -267,62 +273,63 @@ function LoanApplication({ id }) {
     }
 
     if (type === 'children') {
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          childCapture: {
-            ...household.childCapture,
-            children: removeKeys(values, ['isDifferent', 'isNew', 'thirdPartyData'])
-          }
-        }))
-      }));
-    }
-    if (isChild) {
-      let isValide = Object.values(childNumber).map((child, index) => {
-        if (!child.name) {
-          setChildNumber((prevState) => ({
-            ...prevState,
-            [index]: {
-              ...childNumber[index],
-              error: { name: { required: true, message: 'Feild is required' } }
-            }
-          }));
-          setSubmitForms(false);
-          return true;
-        } else {
-          setChildNumber((prevState) => ({
-            ...prevState,
-            [index]: { ...childNumber[index], error: {} }
-          }));
-          return false;
-        }
-      });
-
-      if (isValide[0]) setSaving(false);
-      if (isValide[0]) return;
-
+     
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
           ...household,
           childCapture: {
             '@type': 'VORHANDENE_KINDER',
-            children: Object.values(childNumber)
-          }
-        }))
-      }));
-    } else {
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          childCapture: {
-            '@type': 'KEINE_KINDER'
+            children: removeKeys(values, ['isDifferent', 'isNew', 'thirdPartyData'])
           }
         }))
       }));
     }
+    // if (isChild) {
+    //   let isValide = Object.values(childNumber).map((child, index) => {
+    //     if (!child.name) {
+    //       setChildNumber((prevState) => ({
+    //         ...prevState,
+    //         [index]: {
+    //           ...childNumber[index],
+    //           error: { name: { required: true, message: 'Feild is required' } }
+    //         }
+    //       }));
+    //       setSubmitForms(false);
+    //       return true;
+    //     } else {
+    //       setChildNumber((prevState) => ({
+    //         ...prevState,
+    //         [index]: { ...childNumber[index], error: {} }
+    //       }));
+    //       return false;
+    //     }
+    //   });
+
+    //   if (isValide[0]) setSaving(false);
+    //   if (isValide[0]) return;
+
+    //   setApplicantData((prevState) => ({
+    //     ...prevState,
+    //     households: prevState.households.map((household) => ({
+    //       ...household,
+    //       childCapture: {
+    //         '@type': 'VORHANDENE_KINDER',
+    //         children: Object.values(childNumber)
+    //       }
+    //     }))
+    //   }));
+    // } else {
+    //   setApplicantData((prevState) => ({
+    //     ...prevState,
+    //     households: prevState.households.map((household) => ({
+    //       ...household,
+    //       childCapture: {
+    //         '@type': 'KEINE_KINDER'
+    //       }
+    //     }))
+    //   }));
+    // }
   };
 
   const changeExpReactEstate = (e) => {
@@ -346,6 +353,7 @@ function LoanApplication({ id }) {
     }
 
     if (submitForms && Object.keys(changesData).length > 0) {
+      console.log(changesData)
       setSaving(true);
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)

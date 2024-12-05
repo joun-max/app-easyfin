@@ -140,14 +140,6 @@ const NewApplicants = ({ customers, partners }) => {
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
-  const visibleRows = React.useMemo(
-    () =>
-      [...rows]
-        .sort(getComparator(order, orderBy))
-        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
-    [order, orderBy, page, rowsPerPage]
-  );
-
   useEffect(() => {
     if (window.localStorage.getItem('LoanListFilters')) {
       let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
@@ -156,9 +148,10 @@ const NewApplicants = ({ customers, partners }) => {
   }, [reload]);
 
   useEffect(() => {
+    
     if (limit) setRowsPerPage(limit);
     getApplications(page);
-  }, [q, filters, limit]);
+  }, [q, filters, limit, route.query]);
 
   const getApplications = async (p) => {
     //mock.restore()

@@ -49,6 +49,7 @@ const LoanListHeader = (props) => {
   const [clearSearch, setClearSearch] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const router = useRouter();
+
   const { q } = router.query;
   const theme = useTheme();
   const mediaBTWSmMd = useMediaQuery((theme) => theme.breakpoints.between('sm', 'md'));
@@ -90,7 +91,7 @@ const LoanListHeader = (props) => {
     getEuropaceAccountList();
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
-  }, []);
+  }, [router.query]);
 
   const closeFilterSideBAr = () => {
     setFilterSideBar(false);
@@ -109,25 +110,47 @@ const LoanListHeader = (props) => {
     } else {
       setSearchQuery(val);
       setClearSearch(false);
-      router.replace(router.pathname, undefined, { shallow: true });
+      removeSearchParam();
     }
   };
 
   const searchGlobal = (val) => {
     // // debugger;
     if (searchQuery.length >= 3 || val.length >= 3) {
-      router.query.q = val || searchQuery;
-      router.push(router);
+      const updatedQuery = { ...router.query, q: val || searchQuery }; // Keep existing queries and add/update `q`
+
+      router.push({
+        pathname: router.pathname, // Keep the current page
+        query: updatedQuery // Pass the updated query
+      });
       setClearSearch(true);
     } else {
-      router.replace(router.pathname, undefined, { shallow: true });
+      removeSearchParam();
     }
   };
 
   const clearQueryFilter = () => {
     setSearchQuery('');
     setClearSearch(false);
-    router.replace(router.pathname, undefined, { shallow: true });
+
+    removeSearchParam();
+  };
+
+  const removeSearchParam = () => {
+    // Parse the current URL query parameters
+    const queryParams = new URLSearchParams(window.location.search);
+
+    // Remove the 'q' parameter
+    queryParams.delete('q');
+
+    // Convert the remaining parameters back to an object
+    const remainingQuery = Object.fromEntries(queryParams.entries());
+
+    // Update the router
+    router.push({
+      pathname: router.pathname,
+      query: Object.keys(remainingQuery).length ? remainingQuery : undefined // Pass remaining params
+    });
   };
 
   const removeFilter = (k) => {

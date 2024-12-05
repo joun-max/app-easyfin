@@ -28,15 +28,26 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
 
   const [loading, setLoading] = useState(false);
 
-  const removeKeys = (obj, keysToRemove) => {
-    return Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)));
+  const removeKeys = (arr, keysToRemove) => {
+    return arr.map((obj) =>
+      Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)))
+    );
   };
-
   useEffect(() => {
-    if (submitForms) {
-      collectData('children', childs);
+    if (childs) {
+      // collectData('children', childs);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          childCapture: {
+            '@type': 'VORHANDENE_KINDER',
+            children: removeKeys(childs, ['isDifferent', 'isNew', 'thirdPartyData'])
+          }
+        }))
+      }));
     }
-  }, [submitForms]);
+  }, [childs]);
 
   useEffect(() => {
     setChilds(
@@ -92,6 +103,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
 
   return (
     <>
+      {console.log(applicantData)}
       <AccordianComp
         expanded={expanded}
         handleChange={handleChange}
