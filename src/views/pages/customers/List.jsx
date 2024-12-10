@@ -113,14 +113,20 @@ const List = () => {
       headerName: <Translations text="COMMON.FIRST_NAME" />,
       disableColumnMenu: true,
       sortable: false,
-      width: 250
+      width: 250,
+      renderCell: ({ row }) => {
+        return <>{row?.profileId?.firstName}</>;
+      }
     },
     {
       field: 'lastName',
       headerName: <Translations text="COMMON.LAST_NAME" />,
       disableColumnMenu: true,
       sortable: false,
-      width: 300
+      width: 300,
+      renderCell: ({ row }) => {
+        return <>{row?.profileId?.lastName}</>;
+      }
     },
     {
       field: 'action',
@@ -131,7 +137,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/customers/${row._id}/overview`}>
+            <Link href={`/customers/${row?.profileId?._id}/overview`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>

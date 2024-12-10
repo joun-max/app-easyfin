@@ -99,8 +99,8 @@
     "YEARS": "Jahre",
     "WITH_SOMEONE": "Mit jemandem",
     "SELECT": "Wähle bitte",
-    "OF":"von",
-    "ROW_PER_PAGE":"Einträge pro Seite"
+    "OF": "von",
+    "ROW_PER_PAGE": "Einträge pro Seite"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",
@@ -451,6 +451,11 @@
     },
     "VALUE_INDICATION": "Wertangabe",
     "DETERMINE_VALUE_INDICATION": "Wertangabe bestimmen",
+    "ENERGY_CERTIFICATE": "Energieausweis",
+    "TYPE_OF_CERTIFICATE": "Typ des Energieausweises",
+    "ENERY_SOURCE": "Hauptenergieträger",
+    "FINAL_ENERY_REQUIREMENT": "Endenergiebedarf (aktuell)",
+    "ENERY_CLASS": "Ermittelte Energieeffizienzklasse",
     "PARKING": {
       "PARKING_SPACES": "Stellplätze",
       "ARE_THERE_PARKING_SPACES": "Sind Stellplätze oder Garagen vorhanden?",

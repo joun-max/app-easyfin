@@ -448,6 +448,11 @@
     },
     "VALUE_INDICATION": "Value indication",
     "DETERMINE_VALUE_INDICATION": "Determine value indication",
+    "ENERGY_CERTIFICATE": "Energy certificate",
+    "TYPE_OF_CERTIFICATE": "Type of energy certificate",
+    "ENERY_SOURCE": "Main energy source",
+    "FINAL_ENERY_REQUIREMENT": "Final energy requirement (current)",
+    "ENERY_CLASS": "Determined energy efficiency class",
     "PARKING": {
       "PARKING_SPACES": "Parking spaces",
       "ARE_THERE_PARKING_SPACES": "Are there parking spaces or garages available?",

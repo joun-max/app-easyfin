@@ -208,6 +208,16 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
           </Box>
         </Grid>
 
+        {/* <Grid item xs={12} sx={{ background: '#fff' }} p={3}>
+          <Box mt={2}>
+            <Typography as="h4" variant="body2" fontSize={'15px'}>
+              <span style={{ fontWeight: 600 }}>
+                <Translations text="REAL_ESTATE.ENERGY_CERTIFICATE" />
+              </span>
+            </Typography>
+          </Box>
+        </Grid> */}
+
         <Grid item xs={12}>
           {/* <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
@@ -262,19 +272,18 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               </Button>
             </Stack>
           )}
-          
-            <ErrorBoundary>
-              <Loans
-                formik={formik}
-                haveLoans={haveLoans}
-                handleNoLoans={handleNoLoans}
-                collectData={collectData}
-                submitForms={submitForms}
-                setSubmitForms={setSubmitForms}
-                lendersOptions={lendersOptions}
-              />
-            </ErrorBoundary>
-        
+
+          <ErrorBoundary>
+            <Loans
+              formik={formik}
+              haveLoans={haveLoans}
+              handleNoLoans={handleNoLoans}
+              collectData={collectData}
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+              lendersOptions={lendersOptions}
+            />
+          </ErrorBoundary>
         </Grid>
       </Grid>
     </>
