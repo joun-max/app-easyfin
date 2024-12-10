@@ -493,7 +493,7 @@ function LandRegistration({ formik, switchValueAction }) {
                 name={`rightsInDivision2Capture.description`}
                 label={<Translations text="REAL_ESTATE.LAND_REGISTER.DESCRIPTION" />}
                 serverData={formik.values?.rightsInDivision2Capture?.description}
-                thirdPartyData={landCapture.rightsInDivision2Capture?.description || ''}>
+                thirdPartyData={landCapture?.rightsInDivision2Capture?.description || ''}>
                 <CsTextFieldSM
                   fullWidth
                   type="text"
