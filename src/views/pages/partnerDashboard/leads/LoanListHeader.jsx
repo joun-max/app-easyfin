@@ -390,7 +390,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
   const formik = useFormik({
     initialValues: filter,
     onSubmit: (values) => {
-      debugger;
+      // debugger;
       // Filter out empty values
       const filteredValues = Object.fromEntries(
         Object.entries(values).filter(([_, value]) => value.toString().trim() !== '') // Exclude empty strings

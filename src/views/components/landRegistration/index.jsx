@@ -11,6 +11,7 @@ import {
   externalLoansMerge,
   mergeImmobileObjects,
   mergeImmobileWithDifferences,
+  mergeNestedObjects,
   newMerge
 } from '@/utils/hepler';
 import { useRouter } from 'next/router';
@@ -90,7 +91,7 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
         : applicantData.financeObject?.immobilie?.landRegInfoCapture ||
             importData.financeObject?.immobilie?.landRegInfoCapture
           ? caseid
-            ? newMerge(
+            ? mergeNestedObjects(
                 applicantData.financeObject?.immobilie?.landRegInfoCapture,
                 importData.financeObject?.immobilie?.landRegInfoCapture
               )
@@ -183,6 +184,13 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
 
   return (
     <form>
+      {console.log(
+        '987987987987',
+        mergeNestedObjects(
+          applicantData.financeObject?.immobilie?.landRegInfoCapture,
+          importData.financeObject?.immobilie?.landRegInfoCapture
+        )
+      )}
       <Box mt={4}>
         <Typography as="h4" variant="body2" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>

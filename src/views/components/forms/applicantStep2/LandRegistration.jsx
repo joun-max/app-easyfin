@@ -7,10 +7,11 @@ import Translations from '@/layouts/components/Translations';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import { mergeImmobileWithDifferences, newMerge } from '@/utils/hepler';
 import { isArray } from 'lodash';
-// import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 function LandRegistration({ formik, switchValueAction }) {
-  // const { importData } = useAuth();
+  const { importData } = useAuth();
+  const landCapture = importData.financeObject?.immobilie?.landRegInfoCapture;
   const [rightCapture, setRightCapture] = useState(false);
   useEffect(() => {
     if (
@@ -53,12 +54,12 @@ function LandRegistration({ formik, switchValueAction }) {
       <Grid container spacing={2}>
         <Grid item xs={12} sm={4}>
           <FieldWithTooltip
-            isDifference={(formik.values?.ort?.isDifferent || formik.values?.ort?.isNew) ?? false}
+            // isDifference={(formik.values?.ort?.isDifferent || formik.values?.ort?.isNew) ?? false}
             action={switchValueAction}
             name="ort"
             label={<Translations text="REAL_ESTATE.LAND_REGISTER.LAND_REGISTER_OF" />}
             serverData={formik.values?.ort?.value || formik.values?.ort}
-            thirdPartyData={formik.values?.ort?.thirdPartyData || ''}>
+            thirdPartyData={landCapture?.ort || ''}>
             <CsTextFieldSM
               fullWidth
               name="ort"
@@ -76,14 +77,14 @@ function LandRegistration({ formik, switchValueAction }) {
         </Grid>
         <Grid item xs={12} sm={4}>
           <FieldWithTooltip
-            isDifference={
-              (formik.values?.sheet?.isDifferent || formik.values?.sheet?.isNew) ?? false
-            }
+            // isDifference={
+            //   (formik.values?.sheet?.isDifferent || formik.values?.sheet?.isNew) ?? false
+            // }
             action={switchValueAction}
             name="sheet"
             label={<Translations text="REAL_ESTATE.LAND_REGISTER.SHEET" />}
             serverData={formik.values?.sheet?.value || formik.values?.sheet}
-            thirdPartyData={formik.values?.sheet?.thirdPartyData || ''}>
+            thirdPartyData={landCapture?.sheet || ''}>
             <CsTextFieldSM
               fullWidth
               name="sheet"
@@ -101,15 +102,15 @@ function LandRegistration({ formik, switchValueAction }) {
         </Grid>
         <Grid item xs={12} sm={4}>
           <FieldWithTooltip
-            isDifference={
-              (formik.values?.districtCourt?.isDifferent || formik.values?.districtCourt?.isNew) ??
-              false
-            }
+            // isDifference={
+            //   (formik.values?.districtCourt?.isDifferent || formik.values?.districtCourt?.isNew) ??
+            //   false
+            // }
             action={switchValueAction}
             name="districtCourt"
             label={<Translations text="REAL_ESTATE.LAND_REGISTER.DISTRICT_COURT" />}
             serverData={formik.values?.districtCourt?.value || formik.values?.districtCourt}
-            thirdPartyData={formik.values?.districtCourt?.thirdPartyData || ''}>
+            thirdPartyData={landCapture?.districtCourt || ''}>
             <CsTextFieldSM
               fullWidth
               name={`districtCourt`}
@@ -152,8 +153,8 @@ function LandRegistration({ formik, switchValueAction }) {
           </Box>
         </Stack>
         <Box mt={2}>
-          {formik.value?.hallways?.isNew &&
-            formik.value?.hallways?.map((hall, i) => {
+          {/* {formik.value?.hallways?.isNew &&
+            formik.value?.hallways?.reverse().map((hall, i) => {
               return (
                 <Stack
                   direction="row"
@@ -276,7 +277,7 @@ function LandRegistration({ formik, switchValueAction }) {
                   </Box>
                 </Stack>
               );
-            })}
+            })} */}
           {isArray(formik.values?.hallways) &&
             formik.values?.hallways?.map((hall, i) => {
               return (
@@ -289,12 +290,11 @@ function LandRegistration({ formik, switchValueAction }) {
                   className={hall?.isNew ? 'diffrence' : ''}>
                   <Box flexBasis={'10%'}>
                     <FieldWithTooltip
-                      isDifference={hall.isDifferent ?? false}
                       action={switchValueAction}
                       name={`hallways[${i}].corridor`}
                       label={<Translations text="REAL_ESTATE.LAND_REGISTER.CORRIDOR" />}
                       serverData={hall?.corridor}
-                      thirdPartyData={hall?.thirdPartyData?.corridor || ''}>
+                      thirdPartyData={importData?.hallways?.[i]?.corridor || ''}>
                       <CsTextFieldSM
                         fullWidth
                         type="text"
@@ -307,12 +307,11 @@ function LandRegistration({ formik, switchValueAction }) {
                   </Box>
                   <Box flexBasis={'10%'}>
                     <FieldWithTooltip
-                      isDifference={hall.isDifferent ?? false}
                       action={switchValueAction}
                       name={`hallways[${i}].hallway`}
                       label={<Translations text="REAL_ESTATE.LAND_REGISTER.HALLWAY" />}
                       serverData={hall?.hallway}
-                      thirdPartyData={hall?.thirdPartyData?.hallway || ''}>
+                      thirdPartyData={landCapture?.hallways?.[i]?.hallway || ''}>
                       <CsTextFieldSM
                         fullWidth
                         type="text"
@@ -325,12 +324,11 @@ function LandRegistration({ formik, switchValueAction }) {
                   </Box>
                   <Box flexBasis={'15%'}>
                     <FieldWithTooltip
-                      isDifference={hall.isDifferent ?? false}
                       action={switchValueAction}
                       name={`hallways[${i}].share.portion`}
                       label={<Translations text="REAL_ESTATE.LAND_REGISTER.SHARE_OF_PARCEL" />}
                       serverData={hall?.share?.portion}
-                      thirdPartyData={hall?.thirdPartyData?.share?.portion || ''}>
+                      thirdPartyData={landCapture?.hallways?.[i]?.share?.portion || ''}>
                       <CsTextFieldSM
                         fullWidth
                         type="text"
@@ -351,12 +349,11 @@ function LandRegistration({ formik, switchValueAction }) {
                   </Box>
                   <Box flexBasis={'10%'}>
                     <FieldWithTooltip
-                      isDifference={hall.isDifferent ?? false}
                       action={switchValueAction}
                       name={`hallways[${i}].share.total`}
                       label={<Translations text="REAL_ESTATE.LAND_REGISTER.TOTAL" />}
                       serverData={hall?.share?.total}
-                      thirdPartyData={hall?.thirdPartyData?.share?.total || ''}>
+                      thirdPartyData={landCapture?.hallways?.[i]?.share?.total || ''}>
                       <CsTextFieldSM
                         fullWidth
                         type="text"
@@ -369,12 +366,11 @@ function LandRegistration({ formik, switchValueAction }) {
                   </Box>
                   <Box flexBasis={'15%'}>
                     <FieldWithTooltip
-                      isDifference={hall.isDifferent ?? false}
                       action={switchValueAction}
                       name={`hallways[${i}].size`}
                       label={<Translations text="REAL_ESTATE.LAND_REGISTER.SHARE_OF_PARCEL" />}
                       serverData={hall?.size}
-                      thirdPartyData={hall?.thirdPartyData?.size || ''}>
+                      thirdPartyData={landCapture?.hallways?.[i]?.size || ''}>
                       <Box position="relative">
                         <CsTextFieldSM
                           fullWidth
@@ -407,7 +403,6 @@ function LandRegistration({ formik, switchValueAction }) {
       <Box mt={5}>
         <Typography as="h4" variant="body1">
           <span style={{ fontWeight: 600 }}>
-            {' '}
             <Translations text="REAL_ESTATE.LAND_REGISTER.RIGHTS_AVAILABLE_DEPRT_2" />:{' '}
           </span>
         </Typography>
@@ -456,16 +451,16 @@ function LandRegistration({ formik, switchValueAction }) {
           <Grid container columnSpacing={2}>
             <Grid item xs={12} sm={3}>
               <FieldWithTooltip
-                isDifference={
-                  (formik.values?.rightsInDivision2Capture?.sum?.isDifferent ||
-                    formik.values?.rightsInDivision2Capture?.isNew) ??
-                  false
-                }
+                // isDifference={
+                //   (formik.values?.rightsInDivision2Capture?.sum?.isDifferent ||
+                //     formik.values?.rightsInDivision2Capture?.isNew) ??
+                //   false
+                // }
                 action={switchValueAction}
                 name={`rightsInDivision2Capture.sum`}
                 label={<Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />}
                 serverData={formik.values?.rightsInDivision2Capture?.sum}
-                thirdPartyData={formik.values?.rightsInDivision2Capture?.sum?.thirdPartyData || ''}>
+                thirdPartyData={landCapture?.rightsInDivision2Capture?.sum || ''}>
                 <Box position="relative">
                   <CsTextFieldSM
                     fullWidth
@@ -489,18 +484,16 @@ function LandRegistration({ formik, switchValueAction }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <FieldWithTooltip
-                isDifference={
-                  (formik.values?.rightsInDivision2Capture?.description?.isDifferent ||
-                    formik.values?.rightsInDivision2Capture?.isNew) ??
-                  false
-                }
+                // isDifference={
+                //   (formik.values?.rightsInDivision2Capture?.description?.isDifferent ||
+                //     formik.values?.rightsInDivision2Capture?.isNew) ??
+                //   false
+                // }
                 action={switchValueAction}
                 name={`rightsInDivision2Capture.description`}
                 label={<Translations text="REAL_ESTATE.LAND_REGISTER.DESCRIPTION" />}
                 serverData={formik.values?.rightsInDivision2Capture?.description}
-                thirdPartyData={
-                  formik.values?.rightsInDivision2Capture?.description?.thirdPartyData || ''
-                }>
+                thirdPartyData={landCapture.rightsInDivision2Capture?.description || ''}>
                 <CsTextFieldSM
                   fullWidth
                   type="text"
@@ -522,16 +515,16 @@ function LandRegistration({ formik, switchValueAction }) {
         <Grid container columnSpacing={2} mt={4}>
           <Grid item xs={12} sm={9}>
             <FieldWithTooltip
-              isDifference={
-                (formik.values?.notes?.isDifferent || formik.values?.notes?.isNew) ?? false
-              }
+              // isDifference={
+              //   (formik.values?.notes?.isDifferent || formik.values?.notes?.isNew) ?? false
+              // }
               action={switchValueAction}
               name="notes"
               label={
                 <Translations text="REAL_ESTATE.LAND_REGISTER.FURTHER_COMMMENTS_ON_LAND_REGISTER" />
               }
               serverData={formik.values?.notes?.value || formik.values?.notes}
-              thirdPartyData={formik.values?.notes?.thirdPartyData || ''}>
+              thirdPartyData={landCapture?.notes || ''}>
               <CsTextArea
                 rows={2}
                 multiline

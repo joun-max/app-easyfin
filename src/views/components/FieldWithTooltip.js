@@ -20,13 +20,23 @@ const FieldWithTooltip = ({
 
   const isDifferent =
     thirdPartyData &&
-    (isDateServer ? moment(serverData).format('DD/MM/YYYY') : thirdPartyData) !==
+    (isDateServer ? moment(serverData).format('DD/MM/YYYY') : serverData) !==
       (isDateThirdParty ? moment(thirdPartyData).format('DD/MM/YYYY') : thirdPartyData);
   const router = useRouter();
   const { caseid, integrationid } = router.query;
 
   // Check if both caseid and integrationid exist
   const shouldShowTooltip = caseid && integrationid;
+  // if (name === 'hallways[1].size')
+  //   return (
+  //     <>
+  //       {console.log(
+  //         'haalalal',
+  //         isDateThirdParty ? moment(thirdPartyData).format('DD/MM/YYYY') : thirdPartyData
+  //       )}
+  //       {console.log('haalalal', shouldShowTooltip, isDifferent, isDifference)}
+  //     </>
+  //   );
   return (
     <>
       {shouldShowTooltip && isDifferent && isDifference ? (

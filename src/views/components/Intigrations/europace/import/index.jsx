@@ -417,36 +417,37 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
               </Box>
             </Grid>
           )}
-        {!!Object.values(newData?.financeObject?.immobilie?.address) && (
-          <>
-            <Grid item xs={12}>
-              <Typography as="p" variant="label1">
-                Objekt
-              </Typography>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Box
-                border="1px solid #c7c4c4"
-                borderRadius={1}
-                p={2}
-                sx={{ display: 'flex', flexDirection: 'row', gap: 3, alignItems: 'center' }}>
-                <Box>
-                  <Icon icon="ion:home-outline" width={22} />
+        {newData?.financeObject?.immobilie?.address &&
+          !!Object.values(newData?.financeObject?.immobilie?.address) && (
+            <>
+              <Grid item xs={12}>
+                <Typography as="p" variant="label1">
+                  Objekt
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Box
+                  border="1px solid #c7c4c4"
+                  borderRadius={1}
+                  p={2}
+                  sx={{ display: 'flex', flexDirection: 'row', gap: 3, alignItems: 'center' }}>
+                  <Box>
+                    <Icon icon="ion:home-outline" width={22} />
+                  </Box>
+                  <Box>
+                    <Typography as="p">
+                      {newData?.financeObject?.immobilie?.address.street ?? ''}{' '}
+                      {newData?.financeObject?.immobilie?.address.houseNo ?? ''}
+                    </Typography>
+                    <Typography as="p" variant="label3" color="">
+                      {newData?.financeObject?.immobilie?.address.plz ?? ''}{' '}
+                      {newData?.financeObject?.immobilie?.address.ort ?? ''}
+                    </Typography>
+                  </Box>
                 </Box>
-                <Box>
-                  <Typography as="p">
-                    {newData?.financeObject?.immobilie?.address.street ?? ''}{' '}
-                    {newData?.financeObject?.immobilie?.address.houseNo ?? ''}
-                  </Typography>
-                  <Typography as="p" variant="label3" color="">
-                    {newData?.financeObject?.immobilie?.address.plz ?? ''}{' '}
-                    {newData?.financeObject?.immobilie?.address.ort ?? ''}
-                  </Typography>
-                </Box>
-              </Box>
-            </Grid>
-          </>
-        )}
+              </Grid>
+            </>
+          )}
       </Grid>
       <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
         <Button variant="outlined" size="small" color="error" onClick={() => setNext(false)}>

@@ -8,8 +8,12 @@ export const hasOwnProperty = (o, ...args) => Object.prototype.hasOwnProperty.ca
 export const isEmptyObject = (o) => isObject(o) && isEmpty(o);
 export const makeObjectWithoutPrototype = () => Object.create(null);
 export const isValidDate = (value) => {
+  if (!value) return false; // Ensure the value is not empty or null
   const date = new Date(value);
-  return !isNaN(date.getTime()); // Returns true if the value is a valid date
+  return (
+    !isNaN(date.getTime()) && // Ensure the date is valid
+    value === date.toISOString().split('T')[0] // Ensure the format matches YYYY-MM-DD
+  );
 };
 
 export const hasValue = (obj) => {
@@ -884,6 +888,137 @@ export const mergeImmobileObjects = (serverObj = {}, thirdPartyObj = {}) => {
 
   return mergedObject;
 };
+
+// Merging without _id consideration
+export function mergeArraysWithNestedObject(serverArr, thirdPartyArr) {
+  const merged = [];
+  const thirdPartyMap = new Map();
+
+  // Create a map for quick lookup of thirdPartyArr items by their `a` value
+  thirdPartyArr.forEach((item) => {
+    thirdPartyMap.set(item.a, item);
+  });
+
+  // Process serverArr
+  serverArr.forEach((serverItem) => {
+    const matchingThirdPartyItem = thirdPartyMap.get(serverItem.a);
+    if (matchingThirdPartyItem) {
+      // Check deep equality for nested objects
+      if (deepEqual(serverItem, matchingThirdPartyItem)) {
+        merged.push(serverItem); // Add as-is if deeply equal
+      } else {
+        merged.push({
+          ...serverItem,
+          isDiffrent: true,
+          thirdPartyData: matchingThirdPartyItem
+        });
+      }
+      // Remove matched item from thirdPartyMap to process new items later
+      thirdPartyMap.delete(serverItem.a);
+    } else {
+      // If no match in thirdPartyArr, mark as server new
+      merged.push({ ...serverItem, isServerNew: true });
+    }
+  });
+
+  // Process remaining items in thirdPartyArr that are new
+  thirdPartyMap.forEach((item) => {
+    merged.push({ ...item, isNew: true });
+  });
+
+  return merged;
+}
+
+export function mergeNestedObjects(serverObj, thirdPartyObj) {
+  function deepCompareAndMerge(server, thirdParty) {
+    if (Array.isArray(server) && Array.isArray(thirdParty)) {
+      // Handle array comparison
+      const mergedArray = [];
+      const thirdPartyMap = new Map();
+
+      thirdParty.forEach((item) => {
+        if (item.corridor) {
+          // Use a unique identifier (corridor assumed for hallways)
+          thirdPartyMap.set(item.corridor, item);
+        }
+      });
+
+      server.forEach((serverItem) => {
+        const key = serverItem.corridor; // Use the unique key
+        const matchingThirdPartyItem = thirdPartyMap.get(key);
+
+        if (matchingThirdPartyItem) {
+          mergedArray.push(
+            deepEqual(serverItem, matchingThirdPartyItem)
+              ? serverItem
+              : {
+                  ...serverItem,
+                  isDifferent: true,
+                  thirdPartyData: matchingThirdPartyItem
+                }
+          );
+          thirdPartyMap.delete(key);
+        } else {
+          mergedArray.push({ ...serverItem, isServerNew: true });
+        }
+      });
+
+      thirdPartyMap.forEach((item) => {
+        mergedArray.push({ ...item, isNew: true });
+      });
+
+      return mergedArray;
+    } else if (
+      typeof server === 'object' &&
+      server !== null &&
+      typeof thirdParty === 'object' &&
+      thirdParty !== null
+    ) {
+      // Handle nested object comparison
+      const mergedObject = {};
+      const allKeys = new Set([...Object.keys(server), ...Object.keys(thirdParty)]);
+
+      allKeys.forEach((key) => {
+        if (key in server && key in thirdParty) {
+          mergedObject[key] = deepCompareAndMerge(server[key], thirdParty[key]);
+        } else if (key in server) {
+          mergedObject[key] = { ...server[key], isServerNew: true };
+        } else if (key in thirdParty) {
+          mergedObject[key] = { ...thirdParty[key], isNew: true };
+        }
+      });
+
+      return mergedObject;
+    } else if (server !== thirdParty) {
+      // Handle type mismatch or scalar differences
+      return {
+        value: server,
+        thirdPartyData: thirdParty,
+        isDifferent: true
+      };
+    } else {
+      // Scalar equality
+      return server;
+    }
+  }
+
+  return deepCompareAndMerge(serverObj, thirdPartyObj);
+}
+
+function deepEqual(obj1, obj2) {
+  if (obj1 === obj2) return true;
+  if (typeof obj1 !== 'object' || typeof obj2 !== 'object' || obj1 === null || obj2 === null) {
+    return false;
+  }
+
+  const keys1 = Object.keys(obj1);
+  const keys2 = Object.keys(obj2);
+
+  if (keys1.length !== keys2.length) return false;
+
+  return keys1.every((key) => deepEqual(obj1[key], obj2[key]));
+}
+
 
 export const euCountry = [
   'DE',

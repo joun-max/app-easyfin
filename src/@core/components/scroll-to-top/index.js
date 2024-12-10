@@ -7,7 +7,7 @@ const ScrollToTopStyled = styled('div')(({ theme }) => ({
   zIndex: 11,
   position: 'fixed',
   right: theme.spacing(6),
-  top: theme.spacing(5)
+  top: theme.spacing(10)
 }))
 
 const ScrollToTop = props => {

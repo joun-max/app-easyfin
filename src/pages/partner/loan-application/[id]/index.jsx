@@ -82,6 +82,7 @@ function LoanApplication({ id }) {
   const [exportDrawer, setExportDrawer] = useState(false);
   const [agentSwitch, setAgentSwitch] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
+  const [reassignAgent, setReassignAgent] = useState(false);
 
   const handleActionClick = (event) => {
     setAnchorElAction(event.currentTarget);
@@ -273,7 +274,6 @@ function LoanApplication({ id }) {
     }
 
     if (type === 'children') {
-     
       setApplicantData((prevState) => ({
         ...prevState,
         households: prevState.households.map((household) => ({
@@ -353,7 +353,7 @@ function LoanApplication({ id }) {
     }
 
     if (submitForms && Object.keys(changesData).length > 0) {
-      console.log(changesData)
+      console.log(changesData);
       setSaving(true);
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
@@ -1051,7 +1051,7 @@ function LoanApplication({ id }) {
         />
       </MuiDrawer>
 
-      <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>
+      <MuiDrawer open={reassignAgent} onClose={() => setReassignAgent(false)}>
         <SideBarHeader title="Bearbeiter neu zuordnen" close={() => setReassignAgent(false)} />
         {/* <ReAssignAgent
           application={activeRow}
