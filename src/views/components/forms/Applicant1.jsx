@@ -677,7 +677,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </>
               )}
             </Grid>
-            <Grid item xs={12} sm={5}>
+            <Grid item xs={12} sm={6}>
               <FieldWithTooltip
                 action={switchValueAction}
                 name="personData.nationality"
@@ -720,7 +720,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             {!euCountry.includes(formik.values?.personData?.nationality) && (
               <>
-                <Grid item xs={12} sm={4}>
+                <Grid item xs={12} sm={3}>
                   <FieldWithTooltip
                     action={switchValueAction}
                     name={`personData.notEUCitizen.inGermanySince`}

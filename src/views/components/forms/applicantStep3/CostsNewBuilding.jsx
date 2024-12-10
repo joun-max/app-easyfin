@@ -61,7 +61,7 @@ function CostsNewBuilding({ formik }) {
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />:
+            <Translations text="PLAN_OBJECT_DATA.FINANCE.COST" />:{" "}
             {FormatNumber(calculationResults.cTotal)} €
           </Typography>
         </Box>
