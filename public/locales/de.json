@@ -456,6 +456,23 @@
     "ENERY_SOURCE": "Hauptenergieträger",
     "FINAL_ENERY_REQUIREMENT": "Endenergiebedarf (aktuell)",
     "ENERY_CLASS": "Ermittelte Energieeffizienzklasse",
+    "ENERGY_CERTIFICATE_OPTIONS":{
+      "OPTION1":"Endenergiebedarf",
+      "OPTION2":"Endenergieverbrauch"
+
+    },
+    "ENERY_TYPE_OPTIONS":{
+      "OPTION1":"Öl oder Gas",
+      "OPTION2":"Photovoltaik oder Windkraft",
+      "OPTION3":"Wärme- oder Kälteanlage",
+      "OPTION4":"Steinkohle",
+      "OPTION5":"Braunkohle",
+      "OPTION6":"Netzstrom",
+      "OPTION7":"Verdrängungsstrom (KWK)",
+      "OPTION8":"Holz",
+      "OPTION9":"Siedlungsabfälle",
+      "OPTION10":"Sonstiges"
+    },
     "PARKING": {
       "PARKING_SPACES": "Stellplätze",
       "ARE_THERE_PARKING_SPACES": "Sind Stellplätze oder Garagen vorhanden?",

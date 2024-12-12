@@ -12,26 +12,42 @@ import {
   Backdrop,
   Chip,
   CircularProgress,
-  TextField
+  TextField,
+  MenuItem,
+  Menu
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import dayjs from 'dayjs';
-import { deleteInvitesApi, partnerInvitesApi, sendPartnerInviteApi } from '@/services/api/private';
+import {
+  deleteInvitesApi,
+  partnerInvitesApi,
+  reSendPartnerInviteApi,
+  sendPartnerInviteApi
+} from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
 import Swal from 'sweetalert2';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 
 const List = () => {
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [bloading, setBloading] = useState(false);
   const [rows, setRows] = useState([]);
   const [reload, setReload] = useState(false);
   const [page, setPage] = useState(0);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
+  const [anchorEl, setAnchorEl] = React.useState({});
+
+  const handleActionClick = (id, event) => {
+    setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
+  const handleActionClose = (id) => {
+    setAnchorEl((prev) => ({ ...prev, [id]: null }));
+  };
 
   const newPartner = () => {
     setSideDrawer((prevState) => !prevState);
@@ -93,21 +109,26 @@ const List = () => {
 
   const sendInvite = (data) => {
     const email = data.partnerEmail;
-
+    setBloading(true);
     sendPartnerInviteApi({ email })
       .then((res) => {
         if (res && res.success) {
           toast.success('Invite been sent successfully', {
             position: toast.POSITION.BOTTOM_LEFT
           });
+          setBloading(false);
           formik.resetForm();
           setSideDrawer(false);
           setReload((prev) => !prev);
         } else if (res && res?.data?.error?.code === 'ALREADY_INVITED') {
+          setBloading(false);
+
           toast.error(res?.data?.error?.message, {
             position: toast.POSITION.BOTTOM_LEFT
           });
         } else {
+          setBloading(false);
+
           toast.error('Send invite failed! Try again', {
             position: toast.POSITION.BOTTOM_LEFT
           });
@@ -122,17 +143,48 @@ const List = () => {
 
   const removeInvites = (r) => {
     const id = r.id;
+    setBloading(true);
+
     deleteInvitesApi(id)
       .then((res) => {
         if (res && res.success) {
+          setBloading(false);
+
           toast.success('Invite deleted successfully');
-          setReload(prev => !prev);
+          setReload((prev) => !prev);
+        } else {
+          setBloading(false);
+          toast.error('Invite deleted failed');
         }
       })
       .catch(() => {
-        toast.error('Invite deleted failed');
+        setBloading(false);
 
+        toast.error('Invite deleted failed');
       });
+  };
+
+  const reSendInvite = async (r) => {
+    try {
+      setBloading(true);
+
+      let res = await reSendPartnerInviteApi(r.id);
+      if (res && res.success) {
+        setBloading(false);
+
+        toast.success('Successfully re-sends invite');
+        setReload((prev) => !prev);
+      } else {
+        setBloading(false);
+
+        toast.error('Failed to re-send invite');
+      }
+    } catch (error) {
+      setBloading(false);
+
+      toast.error('Somthing went wrong');
+      console.error(error);
+    }
   };
 
   const columns = [
@@ -145,6 +197,11 @@ const List = () => {
     {
       field: 'email',
       headerName: 'E-mail',
+      width: 300
+    },
+    {
+      field: 'invitedBy',
+      headerName: 'Invited by',
       width: 300
     },
     {
@@ -167,11 +224,45 @@ const List = () => {
       width: 200,
       renderCell: ({ row }) => {
         return (
-          <Stack direction="row" alignItems="center">
-            <IconButton onClick={() => removeInvites(row)}>
-              <Icon icon="tabler:trash" color="#F00" />
+          <>
+            <IconButton id="basic-button" onClick={(e) => handleActionClick(row.id, e)}>
+              <Icon icon="bi:three-dots-vertical" />
             </IconButton>
-          </Stack>
+
+            <Menu
+              id={`b-${row.id}`}
+              anchorEl={anchorEl[row.id]}
+              open={Boolean(anchorEl[row.id])}
+              onClose={(e) => handleActionClose(row.id, e)}
+              MenuListProps={{
+                'aria-labelledby': 'basic-button'
+              }}>
+              <MenuItem
+                onClick={(e) => {
+                  removeInvites(row);
+                  handleActionClose(row.id, e);
+                }}>
+                <Icon icon="tabler:trash" style={{ marginRight: '8px', color: '#f00' }} /> Delete
+              </MenuItem>
+              <MenuItem
+                onClick={(e) => {
+                  reSendInvite(row);
+                  handleActionClose(row.id, e);
+                }}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 24 24"
+                  style={{ marginRight: '8px' }}>
+                  <path
+                    fill="currentColor"
+                    d="M3 4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h10.5a6.5 6.5 0 0 1-.5-2H3V8l8 5l8-5v3a7 7 0 0 1 .5 0a6.5 6.5 0 0 1 1.5.18V6c0-1.1-.9-2-2-2zm0 2h16l-8 5zm16 6l-2.25 2.25L19 16.5V15a2.5 2.5 0 0 1 2.5 2.5c0 .4-.09.78-.26 1.12l1.09 1.09c.42-.63.67-1.39.67-2.21c0-2.21-1.79-4-4-4zm-3.33 3.29c-.42.63-.67 1.39-.67 2.21c0 2.21 1.79 4 4 4V23l2.25-2.25L19 18.5V20a2.5 2.5 0 0 1-2.5-2.5c0-.4.09-.78.26-1.12z"></path>
+                </svg>{' '}
+                Re-send
+              </MenuItem>
+            </Menu>
+          </>
         );
       }
     }
@@ -187,16 +278,20 @@ const List = () => {
 
   return (
     <>
-      <Card>
-        <CardHeader
-          title="Invites"
-          action={
-            <Button variant="contained" onClick={newPartner} sx={{ textTransform: 'initial' }}>
-              Invite new partner
-            </Button>
-          }
-        />
-        <CardContent>
+      <Stack direction="row" justifyContent="space-between" mb={5}>
+        <Box>
+          <Typography as="h3" variant="h5">
+            Invites
+          </Typography>
+        </Box>
+        <Box>
+          <Button variant="contained" onClick={newPartner} sx={{ textTransform: 'initial' }}>
+            Invite new partner
+          </Button>
+        </Box>
+      </Stack>
+      <Card sx={{padding:0}}>
+        <CardContent sx={{padding:0}}>
           <DataGrid
             getRowId={(row) => row.id}
             autoHeight
@@ -252,10 +347,20 @@ const List = () => {
           </form>
         </Box>
       </Drawer>
-      {/* <Backdrop open={loading}>
+      <Backdrop open={bloading}>
         <CircularProgress />
-      </Backdrop> */}
-      <ToastContainer />
+      </Backdrop>
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />
     </>
   );
 };

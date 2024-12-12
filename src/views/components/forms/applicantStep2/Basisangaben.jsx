@@ -79,7 +79,35 @@ function Basisangaben({
     onSubmit: (values) => {
       if (submitForms) {
         if (type) {
-          collectData('building', values);
+          // collectData('building', values);
+
+          let property = mergeImmobileWithDifferences(
+            applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien,
+            importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
+              ?.existingImmobilien
+          );
+          let index = property.findIndex((item) => item._id === editIndex);
+          if (index || index === 0) {
+            property[index] = {
+              ...property?.[index],
+              ...values
+            };
+          }
+
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              financialSituation: {
+                ...household.financialSituation,
+                existingImmobilienCapture: {
+                  ...household.financialSituation.existingImmobilienCapture,
+                  existingImmobilien: property
+                }
+              }
+            }))
+          }));
         } else {
           setApplicantData((prevState) => ({
             ...prevState,

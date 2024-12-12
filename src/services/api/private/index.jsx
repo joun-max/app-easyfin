@@ -153,6 +153,21 @@ export const sendPartnerInviteApi = (data) => {
     .catch((err) => err.response);
 };
 
+export const reSendPartnerInviteApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/partners/${id}/resend-invite`, {}, options)
+    .then((res) => {
+      return res.data;
+    })
+    .catch((err) => err.response);
+};
+
 export const partnerInvitesApi = (page) => {
   const options = {
     headers: {
@@ -199,7 +214,7 @@ export const partnerAllActiveApi = () => {
       return err.response;
     });
 };
-export const partnerActiveApi = (page) => {
+export const partnerActiveApi = (page, q, limit = 10) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -208,7 +223,7 @@ export const partnerActiveApi = (page) => {
   };
 
   return axios
-    .get(`${configs.api}/partners/list?page=${page}`, options)
+    .get(`${configs.api}/partners/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err.response;

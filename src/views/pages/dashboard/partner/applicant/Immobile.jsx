@@ -15,6 +15,7 @@ import { FinancePurposeEnum, parsedLenders } from '@/utils/LoanAppEnums ';
 import ImmoFormModernization from '@/views/components/forms/applicantStep2/ImmoFormModernization';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import EneryCertificate from '@/views/components/forms/applicantStep2/EneryCertificate';
 
 function Immobile({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, importData } = useAuth();
@@ -208,23 +209,28 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
           </Box>
         </Grid>
 
-        {/* <Grid item xs={12} sx={{ background: '#fff' }} p={3}>
-          <Box mt={2}>
+        <Grid item xs={12}>
+          <Box mt={5}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
               <span style={{ fontWeight: 600 }}>
                 <Translations text="REAL_ESTATE.ENERGY_CERTIFICATE" />
               </span>
             </Typography>
           </Box>
-        </Grid> */}
+        </Grid>
+        <Grid item xs={12} sx={{ background: '#fff' }} p={3}>
+          <Box mt={5}>
+            <EneryCertificate submitForms={submitForms} setSubmitForms={setSubmitForms} />
+          </Box>
+        </Grid>
 
-        <Grid item xs={12}>
-          {/* <Box mt={2}>
+        <Grid item xs={12} mt={5}>
+          <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
               <span style={{ fontWeight: 600 }}>Parking spaces:</span> Are there parking spaces or
               garages available?
             </Typography>
-          </Box> */}
+          </Box>
           <Box className="bg_main" mt={2} p={3} sx={{ background: '#fff' }}>
             <ErrorBoundary>
               <ParkingSpaces
