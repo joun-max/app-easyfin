@@ -182,7 +182,6 @@ const EneryCertificate = ({
   return (
     <>
       <Grid container spacing={4}>
-        
         <Grid item xs={12} sm={12} md={3}>
           <FieldWithTooltip
             action={switchValueAction}
@@ -254,7 +253,6 @@ const EneryCertificate = ({
           </FieldWithTooltip>
         </Grid>
         <Grid item xs={12} sm={12} md={3}>
-          {console.log('formik.values', formik.values)}
           <FieldWithTooltip
             action={switchValueAction}
             name="endEnergy"
@@ -282,7 +280,11 @@ const EneryCertificate = ({
             <Translations text="REAL_ESTATE.ENERY_CLASS" />
           </Typography>
           <Typography as="label" variant="label2" mb={1}>
-            {formik.values?.energyEfficiencyClass || ''}
+            {formik.values?.energyEfficiencyClass
+              ? formik.values?.energyEfficiencyClass === 'A_PLUS'
+                ? 'A+'
+                : formik.values?.energyEfficiencyClass
+              : ''}
           </Typography>
         </Grid>
       </Grid>

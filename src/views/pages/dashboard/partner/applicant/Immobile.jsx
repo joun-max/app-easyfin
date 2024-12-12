@@ -210,7 +210,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
         </Grid>
 
         <Grid item xs={12}>
-          <Box mt={5}>
+          <Box mt={5} mb={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
               <span style={{ fontWeight: 600 }}>
                 <Translations text="REAL_ESTATE.ENERGY_CERTIFICATE" />
@@ -225,12 +225,14 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
         </Grid>
 
         <Grid item xs={12} mt={5}>
-          <Box mt={2}>
+          {/* <Box mt={2}>
             <Typography as="h4" variant="body2" fontSize={'15px'}>
-              <span style={{ fontWeight: 600 }}>Parking spaces:</span> Are there parking spaces or
-              garages available?
+              <span style={{ fontWeight: 600 }}>
+                <Translations text="REAL_ESTATE.PARKING.PARKING_SPACES" />:
+              </span>{' '}
+              <Translations text="REAL_ESTATE.PARKING.ARE_THERE_PARKING_SPACES" />
             </Typography>
-          </Box>
+          </Box> */}
           <Box className="bg_main" mt={2} p={3} sx={{ background: '#fff' }}>
             <ErrorBoundary>
               <ParkingSpaces

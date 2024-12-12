@@ -228,16 +228,32 @@ const AllPartners = () => {
     {
       field: 'id',
       headerName: 'S.No',
-      width: 70,
+      width: 80,
+      disableColumnMenu: true,
+      sortable: false,
       renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
     },
-    { field: 'name', headerName: 'Name', width: 200 },
+    { field: 'name', headerName: 'Name', width: 200, disableColumnMenu: true, sortable: false },
 
-    { field: 'email', headerName: <Translations text="COMMON.EMAIL" />, width: 200 },
-    { field: 'phoneNumber', headerName: <Translations text="COMMON.PHONE" />, width: 200 },
+    {
+      field: 'email',
+      headerName: <Translations text="COMMON.EMAIL" />,
+      width: 200,
+      disableColumnMenu: true,
+      sortable: false
+    },
+    {
+      field: 'phoneNumber',
+      headerName: <Translations text="COMMON.PHONE" />,
+      width: 200,
+      disableColumnMenu: true,
+      sortable: false
+    },
     {
       field: 'crdeatedAt',
       headerName: <Translations text="COMMON.CREATED_AT" />,
+      disableColumnMenu: true,
+      sortable: false,
       width: 150,
       renderCell: ({ row }) => {
         return <>{dateFormat(row.updatedAt)}</>;
@@ -246,7 +262,9 @@ const AllPartners = () => {
     {
       field: 'action',
       headerName: <Translations text="COMMON.ACTION" />,
-      width: 80,
+      disableColumnMenu: true,
+      sortable: false,
+      width: 120,
       renderCell: ({ row }) => {
         return (
           <>

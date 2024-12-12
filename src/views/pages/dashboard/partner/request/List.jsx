@@ -1,5 +1,7 @@
 import { Icon } from '@iconify/react';
 import {
+  Box,
+  Typography,
   Card,
   CardContent,
   CardHeader,
@@ -67,19 +69,38 @@ const List = () => {
     {
       field: 'id',
       headerName: 'S.No',
-      width: 70,
+      width: 80,
+      disableColumnMenu: true,
+      sortable: false,
       renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
     },
-    { field: 'name', headerName: 'Partner name', width: 200 },
+    {
+      field: 'name',
+      headerName: 'Partner name',
+      width: 200,
+      disableColumnMenu: true,
+      sortable: false
+    },
     {
       field: 'email',
       headerName: 'E-mail',
-      width: 200
+      width: 200,
+
+      disableColumnMenu: true,
+      sortable: false
     },
-    { field: 'phoneNumber', headerName: 'Phone number', width: 200 },
+    {
+      field: 'phoneNumber',
+      headerName: 'Phone number',
+      width: 200,
+      disableColumnMenu: true,
+      sortable: false
+    },
     {
       field: 'haveCompany',
       headerName: 'Have company',
+      disableColumnMenu: true,
+      sortable: false,
       width: 200,
       renderCell: ({ row }) => {
         return (
@@ -96,6 +117,8 @@ const List = () => {
     {
       field: 'requested',
       headerName: 'Request/Revision',
+      disableColumnMenu: true,
+      sortable: false,
       width: 200,
       renderCell: ({ row }) => {
         return (
@@ -114,6 +137,8 @@ const List = () => {
       field: 'active',
       headerName: 'Status',
       width: 150,
+      disableColumnMenu: true,
+      sortable: false,
       renderCell: ({ row }) => {
         return (
           <>
@@ -130,6 +155,8 @@ const List = () => {
       field: 'action',
       headerName: 'Action',
       width: 200,
+      disableColumnMenu: true,
+      sortable: false,
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
@@ -154,9 +181,15 @@ const List = () => {
 
   return (
     <>
+      <Stack direction="row" justifyContent="space-between" mb={5}>
+        <Box>
+          <Typography as="h3" variant="h5">
+            Partner Angefordert
+          </Typography>
+        </Box>
+      </Stack>
       <Card>
-        <CardHeader title="Partner Angefordert" />
-        <CardContent>
+        <CardContent sx={{ padding: 0 }}>
           <DataGrid
             getRowId={(row) => row.id}
             autoHeight
