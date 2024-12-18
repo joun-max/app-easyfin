@@ -17,7 +17,10 @@ import {
   Stack,
   Tooltip,
   Typography,
-  useTheme
+  useTheme,
+  ToggleButton,
+  ToggleButtonGroup,
+  CircularProgress
 } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -42,7 +45,8 @@ import {
   deleteLoanApp,
   exportToEuropaceApi,
   loanApplicationApi,
-  undoArchiveLoanApp
+  undoArchiveLoanApp,
+  loanApplicationKanbanViewApi
 } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
@@ -56,9 +60,11 @@ import { createCustomer } from '@/services/api/private/Customer';
 import LeadForm from '@/views/components/forms/LeadForm';
 import moment from 'moment';
 import LoanListHeader from './LoanListHeader';
+import KanbanBoard from '../../kanban/KanbanBoard';
 
 const NewApplicants = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
+  const [viewLoading, setViewLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
   const route = useRouter();
@@ -78,6 +84,13 @@ const NewApplicants = ({ customers, partners }) => {
   const [dense, setDense] = React.useState(false);
   const [rowsPerPage, setRowsPerPage] = React.useState(25);
   const [rows, setRows] = React.useState([]);
+  const [alignment, setAlignment] = React.useState('listView');
+  const [kanbanViewData, setKanbanViewData] = useState(null);
+
+  const handleChange = (event, newAlignment) => {
+    setAlignment(newAlignment);
+    setViewLoading(true);
+  };
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
@@ -148,10 +161,13 @@ const NewApplicants = ({ customers, partners }) => {
   }, [reload]);
 
   useEffect(() => {
-    
     if (limit) setRowsPerPage(limit);
-    getApplications(page);
-  }, [q, filters, limit, route.query]);
+    if (alignment === 'listView') {
+      getApplications(page);
+    } else {
+      getApplicationsKanbanView(page);
+    }
+  }, [q, filters, limit, route.query, alignment]);
 
   const getApplications = async (p) => {
     //mock.restore()
@@ -160,6 +176,7 @@ const NewApplicants = ({ customers, partners }) => {
       loanApplicationApi(p + 1, q, filters, rowsPerPage)
         .then((res) => {
           if (res && res.success) {
+            setViewLoading(false);
             setLoading(false);
 
             setRows(res?.data?.applications?.docs);
@@ -167,6 +184,8 @@ const NewApplicants = ({ customers, partners }) => {
           }
         })
         .catch(() => {
+          setViewLoading(false);
+
           setLoading(false);
 
           toast.error('Failed to fetch applications', {
@@ -174,6 +193,40 @@ const NewApplicants = ({ customers, partners }) => {
           });
         });
     } catch (error) {
+      setViewLoading(false);
+
+      setLoading(false);
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
+  };
+  const getApplicationsKanbanView = async (p) => {
+    //mock.restore()
+    setLoading(true);
+    try {
+      loanApplicationKanbanViewApi(p + 1, q, filters, rowsPerPage)
+        .then((res) => {
+          if (res && res.success) {
+            setViewLoading(false);
+
+            setLoading(false);
+
+            setKanbanViewData();
+          }
+        })
+        .catch(() => {
+          setViewLoading(false);
+
+          setLoading(false);
+
+          toast.error('Failed to fetch applications', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        });
+    } catch (error) {
+      setViewLoading(false);
+
       setLoading(false);
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
@@ -312,13 +365,83 @@ const NewApplicants = ({ customers, partners }) => {
 
   return (
     <Box sx={{ width: '100%' }}>
-      <Stack direction="row" justifyContent="space-between" mb={5}>
+      <Stack direction="row" justifyContent="start" gap={5} mb={5}>
         <Box>
           <Typography as="h3" variant="h5">
             <Translations text="MENU.LOAN_APPLICATION" />
           </Typography>
         </Box>
         <Box>
+          <ToggleButtonGroup
+            color="primary"
+            value={alignment}
+            exclusive
+            onChange={handleChange}
+            aria-label="listView">
+            <ToggleButton
+              value="listView"
+              sx={
+                alignment === 'listView'
+                  ? {
+                      padding: '3px 10px',
+                      textTransform: 'initial',
+                      background: '#1A83CB !important',
+                      color: '#fff !important',
+                      border: '1px solid rgb(34 34 34 / 37%)'
+                    }
+                  : {
+                      padding: '3px 10px',
+                      textTransform: 'initial',
+                      border: '1px solid rgb(34 34 34 / 37%)'
+                    }
+              }>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={18}
+                height={18}
+                style={{ marginRight: '8px' }}
+                viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  fillRule="evenodd"
+                  d="M20 4H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1M4 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm2 5h2v2H6zm5 0a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2zm-3 4H6v2h2zm2 1a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2h-6a1 1 0 0 1-1-1m-2 3H6v2h2zm2 1a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2h-6a1 1 0 0 1-1-1"
+                  clipRule="evenodd"></path>
+              </svg>
+              List view
+            </ToggleButton>
+            <ToggleButton
+              value="boardView"
+              sx={
+                alignment === 'boardView'
+                  ? {
+                      padding: '3px 10px',
+                      textTransform: 'initial',
+                      background: '#1A83CB !important',
+                      color: '#fff !important',
+                      border: '1px solid rgb(34 34 34 / 37%)'
+                    }
+                  : {
+                      padding: '3px 10px',
+                      textTransform: 'initial',
+                      border: '1px solid rgb(34 34 34 / 37%)'
+                    }
+              }>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={18}
+                height={18}
+                style={{ marginRight: '8px' }}
+                viewBox="0 0 16 16">
+                <g fill="currentColor">
+                  <path d="M13.5 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm-11-1a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"></path>
+                  <path d="M6.5 3a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm-4 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z"></path>
+                </g>
+              </svg>
+              Board view
+            </ToggleButton>
+          </ToggleButtonGroup>
+        </Box>
+        <Box ml="auto">
           <Button variant="contained" onClick={newApplicantForm} sx={{ textTransform: 'initial' }}>
             <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
             <Translations text="COMMON.ADD_NEW" />
@@ -335,33 +458,39 @@ const NewApplicants = ({ customers, partners }) => {
         customers={customers}
         partners={partners}
       />
-      <Paper sx={{ width: '100%', mb: 2, height: '65vh' }}>
-        {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
-        <TableContainer sx={{ height: '65vh' }}>
-          <Table stickyHeader sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size="small">
-            <EnhancedTableHead
-              numSelected={selected.length}
-              order={order}
-              orderBy={orderBy}
-              onSelectAllClick={handleSelectAllClick}
-              onRequestSort={handleRequestSort}
-              rowCount={rows.length}
-            />
-            <TableBody>
-              {rows.map((row, index) => {
-                const isItemSelected = selected.includes(row.id);
-                const labelId = `enhanced-table-checkbox-${index}`;
+      {viewLoading && (
+        <Stack direction="column" height={'60vh'} justifyContent={'center'} alignItems={'center'}>
+          <CircularProgress />
+        </Stack>
+      )}
+      {!viewLoading && alignment === 'listView' && (
+        <Paper sx={{ width: '100%', mb: 2, height: '65vh' }}>
+          {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
+          <TableContainer sx={{ height: '65vh' }}>
+            <Table stickyHeader sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size="small">
+              <EnhancedTableHead
+                numSelected={selected.length}
+                order={order}
+                orderBy={orderBy}
+                onSelectAllClick={handleSelectAllClick}
+                onRequestSort={handleRequestSort}
+                rowCount={rows.length}
+              />
+              <TableBody>
+                {rows.map((row, index) => {
+                  const isItemSelected = selected.includes(row.id);
+                  const labelId = `enhanced-table-checkbox-${index}`;
 
-                return (
-                  <TableRow
-                    // hover
-                    // onClick={(event) => handleClick(event, row.id)}
-                    // role="checkbox"
-                    aria-checked={isItemSelected}
-                    tabIndex={-1}
-                    key={row.id}
-                    selected={isItemSelected}>
-                    {/* <TableCell padding="checkbox">
+                  return (
+                    <TableRow
+                      // hover
+                      // onClick={(event) => handleClick(event, row.id)}
+                      // role="checkbox"
+                      aria-checked={isItemSelected}
+                      tabIndex={-1}
+                      key={row.id}
+                      selected={isItemSelected}>
+                      {/* <TableCell padding="checkbox">
                       <Checkbox
                         color="primary"
                         checked={isItemSelected}
@@ -371,337 +500,365 @@ const NewApplicants = ({ customers, partners }) => {
                       />
                     </TableCell> */}
 
-                    <TableCell align="left">
-                      <Typography
-                        as="p"
-                        variant="label2"
-                        color={'primary.main'}
-                        sx={{ position: 'relative', width: 'fit-content' }}>
-                        <Link href={`/partner/loan-application/${row.id}`}>
-                          {row.caseId}
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
-                            <path
-                              fill="currentColor"
-                              d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
-                            />
-                          </svg>
-                        </Link>
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="left">
-                      {!row?.firstName ? (
-                        '-'
-                      ) : (
-                        <Typography as="p" variant="label2">
-                          {row?.firstName + ' ' + row?.lastName}
-                        </Typography>
-                      )}
-                    </TableCell>
-                    <TableCell align="left">
-                      {!row?.email ? (
-                        '-'
-                      ) : (
-                        <Typography as="p" variant="label2">
-                          {row?.email}
-                        </Typography>
-                      )}
-                    </TableCell>
-                    <TableCell align="left">
-                      {!row?.phone ? (
-                        '-'
-                      ) : (
-                        <Typography as="p" variant="label2">
-                          {row?.phone}{' '}
-                        </Typography>
-                      )}
-                    </TableCell>
-                    <TableCell align="left">
-                      {!row?.purpose ? (
-                        '-'
-                      ) : (
-                        <Tooltip title={finPurposeTypeMap(row?.purpose)} placement="top">
-                          <Typography
-                            as="p"
-                            variant="label2"
-                            sx={{
-                              width: '150px',
-                              whiteSpace: 'nowrap',
-                              overflow: 'hidden',
-                              textOverflow: 'ellipsis'
-                            }}>
-                            {finPurposeTypeMap(row?.purpose)}{' '}
-                          </Typography>
-                        </Tooltip>
-                      )}
-                    </TableCell>
-                    <TableCell align="left">
-                      <Typography as="p" variant="label2">
-                        {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
-                        {row?.advisorLastName ? row?.advisorLastName : ''}
-                      </Typography>
-                    </TableCell>
-                    <TableCell align="left">
-                      {!row?.address?.plz ? (
-                        '-'
-                      ) : (
-                        <Typography as="p" variant="label2">
-                          {row?.address?.plz}{' '}
-                        </Typography>
-                      )}
-                    </TableCell>
-                    <TableCell align="left">
-                      {!row?.address?.ort ? (
-                        '-'
-                      ) : (
-                        <Typography as="p" variant="label2">
-                          {row?.address?.ort}
-                        </Typography>
-                      )}
-                    </TableCell>
-                    <TableCell align="left">
-                      {!row?.createdAt ? (
-                        '-'
-                      ) : (
-                        <Tooltip
-                          title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')}
-                          placement="top">
-                          <Typography as="p" variant="label2">
-                            {dateFormat(row?.createdAt)}{' '}
-                          </Typography>
-                        </Tooltip>
-                      )}
-                    </TableCell>
-                    <TableCell
-                      align="left"
-                      sx={{
-                        position: 'sticky',
-                        right: 0,
-                        zIndex: 88,
-                        backgroundColor: '#fff',
-                        padding: 0,
-                        paddingRight: '0 !important'
-                      }}>
-                      <>
-                        <Stack
-                          direction="row"
-                          alignItems="center"
-                          sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
-                          <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
-                            <IconButton>
-                              <Icon icon="tabler:edit" />
-                            </IconButton>
+                      <TableCell align="left">
+                        <Typography
+                          as="p"
+                          variant="label2"
+                          color={'primary.main'}
+                          sx={{ position: 'relative', width: 'fit-content' }}>
+                          <Link href={`/partner/loan-application/${row.id}`}>
+                            {row.caseId}
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
+                              <path
+                                fill="currentColor"
+                                d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
+                              />
+                            </svg>
                           </Link>
-                          <Box>
-                            <IconButton
-                              id="basic-button"
-                              onClick={(e) => handleActionClick(row.id, e)}>
-                              <Icon icon="bi:three-dots-vertical" />
-                            </IconButton>
-                            <Menu
-                              id={`b-${row.id}`}
-                              anchorEl={anchorEl[row.id]}
-                              open={Boolean(anchorEl[row.id])}
-                              onClose={(e) => handleActionClose(row.id, e)}
-                              MenuListProps={{
-                                'aria-labelledby': 'basic-button'
+                        </Typography>
+                      </TableCell>
+                      <TableCell align="left">
+                        {!row?.firstName ? (
+                          '-'
+                        ) : (
+                          <Typography as="p" variant="label2">
+                            {row?.firstName + ' ' + row?.lastName}
+                          </Typography>
+                        )}
+                      </TableCell>
+                      <TableCell align="left">
+                        {!row?.email ? (
+                          '-'
+                        ) : (
+                          <Typography as="p" variant="label2">
+                            {row?.email}
+                          </Typography>
+                        )}
+                      </TableCell>
+                      <TableCell align="left">
+                        {!row?.phone ? (
+                          '-'
+                        ) : (
+                          <Typography as="p" variant="label2">
+                            {row?.phone}{' '}
+                          </Typography>
+                        )}
+                      </TableCell>
+                      <TableCell align="left">
+                        {!row?.purpose ? (
+                          '-'
+                        ) : (
+                          <Tooltip title={finPurposeTypeMap(row?.purpose)} placement="top">
+                            <Typography
+                              as="p"
+                              variant="label2"
+                              sx={{
+                                width: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
                               }}>
-                              {row?.role === 'CUSTOMER' && row?.profileId ? (
-                                <Link
-                                  href={`/customers/${row?.profileId}/overview`}
-                                  style={{ display: 'block' }}>
+                              {finPurposeTypeMap(row?.purpose)}{' '}
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </TableCell>
+                      <TableCell align="left">
+                        <Typography as="p" variant="label2">
+                          {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
+                          {row?.advisorLastName ? row?.advisorLastName : ''}
+                        </Typography>
+                      </TableCell>
+                      <TableCell align="left">
+                        {!row?.address?.plz ? (
+                          '-'
+                        ) : (
+                          <Typography as="p" variant="label2">
+                            {row?.address?.plz}{' '}
+                          </Typography>
+                        )}
+                      </TableCell>
+                      <TableCell align="left">
+                        {!row?.address?.ort ? (
+                          '-'
+                        ) : (
+                          <Typography as="p" variant="label2">
+                            {row?.address?.ort}
+                          </Typography>
+                        )}
+                      </TableCell>
+                      <TableCell align="left">
+                        {!row?.createdAt ? (
+                          '-'
+                        ) : (
+                          <Tooltip
+                            title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')}
+                            placement="top">
+                            <Typography as="p" variant="label2">
+                              {dateFormat(row?.createdAt)}{' '}
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </TableCell>
+                      <TableCell
+                        align="left"
+                        sx={{
+                          position: 'sticky',
+                          right: 0,
+                          zIndex: 88,
+                          backgroundColor: '#fff',
+                          padding: 0,
+                          paddingRight: '0 !important'
+                        }}>
+                        <>
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
+                            <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
+                              <IconButton>
+                                <Icon icon="tabler:edit" />
+                              </IconButton>
+                            </Link>
+                            <Box>
+                              <IconButton
+                                id="basic-button"
+                                onClick={(e) => handleActionClick(row.id, e)}>
+                                <Icon icon="bi:three-dots-vertical" />
+                              </IconButton>
+                              <Menu
+                                id={`b-${row.id}`}
+                                anchorEl={anchorEl[row.id]}
+                                open={Boolean(anchorEl[row.id])}
+                                onClose={(e) => handleActionClose(row.id, e)}
+                                MenuListProps={{
+                                  'aria-labelledby': 'basic-button'
+                                }}>
+                                {row?.role === 'CUSTOMER' && row?.profileId ? (
+                                  <Link
+                                    href={`/customers/${row?.profileId}/overview`}
+                                    style={{ display: 'block' }}>
+                                    <MenuItem
+                                      onClick={(e) => {
+                                        setActiveRow(row);
+                                        // setExportSideBar(true);
+                                        handleActionClose(row.id, e);
+                                      }}>
+                                      <Icon icon="carbon:view" style={{ marginRight: '8px' }} />{' '}
+                                      Ansehen
+                                    </MenuItem>
+                                  </Link>
+                                ) : (
                                   <MenuItem
                                     onClick={(e) => {
                                       setActiveRow(row);
-                                      // setExportSideBar(true);
+                                      createNewCustomer(row);
                                       handleActionClose(row.id, e);
                                     }}>
                                     <Icon icon="carbon:view" style={{ marginRight: '8px' }} />{' '}
                                     Ansehen
                                   </MenuItem>
-                                </Link>
-                              ) : (
+                                )}
+
                                 <MenuItem
                                   onClick={(e) => {
                                     setActiveRow(row);
-                                    createNewCustomer(row);
+                                    setExportSideBar(true);
                                     handleActionClose(row.id, e);
                                   }}>
-                                  <Icon icon="carbon:view" style={{ marginRight: '8px' }} /> Ansehen
+                                  <Icon
+                                    icon="carbon:document-export"
+                                    style={{ marginRight: '8px' }}
+                                  />{' '}
+                                  Export to europace
                                 </MenuItem>
-                              )}
-
-                              <MenuItem
-                                onClick={(e) => {
-                                  setActiveRow(row);
-                                  setExportSideBar(true);
-                                  handleActionClose(row.id, e);
-                                }}>
-                                <Icon
-                                  icon="carbon:document-export"
-                                  style={{ marginRight: '8px' }}
-                                />{' '}
-                                Export to europace
-                              </MenuItem>
-                              <Link
-                                href={`/partner/loan-application/${row.id}/export/list`}
-                                style={{ display: 'block' }}>
+                                <Link
+                                  href={`/partner/loan-application/${row.id}/export/list`}
+                                  style={{ display: 'block' }}>
+                                  <MenuItem
+                                    onClick={(e) => {
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="1.2em"
+                                      height="1.2em"
+                                      viewBox="0 0 24 24"
+                                      style={{ marginRight: '8px' }}>
+                                      <g
+                                        fill="none"
+                                        stroke="black"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={1.1}>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 5h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 5h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.1s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 10h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.3s"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 10h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.4s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 15h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.6s"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 15h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.7s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 20h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.9s"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 20h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="1s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                      </g>
+                                    </svg>{' '}
+                                    Export List
+                                  </MenuItem>
+                                </Link>
                                 <MenuItem
                                   onClick={(e) => {
+                                    setActiveRow(row);
+                                    setReassignAgent(true);
                                     handleActionClose(row.id, e);
                                   }}>
-                                  <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width="1.2em"
-                                    height="1.2em"
-                                    viewBox="0 0 24 24"
-                                    style={{ marginRight: '8px' }}>
-                                    <g
-                                      fill="none"
-                                      stroke="black"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth={1.1}>
-                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 5h0.01">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          dur="0.1s"
-                                          values="2;0"></animate>
-                                      </path>
-                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 5h12">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          begin="0.1s"
-                                          dur="0.2s"
-                                          values="14;0"></animate>
-                                      </path>
-                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 10h0.01">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          begin="0.3s"
-                                          dur="0.1s"
-                                          values="2;0"></animate>
-                                      </path>
-                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 10h12">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          begin="0.4s"
-                                          dur="0.2s"
-                                          values="14;0"></animate>
-                                      </path>
-                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 15h0.01">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          begin="0.6s"
-                                          dur="0.1s"
-                                          values="2;0"></animate>
-                                      </path>
-                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 15h12">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          begin="0.7s"
-                                          dur="0.2s"
-                                          values="14;0"></animate>
-                                      </path>
-                                      <path strokeDasharray={2} strokeDashoffset={2} d="M4 20h0.01">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          begin="0.9s"
-                                          dur="0.1s"
-                                          values="2;0"></animate>
-                                      </path>
-                                      <path strokeDasharray={14} strokeDashoffset={14} d="M8 20h12">
-                                        <animate
-                                          fill="freeze"
-                                          attributeName="stroke-dashoffset"
-                                          begin="1s"
-                                          dur="0.2s"
-                                          values="14;0"></animate>
-                                      </path>
-                                    </g>
-                                  </svg>{' '}
-                                  Export List
+                                  <Icon
+                                    icon="icon-park-outline:switch"
+                                    style={{ marginRight: '8px' }}
+                                  />
+                                  Bearbeiter neu zuordnen
                                 </MenuItem>
-                              </Link>
-                              <MenuItem
-                                onClick={(e) => {
-                                  setActiveRow(row);
-                                  setReassignAgent(true);
-                                  handleActionClose(row.id, e);
-                                }}>
-                                <Icon
-                                  icon="icon-park-outline:switch"
-                                  style={{ marginRight: '8px' }}
-                                />
-                                Bearbeiter neu zuordnen
-                              </MenuItem>
-                              <MenuItem
-                                sx={{ color: '#f00' }}
-                                onClick={(e) => {
-                                  setActiveRow(row);
-                                  archiveApp(row.id);
-                                  handleActionClose(row.id, e);
-                                }}>
-                                <Icon icon="tabler:archive" style={{ marginRight: '8px' }} />{' '}
-                                Archive
-                              </MenuItem>
-                              <MenuItem
-                                sx={{ color: '#f00' }}
-                                onClick={(e) => {
-                                  setActiveRow(row);
-                                  handleOpenDeleteConfirmation(true);
-                                  handleActionClose(row.id, e);
-                                }}>
-                                <Icon icon="tabler:trash" style={{ marginRight: '8px' }} /> Delete
-                              </MenuItem>
-                            </Menu>
-                          </Box>
-                        </Stack>
-                      </>
-                    </TableCell>
+                                <MenuItem
+                                  sx={{ color: '#f00' }}
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    archiveApp(row.id);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Icon icon="tabler:archive" style={{ marginRight: '8px' }} />{' '}
+                                  Archive
+                                </MenuItem>
+                                <MenuItem
+                                  sx={{ color: '#f00' }}
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    handleOpenDeleteConfirmation(true);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Icon icon="tabler:trash" style={{ marginRight: '8px' }} /> Delete
+                                </MenuItem>
+                              </Menu>
+                            </Box>
+                          </Stack>
+                        </>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+                {emptyRows > 0 && (
+                  <TableRow
+                    style={{
+                      height: 33 * emptyRows
+                    }}>
+                    <TableCell colSpan={10} />
                   </TableRow>
-                );
-              })}
-              {emptyRows > 0 && (
-                <TableRow
-                  style={{
-                    height: 33 * emptyRows
-                  }}>
-                  <TableCell colSpan={10} />
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </TableContainer>
-        <TablePagination
-          labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
-          labelDisplayedRows={({ from, to, count }) =>
-            `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
-          }
-          rowsPerPageOptions={[25, 50, 75, 100]}
-          component="div"
-          count={totalRow}
-          rowsPerPage={rowsPerPage}
-          page={page}
-          onPageChange={handleChangePage}
-          onRowsPerPageChange={handleChangeRowsPerPage}
-          sx={{
-            background: '#f6f6f7',
-            boxShadow: '0 1px 6px rgba(0, 0, 0, .2)'
-          }}
-        />
-      </Paper>
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <TablePagination
+            labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
+            labelDisplayedRows={({ from, to, count }) =>
+              `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
+            }
+            rowsPerPageOptions={[25, 50, 75, 100]}
+            component="div"
+            count={totalRow}
+            rowsPerPage={rowsPerPage}
+            page={page}
+            onPageChange={handleChangePage}
+            onRowsPerPageChange={handleChangeRowsPerPage}
+            sx={{
+              background: '#f6f6f7',
+              boxShadow: '0 1px 6px rgba(0, 0, 0, .2)'
+            }}
+          />
+        </Paper>
+      )}
+
+      {!viewLoading && alignment === 'boardView' && <KanbanBoard />}
 
       {/* New application  */}
       <Drawer

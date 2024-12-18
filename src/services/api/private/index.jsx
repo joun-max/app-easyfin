@@ -370,6 +370,28 @@ export const loanApplicationApi = (page, q, filters, limit = 25) => {
 /*
  *
  *
+ * Loan aplication kanban view list
+ *
+ */
+export const loanApplicationKanbanViewApi = (page, q, filters, limit = 25) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(
+      `${configs.api}/loan-applications/kanban?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      filters,
+      options
+    )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
  * Loan aplication details
  *
  */

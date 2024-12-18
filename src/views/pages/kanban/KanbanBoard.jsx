@@ -1,5 +1,5 @@
-import { Box, Button, Stack, Typography } from '@mui/material';
-import React, { useState, useMemo } from 'react';
+import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Board, StatusBoard, CardArea } from '@/@core/components/styledComponents';
 import {
@@ -15,124 +15,45 @@ import {
 import { SortableContext, arrayMove } from '@dnd-kit/sortable';
 import BoardLane from '@/views/components/kanban/BoardLane';
 import StatusCard from '@/views/components/kanban/StatusCard';
+import { loanApplicationKanbanViewApi } from '@/services/api/private';
+import { toast, ToastContainer } from 'react-toastify';
 
 const defaultCols = [
   {
-    id: 'Anfrage_erstellt',
-    title: 'Anfrage erstellt'
+    id: 'UNBEARBEITETER_LEAD',
+    title: 'Unbearbiteter lead'
   },
   {
-    id: 'Selbstauskunft_gestartet',
-    title: 'Selbstauskunft gestartet'
+    id: 'BERATUNG_ANTRAGSTELLER',
+    title: 'Beratung antragsteller'
   },
   {
-    id: 'Selbstauskunft_vollständig',
-    title: 'Selbstauskunft vollständig'
+    id: 'LAUFENDER_ANTRAG',
+    title: 'Laufender antrag'
   },
   {
-    id: 'Finanzierungsvorschläge_erstellt',
-    title: 'Finanzierungsvorschläge erstellt'
+    id: 'UNTERSCHRIEBENER_VERTRAG',
+    title: 'Unterschriebener vertrag'
   },
   {
-    id: 'Finanzierung_angefragt',
-    title: 'Finanzierung angefragt'
+    id: 'TEILZAHLUNG_PROVISION',
+    title: 'Teilzahlung provision'
   },
   {
-    id: 'Kreditprüfung_eingereicht',
-    title: 'Kreditprüfung eingereicht'
+    id: 'ERFOLGREICHER_ABSCHLUSS',
+    title: 'erfolgreicher abschluss'
+  },
+  {
+    id: 'ANTRAG_ERFOLGLOS',
+    title: 'Antrag erfolglos'
   }
 ];
 
-const defaultTasks = [
-  {
-    id: '1',
-    columnId: 'Anfrage_erstellt',
-    content: 'Daniel Stielow',
-    tag: 'new'
-  },
-  {
-    id: '2',
-    columnId: 'Anfrage_erstellt',
-    content: 'Yasir Sheikh '
-  },
-  {
-    id: '3',
-    columnId: 'Anfrage_erstellt',
-    content: 'Liviu Ganea'
-  },
-  {
-    id: '4',
-    columnId: 'Anfrage_erstellt',
-    content: 'Benjamin Zimmermann'
-  },
-  {
-    id: '5',
-    columnId: 'Anfrage_erstellt',
-    content: 'Sonu Saud'
-  },
-  {
-    id: '6',
-    columnId: 'Anfrage_erstellt',
-    content: 'Jahan Test'
-  },
-  {
-    id: '8',
-    columnId: 'Selbstauskunft_gestartet',
-    content: 'Zana Ibrahim'
-  },
-  {
-    id: '9',
-    columnId: 'Selbstauskunft_gestartet',
-    content: 'Aylin Hasic',
-    tag: 'todo'
-  },
-  {
-    id: '10',
-    columnId: 'Selbstauskunft_gestartet',
-    content: 'Sonu Saud'
-  },
-  {
-    id: '11',
-    columnId: 'Selbstauskunft_gestartet',
-    content: 'Vasile Marcel Sain'
-  },
-  {
-    id: '12',
-    columnId: 'Selbstauskunft_vollständig',
-    content: 'Ömer Yaylaci'
-  },
-  {
-    id: '13',
-    columnId: 'Selbstauskunft_vollständig',
-    content: 'Daniel Bolz'
-  },
-  {
-    id: '14',
-    columnId: 'Finanzierungsvorschläge_erstellt',
-    content: 'Wildan Nassereddine'
-  },
-  {
-    id: '15',
-    columnId: 'Finanzierungsvorschläge_erstellt',
-    content: 'Rebecca Hohl'
-  },
-  {
-    id: '16',
-    columnId: 'Finanzierung_angefragt',
-    content: 'Shiv'
-  },
-  {
-    id: '17',
-    columnId: 'Kreditprüfung_eingereicht',
-    content: 'John'
-  }
-];
-
-function KanbanBoard() {
+function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   const [columns, setColumns] = useState(defaultCols);
   const columnsId = useMemo(() => columns.map((col) => col.id), [columns]);
-
-  const [tasks, setTasks] = useState(defaultTasks);
+  const [loading, setLoading] = useState(true);
+  const [tasks, setTasks] = useState([]);
 
   const [activeColumn, setActiveColumn] = useState(null);
 
@@ -146,61 +67,109 @@ function KanbanBoard() {
     })
   );
 
+  useEffect(() => {
+    getApplicationsKanbanView(0);
+  }, []);
+
+  const getApplicationsKanbanView = async (p) => {
+    //mock.restore()
+    setLoading(true);
+    try {
+      loanApplicationKanbanViewApi(p + 1, q, filters, rowsPerPage)
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+
+            setTasks(res.data.applications);
+          }
+        })
+        .catch(() => {
+          setLoading(false);
+
+          toast.error('Failed to fetch applications', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        });
+    } catch (error) {
+      setLoading(false);
+      console.error(error);
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
+  };
+
   return (
-    <Board>
-      <Typography as="h2" mb={2} variant="h4">
-        Kredit production line
-      </Typography>
-      <DndContext
-        sensors={sensors}
-        onDragStart={onDragStart}
-        onDragEnd={onDragEnd}
-        onDragOver={onDragOver}>
-        <Stack direction="row" gap={4}>
-          <SortableContext items={columnsId}>
-            {columns.length > 0 &&
-              columns.map((col, index) => {
-                return (
+    <>
+      {loading && (
+        <Stack direction="column" alignItems="center" height={'60vh'}>
+          <CircularProgress />
+        </Stack>
+      )}
+      {!loading && tasks && (
+        <Board>
+          <DndContext
+            sensors={sensors}
+            onDragStart={onDragStart}
+            onDragEnd={onDragEnd}
+            onDragOver={onDragOver}>
+            <Stack direction="row" gap={4}>
+              <SortableContext items={columnsId}>
+                {columns.length > 0 &&
+                  columns.map((col, index) => {
+                    return (
+                      <BoardLane
+                        key={col.id}
+                        column={col}
+                        deleteColumn={deleteColumn}
+                        updateColumn={updateColumn}
+                        createTask={createTask}
+                        deleteTask={deleteTask}
+                        updateTask={updateTask}
+                        tasks={tasks.filter((task) => task.columnId === col.id)}
+                      />
+                    );
+                  })}
+              </SortableContext>
+            </Stack>
+
+            {createPortal(
+              <DragOverlay>
+                {activeColumn && (
                   <BoardLane
-                    key={col.id}
-                    column={col}
+                    column={activeColumn}
                     deleteColumn={deleteColumn}
                     updateColumn={updateColumn}
                     createTask={createTask}
                     deleteTask={deleteTask}
                     updateTask={updateTask}
-                    tasks={tasks.filter((task) => task.columnId === col.id)}
+                    tasks={tasks.filter((task) => task.columnId === activeColumn.id)}
                   />
-                );
-              })}
-          </SortableContext>
-        </Stack>
+                )}
 
-        {createPortal(
-          <DragOverlay>
-            {activeColumn && (
-              <BoardLane
-                column={activeColumn}
-                deleteColumn={deleteColumn}
-                updateColumn={updateColumn}
-                createTask={createTask}
-                deleteTask={deleteTask}
-                updateTask={updateTask}
-                tasks={tasks.filter((task) => task.columnId === activeColumn.id)}
-              />
+                {activeTask && (
+                  <StatusCard
+                    task={activeTask}
+                    deleteTask={deleteTask}
+                    updateTask={updateTask}></StatusCard>
+                )}
+              </DragOverlay>,
+              document.body
             )}
-            
-            {activeTask && (
-              <StatusCard
-                task={activeTask}
-                deleteTask={deleteTask}
-                updateTask={updateTask}></StatusCard>
-            )}
-          </DragOverlay>,
-          document.body
-        )}
-      </DndContext>
-    </Board>
+          </DndContext>
+        </Board>
+      )}
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
+    </>
   );
 
   function createTask(columnId) {
