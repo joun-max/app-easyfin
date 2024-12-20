@@ -68,7 +68,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
   const route = useRouter();
-  const { q, limit } = route.query;
+  const { q, limit, view } = route.query;
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
@@ -89,8 +89,23 @@ const NewApplicants = ({ customers, partners }) => {
 
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
+    if (newAlignment === 'listView') {
+      route.push('/partner/applicants?view=list');
+    } else {
+      route.push('/partner/applicants?view=board');
+    }
     setViewLoading(true);
   };
+
+  useEffect(() => {
+    if (view === 'list') {
+      setAlignment('listView');
+    } else if (view === 'board') {
+      setAlignment('boardView');
+    } else {
+      setAlignment('listView');
+    }
+  }, [route]);
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
