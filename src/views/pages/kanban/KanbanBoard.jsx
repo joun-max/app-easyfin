@@ -183,11 +183,13 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function deleteTask(id) {
+    console.log('delete tasks');
     const newTasks = tasks.filter((task) => task.id !== id);
     setTasks(newTasks);
   }
 
   function updateTask(id, content) {
+    console.log('update tasks');
     const newTasks = tasks.map((task) => {
       if (task.id !== id) return task;
       return { ...task, content };
@@ -206,6 +208,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function deleteColumn(id) {
+    console.log('delete column');
     const filteredColumns = columns.filter((col) => col.id !== id);
     setColumns(filteredColumns);
 
@@ -214,6 +217,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function updateColumn(id, title) {
+    console.log('update column');
     const newColumns = columns.map((col) => {
       if (col.id !== id) return col;
       return { ...col, title };
@@ -229,6 +233,8 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     }
 
     if (event.active.data.current?.type === 'Task') {
+      console.log('drag starts', event.active.data.current.task);
+
       setActiveTask(event.active.data.current.task);
       return;
     }
@@ -282,7 +288,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
         // debugger;
         const activeIndex = tasks[stageKey].findIndex((t) => t._id === activeId);
         const overIndex = tasks[stageKey].findIndex((t) => t._id === overId);
-        console.log(2222222, stageKey, activeIndex, activeId, overId, overIndex);
+        console.log('over same column task', stageKey, activeIndex, activeId, overId, overIndex);
         if (
           activeIndex >= 0 &&
           overIndex >= 0 &&
@@ -302,14 +308,44 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     if (isActiveATask && isOverAColumn) {
       setTasks((tasks) => {
         const activeIndex = tasks[stageKey].findIndex((t) => t._id === activeId);
-        console.log(2222222, stageKey, overId);
+        console.log('over column', stageKey, overId, activeIndex);
         tasks[stageKey][activeIndex].stage = overId;
         tasks[overId].push(tasks[stageKey][activeIndex]);
-        tasks[stageKey].splice(activeIndex, 1);
+        let tasksss = tasks[stageKey].filter((item, index) => item._id !== activeId);
+        console.log(tasksss);
+        tasks[stageKey] = tasksss;
         return tasks;
       });
     }
   }
+
+  // Function to move a task between categories
+  const moveTaskBetweenCategories = (
+    tasks,
+    fromCategory,
+    toCategory,
+    taskIndex,
+    toIndex = null
+  ) => {
+    const taskToMove = tasks[fromCategory][taskIndex];
+
+    // Remove task from the source category
+    const updatedFromCategory = tasks[fromCategory].filter((_, index) => index !== taskIndex);
+
+    // Insert task into the target category
+    const updatedToCategory = [...tasks[toCategory]];
+    if (toIndex !== null) {
+      updatedToCategory.splice(toIndex, 0, taskToMove);
+    } else {
+      updatedToCategory.push(taskToMove);
+    }
+
+    return {
+      ...tasks,
+      [fromCategory]: updatedFromCategory,
+      [toCategory]: updatedToCategory
+    };
+  };
 }
 function generateId() {
   /* Generate a random number between 0 and 10000 */
