@@ -265,7 +265,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     if (!over) return;
     console.log('event over', event);
 
-    const activeId = active._id;
+    const activeId = active.id;
     const overId = over.id;
     const stageKey = active.data.current.task.stage;
 
@@ -279,16 +279,20 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     // Im dropping a Task over another Task
     if (isActiveATask && isOverATask) {
       setTasks((tasks) => {
+        // debugger;
         const activeIndex = tasks[stageKey].findIndex((t) => t._id === activeId);
         const overIndex = tasks[stageKey].findIndex((t) => t._id === overId);
-
-        if (tasks[activeIndex].stage != tasks[overIndex].stage) {
-          // Fix introduced after video recording
-          tasks[activeIndex].stage = tasks[overIndex].stage;
-          return arrayMove(tasks, activeIndex, overIndex - 1);
+        console.log(2222222, stageKey, activeIndex, activeId, overId, overIndex);
+        if (
+          activeIndex >= 0 &&
+          overIndex >= 0 &&
+          tasks[stageKey][activeIndex].stage != tasks[stageKey][overIndex].stage
+        ) {
+          tasks[stageKey] = arrayMove(tasks[stageKey], activeIndex, overIndex - 1);
+          return tasks;
         }
-
-        return arrayMove(tasks, activeIndex, overIndex);
+        tasks[stageKey] = arrayMove(tasks[stageKey], activeIndex, overIndex);
+        return tasks;
       });
     }
 
@@ -297,11 +301,12 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     // Im dropping a Task over a column
     if (isActiveATask && isOverAColumn) {
       setTasks((tasks) => {
-        console.log('tasks', tasks);
         const activeIndex = tasks[stageKey].findIndex((t) => t._id === activeId);
-        console.log(activeIndex, tasks[activeIndex]);
-        tasks[activeIndex].stage = overId;
-        return arrayMove(tasks, activeIndex, activeIndex);
+        console.log(2222222, stageKey, overId);
+        tasks[stageKey][activeIndex].stage = overId;
+        tasks[overId].push(tasks[stageKey][activeIndex]);
+        tasks[stageKey].splice(activeIndex, 1);
+        return tasks;
       });
     }
   }

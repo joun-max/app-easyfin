@@ -48,11 +48,15 @@ function BoardLane({
         <StatusBoardHeader item={column} />
       </Box>
       <CardArea>
-        
+        {console.log(tasks)}
         <SortableContext items={tasksIds}>
           {tasks.map((task) => (
-          
-            <StatusCard key={task._id} task={task} deleteTask={deleteTask} updateTask={updateTask} />
+            <StatusCard
+              key={task._id}
+              task={task}
+              deleteTask={deleteTask}
+              updateTask={updateTask}
+            />
           ))}
         </SortableContext>
       </CardArea>
