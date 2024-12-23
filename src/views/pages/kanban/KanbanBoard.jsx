@@ -51,7 +51,7 @@ const defaultCols = [
 
 function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   const [columns, setColumns] = useState(defaultCols);
-  const [isColumnSortable,setIsColumnSortable] = useState(true);
+  const [isColumnSortable, setIsColumnSortable] = useState(true);
   const columnsId = useMemo(() => columns.map((col) => col.id), [columns]);
   const [loading, setLoading] = useState(true);
   const [tasks, setTasks] = useState([]);
@@ -128,7 +128,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
                         createTask={createTask}
                         deleteTask={deleteTask}
                         updateTask={updateTask}
-                        tasks={tasks}
+                        tasks={tasks.filter((task) => task.stage === col)}
                       />
                     );
                   })}
