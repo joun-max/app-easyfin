@@ -198,7 +198,7 @@ export const propertyTypeMap = (type) => {
 };
 
 export const accountName = () => {
-  let nameTitle = LocalServices.getServices('user').name;
+  let nameTitle = LocalServices.getServices('user').name; 
   if (nameTitle) {
     let nameArry = nameTitle.split(' ');
     let FirtChar = nameArry[0].charAt(0);

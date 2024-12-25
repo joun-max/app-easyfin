@@ -21,6 +21,8 @@ import Icon from 'src/@core/components/icon';
 import { useAuth } from 'src/hooks/useAuth';
 import { accountName } from '@/utils/hepler';
 import Link from 'next/link';
+import LocalServices from '@/services/LocalServices';
+import Image from 'next/image';
 
 // ** Styled Components
 const BadgeContentSpan = styled('span')(({ theme }) => ({
@@ -42,6 +44,7 @@ const UserDropdown = (props) => {
   const route = useRouter();
   // ** Props
   const { settings } = props;
+  const [isImageError, setIsImageError] = useState(false); // Track image error
 
   // ** States
   const [anchorEl, setAnchorEl] = useState(null);
@@ -83,13 +86,17 @@ const UserDropdown = (props) => {
     handleDropdownClose();
   };
 
+  const handleImageError = () => {
+    setIsImageError(true); // Set error state to true when image fails
+  };
+
   return (
     <Fragment>
       <Badge
         overlap="circular"
         onClick={handleDropdownOpen}
         sx={{ ml: 2, cursor: 'pointer' }}
-        badgeContent={<BadgeContentSpan />}
+        // badgeContent={<BadgeContentSpan sx={{ visibility: 'hidden' }} />}
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'right'
@@ -105,7 +112,30 @@ const UserDropdown = (props) => {
             alignItems: 'center',
             borderRadius: '50%'
           }}>
-          {accountName()}
+          {!isImageError ? (
+            <>
+              {
+                <Image
+                  src={LocalServices.getServices('user')?.avatar?.url}
+                  alt={LocalServices.getServices('user')?.avatar?.name}
+                  fill={1}
+                  onError={handleImageError} // Trigger error handler
+                />
+              }
+            </>
+          ) : (
+            <>{accountName()}</>
+          )}
+          {/* {LocalServices.getServices('user').avatar &&
+        LocalServices.getServices('user').avatar.url ? (
+          <Image
+            src={LocalServices.getServices('user').avatar.url}
+            alt={LocalServices.getServices('user').avatar.name}
+            fill={1}
+          />
+        ) : (
+          accoun4tName()
+        )} */}
         </Box>
       </Badge>
       <Menu
