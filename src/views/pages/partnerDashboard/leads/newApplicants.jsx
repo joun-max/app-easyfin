@@ -38,7 +38,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { visuallyHidden } from '@mui/utils';
 import Translations from '@/layouts/components/Translations';
-import { dateFormat, finPurposeTypeMap } from '@/utils/hepler';
+import { dateFormat, finPurposeTypeMap, getContrastColor } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
 import {
   archiveLoanApp,
@@ -61,6 +61,7 @@ import LeadForm from '@/views/components/forms/LeadForm';
 import moment from 'moment';
 import LoanListHeader from './LoanListHeader';
 import KanbanBoard from '../../kanban/KanbanBoard';
+import StageChange from '@/views/components/forms/StageChange';
 
 const NewApplicants = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
@@ -76,6 +77,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [exportSideBar, setExportSideBar] = useState(false);
   const [filters, setFilters] = useState({});
   const [reassignAgent, setReassignAgent] = useState(false);
+  const [stageChange, setStageChange] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('caseId');
@@ -174,13 +176,15 @@ const NewApplicants = ({ customers, partners }) => {
       setFilters(filter);
     }
   }, [reload]);
-
+  0;
   useEffect(() => {
+    console.log('ddddd');
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
       getApplications(page);
     } else {
-      getApplicationsKanbanView(page);
+      setViewLoading(false);
+      // getApplicationsKanbanView(page);
     }
   }, [q, filters, limit, route.query, alignment]);
 
@@ -378,9 +382,19 @@ const NewApplicants = ({ customers, partners }) => {
     setLoading(false);
   };
 
+  const colorCode = {
+    UNBEARBEITETER_LEAD: '#4091c9',
+    BERATUNG_ANTRAGSTELLER: '#915791',
+    LAUFENDER_ANTRAG: '#9266b3',
+    UNTERSCHRIEBENER_VERTRAG: '#9b6262',
+    TEILZAHLUNG_PROVISION: '#c5c585',
+    ERFOLGREICHER_ABSCHLUSS: '#efbd60',
+    ANTRAG_ERFOLGLOS: '#8edd8e'
+  };
+
   return (
     <Box sx={{ width: '100%' }}>
-      <Stack direction="row" justifyContent="start" gap={5} mb={5}>
+      <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">
             <Translations text="MENU.LOAN_APPLICATION" />
@@ -422,7 +436,7 @@ const NewApplicants = ({ customers, partners }) => {
                   d="M20 4H4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1M4 2a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3V5a3 3 0 0 0-3-3zm2 5h2v2H6zm5 0a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2zm-3 4H6v2h2zm2 1a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2h-6a1 1 0 0 1-1-1m-2 3H6v2h2zm2 1a1 1 0 0 1 1-1h6a1 1 0 1 1 0 2h-6a1 1 0 0 1-1-1"
                   clipRule="evenodd"></path>
               </svg>
-              List view
+              List
             </ToggleButton>
             <ToggleButton
               value="boardView"
@@ -452,7 +466,7 @@ const NewApplicants = ({ customers, partners }) => {
                   <path d="M6.5 3a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm-4 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm8 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z"></path>
                 </g>
               </svg>
-              Board view
+              Pipeline
             </ToggleButton>
           </ToggleButtonGroup>
         </Box>
@@ -584,6 +598,24 @@ const NewApplicants = ({ customers, partners }) => {
                         )}
                       </TableCell>
                       <TableCell align="left">
+                        <Typography
+                          as="p"
+                          variant="label2"
+                          textTransform={'capitalize'}
+                          sx={{
+                            background: colorCode[row?.stage],
+                            color: getContrastColor(colorCode[row?.stage]),
+                            padding: '8px 10px',
+                            borderRadius: '30px',
+                            width: '200px',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis'
+                          }}>
+                          {row?.stage ? row?.stage.split('_').join(' ').toLowerCase() : '-'}
+                        </Typography>
+                      </TableCell>
+                      <TableCell align="left">
                         <Typography as="p" variant="label2">
                           {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
                           {row?.advisorLastName ? row?.advisorLastName : ''}
@@ -625,7 +657,7 @@ const NewApplicants = ({ customers, partners }) => {
                         sx={{
                           position: 'sticky',
                           right: 0,
-                          zIndex: 88,
+                          // zIndex: 88,
                           backgroundColor: '#fff',
                           padding: 0,
                           paddingRight: '0 !important'
@@ -816,6 +848,18 @@ const NewApplicants = ({ customers, partners }) => {
                                   Bearbeiter neu zuordnen
                                 </MenuItem>
                                 <MenuItem
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    setStageChange(true);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Icon
+                                    icon="icon-park-outline:switch"
+                                    style={{ marginRight: '8px' }}
+                                  />
+                                  Stage change
+                                </MenuItem>
+                                <MenuItem
                                   sx={{ color: '#f00' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
@@ -873,7 +917,9 @@ const NewApplicants = ({ customers, partners }) => {
         </Paper>
       )}
 
-      {!viewLoading && alignment === 'boardView' && <KanbanBoard />}
+      {!viewLoading && alignment === 'boardView' && (
+        <KanbanBoard q={q} filters={filters} rowsPerPage={rowsPerPage} />
+      )}
 
       {/* New application  */}
       <Drawer
@@ -938,6 +984,22 @@ const NewApplicants = ({ customers, partners }) => {
           partners={partners}
         />
       </Drawer>
+
+      {/* Stage change  */}
+      <Drawer
+        anchor="right"
+        open={stageChange}
+        onClose={() => setStageChange(false)}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: '90%', sm: 400 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <SideBarHeader title="Stage change" close={() => setStageChange(false)} />
+        <StageChange
+          application={activeRow}
+          close={() => setStageChange(false)}
+          reload={setReload}
+        />
+      </Drawer>
       <DialogAlert
         title="Sind Sie sicher, dass Sie dies löschen wollen?"
         subtitle={
@@ -948,7 +1010,16 @@ const NewApplicants = ({ customers, partners }) => {
         primaryBtnText={'WEITER'}
         action={() => deleteApp(activeRow.id)}
       />
-      <ToastContainer />
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </Box>
   );
 };
@@ -999,6 +1070,15 @@ const headCells = [
     sorting: false,
     label: <Translations text="COMMON.PURPOSE" />,
     width: '150px',
+    position: {}
+  },
+  {
+    id: 'stage',
+    numeric: false,
+    disablePadding: false,
+    sorting: false,
+    label: 'Stage',
+    width: '200px',
     position: {}
   },
   {

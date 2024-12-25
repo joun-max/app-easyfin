@@ -249,7 +249,7 @@ function BlauDirectIntigrations() {
             Account integration
           </Typography>
           <Typography id="modal-modal-description" as="p" variant="lable1" sx={{ mt: 3 }}>
-          Vergib dir einen Namen für deinen hinzuzufügenen Account
+            Vergib dir einen Namen für deinen hinzuzufügenen Account
           </Typography>
           <form onSubmit={formik.handleSubmit}>
             <Box mt={5}>
@@ -280,7 +280,16 @@ function BlauDirectIntigrations() {
       <Backdrop sx={{ zIndex: '99999' }} open={loading}>
         <CircularProgress />
       </Backdrop>
-      <ToastContainer />
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </>
   );
 }

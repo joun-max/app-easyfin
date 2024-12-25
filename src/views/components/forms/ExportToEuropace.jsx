@@ -80,8 +80,6 @@ function ExportToEuropace({ application, close }) {
     });
   };
 
-
-
   //   let accounts = data.account;
   //   setCheckStatusData([]);
   //   for (let index = 0; index < accounts.length; index++) {
@@ -775,7 +773,16 @@ function ExportToEuropace({ application, close }) {
             ) : null}
           </Box>
         ))}
-      <ToastContainer />
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </>
   );
 }

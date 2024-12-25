@@ -5,6 +5,7 @@ import { StyledCard } from '@/@core/components/styledComponents';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import Link from 'next/link';
+import { dateFormat, finPurposeTypeMap } from '@/utils/hepler';
 
 function StatusCard({ task, deleteTask, updateTask }) {
   const [mouseIsOver, setMouseIsOver] = useState(false);
@@ -58,21 +59,26 @@ function StatusCard({ task, deleteTask, updateTask }) {
       onMouseLeave={() => {
         setMouseIsOver(false);
       }}>
-      
-      <Link href="/partner/loan-application">
-        <Box padding={'12px 0 0 12px'}>
-          {task.tag === 'new' && <Chip color="primary" label={task.tag} size="small" />}
-        </Box>
-        <CardHeader
-          sx={{ padding: '0 12px 12px 12px' }}
-          title={`${task.firstName ?? ''} ${task.lastName ?? ''}`}
-        />
-        <CardContent>
-          <Typography as="p" variant="subtitle1">
-            540.000 €
-          </Typography>
-        </CardContent>
-      </Link>
+      {/* <Link href="/partner/loan-application"> */}
+      <Box padding={'12px 0 0 12px'}>
+        {task.tag === 'new' && <Chip color="primary" label={task.tag} size="small" />}
+      </Box>
+      {/* <CardHeader
+        sx={{ padding: '0 12px 12px 12px' }}
+        title={`${task?.firstName ?? ''} ${task?.lastName ?? ''}`}
+      /> */}
+      <CardContent>
+        <Link href={`/partner/loan-application/${task._id}`}>
+          <Typography
+            as="p"
+            sx={{ '&:hover': { textDecoration: 'underline' } }}
+            variant="h6">{`${task?.firstName ? task?.firstName : 'John'} ${task?.lastName ? task?.lastName : 'doe'}`}</Typography>
+        </Link>
+        <Typography as="p" variant="subtitle1">
+          {finPurposeTypeMap(task?.purpose)}
+        </Typography>
+      </CardContent>
+      {/* </Link> */}
     </StyledCard>
   );
 }

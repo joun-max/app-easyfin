@@ -392,7 +392,16 @@ function EuropaceIntigrations() {
       <Backdrop sx={{ zIndex: '99999' }} open={bloading}>
         <CircularProgress />
       </Backdrop>
-      <ToastContainer />
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </>
   );
 }

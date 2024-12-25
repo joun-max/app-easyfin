@@ -279,7 +279,16 @@ function TelesonIntigrations() {
       <Backdrop sx={{ zIndex: '99999' }} open={loading}>
         <CircularProgress />
       </Backdrop>
-      <ToastContainer />
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </>
   );
 }

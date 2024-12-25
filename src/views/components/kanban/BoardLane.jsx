@@ -8,6 +8,8 @@ import { SortableContext, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
 function BoardLane({
+  backgroundColor,
+  textColor,
   column,
   deleteColumn,
   updateColumn,
@@ -44,11 +46,10 @@ function BoardLane({
 
   return (
     <StatusBoard ref={setNodeRef} style={style}>
-      <Box {...attributes} {...listeners}>
-        <StatusBoardHeader item={column} />
+      <Box>
+        <StatusBoardHeader item={column} color={textColor} backgoundColor={backgroundColor} />
       </Box>
       <CardArea>
-        {/* {console.log(tasks)} */}
         <SortableContext items={tasksIds}>
           {tasks.map((task) => (
             <StatusCard

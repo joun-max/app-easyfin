@@ -30,6 +30,7 @@ import Fade from '@mui/material/Fade';
 // ** Icon Imports
 import Icon from 'src/@core/components/icon';
 import LocalServices from '@/services/LocalServices';
+import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -384,7 +385,8 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
     phone: '',
     customerEmail: '',
     customer: '', //RoleID
-    advisor: '' //RoleID
+    advisor: '', //RoleID
+    stage: ''
   };
 
   const formik = useFormik({
@@ -516,6 +518,30 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
             </Select>
             <FormHelperText className="form_error_absolute">
               {formik.touched.advisor && formik.errors.advisor}
+            </FormHelperText>
+          </FormControl>
+        </FormControl>
+        <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+          <Typography as="label" variant="label3" mb={1}>
+            Stage
+          </Typography>
+          <FormControl
+            size="small"
+            fullWidth
+            position="relative"
+            error={formik.touched.stage && Boolean(formik.errors.stage)}>
+            <Select name="stage" value={formik.values.stage} onChange={formik.handleChange}>
+              {LoanAppStagesEnum &&
+                Object.keys(LoanAppStagesEnum).map((st) => {
+                  return (
+                    <MenuItem value={st} sx={{ textTransform: 'capitalize' }}>
+                      {st.split('_').join(' ').toLowerCase()}
+                    </MenuItem>
+                  );
+                })}
+            </Select>
+            <FormHelperText className="form_error_absolute">
+              {formik.touched.stage && formik.errors.stage}
             </FormHelperText>
           </FormControl>
         </FormControl>

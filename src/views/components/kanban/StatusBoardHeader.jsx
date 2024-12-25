@@ -3,11 +3,11 @@ import { StatusHeader } from '@/@core/components/styledComponents';
 import { Box, IconButton, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 
-function StatusBoardHeader({ item }) {
+function StatusBoardHeader({ item, color, backgoundColor }) {
   return (
-    <StatusHeader>
+    <StatusHeader sx={{ background: backgoundColor }}>
       <Box>
-        <Typography as="p" variant="body2" sx={{ textTransform: 'capitalize' }}>
+        <Typography as="p" variant="body2" sx={{ textTransform: 'capitalize', color: color }}>
           {item.split('_').join(' ').toLowerCase()}
         </Typography>
       </Box>

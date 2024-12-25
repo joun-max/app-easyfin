@@ -1,250 +1,255 @@
 import {
-    Box,
-    Button,
-    FormControl,
-    Grid,
-    MenuItem,
-    TextField,
-    Typography,
-    Select,
-    Autocomplete,
-    FormHelperText,
-    CircularProgress
-  } from '@mui/material';
-  import React, { useState } from 'react';
-  import { CsFormLabel } from '../../../@core/components/styledComponents';
-  
-  import { useFormik } from 'formik';
-  
-  import { FormInitialstate, projectLoanSchema } from '@/utils/Schemas';
-  import FinanceTypeForm from './FinanceTypeForm';
-  import Translations from '@/layouts/components/Translations';
-  import { CreateLoanApplicationApi } from '@/services/api/private';
-  import { ToastContainer, toast } from 'react-toastify';
-  import { useAuth } from '@/hooks/useAuth';
-  import LocalServices from '@/services/LocalServices';
-  import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
-  
-  function ProjectForm({next,id }) {
-    const { user } = useAuth();
-    const [loading,setLoading] = useState(false);
-    const formik = useFormik({
-      initialValues: FormInitialstate.createLoan,
-      validationSchema: projectLoanSchema,
-      onSubmit: (values) => {
-        
-        createApplication(values,id);
+  Box,
+  Button,
+  FormControl,
+  Grid,
+  MenuItem,
+  TextField,
+  Typography,
+  Select,
+  Autocomplete,
+  FormHelperText,
+  CircularProgress
+} from '@mui/material';
+import React, { useState } from 'react';
+import { CsFormLabel } from '../../../@core/components/styledComponents';
+
+import { useFormik } from 'formik';
+
+import { FormInitialstate, projectLoanSchema } from '@/utils/Schemas';
+import FinanceTypeForm from './FinanceTypeForm';
+import Translations from '@/layouts/components/Translations';
+import { CreateLoanApplicationApi } from '@/services/api/private';
+import { ToastContainer, toast } from 'react-toastify';
+import { useAuth } from '@/hooks/useAuth';
+import LocalServices from '@/services/LocalServices';
+import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
+
+function ProjectForm({ next, id }) {
+  const { user } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const formik = useFormik({
+    initialValues: FormInitialstate.createLoan,
+    validationSchema: projectLoanSchema,
+    onSubmit: (values) => {
+      createApplication(values, id);
+    }
+  });
+
+  const createApplication = (values, id) => {
+    setLoading(true);
+    let sentData = {
+      advisorId: user.roleId,
+      applyingAlone: values.applyingAlone,
+      agentFee: values.reaseEstateAgentFee ?? 0,
+      address: {
+        plz: values.zip ?? '',
+        ort: values.city ?? ''
+      },
+      propertyType: values.propertyType ?? undefined,
+      finPurpose: {
+        '@type': values.financingType,
+        purchasePrice:
+          values.financingType === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || values.financingType === 'KAUF'
+            ? values.purchasePrice
+            : undefined,
+        otherCosts:
+          values.financingType !== 'ANSCHLUSSFINANZIERUNG'
+            ? {
+                settledCosts: values.maxDownPayment
+              }
+            : undefined,
+        incidentalConstructionCosts:
+          values.financingType === 'NEUBAU' ? values.purchasePrice : undefined,
+        capitalTobeRaisedCapture:
+          values.financingType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
+          values.financingType === 'ANSCHLUSSFINANZIERUNG'
+            ? {
+                '@type': CapTobeRaisedRecEnum.VORHANDENES_ZU_BESCHAFFENDES_KAPITAL,
+                capitalTobeRaised: {
+                  amount:
+                    values.financingType === 'MODERNISIERUNG_UMBAU_ANBAU'
+                      ? values.modernizationCost
+                      : values.refinanceAmount
+                }
+              }
+            : undefined,
+        marketValueFinancingObject: values.currentPropertyValue ?? undefined,
+        costsAlreadyPaid:
+          values.financingType === 'ANSCHLUSSFINANZIERUNG' ? values.maxDownPayment : undefined,
+        capitalTobeRaised:
+          values.financingType === 'ANSCHLUSSFINANZIERUNG'
+            ? {
+                amount: values.capitalRaisingPrice
+              }
+            : undefined
       }
-    });
-  
-    const createApplication = (values,id) => {
-        setLoading(true)
-      let sentData = {
-        advisorId: user.roleId,
-        applyingAlone: values.applyingAlone,
-        agentFee: values.reaseEstateAgentFee ?? 0,
-        address: {
-          plz: values.zip ?? '',
-          ort: values.city ?? ''
-        },
-        propertyType: values.propertyType ?? undefined,
-        finPurpose: {
-          '@type': values.financingType,
-          purchasePrice:
-            values.financingType === 'KAUF_NEUBAU_VOM_BAUTRAEGER' || values.financingType === 'KAUF'
-              ? values.purchasePrice
-              : undefined,
-          otherCosts:
-            values.financingType !== 'ANSCHLUSSFINANZIERUNG'
-              ? {
-                  settledCosts: values.maxDownPayment
-                }
-              : undefined,
-          incidentalConstructionCosts:
-            values.financingType === 'NEUBAU' ? values.purchasePrice : undefined,
-          capitalTobeRaisedCapture:
-            values.financingType === 'MODERNISIERUNG_UMBAU_ANBAU' ||
-            values.financingType === 'ANSCHLUSSFINANZIERUNG'
-              ? {
-                  '@type': CapTobeRaisedRecEnum.VORHANDENES_ZU_BESCHAFFENDES_KAPITAL,
-                  capitalTobeRaised: {
-                    amount:
-                      values.financingType === 'MODERNISIERUNG_UMBAU_ANBAU'
-                        ? values.modernizationCost
-                        : values.refinanceAmount
-                  }
-                }
-              : undefined,
-          marketValueFinancingObject: values.currentPropertyValue ?? undefined,
-          costsAlreadyPaid:
-            values.financingType === 'ANSCHLUSSFINANZIERUNG' ? values.maxDownPayment : undefined,
-          capitalTobeRaised:
-            values.financingType === 'ANSCHLUSSFINANZIERUNG'
-              ? {
-                  amount: values.capitalRaisingPrice
-                }
-              : undefined
-        }
-      };
-  
-      CreateLoanApplicationApi(id, sentData)
-        .then((res) => {
-          if (res && res.success) {
+    };
 
-            toast.success('Loan application created successfully', {
-              position: toast.POSITION.BOTTOM_LEFT
-            });
-            setTimeout(() => {
-        // setLoading(false)
-              next(res.message.id)
-            }, 1200);
-          } else {
-        setLoading(false)
-
-            toast.error('Loan application creatation failed.', {
-              position: toast.POSITION.BOTTOM_LEFT
-            });
-          }
-        })
-        .catch(() => {
-        setLoading(false)
-
-          toast.error('somthing went wrong', {
+    CreateLoanApplicationApi(id, sentData)
+      .then((res) => {
+        if (res && res.success) {
+          toast.success('Loan application created successfully', {
             position: toast.POSITION.BOTTOM_LEFT
           });
-        });
-    };
-  
-    return (
-      <>
-        <form onSubmit={formik.handleSubmit}>
-          <Grid container spacing={3}>
+          setTimeout(() => {
+            // setLoading(false)
+            next(res.message.id);
+          }, 1200);
+        } else {
+          setLoading(false);
 
-            <Grid item xs={6}>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.APPLYING_ALONE" />
-              </CsFormLabel>
-              <FormControl
-                size="small"
-                fullWidth
-                position="relative"
-                error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}>
-                <Select
-                  defaultValue="yes"
-                  name="applyingAlone"
-                  value={formik.values.applyingAlone}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}>
-                  <MenuItem value="yes">
-                    <Translations text="COMMON.YES" />
-                  </MenuItem>
-                  <MenuItem value="with-someone">
-                    <Translations text="COMMON.WITH_SOMEONE" />
-                  </MenuItem>
-                </Select>
-                <FormHelperText className="form_error_absolute">
-                  {formik.touched.applyingAlone && formik.errors.applyingAlone}
-                </FormHelperText>
-              </FormControl>
-            </Grid>
-            <Grid item xs={6}>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.ADVISOR" />
-              </CsFormLabel>
-              <FormControl
-                size="small"
-                fullWidth
-                position="relative"
-                error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
-                <Select
-                  defaultValue={LocalServices.getServices('user').name}
-                  name="advisor"
-                  value={LocalServices.getServices('user').name}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}>
-                  <MenuItem value={LocalServices.getServices('user').name}>
-                    {LocalServices.getServices('user').name}
-                  </MenuItem>
-                </Select>
-                <FormHelperText className="form_error_absolute">
-                  {formik.touched.advisor && formik.errors.advisor}
-                </FormHelperText>
-              </FormControl>
-            </Grid>
-            <Grid item xs={6}>
-              <FormControl fullWidth>
-                <CsFormLabel>
-                  <Translations text="APPLICANT_FORM.EXTERNAL_ID" />
-                </CsFormLabel>
-                <TextField
-                  size="small"
-                  type="text"
-                  name="externalId"
-                  value={formik.values.externalId}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                />
-              </FormControl>
-            </Grid>
-            <Grid item xs={6}>
-              <CsFormLabel className="required">
-                <Translations text="APPLICANT_FORM.FINANCING_TYPE" />
-              </CsFormLabel>
-              <FormControl
-                size="small"
-                fullWidth
-                position="relative"
-                error={formik.touched.financingType && Boolean(formik.errors.financingType)}>
-                <Select
-                  defaultValue=""
-                  name="financingType"
-                  value={formik.values.financingType}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}>
-                  <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
-                  </MenuItem>
-                  <MenuItem value="KAUF">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
-                  </MenuItem>
-                  <MenuItem value="NEUBAU">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
-                  </MenuItem>
-                  <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
-                  </MenuItem>
-                  <MenuItem value="ANSCHLUSSFINANZIERUNG">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
-                  </MenuItem>
-                  <MenuItem value="KAPITALBESCHAFFUNG">
-                    <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
-                  </MenuItem>
-                </Select>
-  
-                <FormHelperText className="form_error_absolute">
-                  {formik.touched.financingType && formik.errors.financingType}
-                </FormHelperText>
-              </FormControl>
-            </Grid>
+          toast.error('Loan application creatation failed.', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => {
+        setLoading(false);
+
+        toast.error('somthing went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      });
+  };
+
+  return (
+    <>
+      <form onSubmit={formik.handleSubmit}>
+        <Grid container spacing={3}>
+          <Grid item xs={6}>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.APPLYING_ALONE" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              position="relative"
+              error={formik.touched.applyingAlone && Boolean(formik.errors.applyingAlone)}>
+              <Select
+                defaultValue="yes"
+                name="applyingAlone"
+                value={formik.values.applyingAlone}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}>
+                <MenuItem value="yes">
+                  <Translations text="COMMON.YES" />
+                </MenuItem>
+                <MenuItem value="with-someone">
+                  <Translations text="COMMON.WITH_SOMEONE" />
+                </MenuItem>
+              </Select>
+              <FormHelperText className="form_error_absolute">
+                {formik.touched.applyingAlone && formik.errors.applyingAlone}
+              </FormHelperText>
+            </FormControl>
           </Grid>
-  
-          <FinanceTypeForm
-            value={formik.values.financingType}
-            foundProperty={formik.values.foundProperty}
-            landOwned={undefined}
-            formik={formik}
-          />
-  
-          <Box sx={{ marginTop: '18px', textAlign: 'right' }}>
-            <Button pt={2} variant="contained" type="submit" disabled={loading}>
-            Weiter {loading && <CircularProgress size={20}/>}
-            </Button>
-          </Box>
-        </form>
-        <ToastContainer />
-      </>
-    );
-  }
-  
-  export default ProjectForm;
-  
+          <Grid item xs={6}>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.ADVISOR" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              position="relative"
+              error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
+              <Select
+                defaultValue={LocalServices.getServices('user').name}
+                name="advisor"
+                value={LocalServices.getServices('user').name}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}>
+                <MenuItem value={LocalServices.getServices('user').name}>
+                  {LocalServices.getServices('user').name}
+                </MenuItem>
+              </Select>
+              <FormHelperText className="form_error_absolute">
+                {formik.touched.advisor && formik.errors.advisor}
+              </FormHelperText>
+            </FormControl>
+          </Grid>
+          <Grid item xs={6}>
+            <FormControl fullWidth>
+              <CsFormLabel>
+                <Translations text="APPLICANT_FORM.EXTERNAL_ID" />
+              </CsFormLabel>
+              <TextField
+                size="small"
+                type="text"
+                name="externalId"
+                value={formik.values.externalId}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+            </FormControl>
+          </Grid>
+          <Grid item xs={6}>
+            <CsFormLabel className="required">
+              <Translations text="APPLICANT_FORM.FINANCING_TYPE" />
+            </CsFormLabel>
+            <FormControl
+              size="small"
+              fullWidth
+              position="relative"
+              error={formik.touched.financingType && Boolean(formik.errors.financingType)}>
+              <Select
+                defaultValue=""
+                name="financingType"
+                value={formik.values.financingType}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}>
+                <MenuItem value="KAUF_NEUBAU_VOM_BAUTRAEGER">
+                  <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_A_NEW_BUILDING_FROM_DEVELOPER" />
+                </MenuItem>
+                <MenuItem value="KAUF">
+                  <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.BUY_AN_EXISTING_PROPERTY" />
+                </MenuItem>
+                <MenuItem value="NEUBAU">
+                  <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />
+                </MenuItem>
+                <MenuItem value="MODERNISIERUNG_UMBAU_ANBAU">
+                  <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.MODERNIZATION" />
+                </MenuItem>
+                <MenuItem value="ANSCHLUSSFINANZIERUNG">
+                  <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.REFINANCE" />
+                </MenuItem>
+                <MenuItem value="KAPITALBESCHAFFUNG">
+                  <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.CAPITAL_RAISING" />
+                </MenuItem>
+              </Select>
+
+              <FormHelperText className="form_error_absolute">
+                {formik.touched.financingType && formik.errors.financingType}
+              </FormHelperText>
+            </FormControl>
+          </Grid>
+        </Grid>
+
+        <FinanceTypeForm
+          value={formik.values.financingType}
+          foundProperty={formik.values.foundProperty}
+          landOwned={undefined}
+          formik={formik}
+        />
+
+        <Box sx={{ marginTop: '18px', textAlign: 'right' }}>
+          <Button pt={2} variant="contained" type="submit" disabled={loading}>
+            Weiter {loading && <CircularProgress size={20} />}
+          </Button>
+        </Box>
+      </form>
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
+    </>
+  );
+}
+
+export default ProjectForm;

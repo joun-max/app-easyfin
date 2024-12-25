@@ -15,8 +15,13 @@ import {
 import { SortableContext, arrayMove } from '@dnd-kit/sortable';
 import BoardLane from '@/views/components/kanban/BoardLane';
 import StatusCard from '@/views/components/kanban/StatusCard';
-import { loanApplicationKanbanViewApi } from '@/services/api/private';
+import {
+  loanApplicationKanbanViewApi,
+  loanApplicationOrderApi,
+  loanApplicationStageApi
+} from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
+import { getContrastColor } from '@/utils/hepler';
 
 const defaultCols = [
   {
@@ -70,10 +75,11 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
   useEffect(() => {
     getApplicationsKanbanView(0);
-  }, []);
+  }, [q, filters, rowsPerPage]);
 
   const getApplicationsKanbanView = async (p) => {
     //mock.restore()
+
     setLoading(true);
     try {
       loanApplicationKanbanViewApi(p + 1, q, filters, rowsPerPage)
@@ -83,6 +89,8 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
             setColumns(res.data.workflow.flow);
             setIsColumnSortable(!res.data.workflow.static);
             setTasks(res.data.applications);
+          } else {
+            toast.error('Failed to fetch loan applications');
           }
         })
         .catch(() => {
@@ -101,10 +109,20 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     }
   };
 
+  const colorCode = {
+    UNBEARBEITETER_LEAD: '#4091c9',
+    BERATUNG_ANTRAGSTELLER: '#915791',
+    LAUFENDER_ANTRAG: '#9266b3',
+    UNTERSCHRIEBENER_VERTRAG: '#9b6262',
+    TEILZAHLUNG_PROVISION: '#c5c585',
+    ERFOLGREICHER_ABSCHLUSS: '#efbd60',
+    ANTRAG_ERFOLGLOS: '#8edd8e'
+  };
+
   return (
     <>
       {loading && (
-        <Stack direction="column" alignItems="center" height={'60vh'}>
+        <Stack direction="column" alignItems="center" height={'60vh'} justifyContent={'center'}>
           <CircularProgress />
         </Stack>
       )}
@@ -121,6 +139,8 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
                   columns.map((col, index) => {
                     return (
                       <BoardLane
+                        backgroundColor={colorCode[col]}
+                        textColor={getContrastColor(colorCode[col])}
                         key={col}
                         column={col}
                         deleteColumn={deleteColumn}
@@ -161,16 +181,6 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
           </DndContext>
         </Board>
       )}
-      <ToastContainer
-        position="bottom-left"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        pauseOnHover
-      />
     </>
   );
 
@@ -185,13 +195,11 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function deleteTask(id) {
-    console.log('delete tasks');
     const newTasks = tasks.filter((task) => task.id !== id);
     setTasks(newTasks);
   }
 
   function updateTask(id, content) {
-    console.log('update tasks');
     const newTasks = tasks.map((task) => {
       if (task.id !== id) return task;
       return { ...task, content };
@@ -210,16 +218,14 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function deleteColumn(id) {
-    console.log('delete column');
     const filteredColumns = columns.filter((col) => col.id !== id);
     setColumns(filteredColumns);
 
-    const newTasks = tasks.filter((t) => t.columnId !== id);
+    const newTasks = tasks.filter((t) => t.stage !== id);
     setTasks(newTasks);
   }
 
   function updateColumn(id, title) {
-    console.log('update column');
     const newColumns = columns.map((col) => {
       if (col.id !== id) return col;
       return { ...col, title };
@@ -229,20 +235,20 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function onDragStart(event) {
+    console.log('drah start');
     if (event.active.data.current?.type === 'Column') {
       setActiveColumn(event.active.data.current.column);
       return;
     }
 
     if (event.active.data.current?.type === 'Task') {
-      console.log('drag starts', event.active.data.current.task);
-
       setActiveTask(event.active.data.current.task);
       return;
     }
   }
 
-  function onDragEnd(event) {
+  async function onDragEnd(event) {
+    console.log('DRSG END', event);
     setActiveColumn(null);
     setActiveTask(null);
 
@@ -251,10 +257,36 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
     const activeId = active.id;
     const overId = over.id;
+    //  debugger
+    const isActiveATask = active.data.current?.type === 'Task';
+    // if (activeId === overId) return;
 
-    if (activeId === overId) return;
+    if (isActiveATask) {
+      const activeIndex = tasks.findIndex((t) => t._id === activeId);
+      try {
+        let res = await loanApplicationStageApi({
+          id: tasks[activeIndex]._id,
+          stage: tasks[activeIndex].stage
+        });
+        if (res && res.success) {
+          // toast.success('Stage changed successfully');
+        } else {
+          toast.error('Stage change failed');
+        }
+      } catch (error) {
+        console.error(error);
+        toast.error('Somthing went wrong on stage change');
+      }
+
+      // setTasks((tasks) => {
+      //   tasks[activeIndex].stage = overId;
+      //   console.log('DROPPING TASK OVER COLUMN', { activeIndex });
+      //   return arrayMove(tasks, activeIndex, activeIndex);
+      // });
+    }
 
     const isActiveAColumn = active.data.current?.type === 'Column';
+
     if (!isActiveAColumn) return;
 
     console.log('DRAG END');
@@ -268,39 +300,50 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     });
   }
 
-  function onDragOver(event) {
+  async function changeOrder(lists) {
+    try {
+      let res = await loanApplicationOrderApi({ applications: lists });
+      if (res && res.success) {
+      } else {
+        toast.error('Failed to save order');
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error('failed to change order');
+    }
+  }
+
+  async function onDragOver(event) {
+    console.log('drafg over');
     const { active, over } = event;
     if (!over) return;
-    console.log('event over', event);
-
+    console.log(event);
     const activeId = active.id;
     const overId = over.id;
-    const stageKey = active.data.current.task.stage;
-
+    console.log(activeId, overId);
     if (activeId === overId) return;
 
     const isActiveATask = active.data.current?.type === 'Task';
     const isOverATask = over.data.current?.type === 'Task';
 
     if (!isActiveATask) return;
-
+    console.log(tasks);
     // Im dropping a Task over another Task
     if (isActiveATask && isOverATask) {
+      const activeIndex = tasks.findIndex((t) => t._id === activeId);
+      const overIndex = tasks.findIndex((t) => t._id === overId);
+      console.log(activeIndex, overIndex);
       setTasks((tasks) => {
-        // debugger;
-        const activeIndex = tasks[stageKey].findIndex((t) => t._id === activeId);
-        const overIndex = tasks[stageKey].findIndex((t) => t._id === overId);
-        console.log('over same column task', stageKey, activeIndex, activeId, overId, overIndex);
-        if (
-          activeIndex >= 0 &&
-          overIndex >= 0 &&
-          tasks[stageKey][activeIndex].stage != tasks[stageKey][overIndex].stage
-        ) {
-          tasks[stageKey] = arrayMove(tasks[stageKey], activeIndex, overIndex - 1);
-          return tasks;
+        if (tasks[activeIndex].stage != tasks[overIndex].stage) {
+          // Fix introduced after video recording
+          tasks[activeIndex].stage = tasks[overIndex].stage;
+          changeOrder(arrayMove(tasks, activeIndex, overIndex - 1));
+
+          return arrayMove(tasks, activeIndex, overIndex - 1);
         }
-        tasks[stageKey] = arrayMove(tasks[stageKey], activeIndex, overIndex);
-        return tasks;
+        console.log('return', arrayMove(tasks, activeIndex, overIndex));
+        changeOrder(arrayMove(tasks, activeIndex, overIndex));
+        return arrayMove(tasks, activeIndex, overIndex);
       });
     }
 
@@ -308,46 +351,26 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
     // Im dropping a Task over a column
     if (isActiveATask && isOverAColumn) {
+      const activeIndex = tasks.findIndex((t) => t._id === activeId);
+      // try {
+      //   let res = await loanApplicationStageApi({ id: tasks[activeIndex]._id, stage: overId });
+      //   if (res && res.success) {
+      //     // toast.success('Stage changed successfully');
+      //   } else {
+      //     toast.error('Stage change failed');
+      //   }
+      // } catch (error) {
+      //   console.error(error);
+      //   toast.error('Somthing went wrong on stage change');
+      // }
+
       setTasks((tasks) => {
-        const activeIndex = tasks[stageKey].findIndex((t) => t._id === activeId);
-        console.log('over column', stageKey, overId, activeIndex);
-        tasks[stageKey][activeIndex].stage = overId;
-        tasks[overId].push(tasks[stageKey][activeIndex]);
-        let tasksss = tasks[stageKey].filter((item, index) => item._id !== activeId);
-        console.log(tasksss);
-        tasks[stageKey] = tasksss;
-        return tasks;
+        tasks[activeIndex].stage = overId;
+        console.log('DROPPING TASK OVER COLUMN', { activeIndex });
+        return arrayMove(tasks, activeIndex, activeIndex);
       });
     }
   }
-
-  // Function to move a task between categories
-  const moveTaskBetweenCategories = (
-    tasks,
-    fromCategory,
-    toCategory,
-    taskIndex,
-    toIndex = null
-  ) => {
-    const taskToMove = tasks[fromCategory][taskIndex];
-
-    // Remove task from the source category
-    const updatedFromCategory = tasks[fromCategory].filter((_, index) => index !== taskIndex);
-
-    // Insert task into the target category
-    const updatedToCategory = [...tasks[toCategory]];
-    if (toIndex !== null) {
-      updatedToCategory.splice(toIndex, 0, taskToMove);
-    } else {
-      updatedToCategory.push(taskToMove);
-    }
-
-    return {
-      ...tasks,
-      [fromCategory]: updatedFromCategory,
-      [toCategory]: updatedToCategory
-    };
-  };
 }
 function generateId() {
   /* Generate a random number between 0 and 10000 */

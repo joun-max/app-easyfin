@@ -218,7 +218,16 @@ const TaxInfoForm = ({ partnerOnboarding, toggleSideBar }) => {
       <Backdrop open={loading}>
         <CircularProgress />
       </Backdrop>
-      <ToastContainer />
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </Fragment>
   );
 };

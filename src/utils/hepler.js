@@ -16,6 +16,20 @@ export const isValidDate = (value) => {
   );
 };
 
+export const getContrastColor = (hexColor) => {
+  // Convert hex to RGB
+  const hex = hexColor.replace('#', '');
+  const r = parseInt(hex.substring(0, 2), 16);
+  const g = parseInt(hex.substring(2, 4), 16);
+  const b = parseInt(hex.substring(4, 6), 16);
+
+  // Calculate luminance
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+  // Return black for light colors and white for dark colors
+  return luminance > 0.5 ? '#000000' : '#FFFFFF';
+};
+
 export const hasValue = (obj) => {
   if (typeof obj !== 'object' || obj === null) {
     return obj !== undefined && obj !== null && obj !== '';
@@ -1018,7 +1032,6 @@ function deepEqual(obj1, obj2) {
 
   return keys1.every((key) => deepEqual(obj1[key], obj2[key]));
 }
-
 
 export const euCountry = [
   'DE',

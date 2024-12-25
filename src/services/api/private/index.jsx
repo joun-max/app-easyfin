@@ -389,6 +389,45 @@ export const loanApplicationKanbanViewApi = (page, q, filters, limit = 25) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+/*
+ *
+ *
+ * Loan aplication kanban stage change view list
+ *
+ */
+export const loanApplicationStageApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/loan-applications/kanban/update-stage`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Loan aplication kanban order change t
+ *
+ */
+export const loanApplicationOrderApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/loan-applications/kanban/update-order`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
 /*
  *
  *

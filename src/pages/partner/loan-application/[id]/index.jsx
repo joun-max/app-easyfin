@@ -57,6 +57,7 @@ import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
 import SideBarHeader from '@/views/components/SideBarHeader';
 import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import DialogAlert from '@/views/components/DialogAlert';
+import StageChange from '@/views/components/forms/StageChange';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -83,6 +84,7 @@ function LoanApplication({ id }) {
   const [agentSwitch, setAgentSwitch] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
   const [reassignAgent, setReassignAgent] = useState(false);
+  const [stageChange, setStageChange] = useState(false);
 
   const handleActionClick = (event) => {
     setAnchorElAction(event.currentTarget);
@@ -621,14 +623,14 @@ function LoanApplication({ id }) {
                       Export List
                     </MenuItem>
                   </Link>
-                  {/* <MenuItem
+                  <MenuItem
                     onClick={(e) => {
-                      setReassignAgent(true);
+                      setStageChange(true);
                       handleActionClose(id, e);
                     }}>
                     <Icon icon="icon-park-outline:switch" style={{ marginRight: '8px' }} />
-                    Bearbeiter neu zuordnen
-                  </MenuItem> */}
+                    Stage change
+                  </MenuItem>
                   <MenuItem
                     sx={{ color: '#f00' }}
                     onClick={(e) => {
@@ -1061,6 +1063,12 @@ function LoanApplication({ id }) {
         /> */}
       </MuiDrawer>
 
+      {/* Stage change  */}
+      <MuiDrawer open={stageChange} onClose={() => setStageChange(false)}>
+        <SideBarHeader title="Stage change" close={() => setStageChange(false)} />
+        <StageChange application={{ id: id }} close={() => setStageChange(false)} />
+      </MuiDrawer>
+
       <DialogAlert
         title="Sind Sie sicher, dass Sie dies löschen wollen?"
         subtitle={
@@ -1072,7 +1080,16 @@ function LoanApplication({ id }) {
         action={() => deleteApp(id)}
       />
 
-      <ToastContainer />
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </>
   );
 }

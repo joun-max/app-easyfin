@@ -241,17 +241,19 @@ export const Board = styled(Box)(() => ({
 
 export const StatusHeader = styled(Stack)(() => ({
   border: '1px solif #ddd',
-  padding: '0 0 0 10px',
+  padding: '10px 0 10px 10px',
   flexDirection: 'row',
   justifyContent: 'space-between',
   alignItems: 'center',
-  marginBottom: '12px'
+  marginBottom: '12px',
+  borderTopLeftRadius: 5,
+  borderTopRightRadius: 5
 }));
 
 export const StatusBoard = styled(Box)(() => ({
   border: '1px solid #ddd',
   height: '78vh',
-  padding: 10,
+  // padding: 10,
   paddingRight: 0,
   borderRadius: 5,
   width: '250px',
@@ -266,6 +268,7 @@ export const CardArea = styled(Box)(() => ({
   height: '68vh',
   overflowY: 'auto',
   paddingRight: '10px',
+  paddingLeft: '10px',
   '&::-webkit-scrollbar': {
     width: '3px'
   },

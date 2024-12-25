@@ -82,7 +82,7 @@ const Dashboard = () => {
         })}
       </Grid>
       <ErrorBoundary>
-        <KanbanBoard />
+        <KanbanBoard q="" filters={[]} rowsPerPage={25} />
       </ErrorBoundary>
     </>
   );
