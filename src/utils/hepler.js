@@ -197,8 +197,18 @@ export const propertyTypeMap = (type) => {
   }
 };
 
+export const colorCode = {
+  UNBEARBEITETER_LEAD: '26 ,131, 203',
+  BERATUNG_ANTRAGSTELLER: '227, 58, 58',
+  LAUFENDER_ANTRAG: '75, 0, 130',
+  UNTERSCHRIEBENER_VERTRAG: '241, 157, 3',
+  TEILZAHLUNG_PROVISION: '119, 113, 34',
+  ERFOLGREICHER_ABSCHLUSS: '241, 34, 241',
+  ANTRAG_ERFOLGLOS: '98, 223, 98'
+};
+
 export const accountName = () => {
-  let nameTitle = LocalServices.getServices('user').name; 
+  let nameTitle = LocalServices.getServices('user').name;
   if (nameTitle) {
     let nameArry = nameTitle.split(' ');
     let FirtChar = nameArry[0].charAt(0);

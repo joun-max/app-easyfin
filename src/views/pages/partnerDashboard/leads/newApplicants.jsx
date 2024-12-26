@@ -38,7 +38,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { visuallyHidden } from '@mui/utils';
 import Translations from '@/layouts/components/Translations';
-import { dateFormat, finPurposeTypeMap, getContrastColor } from '@/utils/hepler';
+import { colorCode, dateFormat, finPurposeTypeMap, getContrastColor } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
 import {
   archiveLoanApp,
@@ -382,16 +382,6 @@ const NewApplicants = ({ customers, partners }) => {
     setLoading(false);
   };
 
-  const colorCode = {
-    UNBEARBEITETER_LEAD: '#4091c9',
-    BERATUNG_ANTRAGSTELLER: '#915791',
-    LAUFENDER_ANTRAG: '#9266b3',
-    UNTERSCHRIEBENER_VERTRAG: '#9b6262',
-    TEILZAHLUNG_PROVISION: '#c5c585',
-    ERFOLGREICHER_ABSCHLUSS: '#efbd60',
-    ANTRAG_ERFOLGLOS: '#8edd8e'
-  };
-
   return (
     <Box sx={{ width: '100%' }}>
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
@@ -603,10 +593,10 @@ const NewApplicants = ({ customers, partners }) => {
                           variant="label2"
                           textTransform={'capitalize'}
                           sx={{
-                            background: colorCode[row?.stage],
-                            color: getContrastColor(colorCode[row?.stage]),
+                            background: `rgba(${colorCode[row?.stage]},.1)`,
+                            color: `rgb(${colorCode[row?.stage]})`,
                             padding: '8px 10px',
-                            borderRadius: '30px',
+                            borderRadius: '8px',
                             width: '200px',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',

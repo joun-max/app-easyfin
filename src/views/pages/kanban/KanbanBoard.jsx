@@ -21,7 +21,7 @@ import {
   loanApplicationStageApi
 } from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
-import { getContrastColor } from '@/utils/hepler';
+import { colorCode, getContrastColor } from '@/utils/hepler';
 
 const defaultCols = [
   {
@@ -109,15 +109,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
     }
   };
 
-  const colorCode = {
-    UNBEARBEITETER_LEAD: '#4091c9',
-    BERATUNG_ANTRAGSTELLER: '#915791',
-    LAUFENDER_ANTRAG: '#9266b3',
-    UNTERSCHRIEBENER_VERTRAG: '#9b6262',
-    TEILZAHLUNG_PROVISION: '#c5c585',
-    ERFOLGREICHER_ABSCHLUSS: '#efbd60',
-    ANTRAG_ERFOLGLOS: '#8edd8e'
-  };
+
 
   return (
     <>
@@ -139,8 +131,8 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
                   columns.map((col, index) => {
                     return (
                       <BoardLane
-                        backgroundColor={colorCode[col]}
-                        textColor={getContrastColor(colorCode[col])}
+                        backgroundColor={`rgba(${colorCode[col]},0.1)`}
+                        textColor={`rgb(${colorCode[col]})`}
                         key={col}
                         column={col}
                         deleteColumn={deleteColumn}
