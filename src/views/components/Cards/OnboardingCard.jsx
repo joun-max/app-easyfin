@@ -30,6 +30,20 @@ const OnboardingCard = ({ onboarding, reload }) => {
     setIsImageError(true); // Set error state to true when image fails
   };
 
+  const startOnboarding = (id) => {
+    const sendMessageToChild = (item) => {
+      // Send a message to the child iframe
+      const message = {
+        userData: localStorage.getItem('userData'),
+        accessToken: localStorage.getItem('accessToken')
+      };
+      console.log('refFramce', refFramce, message);
+      // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
+      refFramce.current.contentWindow.postMessage(message, `${configs.publicURL}`);
+      window.location.href = `${configs.publicURL}/partner/onboarding/${id}/intro`;
+    };
+  };
+
   return (
     <StyledBox sx={{ position: 'relative' }}>
       <Box>
