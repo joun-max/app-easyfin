@@ -731,6 +731,9 @@ const AuthProvider = ({ children }) => {
     window.localStorage.removeItem('userData');
     window.localStorage.removeItem('accessToken');
     window.localStorage.removeItem('applicationData');
+    window.localStorage.removeItem('userParentData');
+    window.localStorage.removeItem('userParentToken');
+    setImpersonated(false);
     window.localStorage.removeItem(authConfig.storageTokenKeyName);
     router.push('/signin');
   };

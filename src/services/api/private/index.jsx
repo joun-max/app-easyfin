@@ -107,7 +107,7 @@ export const acceptInvite = (data) => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/acceptInvite/${data.inviteId}`, options)
+    .post(`${configs.api}/partner/acceptInvite/${data.inviteId}`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
