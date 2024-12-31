@@ -171,14 +171,7 @@ const InviteCard = ({ invite, reload }) => {
 
         <Box>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-            <li
-              style={{
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'start',
-                justifyContent: 'space-between',
-                marginBottom: '5px'
-              }}>
+            <li className="li-flex">
               <Box>
                 <Typography as="p" mr={2} fontSize={'15px'}>
                   Org. Name
@@ -195,14 +188,7 @@ const InviteCard = ({ invite, reload }) => {
                 </Typography>
               </Box>
             </li>
-            <li
-              style={{
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'start',
-                justifyContent: 'space-between',
-                marginBottom: '5px'
-              }}>
+            <li className="li-flex">
               <Box>
                 <Typography as="p" mr={2} fontSize={'15px'}>
                   E-mail
@@ -219,14 +205,7 @@ const InviteCard = ({ invite, reload }) => {
                 </Typography>
               </Box>
             </li>
-            <li
-              style={{
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'start',
-                justifyContent: 'space-between',
-                marginBottom: '5px'
-              }}>
+            <li className="li-flex">
               <Box>
                 <Typography as="p" mr={2} fontSize={'15px'}>
                   Contact
@@ -243,14 +222,7 @@ const InviteCard = ({ invite, reload }) => {
                 </Typography>
               </Box>
             </li>
-            <li
-              style={{
-                display: 'flex',
-                flexDirection: 'row',
-                alignItems: 'start',
-                justifyContent: 'space-between',
-                marginBottom: '5px'
-              }}>
+            <li className="li-flex">
               <Box>
                 <Typography as="p" mr={2} fontSize={'15px'}>
                   Address

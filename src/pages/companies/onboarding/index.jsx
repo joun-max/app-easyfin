@@ -63,7 +63,7 @@ const Onboarding = () => {
         </Button>
       </Stack>
 
-      <Grid container spacing={4} mt={5}>
+      <Grid container spacing={10} mt={5}>
         {loading && (
           <Grid item xs={12}>
             <Stack
@@ -79,7 +79,7 @@ const Onboarding = () => {
           onBoardings &&
           onBoardings.length > 0 &&
           onBoardings.map((onBoarding,i) => (
-            <Grid item xs={12} sm={4} md={3} key={`onboarding-${i}`}>
+            <Grid item xs={12} sm={4} md={4} key={`onboarding-${i}`}>
               <OnboardingCard onboarding={onBoarding} reload={setReload} />
             </Grid>
           ))}

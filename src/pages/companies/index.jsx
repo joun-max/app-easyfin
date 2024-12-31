@@ -193,11 +193,6 @@ function Companies() {
                       Onboarding
                     </Typography>
                   </Box>
-                  <Box>
-                    <Button variant="outlined" sx={{ textTransform: 'uppercase' }}>
-                      Proceed
-                    </Button>
-                  </Box>
                 </Stack>
               </Link>
             </StyledBox>
@@ -233,11 +228,6 @@ function Companies() {
                       View Pools
                     </Typography>
                   </Box>
-                  <Box>
-                    <Button variant="outlined" sx={{ textTransform: 'uppercase' }}>
-                      Proceed
-                    </Button>
-                  </Box>
                 </Stack>
               </Link>
             </StyledBox>
@@ -269,11 +259,6 @@ function Companies() {
                     <Typography as="h5" variant="h4" className="hover-text">
                       Invites
                     </Typography>
-                  </Box>
-                  <Box>
-                    <Button variant="outlined" sx={{ textTransform: 'uppercase' }}>
-                      Proceed
-                    </Button>
                   </Box>
                 </Stack>
               </Link>

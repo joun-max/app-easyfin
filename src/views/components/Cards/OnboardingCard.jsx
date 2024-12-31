@@ -103,93 +103,64 @@ const OnboardingCard = ({ onboarding, reload }) => {
             </Box>
           </Stack>
         </Box>
-        <Divider sx={{ margin: '10px 0', borderWidth: '1px', borderColor: '#bbb' }} />
-        <Box mt={5}>
-          {/* <Typography as="h6" variant="h5">
-          Details
-        </Typography>
-        <Divider sx={{ margin: '10px 0', borderWidth: '1px', borderColor: '#bbb' }} /> */}
 
-          <Box>
-            <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
-                <Box>
-                  <Typography as="p" mr={2} fontSize={'15px'}>
-                    org. Name
-                  </Typography>
-                </Box>
-                <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
-                  <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {onboarding?.userRole?.profileId?.orgId?.orgName ?? '---'}
-                  </Typography>
-                </Box>
-              </li>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
-                <Box>
-                  <Typography as="p" mr={2} fontSize={'15px'}>
-                    E-mail
-                  </Typography>
-                </Box>
-                <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
-                  <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {onboarding?.userRole?.profileId?.orgId?.email ?? '---'}
-                  </Typography>
-                </Box>
-              </li>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
-                <Box>
-                  <Typography as="p" mr={2} fontSize={'15px'}>
-                    Contact
-                  </Typography>
-                </Box>
-                <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
-                  <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {onboarding?.userRole?.profileId?.orgId?.phone ?? '---'}
-                  </Typography>
-                </Box>
-              </li>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
-                <Box>
-                  <Typography as="p" mr={2} fontSize={'15px'}>
-                    Address
-                  </Typography>
-                </Box>
-                <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
-                  <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {onboarding?.userRole?.profileId?.orgId?.address ?? '---'}
-                  </Typography>
-                </Box>
-              </li>
-            </ul>
-          </Box>
+        <Box mt={5}>
+          {onboarding?.userRole && (
+            <Box>
+              <Divider sx={{ margin: '10px 0', borderWidth: '1px', borderColor: '#bbb' }} />
+              <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+                <li className="li-flex">
+                  <Box>
+                    <Typography as="p" mr={2} fontSize={'15px'}>
+                      org. Name
+                    </Typography>
+                  </Box>
+                  <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
+                    <Typography as="span" fontWeight={600} fontSize={'15px'}>
+                      {onboarding?.userRole?.profileId?.orgId?.orgName ?? '---'}
+                    </Typography>
+                  </Box>
+                </li>
+                <li className="li-flex">
+                  <Box>
+                    <Typography as="p" mr={2} fontSize={'15px'}>
+                      E-mail
+                    </Typography>
+                  </Box>
+                  <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
+                    <Typography as="span" fontWeight={600} fontSize={'15px'}>
+                      {onboarding?.userRole?.profileId?.orgId?.email ?? '---'}
+                    </Typography>
+                  </Box>
+                </li>
+                <li className="li-flex">
+                  <Box>
+                    <Typography as="p" mr={2} fontSize={'15px'}>
+                      Contact
+                    </Typography>
+                  </Box>
+                  <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
+                    <Typography as="span" fontWeight={600} fontSize={'15px'}>
+                      {onboarding?.userRole?.profileId?.orgId?.phone ?? '---'}
+                    </Typography>
+                  </Box>
+                </li>
+                <li className="li-flex">
+                  <Box>
+                    <Typography as="p" mr={2} fontSize={'15px'}>
+                      Address
+                    </Typography>
+                  </Box>
+                  <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
+                    <Typography as="span" fontWeight={600} fontSize={'15px'}>
+                      {onboarding?.userRole?.profileId?.orgId?.address ?? '---'}
+                    </Typography>
+                  </Box>
+                </li>
+              </ul>
+            </Box>
+          )}
+
           <Stack direction="row" alignItems="center" justifyContent="center" gap={5} mt={5}>
             <Button
               variant="contained"

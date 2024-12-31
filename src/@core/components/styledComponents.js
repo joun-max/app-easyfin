@@ -339,9 +339,16 @@ export const StyledBox = styled(Box)(({ theme }) => ({
       padding: '4px'
     }
   },
+  '& .li-flex': {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'start',
+    justifyContent: 'space-between',
+    marginBottom: '8px'
+  },
   borderRadius: '5px',
   boxShadow: '0 0 24px #d1d1d1',
-  padding: '2rem 1rem',
+  padding: '3rem 1.5rem',
   cursor: 'pointer',
   '&:hover .hover-text': {
     color: `${theme.palette.primary.main}`

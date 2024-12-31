@@ -79,12 +79,12 @@ const Invites = () => {
           invites &&
           invites.length > 0 &&
           invites.map((invite, i) => (
-            <Grid item xs={12} sm={4} md={3} key={`invites-${i}`}>
+            <Grid item xs={12} sm={4} md={4} key={`invites-${i}`}>
               <InviteCard invite={invite} reload={setReload} />
             </Grid>
           ))}
         {!loading && invites && invites.length === 0 && (
-          <Grid item xs={12} sm={6} md={4}>
+          <Grid item xs={12}>
             <Typography> No invites found</Typography>
           </Grid>
         )}

@@ -102,7 +102,7 @@ const Pools = () => {
         </Button>
       </Stack>
 
-      <Grid container spacing={4} mt={5}>
+      <Grid container spacing={10} mt={5}mb={4}>
         {loading && (
           <Grid item xs={12}>
             <Stack
@@ -118,13 +118,13 @@ const Pools = () => {
           roles &&
           roles.length > 0 &&
           roles.map((role, i) => (
-            <Grid item xs={12} sm={4} md={3} key={`role-${i}`}>
+            <Grid item xs={12} sm={4} md={4} key={`role-${i}`}>
               <RolesCard reload={setReload} role={role} active={user.roleId} />
             </Grid>
           ))}
         {roles.find((role) => role.role !== 'OWNER') && (
-          <Grid item xs={12} sm={4} md={3}>
-            <StyledBox sx={{ height: '100%' }}>
+          <Grid item xs={12} sm={4} md={4}>
+            <StyledBox sx={{ height: '440px' }}>
               <Stack
                 direction="column"
                 justifyContent="center"

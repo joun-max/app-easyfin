@@ -110,14 +110,7 @@ const RolesCard = ({ role, reload, active }) => {
 
           <Box>
             <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
+              <li className="li-flex">
                 <Box>
                   <Typography as="p" mr={2} fontSize={'15px'}>
                     Org. Name
@@ -129,14 +122,7 @@ const RolesCard = ({ role, reload, active }) => {
                   </Typography>
                 </Box>
               </li>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
+              <li className="li-flex">
                 <Box>
                   <Typography as="p" mr={2} fontSize={'15px'}>
                     E-mail
@@ -148,14 +134,7 @@ const RolesCard = ({ role, reload, active }) => {
                   </Typography>
                 </Box>
               </li>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
+              <li className="li-flex">
                 <Box>
                   <Typography as="p" mr={2} fontSize={'15px'}>
                     Contact
@@ -167,14 +146,7 @@ const RolesCard = ({ role, reload, active }) => {
                   </Typography>
                 </Box>
               </li>
-              <li
-                style={{
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  marginBottom: '5px'
-                }}>
+              <li className="li-flex">
                 <Box>
                   <Typography as="p" mr={2} fontSize={'15px'}>
                     Address
