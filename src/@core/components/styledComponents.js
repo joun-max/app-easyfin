@@ -327,11 +327,23 @@ export const CustomeToolTip = styled(({ className, ...props }) => (
 }));
 
 export const StyledBox = styled(Box)(({ theme }) => ({
+  '&.rounded': {
+    minHeight: '100px',
+    width: '100px !important',
+    height: '100px !important',
+    position: 'relative',
+    borderRadius: '50% !important',
+    padding: '1rem',
+    '& img': {
+      borderRadius: '50%',
+      padding: '4px'
+    }
+  },
   borderRadius: '5px',
-  boxShadow: '0 0 8px #ddd',
-  padding: '1rem',
+  boxShadow: '0 0 24px #d1d1d1',
+  padding: '2rem 1rem',
   cursor: 'pointer',
   '&:hover .hover-text': {
-    color: `${theme.palette.primary.main}`  
+    color: `${theme.palette.primary.main}`
   }
 }));

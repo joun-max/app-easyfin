@@ -78,13 +78,13 @@ const Onboarding = () => {
         {!loading &&
           onBoardings &&
           onBoardings.length > 0 &&
-          onBoardings.map((onBoarding) => (
-            <Grid item xs={12} sm={6} md={4}>
+          onBoardings.map((onBoarding,i) => (
+            <Grid item xs={12} sm={4} md={3} key={`onboarding-${i}`}>
               <OnboardingCard onboarding={onBoarding} reload={setReload} />
             </Grid>
           ))}
         {!loading && onBoardings && onBoardings.length === 0 && (
-          <Grid item xs={12} sm={6} md={4}>
+          <Grid item xs={12}>
             <Typography> No Onboarding found</Typography>
           </Grid>
         )}

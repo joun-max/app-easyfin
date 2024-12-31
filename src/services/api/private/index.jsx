@@ -73,6 +73,18 @@ export const forceValidateToken = (token) => {
     });
 };
 
+export const newroleApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/partner/create-role`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 export const rolesApi = () => {
   const options = {
     headers: {

@@ -63,7 +63,7 @@ const Invites = () => {
         </Button>
       </Stack>
 
-      <Grid container spacing={4} mt={5}>
+      <Grid container spacing={10} mt={5}>
         {loading && (
           <Grid item xs={12}>
             <Stack
@@ -78,8 +78,8 @@ const Invites = () => {
         {!loading &&
           invites &&
           invites.length > 0 &&
-          invites.map((invite) => (
-            <Grid item xs={12} sm={6} md={4}>
+          invites.map((invite, i) => (
+            <Grid item xs={12} sm={4} md={3} key={`invites-${i}`}>
               <InviteCard invite={invite} reload={setReload} />
             </Grid>
           ))}

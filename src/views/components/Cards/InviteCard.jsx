@@ -121,13 +121,12 @@ const InviteCard = ({ invite, reload }) => {
       <Box>
         <Stack direction="column" justifyContent={'center'} alignItems="center" gap={4}>
           <Box>
-            <StyledBox
-              sx={{ width: '100px', height: '100px', position: 'relative', borderRadius: '50%' }}>
+            <StyledBox className="rounded">
               {!isImageError ? (
                 <>
                   {
                     <Image
-                      src={invite.organization.orgId.companyLogo.url}
+                      src={invite?.organization?.orgId?.companyLogo?.url}
                       alt="Profile pic"
                       fill={1}
                       style={{ objectFit: 'contain' }}
@@ -153,7 +152,7 @@ const InviteCard = ({ invite, reload }) => {
           </Box>
           <Box>
             <Typography as="p" variant="body1" textTransform="capitalize">
-              {invite.invitedBy.firstName ?? 'John'} {invite.invitedBy.lastName ?? 'Doe'}
+              {invite?.invitedBy?.firstName ?? 'John'} {invite?.invitedBy?.lastName ?? 'Doe'}
             </Typography>
           </Box>
           <Box>
@@ -171,56 +170,104 @@ const InviteCard = ({ invite, reload }) => {
         <Divider sx={{ margin: '10px 0', borderWidth: '1px', borderColor: '#bbb' }} /> */}
 
         <Box>
-          <table>
-            <tr>
-              <td>
-                <Typography as="p" mr={2}>
-                  Name :
+          <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+            <li
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'start',
+                justifyContent: 'space-between',
+                marginBottom: '5px'
+              }}>
+              <Box>
+                <Typography as="p" mr={2} fontSize={'15px'}>
+                  Org. Name
                 </Typography>
-              </td>
-              <td>
-                <Typography as="span" fontWeight={600}>
+              </Box>
+              <Box
+                sx={{
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  textAlign: 'right'
+                }}>
+                <Typography as="span" fontWeight={600} fontSize={'15px'}>
                   {invite?.organization?.orgId?.orgName ?? '---'}
                 </Typography>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <Typography as="p" mr={2}>
-                  E-mail :
+              </Box>
+            </li>
+            <li
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'start',
+                justifyContent: 'space-between',
+                marginBottom: '5px'
+              }}>
+              <Box>
+                <Typography as="p" mr={2} fontSize={'15px'}>
+                  E-mail
                 </Typography>
-              </td>
-              <td>
-                <Typography as="span" fontWeight={600}>
+              </Box>
+              <Box
+                sx={{
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  textAlign: 'right'
+                }}>
+                <Typography as="span" fontWeight={600} fontSize={'15px'}>
                   {invite?.organization?.orgId?.email ?? '---'}
                 </Typography>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <Typography as="p" mr={2}>
-                  Contact :
+              </Box>
+            </li>
+            <li
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'start',
+                justifyContent: 'space-between',
+                marginBottom: '5px'
+              }}>
+              <Box>
+                <Typography as="p" mr={2} fontSize={'15px'}>
+                  Contact
                 </Typography>
-              </td>
-              <td>
-                <Typography as="span" fontWeight={600}>
+              </Box>
+              <Box
+                sx={{
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  textAlign: 'right'
+                }}>
+                <Typography as="span" fontWeight={600} fontSize={'15px'}>
                   {invite?.organization?.orgId?.phone ?? '---'}
                 </Typography>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <Typography as="p" mr={2}>
-                  Address :
+              </Box>
+            </li>
+            <li
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                alignItems: 'start',
+                justifyContent: 'space-between',
+                marginBottom: '5px'
+              }}>
+              <Box>
+                <Typography as="p" mr={2} fontSize={'15px'}>
+                  Address
                 </Typography>
-              </td>
-              <td>
-                <Typography as="span" fontWeight={600}>
+              </Box>
+              <Box
+                sx={{
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  textAlign: 'right'
+                }}>
+                <Typography as="span" fontWeight={600} fontSize={'15px'}>
                   {invite?.organization?.orgId?.address ?? '---'}
                 </Typography>
-              </td>
-            </tr>
-          </table>
+              </Box>
+            </li>
+          </ul>
         </Box>
         {!invite.accepted && !invite.declined && (
           <Stack direction="row" alignItems="center" justifyContent="center" gap={5} mt={5}>
