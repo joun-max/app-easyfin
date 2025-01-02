@@ -78,7 +78,29 @@ const BlankLayoutWithAppBar = (props) => {
               }}>
               <Box
                 borderRight={'1px solid #bbb'}
-                sx={{ padding: { xs: '0 10px', sm: '0 15px', md: '0 32px' } }}>
+                sx={{ padding: { xs: '0 5px', sm: '0 10px', md: '0 15px' } }}>
+                <Link
+                  href="/dashboard"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    cursor: 'pointer'
+                  }}>
+                  <Icon
+                    icon="ic:round-dashboard"
+                    color="#1C84CA"
+                    width={20}
+                    style={{ marginRight: '8px' }}
+                  />
+                  <Typography as="span" sx={{ display: { xs: 'none', sm: 'block' } }}>
+                    <Translations text="MENU.HOME" />
+                  </Typography>
+                </Link>
+              </Box>
+              <Box
+                borderRight={'1px solid #bbb'}
+                sx={{ padding: { xs: '0 5px', sm: '0 10px', md: '0 15px' } }}>
                 <Typography
                   as="p"
                   color="text.primary"
@@ -122,8 +144,11 @@ const BlankLayoutWithAppBar = (props) => {
                   <MenuItem>0987-987-765</MenuItem>
                 </Menu>
               </Box>
-              <Box sx={{ padding: { xs: '0 10px', sm: '0 15px', md: '0 32px' } }}>
-                <Button variant="text" onClick={logout}>
+              <Box sx={{ padding: {} }}>
+                <Button
+                  variant="text"
+                  onClick={logout}
+                  sx={{ paddingLeft: '2px', paddingRight: '2px' }}>
                   Logout
                 </Button>
               </Box>

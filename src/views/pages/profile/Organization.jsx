@@ -253,7 +253,6 @@ const Organization = ({ profileData, user, profileId }) => {
   };
 
   const handleBuildingImage = async (e) => {
-
     e.preventDefault();
     const file = e.target.files[0];
 
@@ -366,40 +365,83 @@ const Organization = ({ profileData, user, profileId }) => {
           {/* <FormError errors={errors} name='isCompany' /> */}
         </Grid>
 
-        <>
-          <Grid item xs={12} sm={12} md={6}>
-            <FormGroup>
-              <Typography as="p" mb={1}>
-                Impressum Link
-              </Typography>
-
-              <TextField
-                name="impressumLink"
-                size="small"
-                value={formik.values?.impressumLink}
-                onChange={formik.handleChange}
-              />
-            </FormGroup>
-          </Grid>
-          <Grid item xs={12}>
-            <FormGroup>
-              <Typography as="p" mb={1}>
-                Impressum
-              </Typography>
-              <TextField
-                size="small"
-                name="impressum"
-                multiline
-                rows={4}
-                value={formik.values?.impressum}
-                onChange={formik.handleChange}
-              />
-            </FormGroup>
-          </Grid>
-        </>
-
         {formik.values?.haveCompany && (
           <>
+            <Grid item xs={12} sm={12}>
+              <Typography className="required">Firmenlogo</Typography>
+              <Box
+                style={{
+                  position: 'relative',
+                  maxWidth: 300,
+                  maxHeight: 150,
+                  border: '1px solid rgba(34, 34, 34,.4)',
+                  borderRadius: '6px'
+                }}>
+                {fileUplading.logo ? (
+                  <Stack
+                    direction="column"
+                    justifyContent="center"
+                    alignItems="center"
+                    height="150px">
+                    <CircularProgress />
+                  </Stack>
+                ) : (
+                  <>
+                    <Image
+                      src={logo?.viewUrl ? logo.viewUrl : DefaultLogo}
+                      width={300}
+                      height={150}
+                      alt="logo"
+                      style={{
+                        width: '100%',
+                        maxWidth: '300px',
+                        height: 'auto',
+                        maxHeight: '150px',
+                        objectFit: 'contain',
+                        padding: '6px'
+                      }}
+                    />
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        bottom: '2px',
+                        right: '2px',
+                        background: '#eee',
+                        borderRadius: '50%',
+                        zIndex: 1,
+                        padding: '6px'
+                      }}>
+                      <label htmlFor="companyLogo" style={{ cursor: 'pointer' }}>
+                        <input
+                          accept="image/*"
+                          type="file"
+                          style={{ display: 'none' }}
+                          id="companyLogo"
+                          onChange={(e) => {
+                            handleCompanyLogo(e);
+                          }}
+                        />
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1.2em"
+                          height="1.2em"
+                          viewBox="0 0 24 24">
+                          <g
+                            fill="none"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1.1}>
+                            <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                            <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                          </g>
+                        </svg>
+                      </label>
+                    </Box>
+                  </>
+                )}
+              </Box>
+            </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
                 <Typography className="required">Name des Unternehmens</Typography>
@@ -487,81 +529,41 @@ const Organization = ({ profileData, user, profileId }) => {
                 />
               </FormGroup>
             </Grid>
-            <Grid item xs={12} sm={12}>
-              <Typography className="required">Firmenlogo</Typography>
-              <Box
-                style={{
-                  position: 'relative',
-                  maxWidth: 300,
-                  maxHeight: 150,
-                  border: '1px solid rgba(34, 34, 34,.4)',
-                  borderRadius: '6px'
-                }}>
-                {fileUplading.logo ? (
-                  <Stack
-                    direction="column"
-                    justifyContent="center"
-                    alignItems="center"
-                    height="150px">
-                    <CircularProgress />
-                  </Stack>
-                ) : (
-                  <>
-                    <Image
-                      src={logo?.viewUrl ? logo.viewUrl : DefaultLogo}
-                      width={300}
-                      height={150}
-                      alt="logo"
-                      style={{
-                        width: '100%',
-                        maxWidth: '300px',
-                        height: 'auto',
-                        maxHeight: '150px',
-                        objectFit: 'contain',
-                        padding: '6px'
-                      }}
-                    />
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        bottom: '2px',
-                        right: '2px',
-                        background: '#eee',
-                        borderRadius: '50%',
-                        zIndex: 1,
-                        padding: '6px'
-                      }}>
-                      <label htmlFor="companyLogo" style={{ cursor: 'pointer' }}>
-                        <input
-                          accept="image/*"
-                          type="file"
-                          style={{ display: 'none' }}
-                          id="companyLogo"
-                          onChange={(e) => {
-                            handleCompanyLogo(e);
-                          }}
-                        />
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="1.2em"
-                          height="1.2em"
-                          viewBox="0 0 24 24">
-                          <g
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.1}>
-                            <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
-                            <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
-                          </g>
-                        </svg>
-                      </label>
-                    </Box>
-                  </>
-                )}
-              </Box>
-            </Grid>
+          </>
+        )}
+        <>
+          <Grid item xs={12} sm={12} md={6}>
+            <FormGroup>
+              <Typography as="p" mb={1}>
+                Impressum Link
+              </Typography>
+
+              <TextField
+                name="impressumLink"
+                size="small"
+                value={formik.values?.impressumLink}
+                onChange={formik.handleChange}
+              />
+            </FormGroup>
+          </Grid>
+          <Grid item xs={12}>
+            <FormGroup>
+              <Typography as="p" mb={1}>
+                Impressum
+              </Typography>
+              <TextField
+                size="small"
+                name="impressum"
+                multiline
+                rows={15}
+                value={formik.values?.impressum}
+                onChange={formik.handleChange}
+              />
+            </FormGroup>
+          </Grid>
+        </>
+        {formik.values?.haveCompany && (
+          <>
             <Grid item xs={12}>
               <Divider />
             </Grid>
@@ -610,7 +612,6 @@ const Organization = ({ profileData, user, profileId }) => {
                 />
               </FormGroup>
             </Grid>
-
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
                 <Typography as="p" mb={1}>
@@ -639,7 +640,6 @@ const Organization = ({ profileData, user, profileId }) => {
                 />
               </FormGroup>
             </Grid>
-
             <Grid item xs={12}>
               <Typography as="p" mb={1}>
                 üroaußenaufnahme - (Falls du ein eigenes Büro hast, lade uns bitte ein Außenbild

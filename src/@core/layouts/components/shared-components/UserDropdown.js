@@ -96,7 +96,7 @@ const UserDropdown = (props) => {
         overlap="circular"
         onClick={handleDropdownOpen}
         sx={{ ml: 2, cursor: 'pointer' }}
-        // badgeContent={<BadgeContentSpan sx={{ visibility: 'hidden' }} />}
+        badgeContent={<BadgeContentSpan />}
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'right'
