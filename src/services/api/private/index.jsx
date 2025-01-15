@@ -498,6 +498,24 @@ export const reAssignAgent = (id, data) => {
 /*
  *
  *
+ * Visibility application
+ *
+ */
+export const visibilityLoanApp = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/loan-applications/${id}/visibility`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
  * Archive application
  *
  */

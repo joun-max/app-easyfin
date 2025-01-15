@@ -20,7 +20,8 @@ import {
   useTheme,
   ToggleButton,
   ToggleButtonGroup,
-  CircularProgress
+  CircularProgress,
+  Backdrop
 } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -46,7 +47,8 @@ import {
   exportToEuropaceApi,
   loanApplicationApi,
   undoArchiveLoanApp,
-  loanApplicationKanbanViewApi
+  loanApplicationKanbanViewApi,
+  visibilityLoanApp
 } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
@@ -88,6 +90,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [rows, setRows] = React.useState([]);
   const [alignment, setAlignment] = React.useState('listView');
   const [kanbanViewData, setKanbanViewData] = useState(null);
+  const [savingLoading, setSavingLoading] = useState(false);
 
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
@@ -178,7 +181,7 @@ const NewApplicants = ({ customers, partners }) => {
   }, [reload]);
   0;
   useEffect(() => {
-    console.log('ddddd');
+    
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
       getApplications(page);
@@ -380,6 +383,25 @@ const NewApplicants = ({ customers, partners }) => {
       fetchApplications(params);
     }
     setLoading(false);
+  };
+
+  const handleVisibility = async (row) => {
+    // debugger;
+    try {
+      let visibility = row?.visibility === false ? true : false;
+      setSavingLoading(true);
+      let res = await visibilityLoanApp(row._id, { visibility });
+      if (res && res.success) {
+        setReload((prev) => !prev);
+        toast.success('Visibility status changes successfully');
+      } else {
+        toast.error('Failed to update');
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setSavingLoading(false);
+    }
   };
 
   return (
@@ -828,6 +850,19 @@ const NewApplicants = ({ customers, partners }) => {
                                 <MenuItem
                                   onClick={(e) => {
                                     setActiveRow(row);
+                                    handleVisibility(row);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  {row?.visibility === false ? (
+                                    <Icon icon="tabler:eye" style={{ marginRight: '8px' }} />
+                                  ) : (
+                                    <Icon icon="tabler:eye-off" style={{ marginRight: '8px' }} />
+                                  )}
+                                  {row?.visibility === false ? 'Show' : 'Hide'}
+                                </MenuItem>
+                                <MenuItem
+                                  onClick={(e) => {
+                                    setActiveRow(row);
                                     setReassignAgent(true);
                                     handleActionClose(row.id, e);
                                   }}>
@@ -887,6 +922,9 @@ const NewApplicants = ({ customers, partners }) => {
               </TableBody>
             </Table>
           </TableContainer>
+          <Backdrop open={savingLoading}>
+            <CircularProgress />
+          </Backdrop>
           <TablePagination
             labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
             labelDisplayedRows={({ from, to, count }) =>

@@ -16,7 +16,10 @@ import {
   useTheme,
   useMediaQuery,
   Autocomplete,
-  FormHelperText
+  FormHelperText,
+  FormGroup,
+  FormControlLabel,
+  Checkbox
 } from '@mui/material';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -369,6 +372,7 @@ const LoanListHeader = (props) => {
           filters={filters}
           customers={props.customers}
           partners={props.partners}
+          setFilterSideBar={setFilterSideBar}
         />
       </Drawer>
     </>
@@ -377,7 +381,7 @@ const LoanListHeader = (props) => {
 
 export default LoanListHeader;
 
-const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
+const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFilterSideBar }) => {
   const filter = {
     email: '',
     purpose: '',
@@ -386,7 +390,8 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
     customerEmail: '',
     customer: '', //RoleID
     advisor: '', //RoleID
-    stage: ''
+    stage: '',
+    visibility: ''
   };
 
   const formik = useFormik({
@@ -413,6 +418,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
       formik.setFieldValue('customerEmail', filters.customerEmail);
       formik.setFieldValue('customer', filters.customer);
       formik.setFieldValue('advisor', filters.advisor);
+      formik.setFieldValue('visibility', filters.visibility);
     }
   }, []);
 
@@ -421,6 +427,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
       window.localStorage.removeItem('LoanListFilters');
       setFilters({});
       formik.resetForm();
+      setFilterSideBar(false);
     }
   };
 
@@ -438,6 +445,19 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners }) => {
   return (
     <>
       <form onSubmit={formik.handleSubmit}>
+        <FormControl fullWidth size="small" sx={{ marginBottom: '1.5rem' }}>
+          <FormGroup>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={formik.values.visibility}
+                  onChange={(e) => formik.setFieldValue('visibility', e.target.checked)}
+                />
+              }
+              label="ausblenden"
+            />
+          </FormGroup>
+        </FormControl>
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             E-mail
@@ -669,7 +689,11 @@ const ShowFilters = ({
                         ? customerName()
                         : filter === 'advisor'
                           ? getAdvisorName(filters[filter])
-                          : filters[filter]
+                          : filter === 'visibility'
+                            ? filters[filter] === true
+                              ? 'Ausblenden'
+                              : 'Ausblenden'
+                            : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -687,7 +711,11 @@ const ShowFilters = ({
                         ? customerName()
                         : filter === 'advisor'
                           ? getAdvisorName(filters[filter])
-                          : filters[filter]}
+                          : filter === 'visibility'
+                            ? filters[filter] === true
+                              ? 'Ausblenden'
+                              : 'Ausblenden'
+                            : filters[filter]}
                   </Typography>
                 </Tooltip>
 
@@ -733,7 +761,11 @@ const ShowFilters = ({
                         ? customerName()
                         : filter === 'advisor'
                           ? getAdvisorName(filters[filter])
-                          : filters[filter]
+                          : filter === 'visibility'
+                            ? filters[filter] === true
+                              ? 'Ausblenden'
+                              : 'Ausblenden'
+                            : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -751,7 +783,11 @@ const ShowFilters = ({
                         ? customerName()
                         : filter === 'advisor'
                           ? getAdvisorName(filters[filter])
-                          : filters[filter]}
+                          : filter === 'visibility'
+                            ? filters[filter] === true
+                              ? 'Ausblenden'
+                              : 'Ausblenden'
+                            : filters[filter]}
                   </Typography>
                 </Tooltip>
 
