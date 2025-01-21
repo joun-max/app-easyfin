@@ -13,7 +13,11 @@ module.exports = {
     PUBLIC_URL: 'https://www.easyfin.io'
   },
   images: {
-    domains: ['api.app.easyfin.io', 'easyfin-staging.s3.eu-central-1.amazonaws.com'],
+    domains: [
+      'api.app.easyfin.io',
+      'easyfin-staging.s3.eu-central-1.amazonaws.com',
+      'easyfin-production.s3.eu-central-1.amazonaws.com'
+    ],
     remotePatterns: [
       {
         protocol: 'http',

@@ -64,7 +64,7 @@ const AllPartners = () => {
     partnerActiveApi(p + 1, q, limit)
       .then((res) => {
         if (res && res.success) {
-          setRows((prevData) => [...res.data.partners.docs]);
+          setRows((prevData) => [...prevData, ...res.data.partners.docs]);
           setTotalRow(res?.data?.partners?.totalDocs);
           setLoading(false);
         } else {
@@ -424,7 +424,6 @@ const AllPartners = () => {
       </Stack>
 
       <Card>
-        {console.log('rowsPerPage', rowsPerPage)}
         <CardContent sx={{ padding: 0 }}>
           <DataGrid
             getRowId={(row) => row.id}
