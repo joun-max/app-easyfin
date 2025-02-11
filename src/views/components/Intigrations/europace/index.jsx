@@ -13,7 +13,8 @@ import {
   Backdrop,
   CircularProgress,
   Grid,
-  Tooltip
+  Tooltip,
+  IconButton
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { Switch, switchClasses } from '@mui/base/Switch';
@@ -25,6 +26,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { Icon } from '@iconify/react';
 import {
+  EuropaceLogin,
   EurospaceAccountAdd,
   EurospaceAccountDelete,
   EurospaceAccountEnvMode,
@@ -190,6 +192,25 @@ function EuropaceIntigrations() {
     }
   };
 
+  const loginToEuropace = async (data) => {
+    try {
+      setBLoading(true);
+      let res = await EuropaceLogin(data._id);
+      if (res && res.success) {
+        let otp = res.data.opt;
+        let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
+        window.open(url, 'blank');
+        setBLoading(false);
+      } else {
+        toast.error('Europace login service is unavailable. Please try again');
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBLoading(false);
+    }
+  };
+
   return (
     <>
       <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
@@ -251,30 +272,18 @@ function EuropaceIntigrations() {
                         borderBottom="1px solid #999"
                         pb={3}>
                         <Grid item xs={4}>
-                          <Typography as="p" variant="label2">
-                            {item?.settings?.label}
-                          </Typography>
+                          <Stack direction="row" alignItems="center" gap={'2px'}>
+                            <Typography as="p" variant="label2">
+                              {item?.settings?.label}
+                            </Typography>
+                            <IconButton
+                              size="small"
+                              color="primary"
+                              onClick={() => loginToEuropace(item)}>
+                              <Icon icon="majesticons:login-line" width="20" height="20" />
+                            </IconButton>
+                          </Stack>
                         </Grid>
-                        {/* {item?.settings?.services?.baufismart && ( */}
-                        {/* <Box marginLeft="auto">
-                          <Chip
-                            color="warning"
-                            label="Baufismart"
-                            size="small"
-                            sx={{ borderRadius: '5px', fontSize: '13px' }}
-                          />
-                        </Box> */}
-                        {/* // )} */}
-                        {/* {item?.settings?.services?.kreditsmart && ( */}
-                        {/* <Box marginLeft="auto">
-                          <Chip
-                            color="info"
-                            label="Kreditsmart"
-                            size="small"
-                            sx={{ borderRadius: '5px', fontSize: '13px' }}
-                          />
-                        </Box> */}
-                        {/* )} */}
 
                         <Grid item xs={2} marginLeft="auto">
                           <Typography as="p" variant="subtitle1">

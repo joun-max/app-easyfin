@@ -200,3 +200,15 @@ export const ExportLists = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const EuropaceLogin = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/integrations/${id}/europace/silent-login`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
