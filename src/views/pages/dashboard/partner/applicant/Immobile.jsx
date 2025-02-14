@@ -94,12 +94,14 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             width="100%"
             sx={{ background: '#fff' }}
             className="bg_main applicant_form">
-            <Basisangaben
-              handleDestroyUse={handleDestroyUse}
-              collectData={collectData}
-              submitForms={submitForms}
-              setSubmitForms={setSubmitForms}
-            />
+            <ErrorBoundary>
+              <Basisangaben
+                handleDestroyUse={handleDestroyUse}
+                collectData={collectData}
+                submitForms={submitForms}
+                setSubmitForms={setSubmitForms}
+              />
+            </ErrorBoundary>
           </Grid>
         </Box>
         {!destroyUse && (

@@ -65,11 +65,14 @@ function Basisangaben({
               ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.find(
                 (item) => item._id === editIndex
               ),
-              importData.households?.[
-                '0'
-              ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.find(
-                (item) => item._id === editIndex
-              )
+              importData.households?.['0']?.financialSituation?.existingImmobilienCapture
+                ?.existingImmobilien
+                ? importData.households?.[
+                    '0'
+                  ]?.financialSituation?.existingImmobilienCapture?.existingImmobilien.find(
+                    (item) => item._id === editIndex
+                  )
+                : {}
             )
           : {}
         : applicantData.financeObject || importData.financeObject

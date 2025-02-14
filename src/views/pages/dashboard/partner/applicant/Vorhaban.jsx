@@ -185,7 +185,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           ...prevState,
           financeRequirement: {
             ...prevState.financeRequirement,
-            finPurpose: values.finPurpose
+            finPurpose: {
+              ...prevState.financeRequirement?.finPurpose,
+              ...values.finPurpose
+            }
           }
         }));
       }
@@ -258,7 +261,6 @@ function Vorhaban({ submitForms, setSubmitForms }) {
   }, [submitForms]);
 
   const submit = () => {
-    console.log('SUBMITed');
     formik.submitForm();
   };
 
