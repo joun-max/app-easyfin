@@ -12,7 +12,8 @@ import {
   Stack,
   TextField,
   Typography,
-  InputAdornment
+  InputAdornment,
+  Tooltip
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -25,6 +26,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import moment from 'moment';
 
 const AllPartners = () => {
   const { setUser, setImpersonated } = useAuth();
@@ -231,23 +233,40 @@ const AllPartners = () => {
       width: 80,
       disableColumnMenu: true,
       sortable: false,
-      renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
+      renderCell: (index) => (
+        <Typography as="span">{index.api.getRowIndex(index.row.id) + 1}</Typography>
+      )
     },
-    { field: 'name', headerName: 'Name', width: 200, disableColumnMenu: true, sortable: false },
+    {
+      field: 'name',
+      headerName: 'Name',
+      width: 200,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        return <Typography as="span">{row.name}</Typography>;
+      }
+    },
 
     {
       field: 'email',
       headerName: <Translations text="COMMON.EMAIL" />,
       width: 200,
       disableColumnMenu: true,
-      sortable: false
+      sortable: false,
+      renderCell: ({ row }) => {
+        return <Typography as="span">{row.email}</Typography>;
+      }
     },
     {
       field: 'phoneNumber',
       headerName: <Translations text="COMMON.PHONE" />,
       width: 200,
       disableColumnMenu: true,
-      sortable: false
+      sortable: false,
+      renderCell: ({ row }) => {
+        return <Typography as="span">{row.phoneNumber}</Typography>;
+      }
     },
     {
       field: 'crdeatedAt',
@@ -256,7 +275,25 @@ const AllPartners = () => {
       sortable: false,
       width: 150,
       renderCell: ({ row }) => {
-        return <>{dateFormat(row.updatedAt)}</>;
+        return (
+          <Tooltip title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')} placement="top">
+            <Typography as="span">{dateFormat(row.createdAt)}</Typography>
+          </Tooltip>
+        );
+      }
+    },
+    {
+      field: 'crdeatedAt',
+      headerName: <Translations text="COMMON.UPDATED_AT" />,
+      disableColumnMenu: true,
+      sortable: false,
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <Tooltip title={moment(row?.updatedAt).format('DD.MM.YYYY HH:mm z')} placement="top">
+            <Typography as="span">{dateFormat(row.updatedAt)}</Typography>
+          </Tooltip>
+        );
       }
     },
     {
@@ -426,6 +463,7 @@ const AllPartners = () => {
       <Card>
         <CardContent sx={{ padding: 0 }}>
           <DataGrid
+            
             getRowId={(row) => row.id}
             autoHeight
             rowHeight={62}

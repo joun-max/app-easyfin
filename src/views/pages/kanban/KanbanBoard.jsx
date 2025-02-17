@@ -33,6 +33,10 @@ const defaultCols = [
     title: 'Beratung antragsteller'
   },
   {
+    id: 'DOKUMENTE_ZUSAMMENSTELLEN',
+    title: 'Dokumente zusammenstellen'
+  },
+  {
     id: 'LAUFENDER_ANTRAG',
     title: 'Laufender antrag'
   },
@@ -108,8 +112,6 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
       });
     }
   };
-
-
 
   return (
     <>

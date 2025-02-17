@@ -40,7 +40,14 @@ const style = {
 };
 
 function BlauDirectIntigrations() {
-  const [intigrationAccounts, setIntigrationAccounts] = useState([]);
+  const [intigrationAccounts, setIntigrationAccounts] = useState([
+    {
+      settings: {
+        label: 'kredithaus24',
+        partnerId: '1OA71H'
+      }
+    }
+  ]);
   const [accountModal, setAccountModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [reload, setReload] = useState(false);
@@ -182,7 +189,7 @@ function BlauDirectIntigrations() {
                       key={index}
                       mb={3}
                       flexWrap="wrap"
-                      borderBottom="1px solid #999"
+                      // borderBottom="1px solid #999"
                       pb={3}>
                       <Box>
                         <Typography as="p" variant="label2">
@@ -216,12 +223,7 @@ function BlauDirectIntigrations() {
                         </Typography>
                       </Box>
                       <Box marginLeft="auto">
-                        <Icon
-                          icon="tabler:trash"
-                          color="#F00"
-                          style={{ cursor: 'pointer' }}
-                          onClick={() => removeintigrationAccounts(item._id)}
-                        />
+                        <Icon icon="tabler:trash" color="#ccc" style={{ cursor: 'pointer' }} />
                       </Box>
                     </Stack>
                   );
@@ -230,14 +232,14 @@ function BlauDirectIntigrations() {
             )}
           </Box>
         </CardContent>
-        <CardActions sx={{ padding: '1rem 0 0 0', justifyContent: 'end' }}>
+        {/* <CardActions sx={{ padding: '1rem 0 0 0', justifyContent: 'end' }}>
           <Button
             variant="text"
             sx={{ textTransform: 'initial', padding: '3px !important' }}
             onClick={handleOpen}>
             Add account
           </Button>
-        </CardActions>
+        </CardActions> */}
       </Card>
       <Modal
         open={accountModal}

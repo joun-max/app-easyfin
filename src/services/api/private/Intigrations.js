@@ -212,3 +212,16 @@ export const EuropaceLogin = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const BlauDirektExport = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/integrations/blaudirekt/customer/${id}/export`, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

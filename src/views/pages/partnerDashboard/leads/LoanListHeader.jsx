@@ -395,7 +395,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   };
 
   const formik = useFormik({
-    initialValues: filter,
+    initialValues: { ...filter, advisor: LocalServices.getServices('user').roleId ?? '' },
     onSubmit: (values) => {
       // debugger;
       // Filter out empty values
@@ -417,7 +417,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       formik.setFieldValue('phone', filters.phone);
       formik.setFieldValue('customerEmail', filters.customerEmail);
       formik.setFieldValue('customer', filters.customer);
-      formik.setFieldValue('advisor', filters.advisor);
+      formik.setFieldValue('advisor', filters.advisor ?? LocalServices.getServices('user').roleId);
       formik.setFieldValue('visibility', filters.visibility);
     }
   }, []);
@@ -445,6 +445,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   return (
     <>
       <form onSubmit={formik.handleSubmit}>
+        {console.log(formik.values)}
         <FormControl fullWidth size="small" sx={{ marginBottom: '1.5rem' }}>
           <FormGroup>
             <FormControlLabel

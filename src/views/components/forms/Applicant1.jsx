@@ -264,11 +264,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={3}>
+              {console.log(formik.values?.personData?.dob, firstApplicantNewData?.personData?.dob)}
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`personData.dob`}
                 label={<Translations text="HOUSEHOLD.DOB" />}
-                serverData={formik.values?.personData?.dob}
+                serverData={moment(formik.values?.personData?.dob).format('YYYY-MM-DD')}
                 thirdPartyData={firstApplicantNewData?.personData?.dob}>
                 <CsTextFieldSM
                   fullWidth
@@ -432,7 +433,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 action={switchValueAction}
                 name="livingSituation.residenseSince"
                 label={<Translations text="HOUSEHOLD.RESIDENCE_SINCE" />}
-                serverData={formik.values?.livingSituation?.residenseSince}
+                serverData={moment(formik.values?.livingSituation?.residenseSince).format(
+                  'YYYY-MM-DD'
+                )}
                 thirdPartyData={firstApplicantNewData?.livingSituation?.residenseSince}>
                 <CsTextFieldSM
                   fullWidth
@@ -725,7 +728,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     action={switchValueAction}
                     name={`personData.notEUCitizen.inGermanySince`}
                     label={<Translations text="HOUSEHOLD.IN_GERMANY_SINCE" />}
-                    serverData={formik.values?.personData?.notEUCitizen?.inGermanySince}
+                    serverData={moment(
+                      formik.values?.personData?.notEUCitizen?.inGermanySince
+                    ).format('YYYY-MM-DD')}
                     thirdPartyData={
                       firstApplicantNewData?.personData?.notEUCitizen?.inGermanySince
                     }>
@@ -786,9 +791,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                         action={switchValueAction}
                         name={`personData.notEUCitizen.residencePermit.limitedTo`}
                         label={<Translations text="HOUSEHOLD.LIMITED_UNTILL" />}
-                        serverData={
+                        serverData={moment(
                           formik.values?.personData?.notEUCitizen?.residencePermit?.limitedTo
-                        }
+                        ).format('YYYY-MM-DD')}
                         thirdPartyData={
                           firstApplicantNewData?.personData?.notEUCitizen?.residencePermit
                             ?.limitedTo
@@ -844,10 +849,10 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                           action={switchValueAction}
                           name={`personData.notEUCitizen.residencePermit.workPermit.limitedTo`}
                           label={<Translations text="HOUSEHOLD.WORK_PERMIT_LIMITED_UNTILL" />}
-                          serverData={
+                          serverData={moment(
                             formik.values?.personData?.notEUCitizen?.residencePermit?.workPermit
                               ?.limitedTo
-                          }
+                          ).format('YYYY-MM-DD')}
                           thirdPartyData={
                             firstApplicantNewData?.personData?.notEUCitizen?.residencePermit
                               ?.workPermit?.limitedTo
@@ -1105,9 +1110,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       )}
                     </>
                   }
-                  serverData={
+                  serverData={moment(
                     formik.values?.financialData?.occupation?.employmentType?.employmentSince
-                  }
+                  ).format('YYYY-MM-DD')}
                   thirdPartyData={
                     firstApplicantNewData?.financialData?.occupation?.employmentType
                       ?.employmentSince
@@ -1234,9 +1239,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                           'SELBSTSTAENDIGER' && <Translations text="HOUSEHOLD.FRELANCER_SINCE" />}
                       </>
                     }
-                    serverData={
+                    serverData={moment(
                       formik.values?.financialData?.occupation?.independentActivity?.workingSince
-                    }
+                    ).format('YYYY-MM-DD')}
                     thirdPartyData={
                       firstApplicantNewData?.financialData?.occupation?.independentActivity
                         ?.workingSince
@@ -1367,10 +1372,10 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     action={switchValueAction}
                     name={`financialData.occupation.situationAfterRetirement.retirementDate`}
                     label={<Translations text="HOUSEHOLD.START_OF_RETIREMENT" />}
-                    serverData={
+                    serverData={moment(
                       formik.values?.financialData?.occupation?.situationAfterRetirement
                         ?.retirementDate
-                    }
+                    ).format('YYYY-MM-DD')}
                     thirdPartyData={
                       firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
                         ?.retirementDate
