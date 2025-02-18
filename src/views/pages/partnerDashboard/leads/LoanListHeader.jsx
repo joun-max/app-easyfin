@@ -388,21 +388,18 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
     plz: '',
     phone: '',
     customerEmail: '',
-    customer: '', //RoleID
-    advisor: '', //RoleID
+    customer: '', // RoleID
+    advisor: [], // Now an array
     stage: '',
     visibility: ''
   };
 
   const formik = useFormik({
-    initialValues: { ...filter, advisor: LocalServices.getServices('user').roleId ?? '' },
+    initialValues: { ...filter, advisor: [LocalServices.getServices('user').roleId] },
     onSubmit: (values) => {
-      // debugger;
-      // Filter out empty values
       const filteredValues = Object.fromEntries(
-        Object.entries(values).filter(([_, value]) => value.toString().trim() !== '') // Exclude empty strings
+        Object.entries(values).filter(([_, value]) => value !== '' && value.length !== 0) // Exclude empty values
       );
-      console.log(filteredValues);
       setFilters(filteredValues);
       window.localStorage.setItem('LoanListFilters', JSON.stringify(filteredValues));
       close();
@@ -411,14 +408,19 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
 
   useEffect(() => {
     if (Object.values(filters)) {
-      formik.setFieldValue('email', filters.email);
-      formik.setFieldValue('purpose', filters.purpose);
-      formik.setFieldValue('plz', filters.plz);
-      formik.setFieldValue('phone', filters.phone);
-      formik.setFieldValue('customerEmail', filters.customerEmail);
-      formik.setFieldValue('customer', filters.customer);
-      formik.setFieldValue('advisor', filters.advisor ?? LocalServices.getServices('user').roleId);
-      formik.setFieldValue('visibility', filters.visibility);
+      formik.setFieldValue('email', filters.email || '');
+      formik.setFieldValue('purpose', filters.purpose || '');
+      formik.setFieldValue('plz', filters.plz || '');
+      formik.setFieldValue('phone', filters.phone || '');
+      formik.setFieldValue('customerEmail', filters.customerEmail || '');
+      formik.setFieldValue('customer', filters.customer || '');
+      formik.setFieldValue(
+        'advisor',
+        Array.isArray(filters.advisor)
+          ? filters.advisor
+          : [filters.advisor] || [LocalServices.getServices('user').roleId]
+      );
+      formik.setFieldValue('visibility', filters.visibility || '');
     }
   }, []);
 
@@ -432,20 +434,19 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   };
 
   const getAdvisorName = () => {
-    let match = partners.find((partner) => partner?.id === formik.values?.advisor);
-
-    if (match) {
-      return match?.name;
-    }
-    if (formik?.values?.advisor === LocalServices.getServices('user').id) {
-      return LocalServices.getServices('user').name;
-    }
+    return formik.values.advisor
+      .map((id) => {
+        if (id === LocalServices.getServices('user').roleId) {
+          return LocalServices.getServices('user').name;
+        }
+        const match = partners.find((partner) => partner.id === id);
+        return match ? match.name : null;
+      })
+      .filter(Boolean);
   };
-
   return (
     <>
       <form onSubmit={formik.handleSubmit}>
-        
         <FormControl fullWidth size="small" sx={{ marginBottom: '1.5rem' }}>
           <FormGroup>
             <FormControlLabel
@@ -528,15 +529,38 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             fullWidth
             position="relative"
             error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
-            <Select name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
-              <MenuItem value={LocalServices.getServices('user').roleId}>
-                {LocalServices.getServices('user').name}
-              </MenuItem>
-              {partners &&
-                partners.map((partner) => {
-                  return <MenuItem value={partner.id}>{partner.name}</MenuItem>;
-                })}
-            </Select>
+            <Autocomplete
+              size="small"
+              multiple
+              options={[
+                {
+                  id: LocalServices.getServices('user').roleId,
+                  name: LocalServices.getServices('user').name
+                },
+                ...(partners || [])
+              ]}
+              getOptionLabel={(option) => option.name}
+              value={formik.values.advisor
+                .map((id) =>
+                  [
+                    {
+                      id: LocalServices.getServices('user').roleId,
+                      name: LocalServices.getServices('user').name
+                    },
+                    ...(partners || [])
+                  ].find((opt) => opt.id === id)
+                )
+                .filter(Boolean)}
+              onChange={(_, newValue) => {
+                formik.setFieldValue(
+                  'advisor',
+                  newValue.map((item) => item.id)
+                );
+              }}
+              isOptionEqualToValue={(option, value) => option.id === value.id}
+              clearOnEscape
+              renderInput={(params) => <TextField {...params} />}
+            />
             <FormHelperText className="form_error_absolute">
               {formik.touched.advisor && formik.errors.advisor}
             </FormHelperText>
