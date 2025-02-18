@@ -11,8 +11,12 @@ import {
   Box,
   TextField,
   Backdrop,
-  CircularProgress
+  CircularProgress,
+  Tooltip,
+  Grid
 } from '@mui/material';
+import { styled } from '@mui/system';
+import { Switch, switchClasses } from '@mui/base/Switch';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import BlauDirect from '@/images/BlauDirekt.png';
@@ -55,6 +59,7 @@ function BlauDirectIntigrations() {
   const schema = yup.object({
     name: yup.string().required('Feild is required')
   });
+  const label = { slotProps: { input: { 'aria-label': 'Demo switch' } } };
 
   const formik = useFormik({
     initialValues: { name: '' },
@@ -181,51 +186,71 @@ function BlauDirectIntigrations() {
               <>
                 {intigrationAccounts.map((item, index) => {
                   return (
-                    <Stack
-                      direction="row"
-                      // justifyContent="space-between"
-                      gap={2}
+                    <Grid
+                      container
                       alignItems="center"
+                      direction="row"
                       key={index}
                       mb={3}
-                      flexWrap="wrap"
-                      // borderBottom="1px solid #999"
+                      borderBottom="1px solid #999"
                       pb={3}>
-                      <Box>
+                      <Grid item xs={4}>
                         <Typography as="p" variant="label2">
+                          <Icon
+                            icon="lets-icons:check-fill"
+                            width="28"
+                            height="28"
+                            style={{ color: 'rgb(40 199 111)', verticalAlign: 'middle' }}
+                          />
                           {item?.settings?.label}
                         </Typography>
-                      </Box>
-                      {item?.settings?.services?.baufismart && (
-                        <Box marginLeft="auto">
-                          <Chip
-                            color="warning"
-                            label="Baufismart"
-                            size="small"
-                            sx={{ borderRadius: '5px', fontSize: '13px' }}
-                          />
-                        </Box>
-                      )}
-                      {item?.settings?.services?.kreditsmart && (
-                        <Box marginLeft="auto">
-                          <Chip
-                            color="info"
-                            label="Kreditsmart"
-                            size="small"
-                            sx={{ borderRadius: '5px', fontSize: '13px' }}
-                          />
-                        </Box>
-                      )}
+                      </Grid>
 
-                      <Box marginLeft="auto">
+                      <Grid item xs={2} marginLeft="auto">
                         <Typography as="p" variant="subtitle1">
                           {item?.settings?.partnerId}
                         </Typography>
-                      </Box>
-                      <Box marginLeft="auto">
+                      </Grid>
+                      <Grid item xs={5}>
+                        <Tooltip placement="top-start" title="Environment" arrow>
+                          <Stack direction="row" alignItems="center">
+                            <Typography
+                              as="p"
+                              variant="label4"
+                              color={item?.settings?.mode === true ? 'secondary' : 'success'}>
+                              Test
+                            </Typography>
+                            {/* <Switch
+                              color="success"
+                              value={item?._id}
+                              checked={item?.settings?.mode}
+                              onChange={handleModeChange}
+                            /> */}
+                            <Switch
+                              checked={item?.settings?.mode}
+                              onChange={(e) => handleModeChange(e, item?._id)}
+                              slots={{
+                                root: Root
+                              }}
+                              {...label}
+                            />
+                            <Typography
+                              as="p"
+                              variant="label4"
+                              color={
+                                item?.settings?.mode === false || !item?.settings?.mode
+                                  ? 'secondary'
+                                  : 'success.main'
+                              }>
+                              Live
+                            </Typography>
+                          </Stack>
+                        </Tooltip>
+                      </Grid>
+                      <Grid item xs={1} marginLeft="auto">
                         <Icon icon="tabler:trash" color="#ccc" style={{ cursor: 'pointer' }} />
-                      </Box>
-                    </Stack>
+                      </Grid>
+                    </Grid>
                   );
                 })}
               </>
@@ -297,3 +322,114 @@ function BlauDirectIntigrations() {
 }
 
 export default BlauDirectIntigrations;
+
+const blue = {
+  200: '#28C76F',
+  500: '#28C76F',
+  700: '#28C76F'
+};
+
+const grey = {
+  50: '#F3F6F9',
+  100: '#E5EAF2',
+  200: '#DAE2ED',
+  300: '#C7D0DD',
+  400: '#B0B8C4',
+  500: '#9DA8B7',
+  600: '#6B7A90',
+  700: '#434D5B',
+  800: '#303740',
+  900: '#1C2025'
+};
+
+const Root = styled('span')(
+  ({ theme }) => `
+  box-sizing: border-box;
+  font-size: 0;
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 24px;
+  margin: 10px;
+  cursor: pointer;
+
+  &.${switchClasses.disabled} {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  & .${switchClasses.track} {
+    box-sizing: border-box;
+    background: ${theme.palette.mode === 'dark' ? grey[900] : grey[50]};
+    border: 1px solid ${theme.palette.mode === 'dark' ? grey[800] : grey[200]};
+    border-radius: 24px;
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 120ms;
+    box-shadow: inset 0px 1px 1px ${
+      theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.05)'
+    };
+  }
+
+  &:hover .${switchClasses.track} {
+    background: ${theme.palette.mode === 'dark' ? grey[800] : grey[100]};
+    border-color: ${theme.palette.mode === 'dark' ? grey[600] : grey[300]};
+  }
+
+  &.${switchClasses.focusVisible} .${switchClasses.track} {
+    box-shadow: 0 0 0 3px ${theme.palette.mode === 'dark' ? blue[700] : blue[200]};
+  }
+
+  & .${switchClasses.thumb} {
+    box-sizing: border-box;
+    border: 1px solid ${theme.palette.mode === 'dark' ? grey[800] : grey[200]};
+    display: block;
+    width: 16px;
+    height: 16px;
+    top: 4px;
+    left: 4px;
+    border-radius: 16px;
+    background-color: #FFF;
+    position: relative;
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 120ms;
+    box-shadow: 0px 1px 2px ${
+      theme.palette.mode === 'dark' ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.1)'
+    };
+  }
+
+  &.${switchClasses.checked} {
+    .${switchClasses.thumb} {
+      left: 18px;
+      background-color: #fff;
+      box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .${switchClasses.track} {
+      border: none;
+      background: ${blue[500]};
+    }
+  }
+
+  &:hover .${switchClasses.checked} .${switchClasses.track} {
+    background: ${blue[700]};
+  }
+
+  & .${switchClasses.input} {
+    cursor: inherit;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    z-index: 1;
+    margin: 0;
+  }
+  `
+);
