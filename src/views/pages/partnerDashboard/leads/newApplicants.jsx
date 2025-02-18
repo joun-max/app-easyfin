@@ -78,7 +78,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [anchorEl, setAnchorEl] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
-  const [filters, setFilters] = useState({});
+  const [filters, setFilters] = useState({ advisor: LocalServices.getServices('user').roleId });
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
@@ -186,7 +186,7 @@ const NewApplicants = ({ customers, partners }) => {
   useEffect(() => {
     if (window.localStorage.getItem('LoanListFilters')) {
       let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
-      setFilters(filter);
+      setFilters((prev) => ({ ...prev, ...filter }));
     }
   }, [reload]);
   0;
@@ -616,7 +616,7 @@ const NewApplicants = ({ customers, partners }) => {
                               title={
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                                   {row?.phone}
-                                  {console.log(row?.phone)}
+                                 
                                   <IconButton
                                     onClick={() => handleCopy(row)}
                                     size="small"

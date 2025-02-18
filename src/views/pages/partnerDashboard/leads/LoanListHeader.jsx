@@ -53,7 +53,7 @@ const LoanListHeader = (props) => {
   const [clearSearch, setClearSearch] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const router = useRouter();
-
+  const defaultAdvisor = LocalServices.getServices('user').roleId;
   const { q } = router.query;
   const theme = useTheme();
   const mediaBTWSmMd = useMediaQuery((theme) => theme.breakpoints.between('sm', 'md'));
@@ -65,6 +65,10 @@ const LoanListHeader = (props) => {
 
   const [openExtraFilter, setOpenExtraFilter] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
+
+  useEffect(() => {
+    if (defaultAdvisor) props.setFilters((prev) => ({ ...prev, advisor: [defaultAdvisor] }));
+  }, []);
 
   const handleFilterPoperClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -382,6 +386,7 @@ const LoanListHeader = (props) => {
 export default LoanListHeader;
 
 const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFilterSideBar }) => {
+  const defaultAdvisor = LocalServices.getServices('user').roleId;
   const filter = {
     email: '',
     purpose: '',
@@ -395,7 +400,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   };
 
   const formik = useFormik({
-    initialValues: { ...filter, advisor: LocalServices.getServices('user').roleId ?? '' },
+    initialValues: { ...filter, advisor: [defaultAdvisor] },
     onSubmit: (values) => {
       // debugger;
       // Filter out empty values
@@ -410,15 +415,21 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   });
 
   useEffect(() => {
+    if (defaultAdvisor) setFilters((prev) => ({ ...prev, advisor: formik.advisor }));
     if (Object.values(filters)) {
-      formik.setFieldValue('email', filters.email);
-      formik.setFieldValue('purpose', filters.purpose);
-      formik.setFieldValue('plz', filters.plz);
-      formik.setFieldValue('phone', filters.phone);
-      formik.setFieldValue('customerEmail', filters.customerEmail);
-      formik.setFieldValue('customer', filters.customer);
-      formik.setFieldValue('advisor', filters.advisor ?? LocalServices.getServices('user').roleId);
-      formik.setFieldValue('visibility', filters.visibility);
+      formik.setFieldValue('email', filters.email || '');
+      formik.setFieldValue('purpose', filters.purpose || '');
+      formik.setFieldValue('plz', filters.plz || '');
+      formik.setFieldValue('phone', filters.phone || '');
+      formik.setFieldValue('customerEmail', filters.customerEmail || '');
+      formik.setFieldValue('customer', filters.customer || '');
+      formik.setFieldValue(
+        'advisor',
+        Array.isArray(filters.advisor) && filters.advisor.length
+          ? [...new Set([defaultAdvisor, ...filters.advisor])] // Ensure default is always present
+          : [defaultAdvisor]
+      );
+      formik.setFieldValue('visibility', filters.visibility || '');
     }
   }, []);
 
@@ -639,16 +650,26 @@ const ShowFilters = ({
     setIteration(show);
   }, [show]);
 
-  const getAdvisorName = (roleId) => {
-    let match = partners.find((partner) => partner?.id === roleId);
-    console.log('match', match);
-    if (match) {
-      return match?.name;
+  const getAdvisorName = (roleIds) => {
+    if (!Array.isArray(roleIds)) {
+      roleIds = [roleIds]; // Ensure it's always an array
     }
-    if (roleId === LocalServices.getServices('user').roleId) {
-      return LocalServices.getServices('user').name;
-    }
-    return '';
+
+    let advisorNames = roleIds
+      .map((roleId) => {
+        let match = partners.find((partner) => partner?.id === roleId);
+        if (match) {
+          return match?.name;
+        }
+        if (roleId === LocalServices.getServices('user').roleId) {
+          return LocalServices.getServices('user').name;
+        }
+        return '';
+      })
+      .filter(Boolean) // Remove empty values
+      .join(', ');
+
+    return advisorNames || ''; // Return empty string if no match
   };
 
   const customerName = () => {
