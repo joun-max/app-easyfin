@@ -66,6 +66,7 @@ import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
 
 const NewApplicants = ({ customers, partners }) => {
+  const theme = useTheme();
   const [loading, setLoading] = useState(true);
   const [viewLoading, setViewLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
@@ -91,6 +92,15 @@ const NewApplicants = ({ customers, partners }) => {
   const [alignment, setAlignment] = React.useState('listView');
   const [kanbanViewData, setKanbanViewData] = useState(null);
   const [savingLoading, setSavingLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (row) => {
+    if (row?.email) {
+      navigator.clipboard.writeText(row.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000); // Reset after 2 seconds
+    }
+  };
 
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
@@ -181,7 +191,6 @@ const NewApplicants = ({ customers, partners }) => {
   }, [reload]);
   0;
   useEffect(() => {
-    
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
       getApplications(page);
@@ -564,32 +573,78 @@ const NewApplicants = ({ customers, partners }) => {
                         </Typography>
                       </TableCell>
                       <TableCell align="left">
-                        {!row?.firstName ? (
-                          '-'
-                        ) : (
+                        {row?.firstName && (
                           <Typography as="p" variant="label2">
                             {row?.firstName + ' ' + row?.lastName}
                           </Typography>
                         )}
                       </TableCell>
                       <TableCell align="left">
-                        {!row?.email ? (
-                          '-'
-                        ) : (
-                          <Typography as="p" variant="label2">
-                            {row?.email}
-                          </Typography>
-                        )}
+                        <Stack direction={'row'} alignItems={'center'} gap={5}>
+                          {row?.email && (
+                            <Tooltip
+                              title={
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                  {row?.email}
+                                  <IconButton
+                                    onClick={() => handleCopy(row)}
+                                    size="small"
+                                    sx={{ color: 'white' }}>
+                                    <Icon
+                                      icon={copied ? 'mdi:check' : 'mdi:content-copy'}
+                                      width="18"
+                                      height="18"
+                                    />
+                                  </IconButton>
+                                </div>
+                              }
+                              placement="top">
+                              <Typography
+                                as="a"
+                                href={`mailto:${row.email}`}
+                                variant="label2"
+                                sx={{
+                                  cursor: 'pointer',
+                                  '&:hover': { color: theme.palette.primary.main }
+                                }}>
+                                <Icon icon="line-md:email" width="25" height="25" />
+                              </Typography>
+                            </Tooltip>
+                          )}
+                          {row?.phone && row?.phone.trim() !== '' && (
+                            <Tooltip
+                              title={
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                  {row?.phone}
+                                  {console.log(row?.phone)}
+                                  <IconButton
+                                    onClick={() => handleCopy(row)}
+                                    size="small"
+                                    sx={{ color: 'white' }}>
+                                    <Icon
+                                      icon={copied ? 'mdi:check' : 'mdi:content-copy'}
+                                      width="18"
+                                      height="18"
+                                    />
+                                  </IconButton>
+                                </div>
+                              }
+                              placement="top">
+                              <Typography
+                                as="a"
+                                href={`tel:${row.phone}`}
+                                variant="label2"
+                                sx={{
+                                  cursor: 'pointer',
+                                  '&:hover': { color: theme.palette.primary.main }
+                                }}>
+                                <Icon icon="line-md:phone" width="25" height="25" />
+                              </Typography>
+                            </Tooltip>
+                          )}
+                        </Stack>
                       </TableCell>
-                      <TableCell align="left">
-                        {!row?.phone ? (
-                          '-'
-                        ) : (
-                          <Typography as="p" variant="label2">
-                            {row?.phone}{' '}
-                          </Typography>
-                        )}
-                      </TableCell>
+
                       <TableCell align="left">
                         {!row?.purpose ? (
                           '-'
@@ -634,23 +689,34 @@ const NewApplicants = ({ customers, partners }) => {
                         </Typography>
                       </TableCell>
                       <TableCell align="left">
-                        {!row?.address?.plz ? (
-                          '-'
-                        ) : (
-                          <Typography as="p" variant="label2">
-                            {row?.address?.plz}{' '}
-                          </Typography>
-                        )}
+                        <Stack direction="row" alignItems={'center'}>
+                          {!row?.address?.ort ? (
+                            '-'
+                          ) : (
+                            <Tooltip title={row?.address?.ort} placement="top">
+                              <Typography
+                                as="p"
+                                variant="label2"
+                                sx={{
+                                  maxWidth: '100px',
+                                  whiteSpace: 'nowrap',
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis'
+                                }}>
+                                {row?.address?.ort} ,
+                              </Typography>
+                            </Tooltip>
+                          )}
+                          {!row?.address?.plz ? (
+                            '-'
+                          ) : (
+                            <Typography as="p" variant="label2" ml={1}>
+                              {row?.address?.plz}{' '}
+                            </Typography>
+                          )}
+                        </Stack>
                       </TableCell>
-                      <TableCell align="left">
-                        {!row?.address?.ort ? (
-                          '-'
-                        ) : (
-                          <Typography as="p" variant="label2">
-                            {row?.address?.ort}
-                          </Typography>
-                        )}
-                      </TableCell>
+
                       <TableCell align="left">
                         {!row?.createdAt ? (
                           '-'
@@ -1061,7 +1127,7 @@ const headCells = [
     disablePadding: true,
     sorting: false,
     label: 'case Id',
-    width: '120px',
+    width: '100px',
     position: {}
   },
   {
@@ -1070,7 +1136,7 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: <Translations text="APPLICANT" />,
-    width: '170px',
+    width: '130px',
     position: {}
   },
   {
@@ -1078,16 +1144,11 @@ const headCells = [
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: <Translations text="COMMON.EMAIL" />,
-    width: '250px',
-    position: {}
-  },
-  {
-    id: 'phone',
-    numeric: true,
-    disablePadding: false,
-    sorting: false,
-    label: <Translations text="COMMON.PHONE" />,
+    label: (
+      <>
+        <Translations text="COMMON.EMAIL" /> / <Translations text="COMMON.PHONE" />
+      </>
+    ),
     width: '150px',
     position: {}
   },
@@ -1124,17 +1185,8 @@ const headCells = [
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: <Translations text="COMMON.ADDRESS.ZIP" />,
+    label: <Translations text="COMMON.ADDRESS.ADDRESS" />,
     width: '100px',
-    position: {}
-  },
-  {
-    id: 'address.ort',
-    numeric: false,
-    sorting: false,
-    disablePadding: false,
-    label: <Translations text="COMMON.ADDRESS.CITY" />,
-    width: '150px',
     position: {}
   },
   {

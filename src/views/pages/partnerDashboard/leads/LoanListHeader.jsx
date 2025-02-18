@@ -445,7 +445,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   return (
     <>
       <form onSubmit={formik.handleSubmit}>
-        {console.log(formik.values)}
+        
         <FormControl fullWidth size="small" sx={{ marginBottom: '1.5rem' }}>
           <FormGroup>
             <FormControlLabel
