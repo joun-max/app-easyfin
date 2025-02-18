@@ -9,7 +9,8 @@ import {
   IconButton,
   Backdrop,
   Chip,
-  CircularProgress
+  CircularProgress,
+  Tooltip
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -85,7 +86,23 @@ const List = () => {
       field: 'email',
       headerName: 'E-mail',
       width: 200,
-
+      renderCell: ({ row }) => {
+        return (
+          <Tooltip placement="top" title={row?.email}>
+            <Typography
+            fontWeight={600}
+              as="span"
+              sx={{
+                maxWidth: '200px',
+                width: 'fit-content',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}>
+              {row?.email}
+            </Typography>
+          </Tooltip>
+        );
+      },
       disableColumnMenu: true,
       sortable: false
     },

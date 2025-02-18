@@ -234,7 +234,7 @@ const AllPartners = () => {
       disableColumnMenu: true,
       sortable: false,
       renderCell: (index) => (
-        <Typography as="span">{index.api.getRowIndex(index.row.id) + 1}</Typography>
+        <Typography as="span">{index.api.getRowIndex(index?.row.id) + 1}</Typography>
       )
     },
     {
@@ -244,7 +244,7 @@ const AllPartners = () => {
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-        return <Typography as="span">{row.name}</Typography>;
+        return <Typography as="span">{row?.name}</Typography>;
       }
     },
 
@@ -255,17 +255,30 @@ const AllPartners = () => {
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-        return <Typography as="span">{row.email}</Typography>;
+        return (
+          <Tooltip placement="top" title={row?.email}>
+            <Typography
+              as="span"
+              sx={{
+                maxWidth: '200px',
+                width: 'fit-content',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}>
+              {row?.email}
+            </Typography>
+          </Tooltip>
+        );
       }
     },
     {
       field: 'phoneNumber',
       headerName: <Translations text="COMMON.PHONE" />,
-      width: 200,
+      width: 150,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-        return <Typography as="span">{row.phoneNumber}</Typography>;
+        return <Typography as="span">{row?.phoneNumber}</Typography>;
       }
     },
     {
@@ -283,7 +296,7 @@ const AllPartners = () => {
       }
     },
     {
-      field: 'crdeatedAt',
+      field: 'updatedAt',
       headerName: <Translations text="COMMON.UPDATED_AT" />,
       disableColumnMenu: true,
       sortable: false,
@@ -463,7 +476,6 @@ const AllPartners = () => {
       <Card>
         <CardContent sx={{ padding: 0 }}>
           <DataGrid
-            
             getRowId={(row) => row.id}
             autoHeight
             rowHeight={62}
