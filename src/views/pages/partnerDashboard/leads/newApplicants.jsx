@@ -76,6 +76,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
+  const [anchorElContact, setAnchorElContact] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
   const [filters, setFilters] = useState({ advisor: LocalServices.getServices('user').roleId });
@@ -127,6 +128,12 @@ const NewApplicants = ({ customers, partners }) => {
   };
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
+  };
+  const handleContactClick = (id, event) => {
+    setAnchorElContact((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
+  const handleContactClose = (id) => {
+    setAnchorElContact((prev) => ({ ...prev, [id]: null }));
   };
 
   const handleOpenDeleteConfirmation = (v) => {
@@ -580,69 +587,89 @@ const NewApplicants = ({ customers, partners }) => {
                         )}
                       </TableCell>
                       <TableCell align="left">
-                        <Stack direction={'row'} alignItems={'center'} gap={5}>
+                        <Stack
+                          onClick={(e) => handleContactClick(row.id, e)}
+                          direction={'row'}
+                          alignItems={'center'}
+                          gap={2}
+                          sx={{
+                            cursor: 'pointer',
+                            '&:hover': { color: theme.palette.primary.main }
+                          }}>
                           {row?.email && (
-                            <Tooltip
-                              title={
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                  {row?.email}
-                                  <IconButton
-                                    onClick={() => handleCopy(row)}
-                                    size="small"
-                                    sx={{ color: 'white' }}>
-                                    <Icon
-                                      icon={copied ? 'mdi:check' : 'mdi:content-copy'}
-                                      width="18"
-                                      height="18"
-                                    />
-                                  </IconButton>
-                                </div>
-                              }
-                              placement="top">
-                              <Typography
-                                as="a"
-                                href={`mailto:${row.email}`}
-                                variant="label2"
-                                sx={{
-                                  cursor: 'pointer',
-                                  '&:hover': { color: theme.palette.primary.main }
-                                }}>
-                                <Icon icon="line-md:email" width="25" height="25" />
-                              </Typography>
-                            </Tooltip>
+                            <Typography
+                              as="p"
+                              // href={`mailto:${row.email}`}
+                              variant="label2"
+                              sx={{
+                                cursor: 'pointer',
+                                color: 'inherit'
+                                // '&:hover': { color: theme.palette.primary.main }
+                              }}>
+                              <Icon icon="line-md:email" width="25" height="25" />
+                            </Typography>
                           )}
                           {row?.phone && row?.phone.trim() !== '' && (
-                            <Tooltip
-                              title={
-                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                  {row?.phone}
-                                 
-                                  <IconButton
-                                    onClick={() => handleCopy(row)}
-                                    size="small"
-                                    sx={{ color: 'white' }}>
-                                    <Icon
-                                      icon={copied ? 'mdi:check' : 'mdi:content-copy'}
-                                      width="18"
-                                      height="18"
-                                    />
-                                  </IconButton>
-                                </div>
-                              }
-                              placement="top">
-                              <Typography
-                                as="a"
-                                href={`tel:${row.phone}`}
-                                variant="label2"
-                                sx={{
-                                  cursor: 'pointer',
-                                  '&:hover': { color: theme.palette.primary.main }
-                                }}>
-                                <Icon icon="line-md:phone" width="25" height="25" />
-                              </Typography>
-                            </Tooltip>
+                            <Typography
+                              as="p"
+                              // href={`tel:${row.phone}`}
+                              variant="label2"
+                              sx={{
+                                cursor: 'pointer',
+                                color: 'inherit'
+                                // '&:hover': { color: theme.palette.primary.main }
+                              }}>
+                              <Icon icon="line-md:phone" width="25" height="25" />
+                            </Typography>
                           )}
                         </Stack>
+                        {(row?.email || row?.phone) && (
+                          <Box>
+                            <Menu
+                              id={`b-${row.id}`}
+                              anchorEl={anchorElContact[row.id]}
+                              open={Boolean(anchorElContact[row.id])}
+                              onClose={(e) => handleContactClose(row.id, e)}
+                              MenuListProps={{
+                                'aria-labelledby': 'basic-button'
+                              }}>
+                              {row?.email && (
+                                <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
+                                  <MenuItem
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      setExportSideBar(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="line-md:email"
+                                      width="20"
+                                      height="20"
+                                      style={{ marginRight: '10px' }}
+                                    />{' '}
+                                    {row?.email}
+                                  </MenuItem>
+                                </Link>
+                              )}
+                              {row?.phone && row?.phone.trim() !== '' && (
+                                <Link href={`tel:${row.phone}`} style={{ display: 'block' }}>
+                                  <MenuItem
+                                    onClick={(e) => {
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="line-md:phone"
+                                      width="20"
+                                      height="20"
+                                      style={{ marginRight: '10px' }}
+                                    />
+                                    {row?.phone}
+                                  </MenuItem>
+                                </Link>
+                              )}
+                            </Menu>
+                          </Box>
+                        )}
                       </TableCell>
 
                       <TableCell align="left">
@@ -654,7 +681,8 @@ const NewApplicants = ({ customers, partners }) => {
                               as="p"
                               variant="label2"
                               sx={{
-                                width: '150px',
+                                width: 'fit-content',
+                                maxWidth: '150px',
                                 whiteSpace: 'nowrap',
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
@@ -672,9 +700,9 @@ const NewApplicants = ({ customers, partners }) => {
                           sx={{
                             background: `rgba(${colorCode[row?.stage]},.1)`,
                             color: `rgb(${colorCode[row?.stage]})`,
-                            padding: '8px 10px',
+                            padding: '6px 8px',
                             borderRadius: '8px',
-                            width: '200px',
+                            width: '230px',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
@@ -689,7 +717,14 @@ const NewApplicants = ({ customers, partners }) => {
                         </Typography>
                       </TableCell>
                       <TableCell align="left">
-                        <Stack direction="row" alignItems={'center'}>
+                        <Stack direction="row" alignItems={'center'} gap={1}>
+                          {!row?.address?.plz ? (
+                            '-'
+                          ) : (
+                            <Typography as="p" variant="label2" ml={1}>
+                              {row?.address?.plz},{' '}
+                            </Typography>
+                          )}
                           {!row?.address?.ort ? (
                             '-'
                           ) : (
@@ -703,16 +738,9 @@ const NewApplicants = ({ customers, partners }) => {
                                   overflow: 'hidden',
                                   textOverflow: 'ellipsis'
                                 }}>
-                                {row?.address?.ort} ,
+                                {row?.address?.ort}
                               </Typography>
                             </Tooltip>
-                          )}
-                          {!row?.address?.plz ? (
-                            '-'
-                          ) : (
-                            <Typography as="p" variant="label2" ml={1}>
-                              {row?.address?.plz}{' '}
-                            </Typography>
                           )}
                         </Stack>
                       </TableCell>
@@ -1146,10 +1174,10 @@ const headCells = [
     disablePadding: false,
     label: (
       <>
-        <Translations text="COMMON.EMAIL" /> / <Translations text="COMMON.PHONE" />
+        <Translations text="COMMON.CONTACT" />
       </>
     ),
-    width: '150px',
+    width: '100px',
     position: {}
   },
   {

@@ -60,7 +60,7 @@ function FinanceRequest({ finAmount }) {
         applicantData?.financeRequirement?.financingModules,
         importData?.financeRequirement?.financingModules
       );
-      
+
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -92,7 +92,14 @@ function FinanceRequest({ finAmount }) {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSideBar = (comp, mode = undefined, modul = undefined) => {
-    if (applicantData?.financeRequirement?.financingModules?.length < 5) {
+    console.log(
+      'applicantData?.financeRequirement?.financingModules',
+      applicantData?.financeRequirement?.financingModules
+    );
+    if (
+      !applicantData?.financeRequirement?.financingModules ||
+      applicantData.financeRequirement.financingModules.length < 5
+    ) {
       setSideBar(true);
       setActiveComponent(comp);
       setOpen(false);
@@ -288,7 +295,6 @@ function FinanceRequest({ finAmount }) {
         ? finModule?.repaymentRequest?.RepaymentRateInPercent + ' %'
         : '';
     } else {
-  
       return finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent
         ? finModule?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent + ' %'
         : '';

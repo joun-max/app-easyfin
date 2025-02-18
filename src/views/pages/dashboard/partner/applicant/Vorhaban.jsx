@@ -197,7 +197,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
 
   useEffect(() => {
     let financingModules = applicantData?.financeRequirement?.financingModules;
-    let sum = financingModules.reduce((sum, loan) => {
+    let sum = financingModules && financingModules?.reduce((sum, loan) => {
       return sum + (loan.loanAmount || 0);
     }, 0);
     // setCaculationResults((prev) => ({ ...prev, loanAmount: sum }));aa
