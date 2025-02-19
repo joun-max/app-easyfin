@@ -991,7 +991,7 @@ function LoanApplication({ id }) {
               <Review data={diffrenceData} />
             </Box>
           )} */}
-          {true && (
+          {/* {true && (
             <Box
               as={Card}
               boxShadow={4}
@@ -1033,7 +1033,7 @@ function LoanApplication({ id }) {
                 </ul>
               </Box>
             </Box>
-          )}
+          )} */}
         </Grid>
       </Grid>
 
