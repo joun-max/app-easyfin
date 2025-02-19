@@ -170,7 +170,7 @@ const LoanListHeader = (props) => {
           obj[key] = fill[key];
           return obj;
         }, {});
-      setFilters(thisIsObject);
+      setFilters((prev) => ({ ...prev, ...thisIsObject }));
       window.localStorage.setItem('LoanListFilters', JSON.stringify(thisIsObject));
     }
   };
@@ -412,7 +412,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   });
 
   useEffect(() => {
-    if (defaultAdvisor) setFilters((prev) => ({ ...prev, advisor: formik.advisor }));
+    // if (defaultAdvisor) setFilters((prev) => ({ ...prev, advisor: formik.advisor }));
     if (Object.values(filters)) {
       formik.setFieldValue('email', filters.email || '');
       formik.setFieldValue('purpose', filters.purpose || '');
