@@ -1,6 +1,7 @@
 import CardStatsHorizontal from '@/views/components/Cards/CardStatsHorizontal';
 import AnalyticCard from '@/views/components/AnalyticCard';
 import KanbanBoard from '@/views/pages/kanban/KanbanBoard';
+import Europace from '@/images/europace.png';
 import {
   Grid,
   Button,
@@ -9,16 +10,26 @@ import {
   Stack,
   Box,
   Typography,
-  IconButton
+  IconButton,
+  Card,
+  CardHeader,
+  CardContent,
+  Backdrop,
+  CircularProgress
 } from '@mui/material';
 import { CsTextField } from '@/@core/components/styledComponents';
 import LeadForm from '@/views/components/forms/LeadForm';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Translations from '@/layouts/components/Translations';
 import { Icon } from '@iconify/react';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import Image from 'next/image';
+import { EuropaceLogin, EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
 
 const Dashboard = () => {
+  const [integrations, seIntegrations] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [bLoading, setBLoading] = useState(false);
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
   };
@@ -42,45 +53,142 @@ const Dashboard = () => {
       avatarColor: 'error',
       title: <Translations text="MENU.LOAN_APPLICATION" />,
       icon: 'tabler:clipboard-list'
-    },
-    {
-      stats: '5',
-      title: <Translations text="INTEGRATIONS" />,
-      avatarColor: 'warning',
-      icon: 'lets-icons:setting-line-light'
     }
   ];
+
+  const getEuropaceAccountList = () => {
+    setLoading(true);
+    setTimeout(() => {
+      EurospaceIntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            seIntegrations(res.data?.integrations);
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoading(false);
+        });
+    }, 500);
+  };
+
+  useEffect(() => {
+    getEuropaceAccountList();
+  }, []);
+
+  const loginToEuropace = async (data) => {
+    try {
+      setBLoading(true);
+      let res = await EuropaceLogin(data._id);
+      if (res && res.success) {
+        let otp = res.data.opt;
+        let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
+        window.open(url, 'blank');
+        setBLoading(false);
+      } else {
+        toast.error('Europace login service is unavailable. Please try again');
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBLoading(false);
+    }
+  };
 
   return (
     <>
       <Grid container spacing={8} mb={12}>
-        <Grid item xs={12} sm={4}>
-          <ErrorBoundary>
-            <AnalyticCard title="Anträge" subtitle="" percentage="6" />
-          </ErrorBoundary>
-        </Grid>
-        <Grid item xs={12} sm={4}>
-          <ErrorBoundary>
-            <AnalyticCard title="Bestandsübertragungen" percentage="85" />
-          </ErrorBoundary>
-        </Grid>
-        <Grid item xs={12} sm={4}>
-          <ErrorBoundary>
-            <AnalyticCard title="Ranking" percentage="90" />
-          </ErrorBoundary>
-        </Grid>
-      </Grid>
-      <Grid container spacing={8} mb={12}>
-        {statsHorizontal.map((item) => {
-          return (
-            <Grid item xs={12} sm={3}>
+        <Grid item xs={12} sm={6} md={8}>
+          <Grid container spacing={8} mb={12}>
+            <Grid item xs={12} sm={12} md={4}>
               <ErrorBoundary>
-                <CardStatsHorizontal data={item} />
+                <AnalyticCard title="Anträge" subtitle="" percentage="6" />
               </ErrorBoundary>
             </Grid>
-          );
-        })}
+            <Grid item xs={12} sm={12} md={4}>
+              <ErrorBoundary>
+                <AnalyticCard title="Bestandsübertragungen" percentage="85" />
+              </ErrorBoundary>
+            </Grid>
+            <Grid item xs={12} sm={12} md={4}>
+              <ErrorBoundary>
+                <AnalyticCard title="Ranking" percentage="90" />
+              </ErrorBoundary>
+            </Grid>
+            {statsHorizontal.map((item) => {
+              return (
+                <Grid item xs={12} sm={12} md={4}>
+                  <ErrorBoundary>
+                    <CardStatsHorizontal data={item} />
+                  </ErrorBoundary>
+                </Grid>
+              );
+            })}
+          </Grid>
+        </Grid>
+        <Grid item xs={12} sm={6} md={4}>
+          <Card sx={{ height: '89%' }}>
+            <CardContent>
+              <Typography variant="h4" textAlign="left">
+                {'Integrations'}
+              </Typography>
+              {!loading && (
+                <Box
+                  mt={4}
+                  sx={{
+                    minHeight: '100%',
+                    maxHeight: '300px',
+                    overflowX: 'hidden',
+                    overflowY: 'auto'
+                  }}>
+                  {integrations &&
+                    integrations.map((item, index) => {
+                      return (
+                        <Stack
+                          direction={'row'}
+                          alignItems={'center'}
+                          justifyContent={'space-between'}>
+                          <Box
+                            sx={{
+                              display: 'flex',
+                              flexDirection: 'row',
+                              alignItems: 'center',
+                              gap: 2
+                            }}>
+                            <Image src={Europace} width={20} height={20} alt="icon" />
+                            <Typography as="span"> {item?.settings?.label}</Typography>
+                          </Box>
+                          <Box>
+                            <Typography as="span"> {item?.settings?.partnerId}</Typography>
+                          </Box>
+                          <Box>
+                            <IconButton size="small" onClick={() => loginToEuropace(item)}>
+                              <Icon icon="uil:external-link-alt" width="25" height="25" />
+                            </IconButton>
+                          </Box>
+                        </Stack>
+                      );
+                    })}
+                </Box>
+              )}
+
+              {loading && (
+                <Stack
+                  direction="column"
+                  justifyContent={'center'}
+                  alignItems={'center'}
+                  sx={{ height: '250px' }}>
+                  <CircularProgress />
+                </Stack>
+              )}
+            </CardContent>
+          </Card>
+        </Grid>
       </Grid>
+      <Backdrop open={bLoading}>
+        <CircularProgress />
+      </Backdrop>
       <ErrorBoundary>
         <KanbanBoard q="" filters={[]} rowsPerPage={25} />
       </ErrorBoundary>

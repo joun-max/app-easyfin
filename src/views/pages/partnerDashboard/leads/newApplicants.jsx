@@ -648,19 +648,25 @@ const NewApplicants = ({ customers, partners }) => {
                                   onClick={(e) => {
                                     handleActionClose(row.id, e);
                                   }}>
+                                  <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
+                                    <Icon
+                                      icon="line-md:email"
+                                      width="18"
+                                      height="18"
+                                      style={{ marginRight: '5px' }}
+                                    />
+                                    {row?.email}
+                                  </Link>
                                   <IconButton
                                     onClick={() => handleCopy(row, 'email')}
                                     size="small"
-                                    style={{ marginRight: '5px' }}>
+                                    style={{ marginLeft: '15px' }}>
                                     <Icon
                                       icon={copied ? 'mdi:check' : 'mdi:content-copy'}
                                       width="18"
                                       height="18"
                                     />
                                   </IconButton>{' '}
-                                  <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
-                                    {row?.email}
-                                  </Link>
                                 </MenuItem>
                               )}
                               {row?.phone && row?.phone.trim() !== '' && (
@@ -668,19 +674,25 @@ const NewApplicants = ({ customers, partners }) => {
                                   onClick={(e) => {
                                     handleActionClose(row.id, e);
                                   }}>
+                                  <Link href={`tel:${row.phone}`} style={{ display: 'block' }}>
+                                    <Icon
+                                      icon="line-md:phone"
+                                      width="18"
+                                      height="18"
+                                      style={{ marginRight: '5px' }}
+                                    />
+                                    {row?.phone}
+                                  </Link>
                                   <IconButton
                                     onClick={() => handleCopy(row, 'phone')}
                                     size="small"
-                                    style={{ marginRight: '5px' }}>
+                                    style={{ marginLeft: '15px' }}>
                                     <Icon
                                       icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
                                       width="18"
                                       height="18"
                                     />
                                   </IconButton>
-                                  <Link href={`tel:${row.phone}`} style={{ display: 'block' }}>
-                                    {row?.phone}
-                                  </Link>
                                 </MenuItem>
                               )}
                             </Menu>
