@@ -148,9 +148,11 @@ const Dashboard = () => {
                         <Stack
                           direction={'row'}
                           alignItems={'center'}
-                          justifyContent={'space-between'}>
+                          justifyContent={'space-between'}
+                          sx={{ gap: '2rem' }}>
                           <Box
                             sx={{
+                              flex: 1,
                               display: 'flex',
                               flexDirection: 'row',
                               alignItems: 'center',
