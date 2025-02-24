@@ -182,13 +182,14 @@ const Dashboard = () => {
                           alignItems={'center'}
                           justifyContent={'space-between'}
                           sx={{
-                            gap: '1.5rem',
-                            borderBottom: index > 0 ? '1px solid #bbb' : 'unset',
+                            gap: '0.5rem',
+                            flexWrap: 'Wrap',
+                            borderBottom: integrations.length > 1 ? '1px solid #bbb' : 'unset',
                             padding: '10px 1.5rem'
                           }}>
                           <Box
                             sx={{
-                              flex: '0 0 30%',
+                              width: '40%',
                               display: 'flex',
                               flexDirection: 'row',
                               alignItems: 'center',
@@ -232,7 +233,7 @@ const Dashboard = () => {
                               {item?.settings?.partnerId}
                             </Typography>
                           </Box>
-                          <Box>
+                          <Box ml="auto">
                             <Tooltip
                               title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
                               placement="top">
