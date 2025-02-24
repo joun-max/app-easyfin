@@ -8,7 +8,8 @@ import {
   Grid,
   Popper,
   Button,
-  Box
+  Box,
+  Select
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
@@ -139,7 +140,6 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
 
   return (
     <>
-    
       <Stack direction="row" justifyContent="space-between" alignItems="center">
         <Typography as="p" variant="h5">
           <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />
@@ -197,8 +197,19 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
             </FormControl>
           </Grid>
           <Grid item xs={12}>
+            <Typography as="p" variant="label4">
+              Tilgungswunsch
+            </Typography>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Box
+              <Select native size="small">
+                <optgroup label="Category 1">
+                  <option value={1}>1%</option>
+                  <option value={2}>2%</option>
+                  <option value={3}>3%</option>
+                  <option values="other">Other</option>
+                </optgroup>
+              </Select>
+              {/* <Box
                 onClick={handlePoper}
                 sx={{
                   lineHeight: '1.4375em',
@@ -218,6 +229,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
                   gap={4}
                   sx={{ marginTop: '-5px' }}>
                   <Box textAlign="right" alignSelf="flex-end" flex={1}>
+                    
                     <Typography as="p" textAlign="right">
                       <Typography as="span">{paperValueShow(formik.values)}</Typography>
                       <Typography as="span" ml={1}>
@@ -233,7 +245,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
                     />
                   </Box>
                 </Stack>
-              </Box>
+              </Box> */}
 
               <Popper
                 id={id}
