@@ -139,7 +139,7 @@ const Dashboard = () => {
               </Typography>
               {!loading && (
                 <Box
-                  mt={4}
+                  my={4}
                   sx={{
                     minHeight: '100%',
                     maxHeight: '300px',
