@@ -197,6 +197,34 @@ export const propertyTypeMap = (type) => {
   }
 };
 
+export const BuildingSavingOption = [
+  {
+    id: 101210,
+    label: 'Bausparsumme in €',
+    value: 'SPARBEGINN'
+  },
+  {
+    id: 101211,
+    label: 'Sparrate in €',
+    value: 'BAUSPARSUMME'
+  },
+  {
+    id: 101212,
+    label: 'Tilgungsrate in €',
+    value: 'MONATLICHER_SPARBEITRAG'
+  },
+  {
+    id: 101213,
+    label: 'Zuteilungszeitpunkt',
+    value: 'ZUTEILUNGSZEITPUNKT'
+  },
+  {
+    id: 101214,
+    label: 'Sparbeginn',
+    value: 'TILGUNGSRATE'
+  }
+];
+
 export const colorCode = {
   UNBEARBEITETER_LEAD: '26 ,131, 203',
   BERATUNG_ANTRAGSTELLER: '227, 58, 58',

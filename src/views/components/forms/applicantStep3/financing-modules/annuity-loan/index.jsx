@@ -10,7 +10,11 @@ import {
   Button,
   Box,
   Select,
-  TextField
+  TextField,
+  RadioGroup,
+  Radio,
+  FormControlLabel,
+  Tooltip
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
@@ -18,9 +22,15 @@ import { CsTextField } from '@/@core/components/styledComponents';
 import FinanceRequestPopup from '@/views/components/FinanceRequestPopup';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
+import {
+  BuildingSocietyLoanDesiredParametersEnum,
+  FinancingModulesEnum,
+  RepaymentRequestEnum
+} from '@/utils/LoanAppEnums ';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import * as yup from 'yup';
+
+import { BuildingSavingOption } from '@/utils/hepler';
 
 function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
   const {
@@ -146,6 +156,49 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
     formik.setFieldValue(key, value);
   };
 
+  const selectedValues =
+    formik.values.annuityDetails?.repaymentRequest?.buildingSavings?.parameters.map(
+      (item) => item['@type']
+    ) || [];
+
+  // Filter available options
+  const availableOptions = BuildingSavingOption.filter(
+    (option) => !selectedValues.includes(option.value)
+  );
+
+  const handleBuildingSavingChange = (event) => {
+    const value = event.target.value;
+    formik.setFieldValue('annuityDetails.repaymentRequest.buildingSavings.parameters', [
+      ...formik.values.annuityDetails.repaymentRequest.buildingSavings.parameters,
+      { '@type': value }
+    ]);
+  };
+
+  const BuildingSavingsForm = (val) => {
+    switch (val) {
+      case BuildingSocietyLoanDesiredParametersEnum.BAUSPARSUMME:
+        return(
+          <>
+          <Grid item xs={8}>
+            
+          </Grid>
+          <Grid item xs={4}></Grid>
+          </>
+        )
+      case BuildingSocietyLoanDesiredParametersEnum.MONATLICHER_SPARBEITRAG:
+        break;
+      case BuildingSocietyLoanDesiredParametersEnum.SPARBEGINN:
+        break;
+      case BuildingSocietyLoanDesiredParametersEnum.ZUTEILUNGSZEITPUNKT:
+        break;
+      case BuildingSocietyLoanDesiredParametersEnum.TILGUNGSRATE:
+        break;
+
+      default:
+        break;
+    }
+  };
+
   return (
     <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -213,7 +266,6 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
               Tilgungswunsch
             </Typography>
             <FormControl sx={{ minWidth: '300px' }}>
-              {console.log(formik.values)}
               <Select
                 native
                 size="small"
@@ -249,7 +301,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
                       RepaymentRequestEnum.TILGUNG_AUSGESETZT
                     );
                   }
-                  if (val === 1 || val === 2 || val === 3) {
+                  if (val === '1' || val === '2' || val === '3') {
+                    setAnnutyOption(null);
                     formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
                     formik.setFieldValue(
                       "annuityDetails.repaymentRequest['@type']",
@@ -261,6 +314,8 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
                     );
                   }
                   if (val === RepaymentRequestEnum.VOLLTILGER) {
+                    setAnnutyOption(null);
+
                     formik.setFieldValue(
                       "annuityDetails.repaymentRequest['@type']",
                       RepaymentRequestEnum.VOLLTILGER
@@ -459,6 +514,120 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
               </FieldWithTooltip>
             </FormControl>
           </Grid>
+          {annutyOption === 'suspend1' && (
+            <>
+              <Grid item xs={12}>
+                <Typography as="p" variant="label4">
+                  Tarif
+                </Typography>
+                <FormControl sx={{ minWidth: '300px' }}>
+                  <CsTextField
+                    fullWidth
+                    size="small"
+                    name="annuityDetails.repaymentRequest.rate"
+                    value={formik.values?.annuityDetails?.repaymentRequest?.rate}
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography as="p" variant="label4">
+                  Bausparwunsch anpassen (optional)
+                </Typography>
+                <FormControl sx={{ minWidth: '300px' }}>
+                  <Select native size="small" onChange={(e) => handleBuildingSavingChange(e)}>
+                    {availableOptions.map((option) => (
+                      <option value={option.value}>{option.label}</option>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography as="p" variant="label4">
+                  Vertragspartner (Antragsteller)
+                </Typography>
+                <FormControl sx={{ minWidth: '300px' }}>
+                  <CsTextField
+                    fullWidth
+                    size="small"
+                    name="annuityDetails.repaymentRequest.rate"
+                    value={formik.values?.annuityDetails?.repaymentRequest?.rate}
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">€</InputAdornment>
+                    }}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography as="p" variant="label4">
+                  Abschlussgebühr
+                </Typography>
+                <FormControl>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-row-radio-buttons-group-label"
+                    name="row-radio-buttons-group">
+                    <FormControlLabel value="female" control={<Radio />} label="Sofortzahlung" />
+                    <FormControlLabel value="male" control={<Radio />} label="Verrechnung" />
+                  </RadioGroup>
+                </FormControl>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography as="p" variant="label4">
+                  Sonderzahlungen{' '}
+                  <Tooltip title={``}>
+                    <Icon icon="material-symbols:info-outline-rounded" width="24" height="24" />
+                  </Tooltip>
+                </Typography>
+
+                <Typography
+                  as="p"
+                  variant="label1"
+                  color={'primary.main'}
+                  sx={{ cursor: 'pointer', mt: 1 }}>
+                  <Icon icon="icons8:plus" width="24" height="24" style={{ marginRight: '10px' }} />
+                  Sonderzahlungen hinzufügen
+                </Typography>
+              </Grid>
+              <Grid item xs={6}>
+                <Typography as="p" variant="label4">
+                  Betrag
+                </Typography>
+                <CsTextField />
+              </Grid>
+              <Grid item xs={6}>
+                <Typography as="p" variant="label4">
+                  Zahlweise
+                </Typography>
+                <FormControl size="small" fullWidth>
+                  <Select native size="small">
+                    <option value="1">einmalig</option>
+                    <option value="2">monatlich</option>
+                    <option value="4">halbjährlich</option>
+                    <option value="5">jährlich</option>
+                  </Select>
+                </FormControl>
+              </Grid>
+              <Grid item xs={6}>
+                <Typography as="p" variant="label4">
+                  Termin
+                </Typography>
+                <FormControl size="small" fullWidth>
+                  <CsTextField type="date" fullWidth />
+                </FormControl>
+              </Grid>
+              <Grid item xs={6}>
+                <Typography as="p" variant="label4">
+                  Anzahl der Zahlungen
+                </Typography>
+                <FormControl size="small" fullWidth>
+                  <CsTextField type="date" fullWidth />
+                </FormControl>
+              </Grid>
+            </>
+          )}
           <Grid item xs={12}>
             <Box
               sx={{
