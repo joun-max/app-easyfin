@@ -15,7 +15,8 @@ import {
   CardHeader,
   CardContent,
   Backdrop,
-  CircularProgress
+  CircularProgress,
+  Tooltip
 } from '@mui/material';
 import { CsTextField } from '@/@core/components/styledComponents';
 import LeadForm from '@/views/components/forms/LeadForm';
@@ -98,7 +99,7 @@ const Dashboard = () => {
 
   return (
     <>
-      <Grid container spacing={8} mb={12}>
+      <Grid container spacing={8} mb={12} flexWrap={'wrap-reverse'}>
         <Grid item xs={12} sm={6} md={8}>
           <Grid container spacing={8} mb={12}>
             <Grid item xs={12} sm={12} md={4}>
@@ -129,9 +130,12 @@ const Dashboard = () => {
         </Grid>
         <Grid item xs={12} sm={6} md={4}>
           <Card sx={{ height: '89%' }}>
-            <CardContent>
-              <Typography variant="h4" textAlign="left">
-                {'Integrations'}
+            <CardContent sx={{ padding: 0 }}>
+              <Typography
+                variant="h4"
+                textAlign="left"
+                sx={{ padding: '1.5rem', paddingBottom: '0' }}>
+                <Translations text="QUICK_LOGIN" />
               </Typography>
               {!loading && (
                 <Box
@@ -142,6 +146,34 @@ const Dashboard = () => {
                     overflowX: 'hidden',
                     overflowY: 'auto'
                   }}>
+                  {/* <Stack
+                    direction={'row'}
+                    alignItems={'center'}
+                    justifyContent={'space-between'}
+                    sx={{ gap: '1.5rem', borderBottom: '1px solid #bbb', padding: '10px 5px' }}>
+                    <Box
+                      sx={{
+                        flex: '0 0 30%',
+                        display: 'flex',
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 2
+                      }}>
+                      <Typography as="p" variant="label3">
+                        Name
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="p" variant="label3">
+                        Partner ID
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography as="p" variant="label3">
+                        Action
+                      </Typography>
+                    </Box>
+                  </Stack> */}
                   {integrations &&
                     integrations.map((item, index) => {
                       return (
@@ -149,25 +181,74 @@ const Dashboard = () => {
                           direction={'row'}
                           alignItems={'center'}
                           justifyContent={'space-between'}
-                          sx={{ gap: '2rem' }}>
+                          sx={{
+                            gap: '1.5rem',
+                            borderBottom: index > 0 ? '1px solid #bbb' : 'unset',
+                            padding: '10px 1.5rem'
+                          }}>
                           <Box
                             sx={{
-                              flex: 1,
+                              flex: '0 0 30%',
                               display: 'flex',
                               flexDirection: 'row',
                               alignItems: 'center',
-                              gap: 2
+                              gap: 3
                             }}>
-                            <Image src={Europace} width={20} height={20} alt="icon" />
-                            <Typography as="span"> {item?.settings?.label}</Typography>
+                            <Image
+                              src={Europace}
+                              width={50}
+                              height={50}
+                              alt="icon"
+                              style={{
+                                border: '1px solid #ccc',
+                                borderRadius: '4px',
+                                padding: '5px'
+                              }}
+                            />
+                            <Box>
+                              <Typography
+                                as="p"
+                                variant="label1"
+                                sx={{ textTransform: 'capitalize', mb: 2 }}>
+                                {' '}
+                                {item?.settings?.label}
+                              </Typography>
+                              <Typography
+                                as="p"
+                                sx={{
+                                  width: 'fit-content',
+                                  background: '#b11f301c',
+                                  color: '#b11f30',
+                                  borderRadius: '4px',
+                                  padding: '1px 8px',
+                                  fontSize: '13px'
+                                }}>
+                                BaufiSmart
+                              </Typography>
+                            </Box>
                           </Box>
                           <Box>
-                            <Typography as="span"> {item?.settings?.partnerId}</Typography>
+                            <Typography as="p" variant="label4">
+                              {item?.settings?.partnerId}
+                            </Typography>
                           </Box>
                           <Box>
-                            <IconButton size="small" onClick={() => loginToEuropace(item)}>
-                              <Icon icon="uil:external-link-alt" width="25" height="25" />
-                            </IconButton>
+                            <Tooltip
+                              title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
+                              placement="top">
+                              <Button
+                                size="small"
+                                variant="outlined"
+                                onClick={() => loginToEuropace(item)}>
+                                <Icon
+                                  icon="uil:external-link-alt"
+                                  width="18"
+                                  height="18"
+                                  style={{ marginRight: '5px', marginTop: '-2px' }}
+                                />
+                                Anmeldung
+                              </Button>
+                            </Tooltip>
                           </Box>
                         </Stack>
                       );
