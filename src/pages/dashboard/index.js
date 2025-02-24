@@ -197,22 +197,24 @@ const Dashboard = () => {
                             }}>
                             <Image
                               src={Europace}
-                              width={50}
-                              height={50}
+                              width={40}
+                              height={40}
                               alt="icon"
                               style={{
                                 border: '1px solid #ccc',
                                 borderRadius: '4px',
-                                padding: '5px'
+                                padding: '3px'
                               }}
                             />
-                            <Box>
+                            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
                               <Typography
                                 as="p"
-                                variant="label1"
-                                sx={{ textTransform: 'capitalize', mb: 2 }}>
-                                {' '}
+                                variant="label3"
+                                sx={{ textTransform: 'capitalize' }}>
                                 {item?.settings?.label}
+                              </Typography>
+                              <Typography as="p" variant="label4">
+                                {item?.settings?.partnerId}
                               </Typography>
                               <Typography
                                 as="p"
@@ -222,17 +224,13 @@ const Dashboard = () => {
                                   color: '#b11f30',
                                   borderRadius: '4px',
                                   padding: '1px 8px',
-                                  fontSize: '13px'
+                                  fontSize: '12px'
                                 }}>
                                 BaufiSmart
                               </Typography>
                             </Box>
                           </Box>
-                          <Box>
-                            <Typography as="p" variant="label4">
-                              {item?.settings?.partnerId}
-                            </Typography>
-                          </Box>
+
                           <Box ml="auto">
                             <Tooltip
                               title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
