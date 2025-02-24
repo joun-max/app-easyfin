@@ -9,7 +9,8 @@ import {
   Popper,
   Button,
   Box,
-  Select
+  Select,
+  TextField
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { Icon } from '@iconify/react';
@@ -19,6 +20,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
+import * as yup from 'yup';
 
 function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
   const {
@@ -31,6 +33,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
   } = useAuth();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [annutyOption, setAnnutyOption] = useState(null);
   const handlePoper = (event) => {
     setAnchorEl(event.currentTarget);
     setOpen((previousOpen) => !previousOpen);
@@ -63,6 +66,11 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
       editKey !== undefined
         ? applicantData?.financeRequirement?.financingModules?.[editKey]
         : initialState,
+    validationSchema: yup.object().shape({
+      annuityDetails: yup.object().shape({
+        fixedInterestInyears: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+      })
+    }),
     onSubmit: (values) => {
       if (editKey !== undefined) {
         let moduli = applicantData?.financeRequirement?.financingModules;
@@ -192,6 +200,10 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
                   name="annuityDetails.fixedInterestInyears"
                   value={formik.values?.annuityDetails?.fixedInterestInyears}
                   onChange={formik.handleChange}
+                  error={
+                    formik.touched['annuityDetails.fixedInterestInyears'] &&
+                    Boolean(formik.errors['annuityDetails.fixedInterestInyears'])
+                  }
                 />
               </FieldWithTooltip>
             </FormControl>
@@ -201,14 +213,79 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
               Tilgungswunsch
             </Typography>
             <FormControl sx={{ minWidth: '300px' }}>
-              <Select native size="small">
-                <optgroup label="Category 1">
+              {console.log(formik.values)}
+              <Select
+                native
+                size="small"
+                onChange={(e) => {
+                  debugger;
+                  let val = e.target.value;
+                  if (val === 'other') {
+                    formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
+                    formik.setFieldValue(
+                      "annuityDetails.repaymentRequest['@type']",
+                      RepaymentRequestEnum.TILGUNG_IN_PROZENT
+                    );
+                    setAnnutyOption('other');
+                  }
+                  if (val === RepaymentRequestEnum.RATE) {
+                    formik.setFieldValue(
+                      "annuityDetails.repaymentRequest['@type']",
+                      RepaymentRequestEnum.RATE
+                    );
+                    setAnnutyOption('rate');
+                  }
+                  if (val === 'suspend1') {
+                    setAnnutyOption('suspend1');
+                    formik.setFieldValue(
+                      "annuityDetails.repaymentRequest['@type']",
+                      RepaymentRequestEnum.TILGUNG_AUSGESETZT
+                    );
+                  }
+                  if (val === 'suspend2') {
+                    setAnnutyOption('suspend2');
+                    formik.setFieldValue(
+                      "annuityDetails.repaymentRequest['@type']",
+                      RepaymentRequestEnum.TILGUNG_AUSGESETZT
+                    );
+                  }
+                  if (val === 1 || val === 2 || val === 3) {
+                    formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
+                    formik.setFieldValue(
+                      "annuityDetails.repaymentRequest['@type']",
+                      RepaymentRequestEnum.TILGUNG_IN_PROZENT
+                    );
+                    formik.setFieldValue(
+                      'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                      val
+                    );
+                  }
+                  if (val === RepaymentRequestEnum.VOLLTILGER) {
+                    formik.setFieldValue(
+                      "annuityDetails.repaymentRequest['@type']",
+                      RepaymentRequestEnum.VOLLTILGER
+                    );
+                    formik.setFieldValue(
+                      'annuityDetails.repaymentRequest.RepaymentRateInPercent',
+                      undefined
+                    );
+                    formik.setFieldValue('annuityDetails.repaymentRequest.rate', '');
+                  }
+                }}>
+                <optgroup label="Anfängliche Tilgung">
                   <option value={1}>1%</option>
                   <option value={2}>2%</option>
                   <option value={3}>3%</option>
-                  <option values="other">Other</option>
+                  <option value="other">Other</option>
+                </optgroup>
+                <optgroup label="Alternativ">
+                  <option value={RepaymentRequestEnum.VOLLTILGER}>Volltilger</option>
+                  <option value={RepaymentRequestEnum.RATE}>Rate</option>
+                  <option value={'suspend1'}>Ausgesetzt (berechnet)</option>
+                  <option values={'suspend2'}>Ausgesetzt (eigenes Angebot)</option>
                 </optgroup>
               </Select>
+
               {/* <Box
                 onClick={handlePoper}
                 sx={{
@@ -257,6 +334,44 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
               </Popper>
             </FormControl>
           </Grid>
+          {annutyOption === 'other' && (
+            <Grid item xs={12}>
+              <Typography as="p" variant="label4">
+                Other
+              </Typography>
+              <FormControl sx={{ minWidth: '300px' }}>
+                <CsTextField
+                  focused
+                  fullWidth
+                  size="small"
+                  name="annuityDetails.repaymentRequest.RepaymentRateInPercent"
+                  value={formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent}
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">%</InputAdornment>
+                  }}
+                />
+              </FormControl>
+            </Grid>
+          )}
+          {annutyOption === 'rate' && (
+            <Grid item xs={12}>
+              <Typography as="p" variant="label4">
+                Rate
+              </Typography>
+              <FormControl sx={{ minWidth: '300px' }}>
+                <CsTextField
+                  focused
+                  fullWidth
+                  size="small"
+                  name="annuityDetails.repaymentRequest.rate"
+                  value={formik.values?.annuityDetails?.repaymentRequest?.rate}
+                  InputProps={{
+                    endAdornment: <InputAdornment position="end">€</InputAdornment>
+                  }}
+                />
+              </FormControl>
+            </Grid>
+          )}
           <Grid item xs={12}>
             <FieldWithTooltip
               action={switchValueAction}
