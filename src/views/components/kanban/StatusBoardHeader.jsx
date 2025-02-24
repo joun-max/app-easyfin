@@ -7,7 +7,10 @@ function StatusBoardHeader({ item, color, backgoundColor }) {
   return (
     <StatusHeader sx={{ background: backgoundColor }}>
       <Box>
-        <Typography as="p" variant="body2" sx={{ textTransform: 'capitalize', color: color }}>
+        <Typography
+          as="p"
+          variant="body2"
+          sx={{ textTransform: 'capitalize', color: color, fontSize: '14px' }}>
           {item.split('_').join(' ').toLowerCase()}
         </Typography>
       </Box>
