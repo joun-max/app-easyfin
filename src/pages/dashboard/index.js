@@ -99,9 +99,9 @@ const Dashboard = () => {
 
   return (
     <>
-      <Grid container spacing={8} mb={12} flexWrap={'wrap-reverse'}>
+      <Grid container spacing={5} mb={12} flexWrap={'wrap-reverse'}>
         <Grid item xs={12} sm={6} md={8}>
-          <Grid container spacing={8} mb={12}>
+          <Grid container spacing={5} mb={12}>
             <Grid item xs={12} sm={12} md={4}>
               <ErrorBoundary>
                 <AnalyticCard title="Prolongationen Baufinanzierung" subtitle="" percentage="6" />
@@ -191,7 +191,7 @@ const Dashboard = () => {
                           }}>
                           <Grid
                             item
-                            xs={6}
+                            xs={7}
                             sx={{
                               width: '40%',
                               display: 'flex',
@@ -210,7 +210,13 @@ const Dashboard = () => {
                                 padding: '3px'
                               }}
                             />
-                            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 ,flexWrap:"wrap"}}>
+                            <Box
+                              sx={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: 1,
+                                flexWrap: 'wrap'
+                              }}>
                               <Typography
                                 as="p"
                                 variant="label3"
@@ -221,7 +227,7 @@ const Dashboard = () => {
                                 sx={{
                                   display: 'flex',
                                   flexDirection: 'row',
-                                  // flexWrap: 'wrap',
+                                  flexWrap: 'wrap',
                                   alignItems: 'center',
                                   gap: 2
                                 }}>
@@ -233,7 +239,8 @@ const Dashboard = () => {
                                     color: '#b11f30',
                                     borderRadius: '4px',
                                     padding: '1px 8px',
-                                    fontSize: '12px'
+                                    fontSize: '12px',
+                                    whiteSpace: 'nowrap'
                                   }}>
                                   BaufiSmart
                                 </Typography>
@@ -244,7 +251,7 @@ const Dashboard = () => {
                             </Box>
                           </Grid>
 
-                          <Grid item xs={6} textAlign={'right'}>
+                          <Grid item xs={5} textAlign={'right'}>
                             <Tooltip
                               title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
                               placement="top">
