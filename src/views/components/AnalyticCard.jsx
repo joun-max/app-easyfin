@@ -101,9 +101,9 @@ const AnalyticCard = ({ title, percentage }) => {
   };
 
   return (
-    <Card>
+    <Card sx={{ minHeight: '100%' }}>
       <CardContent>
-        <Typography variant="h4" textAlign="center">
+        <Typography as="h6" textAlign="left" fontWeight={600} fontSize={'0.95rem'}>
           {title}
         </Typography>
         {typeof window !== 'undefined' && (

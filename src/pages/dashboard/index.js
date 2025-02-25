@@ -99,17 +99,17 @@ const Dashboard = () => {
 
   return (
     <>
-      <Grid container spacing={8} mb={12} flexWrap={'wrap-reverse'}>
+      <Grid container spacing={5} mb={12} flexWrap={'wrap-reverse'}>
         <Grid item xs={12} sm={6} md={8}>
-          <Grid container spacing={8} mb={12}>
+          <Grid container spacing={5} mb={12}>
             <Grid item xs={12} sm={12} md={4}>
               <ErrorBoundary>
-                <AnalyticCard title="Anträge" subtitle="" percentage="6" />
+                <AnalyticCard title="Prolongationen Baufinanzierung" subtitle="" percentage="6" />
               </ErrorBoundary>
             </Grid>
             <Grid item xs={12} sm={12} md={4}>
               <ErrorBoundary>
-                <AnalyticCard title="Bestandsübertragungen" percentage="85" />
+                <AnalyticCard title="Automatisierter Privatkredit-Optimierer" percentage="85" />
               </ErrorBoundary>
             </Grid>
             <Grid item xs={12} sm={12} md={4}>
@@ -132,9 +132,14 @@ const Dashboard = () => {
           <Card sx={{ height: '89%' }}>
             <CardContent sx={{ padding: 0 }}>
               <Typography
-                variant="h4"
+                as="h4"
                 textAlign="left"
-                sx={{ padding: '1.5rem', paddingBottom: '0' }}>
+                sx={{
+                  padding: '1.5rem',
+                  paddingBottom: '0',
+                  fontSize: '0.95rem',
+                  fontWeight: '600'
+                }}>
                 <Translations text="QUICK_LOGIN" />
               </Typography>
               {!loading && (
@@ -177,17 +182,16 @@ const Dashboard = () => {
                   {integrations &&
                     integrations.map((item, index) => {
                       return (
-                        <Stack
-                          direction={'row'}
-                          alignItems={'center'}
+                        <Grid
+                          container
                           justifyContent={'space-between'}
                           sx={{
-                            gap: '0.5rem',
-                            flexWrap: 'Wrap',
                             borderBottom: integrations.length > 1 ? '1px solid #bbb' : 'unset',
-                            padding: '10px 1.5rem'
+                            padding: '10px 1rem'
                           }}>
-                          <Box
+                          <Grid
+                            item
+                            xs={7}
                             sx={{
                               width: '40%',
                               display: 'flex',
@@ -197,43 +201,57 @@ const Dashboard = () => {
                             }}>
                             <Image
                               src={Europace}
-                              width={50}
-                              height={50}
+                              width={40}
+                              height={40}
                               alt="icon"
                               style={{
                                 border: '1px solid #ccc',
                                 borderRadius: '4px',
-                                padding: '5px'
+                                padding: '3px'
                               }}
                             />
-                            <Box>
+                            <Box
+                              sx={{
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: 1,
+                                flexWrap: 'wrap'
+                              }}>
                               <Typography
                                 as="p"
-                                variant="label1"
-                                sx={{ textTransform: 'capitalize', mb: 2 }}>
-                                {' '}
+                                variant="label3"
+                                sx={{ textTransform: 'capitalize' }}>
                                 {item?.settings?.label}
                               </Typography>
-                              <Typography
-                                as="p"
+                              <Box
                                 sx={{
-                                  width: 'fit-content',
-                                  background: '#b11f301c',
-                                  color: '#b11f30',
-                                  borderRadius: '4px',
-                                  padding: '1px 8px',
-                                  fontSize: '13px'
+                                  display: 'flex',
+                                  flexDirection: 'row',
+                                  flexWrap: 'wrap',
+                                  alignItems: 'center',
+                                  gap: 2
                                 }}>
-                                BaufiSmart
-                              </Typography>
+                                <Typography
+                                  as="p"
+                                  sx={{
+                                    width: 'fit-content',
+                                    background: '#b11f301c',
+                                    color: '#b11f30',
+                                    borderRadius: '4px',
+                                    padding: '1px 8px',
+                                    fontSize: '12px',
+                                    whiteSpace: 'nowrap'
+                                  }}>
+                                  BaufiSmart
+                                </Typography>
+                                <Typography as="p" variant="label4">
+                                  {item?.settings?.partnerId}
+                                </Typography>
+                              </Box>
                             </Box>
-                          </Box>
-                          <Box>
-                            <Typography as="p" variant="label4">
-                              {item?.settings?.partnerId}
-                            </Typography>
-                          </Box>
-                          <Box ml="auto">
+                          </Grid>
+
+                          <Grid item xs={5} textAlign={'right'}>
                             <Tooltip
                               title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
                               placement="top">
@@ -250,8 +268,8 @@ const Dashboard = () => {
                                 Anmeldung
                               </Button>
                             </Tooltip>
-                          </Box>
-                        </Stack>
+                          </Grid>
+                        </Grid>
                       );
                     })}
                 </Box>
