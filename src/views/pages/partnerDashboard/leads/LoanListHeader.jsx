@@ -170,7 +170,7 @@ const LoanListHeader = (props) => {
           obj[key] = fill[key];
           return obj;
         }, {});
-      setFilters((prev) => ({ ...prev, ...thisIsObject }));
+      setFilters((prev) => ({ ...thisIsObject }));
       window.localStorage.setItem('LoanListFilters', JSON.stringify(thisIsObject));
     }
   };
@@ -283,7 +283,8 @@ const LoanListHeader = (props) => {
                         open={openExtraFilter}
                         anchorEl={anchorEl}
                         transition
-                        placement="bottom-end">
+                        placement="bottom-end"
+                        sx={{ zIndex: 999 }}>
                         {({ TransitionProps }) => (
                           <Fade {...TransitionProps} timeout={350}>
                             <Stack direction="column" alignItems="center" gap={3}>
@@ -413,6 +414,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
 
   useEffect(() => {
     // if (defaultAdvisor) setFilters((prev) => ({ ...prev, advisor: formik.advisor }));
+
     if (Object.values(filters)) {
       formik.setFieldValue('email', filters.email || '');
       formik.setFieldValue('purpose', filters.purpose || '');
@@ -420,6 +422,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       formik.setFieldValue('phone', filters.phone || '');
       formik.setFieldValue('customerEmail', filters.customerEmail || '');
       formik.setFieldValue('customer', filters.customer || '');
+      formik.setFieldValue('stage', filters.stage || '');
       formik.setFieldValue(
         'advisor',
         Array.isArray(filters.advisor) && filters.advisor.length
@@ -428,7 +431,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       );
       formik.setFieldValue('visibility', filters.visibility || '');
     }
-  }, []);
+  }, [customers]);
 
   const clearFilter = (key = undefined) => {
     if (!key) {
@@ -609,6 +612,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
                 error={formik.touched.customer && Boolean(formik.errors.customer)}>
                 <Autocomplete
                   name="customer"
+                  value={customers.find((c) => c.id === formik.values.customer) || null}
                   onChange={(event, newValue) => {
                     formik.setFieldValue('customer', newValue?.id || '');
                   }}
@@ -660,7 +664,7 @@ const ShowFilters = ({
   show,
   mb = 0,
   popup = false,
-  customers,
+  customers = [],
   partners
 }) => {
   const [iteration, setIteration] = useState(show);
@@ -692,7 +696,7 @@ const ShowFilters = ({
   };
 
   const customerName = () => {
-    let customer = customers.find((customer) => filters['customer'] === customer.id);
+    let customer = customers && customers.find((customer) => filters['customer'] === customer.id);
 
     if (customer) {
       return customer.name;
@@ -718,11 +722,13 @@ const ShowFilters = ({
                   marginBottom: mb,
                   display: 'flex',
                   justifyContent: 'space-between',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  zIndex: '999 !important'
                 }}>
                 <Tooltip
                   position="top"
                   arrow
+                  sx={{ zIndex: '999 !important' }}
                   title={
                     filter === 'purpose'
                       ? finPurposeTypeMap(filters[filter])
@@ -744,7 +750,8 @@ const ShowFilters = ({
                       maxWidth: '100px',
                       overflow: 'hidden',
                       whiteSpace: 'nowrap',
-                      textOverflow: 'ellipsis'
+                      textOverflow: 'ellipsis',
+                      zIndex: 999999
                     }}>
                     {filter === 'purpose'
                       ? finPurposeTypeMap(filters[filter])
@@ -772,6 +779,10 @@ const ShowFilters = ({
       </>
     );
   }
+
+  const getStageName = (stage) => {
+    return stage.split('_').join(' ').toLowerCase();
+  };
 
   return (
     <>
@@ -806,7 +817,9 @@ const ShowFilters = ({
                             ? filters[filter] === true
                               ? 'Ausblenden'
                               : 'Ausblenden'
-                            : filters[filter]
+                            : filter === 'stage'
+                              ? getStageName(filters[filter])
+                              : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -828,7 +841,9 @@ const ShowFilters = ({
                             ? filters[filter] === true
                               ? 'Ausblenden'
                               : 'Ausblenden'
-                            : filters[filter]}
+                            : filter === 'stage'
+                              ? getStageName(filters[filter])
+                              : filters[filter]}
                   </Typography>
                 </Tooltip>
 
