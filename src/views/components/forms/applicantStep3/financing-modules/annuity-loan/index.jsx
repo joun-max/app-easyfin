@@ -168,23 +168,33 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
 
   const handleBuildingSavingChange = (event) => {
     const value = event.target.value;
+
+    // Ensure parameters is always an array
+    const existingParameters =
+      formik.values?.annuityDetails?.repaymentRequest?.buildingSavings?.parameters || [];
+
     formik.setFieldValue('annuityDetails.repaymentRequest.buildingSavings.parameters', [
-      ...formik.values.annuityDetails.repaymentRequest.buildingSavings.parameters,
+      ...existingParameters,
       { '@type': value }
     ]);
   };
 
-  const BuildingSavingsForm = (val) => {
-    switch (val) {
+  const BuildingSavingsForm = (obj, index) => {
+    switch (obj['@type']) {
       case BuildingSocietyLoanDesiredParametersEnum.BAUSPARSUMME:
-        return(
+        return (
           <>
-          <Grid item xs={8}>
-            
-          </Grid>
-          <Grid item xs={4}></Grid>
+            <Grid item xs={8}>
+              {' '}
+              <DesiredParameterSelect
+                name={`annuityDetails.repaymentRequest.buildingSavings.parameters[index]['@type']`}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <CsTextField />
+            </Grid>
           </>
-        )
+        );
       case BuildingSocietyLoanDesiredParametersEnum.MONATLICHER_SPARBEITRAG:
         break;
       case BuildingSocietyLoanDesiredParametersEnum.SPARBEGINN:
@@ -197,6 +207,18 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
       default:
         break;
     }
+  };
+
+  const DesiredParameterSelect = (name) => {
+    return (
+      <FormControl sx={{ minWidth: '300px' }}>
+        <Select native size="small" name={name} onChange={formik.handleChange}>
+          {availableOptions.map((option) => (
+            <option value={option.value}>{option.label}</option>
+          ))}
+        </Select>
+      </FormControl>
+    );
   };
 
   return (
@@ -532,6 +554,15 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule }) {
                   />
                 </FormControl>
               </Grid>
+              {console.log(
+                formik.values?.annuityDetails?.repaymentRequest?.buildingSavings?.parameters
+              )}
+              {formik.values?.annuityDetails?.repaymentRequest?.buildingSavings?.parameters &&
+                formik.values?.annuityDetails?.repaymentRequest?.buildingSavings?.parameters.map(
+                  (parameter, index) => {
+                    return <>{BuildingSavingsForm(parameter, index)}</>;
+                  }
+                )}
               <Grid item xs={12}>
                 <Typography as="p" variant="label4">
                   Bausparwunsch anpassen (optional)
