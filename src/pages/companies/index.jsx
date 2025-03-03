@@ -22,8 +22,8 @@ import Logo from '@/images/logo.svg';
 import {
   rolesApi,
   invitesApi,
-  partnerOnboardingList,
-  switchAccount
+  partnerOnboardingList
+  // switchAccount
 } from '@/services/api/private/index';
 import Image from 'next/image';
 import Translations from '@/layouts/components/Translations';
@@ -92,20 +92,20 @@ function Companies() {
     window.location.href = `${configs.publicURL}/partner/onboarding/${item.profileId}/intro`;
   };
 
-  const switchAccounthandler = async (roleid) => {
-    setLoading(true);
-    try {
-      let res = await switchAccount(roleid);
-      if (res && res.success) {
-        route.push('/dashboard');
-      } else {
-        route.push('/');
-      }
-    } catch (error) {
-      console.log(error);
-      route.push('/');
-    }
-  };
+  // const switchAccounthandler = async (roleid) => {
+  //   setLoading(true);
+  //   try {
+  //     let res = await switchAccount(roleid);
+  //     if (res && res.success) {
+  //       route.push('/dashboard');
+  //     } else {
+  //       route.push('/');
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //     route.push('/');
+  //   }
+  // };
 
   return (
     <>

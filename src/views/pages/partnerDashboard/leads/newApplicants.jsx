@@ -730,7 +730,7 @@ const NewApplicants = ({ customers, partners }) => {
                             color: `rgb(${colorCode[row?.stage]})`,
                             padding: '6px 8px',
                             borderRadius: '8px',
-                            width: '230px',
+                            width: 'fit-content',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
