@@ -201,17 +201,17 @@ export const BuildingSavingOption = [
   {
     id: 101210,
     label: 'Bausparsumme in €',
-    value: 'SPARBEGINN'
+    value: 'BAUSPARSUMME'
   },
   {
     id: 101211,
     label: 'Sparrate in €',
-    value: 'BAUSPARSUMME'
+    value: 'MONATLICHER_SPARBEITRAG'
   },
   {
     id: 101212,
     label: 'Tilgungsrate in €',
-    value: 'MONATLICHER_SPARBEITRAG'
+    value: 'TILGUNGSRATE'
   },
   {
     id: 101213,
@@ -221,7 +221,7 @@ export const BuildingSavingOption = [
   {
     id: 101214,
     label: 'Sparbeginn',
-    value: 'TILGUNGSRATE'
+    value: 'SPARBEGINN'
   }
 ];
 

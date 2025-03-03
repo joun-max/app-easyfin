@@ -58,7 +58,7 @@ const Pools = () => {
         toast.success('successfully created role. Please start onboarding.');
         route.push('/companies/onboarding');
       } else {
-        debugger;
+        // debugger;
         setBLoading(false);
         if (
           !res?.data?.success &&

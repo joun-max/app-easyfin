@@ -8,7 +8,8 @@ import {
   Stack,
   Autocomplete,
   Button,
-  FormControlLabel
+  FormControlLabel,
+  Checkbox
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
@@ -353,4 +354,8 @@ export const StyledBox = styled(Box)(({ theme }) => ({
   '&:hover .hover-text': {
     color: `${theme.palette.primary.main}`
   }
+}));
+
+export const SmCheckbox = styled(Checkbox)(({ theme }) => ({
+  padding: '2px 10px'
 }));

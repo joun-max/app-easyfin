@@ -289,8 +289,28 @@ function FinanceRequest({ finAmount }) {
       finModule?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE
     ) {
       return finModule?.annuityDetails?.repaymentRequest?.rate + ' Rate';
+    } else if (
+      finModule?.annuityDetails?.repaymentRequest?.['@type'] ===
+        RepaymentRequestEnum.TILGUNG_AUSGESETZT &&
+      finModule?.annuityDetails?.repaymentRequest?.homeSavingsWish
+    ) {
+      return 'Ausgesetzt (berechnet)';
+    } else if (
+      finModule?.annuityDetails?.repaymentRequest?.['@type'] ===
+      RepaymentRequestEnum.TILGUNG_AUSGESETZT
+    ) {
+      return 'Ausgesetzt (eigenes Angebot)';
     }
     if (finModule?.['@type'] === 'VARIABLES_DARLEHEN') {
+      if (
+        finModule?.repaymentRequest?.['@type'] === RepaymentRequestEnum.TILGUNG_AUSGESETZT &&
+        finModule?.repaymentRequest?.homeSavingsWish
+      ) {
+        return 'Ausgesetzt (berechnet)';
+      }
+      if (finModule?.repaymentRequest?.['@type'] === RepaymentRequestEnum.TILGUNG_AUSGESETZT) {
+        return 'Ausgesetzt (eigenes Angebot)';
+      }
       return finModule?.repaymentRequest?.RepaymentRateInPercent
         ? finModule?.repaymentRequest?.RepaymentRateInPercent + ' %'
         : '';
@@ -785,7 +805,7 @@ function FinanceRequest({ finAmount }) {
         anchor="right"
         sx={{
           '& .MuiDrawer-paper': {
-            width: { xs: '100%', sm: 480 },
+            width: { xs: '100%', sm: 550 },
             padding: '1rem 1rem 2rem 1rem'
           }
         }}>
