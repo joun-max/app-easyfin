@@ -686,6 +686,26 @@ export const recommendationApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * Partner status change
+ *
+ *
+ */
+
+export const partnerChangeStatusApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/partners/${id}/status-change`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 /*
  *

@@ -13,15 +13,23 @@ import {
   TextField,
   Typography,
   InputAdornment,
-  Tooltip
+  Tooltip,
+  Chip,
+  Backdrop,
+  CircularProgress
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { dateFormat } from '../../../../utils/hepler';
+import { countries, dateFormat, formatAddress } from '../../../../utils/hepler';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
-import { partnerActiveApi, sendPartnerInviteApi, switchUser } from '@/services/api/private';
+import {
+  partnerActiveApi,
+  partnerChangeStatusApi,
+  sendPartnerInviteApi,
+  switchUser
+} from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/useAuth';
@@ -29,6 +37,7 @@ import Translations from '@/layouts/components/Translations';
 import moment from 'moment';
 
 const AllPartners = () => {
+  const [actionLoading, setActionLoading] = useState(false);
   const { setUser, setImpersonated } = useAuth();
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
@@ -66,7 +75,7 @@ const AllPartners = () => {
     partnerActiveApi(p + 1, q, limit)
       .then((res) => {
         if (res && res.success) {
-          setRows((prevData) => [...prevData, ...res.data.partners.docs]);
+          setRows((prevData) => [...res.data.partners.docs]);
           setTotalRow(res?.data?.partners?.totalDocs);
           setLoading(false);
         } else {
@@ -226,6 +235,26 @@ const AllPartners = () => {
     });
   };
 
+  const changePartnerStatus = async (id, status) => {
+    try {
+      setActionLoading(true);
+      let res = await partnerChangeStatusApi(id, { status });
+      if (res && res.success) {
+        toast.success(<Translations text="TOAST_MSG.PARTNER_STATUS_SUCCESS" />, {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        toast.error(<Translations text="TOAST_MSG.PARTNER_STATUS_FAILED" />, {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+    } catch (error) {
+      console.log('CATCH ERROR CHANGE PARTNER STATUS', error);
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
   const columns = [
     {
       field: 'id',
@@ -251,7 +280,7 @@ const AllPartners = () => {
     {
       field: 'email',
       headerName: <Translations text="COMMON.EMAIL" />,
-      width: 200,
+      width: 230,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
@@ -279,6 +308,59 @@ const AllPartners = () => {
       sortable: false,
       renderCell: ({ row }) => {
         return <Typography as="span">{row?.phoneNumber}</Typography>;
+      }
+    },
+    {
+      field: 'address',
+      headerName: <Translations text="COMMON.ADDRESS.ADDRESS" />,
+      width: 250,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        return (
+          <Tooltip title={formatAddress(row?.address)} placement="top">
+            <Typography as="span">
+              {row?.address?.zipCode}, {row?.address?.city},{' '}
+              {countries.find((item) => item.code3 === row?.address?.country)?.name}
+            </Typography>
+          </Tooltip>
+        );
+      }
+    },
+    {
+      field: 'active',
+      headerName: 'Status',
+      width: 100,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        return (
+          <>
+            {row?.active ? (
+              <Chip label="Active" color="success" />
+            ) : (
+              <Chip label="Non-active" color="primary" />
+            )}
+          </>
+        );
+      }
+    },
+    {
+      field: 'haveCompany',
+      headerName: 'Have company',
+      disableColumnMenu: true,
+      sortable: false,
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <>
+            {row?.haveCompany ? (
+              <Chip label={<Translations text="COMMON.YES" />} color="primary" />
+            ) : (
+              <Chip label={<Translations text="COMMON.NO" />} color="error" />
+            )}
+          </>
+        );
       }
     },
     {
@@ -386,6 +468,48 @@ const AllPartners = () => {
                   Switch account
                 </Typography>
               </MenuItem>
+              <MenuItem sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}>
+                {row?.active ? (
+                  <Typography
+                    color="error"
+                    onClick={(e) => {
+                      changePartnerStatus(row.id, false);
+                      handleActionClose(row.id, e);
+                    }}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={22}
+                      height={22}
+                      viewBox="0 0 24 24"
+                      style={{ marginRight: '5px' }}>
+                      <path
+                        fill="#f00"
+                        fillRule="evenodd"
+                        d="M12 23c6.075 0 11-4.925 11-11S18.075 1 12 1S1 5.925 1 12s4.925 11 11 11m-1.414-11l-3.293 3.293l1.414 1.414L12 13.414l3.293 3.293l1.414-1.414L13.414 12l3.293-3.293l-1.414-1.414L12 10.586L8.707 7.293L7.293 8.707z"
+                        clipRule="evenodd"></path>
+                    </svg>
+                    <Translations text="COMMON.DE_ACTIVATE" /> partner
+                  </Typography>
+                ) : (
+                  <Typography
+                    onClick={(e) => {
+                      changePartnerStatus(row.id, true);
+                      handleActionClose(row.id, e);
+                    }}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={22}
+                      height={22}
+                      viewBox="0 0 24 24"
+                      style={{ marginRight: '5px' }}>
+                      <path
+                        fill="currentColor"
+                        d="M23 12c0 6.075-4.925 11-11 11S1 18.075 1 12S5.925 1 12 1s11 4.925 11 11M9.305 18.11l9.402-9.403l-1.414-1.414l-7.883 7.883l-2.476-3.01l-1.511 1.31l3.882 4.633z"></path>
+                    </svg>
+                    <Translations text="COMMON.ACTIVATE" /> partner
+                  </Typography>
+                )}
+              </MenuItem>
             </Menu>
           </>
         );
@@ -403,10 +527,10 @@ const AllPartners = () => {
 
   const handlePageChange = (params) => {
     setPage(params);
-    if (params > lastpage) {
-      setLastPage(params);
-      getActiveList(params);
-    }
+    // if (params > lastpage) {
+    setLastPage(params);
+    getActiveList(params);
+    // }
   };
 
   return (
@@ -531,6 +655,9 @@ const AllPartners = () => {
           </form>
         </Box>
       </Drawer>
+      <Backdrop open={actionLoading}>
+        <CircularProgress />
+      </Backdrop>
       <ToastContainer
         position="bottom-left"
         autoClose={5000}

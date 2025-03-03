@@ -101,7 +101,9 @@
     "WITH_SOMEONE": "With someone",
     "SELECT": "Select",
     "OF": "of",
-    "ROW_PER_PAGE": "Rows per page"
+    "ROW_PER_PAGE": "Rows per page",
+    "DE_ACTIVATE": "De-activate",
+    "ACTIVATE": "Activate"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "one-man business",
@@ -149,7 +151,9 @@
     "LOGIN_SUCCESSFULL": "Logged in successfully",
     "INCORRECT_PASSWORD": "Incorrect Password",
     "LOGIN_FALIED": "Login failed !",
-    "EMAIL_NOT_VERIFIED": "Email is not verified"
+    "EMAIL_NOT_VERIFIED": "Email is not verified",
+    "PARTNER_STATUS_SUCCESS": "Partner status changed successfully",
+    "PARTNER_STATUS_FAILED": "Failed to change partner status"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basic information",

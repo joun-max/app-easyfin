@@ -591,8 +591,29 @@ const NewApplicants = ({ customers, partners }) => {
                       </TableCell>
                       <TableCell align="left">
                         {row?.firstName && (
-                          <Typography as="p" variant="label2">
+                          <Typography
+                            as="span"
+                            variant="label2"
+                            sx={{ display: 'inline !important' }}>
                             {row?.firstName + ' ' + row?.lastName}
+                          </Typography>
+                        )}
+                        {row?.secondApplicant.trim() && (
+                          <Typography
+                            as="span"
+                            variant="label2"
+                            sx={{ display: 'inline !important' }}>
+                            <Typography
+                              as="span"
+                              variant="label2"
+                              sx={{
+                                display: 'inline !important',
+                                fontWeight: 600,
+                                margin: '0 5px 0 0'
+                              }}>
+                              ,
+                            </Typography>
+                            {row?.secondApplicant}
                           </Typography>
                         )}
                       </TableCell>
@@ -645,6 +666,7 @@ const NewApplicants = ({ customers, partners }) => {
                               }}>
                               {row?.email && (
                                 <MenuItem
+                                  sx={{ display: 'flex', justifyContent: 'space-between' }}
                                   onClick={(e) => {
                                     handleActionClose(row.id, e);
                                   }}>
@@ -671,6 +693,7 @@ const NewApplicants = ({ customers, partners }) => {
                               )}
                               {row?.phone && row?.phone.trim() !== '' && (
                                 <MenuItem
+                                  sx={{ display: 'flex', justifyContent: 'space-between' }}
                                   onClick={(e) => {
                                     handleActionClose(row.id, e);
                                   }}>

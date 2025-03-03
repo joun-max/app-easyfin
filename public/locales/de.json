@@ -102,7 +102,9 @@
     "WITH_SOMEONE": "Mit jemandem",
     "SELECT": "Wähle bitte",
     "OF": "von",
-    "ROW_PER_PAGE": "Einträge pro Seite"
+    "ROW_PER_PAGE": "Einträge pro Seite",
+    "DE_ACTIVATE": "Deaktiviert",
+    "ACTIVATE": "Aktivieren"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",
@@ -150,7 +152,9 @@
     "LOGIN_SUCCESSFULL": "Erfolgreich eingeloggt",
     "INCORRECT_PASSWORD": "Falsches Passwort",
     "LOGIN_FALIED": "Anmeldung fehlgeschlagen!",
-    "EMAIL_NOT_VERIFIED": "E-Mail ist nicht verifiziert"
+    "EMAIL_NOT_VERIFIED": "E-Mail ist nicht verifiziert",
+    "PARTNER_STATUS_SUCCESS": "Partnerstatus erfolgreich geändert",
+    "PARTNER_STATUS_FAILED": "Änderung des Partnerstatus fehlgeschlagen"
   },
   "APPLICANT_FORM": {
     "BASIC_INFORMATION": "Basis Informationen",
