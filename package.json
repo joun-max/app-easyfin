@@ -38,6 +38,7 @@
     "babel-eslint": "10.1.0",
     "bootstrap": "^5.3.2",
     "bootstrap-icons": "^1.10.4",
+    "bson": "^6.10.3",
     "clinic": "^13.0.0",
     "clipboard-copy": "4.0.1",
     "clsx": "1.2.1",
