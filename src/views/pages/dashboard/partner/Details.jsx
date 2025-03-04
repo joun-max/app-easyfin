@@ -226,7 +226,7 @@ function Details({ id }) {
         PartnerStatusApi(id, { status: 'APPROVE' }).then((res) => {
           if (res && res.success) {
             toast.success('Applicantion successfully approved');
-            router.push('/partner/active');
+            router.push('/partner/list');
           } else {
             setLoading(false);
             toast.error('Applicantion failed to approved');

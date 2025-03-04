@@ -226,7 +226,7 @@ export const partnerAllActiveApi = () => {
       return err.response;
     });
 };
-export const partnerActiveApi = (page, q, limit = 10) => {
+export const partnerActiveApi = (page, q, filters, limit = 10) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -235,7 +235,11 @@ export const partnerActiveApi = (page, q, limit = 10) => {
   };
 
   return axios
-    .get(`${configs.api}/partners/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`, options)
+    .post(
+      `${configs.api}/partners/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      filters,
+      options
+    )
     .then((res) => res.data)
     .catch((err) => {
       return err.response;

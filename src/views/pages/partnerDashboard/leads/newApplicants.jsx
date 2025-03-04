@@ -53,7 +53,7 @@ import {
 import { ToastContainer, toast } from 'react-toastify';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
 import { useRouter } from 'next/router';
-import { filter } from 'lodash';
+import { filter, over } from 'lodash';
 import LocalServices from '@/services/LocalServices';
 import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import SideBarHeader from '@/views/components/SideBarHeader';
@@ -206,7 +206,7 @@ const NewApplicants = ({ customers, partners }) => {
       setFilters((prev) => ({ ...prev, ...filter }));
     }
   }, [reload]);
-  0;
+
   useEffect(() => {
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
@@ -533,8 +533,12 @@ const NewApplicants = ({ customers, partners }) => {
       {!viewLoading && alignment === 'listView' && (
         <Paper sx={{ width: '100%', mb: 2, height: '65vh' }}>
           {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
-          <TableContainer sx={{ height: '65vh' }}>
-            <Table stickyHeader sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size="small">
+          <TableContainer sx={{ height: '65vh', overflowY: 'scroll' }}>
+            <Table
+              stickyHeader
+              sx={{ minWidth: 750, tableLayout: { md: 'auto', lg: 'fixed' } }}
+              aria-labelledby="tableTitle"
+              size="small">
               <EnhancedTableHead
                 numSelected={selected.length}
                 order={order}
@@ -567,7 +571,7 @@ const NewApplicants = ({ customers, partners }) => {
                       />
                     </TableCell> */}
 
-                      <TableCell align="left">
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         <Typography
                           as="p"
                           variant="label2"
@@ -589,35 +593,87 @@ const NewApplicants = ({ customers, partners }) => {
                           </Link>
                         </Typography>
                       </TableCell>
-                      <TableCell align="left">
-                        {row?.firstName && (
-                          <Typography
-                            as="span"
-                            variant="label2"
-                            sx={{ display: 'inline !important' }}>
-                            {row?.firstName + ' ' + row?.lastName}
-                          </Typography>
-                        )}
-                        {row?.secondApplicant.trim() && (
-                          <Typography
-                            as="span"
-                            variant="label2"
-                            sx={{ display: 'inline !important' }}>
+                      <TableCell
+                        align="left"
+                        sx={{
+                          padding: '8px 12px',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis'
+                        }}>
+                        {/* <Box sx={{ width: '200px', overflow: 'hidden' }}> */}
+                        {/* <Box> */}
+                        <Tooltip
+                          title={
+                            <Box>
+                              <Typography color={'#fff'}>
+                                1<sup>st</sup> <Translations text="APPLICANT" /> :{' '}
+                                {row?.firstName && (
+                                  <Typography
+                                    color={'#fff'}
+                                    as="span"
+                                    variant="label2"
+                                    sx={{ display: 'inline !important' }}>
+                                    {row?.firstName + ' ' + row?.lastName}
+                                  </Typography>
+                                )}
+                              </Typography>
+                              <Typography color="#fff">
+                                2<sup>st</sup> <Translations text="APPLICANT" /> :
+                                {row?.secondApplicant.trim() && (
+                                  <Typography
+                                    color={'#fff'}
+                                    as="span"
+                                    variant="label2"
+                                    sx={{ display: 'inline !important' }}>
+                                    <Typography
+                                      as="span"
+                                      variant="label2"
+                                      sx={{
+                                        display: 'inline !important',
+                                        fontWeight: 600,
+                                        margin: '0 5px 0 0'
+                                      }}></Typography>
+                                    {row?.secondApplicant}
+                                  </Typography>
+                                )}
+                              </Typography>
+                            </Box>
+                          }
+                          placement="top">
+                          {row?.firstName && (
                             <Typography
                               as="span"
                               variant="label2"
-                              sx={{
-                                display: 'inline !important',
-                                fontWeight: 600,
-                                margin: '0 5px 0 0'
-                              }}>
-                              ,
+                              sx={{ display: 'inline !important' }}>
+                              {row?.firstName + ' ' + row?.lastName}
                             </Typography>
-                            {row?.secondApplicant}
-                          </Typography>
-                        )}
+                          )}
+                          {/* </Box>
+                          <Box> */}
+                          {row?.secondApplicant.trim() && (
+                            <Typography
+                              as="span"
+                              variant="label2"
+                              sx={{ display: 'inline !important' }}>
+                              <Typography
+                                as="span"
+                                variant="label2"
+                                sx={{
+                                  display: 'inline !important',
+                                  fontWeight: 600,
+                                  margin: '0 5px 0 0'
+                                }}>
+                                ,
+                              </Typography>
+                              {row?.secondApplicant}
+                            </Typography>
+                          )}
+                          {/* </Box> */}
+                          {/* </Box> */}
+                        </Tooltip>
                       </TableCell>
-                      <TableCell align="left">
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         <Stack
                           onClick={(e) => handleContactClick(row.id, e)}
                           direction={'row'}
@@ -723,7 +779,7 @@ const NewApplicants = ({ customers, partners }) => {
                         )}
                       </TableCell>
 
-                      <TableCell align="left">
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         {!row?.purpose ? (
                           '-'
                         ) : (
@@ -743,7 +799,7 @@ const NewApplicants = ({ customers, partners }) => {
                           </Tooltip>
                         )}
                       </TableCell>
-                      <TableCell align="left">
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         <Typography
                           as="p"
                           variant="label2"
@@ -753,7 +809,8 @@ const NewApplicants = ({ customers, partners }) => {
                             color: `rgb(${colorCode[row?.stage]})`,
                             padding: '6px 8px',
                             borderRadius: '8px',
-                            width: 'fit-content',
+                            width:
+                              row?.stage === 'DOKUMENTE_ZUSAMMENSTELLEN' ? 'auto' : 'min-content',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
@@ -761,13 +818,31 @@ const NewApplicants = ({ customers, partners }) => {
                           {row?.stage ? row?.stage.split('_').join(' ').toLowerCase() : '-'}
                         </Typography>
                       </TableCell>
-                      <TableCell align="left">
-                        <Typography as="p" variant="label2">
-                          {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
-                          {row?.advisorLastName ? row?.advisorLastName : ''}
-                        </Typography>
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                        {row?.advId === LocalServices.getServices('user').id ? (
+                          <Link href="/profile" target="_blank">
+                            <Typography
+                              as="p"
+                              variant="label2"
+                              color={'primary'}
+                              sx={{ '&:hover': { textDecoration: 'underline' } }}>
+                              {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
+                              {row?.advisorLastName ? row?.advisorLastName : ''}
+                            </Typography>
+                          </Link>
+                        ) : (
+                          <Link
+                            href={`/partner/${row?.roleId}/show`}
+                            target="_blank"
+                            sx={{ '&:hover': { textDecoration: 'underline' } }}>
+                            <Typography as="p" variant="label2" color="primary">
+                              {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
+                              {row?.advisorLastName ? row?.advisorLastName : ''}
+                            </Typography>
+                          </Link>
+                        )}
                       </TableCell>
-                      <TableCell align="left">
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         <Stack direction="row" alignItems={'center'} gap={1}>
                           {!row?.address?.plz ? (
                             '-'
@@ -796,7 +871,7 @@ const NewApplicants = ({ customers, partners }) => {
                         </Stack>
                       </TableCell>
 
-                      <TableCell align="left">
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         {!row?.createdAt ? (
                           '-'
                         ) : (
@@ -1206,7 +1281,7 @@ const headCells = [
     disablePadding: true,
     sorting: false,
     label: 'case Id',
-    width: '100px',
+    width: '110px',
     position: {}
   },
   {
@@ -1215,7 +1290,7 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: <Translations text="APPLICANT" />,
-    width: '130px',
+    width: '200px',
     position: {}
   },
   {
@@ -1318,9 +1393,11 @@ function EnhancedTableHead(props) {
           <TableCell
             sx={{
               ...headCell.position,
-              minWidth: headCell.width,
-              maxWidth: headCell.width,
-              padding: '12px 16px'
+              // minWidth: headCell.width,
+              // maxWidth: headCell.width,
+              width: headCell.width,
+              padding: '8px 12px',
+              whiteSpace: 'nowrap'
             }}
             key={headCell.id}
             align={'left'}

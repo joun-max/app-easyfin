@@ -193,7 +193,7 @@ const ShortCuts = (props) => {
           <Grid item xs={6}>
             <Link
               className="header-grid-menu"
-              href="/partner/active"
+              href="/partner/list"
               style={{ ...styles, borderBottom: '1px solid #ccc' }}>
               <Stack direction="column" gap={3} justifyContent={'center'} alignItems={'center'}>
                 <Box sx={BoxStyle}>

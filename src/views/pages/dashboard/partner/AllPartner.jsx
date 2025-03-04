@@ -16,7 +16,8 @@ import {
   Tooltip,
   Chip,
   Backdrop,
-  CircularProgress
+  CircularProgress,
+  useMediaQuery
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -35,6 +36,7 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import moment from 'moment';
+import PartnerFilter from '@/views/components/PartnerFilter';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -52,16 +54,37 @@ const AllPartners = () => {
   const { q, limit } = router.query;
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
+  const [filters, setFilters] = useState({});
+  const [reload, setReload] = useState(false);
+  const [filterSideBar, setFilterSideBar] = useState(false);
+  const mediaBTWSmMd = useMediaQuery((theme) => theme.breakpoints.between('sm', 'md'));
+  const mediaDownXS = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+  const mediaDownMD = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+  const mediaUpLG = useMediaQuery((theme) => theme.breakpoints.up('lg'));
+  const closeFilterSideBAr = () => {
+    setFilterSideBar(false);
+  };
+
+  const openFilterSideBar = () => {
+    setFilterSideBar(true);
+  };
   // useEffect(() => {
   //   getActiveList(0);
   // }, []);
+
+  useEffect(() => {
+    if (window.localStorage.getItem('partnerListFilters')) {
+      let filter = JSON.parse(window.localStorage.getItem('partnerListFilters'));
+      setFilters((prev) => ({ ...prev, ...filter }));
+    }
+  }, [reload]);
 
   useEffect(() => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
     getActiveList(0, q ? q : '', limit);
-  }, [router.query]);
+  }, [router.query, filters]);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -72,7 +95,7 @@ const AllPartners = () => {
 
   const getActiveList = (p, q, limit) => {
     setLoading(true);
-    partnerActiveApi(p + 1, q, limit)
+    partnerActiveApi(p + 1, q, filters, limit)
       .then((res) => {
         if (res && res.success) {
           setRows((prevData) => [...res.data.partners.docs]);
@@ -255,6 +278,20 @@ const AllPartners = () => {
     }
   };
 
+  const removeFilter = (k) => {
+    if (k && filters.hasOwnProperty(k)) {
+      let fill = filters;
+      let thisIsObject = Object.keys(fill)
+        .filter((key) => key !== k)
+        .reduce((obj, key) => {
+          obj[key] = fill[key];
+          return obj;
+        }, {});
+      setFilters((prev) => ({ ...thisIsObject }));
+      window.localStorage.setItem('partnerListFilters', JSON.stringify(thisIsObject));
+    }
+  };
+
   const columns = [
     {
       field: 'id',
@@ -330,7 +367,7 @@ const AllPartners = () => {
     {
       field: 'active',
       headerName: 'Status',
-      width: 100,
+      width: 130,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
@@ -411,7 +448,7 @@ const AllPartners = () => {
               MenuListProps={{
                 'aria-labelledby': 'basic-button'
               }}>
-              <Link href={`/partner/${row.id}/active/show`} style={{ display: 'block' }}>
+              <Link href={`/partner/${row.id}/show`} style={{ display: 'block' }}>
                 <MenuItem
                   sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
                   onClick={(e) => {
@@ -595,6 +632,90 @@ const AllPartners = () => {
             }}
           />
         </Box>
+        <Box ml="auto">
+          {Object.keys(filters).length > 0 && (
+            <Stack direction="row" alignItems="center" gap={3}>
+              <ShowFilters
+                show={
+                  mediaUpLG
+                    ? 3
+                    : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                      ? 2
+                      : mediaBTWSmMd
+                        ? 0
+                        : 0
+                }
+                filters={filters}
+                removeFilter={removeFilter}
+              />
+              {Object.keys(filters).length > 3 && (
+                <>
+                  <Box
+                    onClick={handleFilterPoperClick}
+                    sx={{
+                      background: '#d1d1d1',
+                      borderRadius: '3px',
+                      padding: '0px 5px',
+                      width: '35px',
+                      height: '25px',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      cursor: 'pointer'
+                    }}>
+                    <Typography as="span" fontSize="12px">
+                      +
+                      {mediaUpLG
+                        ? Object.keys(filters).length - 3
+                        : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                          ? Object.keys(filters).length - 2
+                          : mediaBTWSmMd
+                            ? Object.keys(filters).length - 0
+                            : Object.keys(filters).length - 0}
+                    </Typography>
+                  </Box>
+                  <Popper
+                    id={id}
+                    open={openExtraFilter}
+                    anchorEl={anchorEl}
+                    transition
+                    placement="bottom-end"
+                    sx={{ zIndex: 999 }}>
+                    {({ TransitionProps }) => (
+                      <Fade {...TransitionProps} timeout={350}>
+                        <Stack direction="column" alignItems="center" gap={3}>
+                          <Box sx={{ mb: 2, p: 1, bgcolor: 'background.paper' }}>
+                            <ShowFilters
+                              popup={true}
+                              show={
+                                mediaUpLG
+                                  ? Object.keys(filters).length - 3
+                                  : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                                    ? Object.keys(filters).length - 2
+                                    : mediaBTWSmMd
+                                      ? Object.keys(filters).length - 0
+                                      : Object.keys(filters).length - 0
+                              }
+                              filters={filters}
+                              removeFilter={removeFilter}
+                              mb={2}
+                            />
+                          </Box>
+                        </Stack>
+                      </Fade>
+                    )}
+                  </Popper>
+                </>
+              )}
+            </Stack>
+          )}
+        </Box>
+        <Box>
+          <Button variant="outlined" onClick={openFilterSideBar}>
+            <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
+            Filters {Object.values(filters).length > 0 ? `(${Object.values(filters).length})` : ''}
+          </Button>
+        </Box>
       </Stack>
 
       <Card>
@@ -616,6 +737,40 @@ const AllPartners = () => {
           />
         </CardContent>
       </Card>
+
+      <Drawer
+        anchor="right"
+        open={filterSideBar}
+        onClose={closeFilterSideBAr}
+        sx={{
+          '& .MuiDrawer-paper': {
+            width: { xs: '90%', sm: 450 },
+            padding: '1rem .71rem 2rem 1rem'
+          }
+        }}>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" mb="2rem">
+          <Box sx={{ display: 'flex', flexDirection: 'row', gap: '5px' }}>
+            <Box>
+              <Icon icon="cil:filter" style={{ fontSize: '18px' }} />
+            </Box>
+            <Box>
+              <Typography variant="h5">Filter</Typography>
+            </Box>
+          </Box>
+          <Box>
+            <IconButton size="small" onClick={closeFilterSideBAr}>
+              <Icon icon="ic:round-close" />
+            </IconButton>
+          </Box>
+        </Stack>
+        <PartnerFilter
+          setFilters={setFilters}
+          close={closeFilterSideBAr}
+          filters={filters}
+          setFilterSideBar={setFilterSideBar}
+        />
+      </Drawer>
+
       <Drawer
         anchor="right"
         open={sideDrawer}
@@ -673,3 +828,200 @@ const AllPartners = () => {
 };
 
 export default AllPartners;
+
+const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, popup = false }) => {
+  const [iteration, setIteration] = useState(show);
+
+  useEffect(() => {
+    setIteration(show);
+  }, [show]);
+
+  if (popup) {
+    return (
+      <>
+        {Object.keys(filters)
+          .reverse()
+          .map((filter, index) => {
+            if (index + 1 > show) return <></>;
+            return (
+              <Box
+                key={filter}
+                sx={{
+                  background: '#d1d1d1',
+                  borderRadius: '3px',
+                  padding: '0px 5px',
+                  marginBottom: mb,
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  zIndex: '999 !important'
+                }}>
+                <Tooltip
+                  position="top"
+                  arrow
+                  sx={{ zIndex: '999 !important' }}
+                  title={
+                    filter === 'status' ? (
+                      filters.status === 'active' ? (
+                        'Active'
+                      ) : (
+                        'Inactive'
+                      )
+                    ) : filter === 'company' ? (
+                      filters.company === 'haveCompany' ? (
+                        <>
+                          <Translations text="COMMON.YES" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      ) : (
+                        <>
+                          <Translations text="COMMON.NO" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      )
+                    ) : (
+                      filters[filter]
+                    )
+                  }>
+                  <Typography
+                    as="span"
+                    fontSize="12px"
+                    mr={2}
+                    sx={{
+                      maxWidth: '100px',
+                      overflow: 'hidden',
+                      whiteSpace: 'nowrap',
+                      textOverflow: 'ellipsis',
+                      zIndex: 999999
+                    }}>
+                    {filter === 'status' ? (
+                      filters.status === 'active' ? (
+                        'Active'
+                      ) : (
+                        'Inactive'
+                      )
+                    ) : filter === 'company' ? (
+                      filters.company === 'haveCompany' ? (
+                        <>
+                          <Translations text="COMMON.YES" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      ) : (
+                        <>
+                          <Translations text="COMMON.NO" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      )
+                    ) : (
+                      filters[filter]
+                    )}
+                  </Typography>
+                </Tooltip>
+
+                <Typography
+                  as="span"
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => removeFilter(filter)}>
+                  <Icon icon="bytesize:close" width={12} />
+                </Typography>
+              </Box>
+            );
+          })}
+      </>
+    );
+  }
+
+  return (
+    <>
+      {Object.keys(filters).map((filter, index) => {
+        if (index + 1 > show) return <></>;
+
+        return (
+          <>
+            {filters[filter] && (
+              <Box
+                key={filter}
+                sx={{
+                  background: '#d1d1d1',
+                  borderRadius: '3px',
+                  padding: '0px 5px',
+                  marginBottom: mb,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                }}>
+                <Tooltip
+                  position="top"
+                  arrow
+                  title={
+                    filter === 'status' ? (
+                      filters.status === 'active' ? (
+                        'Active'
+                      ) : (
+                        'Inactive'
+                      )
+                    ) : filter === 'company' ? (
+                      filters.company === 'haveCompany' ? (
+                        <>
+                          <Translations text="COMMON.YES" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      ) : (
+                        <>
+                          <Translations text="COMMON.NO" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      )
+                    ) : (
+                      filters[filter]
+                    )
+                  }>
+                  {console.log('filter', filter)}
+                  <Typography
+                    as="span"
+                    fontSize="12px"
+                    mr={2}
+                    sx={{
+                      maxWidth: '100px',
+                      overflow: 'hidden',
+                      whiteSpace: 'nowrap',
+                      textOverflow: 'ellipsis'
+                    }}>
+                    {filter === 'status' ? (
+                      filters.status === 'active' ? (
+                        'Active'
+                      ) : (
+                        'Inactive'
+                      )
+                    ) : filter === 'company' ? (
+                      filters.company === 'haveCompany' ? (
+                        <>
+                          <Translations text="COMMON.YES" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      ) : (
+                        <>
+                          <Translations text="COMMON.NO" />{' '}
+                          <Translations text="HOUSEHOLD.COMPANY" />
+                        </>
+                      )
+                    ) : (
+                      filters[filter]
+                    )}
+                  </Typography>
+                </Tooltip>
+
+                <Typography
+                  as="span"
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => removeFilter(filter)}>
+                  <Icon icon="bytesize:close" width={12} />
+                </Typography>
+              </Box>
+            )}
+          </>
+        );
+      })}
+    </>
+  );
+};

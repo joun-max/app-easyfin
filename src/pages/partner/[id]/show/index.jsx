@@ -1,13 +1,13 @@
 
 
-import Details from '@/views/pages/dashboard/partner/Details';
+import RequestAcceptDetails from '@/views/pages/dashboard/partner/RequestAcceptDetails';
 import React from 'react';
 
-function ShowCompanyDetails({ id }) {
-  return <Details id={id} />;
+function index({ id }) {
+  return <RequestAcceptDetails id={id}/>
 }
 
-export default ShowCompanyDetails;
+export default index;
 
 export async function getServerSideProps(context) {
   return { props: { id: context.query.id } };
