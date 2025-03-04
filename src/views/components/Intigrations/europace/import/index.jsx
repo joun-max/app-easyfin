@@ -250,7 +250,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
               </Typography>
               <Grid container spacing={4}>
                 <Grid item xs={12} sm={6}>
-                  <Box height={180}>
+                  <Box>
                     <Image
                       src={Imp1}
                       width={400}
@@ -261,7 +261,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                   </Box>
                 </Grid>
                 <Grid item xs={12} sm={6}>
-                  <Box mb={4} height={108}>
+                  <Box mb={4}>
                     <Image
                       src={Imp2}
                       width={400}
@@ -270,7 +270,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                       style={{ width: '100%', height: 'auto' }}
                     />
                   </Box>
-                  <Box height={108}>
+                  <Box>
                     <Image
                       src={Imp3}
                       width={400}
