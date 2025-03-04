@@ -111,6 +111,24 @@ const AllPartners = () => {
       })
       .catch(() => setLoading(false));
   };
+  const fetchNextActiveList = (p, q, limit) => {
+    setLoading(true);
+    partnerActiveApi(p + 1, q, filters, limit)
+      .then((res) => {
+        if (res && res.success) {
+          setRows((prevData) => [...prevData, ...res.data.partners.docs]);
+          setTotalRow(res?.data?.partners?.totalDocs);
+          setLoading(false);
+        } else {
+          setLoading(false);
+
+          toast.error('Failed to fetch data', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => setLoading(false));
+  };
 
   const Schema = yup.object({
     partnerEmail: yup
@@ -566,7 +584,7 @@ const AllPartners = () => {
     setPage(params);
     // if (params > lastpage) {
     setLastPage(params);
-    getActiveList(params);
+    fetchNextActiveList(params, q, rowsPerPage);
     // }
   };
 
