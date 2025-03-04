@@ -598,7 +598,7 @@ export const allCustomerApi = () => {
  * Customers list
  *
  */
-export const customersListApi = (page) => {
+export const customersListApi = (page, q, filters, limit) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
