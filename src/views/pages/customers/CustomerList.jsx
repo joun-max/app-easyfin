@@ -380,7 +380,7 @@ const CustomerList = () => {
                             ) : (
                               <Tooltip
                                 placement="top"
-                                title={formatAddress2(row?.profileId?.addresses[1])}>
+                                title={formatAddress2(row?.profileId?.addresses[1] ?? {})}>
                                 <Typography
                                   as="p"
                                   variant="label2"
@@ -390,7 +390,7 @@ const CustomerList = () => {
                                     textOverflow: 'ellipsis',
                                     width: '180px'
                                   }}>
-                                  {formatAddress2(row?.profileId?.addresses[1])}
+                                  {formatAddress2(row?.profileId?.addresses[1] ?? {})}
                                 </Typography>
                               </Tooltip>
                             )}
