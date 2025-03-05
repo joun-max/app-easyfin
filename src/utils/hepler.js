@@ -81,6 +81,34 @@ export const formatAddress = (address) => {
   // Join the parts with a comma and space
   return filteredParts.join(', ');
 };
+export const formatAddress2 = (address) => {
+  const { address1, street, city, zipCode, country } = address;
+
+  const parts = [
+    address1 && address1.trim(),
+    street && street.trim(),
+    city && city.trim(),
+    country && countries.find((item) => item.code === country.trim())?.name,
+    zipCode && zipCode.toString()
+  ];
+
+  // Filter out any empty or undefined parts
+  const filteredParts = parts.filter((part) => part && part.length > 0);
+
+  // Join the parts with a comma and space
+  return filteredParts.join(', ');
+};
+
+export const getCountryName = (code, type) => {
+  if (type === 2) {
+    return countries.find((item) => item.code === code)?.name;
+  }
+  if (type === 3) {
+    return countries.find((item) => item.code3 === code)?.name;
+  }
+
+  return '-';
+};
 
 export const formatPhoneNumber = (phoneNumber) => {
   if (!phoneNumber || typeof phoneNumber !== 'string') return '';

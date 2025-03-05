@@ -20,15 +20,17 @@ import {
   TablePagination,
   TableRow,
   Paper,
-  Button
+  Button,
+  Drawer
 } from '@mui/material';
+import LeadForm from '@/views/components/forms/LeadForm';
 import Translations from '@/layouts/components/Translations';
 import { customersListApi } from '@/services/api/private';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { Tab } from 'react-bootstrap';
 import moment from 'moment';
-import { dateFormat } from '@/utils/hepler';
+import { countries, dateFormat, formatAddress2, getCountryName } from '@/utils/hepler';
 
 const CustomerList = () => {
   const theme = useTheme();
@@ -49,6 +51,8 @@ const CustomerList = () => {
   const [anchorEl, setAnchorEl] = React.useState({});
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [savingLoading, setSavingLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
   };
@@ -124,9 +128,43 @@ const CustomerList = () => {
   useEffect(() => {
     getCustomers(0);
   }, [reload]);
+
+  const handleCopy = (val, type) => {
+    if (val && type === 'email') {
+      navigator.clipboard.writeText(val);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+      }, 1500);
+    }
+    if (val && type === 'phone') {
+      navigator.clipboard.writeText(val);
+      setCopiedPhone(true);
+      setTimeout(() => {
+        setCopiedPhone(false);
+      }, 1500);
+    }
+  };
+
+  const getContacts = (contacts) => {
+    if (contacts && contacts.length > 0) {
+      return contacts.filter(
+        (contact) => contact['@type'] === 'EMAIL' || contact['@type'] === 'MOBILE'
+      );
+    }
+    return []; // Return an empty array if contacts is undefined or empty
+  };
+
+  const checkContactType = (contacts, type) => {
+    if (contacts && contacts.length > 0) {
+      return contacts.find((contact) => contact['@type'] === type);
+    }
+    return null; // Return null if contacts is undefined or empty
+  };
+
   return (
     <>
-      <Stack direction="row" flexWrap={'wrap'}>
+      <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} mb={5}>
         <Box>
           <Typography as="h2" variant="h5">
             <Translations text="MENU.CUSTOMERS" />
@@ -142,11 +180,7 @@ const CustomerList = () => {
       <Paper sx={{ width: '100%', mb: 2, height: '65vh' }}>
         {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
         <TableContainer sx={{ height: '65vh', overflowY: 'scroll' }}>
-          <Table
-            stickyHeader
-            sx={{ minWidth: 750, tableLayout: { md: 'auto', lg: 'fixed' } }}
-            aria-labelledby="tableTitle"
-            size="small">
+          <Table stickyHeader sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size="small">
             <EnhancedTableHead
               numSelected={selected.length}
               order={order}
@@ -155,21 +189,22 @@ const CustomerList = () => {
               onRequestSort={handleRequestSort}
               rowCount={rows.length}
             />
-            <TableBody>
-              {rows.map((row, index) => {
-                const isItemSelected = selected.includes(row.id);
-                const labelId = `enhanced-table-checkbox-${index}`;
+            {!loading && (
+              <TableBody>
+                {rows.map((row, index) => {
+                  const isItemSelected = selected.includes(row.id);
+                  const labelId = `enhanced-table-checkbox-${index}`;
 
-                return (
-                  <TableRow
-                    // hover
-                    // onClick={(event) => handleClick(event, row.id)}
-                    // role="checkbox"
-                    aria-checked={isItemSelected}
-                    tabIndex={-1}
-                    key={row.id}
-                    selected={isItemSelected}>
-                    {/* <TableCell padding="checkbox">
+                  return (
+                    <TableRow
+                      // hover
+                      // onClick={(event) => handleClick(event, row.id)}
+                      // role="checkbox"
+                      aria-checked={isItemSelected}
+                      tabIndex={-1}
+                      key={row.id}
+                      selected={isItemSelected}>
+                      {/* <TableCell padding="checkbox">
                       <Checkbox
                         color="primary"
                         checked={isItemSelected}
@@ -178,99 +213,288 @@ const CustomerList = () => {
                         }}
                       />
                     </TableCell> */}
-                    <TableCell sx={{ padding: '8px 12px' }}>
-                      {page * rowsPerPage + index + 1}
-                    </TableCell>
-                    <TableCell
-                      align="left"
-                      sx={{
-                        padding: '8px 12px',
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis'
-                      }}>
-                      {row?.profileId?.firstName && (
-                        <Typography
-                          as="span"
-                          variant="label2"
-                          sx={{ display: 'inline !important' }}>
-                          {row?.profileId?.firstName + ' ' + row?.profileId?.lastName}
-                        </Typography>
-                      )}
-                    </TableCell>
-                    <TableCell align="left" sx={{ padding: '8px 12px' }}></TableCell>
-                    <TableCell align="left" sx={{ padding: '8px 12px' }}></TableCell>
-                    <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                      {!row?.createdAt ? (
-                        '-'
-                      ) : (
-                        <Tooltip
-                          title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')}
-                          placement="top">
-                          <Typography as="p" variant="label2">
-                            {dateFormat(row?.createdAt)}{' '}
+                      <TableCell sx={{ padding: '8px 12px' }}>
+                        {page * rowsPerPage + index + 1}
+                      </TableCell>
+                      <TableCell
+                        align="left"
+                        sx={{
+                          padding: '8px 12px',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis'
+                        }}>
+                        {row?.profileId?.firstName && (
+                          <Typography
+                            as="span"
+                            variant="label2"
+                            sx={{ display: 'inline !important' }}>
+                            {row?.profileId?.firstName + ' ' + row?.profileId?.lastName}
                           </Typography>
-                        </Tooltip>
-                      )}
-                    </TableCell>
-                    <TableCell
-                      align="left"
-                      sx={{
-                        position: 'sticky',
-                        right: 0,
-                        // zIndex: 88,
-                        backgroundColor: '#fff',
-                        padding: 0,
-                        paddingRight: '0 !important'
-                      }}>
-                      <>
+                        )}
+                      </TableCell>
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         <Stack
-                          direction="row"
-                          alignItems="center"
-                          sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
-                          <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
-                            <IconButton>
-                              <Icon icon="tabler:edit" />
-                            </IconButton>
-                          </Link>
+                          onClick={(e) => handleContactClick(row._id, e)}
+                          direction={'row'}
+                          alignItems={'center'}
+                          gap={2}
+                          sx={{
+                            cursor: 'pointer',
+                            '&:hover': { color: theme.palette.primary.main }
+                          }}>
+                          {checkContactType(row?.profileId?.contacts, 'EMAIL') && (
+                            <Typography
+                              as="p"
+                              // href={`mailto:${row.email}`}
+                              variant="label2"
+                              sx={{
+                                cursor: 'pointer',
+                                color: 'inherit'
+                                // '&:hover': { color: theme.palette.primary.main }
+                              }}>
+                              <Icon icon="line-md:email" width="25" height="25" />
+                            </Typography>
+                          )}
+                          {checkContactType(row?.profileId?.contacts, 'MOBILE') && (
+                            <Typography
+                              as="p"
+                              // href={`tel:${row.phone}`}
+                              variant="label2"
+                              sx={{
+                                cursor: 'pointer',
+                                color: 'inherit'
+                                // '&:hover': { color: theme.palette.primary.main }
+                              }}>
+                              <Icon icon="line-md:phone" width="25" height="25" />
+                            </Typography>
+                          )}
+                        </Stack>
+
+                        {(checkContactType(row?.profileId?.contacts, 'EMAIL') ||
+                          checkContactType(row?.profileId?.contacts, 'MOBILE')) && (
                           <Box>
-                            <IconButton
-                              id="basic-button"
-                              onClick={(e) => handleActionClick(row.id, e)}>
-                              <Icon icon="bi:three-dots-vertical" />
-                            </IconButton>
                             <Menu
-                              id={`b-${row.id}`}
-                              anchorEl={anchorEl[row.id]}
-                              open={Boolean(anchorEl[row.id])}
-                              onClose={(e) => handleActionClose(row.id, e)}
+                              id={`b-${row._id}`}
+                              anchorEl={anchorElContact[row._id]}
+                              open={Boolean(anchorElContact[row._id])}
+                              onClose={(e) => handleContactClose(row._id, e)}
                               MenuListProps={{
                                 'aria-labelledby': 'basic-button'
                               }}>
-                              <MenuItem>
-                                <Link href={`/customers/${row?.profileId?._id}/overview`}>
-                                  <IconButton>
-                                    <Icon icon="tabler:eye" />
+                              {checkContactType(row?.profileId?.contacts, 'EMAIL') && (
+                                <MenuItem
+                                  sx={{ display: 'flex', justifyContent: 'space-between' }}
+                                  onClick={(e) => {
+                                    handleActionClose(row._id, e);
+                                  }}>
+                                  <Link
+                                    href={`mailto:${checkContactType(row?.profileId?.contacts, 'EMAIL')?.value}`}
+                                    style={{ display: 'block' }}>
+                                    <Icon
+                                      icon="line-md:email"
+                                      width="18"
+                                      height="18"
+                                      style={{ marginRight: '5px' }}
+                                    />
+                                    {checkContactType(row?.profileId?.contacts, 'EMAIL')?.value}
+                                  </Link>
+                                  <IconButton
+                                    onClick={() =>
+                                      handleCopy(
+                                        checkContactType(row?.profileId?.contacts, 'EMAIL')?.value,
+                                        'email'
+                                      )
+                                    }
+                                    size="small"
+                                    style={{ marginLeft: '15px' }}>
+                                    <Icon
+                                      icon={copied ? 'mdi:check' : 'mdi:content-copy'}
+                                      width="18"
+                                      height="18"
+                                    />
+                                  </IconButton>{' '}
+                                </MenuItem>
+                              )}
+                              {checkContactType(row?.profileId?.contacts, 'MOBILE') && (
+                                <MenuItem
+                                  sx={{ display: 'flex', justifyContent: 'space-between' }}
+                                  onClick={(e) => {
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Link
+                                    href={`tel:${checkContactType(row?.profileId?.contacts, 'MOBILE')?.value}`}
+                                    style={{ display: 'block' }}>
+                                    <Icon
+                                      icon="line-md:phone"
+                                      width="18"
+                                      height="18"
+                                      style={{ marginRight: '5px' }}
+                                    />
+                                    {checkContactType(row?.profileId?.contacts, 'MOBILE')?.value}
+                                  </Link>
+                                  <IconButton
+                                    onClick={() =>
+                                      handleCopy(
+                                        checkContactType(row?.profileId?.contacts, 'MOBILE')?.value,
+                                        'phone'
+                                      )
+                                    }
+                                    size="small"
+                                    style={{ marginLeft: '15px' }}>
+                                    <Icon
+                                      icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
+                                      width="18"
+                                      height="18"
+                                    />
                                   </IconButton>
-                                </Link>
-                              </MenuItem>
+                                </MenuItem>
+                              )}
                             </Menu>
                           </Box>
-                        </Stack>
-                      </>
-                    </TableCell>
+                        )}
+                      </TableCell>
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                        {row?.profileId?.addresses && row?.profileId?.addresses.length > 0 ? (
+                          <>
+                            {row?.profileId?.addresses.find((item) => item.isMain === true) ? (
+                              <Tooltip
+                                placement="top"
+                                title={formatAddress2(
+                                  row?.profileId?.addresses.find((item) => item.isMain === true)
+                                )}>
+                                <Typography
+                                  as="p"
+                                  variant="label2"
+                                  sx={{
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                    width: '180px'
+                                  }}>
+                                  {formatAddress2(
+                                    row?.profileId?.addresses.find((item) => item.isMain === true)
+                                  )}
+                                </Typography>
+                              </Tooltip>
+                            ) : (
+                              <Tooltip
+                                placement="top"
+                                title={formatAddress2(row?.profileId?.addresses[1])}>
+                                <Typography
+                                  as="p"
+                                  variant="label2"
+                                  sx={{
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                    width: '180px'
+                                  }}>
+                                  {formatAddress2(row?.profileId?.addresses[1])}
+                                </Typography>
+                              </Tooltip>
+                            )}
+                          </>
+                        ) : (
+                          '-'
+                        )}
+                      </TableCell>
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                        {row?.profileId?.nationality ? (
+                          <Typography
+                            as="p"
+                            variant="label2"
+                            sx={{
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              width: '100px'
+                            }}>
+                            {getCountryName(row?.profileId?.nationality, 2)}
+                          </Typography>
+                        ) : (
+                          '-'
+                        )}
+                      </TableCell>
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                        {!row?.profileId?.createdAt ? (
+                          '-'
+                        ) : (
+                          <Tooltip
+                            title={moment(row?.profileId?.createdAt).format('DD.MM.YYYY HH:mm z')}
+                            placement="top">
+                            <Typography as="p" variant="label2" width={'fit-content'}>
+                              {dateFormat(row?.profileId?.createdAt)}{' '}
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </TableCell>
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                        {!row?.profileId?.updatedAt ? (
+                          '-'
+                        ) : (
+                          <Tooltip
+                            title={moment(row?.profileId?.updatedAt).format('DD.MM.YYYY HH:mm z')}
+                            placement="top">
+                            <Typography as="p" variant="label2" width={'fit-content'}>
+                              {dateFormat(row?.profileId?.updatedAt)}{' '}
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </TableCell>
+                      <TableCell
+                        align="left"
+                        sx={{
+                          position: 'sticky',
+                          right: 0,
+                          // zIndex: 88,
+                          backgroundColor: '#fff',
+                          padding: 0,
+                          paddingRight: '0 !important'
+                        }}>
+                        <>
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
+                            <Link href={`/customers/${row?.profileId?._id}/overview`}>
+                              <IconButton>
+                                <Icon icon="tabler:edit" />
+                              </IconButton>
+                            </Link>
+                          </Stack>
+                        </>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+                {emptyRows > 0 && (
+                  <TableRow
+                    style={{
+                      height: 33 * emptyRows
+                    }}>
+                    <TableCell colSpan={10} />
                   </TableRow>
-                );
-              })}
-              {emptyRows > 0 && (
-                <TableRow
-                  style={{
-                    height: 33 * emptyRows
-                  }}>
-                  <TableCell colSpan={10} />
+                )}
+              </TableBody>
+            )}
+
+            {loading && (
+              <TableBody>
+                <TableRow height={'100%'}>
+                  <TableCell colSpan={10} sx={{ height: '65vh', textAlign: 'center' }}>
+                    <Stack
+                      direction="row"
+                      justifyContent="center"
+                      alignItems="center"
+                      sx={{ height: '100%' }} // Ensures full height inside the cell
+                    >
+                      <CircularProgress />
+                    </Stack>
+                  </TableCell>
                 </TableRow>
-              )}
-            </TableBody>
+              </TableBody>
+            )}
           </Table>
         </TableContainer>
         <Backdrop open={savingLoading}>
@@ -294,6 +518,31 @@ const CustomerList = () => {
           }}
         />
       </Paper>
+      <Drawer
+        anchor="right"
+        open={sideDrawer}
+        onClose={newApplicantForm}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          marginBottom="1rem">
+          <Box>
+            <Typography as="p" variant="body2">
+              <Translations text="APPLICANT_FORM.BASIC_INFORMATION" />
+            </Typography>
+          </Box>
+          <Box>
+            <IconButton onClick={newApplicantForm}>
+              <Icon icon="carbon:close" />
+            </IconButton>
+          </Box>
+        </Stack>
+        <LeadForm close={newApplicantForm} reload={setReload} />
+      </Drawer>
     </>
   );
 };
@@ -316,7 +565,7 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: 'Name',
-    width: '200px',
+    width: '150px',
     position: {}
   },
   {
@@ -338,6 +587,15 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: <Translations text="COMMON.ADDRESS.ADDRESS" />,
+    width: '180px',
+    position: {}
+  },
+  {
+    id: 'natinality',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="COMMON.ADDRESS.NATIONALITY" />,
     width: '100px',
     position: {}
   },
@@ -347,7 +605,16 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: <Translations text="COMMON.CREATED_AT" />,
-    width: '150px',
+    width: '100px',
+    position: {}
+  },
+  {
+    id: 'updatedAt',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="COMMON.UPDATED_AT" />,
+    width: '100px',
     position: {}
   },
   {
@@ -356,7 +623,7 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: <Translations text="COMMON.ACTION" />,
-    width: '80px',
+    width: '40px',
     position: {
       position: 'sticky',
       right: 0,

@@ -85,7 +85,7 @@
       "CITY": "Ort",
       "STATE": "Bundesland",
       "ZIP": "PLZ",
-      "NATIONALITY": "Staatsangehörigkeit",
+      "NATIONALITY": "Land",
       "LOCATION": "Ort"
     },
     "YES": "Ja",

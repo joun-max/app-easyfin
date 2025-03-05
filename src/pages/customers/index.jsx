@@ -6,8 +6,8 @@ import React from 'react';
 function index() {
   return (
     <>
-      <List />
-      {/* <CustomerList /> */}
+      {/* <List /> */}
+      <CustomerList />
     </>
   );
 }
