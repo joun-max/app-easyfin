@@ -71,6 +71,7 @@
     "EMAIL": "Email",
     "PHONE": "Phone",
     "DOB": "Date of birth",
+    "DATE_OF_ORIGIN": "Date of origin",
     "PURPOSE": "Purpose",
     "UPDATED_AT": "Updated at",
     "CREATED_AT": "Created at",

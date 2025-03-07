@@ -20,12 +20,7 @@ const GuestGuard = (props) => {
       router.replace('/');
     }
   }, [router.route]);
-  console.log(
-    'aaaaaaaaaa',
-    auth.user,
-    auth.loading,
-    auth.loading || (!auth.loading && auth.user !== null)
-  );
+
   if (window.localStorage.getItem('userData')) {
     router.replace('/');
   }

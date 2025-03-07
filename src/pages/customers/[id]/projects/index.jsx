@@ -17,12 +17,13 @@ import {
 } from '@mui/material';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
-
+import AlertDialog from '@/views/components/AlertDialog';
 import { Icon } from '@iconify/react';
 import AddNewProject from '@/views/components/forms/AddNewProject';
-import { ListProjects } from '@/services/api/private/Customer';
+import { ListProjects, RemoveProject } from '@/services/api/private/Customer';
 import { formatAddress, propertyTypeMap } from '@/utils/hepler';
 import moment from 'moment';
+import { toast } from 'react-toastify';
 
 function createData(address, type, date) {
   return { address, type, date };
@@ -38,6 +39,17 @@ function Projects(props) {
   const [loading, setLoading] = useState(false);
   const [projects, setProjects] = useState([]);
   const [reload, setReload] = useState(false);
+  const [deleteAlert, setDeleteAlert] = useState(false);
+  const [projectToDelete, setProjectToDelete] = useState(null);
+
+  const openDeleteAlert = (project) => {
+    setProjectToDelete(project);
+    setDeleteAlert(true);
+  };
+  const closeDeleteAlert = () => {
+    setProjectToDelete(null);
+    setDeleteAlert(false);
+  };
 
   useEffect(() => {
     if (props.id) {
@@ -64,6 +76,25 @@ function Projects(props) {
   const handleOpen = () => {
     setSideDrawer(true);
   };
+
+  const removeProject = async () => {
+    setLoading(true);
+    try {
+      let res = await RemoveProject(props.id, projectToDelete._id);
+      if (res && res.success) {
+        setLoading(false);
+        closeDeleteAlert();
+        setProjects((prev) => prev.filter((add) => projectToDelete._id !== add._id));
+      } else {
+        toast.error('Failed to delete project');
+      }
+    } catch (error) {
+      setLoading(false);
+
+      toast.error(error);
+    }
+  };
+
   return (
     <>
       <CustomerLayout id={props.id}>
@@ -98,7 +129,9 @@ function Projects(props) {
                     <TableCell>{propertyTypeMap(row['@type'])}</TableCell>
                     <TableCell>{moment(row.createdAt).format('DD - MM - YYYY')}</TableCell>
                     <TableCell>
-                      <Icon icon="carbon:close-filled" width={25} color="#f00" />
+                      <IconButton onClick={() => openDeleteAlert(row)}>
+                        <Icon icon="tabler:trash" style={{ color: '#f00' }} />
+                      </IconButton>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -133,6 +166,13 @@ function Projects(props) {
           <AddNewProject id={props.id} />
         </Drawer>
       </CustomerLayout>
+      <AlertDialog
+        save={removeProject}
+        open={deleteAlert}
+        close={closeDeleteAlert}
+        title="Sind Sie sicher, dass Sie löschen wollen?"
+        content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+      />
       {/* <Documnet /> */}
     </>
   );

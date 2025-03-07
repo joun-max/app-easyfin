@@ -45,6 +45,20 @@ function redirectToLoginPage() {
   window.location.href = '/signin';
 }
 
+export const createNewCustomer = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/customers/create/new`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const createCustomer = (data) => {
   const options = {
     headers: {
@@ -204,6 +218,21 @@ export const AddProject = (id, data) => {
   };
   return axios
     .post(`${configs.api}/customers/${id}/project/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
+export const RemoveProject = (id, projectid) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/customers/${id}/project/delete/${projectid}`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

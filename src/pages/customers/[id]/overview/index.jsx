@@ -1,5 +1,6 @@
 import { setSingleCustomer, setLoading } from '@/redux/slices/customerSlice';
 import { CustomerOverview } from '@/services/api/private/Customer';
+import ErrorBoundary from '@/services/ErrorBoundary';
 import { formatPhoneNumber, groupByType } from '@/utils/hepler';
 import Dcard from '@/views/components/Cards/Dcard';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
@@ -51,26 +52,64 @@ function Overview(props) {
       <CustomerLayout id={props.id}>
         <Box>
           <Stack direction="row" justifyContent="space-between" alignItems="center">
-            <Dcard icon="tabler:phone">
-              {overview?.contacts &&
-                overview?.contacts.length > 0 &&
-                (overview?.contacts.find((contact) => contact['@type'] === 'TELEPHONE') ||
-                  overview?.contacts.find((contact) => contact['@type'] === 'MOBILE')) && (
-                  <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                    {overview?.contacts &&
-                      overview?.contacts.length > 0 &&
-                      overview?.contacts &&
-                      overview?.contacts.find((contact) => contact['@type'] === 'TELEPHONE') && (
-                        <Box as="li" padding="5px 8px">
-                          <Typography as="p">Telefon</Typography>
-                        </Box>
+            <ErrorBoundary>
+              <Dcard icon="tabler:phone">
+                {overview?.data?.contacts &&
+                  overview?.data?.contacts.length > 0 &&
+                  (overview?.data?.contacts.find((contact) => contact['@type'] === 'TELEPHONE') ||
+                    overview?.data?.contacts.find((contact) => contact['@type'] === 'MOBILE')) && (
+                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                      {overview?.data?.contacts &&
+                        overview?.data?.contacts.length > 0 &&
+                        overview?.data?.contacts &&
+                        overview?.data?.contacts.find(
+                          (contact) => contact['@type'] === 'TELEPHONE'
+                        ) && (
+                          <Box as="li" padding="5px 8px">
+                            <Typography as="p">Telefon</Typography>
+                          </Box>
+                        )}
+
+                      {overview?.data?.contacts && overview?.data?.contacts.length > 0 && (
+                        <>
+                          {overview?.data?.contacts &&
+                            overview?.data?.contacts.map((contact, index) => {
+                              if (contact['@type'] === 'TELEPHONE') {
+                                return (
+                                  <Box as="li" padding="5px 8px">
+                                    <Link href={`tel:${contact.value}`}>
+                                      <Typography
+                                        as="span"
+                                        variant="label1"
+                                        sx={{ display: 'flex', alignItems: 'center' }}>
+                                        {formatPhoneNumber(contact.value)}
+                                        {contact?.stared && (
+                                          <Icon icon="material-symbols-light:star" width={25} />
+                                        )}
+                                      </Typography>
+                                    </Link>
+                                  </Box>
+                                );
+                              }
+                            })}
+                        </>
                       )}
 
-                    {overview?.contacts && overview?.contacts.length > 0 && (
-                      <>
-                        {overview?.contacts &&
-                          overview?.contacts.map((contact, index) => {
-                            if (contact['@type'] === 'TELEPHONE') {
+                      {overview?.data?.contacts &&
+                        overview?.data?.contacts.length > 0 &&
+                        overview?.data?.contacts &&
+                        overview?.data?.contacts.find(
+                          (contact) => contact['@type'] === 'MOBILE'
+                        ) && (
+                          <Box as="li" padding="5px 8px">
+                            <Typography as="p">Mobil</Typography>
+                          </Box>
+                        )}
+
+                      {overview?.data?.contacts && overview?.data?.contacts.length > 0 && (
+                        <>
+                          {overview?.data?.contacts.map((contact, index) => {
+                            if (contact['@type'] === 'MOBILE') {
                               return (
                                 <Box as="li" padding="5px 8px">
                                   <Link href={`tel:${contact.value}`}>
@@ -78,214 +117,207 @@ function Overview(props) {
                                       as="span"
                                       variant="label1"
                                       sx={{ display: 'flex', alignItems: 'center' }}>
-                                      +49
                                       {formatPhoneNumber(contact.value)}
-                                      <Icon icon="material-symbols-light:star" width={25} />
+                                      {contact?.stared && (
+                                        <Icon icon="material-symbols-light:star" width={25} />
+                                      )}
                                     </Typography>
                                   </Link>
                                 </Box>
                               );
                             }
                           })}
-                      </>
-                    )}
-
-                    {overview?.contacts &&
-                      overview?.contacts.length > 0 &&
-                      overview?.contacts &&
-                      overview?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
-                        <Box as="li" padding="5px 8px">
-                          <Typography as="p">Mobil</Typography>
-                        </Box>
+                        </>
                       )}
-
-                    {overview?.contacts && overview?.contacts.length > 0 && (
-                      <>
-                        {overview.contacts.map((contact, index) => {
-                          if (contact['@type'] === 'MOBILE') {
-                            return (
-                              <Box as="li" padding="5px 8px">
-                                <Link href={`tel:${contact.value}`}>
+                    </Box>
+                  )}
+              </Dcard>
+            </ErrorBoundary>
+            <ErrorBoundary>
+              <Dcard icon="mdi-light:email">
+                {overview?.data?.contacts &&
+                  overview?.data?.contacts.length > 0 &&
+                  overview?.data?.contacts.find((contact) => contact['@type'] === 'EMAIL') && (
+                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                      {overview?.data?.contacts && overview?.data?.contacts.length > 0 && (
+                        <>
+                          {overview?.data?.contacts.map((contact, index) => {
+                            if (contact['@type'] === 'EMAIL') {
+                              return (
+                                <Box as="li" padding="5px 8px">
+                                  <Link href={`mailto:${contact.value}`}>
+                                    <Typography
+                                      as="span"
+                                      variant="label1"
+                                      sx={{ display: 'flex', alignItems: 'center' }}>
+                                      {contact.value}
+                                      {contact?.stared && (
+                                        <Icon icon="material-symbols-light:star" width={25} />
+                                      )}
+                                    </Typography>
+                                  </Link>
+                                </Box>
+                              );
+                            }
+                          })}
+                        </>
+                      )}
+                    </Box>
+                  )}
+              </Dcard>
+            </ErrorBoundary>
+            <ErrorBoundary>
+              <Dcard icon="fa6-solid:comment-sms">
+                {overview?.data?.contacts &&
+                  overview?.data?.contacts.length > 0 &&
+                  overview?.data?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
+                    <>
+                      <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                        {overview?.data?.contacts &&
+                          overview?.data?.contacts.map((contact, index) => {
+                            if (contact['@type'] === 'MOBILE') {
+                              return (
+                                <Box as="li" padding="5px 8px">
+                                  <Link href={`tel:${contact.value}`}>
+                                    <Typography
+                                      as="span"
+                                      variant="label1"
+                                      sx={{ display: 'flex', alignItems: 'center' }}>
+                                      {formatPhoneNumber(contact.value)}
+                                      {contact?.stared && (
+                                        <Icon icon="material-symbols-light:star" width={25} />
+                                      )}
+                                    </Typography>
+                                  </Link>
+                                </Box>
+                              );
+                            }
+                          })}
+                      </Box>
+                    </>
+                  )}
+              </Dcard>
+            </ErrorBoundary>
+            <ErrorBoundary>
+              <Dcard icon="ic:baseline-whatsapp">
+                {overview?.data?.contacts &&
+                  overview?.data?.contacts.length > 0 &&
+                  overview?.data?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
+                    <>
+                      <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                        {overview?.data?.contacts &&
+                          overview?.data?.contacts.map((contact, index) => {
+                            if (contact['@type'] === 'MOBILE') {
+                              return (
+                                <Box as="li" padding="5px 8px">
+                                  <Link href={`tel:${contact.value}`}>
+                                    <Typography
+                                      as="span"
+                                      variant="label1"
+                                      sx={{ display: 'flex', alignItems: 'center' }}>
+                                      {formatPhoneNumber(contact.value)}
+                                      {contact?.stared && (
+                                        <Icon icon="material-symbols-light:star" width={25} />
+                                      )}
+                                    </Typography>
+                                  </Link>
+                                </Box>
+                              );
+                            }
+                          })}
+                      </Box>
+                    </>
+                  )}
+              </Dcard>
+            </ErrorBoundary>
+            <ErrorBoundary>
+              <Dcard icon="icon-park-twotone:phone-one">
+                {overview?.data?.contacts &&
+                  overview?.data?.contacts.length > 0 &&
+                  overview?.data?.contacts.find((contact) => contact['@type'] === 'FAX') && (
+                    <>
+                      <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                        {overview?.data?.contacts &&
+                          overview?.data?.contacts.map((contact, index) => {
+                            if (contact['@type'] === 'FAX') {
+                              return (
+                                <Box as="li" padding="5px 8px">
                                   <Typography
                                     as="span"
                                     variant="label1"
                                     sx={{ display: 'flex', alignItems: 'center' }}>
-                                    +49
                                     {formatPhoneNumber(contact.value)}
-                                    <Icon icon="material-symbols-light:star" width={25} />
+                                    {contact?.stared && (
+                                      <Icon icon="material-symbols-light:star" width={25} />
+                                    )}
                                   </Typography>
-                                </Link>
-                              </Box>
-                            );
-                          }
-                        })}
-                      </>
-                    )}
-                  </Box>
-                )}
-            </Dcard>
-            <Dcard icon="mdi-light:email">
-              {overview?.contacts &&
-                overview?.contacts.length > 0 &&
-                overview?.contacts.find((contact) => contact['@type'] === 'EMAIL') && (
-                  <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                    {overview?.contacts && overview?.contacts.length > 0 && (
-                      <>
-                        {overview.contacts.map((contact, index) => {
-                          if (contact['@type'] === 'EMAIL') {
-                            return (
-                              <Box as="li" padding="5px 8px">
-                                <Link href={`mailto:${contact.value}`}>
+                                </Box>
+                              );
+                            }
+                          })}
+                      </Box>
+                    </>
+                  )}
+              </Dcard>
+            </ErrorBoundary>
+            <ErrorBoundary>
+              <Dcard icon="ph:file-light">
+                {overview?.data?.contacts &&
+                  overview?.data?.contacts.length > 0 &&
+                  overview?.data?.contacts.find((contact) => contact['@type'] === 'WEBSITE') && (
+                    <>
+                      <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
+                        {overview?.data?.contacts &&
+                          overview?.data?.contacts.map((contact, index) => {
+                            if (contact['@type'] === 'WEBSITE') {
+                              return (
+                                <Box as="li" padding="5px 8px">
                                   <Typography
                                     as="span"
                                     variant="label1"
                                     sx={{ display: 'flex', alignItems: 'center' }}>
                                     {contact.value}
-                                    <Icon icon="material-symbols-light:star" width={25} />
+                                    {contact?.stared && (
+                                      <Icon icon="material-symbols-light:star" width={25} />
+                                    )}
                                   </Typography>
-                                </Link>
-                              </Box>
-                            );
-                          }
-                        })}
-                      </>
-                    )}
-                  </Box>
-                )}
-            </Dcard>
-            <Dcard icon="fa6-solid:comment-sms">
-              {overview?.contacts &&
-                overview?.contacts.length > 0 &&
-                overview?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
-                  <>
-                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                      {overview?.contacts &&
-                        overview?.contacts.map((contact, index) => {
-                          if (contact['@type'] === 'Mobile') {
-                            return (
-                              <Box as="li" padding="5px 8px">
-                                <Link href={`tel:${contact.value}`}>
-                                  <Typography
-                                    as="span"
-                                    variant="label1"
-                                    sx={{ display: 'flex', alignItems: 'center' }}>
-                                    +49
-                                    {formatPhoneNumber(contact.value)}
-                                    <Icon icon="material-symbols-light:star" width={25} />
-                                  </Typography>
-                                </Link>
-                              </Box>
-                            );
-                          }
-                        })}
-                    </Box>
-                  </>
-                )}
-            </Dcard>
-            <Dcard icon="ic:baseline-whatsapp">
-              {overview?.contacts &&
-                overview?.contacts.length > 0 &&
-                overview?.contacts.find((contact) => contact['@type'] === 'MOBILE') && (
-                  <>
-                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                      {overview?.contacts &&
-                        overview?.contacts.map((contact, index) => {
-                          if (contact['@type'] === 'Mobile') {
-                            return (
-                              <Box as="li" padding="5px 8px">
-                                <Link href={`tel:${contact.value}`}>
-                                  <Typography
-                                    as="span"
-                                    variant="label1"
-                                    sx={{ display: 'flex', alignItems: 'center' }}>
-                                    +49
-                                    {formatPhoneNumber(contact.value)}
-                                    <Icon icon="material-symbols-light:star" width={25} />
-                                  </Typography>
-                                </Link>
-                              </Box>
-                            );
-                          }
-                        })}
-                    </Box>
-                  </>
-                )}
-            </Dcard>
-            <Dcard icon="icon-park-twotone:phone-one">
-              {overview?.contacts &&
-                overview?.contacts.length > 0 &&
-                overview?.contacts.find((contact) => contact['@type'] === 'FAX') && (
-                  <>
-                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                      {overview?.contacts &&
-                        overview?.contacts.map((contact, index) => {
-                          if (contact['@type'] === 'FAX') {
-                            return (
-                              <Box as="li" padding="5px 8px">
-                                <Typography
-                                  as="span"
-                                  variant="label1"
-                                  sx={{ display: 'flex', alignItems: 'center' }}>
-                                  {formatPhoneNumber(contact.value)}
-                                  <Icon icon="material-symbols-light:star" width={25} />
-                                </Typography>
-                              </Box>
-                            );
-                          }
-                        })}
-                    </Box>
-                  </>
-                )}
-            </Dcard>
-            <Dcard icon="ph:file-light">
-              {overview?.contacts &&
-                overview?.contacts.length > 0 &&
-                overview?.contacts.find((contact) => contact['@type'] === 'WEBSITE') && (
-                  <>
-                    <Box as="ul" sx={{ listStyle: 'none' }} m={0} p={4}>
-                      {overview?.contacts &&
-                        overview?.contacts.map((contact, index) => {
-                          if (contact['@type'] === 'WEBSITE') {
-                            return (
-                              <Box as="li" padding="5px 8px">
-                                <Typography
-                                  as="span"
-                                  variant="label1"
-                                  sx={{ display: 'flex', alignItems: 'center' }}>
-                                  {contact.value}
-                                  <Icon icon="material-symbols-light:star" width={25} />
-                                </Typography>
-                              </Box>
-                            );
-                          }
-                        })}
-                    </Box>
-                  </>
-                )}
-            </Dcard>
+                                </Box>
+                              );
+                            }
+                          })}
+                      </Box>
+                    </>
+                  )}
+              </Dcard>
+            </ErrorBoundary>
           </Stack>
         </Box>
         <Typography as="h4" variant="h4" my={8}>
           Übersicht
         </Typography>
         <Box sx={{ border: '1px solid #ccc', borderRadius: '4px' }}>
-          <Stack direction="row" p={3} sx={{ background: '#f5f5f5' }}>
-            <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'center' }}>
-              <Icon icon="gg:profile" width={25} style={{ color: '#9ddf81' }} />
-              <Typography variant="h6">
-                {overview?.firstName ? overview?.firstName : 'John'}
-                {overview?.lastName ? overview.lastName : 'doe'}
-              </Typography>
-            </Box>
-            <Box marginLeft="auto">
-              <Typography>5973634364</Typography>
-            </Box>
-          </Stack>
+          <ErrorBoundary>
+            <Stack direction="row" p={3} sx={{ background: '#f5f5f5' }}>
+              <Box
+                sx={{ display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'center' }}>
+                <Icon icon="gg:profile" width={25} style={{ color: '#9ddf81' }} />
+                <Typography variant="h6">
+                  {overview?.data?.firstName ? overview?.data?.firstName : 'John'}
+                  {overview?.data?.lastName ? overview.lastName : 'doe'}
+                </Typography>
+              </Box>
+              <Box marginLeft="auto">
+                <Typography>5973634364</Typography>
+              </Box>
+            </Stack>
+          </ErrorBoundary>
           <Grid container padding="18px 25px" spacing={6}>
             <Grid item xs={12} sm={6}>
               <Typography variant="h5">
-                {overview?.firstName ? overview?.firstName : 'John'}{' '}
-                {overview?.lastName ? overview.lastName : 'doe'}
+                <ErrorBoundary>
+                  {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
+                  {overview?.data?.lastName ? overview.lastName : 'doe'}
+                </ErrorBoundary>
               </Typography>
               <Typography my={6}>Hauptwohnsitz:</Typography>
               <Typography mb={2} variant="label1">
@@ -367,7 +399,9 @@ function Overview(props) {
               </Box>
               <Box>
                 <Box sx={{ display: 'flex', justifyContent: 'end' }}>
-                  <Dcard text="Bearbeiten"></Dcard>
+                  <ErrorBoundary>
+                    <Dcard text="Bearbeiten"></Dcard>
+                  </ErrorBoundary>
                 </Box>
               </Box>
             </Grid>

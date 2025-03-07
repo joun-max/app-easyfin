@@ -1,0 +1,247 @@
+import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
+import Translations from '@/layouts/components/Translations';
+import { FormControl, Grid, Typography, Button, FormHelperText } from '@mui/material';
+import React from 'react';
+import { countries } from '@/utils/hepler';
+import * as yup from 'yup';
+import { Form, useFormik } from 'formik';
+
+const BusinesCustomer = () => {
+  const [loading, setLoading] = React.useState(false);
+  const schema = yup.object().shape({
+    gender: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    firstName: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    lastName: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    email: yup
+      .string()
+      .email()
+      .required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    street: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    zip: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    city: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    country: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+  });
+  const formik = useFormik({
+    initialValues: {
+      '@type': 'BUSINESS',
+      legalForm: '',
+      company: '',
+      contactPerson: '',
+      email: '',
+      phone: '',
+      street: '',
+      zip: '',
+      city: '',
+      country: '',
+      origin: '',
+      mediator: ''
+    },
+    validationSchema: schema,
+    onSubmit: (values) => {
+      console.log(values);
+    }
+  });
+  return (
+    <form>
+      <Grid container spacing={4}>
+        <Grid item xs={12} sm={6}>
+          <Typography as="label">Rechtsform</Typography>
+          <FormControl
+            fullWidth
+            error={formik.touched.legalForm && Boolean(formik.errors.legalForm)}>
+            <CsSelect
+              displayEmpty
+              name="legalForm"
+              native
+              value={formik.values?.legalForm}
+              onChange={formik.handleChange}>
+              <option value="Einzelunternehmer">Einzelunternehmer</option>
+              <option value="GbR">GbR</option>
+              <option value="OHG">OHG</option>
+              <option value="KG">KG</option>
+              <option value="GmbH">GmbH</option>
+              <option value="GmbH & Co KG">GmbH & Co KG</option>
+              <option value="AG">AG</option>
+              <option value="Limited">Limited</option>
+              <option value="Sonstiges">Sonstiges</option>
+              <option value="UG">UG</option>
+              <option value="UG & Co KG">UG & Co KG</option>
+              <option value="Verein">Verein</option>
+            </CsSelect>
+            <FormHelperText error>
+              {formik.touched.legalForm && formik.errors.legalForm}
+            </FormHelperText>
+          </FormControl>{' '}
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <Grid container spacing={4}>
+            <Grid item xs={12} sm={6}>
+              <Typography as="label">Firma</Typography>
+              <FormControl fullWidth>
+                <CsTextField
+                  name="company"
+                  value={formik.values?.company}
+                  onChange={formik.handleChange}
+                  error={formik.touched.company && Boolean(formik.errors.company)}
+                  helperText={formik.touched.company && formik.errors.company}
+                />
+              </FormControl>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Typography as="label">Ansprechpartner</Typography>
+              <FormControl fullWidth>
+                <CsTextField
+                  name="contactPerson"
+                  value={formik.values?.contactPerson}
+                  onChange={formik.handleChange}
+                  error={formik.touched.contactPerson && Boolean(formik.errors.contactPerson)}
+                  helperText={formik.touched.contactPerson && formik.errors.contactPerson}
+                />
+              </FormControl>
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <Grid container spacing={4}>
+            <Grid item xs={12} sm={6}>
+              <Typography as="label">
+                <Translations text="COMMON.EMAIL" />
+              </Typography>
+              <FormControl fullWidth>
+                <CsTextField
+                  name="email"
+                  value={formik.values?.email}
+                  onChange={formik.handleChange}
+                  error={formik.touched.email && Boolean(formik.errors.email)}
+                  helperText={formik.touched.email && formik.errors.email}
+                />
+              </FormControl>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Typography as="label">
+                <Translations text="COMMON.PHONE" />
+              </Typography>
+              <FormControl fullWidth>
+                <CsTextField
+                  name="phone"
+                  value={formik.values?.phone}
+                  onChange={formik.handleChange}
+                  error={formik.touched.phone && Boolean(formik.errors.phone)}
+                  helperText={formik.touched.phone && formik.errors.phone}
+                />
+              </FormControl>
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <Typography as="label">
+            <Translations text="COMMON.DATE_OF_ORIGIN" />
+          </Typography>
+          <FormControl fullWidth>
+            <CsTextField
+              type="date"
+              name="origin"
+              value={formik.values?.origin}
+              onChange={formik.handleChange}
+              error={formik.touched.origin && Boolean(formik.errors.origin)}
+              helperText={formik.touched.origin && formik.errors.origin}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Typography as="label">
+            <Translations text="COMMON.ADDRESS.STREET" />
+          </Typography>
+          <FormControl fullWidth>
+            <CsTextField
+              name="street"
+              value={formik.values?.street}
+              onChange={formik.handleChange}
+              error={formik.touched.street && Boolean(formik.errors.street)}
+              helperText={formik.touched.street && formik.errors.street}
+            />
+          </FormControl>
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <Grid container spacing={4}>
+            <Grid item xs={12} sm={4}>
+              <Typography as="label">
+                <Translations text="COMMON.ADDRESS.ZIP" />
+              </Typography>
+              <FormControl fullWidth>
+                <CsTextField
+                  name="zip"
+                  value={formik.values?.zip}
+                  onChange={formik.handleChange}
+                  error={formik.touched.zip && Boolean(formik.errors.zip)}
+                  helperText={formik.touched.zip && formik.errors.zip}
+                />
+              </FormControl>
+            </Grid>
+            <Grid item xs={12} sm={8}>
+              <Typography as="label">
+                <Translations text="COMMON.ADDRESS.CITY" />
+              </Typography>
+              <FormControl fullWidth>
+                <CsTextField
+                  name="city"
+                  value={formik.values?.city}
+                  onChange={formik.handleChange}
+                  error={formik.touched.city && Boolean(formik.errors.city)}
+                  helperText={formik.touched.city && formik.errors.city}
+                />
+              </FormControl>
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <Typography as="label">
+            <Translations text="COMMON.ADDRESS.NATIONALITY" />
+          </Typography>
+          <FormControl fullWidth error={formik.touched.country && Boolean(formik.errors.country)}>
+            <CsSelect
+              className="border_0 c_input"
+              name="country"
+              native
+              value={formik.values?.country}
+              onChange={formik.handleChange}>
+              {countries.map((country) => {
+                return (
+                  <option value={country.code} key={country.code}>
+                    {country.label}
+                  </option>
+                );
+              })}
+            </CsSelect>
+            <FormHelperText error>{formik.touched.country && formik.errors.country}</FormHelperText>
+          </FormControl>
+        </Grid>
+
+        <Grid item xs={12} sm={6}>
+          <Typography as="label">Vermittier</Typography>
+
+          <FormControl fullWidth>
+            <CsTextField
+              type="text"
+              name="mediator"
+              value={formik.values?.country}
+              onChange={formik.handleChange}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} textAlign="right">
+          <Button variant="contained" type="submit">
+            <Translations text="COMMON.SAVE" />
+          </Button>
+        </Grid>
+      </Grid>
+    </form>
+  );
+};
+
+export default BusinesCustomer;

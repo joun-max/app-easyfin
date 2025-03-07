@@ -105,7 +105,6 @@ function AddNewAddress({ id, close, editAddress }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      
       <Typography as="label">Art</Typography>
       <FormControl
         fullWidth
@@ -175,15 +174,16 @@ function AddNewAddress({ id, close, editAddress }) {
         <Typography as="label">Land</Typography>
         <CsSelect
           displayEmpty
+          native
           name="country"
           value={formik.values.country}
           onChange={formik.handleChange}
           error={formik.touched.country && Boolean(formik.errors.country)}>
           {countries.map((country) => {
             return (
-              <MenuItem value={country.code} key={country.code}>
+              <option value={country.code} key={country.code}>
                 {country.label}
-              </MenuItem>
+              </option>
             );
           })}
         </CsSelect>
