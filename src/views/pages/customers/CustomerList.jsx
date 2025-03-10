@@ -224,12 +224,19 @@ const CustomerList = () => {
                           overflow: 'hidden',
                           textOverflow: 'ellipsis'
                         }}>
-                        {row?.profileId?.data?.firstName && (
+                        {row?.profileId?.data?.firstName ? (
                           <Typography
                             as="span"
                             variant="label2"
                             sx={{ display: 'inline !important' }}>
                             {row?.profileId?.data?.firstName + ' ' + row?.profileId?.data?.lastName}
+                          </Typography>
+                        ) : (
+                          <Typography
+                            as="span"
+                            variant="label2"
+                            sx={{ display: 'inline !important' }}>
+                            {row?.profileId?.data?.company}
                           </Typography>
                         )}
                       </TableCell>
@@ -360,6 +367,17 @@ const CustomerList = () => {
                               )}
                             </Menu>
                           </Box>
+                        )}
+                      </TableCell>
+                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                        {row?.profileId?.data?.['@type'] ? (
+                          <Typography as="p" variant="label2">
+                            {row?.profileId?.data?.['@type'] === 'GENERAL'
+                              ? 'Privatkunde'
+                              : 'Geschäftskunde'}
+                          </Typography>
+                        ) : (
+                          '-'
                         )}
                       </TableCell>
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>
@@ -594,6 +612,15 @@ const headCells = [
       </>
     ),
     width: '100px',
+    position: {}
+  },
+  {
+    id: '@type',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: 'Type',
+    width: '120px',
     position: {}
   },
   {

@@ -1,6 +1,7 @@
 
 
 import RequestAcceptDetails from '@/views/pages/dashboard/partner/RequestAcceptDetails';
+// import Details from '@/views/pages/dashboard/partner/Details';
 import React from 'react';
 
 function index({ id }) {

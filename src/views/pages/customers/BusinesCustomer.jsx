@@ -86,6 +86,7 @@ const BusinesCustomer = () => {
   });
 
   const createCustomer = async (data) => {
+    // debugger
     setLoading(true);
     try {
       let res = await createNewCustomer(data);
@@ -93,8 +94,8 @@ const BusinesCustomer = () => {
         formik.resetForm();
         toast.success('Successfully created customer');
       } else {
-        if (res && !res.success && res.data.error) {
-          toast.error(res?.data?.error?.message);
+        if (res && !res.success && res.response.data.error) {
+          toast.error(res?.response?.data?.error?.message);
         } else {
           toast.error('Failed to create customer');
         }

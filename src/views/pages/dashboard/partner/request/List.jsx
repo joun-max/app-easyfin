@@ -90,7 +90,7 @@ const List = () => {
         return (
           <Tooltip placement="top" title={row?.email}>
             <Typography
-            fontWeight={600}
+              fontWeight={600}
               as="span"
               sx={{
                 maxWidth: '200px',
@@ -177,7 +177,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <Stack direction="row" alignItems="center">
-            <Link href={`/partner/${row.id}/show`}>
+            <Link href={`/partner/${row.id}/request`}>
               <IconButton>
                 <Icon icon="tabler:eye" />
               </IconButton>
