@@ -17,7 +17,7 @@ import { useFormik } from 'formik';
 import { AddProject } from '@/services/api/private/Customer';
 import { toast } from 'react-toastify';
 
-function AddNewProject({id}) {
+function AddNewProject({ id, setReload, close }) {
   const [loading, setLoading] = useState(false);
   const initialValue = {
     '@type': '',
@@ -48,14 +48,13 @@ function AddNewProject({id}) {
   });
 
   const submitProject = async (values) => {
-
     setLoading(true);
     try {
       let res = await AddProject(id, values);
       if (res && res.success) {
         toast.success('Successfully added project');
         setLoading(false);
-
+        setReload((prev) => !prev);
         close();
       } else {
         setLoading(false);
@@ -178,8 +177,8 @@ function AddNewProject({id}) {
         />
       </FormControl>
       <Stack direction="row" justifyContent="end" gap={4} alignItems="center" mt={6}>
-        <Button variant="contained" type="submit">
-          Speichern {loading && <CircularProgress size={15} />}
+        <Button variant="contained" type="submit" disabled={loading}>
+          Speichern {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
         </Button>
       </Stack>
     </form>

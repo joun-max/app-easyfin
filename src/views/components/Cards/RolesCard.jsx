@@ -65,7 +65,7 @@ const RolesCard = ({ role, reload, active }) => {
                   <>
                     {
                       <Image
-                        src={role?.profileId?.orgId?.companyLogo?.url}
+                        src={role?.profileId?.data?.orgId?.companyLogo?.url}
                         alt="Profile pic"
                         fill={1}
                         style={{ objectFit: 'contain' }}
@@ -118,7 +118,7 @@ const RolesCard = ({ role, reload, active }) => {
                 </Box>
                 <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                   <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {role?.profileId?.orgId?.orgName ?? '---'}
+                    {role?.profileId?.data?.orgId?.orgName ?? '---'}
                   </Typography>
                 </Box>
               </li>
@@ -130,7 +130,7 @@ const RolesCard = ({ role, reload, active }) => {
                 </Box>
                 <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                   <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {role?.profileId?.orgId?.email ?? '---'}
+                    {role?.profileId?.data?.orgId?.email ?? '---'}
                   </Typography>
                 </Box>
               </li>
@@ -142,7 +142,7 @@ const RolesCard = ({ role, reload, active }) => {
                 </Box>
                 <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                   <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {role?.profileId?.orgId?.phone ?? '---'}
+                    {role?.profileId?.data?.orgId?.phone ?? '---'}
                   </Typography>
                 </Box>
               </li>
@@ -154,7 +154,7 @@ const RolesCard = ({ role, reload, active }) => {
                 </Box>
                 <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                   <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                    {role?.profileId?.orgId?.address ?? '---'}
+                    {role?.profileId?.data?.orgId?.address ?? '---'}
                   </Typography>
                 </Box>
               </li>

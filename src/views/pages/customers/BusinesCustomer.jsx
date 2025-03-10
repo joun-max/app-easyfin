@@ -1,21 +1,28 @@
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
-import { FormControl, Grid, Typography, Button, FormHelperText } from '@mui/material';
+import {
+  FormControl,
+  Grid,
+  Typography,
+  Button,
+  FormHelperText,
+  CircularProgress
+} from '@mui/material';
 import React from 'react';
 import { countries } from '@/utils/hepler';
 import * as yup from 'yup';
 import { Form, useFormik } from 'formik';
+import { createNewCustomer } from '@/services/api/private/Customer';
+import { toast, ToastContainer } from 'react-toastify';
 
 const BusinesCustomer = () => {
   const [loading, setLoading] = React.useState(false);
   const schema = yup.object().shape({
-    gender: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
-    firstName: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
-    lastName: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     email: yup
       .string()
       .email()
       .required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    company: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     street: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     zip: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     city: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
@@ -38,11 +45,68 @@ const BusinesCustomer = () => {
     },
     validationSchema: schema,
     onSubmit: (values) => {
-      console.log(values);
+      let sentData = {
+        email: values?.email,
+        data: {
+          '@type': values?.['@type'],
+          legalForm: values?.legalForm,
+          company: values?.company,
+          contactPerson: values?.contactPerson,
+          email: values?.email,
+          mediator: values?.mediator,
+          origin: values?.origin,
+          contacts: [
+            {
+              '@type': 'EMAIL',
+              value: values?.email,
+              type: 'PRIVATE',
+              stared: true
+            },
+            {
+              '@type': 'TELEPHONE',
+              value: values?.phone,
+              type: 'PRIVATE',
+              stared: true
+            }
+          ],
+          addresses: [
+            {
+              type: 'FIRMA',
+              street: values?.street,
+              city: values?.city,
+              zipCode: values?.zip,
+              country: values?.country,
+              isMain: true
+            }
+          ]
+        }
+      };
+      createCustomer(sentData);
     }
   });
+
+  const createCustomer = async (data) => {
+    setLoading(true);
+    try {
+      let res = await createNewCustomer(data);
+      if (res && res.success) {
+        formik.resetForm();
+        toast.success('Successfully created customer');
+      } else {
+        if (res && !res.success && res.data.error) {
+          toast.error(res?.data?.error?.message);
+        } else {
+          toast.error('Failed to create customer');
+        }
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
-    <form>
+    <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
           <Typography as="label">Rechtsform</Typography>
@@ -55,6 +119,9 @@ const BusinesCustomer = () => {
               native
               value={formik.values?.legalForm}
               onChange={formik.handleChange}>
+              <option value="" disabled>
+                <Translations text="COMMON.SELECT" />
+              </option>
               <option value="Einzelunternehmer">Einzelunternehmer</option>
               <option value="GbR">GbR</option>
               <option value="OHG">OHG</option>
@@ -210,6 +277,9 @@ const BusinesCustomer = () => {
               native
               value={formik.values?.country}
               onChange={formik.handleChange}>
+              <option value="" disabled>
+                <Translations text="COMMON.SELECT" />
+              </option>
               {countries.map((country) => {
                 return (
                   <option value={country.code} key={country.code}>
@@ -229,17 +299,28 @@ const BusinesCustomer = () => {
             <CsTextField
               type="text"
               name="mediator"
-              value={formik.values?.country}
+              value={formik.values?.mediator}
               onChange={formik.handleChange}
             />
           </FormControl>
         </Grid>
         <Grid item xs={12} textAlign="right">
-          <Button variant="contained" type="submit">
-            <Translations text="COMMON.SAVE" />
+          {console.log(formik.errors)}
+          <Button variant="contained" type="submit" disabled={loading}>
+            <Translations text="COMMON.SAVE" />{' '}
+            {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
           </Button>
         </Grid>
       </Grid>
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </form>
   );
 };

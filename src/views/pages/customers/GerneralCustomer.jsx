@@ -13,6 +13,7 @@ import { countries } from '@/utils/hepler';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { createNewCustomer } from '@/services/api/private/Customer';
+import { toast, ToastContainer } from 'react-toastify';
 
 const GerneralCustomer = () => {
   const [loading, setLoading] = React.useState(false);
@@ -51,11 +52,14 @@ const GerneralCustomer = () => {
       let sentData = {
         email: values?.email,
         data: {
+          '@type': values?.['@type'],
           salutation: values?.gender,
           title: values?.title,
           firstName: values?.firstName,
           lastName: values?.lastName,
           mediator: values?.mediator,
+          nationality: values?.country,
+          dob: values?.dob,
           contacts: [
             {
               '@type': 'EMAIL',
@@ -72,7 +76,7 @@ const GerneralCustomer = () => {
           ],
           addresses: [
             {
-              type: 'SONSTIGES ',
+              type: 'SONSTIGES',
               street: values?.street,
               city: values?.city,
               zipCode: values?.zip,
@@ -87,6 +91,7 @@ const GerneralCustomer = () => {
   });
 
   const createCustomer = async (data) => {
+    setLoading(true);
     try {
       let res = await createNewCustomer(data);
       if (res && res.success) {
@@ -119,10 +124,13 @@ const GerneralCustomer = () => {
                   name="gender"
                   value={formik.values?.gender}
                   onChange={formik.handleChange}>
-                  <option value="herr">
+                  <option value="" disabled>
+                    <Translations text="COMMON.SELECT" />
+                  </option>
+                  <option value="HERR">
                     <Translations text="COMMON.HERR" />
                   </option>
-                  <option value="frau">
+                  <option value="FRAU">
                     <Translations text="COMMON.FRAU" />
                   </option>
                 </CsSelect>
@@ -281,6 +289,9 @@ const GerneralCustomer = () => {
               native
               value={formik.values?.country}
               onChange={formik.handleChange}>
+              <option value="" disabled>
+                <Translations text="COMMON.SELECT" />
+              </option>
               {countries.map((country) => {
                 return (
                   <option value={country.code} key={country.code}>
@@ -306,10 +317,20 @@ const GerneralCustomer = () => {
         </Grid>
         <Grid item xs={12} textAlign="right">
           <Button variant="contained" type="submit" disabled={loading}>
-            <Translations text="COMMON.SAVE" /> {loading && <CircularProgress size={20} />}
+            <Translations text="COMMON.SAVE" />{' '}
+            {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
           </Button>
         </Grid>
       </Grid>
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
     </form>
   );
 };

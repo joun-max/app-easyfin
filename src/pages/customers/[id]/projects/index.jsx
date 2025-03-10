@@ -41,6 +41,7 @@ function Projects(props) {
   const [reload, setReload] = useState(false);
   const [deleteAlert, setDeleteAlert] = useState(false);
   const [projectToDelete, setProjectToDelete] = useState(null);
+  
 
   const openDeleteAlert = (project) => {
     setProjectToDelete(project);
@@ -163,7 +164,7 @@ function Projects(props) {
               </svg>
             </IconButton>
           </Stack>
-          <AddNewProject id={props.id} />
+          <AddNewProject id={props.id} setReload={setReload} close={handleClose} />
         </Drawer>
       </CustomerLayout>
       <AlertDialog

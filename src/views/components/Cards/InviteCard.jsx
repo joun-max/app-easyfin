@@ -126,7 +126,7 @@ const InviteCard = ({ invite, reload }) => {
                 <>
                   {
                     <Image
-                      src={invite?.organization?.orgId?.companyLogo?.url}
+                      src={invite?.organization?.data?.orgId?.companyLogo?.url}
                       alt="Profile pic"
                       fill={1}
                       style={{ objectFit: 'contain' }}
@@ -184,7 +184,7 @@ const InviteCard = ({ invite, reload }) => {
                   textAlign: 'right'
                 }}>
                 <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                  {invite?.organization?.orgId?.orgName ?? '---'}
+                  {invite?.organization?.data?.orgId?.orgName ?? '---'}
                 </Typography>
               </Box>
             </li>
@@ -201,7 +201,7 @@ const InviteCard = ({ invite, reload }) => {
                   textAlign: 'right'
                 }}>
                 <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                  {invite?.organization?.orgId?.email ?? '---'}
+                  {invite?.organization?.data?.orgId?.email ?? '---'}
                 </Typography>
               </Box>
             </li>
@@ -218,7 +218,7 @@ const InviteCard = ({ invite, reload }) => {
                   textAlign: 'right'
                 }}>
                 <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                  {invite?.organization?.orgId?.phone ?? '---'}
+                  {invite?.organization?.data?.orgId?.phone ?? '---'}
                 </Typography>
               </Box>
             </li>
@@ -235,7 +235,7 @@ const InviteCard = ({ invite, reload }) => {
                   textAlign: 'right'
                 }}>
                 <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                  {invite?.organization?.orgId?.address ?? '---'}
+                  {invite?.organization?.data?.orgId?.address ?? '---'}
                 </Typography>
               </Box>
             </li>

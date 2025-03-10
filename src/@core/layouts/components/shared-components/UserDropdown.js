@@ -190,7 +190,7 @@ const UserDropdown = (props) => {
             </Box>
           </MenuItemStyled>
         </Link>
-        <Link href="/partner/organisation-setting" style={{ display: 'block' }}>
+        {/* <Link href="/partner/organisation-setting" style={{ display: 'block' }}>
           <MenuItemStyled
             sx={{ p: 0 }}
             onClick={() => {
@@ -202,7 +202,7 @@ const UserDropdown = (props) => {
               Organisation setting
             </Box>
           </MenuItemStyled>
-        </Link>
+        </Link> */}
         <Link href="/partner/workflow" style={{ display: 'block' }}>
           <MenuItemStyled
             sx={{ p: 0 }}

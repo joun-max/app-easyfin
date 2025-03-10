@@ -224,12 +224,12 @@ const CustomerList = () => {
                           overflow: 'hidden',
                           textOverflow: 'ellipsis'
                         }}>
-                        {row?.profileId?.firstName && (
+                        {row?.profileId?.data?.firstName && (
                           <Typography
                             as="span"
                             variant="label2"
                             sx={{ display: 'inline !important' }}>
-                            {row?.profileId?.firstName + ' ' + row?.profileId?.lastName}
+                            {row?.profileId?.data?.firstName + ' ' + row?.profileId?.data?.lastName}
                           </Typography>
                         )}
                       </TableCell>
@@ -243,7 +243,7 @@ const CustomerList = () => {
                             cursor: 'pointer',
                             '&:hover': { color: theme.palette.primary.main }
                           }}>
-                          {checkContactType(row?.profileId?.contacts, 'EMAIL') && (
+                          {checkContactType(row?.profileId?.data?.contacts, 'EMAIL') && (
                             <Typography
                               as="p"
                               // href={`mailto:${row.email}`}
@@ -256,7 +256,7 @@ const CustomerList = () => {
                               <Icon icon="line-md:email" width="25" height="25" />
                             </Typography>
                           )}
-                          {checkContactType(row?.profileId?.contacts, 'MOBILE') && (
+                          {checkContactType(row?.profileId?.data?.contacts, 'MOBILE') && (
                             <Typography
                               as="p"
                               // href={`tel:${row.phone}`}
@@ -271,8 +271,8 @@ const CustomerList = () => {
                           )}
                         </Stack>
 
-                        {(checkContactType(row?.profileId?.contacts, 'EMAIL') ||
-                          checkContactType(row?.profileId?.contacts, 'MOBILE')) && (
+                        {(checkContactType(row?.profileId?.data?.contacts, 'EMAIL') ||
+                          checkContactType(row?.profileId?.data?.contacts, 'MOBILE')) && (
                           <Box>
                             <Menu
                               id={`b-${row._id}`}
@@ -282,14 +282,14 @@ const CustomerList = () => {
                               MenuListProps={{
                                 'aria-labelledby': 'basic-button'
                               }}>
-                              {checkContactType(row?.profileId?.contacts, 'EMAIL') && (
+                              {checkContactType(row?.profileId?.data?.contacts, 'EMAIL') && (
                                 <MenuItem
                                   sx={{ display: 'flex', justifyContent: 'space-between' }}
                                   onClick={(e) => {
                                     handleActionClose(row._id, e);
                                   }}>
                                   <Link
-                                    href={`mailto:${checkContactType(row?.profileId?.contacts, 'EMAIL')?.value}`}
+                                    href={`mailto:${checkContactType(row?.profileId?.data?.contacts, 'EMAIL')?.value}`}
                                     style={{ display: 'block' }}>
                                     <Icon
                                       icon="line-md:email"
@@ -297,12 +297,16 @@ const CustomerList = () => {
                                       height="18"
                                       style={{ marginRight: '5px' }}
                                     />
-                                    {checkContactType(row?.profileId?.contacts, 'EMAIL')?.value}
+                                    {
+                                      checkContactType(row?.profileId?.data?.contacts, 'EMAIL')
+                                        ?.value
+                                    }
                                   </Link>
                                   <IconButton
                                     onClick={() =>
                                       handleCopy(
-                                        checkContactType(row?.profileId?.contacts, 'EMAIL')?.value,
+                                        checkContactType(row?.profileId?.data?.contacts, 'EMAIL')
+                                          ?.value,
                                         'email'
                                       )
                                     }
@@ -316,14 +320,14 @@ const CustomerList = () => {
                                   </IconButton>{' '}
                                 </MenuItem>
                               )}
-                              {checkContactType(row?.profileId?.contacts, 'MOBILE') && (
+                              {checkContactType(row?.profileId?.data?.contacts, 'MOBILE') && (
                                 <MenuItem
                                   sx={{ display: 'flex', justifyContent: 'space-between' }}
                                   onClick={(e) => {
                                     handleActionClose(row.id, e);
                                   }}>
                                   <Link
-                                    href={`tel:${checkContactType(row?.profileId?.contacts, 'MOBILE')?.value}`}
+                                    href={`tel:${checkContactType(row?.profileId?.data?.contacts, 'MOBILE')?.value}`}
                                     style={{ display: 'block' }}>
                                     <Icon
                                       icon="line-md:phone"
@@ -331,12 +335,16 @@ const CustomerList = () => {
                                       height="18"
                                       style={{ marginRight: '5px' }}
                                     />
-                                    {checkContactType(row?.profileId?.contacts, 'MOBILE')?.value}
+                                    {
+                                      checkContactType(row?.profileId?.data?.contacts, 'MOBILE')
+                                        ?.value
+                                    }
                                   </Link>
                                   <IconButton
                                     onClick={() =>
                                       handleCopy(
-                                        checkContactType(row?.profileId?.contacts, 'MOBILE')?.value,
+                                        checkContactType(row?.profileId?.data?.contacts, 'MOBILE')
+                                          ?.value,
                                         'phone'
                                       )
                                     }
@@ -355,13 +363,18 @@ const CustomerList = () => {
                         )}
                       </TableCell>
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        {row?.profileId?.addresses && row?.profileId?.addresses.length > 0 ? (
+                        {row?.profileId?.data?.addresses &&
+                        row?.profileId?.data?.addresses.length > 0 ? (
                           <>
-                            {row?.profileId?.addresses.find((item) => item.isMain === true) ? (
+                            {row?.profileId?.data?.addresses.find(
+                              (item) => item.isMain === true
+                            ) ? (
                               <Tooltip
                                 placement="top"
                                 title={formatAddress2(
-                                  row?.profileId?.addresses.find((item) => item.isMain === true)
+                                  row?.profileId?.data?.addresses.find(
+                                    (item) => item.isMain === true
+                                  )
                                 )}>
                                 <Typography
                                   as="p"
@@ -373,14 +386,16 @@ const CustomerList = () => {
                                     width: '180px'
                                   }}>
                                   {formatAddress2(
-                                    row?.profileId?.addresses.find((item) => item.isMain === true)
+                                    row?.profileId?.data?.addresses.find(
+                                      (item) => item.isMain === true
+                                    )
                                   )}
                                 </Typography>
                               </Tooltip>
                             ) : (
                               <Tooltip
                                 placement="top"
-                                title={formatAddress2(row?.profileId?.addresses[1] ?? {})}>
+                                title={formatAddress2(row?.profileId?.data?.addresses[1] ?? {})}>
                                 <Typography
                                   as="p"
                                   variant="label2"
@@ -390,7 +405,7 @@ const CustomerList = () => {
                                     textOverflow: 'ellipsis',
                                     width: '180px'
                                   }}>
-                                  {formatAddress2(row?.profileId?.addresses[1] ?? {})}
+                                  {formatAddress2(row?.profileId?.data?.addresses[1] ?? {})}
                                 </Typography>
                               </Tooltip>
                             )}
@@ -400,7 +415,7 @@ const CustomerList = () => {
                         )}
                       </TableCell>
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        {row?.profileId?.nationality ? (
+                        {row?.profileId?.data?.nationality ? (
                           <Typography
                             as="p"
                             variant="label2"
@@ -410,34 +425,34 @@ const CustomerList = () => {
                               textOverflow: 'ellipsis',
                               width: '100px'
                             }}>
-                            {getCountryName(row?.profileId?.nationality, 2)}
+                            {getCountryName(row?.profileId?.data?.nationality, 2)}
                           </Typography>
                         ) : (
                           '-'
                         )}
                       </TableCell>
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        {!row?.profileId?.createdAt ? (
+                        {!row?.createdAt ? (
                           '-'
                         ) : (
                           <Tooltip
-                            title={moment(row?.profileId?.createdAt).format('DD.MM.YYYY HH:mm z')}
+                            title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')}
                             placement="top">
                             <Typography as="p" variant="label2" width={'fit-content'}>
-                              {dateFormat(row?.profileId?.createdAt)}{' '}
+                              {dateFormat(row?.createdAt)}{' '}
                             </Typography>
                           </Tooltip>
                         )}
                       </TableCell>
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        {!row?.profileId?.updatedAt ? (
+                        {!row?.updatedAt ? (
                           '-'
                         ) : (
                           <Tooltip
-                            title={moment(row?.profileId?.updatedAt).format('DD.MM.YYYY HH:mm z')}
+                            title={moment(row?.updatedAt).format('DD.MM.YYYY HH:mm z')}
                             placement="top">
                             <Typography as="p" variant="label2" width={'fit-content'}>
-                              {dateFormat(row?.profileId?.updatedAt)}{' '}
+                              {dateFormat(row?.updatedAt)}{' '}
                             </Typography>
                           </Tooltip>
                         )}
