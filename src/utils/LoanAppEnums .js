@@ -1,5 +1,7 @@
 /* eslint-disable */
 
+import Translations from '@/layouts/components/Translations';
+
 /**
  * Common Enums
  */
@@ -4126,7 +4128,6 @@ export const LoanAppStagesEnum = {
   ANTRAG_ERFOLGLOS: 'ANTRAG_ERFOLGLOS'
 };
 
-
 export const ExtraBuildingSavingsBank = {
   AACHENER_BAUSPARKASSE: 'AACHENER_BAUSPARKASSE',
   ALTE_LEIPZIGER_BAUSPAR: 'ALTE_LEIPZIGER_BAUSPAR',
@@ -4153,4 +4154,15 @@ export const ExtraBuildingSavingsBank = {
   SIGNAL_IDUNA: 'SIGNAL_IDUNA',
   SIGNAL_IDUNA_BAUSPAR: 'SIGNAL_IDUNA_BAUSPAR',
   WUESTENROT: 'WUESTENROT'
+};
+
+export const RelationshipEnum = {
+  SPOUSE: <Translations text="COMMON.RELATION.SPOUSE" />,
+  FATHER: <Translations text="COMMON.RELATION.FATHER" />,
+  MOTHER: <Translations text="COMMON.RELATION.MOTHER" />,
+  DAUGHTER: <Translations text="COMMON.RELATION.DAUGHTER" />,
+  SON: <Translations text="COMMON.RELATION.SON" />,
+  BUSINESS_PARTNER: <Translations text="COMMON.RELATION.BUSINESS_PARTNER" />,
+  FRIEND: <Translations text="COMMON.RELATION.FRIEND" />,
+  REFERRED_BY: <Translations text="COMMON.RELATION.REFERRED_BY" />
 };

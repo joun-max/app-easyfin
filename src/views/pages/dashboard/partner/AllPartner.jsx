@@ -313,13 +313,11 @@ const AllPartners = () => {
   const columns = [
     {
       field: 'id',
-      headerName: 'S.No',
-      width: 80,
+      headerName: 'Partner ID',
+      width: 120,
       disableColumnMenu: true,
       sortable: false,
-      renderCell: (index) => (
-        <Typography as="span">{index.api.getRowIndex(index?.row.id) + 1}</Typography>
-      )
+      renderCell: ({ row }) => <Typography as="span">{row?.partnerId}</Typography>
     },
     {
       field: 'name',

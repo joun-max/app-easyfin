@@ -20,14 +20,13 @@ const navigation = () => {
       view: 'All',
       children: [
         {
-          title: 'MENU.ACTIVE_LIST',
-          path: '/partner/list'
-        },
-        {
           title: 'MENU.INVITES',
           path: '/partner/invites'
         },
-
+        {
+          title: 'MENU.ACTIVE_LIST',
+          path: '/partner/list'
+        },
         {
           title: 'MENU.REQUEST_LIST',
           path: '/partner/request'

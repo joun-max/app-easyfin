@@ -11,6 +11,7 @@ const Applicants = () => {
   const [loading, setLoading] = useState(true);
   const [customers, setCustomers] = useState(null);
   const [partners, setPartners] = useState([]);
+  const { addAllCustomer } = useAuth();
   useEffect(() => {
     getCustomers();
     getAllPartners();
@@ -37,6 +38,7 @@ const Applicants = () => {
         .then((res) => {
           if (res && res.success) {
             setCustomers(res.data.customers);
+            addAllCustomer(res.data.customers);
             setLoading(false);
           } else {
             setLoading(false);

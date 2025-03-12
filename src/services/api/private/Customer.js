@@ -265,3 +265,31 @@ export const CustomerProfileApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const CustomerRelationshipApi = (profileId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/customers/${profileId}/add-relation`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const RemoveRelationship = (id, relationId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/customers/${id}/relationship/delete/${relationId}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};

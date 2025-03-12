@@ -1,24 +1,127 @@
+import { useAuth } from '@/hooks/useAuth';
 import { setSingleCustomer, setLoading } from '@/redux/slices/customerSlice';
-import { CustomerOverview } from '@/services/api/private/Customer';
+import { allCustomerApi } from '@/services/api/private';
+import {
+  CustomerOverview,
+  CustomerRelationshipApi,
+  RemoveRelationship
+} from '@/services/api/private/Customer';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import { formatPhoneNumber, groupByType } from '@/utils/hepler';
 import Dcard from '@/views/components/Cards/Dcard';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
-
+import * as yup from 'yup';
+import { useFormik } from 'formik';
 import { Icon } from '@iconify/react';
-import { Stack, Typography, Box, Grid, Chip, Button, LinearProgress } from '@mui/material';
+import {
+  Stack,
+  Typography,
+  Box,
+  Grid,
+  Chip,
+  Button,
+  LinearProgress,
+  Drawer,
+  IconButton,
+  FormControl,
+  Autocomplete,
+  TextField,
+  FormHelperText,
+  Select,
+  Backdrop,
+  CircularProgress
+} from '@mui/material';
 import Link from 'next/link';
 
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
+import Translations from '@/layouts/components/Translations';
+import { CsFormLabel } from '@/@core/components/styledComponents';
+import { RelationshipEnum } from '@/utils/LoanAppEnums ';
 
 function Overview(props) {
   const dispatch = useDispatch();
   const overview = useSelector((state) => state.customer.customer);
   const loading = useSelector((state) => state.customer.loading);
   const [contactsGroup, setContactsGroup] = useState([]);
+  const [relationShipEl, setRelationShipEl] = useState(false);
+  const { customers, addAllCustomer } = useAuth();
+  const [reload, setReload] = useState(false);
+
+  const initialValues = {
+    customer: '',
+    relationshipType: ''
+  };
+
+  const schema = yup.object().shape({
+    customer: yup.string().required(<Translations text="ERRORS.REQUIRED_FIELD" />),
+    relationshipType: yup.string().required(<Translations text="ERRORS.REQUIRED_FIELD" />)
+  });
+
+  const formik = useFormik({
+    initialValues: initialValues,
+    validationSchema: schema,
+    onSubmit: (values) => {
+      addRelation(values);
+    }
+  });
+
+  const addRelation = async (values) => {
+    dispatch(setLoading(true));
+    try {
+      let res = await CustomerRelationshipApi(props.id, values);
+      if (res && res.success) {
+        toast.success('Successfully added relation.');
+        getOverview();
+      } else {
+        if (res && !res.success && res?.response?.data?.error) {
+          toast.error(res?.response?.data?.error?.message);
+        } else {
+          toast.error('Failed to add relation');
+        }
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      dispatch(setLoading(false));
+      closeRelationShip();
+    }
+  };
+  const openRelationShip = () => {
+    setRelationShipEl(true);
+  };
+  const closeRelationShip = () => {
+    setRelationShipEl(false);
+  };
+  useEffect(() => {
+    if (customers && !customers.length) {
+      getCustomers();
+    }
+  }, []);
+  const getCustomers = () => {
+    dispatch(setLoading(true));
+    try {
+      allCustomerApi()
+        .then((res) => {
+          if (res && res.success) {
+            addAllCustomer(res.data.customers);
+          } else {
+            toast.error('Failed to fetch customers', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        })
+        .catch(() => {});
+    } catch (error) {
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    } finally {
+      dispatch(setLoading(false));
+    }
+  };
 
   const getOverview = async () => {
     dispatch(setLoading(true));
@@ -38,6 +141,31 @@ function Overview(props) {
     } catch (error) {
       toast.error(error);
       dispatch(setLoading(false));
+    }
+  };
+
+  const deleteRelationship = async (relationId) => {
+    dispatch(setLoading(true));
+    try {
+      let res = await RemoveRelationship(props.id, relationId);
+      if (res && res.success) {
+        let reomved = overview?.data?.relationships.filter((item) => item._id !== relationId);
+
+        dispatch(
+          setSingleCustomer({ ...overview, data: { ...overview.data, relationships: reomved } })
+        );
+      } else {
+        if (res && !res.success && res.response?.data?.error) {
+          toast.error(res.response?.data?.error?.message);
+        } else {
+          toast.error('Failed to remove relationship');
+        }
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      dispatch(setLoading(false));
+      setReload((prev) => !prev);
     }
   };
 
@@ -408,6 +536,82 @@ function Overview(props) {
           </Grid>
         </Box>
 
+        {overview?.data?.['@type'] !== 'BUSINESS' && (
+          <Box>
+            <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
+              <Typography variant="h5">Beziehung</Typography>
+              <Button variant="contained" onClick={openRelationShip}>
+                <Icon icon="ic:round-plus" width={25} /> Neues Beziehung
+              </Button>
+            </Stack>
+            {overview?.data?.relationships && overview?.data?.relationships.length === 0 && (
+              <Box
+                mt={3}
+                sx={{
+                  border: '1px solid #ccc',
+                  padding: '2.5rem 1rem',
+                  display: 'flex',
+                  borderRadius: '4px',
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                }}>
+                <Typography>Diesem Kunden wurde keine Beziehung hinzugefügt</Typography>
+              </Box>
+            )}
+            {overview?.data?.relationships && overview?.data?.relationships.length > 0 && (
+              <Box
+                mt={3}
+                sx={{
+                  border: '1px solid #ccc',
+                  borderRadius: '4px'
+                }}>
+                {overview?.data?.relationships.map((relation, index) => {
+                  return (
+                    <Stack
+                      direction="row"
+                      justifyContent={'space-between'}
+                      alignItems="center"
+                      sx={{
+                        padding: '5px 10px',
+                        mb: 1,
+                        borderBottom:
+                          overview?.data?.relationships.length - 1 === index
+                            ? 'unset'
+                            : '1px solid #ccc'
+                      }}>
+                      <Box sx={{ flexBasis: '30%' }}>
+                        <Link href={`/customers/${relation.relatedCustomerId}/overview`}>
+                          <Typography
+                            as="p"
+                            color={'primary'}
+                            sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
+                            {
+                              customers.find(
+                                (customer) => customer.profileId === relation.relatedCustomerId
+                              )?.name
+                            }
+                          </Typography>
+                        </Link>
+                      </Box>
+                      <Box>
+                        <Chip
+                          label={RelationshipEnum[relation.relationshipType]}
+                          sx={{ borderRadius: '4px', background: '#666', color: '#fff' }}
+                        />
+                      </Box>
+                      <Box>
+                        <IconButton onClick={() => deleteRelationship(relation._id)}>
+                          <Icon icon="tabler:trash" style={{ color: '#f00' }} />
+                        </IconButton>
+                      </Box>
+                    </Stack>
+                  );
+                })}
+              </Box>
+            )}
+          </Box>
+        )}
+
         <Box>
           <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
             <Typography variant="h5">Tag</Typography>
@@ -450,8 +654,109 @@ function Overview(props) {
           </Box>
         </Box>
       </CustomerLayout>
+      <Drawer
+        anchor="right"
+        open={relationShipEl}
+        onClose={closeRelationShip}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <Stack direction="row" justifyContent="space-between">
+          <Typography as="p" variant="h6">
+            Neues Beziehung
+          </Typography>
+          <IconButton onClick={closeRelationShip}>
+            <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="M20.48 3.512a11.97 11.97 0 0 0-8.486-3.514C5.366-.002-.007 5.371-.007 11.999c0 3.314 1.344 6.315 3.516 8.487A11.97 11.97 0 0 0 11.995 24c6.628 0 12.001-5.373 12.001-12.001c0-3.314-1.344-6.315-3.516-8.487m-1.542 15.427a9.8 9.8 0 0 1-6.943 2.876c-5.423 0-9.819-4.396-9.819-9.819a9.8 9.8 0 0 1 2.876-6.943a9.8 9.8 0 0 1 6.942-2.876c5.422 0 9.818 4.396 9.818 9.818a9.8 9.8 0 0 1-2.876 6.942z"></path>
+              <path
+                fill="currentColor"
+                d="m13.537 12l3.855-3.855a1.091 1.091 0 0 0-1.542-1.541l.001-.001l-3.855 3.855l-3.855-3.855A1.091 1.091 0 0 0 6.6 8.145l-.001-.001l3.855 3.855l-3.855 3.855a1.091 1.091 0 1 0 1.541 1.542l.001-.001l3.855-3.855l3.855 3.855a1.091 1.091 0 1 0 1.542-1.541l-.001-.001z"></path>
+            </svg>
+          </IconButton>
+        </Stack>
 
+        <Box mt={5}>
+          <form onSubmit={formik.handleSubmit}>
+            {customers && customers.length > 0 && (
+              <>
+                <CsFormLabel className="required">
+                  <Translations text="APPLICANT_FORM.CUSTOMERS" />
+                </CsFormLabel>
+
+                <FormControl
+                  size="small"
+                  fullWidth
+                  error={formik.touched.customer && Boolean(formik.errors.customer)}>
+                  <Autocomplete
+                    name="customer"
+                    onChange={(event, newValue) => {
+                      formik.setFieldValue('customer', newValue?.id || '');
+                    }}
+                    size="small"
+                    disablePortal
+                    id="customers"
+                    options={customers}
+                    getOptionLabel={(option) => option.name || ''}
+                    renderOption={(props, option) => (
+                      <Box component="li" {...props}>
+                        <Typography as="p">{option.name}</Typography>
+                        <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
+                          ({option.email})
+                        </Typography>
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        name="customer"
+                        error={formik.touched.customer && Boolean(formik.errors.customer)}
+                      />
+                    )}
+                  />
+                  <FormHelperText className="form_error_absolute">
+                    {formik.touched.customer && formik.errors.customer}
+                  </FormHelperText>
+                </FormControl>
+              </>
+            )}
+
+            <FormControl sx={{ marginTop: '1rem' }} fullWidth size="small">
+              <CsFormLabel>Beziehung</CsFormLabel>
+              <Select
+                size="small"
+                native
+                name="relationshipType"
+                value={formik.values?.relationshipType || ''}
+                onChange={formik.handleChange}>
+                <option disabled>
+                  <Translations text="COMMON.SELECT" />
+                </option>
+                {Object.keys(RelationshipEnum).map((r) => {
+                  return (
+                    <option key={r} value={r}>
+                      {RelationshipEnum[r]}
+                    </option>
+                  );
+                })}
+                <option></option>
+              </Select>
+            </FormControl>
+
+            <Box sx={{ marginTop: '1.5rem' }}>
+              <Button variant="contained" type="submit">
+                <Translations text="COMMON.SUBMIT" />
+              </Button>
+            </Box>
+          </form>
+        </Box>
+      </Drawer>
+      <ToastContainer position="bottom-left" autoClose={5000} />
       {/* <Documnet /> */}
+      <Backdrop open={loading}>
+        <CircularProgress />
+      </Backdrop>
     </>
   );
 }

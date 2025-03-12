@@ -88,6 +88,16 @@
       "NATIONALITY": "Nationality",
       "LOCATION": "Location"
     },
+    "RELATION": {
+      "SPOUSE": "SPOUSE",
+      "FATHER": "FATHER",
+      "MOTHER": "MOTHER",
+      "DAUGHTER": "DAUGHTER",
+      "SON": "SON",
+      "BUSINESS_PARTNER": "BUSINESS_PARTNER",
+      "FRIEND": "FRIEND",
+      "REFERRED_BY": "REFERRED_BY"
+    },
     "YES": "Yes",
     "NO": "No",
     "NO_S": "No",

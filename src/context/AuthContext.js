@@ -32,12 +32,14 @@ const defaultProvider = {
   logout: () => Promise.resolve(),
   register: () => Promise.resolve(),
   importData: {},
-  setImportData: () => null
+  setImportData: () => null,
+  customers: []
 };
 const AuthContext = createContext(defaultProvider);
 
 const AuthProvider = ({ children }) => {
   // ** States
+  const [customers, setCustomers] = useState(defaultProvider.customers);
   const [serverApplicantData, setServerApllicantData] = useState(
     defaultProvider.serverApplicantData
   );
@@ -786,7 +788,9 @@ const AuthProvider = ({ children }) => {
     personalContricutionCost,
     impersonated,
     setImpersonated,
-    getRole
+    getRole,
+    customers,
+    addAllCustomer: setCustomers
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;

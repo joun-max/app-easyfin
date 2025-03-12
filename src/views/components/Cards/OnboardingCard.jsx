@@ -40,7 +40,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
     console.log('refFramce', refFramce, message);
     // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
     refFramce.current.contentWindow.postMessage(message, `${configs.publicURL}`);
-    window.location.href = `${configs.publicURL}/partner/onboarding/${id}/intro`;
+    window.open(`${configs.publicURL}/partner/onboarding/${id}/intro`, '_blank');
   };
 
   return (

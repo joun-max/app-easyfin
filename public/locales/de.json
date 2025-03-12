@@ -89,6 +89,16 @@
       "NATIONALITY": "Land",
       "LOCATION": "Ort"
     },
+    "RELATION": {
+      "SPOUSE": "EHEPARTNER",
+      "FATHER": "VATER",
+      "MOTHER": "MUTTER",
+      "DAUGHTER": "TOCHTER",
+      "SON": "SON",
+      "BUSINESS_PARTNER": "GESCHÄFTSPARTNERIN",
+      "FRIEND": "FREUND",
+      "REFERRED_BY": "VERWEIST DURCH"
+    },
     "YES": "Ja",
     "NO": "Nein",
     "NO_S": "Keine",
