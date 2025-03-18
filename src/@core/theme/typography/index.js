@@ -1,4 +1,8 @@
 import '@fontsource/roboto';
+import '@fontsource/roboto/300.css'; // Light
+import '@fontsource/roboto/400.css'; // Regular
+import '@fontsource/roboto/500.css'; // Medium (500)
+import '@fontsource/roboto/700.css'; // Bold
 
 const Typography = (theme) => {
   return {
@@ -6,32 +10,32 @@ const Typography = (theme) => {
     pxToRem: (value) => `${parseInt(value) / 16}rem`,
     fontFamily: "'Roboto', sans-serif",
     h1: {
-      fontWeight: 600,
+      fontWeight: 700,
       fontSize: '2.5rem',
       color: theme.palette.text.primary
     },
     h2: {
-      fontWeight: 600,
+      fontWeight: 700,
       fontSize: '2rem',
       color: theme.palette.text.primary
     },
     h3: {
-      fontWeight: 600,
+      fontWeight: 700,
       fontSize: '1.75rem',
       color: theme.palette.text.primary
     },
     h4: {
-      fontWeight: 600,
+      fontWeight: 700,
       fontSize: '1.5rem',
       color: theme.palette.text.primary
     },
     h5: {
-      fontWeight: 500,
+      fontWeight: 700,
       fontSize: '1.25rem',
       color: theme.palette.text.primary
     },
     h6: {
-      fontWeight: 500,
+      fontWeight: 700,
       fontSize: '1.125rem',
       color: theme.palette.text.primary
     },
@@ -44,7 +48,7 @@ const Typography = (theme) => {
     subtitle2: {
       color: theme.palette.text.primary,
       fontSize: '13px',
-      fontWeight: '600 !important',
+      fontWeight: '700 !important',
       lineHeight: '14px !important'
     },
     body1: {
@@ -57,13 +61,13 @@ const Typography = (theme) => {
     body2: {
       color: theme.palette.text.primary,
       fontSize: '16px',
-      fontWeight: 600,
+      fontWeight: 700,
       lineHeight: '16px !important'
     },
     label1: {
       color: theme.palette.text.primary,
       fontSize: '15px',
-      fontWeight: 600,
+      fontWeight: 700,
       lineHeight: '16px !important',
       display: 'block'
     },
@@ -77,7 +81,7 @@ const Typography = (theme) => {
     label3: {
       color: theme.palette.text.primary,
       fontSize: '14px',
-      fontWeight: 600,
+      fontWeight: 700,
       lineHeight: '16px !important',
       display: 'block !important'
     },

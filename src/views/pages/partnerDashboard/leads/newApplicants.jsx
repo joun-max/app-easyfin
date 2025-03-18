@@ -64,6 +64,7 @@ import moment from 'moment';
 import LoanListHeader from './LoanListHeader';
 import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
+import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
 
 const NewApplicants = ({ customers, partners }) => {
   const theme = useTheme();
@@ -810,12 +811,12 @@ const NewApplicants = ({ customers, partners }) => {
                             padding: '6px 8px',
                             borderRadius: '8px',
                             width:
-                              row?.stage === 'DOKUMENTE_ZUSAMMENSTELLEN' ? 'auto' : 'min-content',
+                              'min-content',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
                           }}>
-                          {row?.stage ? row?.stage.split('_').join(' ').toLowerCase() : '-'}
+                          {row?.stage ? LoanAppStagesEnum[row?.stage] : '-'}
                         </Typography>
                       </TableCell>
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>

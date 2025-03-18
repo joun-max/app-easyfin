@@ -9,14 +9,12 @@ import React from 'react';
 
 function Intigrations() {
   return (
-    <Grid container spacing={5} flexWrap="wrap">
+    <Grid container spacing={5} flexWrap="wrap" mb={5}>
       <Grid item xs={12}>
         <Typography as="p" color="text.primary" fontSize={'1.125rem'}>
           EasyFin <Translations text="INTEGRATIONS"/>
         </Typography>
-        <Typography as="p" color="text.secondary" fontSize={'1rem'} mt={7}>
-          <Translations text="DESCRIPTION"/>
-        </Typography>
+        
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
         <EuropaceIntigrations />

@@ -1,0 +1,85 @@
+import * as React from 'react';
+import { Tabs, Tab, Typography, Box, Stack, CircularProgress, useMediaQuery } from '@mui/material';
+import Intigrations from '@/views/pages/settings/Intigrations';
+import { useRouter } from 'next/router';
+import Link from 'next/link';
+import Imports from '@/views/pages/settings/Imports';
+import Translations from '@/layouts/components/Translations';
+
+function Layout({ children }) {
+  const [loading, setLoading] = React.useState(true);
+  const [tab, setTab] = React.useState(null);
+  const router = useRouter();
+  const slug = router.query.slug;
+  const tabs = ['integrations', 'imports'];
+  const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  const handleChange = (event, newValue) => {
+    setTab(newValue);
+  };
+
+  React.useEffect(() => {
+    mapTab();
+  }, [slug]);
+
+  const mapTab = () => {
+    let callBackFun = (element) => element === slug;
+    let index = tabs.findIndex(callBackFun);
+    setTab(index);
+    setLoading(false);
+  };
+
+  return (
+    <>
+      {!loading ? (
+        <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', minHeight: '80vh' }}>
+          <Tabs
+            orientation={downMd ? 'horizontal' : 'vertical'}
+            variant="scrollable"
+            value={tab}
+            onChange={handleChange}
+            aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
+            sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
+            <Link href="/settings/integrations">
+              <Tab label={<Translations text="INTEGRATIONS" />} {...a11yProps(0)} />
+            </Link>
+            {/* <Link href="/settings/imports">
+              <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
+            </Link> */}
+          </Tabs>
+          <TabPanel value={tab} index={0} style={{ width: '100%' }}>
+            {children}
+          </TabPanel>
+        </Box>
+      ) : (
+        <Stack sx={{ height: '80vh' }} justifyContent="center" alignItems="center">
+          <CircularProgress />
+        </Stack>
+      )}
+    </>
+  );
+}
+
+export default Layout;
+
+function TabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`vertical-tabpanel-${index}`}
+      aria-labelledby={`vertical-tab-${index}`}
+      {...other}>
+      {value === index && <Box sx={{ p: 3 }}>{children}</Box>}
+    </div>
+  );
+}
+
+function a11yProps(index) {
+  return {
+    id: `vertical-tab-${index}`,
+    'aria-controls': `vertical-tabpanel-${index}`
+  };
+}

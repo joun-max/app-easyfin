@@ -32,11 +32,11 @@ function SettingsSlug() {
   return (
     <>
       {!loading ? (
-        <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', height: '80vh' }}>
+        <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
           <Tabs
             orientation={downMd ? 'horizontal' : 'vertical'}
             variant="scrollable"
-            value={value}
+            value={tab}
             onChange={handleChange}
             aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
             sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
@@ -55,7 +55,7 @@ function SettingsSlug() {
           </TabPanel>
         </Box>
       ) : (
-        <Stack sx={{ height: '80vh' }} justifyContent="center" alignItems="center">
+        <Stack sx={{ minHeight: '80vh' }} justifyContent="center" alignItems="center">
           <CircularProgress />
         </Stack>
       )}

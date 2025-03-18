@@ -1,5 +1,13 @@
 import { CsTextField } from '@/@core/components/styledComponents';
-import { Button, FormControl, Box, Typography, IconButton, SwipeableDrawer } from '@mui/material';
+import {
+  Button,
+  FormControl,
+  Box,
+  Typography,
+  IconButton,
+  SwipeableDrawer,
+  Tooltip
+} from '@mui/material';
 import LanguageDropdown from 'src/@core/layouts/components/shared-components/LanguageDropdown';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
@@ -15,12 +23,21 @@ import { useRouter } from 'next/router';
 import ShortCuts from '@/@core/layouts/components/shared-components/ShortCuts';
 
 const AppBarContent = (props) => {
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const { impersonated, setLoading, loading, setImpersonated, setUser } = useAuth();
   const [searchBaropen, setSearchBarOpen] = useState(false);
   const router = useRouter();
   // ** Props
   const { hidden, settings, saveSettings, toggleNavVisibility } = props;
   const hiddenDmd = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().then(() => setIsFullscreen(true));
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().then(() => setIsFullscreen(false));
+    }
+  };
 
   const switchBack = async () => {
     setLoading(true);
@@ -138,6 +155,23 @@ const AppBarContent = (props) => {
           )}
 
           <LanguageDropdown settings={settings} saveSettings={saveSettings} />
+          <Tooltip title={!isFullscreen ? 'Full screen' : 'Exist full screen'} placement="top">
+            <IconButton onClick={toggleFullscreen}>
+              {!isFullscreen ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M8 3v2H4v4H2V3zM2 21v-6h2v4h4v2zm20 0h-6v-2h4v-4h2zm0-12h-2V5h-4V3h6z"></path>
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M18 7h4v2h-6V3h2zM8 9H2V7h4V3h2zm10 8v4h-2v-6h6v2zM8 15v6H6v-4H2v-2z"></path>
+                </svg>
+              )}
+            </IconButton>
+          </Tooltip>
           <ShortCuts settings={settings} />
           <UserDropdown settings={settings} />
         </Box>

@@ -26,6 +26,7 @@ import {
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
 import { useRouter } from 'next/router';
+import IntigrationBox from '../IntigrationBox';
 
 const style = {
   position: 'absolute',
@@ -131,7 +132,13 @@ function FincompareIntigrations() {
 
   return (
     <>
-      <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
+      <IntigrationBox
+        intigrationImage={FinCompare}
+        active={false}
+        intigrationTitle="Fin compare"
+        intigrationContent="Zeit ist kostbar – besonders für Sie als Unternehmer"
+      />
+      {/* <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
         <CardHeader
           sx={{ padding: '.31rem 0 1rem' }}
           action={<Chip color="success" label="Active" size="small" sx={{ borderRadius: '5px' }} />}
@@ -237,7 +244,7 @@ function FincompareIntigrations() {
             Add account
           </Button>
         </CardActions>
-      </Card>
+      </Card> */}
       <Modal
         open={accountModal}
         onClose={handleClose}

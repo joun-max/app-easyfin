@@ -21,7 +21,10 @@ import {
   TableRow,
   Paper,
   Button,
-  Drawer
+  Drawer,
+  TextField,
+  InputLabel,
+  InputAdornment
 } from '@mui/material';
 import LeadForm from '@/views/components/forms/LeadForm';
 import Translations from '@/layouts/components/Translations';
@@ -43,7 +46,6 @@ const CustomerList = () => {
   const [lastpage, setLastPage] = useState(0);
   const [page, setPage] = React.useState(0);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [filters, setFilters] = useState({});
   const route = useRouter();
   const { q, limit, view } = route.query;
   const [reload, setReload] = useState(false);
@@ -53,6 +55,10 @@ const CustomerList = () => {
   const [savingLoading, setSavingLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [clearSearch, setClearSearch] = useState(false);
+  const [filters, setFilters] = useState({});
+  const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
   };
@@ -78,7 +84,12 @@ const CustomerList = () => {
   };
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
-    getCustomers(newPage);
+    if (cachedPages[newPage]) {
+      // If data for the page exists, use it instead of fetching
+      setRows(cachedPages[newPage]);
+    } else {
+      getCustomers(newPage);
+    }
   };
   const handleRequestSort = (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
@@ -105,6 +116,7 @@ const CustomerList = () => {
           if (res && res.success) {
             setRows(res.data.customers);
             setTotalRow(res?.data?.totalCount);
+            setCachedPages((prevCache) => ({ ...prevCache, [p]: res.data.customers }));
             setLoading(false);
           } else {
             setLoading(false);
@@ -126,8 +138,63 @@ const CustomerList = () => {
   };
 
   useEffect(() => {
-    getCustomers(0);
-  }, [reload]);
+    if (q) setSearchQuery(q);
+    if (q) setClearSearch(true);
+    if (limit) setRowsPerPage(limit);
+    getCustomers(0, q ? q : '', limit);
+  }, [reload, route.query, filters]);
+
+  const handleSearchFilter = (e) => {
+    let val = e.target.value;
+    if (val) {
+      setSearchQuery(val);
+      setClearSearch(false);
+      searchGlobal(val);
+    } else {
+      setSearchQuery(val);
+      setClearSearch(false);
+      removeSearchParam();
+    }
+  };
+
+  const searchGlobal = (val) => {
+    // // debugger;
+    if (searchQuery.length >= 3 || val.length >= 3) {
+      const updatedQuery = { ...route.query, q: val || searchQuery }; // Keep existing queries and add/update `q`
+
+      route.push({
+        pathname: route.pathname, // Keep the current page
+        query: updatedQuery // Pass the updated query
+      });
+      setClearSearch(true);
+    } else {
+      removeSearchParam();
+    }
+  };
+
+  const clearQueryFilter = () => {
+    setSearchQuery('');
+    setClearSearch(false);
+
+    removeSearchParam();
+  };
+
+  const removeSearchParam = () => {
+    // Parse the current URL query parameters
+    const queryParams = new URLSearchParams(window.location.search);
+
+    // Remove the 'q' parameter
+    queryParams.delete('q');
+
+    // Convert the remaining parameters back to an object
+    const remainingQuery = Object.fromEntries(queryParams.entries());
+
+    // Update the router
+    route.push({
+      pathname: route.pathname,
+      query: Object.keys(remainingQuery).length ? remainingQuery : undefined // Pass remaining params
+    });
+  };
 
   const handleCopy = (val, type) => {
     if (val && type === 'email') {
@@ -177,6 +244,56 @@ const CustomerList = () => {
           </Button>
         </Box>
       </Stack>
+
+      <Stack
+        direction="row"
+        // alignItems="center"
+        gap={4}
+        mb={5}
+        sx={{ flexDirection: { xs: 'column', sm: 'row', md: 'row' } }}>
+        <Box>
+          <TextField
+            fullWidth
+            size="small"
+            placeholder="Business / Kunde"
+            value={searchQuery}
+            onChange={handleSearchFilter}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && e.target.value) {
+                e.preventDefault(); // Prevent default form submission behavior
+                searchGlobal(); // Call the search function
+              }
+            }}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end">
+                  {clearSearch ? (
+                    <IconButton size="small" onClick={clearQueryFilter}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="1.2em"
+                        height="1.2em"
+                        viewBox="0 0 24 24">
+                        <g fill="none" fillRule="evenodd">
+                          <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+                          <path
+                            fill="black"
+                            d="m12 14.122l5.303 5.303a1.5 1.5 0 0 0 2.122-2.122L14.12 12l5.304-5.303a1.5 1.5 0 1 0-2.122-2.121L12 9.879L6.697 4.576a1.5 1.5 0 1 0-2.122 2.12L9.88 12l-5.304 5.304a1.5 1.5 0 1 0 2.122 2.12z"></path>
+                        </g>
+                      </svg>
+                    </IconButton>
+                  ) : (
+                    <IconButton size="small" onClick={searchGlobal}>
+                      <Icon icon="ion:search-outline" />
+                    </IconButton>
+                  )}
+                </InputAdornment>
+              )
+            }}
+          />
+        </Box>
+      </Stack>
+
       <Paper sx={{ width: '100%', mb: 2, height: '60.5vh' }}>
         {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
         <TableContainer sx={{ height: '60.5vh', overflowY: 'scroll' }}>
@@ -215,9 +332,25 @@ const CustomerList = () => {
                       />
                     </TableCell> */}
                         <TableCell sx={{ padding: '8px 12px' }}>
-                          <Typography as="span" variant="label2">
-                            {' '}
-                            {row?.customerId}
+                          <Typography
+                            as="span"
+                            variant="label2"
+                            color={'primary.main'}
+                            sx={{ position: 'relative', width: 'fit-content' }}>
+                            <Link href={`/customers/${row?.userProfileId}/overview`}>
+                              {row?.customerId}
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="12"
+                                height="12"
+                                viewBox="0 0 24 24"
+                                style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
+                                <path
+                                  fill="currentColor"
+                                  d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
+                                />
+                              </svg>
+                            </Link>
                           </Typography>
                         </TableCell>
                         <TableCell
@@ -229,43 +362,73 @@ const CustomerList = () => {
                             textOverflow: 'ellipsis'
                           }}>
                           {row?.profileId?.data?.firstName ? (
-                            <Typography
-                              as="span"
-                              variant="label2"
-                              sx={{ display: 'inline !important' }}>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width={28}
-                                height={28}
-                                viewBox="0 0 24 24"
-                                style={{ marginRight: '5px' }}>
-                                <path
-                                  fill="currentColor"
-                                  fillRule="evenodd"
-                                  d="M12 20a7.97 7.97 0 0 1-5.002-1.756l.002.001v-.683c0-1.794 1.492-3.25 3.333-3.25h3.334c1.84 0 3.333 1.456 3.333 3.25v.683A7.97 7.97 0 0 1 12 20M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10c0 5.5-4.44 9.963-9.932 10h-.138C6.438 21.962 2 17.5 2 12m10-5c-1.84 0-3.333 1.455-3.333 3.25S10.159 13.5 12 13.5c1.84 0 3.333-1.455 3.333-3.25S13.841 7 12 7"
-                                  clipRule="evenodd"></path>
-                              </svg>
-                              {row?.profileId?.data?.firstName +
-                                ' ' +
-                                row?.profileId?.data?.lastName}
-                            </Typography>
+                            <Stack direction={'row'} alignItems={'center'} gap={2}>
+                              <Box
+                                sx={{
+                                  background: '#f7f7f7',
+                                  borderRadius: '50%',
+                                  padding: '12px',
+                                  width: '40px',
+                                  height: '40px',
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  alignItems: 'center'
+                                }}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width={20.5}
+                                  height={24}
+                                  viewBox="0 0 448 512"
+                                  style={{ color: 'rgb(138, 209, 23)' }}>
+                                  <path
+                                    fill="currentColor"
+                                    d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0S96 57.3 96 128s57.3 128 128 128m89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4"></path>
+                                </svg>
+                              </Box>
+                              <Box>
+                                <Typography
+                                  as="span"
+                                  variant="label2"
+                                  sx={{ display: 'inline !important' }}>
+                                  {row?.profileId?.data?.firstName +
+                                    ' ' +
+                                    row?.profileId?.data?.lastName}
+                                </Typography>
+                              </Box>
+                            </Stack>
                           ) : (
-                            <Typography
-                              as="span"
-                              variant="label2"
-                              sx={{ display: 'inline !important' }}>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width={28}
-                                height={28}
-                                viewBox="0 0 56 56"
-                                style={{ marginRight: '5px' }}>
-                                <path
-                                  fill="currentColor"
-                                  d="M23.881 4q4.899 0 9.234 1.875a24.4 24.4 0 0 1 7.64 5.18a24.4 24.4 0 0 1 5.18 7.628q1.875 4.323 1.875 9.222t-1.875 9.222a24.4 24.4 0 0 1-5.18 7.629a24.4 24.4 0 0 1-7.628 5.179q-4.324 1.875-9.222 1.875q-4.899 0-9.222-1.875a24.4 24.4 0 0 1-7.629-5.18a24.4 24.4 0 0 1-5.18-7.628Q0 32.802 0 27.905q0-4.899 1.875-9.222a24.5 24.5 0 0 1 5.168-7.629a24.3 24.3 0 0 1 7.616-5.18Q18.983 4 23.881 4m3.422 13.241H11.577q-1.148 0-1.804.727q-.59.654-.65 1.687l-.006.235v21.374q2.719 3.023 6.538 4.792q3.82 1.77 8.25 1.77a20 20 0 0 0 5.302-.707l.557-.16v-27.07q0-1.195-.645-1.921q-.645-.727-1.816-.727m11.085 5.977h-6.796v23.084a19.77 19.77 0 0 0 8.942-7.424l.315-.497V25.866q0-1.219-.656-1.933q-.656-.715-1.805-.715m-21.21 16.03q.507 0 .558.456l.005.106v2.485q0 .506-.455.557l-.107.005h-2.555q-.485 0-.533-.455l-.006-.107V39.81q0-.506.437-.556l.102-.006zm7.032 0q.506 0 .556.456l.006.106v2.485q0 .506-.456.557l-.106.005h-2.555q-.485 0-.534-.455l-.005-.107V39.81q0-.506.437-.556l.102-.006zm13.1-1.43q.376 0 .417.37l.005.1v2.132q0 .375-.333.416l-.089.006h-2.203q-.416 0-.463-.334l-.005-.088v-2.133q0-.417.37-.463l.098-.006zm-20.13-4.523q.506 0 .557.456l.005.107v2.484q0 .506-.455.557l-.107.005h-2.555q-.485 0-.533-.455l-.006-.107v-2.484q0-.507.437-.557l.102-.006zm7.03 0q.507 0 .557.456l.006.107v2.484q0 .506-.456.557l-.106.005h-2.555a.5.5 0 0 1-.387-.164a.55.55 0 0 1-.146-.307l-.006-.091v-2.484q0-.507.437-.557l.102-.006zm13.101-.797q.376 0 .417.352l.005.094v2.086q0 .416-.333.462l-.089.006h-2.203q-.416 0-.463-.37l-.005-.098v-2.086q0-.395.37-.44l.098-.006zM17.18 27.342q.506 0 .557.475l.005.111v2.461q0 .506-.455.557l-.107.006h-2.555q-.485 0-.533-.456l-.006-.107v-2.46q0-.529.437-.58l.102-.007zm7.03 0q.507 0 .557.475l.006.111v2.461q0 .506-.456.557l-.106.006h-2.555q-.485 0-.534-.456l-.005-.107v-2.46q0-.259.152-.423a.5.5 0 0 1 .297-.157l.09-.007zm13.101-.21q.376 0 .417.351l.005.094v2.11q0 .415-.333.462l-.089.006h-2.203q-.416 0-.463-.37l-.005-.099v-2.11q0-.395.37-.439l.098-.005zM17.18 21.46q.506 0 .557.456l.005.106v2.485q0 .506-.455.557l-.107.005h-2.555q-.485 0-.533-.455l-.006-.107v-2.485q0-.506.437-.556l.102-.006zm7.03 0q.507 0 .557.456l.006.106v2.485q0 .506-.456.557l-.106.005h-2.555q-.485 0-.534-.455l-.005-.107v-2.485q0-.506.437-.556l.102-.006z"></path>
-                              </svg>
-                              {row?.profileId?.data?.company}
-                            </Typography>
+                            <Stack direction={'row'} alignItems={'center'} gap={2}>
+                              <Box
+                                sx={{
+                                  background: '#f7f7f7',
+                                  borderRadius: '50%',
+                                  padding: '9px',
+                                  width: '40px',
+                                  height: '40px',
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  alignItems: 'center'
+                                }}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width={32}
+                                  height={32}
+                                  viewBox="0 0 24 24"
+                                  style={{ color: 'rgb(209, 107, 23)' }}>
+                                  <path
+                                    fill="currentColor"
+                                    d="M8 6a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0 3a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2m7-3a1 1 0 1 0 0-2a1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2a1 1 0 0 0 0 2m0-3a1 1 0 1 0 0-2a1 1 0 0 0 0 2m-2-1a1 1 0 1 1-2 0a1 1 0 0 1 2 0m2-2a1 1 0 1 0 0-2a1 1 0 0 0 0 2m-2-1a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1-4v-.75A2.25 2.25 0 0 0 11.75 2h-6.5A2.25 2.25 0 0 0 3 4.25v16.5c0 .414.336.75.75.75h16.5a.75.75 0 0 0 .75-.75V7.25A2.25 2.25 0 0 0 18.75 5zm-9.5-.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75V5h-.25A2.25 2.25 0 0 0 10 7.25V20H4.5zM14.5 20v-1.5h2V20zm3.5-2.25a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0-.75.75V20h-1.5V7.25a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75V20H18z"></path>
+                                </svg>
+                              </Box>
+                              <Box>
+                                <Typography
+                                  as="span"
+                                  variant="label2"
+                                  sx={{ display: 'inline !important' }}>
+                                  {row?.profileId?.data?.company}
+                                </Typography>
+                              </Box>
+                            </Stack>
                           )}
                         </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
@@ -625,7 +788,7 @@ const CustomerList = () => {
                             <Stack
                               direction="row"
                               alignItems="center"
-                              sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
+                              sx={{ padding: '8px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
                               <Link href={`/customers/${row?.userProfileId}/overview`}>
                                 <IconButton>
                                   <Icon icon="tabler:edit" />

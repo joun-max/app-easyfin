@@ -180,7 +180,7 @@ export const reSendPartnerInviteApi = (id) => {
     .catch((err) => err.response);
 };
 
-export const partnerInvitesApi = (page) => {
+export const partnerInvitesApi = (page,  q,  limit) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -189,7 +189,10 @@ export const partnerInvitesApi = (page) => {
   };
 
   return axios
-    .get(`${configs.api}/partners/list-invited?page=${page}`, options)
+    .get(
+      `${configs.api}/partners/list-invited?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      options
+    )
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -606,7 +609,7 @@ export const customersListApi = (page, q, filters, limit) => {
     }
   };
   return axios
-    .get(`${configs.api}/customers/list?page=${page}`, options)
+    .get(`${configs.api}/customers/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

@@ -26,6 +26,7 @@ import { Icon } from '@iconify/react';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import Image from 'next/image';
 import { EuropaceLogin, EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
+import Link from 'next/link';
 
 const Dashboard = () => {
   const [integrations, seIntegrations] = useState([]);
@@ -129,7 +130,7 @@ const Dashboard = () => {
           </Grid>
         </Grid>
         <Grid item xs={12} sm={6} md={4}>
-          <Card sx={{ height: '89%' }}>
+          <Card sx={{ height: '89%', position: 'relative' }}>
             <CardContent sx={{ padding: 0 }}>
               <Typography
                 as="h4"
@@ -272,6 +273,32 @@ const Dashboard = () => {
                         </Grid>
                       );
                     })}
+
+                  {integrations && integrations.length === 0 && (
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        top: '50%',
+                        left: '50%',
+                        transform: 'translate(-50%,-50%)'
+                      }}>
+                      <Link href="/settings">
+                        <Button variant="contained">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={20}
+                            height={20}
+                            viewBox="0 0 16 16"
+                            style={{ marginRight: '8px' }}>
+                            <path
+                              fill="currentColor"
+                              d="M9 3a1 1 0 0 0-2 0v4H3a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0V9h4a1 1 0 0 0 0-2H9z"></path>
+                          </svg>
+                          Add integrations
+                        </Button>
+                      </Link>
+                    </Box>
+                  )}
                 </Box>
               )}
 

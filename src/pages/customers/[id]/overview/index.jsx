@@ -39,7 +39,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import { CsFormLabel } from '@/@core/components/styledComponents';
-import { RelationshipEnum } from '@/utils/LoanAppEnums ';
+import { BusinessRelationshipEnum, RelationshipEnum } from '@/utils/LoanAppEnums ';
 
 function Overview(props) {
   const dispatch = useDispatch();
@@ -52,12 +52,18 @@ function Overview(props) {
 
   const initialValues = {
     customer: '',
-    relationshipType: ''
+    relationshipType: '',
+    value: ''
   };
 
   const schema = yup.object().shape({
-    customer: yup.string().required(<Translations text="ERRORS.REQUIRED_FIELD" />),
-    relationshipType: yup.string().required(<Translations text="ERRORS.REQUIRED_FIELD" />)
+    customer: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    relationshipType: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    value: yup.string().when('relationshipType', {
+      is: 'SONSTIGES',
+      then: (schema) => schema.required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+      otherwise: (schema) => schema.notRequired()
+    })
   });
 
   const formik = useFormik({
@@ -430,12 +436,18 @@ function Overview(props) {
                 sx={{ display: 'flex', flexDirection: 'row', gap: '10px', alignItems: 'center' }}>
                 <Icon icon="gg:profile" width={25} style={{ color: '#9ddf81' }} />
                 <Typography variant="h6">
-                  {overview?.data?.firstName ? overview?.data?.firstName : 'John'}
-                  {overview?.data?.lastName ? overview.lastName : 'doe'}
+                  {overview?.data?.['@type'] === 'GENERAL' ? (
+                    <>
+                      {overview?.data?.firstName ? overview?.data?.firstName : 'John'}
+                      {overview?.data?.lastName ? overview.lastName : 'doe'}
+                    </>
+                  ) : (
+                    <>{overview?.data?.company ? overview?.data?.company : 'Compnay name'}</>
+                  )}
                 </Typography>
               </Box>
               <Box marginLeft="auto">
-                <Typography>5973634364</Typography>
+                <Typography>{overview?.profileId}</Typography>
               </Box>
             </Stack>
           </ErrorBoundary>
@@ -443,8 +455,14 @@ function Overview(props) {
             <Grid item xs={12} sm={6}>
               <Typography variant="h5">
                 <ErrorBoundary>
-                  {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
-                  {overview?.data?.lastName ? overview.lastName : 'doe'}
+                  {overview?.data?.['@type'] === 'GENERAL' ? (
+                    <>
+                      {overview?.data?.firstName ? overview?.data?.firstName : 'John'}
+                      {overview?.data?.lastName ? overview.lastName : 'doe'}
+                    </>
+                  ) : (
+                    <>{overview?.data?.company ? overview?.data?.company : 'Compnay name'}</>
+                  )}
                 </ErrorBoundary>
               </Typography>
               <Typography my={6}>Hauptwohnsitz:</Typography>
@@ -536,81 +554,88 @@ function Overview(props) {
           </Grid>
         </Box>
 
-        {overview?.data?.['@type'] !== 'BUSINESS' && (
-          <Box>
-            <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
-              <Typography variant="h5">Beziehung</Typography>
-              <Button variant="contained" onClick={openRelationShip}>
-                <Icon icon="ic:round-plus" width={25} /> Neues Beziehung
-              </Button>
-            </Stack>
-            {overview?.data?.relationships && overview?.data?.relationships.length === 0 && (
-              <Box
-                mt={3}
-                sx={{
-                  border: '1px solid #ccc',
-                  padding: '2.5rem 1rem',
-                  display: 'flex',
-                  borderRadius: '4px',
-                  justifyContent: 'center',
-                  alignItems: 'center'
-                }}>
-                <Typography>Diesem Kunden wurde keine Beziehung hinzugefügt</Typography>
-              </Box>
-            )}
-            {overview?.data?.relationships && overview?.data?.relationships.length > 0 && (
-              <Box
-                mt={3}
-                sx={{
-                  border: '1px solid #ccc',
-                  borderRadius: '4px'
-                }}>
-                {overview?.data?.relationships.map((relation, index) => {
-                  return (
-                    <Stack
-                      direction="row"
-                      justifyContent={'space-between'}
-                      alignItems="center"
-                      sx={{
-                        padding: '5px 10px',
-                        mb: 1,
-                        borderBottom:
-                          overview?.data?.relationships.length - 1 === index
-                            ? 'unset'
-                            : '1px solid #ccc'
-                      }}>
-                      <Box sx={{ flexBasis: '30%' }}>
-                        <Link href={`/customers/${relation.relatedCustomerId}/overview`}>
-                          <Typography
-                            as="p"
-                            color={'primary'}
-                            sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
-                            {
-                              customers.find(
-                                (customer) => customer.profileId === relation.relatedCustomerId
-                              )?.name
-                            }
-                          </Typography>
-                        </Link>
-                      </Box>
-                      <Box>
-                        <Chip
-                          label={RelationshipEnum[relation.relationshipType]}
-                          sx={{ borderRadius: '4px', background: '#666', color: '#fff' }}
-                        />
-                      </Box>
-                      <Box>
-                        <IconButton onClick={() => deleteRelationship(relation._id)}>
-                          <Icon icon="tabler:trash" style={{ color: '#f00' }} />
-                        </IconButton>
-                      </Box>
-                    </Stack>
-                  );
-                })}
-              </Box>
-            )}
-          </Box>
-        )}
+        <Box>
+          <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
+            <Typography variant="h5">Beziehung</Typography>
+            <Button variant="contained" onClick={openRelationShip}>
+              <Icon icon="ic:round-plus" width={25} /> Neues Beziehung
+            </Button>
+          </Stack>
+          {((overview?.data?.relationships && overview?.data?.relationships.length === 0) ||
+            !overview?.data?.relationships) && (
+            <Box
+              mt={3}
+              sx={{
+                border: '1px solid #ccc',
+                padding: '2.5rem 1rem',
+                display: 'flex',
+                borderRadius: '4px',
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
+              <Typography>Diesem Kunden wurde keine Beziehung hinzugefügt</Typography>
+            </Box>
+          )}
+          {overview?.data?.relationships && overview?.data?.relationships.length > 0 && (
+            <Box
+              mt={3}
+              sx={{
+                border: '1px solid #ccc',
+                borderRadius: '4px'
+              }}>
+              {overview?.data?.relationships.map((relation, index) => {
+                return (
+                  <Stack
+                    direction="row"
+                    justifyContent={'space-between'}
+                    alignItems="center"
+                    sx={{
+                      padding: '5px 10px',
+                      mb: 1,
+                      borderBottom:
+                        overview?.data?.relationships.length - 1 === index
+                          ? 'unset'
+                          : '1px solid #ccc'
+                    }}>
+                    <Box sx={{ flexBasis: '30%' }}>
+                      <Link href={`/customers/${relation.relatedCustomerId}/overview`}>
+                        <Typography
+                          as="p"
+                          color={'primary'}
+                          sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
+                          {
+                            customers.find(
+                              (customer) => customer.profileId === relation.relatedCustomerId
+                            )?.name
+                          }
+                        </Typography>
+                      </Link>
+                    </Box>
+                    <Box>
+                      <Chip
+                        label={
+                          overview?.data?.['@type'] !== 'BUSINESS'
+                            ? relation.relationshipType === 'SONSTIGES'
+                              ? relation?.value
+                              : RelationshipEnum[relation.relationshipType]
+                            : relation.relationshipType === 'SONSTIGES'
+                              ? relation?.value
+                              : BusinessRelationshipEnum[relation.relationshipType]
+                        }
+                        sx={{ borderRadius: '4px', background: '#666', color: '#fff' }}
+                      />
+                    </Box>
+                    <Box>
+                      <IconButton onClick={() => deleteRelationship(relation._id)}>
+                        <Icon icon="tabler:trash" style={{ color: '#f00' }} />
+                      </IconButton>
+                    </Box>
+                  </Stack>
+                );
+              })}
+            </Box>
+          )}
+        </Box>
 
         <Box>
           <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
@@ -733,16 +758,41 @@ function Overview(props) {
                 <option disabled>
                   <Translations text="COMMON.SELECT" />
                 </option>
-                {Object.keys(RelationshipEnum).map((r) => {
-                  return (
-                    <option key={r} value={r}>
-                      {RelationshipEnum[r]}
-                    </option>
-                  );
-                })}
+                {overview?.data?.['@type'] !== 'BUSINESS' &&
+                  Object.keys(RelationshipEnum).map((r) => {
+                    return (
+                      <option key={r} value={r}>
+                        {RelationshipEnum[r]}
+                      </option>
+                    );
+                  })}
+                {overview?.data?.['@type'] === 'BUSINESS' &&
+                  Object.keys(BusinessRelationshipEnum).map((r) => {
+                    return (
+                      <option key={r} value={r}>
+                        {BusinessRelationshipEnum[r]}
+                      </option>
+                    );
+                  })}
                 <option></option>
               </Select>
             </FormControl>
+
+            {formik.values?.relationshipType === 'SONSTIGES' && (
+              <FormControl fullWidth sx={{ marginTop: '1rem' }}>
+                <CsFormLabel>
+                  <Translations text="COMMON.RELATION.SONSTIGES" />
+                </CsFormLabel>
+                <TextField
+                  size="small"
+                  name="value"
+                  value={formik.values?.value}
+                  onChange={formik.handleChange}
+                  error={formik.touched?.value && Boolean(formik.errors?.value)}
+                  helperText={formik.touched?.value && formik.errors?.value}
+                />
+              </FormControl>
+            )}
 
             <Box sx={{ marginTop: '1.5rem' }}>
               <Button variant="contained" type="submit">

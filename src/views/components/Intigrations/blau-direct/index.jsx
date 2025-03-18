@@ -30,6 +30,7 @@ import {
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
 import { useRouter } from 'next/router';
+import IntigrationBox from '../IntigrationBox';
 
 const style = {
   position: 'absolute',
@@ -143,7 +144,14 @@ function BlauDirectIntigrations() {
 
   return (
     <>
-      <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
+      <IntigrationBox
+        intigrationImage={BlauDirect}
+        active={true}
+        intigrationTitle="Blau Direkt"
+        intigrationContent="Vereinfachung im Versicherungs- und Investmentbereich treibt uns seit mehr als zwanzig
+            Jahren an"
+      />
+      {/* <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
         <CardHeader
           sx={{ padding: '.31rem 0 1rem' }}
           action={<Chip color="success" label="Active" size="small" sx={{ borderRadius: '5px' }} />}
@@ -220,12 +228,7 @@ function BlauDirectIntigrations() {
                               color={item?.settings?.mode === true ? 'secondary' : 'success'}>
                               Test
                             </Typography>
-                            {/* <Switch
-                              color="success"
-                              value={item?._id}
-                              checked={item?.settings?.mode}
-                              onChange={handleModeChange}
-                            /> */}
+
                             <Switch
                               checked={item?.settings?.mode}
                               onChange={(e) => handleModeChange(e, item?._id)}
@@ -257,15 +260,7 @@ function BlauDirectIntigrations() {
             )}
           </Box>
         </CardContent>
-        {/* <CardActions sx={{ padding: '1rem 0 0 0', justifyContent: 'end' }}>
-          <Button
-            variant="text"
-            sx={{ textTransform: 'initial', padding: '3px !important' }}
-            onClick={handleOpen}>
-            Add account
-          </Button>
-        </CardActions> */}
-      </Card>
+      </Card> */}
       <Modal
         open={accountModal}
         onClose={handleClose}
