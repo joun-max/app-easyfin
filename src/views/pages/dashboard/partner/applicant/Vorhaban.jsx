@@ -43,7 +43,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     calculationResults,
     setCaculationResults,
     getFianance,
-    importData
+    importData,
+    provisionState,
+    setProvisionState
   } = useAuth();
   const route = useRouter();
   let { caseid } = route.query;
@@ -197,9 +199,11 @@ function Vorhaban({ submitForms, setSubmitForms }) {
 
   useEffect(() => {
     let financingModules = applicantData?.financeRequirement?.financingModules;
-    let sum = financingModules && financingModules?.reduce((sum, loan) => {
-      return sum + (loan.loanAmount || 0);
-    }, 0);
+    let sum =
+      financingModules &&
+      financingModules?.reduce((sum, loan) => {
+        return sum + (loan.loanAmount || 0);
+      }, 0);
     // setCaculationResults((prev) => ({ ...prev, loanAmount: sum }));aa
     let finA = getFianance();
     setFinAmount(finA - sum);
@@ -266,6 +270,20 @@ function Vorhaban({ submitForms, setSubmitForms }) {
 
   return (
     <>
+      <Typography
+        onClick={() => {
+          setProvisionState((prev) => !prev);
+        }}
+        as="p"
+        sx={{
+          fontSize: '13px',
+          fontWeight: 400,
+          cursor: 'pointer',
+          textAlign: 'right',
+          '&:hover': { textDecoration: 'underline' }
+        }}>
+        {!provisionState ? 'Vollständige Darstellung' : 'Beratungsdarstellung'}
+      </Typography>
       <form>
         {/* Accrodian 1 */}
         <Box mt={4}>

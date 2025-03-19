@@ -17,7 +17,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { FinancingModulesEnum } from '@/utils/LoanAppEnums ';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 
-function PersonalLoan({ close, editKey = undefined, amount, fmodule }) {
+function PersonalLoan({ close, editKey = undefined, amount, fmodule, provision }) {
   const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
 
   const initialState = {
@@ -82,9 +82,9 @@ function PersonalLoan({ close, editKey = undefined, amount, fmodule }) {
       }
     }
   });
-const switchValueAction = (key, value) => {
-  formik.setFieldValue(key, value);
-};
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
   return (
     <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">
@@ -146,28 +146,29 @@ const switchValueAction = (key, value) => {
               </FieldWithTooltip>
             </FormControl>
           </Grid>
-
-          <Grid item xs={12}>
-            <FormControl sx={{ minWidth: '300px' }}>
-              <FieldWithTooltip
-                action={switchValueAction}
-                name="provision"
-                label={'Provision'}
-                serverData={formik.values?.provision}
-                thirdPartyData={fmodule?.thirdPartyData?.provision}>
-                <CsTextField
-                  fullWidth
-                  type="number"
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">%</InputAdornment>
-                  }}
+          {provision && (
+            <Grid item xs={12}>
+              <FormControl sx={{ minWidth: '300px' }}>
+                <FieldWithTooltip
+                  action={switchValueAction}
                   name="provision"
-                  value={formik.values?.provision}
-                  onChange={formik.handleChange}
-                />
-              </FieldWithTooltip>
-            </FormControl>
-          </Grid>
+                  label={'Provision'}
+                  serverData={formik.values?.provision}
+                  thirdPartyData={fmodule?.thirdPartyData?.provision}>
+                  <CsTextField
+                    fullWidth
+                    type="number"
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">%</InputAdornment>
+                    }}
+                    name="provision"
+                    value={formik.values?.provision}
+                    onChange={formik.handleChange}
+                  />
+                </FieldWithTooltip>
+              </FormControl>
+            </Grid>
+          )}
           <Grid item xs={12}>
             <Box
               sx={{

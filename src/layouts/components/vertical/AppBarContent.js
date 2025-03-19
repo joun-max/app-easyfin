@@ -126,7 +126,7 @@ const AppBarContent = (props) => {
             </FormControl>
           )}
         </Box>
-        <Box marginLeft={'1.5rem'}>
+        <Box marginLeft={'1.2rem'}>
           <Link href="/customers/new">
             <Button
               variant="contained"
@@ -139,7 +139,7 @@ const AppBarContent = (props) => {
 
         <Box
           className="actions-right"
-          sx={{ display: 'flex', alignItems: 'center', marginLeft: 'auto' }}>
+          sx={{ display: 'flex', alignItems: 'center', marginLeft: 'auto', gap: '1vw' }}>
           {impersonated && (
             <IconButton size="small" onClick={switchBack}>
               <svg
@@ -155,7 +155,10 @@ const AppBarContent = (props) => {
           )}
 
           <LanguageDropdown settings={settings} saveSettings={saveSettings} />
-          <Tooltip title={!isFullscreen ? 'Full screen' : 'Exist full screen'} placement="top">
+          <Tooltip
+            title={!isFullscreen ? 'Full screen' : 'Exist full screen'}
+            placement="top"
+            sx={{ display: { xs: 'none', sm: 'flex' } }}>
             <IconButton onClick={toggleFullscreen}>
               {!isFullscreen ? (
                 <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">

@@ -40,7 +40,7 @@ import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { BuildingSavingOption, serverDateFormat } from '@/utils/hepler';
 import TraficList from '../TraficList';
 
-function ForwardLoan({ close, editKey = undefined, amount, fmodule }) {
+function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision }) {
   const [extraBuildingSaving, setExtraBuildingSaving] = useState(null);
   const [expanded, setExpanded] = React.useState('panel1');
   const [terifPoper, setTerifPoper] = useState(null);
@@ -871,27 +871,29 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule }) {
               </FieldWithTooltip>
             </FormControl>
           </Grid>
-          <Grid item xs={12}>
-            <FormControl sx={{ minWidth: '300px' }}>
-              <FieldWithTooltip
-                action={switchValueAction}
-                name="provision"
-                label={'Provision'}
-                serverData={formik.values?.provision}
-                thirdPartyData={fmodule?.thirdPartyData?.provision}>
-                <CsTextField
-                  fullWidth
-                  type="number"
-                  InputProps={{
-                    endAdornment: <InputAdornment position="end">%</InputAdornment>
-                  }}
+          {provision && (
+            <Grid item xs={12}>
+              <FormControl sx={{ minWidth: '300px' }}>
+                <FieldWithTooltip
+                  action={switchValueAction}
                   name="provision"
-                  value={formik.values?.provision}
-                  onChange={formik.handleChange}
-                />
-              </FieldWithTooltip>
-            </FormControl>
-          </Grid>
+                  label={'Provision'}
+                  serverData={formik.values?.provision}
+                  thirdPartyData={fmodule?.thirdPartyData?.provision}>
+                  <CsTextField
+                    fullWidth
+                    type="number"
+                    InputProps={{
+                      endAdornment: <InputAdornment position="end">%</InputAdornment>
+                    }}
+                    name="provision"
+                    value={formik.values?.provision}
+                    onChange={formik.handleChange}
+                  />
+                </FieldWithTooltip>
+              </FormControl>
+            </Grid>
+          )}
           {annutyOption === 'suspend1' && (
             <>
               <Grid item xs={12}>

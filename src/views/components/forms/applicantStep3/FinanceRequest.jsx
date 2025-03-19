@@ -31,8 +31,15 @@ import WithoutToolTip from '../../WithoutToolTip';
 import { useRouter } from 'next/router';
 
 function FinanceRequest({ finAmount }) {
-  const { applicantData, setApplicantData, calculationResults, setCaculationResults, importData } =
-    useAuth();
+  const {
+    applicantData,
+    setApplicantData,
+    calculationResults,
+    setCaculationResults,
+    importData,
+    provisionState,
+    setProvisionState
+  } = useAuth();
   const route = useRouter();
   let { caseid } = route.query;
   const [editKey, setEditKey] = useState(undefined);
@@ -119,19 +126,43 @@ function FinanceRequest({ finAmount }) {
   const getComponent = () => {
     if (activeComponent === components[0]) {
       return (
-        <AnnuityLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+        <AnnuityLoan
+          close={closeSideBar}
+          editKey={editKey}
+          amount={finAmount}
+          fmodule={finance}
+          provision={provisionState}
+        />
       );
     } else if (activeComponent === components[1]) {
       return (
-        <ForwardLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+        <ForwardLoan
+          close={closeSideBar}
+          editKey={editKey}
+          amount={finAmount}
+          fmodule={finance}
+          provision={provisionState}
+        />
       );
     } else if (activeComponent === components[2]) {
       return (
-        <PersonalLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+        <PersonalLoan
+          close={closeSideBar}
+          editKey={editKey}
+          amount={finAmount}
+          fmodule={finance}
+          provision={provisionState}
+        />
       );
     } else if (activeComponent === components[3]) {
       return (
-        <VariableLoan close={closeSideBar} editKey={editKey} amount={finAmount} fmodule={finance} />
+        <VariableLoan
+          close={closeSideBar}
+          editKey={editKey}
+          amount={finAmount}
+          fmodule={finance}
+          provision={provisionState}
+        />
       );
     } else if (activeComponent === components[4]) {
       return (
@@ -477,23 +508,24 @@ function FinanceRequest({ finAmount }) {
                             </Box>
                           </>
                         )}
-                        {financingModule?.['@type'] !== FinancingModulesEnum.KFW_DARLEHEN && (
-                          <Box>
-                            <WithoutToolTip
-                              isDiffrence={financingModule.isDifferent}
-                              label={
-                                <Typography as="label" variant="label4" mb={1}>
-                                  Provision
+                        {financingModule?.['@type'] !== FinancingModulesEnum.KFW_DARLEHEN &&
+                          provisionState && (
+                            <Box>
+                              <WithoutToolTip
+                                isDiffrence={financingModule.isDifferent}
+                                label={
+                                  <Typography as="label" variant="label4" mb={1}>
+                                    Provision
+                                  </Typography>
+                                }
+                                serverData={financingModule?.provision}
+                                thirdPartyData={financingModule?.thirdPartyData?.provision}>
+                                <Typography as="p" variant="label2" mb={1}>
+                                  {financingModule?.provision} %
                                 </Typography>
-                              }
-                              serverData={financingModule?.provision}
-                              thirdPartyData={financingModule?.thirdPartyData?.provision}>
-                              <Typography as="p" variant="label2" mb={1}>
-                                {financingModule?.provision} %
-                              </Typography>
-                            </WithoutToolTip>
-                          </Box>
-                        )}
+                              </WithoutToolTip>
+                            </Box>
+                          )}
                         {financingModule?.['@type'] === FinancingModulesEnum.KFW_DARLEHEN && (
                           <>
                             <Box>

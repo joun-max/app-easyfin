@@ -197,7 +197,7 @@ const Dashboard = () => {
                               width: '40%',
                               display: 'flex',
                               flexDirection: 'row',
-                              alignItems: 'center',
+                              alignItems: 'center', //
                               gap: 3
                             }}>
                             <Image

@@ -43,6 +43,7 @@ const AuthProvider = ({ children }) => {
   const [serverApplicantData, setServerApllicantData] = useState(
     defaultProvider.serverApplicantData
   );
+  const [provisionState, setProvisionState] = useState(false);
   const [formDirty, setFormDirty] = useState(defaultProvider.formDirty);
   const [applicantData, setApplicantData] = useState(defaultProvider.applicantData);
   const [importData, setImportData] = useState(defaultProvider.importData);
@@ -790,7 +791,9 @@ const AuthProvider = ({ children }) => {
     setImpersonated,
     getRole,
     customers,
-    addAllCustomer: setCustomers
+    addAllCustomer: setCustomers,
+    provisionState,
+    setProvisionState
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;
