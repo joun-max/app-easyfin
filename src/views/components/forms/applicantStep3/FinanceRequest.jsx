@@ -708,6 +708,23 @@ function FinanceRequest({ finAmount }) {
                       </Button>
                     </li>
                     <li style={{ marginBottom: '8px' }}>
+                      <Button
+                        variant="text"
+                        fullWidth
+                        sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
+                        onClick={() => handleSideBar(components[3])}>
+                        <Icon
+                          icon="typcn:plus"
+                          className="plus_icon"
+                          width={13}
+                          height={13}
+                          color="#222"
+                          style={{ marginRight: '8px' }}
+                        />
+                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
+                      </Button>
+                    </li>
+                    <li style={{ marginBottom: '8px' }}>
                       <Typography as="p" variant="subtitle2">
                         KWF
                       </Typography>
