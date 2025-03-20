@@ -449,7 +449,11 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           ].includes(formik.values.finPurpose?.['@type']) && (
             <Box mt={4}>
               <ErrorBoundary>
-                <PersonContribution submitForms={submitForms} setSubmitForms={setSubmitForms} />
+                <PersonContribution
+                  submitForms={submitForms}
+                  setSubmitForms={setSubmitForms}
+                  finPurposeType={formik.values.finPurpose?.['@type']}
+                />
               </ErrorBoundary>
             </Box>
           )}

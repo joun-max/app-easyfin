@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import React, { useEffect } from 'react';
 
-function PersonContribution() {
+function PersonContribution({ finPurposeType }) {
   const { applicantData, setApplicantData, personalContricutionCost, calculationResults } =
     useAuth();
 
@@ -34,6 +34,14 @@ function PersonContribution() {
             : 0
         );
       }
+    } else if (purpose === FinancePurposeEnum.KAUF) {
+      personalContricutionCost(
+        applicantData?.financeRequirement?.finPurpose?.modernizationCostsCapture?.ownWorkCapture
+          ?.ownContribution
+          ? applicantData?.financeRequirement?.finPurpose?.modernizationCostsCapture?.ownWorkCapture
+              ?.ownContribution
+          : 0
+      );
     } else {
       if (
         applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.['@type'] ===
@@ -55,6 +63,9 @@ function PersonContribution() {
         if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
           return applicantData?.financeRequirement?.finPurpose?.modernizationCosts
             ?.ownWorkCapture?.['@type'];
+        } else if (purpose === FinancePurposeEnum.KAUF) {
+          return applicantData?.financeRequirement?.finPurpose?.modernizationCostsCapture
+            ?.ownWorkCapture?.['@type'];
         } else {
           return applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.['@type'];
         }
@@ -62,6 +73,9 @@ function PersonContribution() {
         if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
           return applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
             ?.ownContribution;
+        } else if (purpose === FinancePurposeEnum.KAUF) {
+          return applicantData?.financeRequirement?.finPurpose?.modernizationCostsCapture
+            ?.ownWorkCapture?.ownContribution;
         } else {
           return applicantData?.financeRequirement?.finPurpose?.ownWorkCapture?.ownContribution;
         }
@@ -111,6 +125,23 @@ function PersonContribution() {
           }
         }
       }));
+    } else if (purpose === FinancePurposeEnum.KAUF) {
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            modernizationCostsCapture: {
+              ...prev?.financeRequirement?.finPurpose?.modernizationCostsCapture,
+              ownWorkCapture: {
+                ...prev?.financeRequirement?.finPurpose?.modernizationCostsCapture?.ownWorkCapture,
+                '@type': val
+              }
+            }
+          }
+        }
+      }));
     } else {
       setApplicantData((prev) => ({
         ...prev,
@@ -147,6 +178,23 @@ function PersonContribution() {
               ...prev?.financeRequirement?.finPurpose?.modernizationCosts,
               ownWorkCapture: {
                 ...prev?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture,
+                ownContribution: val
+              }
+            }
+          }
+        }
+      }));
+    } else if (purpose === FinancePurposeEnum.KAUF) {
+      setApplicantData((prev) => ({
+        ...prev,
+        financeRequirement: {
+          ...prev?.financeRequirement,
+          finPurpose: {
+            ...prev?.financeRequirement?.finPurpose,
+            modernizationCostsCapture: {
+              ...prev?.financeRequirement?.finPurpose?.modernizationCostsCapture,
+              ownWorkCapture: {
+                ...prev?.financeRequirement?.finPurpose?.modernizationCostsCapture?.ownWorkCapture,
                 ownContribution: val
               }
             }
