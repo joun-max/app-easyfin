@@ -96,9 +96,12 @@ const FieldWithTooltip = ({
         </Box>
       ) : (
         <>
-          <Typography as="label" variant="label4" mb={1}>
-            {label}
-          </Typography>
+          {label !== 'real_estate_tax_percentage_null' && (
+            <Typography as="label" variant="label4" mb={1}>
+              {label ? label : <>&nbsp;</>}
+            </Typography>
+          )}
+
           {children}
         </>
       )}

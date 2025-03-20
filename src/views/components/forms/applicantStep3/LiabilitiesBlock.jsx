@@ -273,9 +273,7 @@ function LiabilitiesBlock() {
                           row
                           name="detach"
                           value={
-                            detach['installmentLoans']?.[index] ||
-                            item?.isRemoved ||
-                            Boolean(item?.residualDebt)
+                            detach['installmentLoans']?.[index] ?? item?.isRemoved ?? false // Ensure default is false
                           }
                           onChange={(e) =>
                             detachHandler(e.target.value === 'true', 'installmentLoans', index)
@@ -284,8 +282,7 @@ function LiabilitiesBlock() {
                             sx={{ fontSize: '14px' }}
                             checked={
                               detach['installmentLoans']?.[index] === true ||
-                              item?.isRemoved === true ||
-                              Boolean(item?.residualDebt)
+                              item?.isRemoved === true
                             }
                             value={true}
                             control={<Radio size="small" />}

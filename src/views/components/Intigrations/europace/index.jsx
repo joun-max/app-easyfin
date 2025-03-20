@@ -7,7 +7,7 @@ function EuropaceIntigrations() {
       <IntigrationBox
         intigrationImage={EuropaceLogo}
         active={true}
-        intigrationTitle="Eurospace"
+        intigrationTitle="Europace"
         intigrationContent="Schnell und einfach soll sie sein, digital, sicher und sofort"
         link="/settings/integrations/europace"
       />

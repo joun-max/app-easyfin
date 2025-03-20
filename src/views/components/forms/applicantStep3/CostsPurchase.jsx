@@ -102,16 +102,16 @@ function CostsPurchase({ formik }) {
               <Typography as="label" variant="label4" mb={1}>
                 <Translations text="PLAN_OBJECT_DATA.FINANCE.REACT_ESTATE_TRANFER_TAX" />
               </Typography>
-              <Box>
+              <Box sx={{ marginTop: '-5px' }}>
                 <CustomeToolTip title={<RateList />} arrow>
-                  <Icon icon="mingcute:information-line" width="1.2rem" height="1.2rem" />
+                  <Icon icon="mingcute:information-line" width="1rem" height="1rem" />
                 </CustomeToolTip>
               </Box>
             </Stack>
             <FieldWithTooltip
               action={switchValueAction}
               name="real_estate_tax_percentage"
-              label={null}
+              label={'real_estate_tax_percentage_null'}
               serverData={
                 formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit ===
                 'PROZENT'
@@ -536,7 +536,7 @@ function CostsPurchase({ formik }) {
             </Typography>
 
             <Typography as="p" variant="sutitle1">
-               {FormatNumber(calculationResults.financialNeeds)} €
+              {FormatNumber(calculationResults.financialNeeds)} €
             </Typography>
           </Grid>
           <Grid item xs={12} sm={3}>
