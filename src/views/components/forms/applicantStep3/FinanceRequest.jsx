@@ -99,10 +99,7 @@ function FinanceRequest({ finAmount }) {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSideBar = (comp, mode = undefined, modul = undefined) => {
-    console.log(
-      'applicantData?.financeRequirement?.financingModules',
-      applicantData?.financeRequirement?.financingModules
-    );
+   
     if (
       !applicantData?.financeRequirement?.financingModules ||
       applicantData.financeRequirement.financingModules.length < 5
@@ -707,12 +704,12 @@ function FinanceRequest({ finAmount }) {
                         <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
                       </Button>
                     </li>
-                    <li style={{ marginBottom: '8px' }}>
+                    {/* <li style={{ marginBottom: '8px' }}>
                       <Button
                         variant="text"
                         fullWidth
                         sx={{ justifyContent: 'start', color: '#222', padding: '2px 8px' }}
-                        onClick={() => handleSideBar(components[3])}>
+                        onClick={() => handleSideBar(components[10])}>
                         <Icon
                           icon="typcn:plus"
                           className="plus_icon"
@@ -721,9 +718,11 @@ function FinanceRequest({ finAmount }) {
                           color="#222"
                           style={{ marginRight: '8px' }}
                         />
-                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />
+                        <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.CONSTANT_LOAN" />677fd26400f18a9d2397d5aa ,67dc1029eb44d20d68e61068 ,67dc1029eb44d20d68e61068 , 65e735b9db63cde73ba4d7bc - jog
+                        677fd26400f18a9d2397d5aa
+                        677fd26400f18a9d2397d5aa
                       </Button>
-                    </li>
+                    </li> */}
                     <li style={{ marginBottom: '8px' }}>
                       <Typography as="p" variant="subtitle2">
                         KWF

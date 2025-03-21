@@ -579,12 +579,13 @@
     "MAX_AMOUNT_USED": "Maximum amount to be used",
     "FINANCING_MODULE": "Add financing module",
     "FINANCING_MODULE_OPTIONS": {
-      "BUILDING_LOAN": "Baudarlehen",
-      "ANNUITY_LOAN": "Annuitätendarlehen",
+      "BUILDING_LOAN": "Construction loan",
+      "ANNUITY_LOAN": "Annuity loan",
       "KWF": "KfW",
-      "FORWARD_LOAN": "Forwarddarlehen",
-      "PERSONAL_LOAN": "Privatdarlehen",
-      "VARIABLE_LOAN": "Variables Darlehen"
+      "FORWARD_LOAN": "Forward loan",
+      "PERSONAL_LOAN": "Personal loan",
+      "VARIABLE_LOAN": "Variable loan",
+      "CONSTANT_LOAN": "Constant loan"
     },
     "FINANCING_REQUEST": "Financing request",
     "OVERFINANCING": "Overfinancing",

@@ -39,6 +39,19 @@ const AppBarContent = (props) => {
     }
   };
 
+  // Listen for fullscreen changes (ESC key or browser exit)
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement);
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
+
   const switchBack = async () => {
     setLoading(true);
 
