@@ -292,7 +292,7 @@ const NewApplicants = ({ customers, partners }) => {
           if (res && res.success) {
             setLoading(false);
 
-            setRows((prevData) => [...prevData, ...res?.data?.applications?.docs]);
+            setRows((prevData) => [...res?.data?.applications?.docs]);
             setTotalRow(res?.data?.applications?.totalDocs);
           }
         })
@@ -549,6 +549,7 @@ const NewApplicants = ({ customers, partners }) => {
                 rowCount={rows.length}
               />
               <TableBody>
+                {console.log('rows.length', rows.length, totalRow)}
                 {rows.map((row, index) => {
                   const isItemSelected = selected.includes(row.id);
                   const labelId = `enhanced-table-checkbox-${index}`;
@@ -810,8 +811,7 @@ const NewApplicants = ({ customers, partners }) => {
                             color: `rgb(${colorCode[row?.stage]})`,
                             padding: '6px 8px',
                             borderRadius: '8px',
-                            width:
-                              'min-content',
+                            width: 'min-content',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
@@ -848,13 +848,11 @@ const NewApplicants = ({ customers, partners }) => {
                           {!row?.address?.plz ? (
                             '-'
                           ) : (
-                            <Typography as="p" variant="label2" ml={1}>
-                              {row?.address?.plz},{' '}
+                            <Typography as="p" variant="label2">
+                              {row?.address?.plz}
                             </Typography>
                           )}
-                          {!row?.address?.ort ? (
-                            '-'
-                          ) : (
+                          {row?.address?.ort && (
                             <Tooltip title={row?.address?.ort} placement="top">
                               <Typography
                                 as="p"
@@ -865,7 +863,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   overflow: 'hidden',
                                   textOverflow: 'ellipsis'
                                 }}>
-                                {row?.address?.ort}
+                                , {row?.address?.ort}
                               </Typography>
                             </Tooltip>
                           )}
@@ -1132,14 +1130,14 @@ const NewApplicants = ({ customers, partners }) => {
                     </TableRow>
                   );
                 })}
-                {emptyRows > 0 && (
+                {/* {emptyRows > 0 && (
                   <TableRow
                     style={{
                       height: 33 * emptyRows
                     }}>
                     <TableCell colSpan={10} />
                   </TableRow>
-                )}
+                )} */}
               </TableBody>
             </Table>
           </TableContainer>

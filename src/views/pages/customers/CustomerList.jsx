@@ -361,75 +361,78 @@ const CustomerList = () => {
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
                           }}>
-                          {row?.profileId?.data?.firstName ? (
-                            <Stack direction={'row'} alignItems={'center'} gap={2}>
-                              <Box
-                                sx={{
-                                  background: '#f7f7f7',
-                                  borderRadius: '50%',
-                                  padding: '12px',
-                                  width: '40px',
-                                  height: '40px',
-                                  display: 'flex',
-                                  justifyContent: 'center',
-                                  alignItems: 'center'
-                                }}>
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width={20.5}
-                                  height={24}
-                                  viewBox="0 0 448 512"
-                                  style={{ color: 'rgb(138, 209, 23)' }}>
-                                  <path
-                                    fill="currentColor"
-                                    d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0S96 57.3 96 128s57.3 128 128 128m89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4"></path>
-                                </svg>
-                              </Box>
-                              <Box>
-                                <Typography
-                                  as="span"
-                                  variant="label2"
-                                  sx={{ display: 'inline !important' }}>
-                                  {row?.profileId?.data?.firstName +
-                                    ' ' +
-                                    row?.profileId?.data?.lastName}
-                                </Typography>
-                              </Box>
-                            </Stack>
-                          ) : (
-                            <Stack direction={'row'} alignItems={'center'} gap={2}>
-                              <Box
-                                sx={{
-                                  background: '#f7f7f7',
-                                  borderRadius: '50%',
-                                  padding: '9px',
-                                  width: '40px',
-                                  height: '40px',
-                                  display: 'flex',
-                                  justifyContent: 'center',
-                                  alignItems: 'center'
-                                }}>
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width={32}
-                                  height={32}
-                                  viewBox="0 0 24 24"
-                                  style={{ color: 'rgb(209, 107, 23)' }}>
-                                  <path
-                                    fill="currentColor"
-                                    d="M8 6a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0 3a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2m7-3a1 1 0 1 0 0-2a1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2a1 1 0 0 0 0 2m0-3a1 1 0 1 0 0-2a1 1 0 0 0 0 2m-2-1a1 1 0 1 1-2 0a1 1 0 0 1 2 0m2-2a1 1 0 1 0 0-2a1 1 0 0 0 0 2m-2-1a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1-4v-.75A2.25 2.25 0 0 0 11.75 2h-6.5A2.25 2.25 0 0 0 3 4.25v16.5c0 .414.336.75.75.75h16.5a.75.75 0 0 0 .75-.75V7.25A2.25 2.25 0 0 0 18.75 5zm-9.5-.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75V5h-.25A2.25 2.25 0 0 0 10 7.25V20H4.5zM14.5 20v-1.5h2V20zm3.5-2.25a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0-.75.75V20h-1.5V7.25a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75V20H18z"></path>
-                                </svg>
-                              </Box>
-                              <Box>
-                                <Typography
-                                  as="span"
-                                  variant="label2"
-                                  sx={{ display: 'inline !important' }}>
-                                  {row?.profileId?.data?.company}
-                                </Typography>
-                              </Box>
-                            </Stack>
-                          )}
+                          {row?.profileId?.data?.firstName &&
+                            row?.profileId?.data?.['@type'] === 'GENERAL' && (
+                              <Stack direction={'row'} alignItems={'center'} gap={2}>
+                                <Box
+                                  sx={{
+                                    background: '#f7f7f7',
+                                    borderRadius: '50%',
+                                    padding: '12px',
+                                    width: '40px',
+                                    height: '40px',
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center'
+                                  }}>
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width={20.5}
+                                    height={24}
+                                    viewBox="0 0 448 512"
+                                    style={{ color: 'rgb(138, 209, 23)' }}>
+                                    <path
+                                      fill="currentColor"
+                                      d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0S96 57.3 96 128s57.3 128 128 128m89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4"></path>
+                                  </svg>
+                                </Box>
+                                <Box>
+                                  <Typography
+                                    as="span"
+                                    variant="label2"
+                                    sx={{ display: 'inline !important' }}>
+                                    {row?.profileId?.data?.firstName +
+                                      ' ' +
+                                      row?.profileId?.data?.lastName}
+                                  </Typography>
+                                </Box>
+                              </Stack>
+                            )}
+                          {row?.profileId?.data?.company &&
+                            row?.profileId?.data?.['@type'] === 'BUSINESS' && (
+                              <Stack direction={'row'} alignItems={'center'} gap={2}>
+                                <Box
+                                  sx={{
+                                    background: '#f7f7f7',
+                                    borderRadius: '50%',
+                                    padding: '9px',
+                                    width: '40px',
+                                    height: '40px',
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center'
+                                  }}>
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width={32}
+                                    height={32}
+                                    viewBox="0 0 24 24"
+                                    style={{ color: 'rgb(209, 107, 23)' }}>
+                                    <path
+                                      fill="currentColor"
+                                      d="M8 6a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2m1 2a1 1 0 1 1-2 0a1 1 0 0 1 2 0m0 3a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1 4a1 1 0 1 0 0-2a1 1 0 0 0 0 2m7-3a1 1 0 1 0 0-2a1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2a1 1 0 0 0 0 2m0-3a1 1 0 1 0 0-2a1 1 0 0 0 0 2m-2-1a1 1 0 1 1-2 0a1 1 0 0 1 2 0m2-2a1 1 0 1 0 0-2a1 1 0 0 0 0 2m-2-1a1 1 0 1 1-2 0a1 1 0 0 1 2 0m-1-4v-.75A2.25 2.25 0 0 0 11.75 2h-6.5A2.25 2.25 0 0 0 3 4.25v16.5c0 .414.336.75.75.75h16.5a.75.75 0 0 0 .75-.75V7.25A2.25 2.25 0 0 0 18.75 5zm-9.5-.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75V5h-.25A2.25 2.25 0 0 0 10 7.25V20H4.5zM14.5 20v-1.5h2V20zm3.5-2.25a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0-.75.75V20h-1.5V7.25a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 .75.75V20H18z"></path>
+                                  </svg>
+                                </Box>
+                                <Box>
+                                  <Typography
+                                    as="span"
+                                    variant="label2"
+                                    sx={{ display: 'inline !important' }}>
+                                    {row?.profileId?.data?.company}
+                                  </Typography>
+                                </Box>
+                              </Stack>
+                            )}
                         </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
                           <Stack
@@ -800,14 +803,6 @@ const CustomerList = () => {
                       </TableRow>
                     );
                   })}
-                {emptyRows > 0 && (
-                  <TableRow
-                    style={{
-                      height: 33 * emptyRows
-                    }}>
-                    <TableCell colSpan={10} />
-                  </TableRow>
-                )}
               </TableBody>
             )}
 

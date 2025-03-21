@@ -55,13 +55,13 @@ const Typography = (theme) => {
       color: theme.palette.text.primary,
       fontFamily: "'Roboto', sans-serif",
       fontSize: '16px',
-      fontWeight: 500,
+      fontWeight: 400,
       verticalAlign: 'inherit'
     },
     body2: {
       color: theme.palette.text.primary,
       fontSize: '16px',
-      fontWeight: 700,
+      fontWeight: 500,
       lineHeight: '16px !important'
     },
     label1: {

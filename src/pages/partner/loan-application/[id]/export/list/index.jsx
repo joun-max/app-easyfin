@@ -60,7 +60,7 @@ const ExportList = ({ id }) => {
         <>
           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={8}>
             <Typography as="h3" variant="h5">
-              Exports
+              Exports/Imports
             </Typography>
             <Button variant="outlined" onClick={() => router.back()}>
               Back
@@ -72,7 +72,7 @@ const ExportList = ({ id }) => {
                 <TableRow>
                   <TableCell as="th">S.No</TableCell>
                   <TableCell as="th">Integration Name</TableCell>
-                  <TableCell as="th">Case Id</TableCell>
+                  <TableCell as="th">Type</TableCell>
                   <TableCell as="th">Europace Link</TableCell>
                   <TableCell as="th">Partner Id</TableCell>
                   <TableCell as="th">Exported At</TableCell>
@@ -84,15 +84,22 @@ const ExportList = ({ id }) => {
                   lists.map((list, index) => {
                     return (
                       <TableRow key={list?._id}>
-                        <TableCell as="td">{index + 1}</TableCell>
-                        <TableCell as="td">{list?.intigrationId?.settings?.label}</TableCell>
                         <TableCell as="td">
-                          {list?.caseId}
-                          <Icon
-                            icon="tabler:external-link"
-                            width={22}
-                            style={{ marginTop: '-7px', marginLeft: '5px' }}
-                          />
+                          {' '}
+                          <Typography as="p" sx={{ textTransform: 'capitalize' }}>
+                            {index + 1}
+                          </Typography>
+                        </TableCell>
+                        <TableCell as="td">
+                          {' '}
+                          <Typography as="p" sx={{ textTransform: 'capitalize' }}>
+                            {list?.intigrationId?.settings?.label}
+                          </Typography>
+                        </TableCell>
+                        <TableCell as="td">
+                          <Typography as="p" sx={{ textTransform: 'capitalize' }}>
+                            {list?.type && list?.type.toLowerCase()}
+                          </Typography>
                         </TableCell>
                         <TableCell as="td">
                           <Link
@@ -107,8 +114,18 @@ const ExportList = ({ id }) => {
                             />
                           </Link>
                         </TableCell>
-                        <TableCell as="td">{list?.intigrationId?.settings?.partnerId}</TableCell>
-                        <TableCell as="td">{dateFormat(list?.createdAt)}</TableCell>
+                        <TableCell as="td">
+                          {' '}
+                          <Typography as="p" sx={{ textTransform: 'capitalize' }}>
+                            {list?.intigrationId?.settings?.partnerId}
+                          </Typography>
+                        </TableCell>
+                        <TableCell as="td">
+                          {' '}
+                          <Typography as="p" sx={{ textTransform: 'capitalize' }}>
+                            {dateFormat(list?.createdAt)}
+                          </Typography>
+                        </TableCell>
                       </TableRow>
                     );
                   })}
