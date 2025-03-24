@@ -256,7 +256,7 @@ const UserDropdown = (props) => {
             </Box>
           </MenuItemStyled>
         </Link>
-        {/* <Link href="/activity" style={{ display: 'block' }}>
+        <Link href="/activity" style={{ display: 'block' }}>
           <MenuItemStyled
             sx={{ p: 0 }}
             onClick={() => {
@@ -271,7 +271,7 @@ const UserDropdown = (props) => {
               Activities
             </Box>
           </MenuItemStyled>
-        </Link> */}
+        </Link>
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
 
         <MenuItemStyled
