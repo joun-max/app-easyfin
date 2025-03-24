@@ -121,6 +121,8 @@ const AuthProvider = ({ children }) => {
 
     if (localStorage.getItem('userParentData')) {
       setImpersonated(true);
+    } else {
+      setImpersonated(false);
     }
     // if (path.includes('/dashboard') || path.includes('/companies')) {
     //   initAuth();

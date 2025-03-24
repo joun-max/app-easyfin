@@ -7,6 +7,7 @@ import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineDot from '@mui/lab/TimelineDot';
 import Link from 'next/link';
+import ActivityTemplate from '@/views/pages/activity/ActivityTemplate';
 
 const Activity = () => {
   return (
@@ -30,7 +31,32 @@ const Activity = () => {
           }}>
           <TimelineItem>
             <TimelineSeparator>
-              <TimelineDot />
+              <TimelineDot>
+                <svg xmlns="http://www.w3.org/2000/svg" width={15} height={15} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3z"></path>
+                </svg>
+              </TimelineDot>
+              <TimelineConnector />
+            </TimelineSeparator>
+            <TimelineContent>
+              <ActivityTemplate
+                actionType="Created"
+                modelType={'User profile'}
+                metaData={{ user: 'john doe', id: '20011' }}
+              />
+            </TimelineContent>
+          </TimelineItem>
+          <TimelineItem>
+            <TimelineSeparator>
+              <TimelineDot>
+                <svg xmlns="http://www.w3.org/2000/svg" width={15} height={15} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3z"></path>
+                </svg>
+              </TimelineDot>
               <TimelineConnector />
             </TimelineSeparator>
             <TimelineContent>
@@ -50,27 +76,13 @@ const Activity = () => {
           </TimelineItem>
           <TimelineItem>
             <TimelineSeparator>
-              <TimelineDot />
-              <TimelineConnector />
-            </TimelineSeparator>
-            <TimelineContent>
-              <Typography as="p" variant="body2">
-                John doe{' '}
-                <Typography as="span" variant="body1">
-                  added{' '}
-                  <Link href={'#'} style={{ textDecoration: 'underline' }}>
-                    loan application
-                  </Link>
-                </Typography>
-              </Typography>
-              <Typography as="p" variant="subtitle2" mt={2}>
-                9:00 AM
-              </Typography>
-            </TimelineContent>
-          </TimelineItem>
-          <TimelineItem>
-            <TimelineSeparator>
-              <TimelineDot />
+              <TimelineDot>
+                <svg xmlns="http://www.w3.org/2000/svg" width={15} height={15} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3z"></path>
+                </svg>
+              </TimelineDot>
             </TimelineSeparator>
             <TimelineContent>
               <Typography as="p" variant="body2">

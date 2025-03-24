@@ -25,7 +25,8 @@ import {
   Autocomplete,
   TextField,
   Button,
-  InputAdornment
+  InputAdornment,
+  Tooltip
 } from '@mui/material';
 import { useFormik } from 'formik';
 import React, { useEffect, useState } from 'react';
@@ -428,7 +429,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 />
               </FieldWithTooltip>
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={12} sm={5} md={5} lg={4} xl={3}>
               <FieldWithTooltip
                 action={switchValueAction}
                 name="livingSituation.residenseSince"
@@ -450,8 +451,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
 
             {serverDateFormat(formik.values?.livingSituation?.residenseSince) &&
             !showPreviousAddress ? (
-              <Grid item xs={12} sm={7}>
-                <Typography as="p">&nbsp;</Typography>
+              <Grid item xs={12} sm={7} md={9}>
+                <Typography
+                  as="p"
+                  sx={{ display: { sm: 'block', md: 'none', lg: 'none', xl: 'block' } }}>
+                  &nbsp;
+                </Typography>
                 {new Date().getFullYear() -
                   moment(formik.values?.livingSituation?.residenseSince).format('YYYY') >=
                   3 && (
@@ -462,7 +467,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                       marginTop: '2px',
                       fontSize: '13px',
                       marginTop: '-5px',
-                      minHeight: '30px'
+                      minHeight: '30px',
+                      fontSize: { sm: '12px !important' },
+                      padding: '4px'
                     }}
                     onClick={() => setShowPreviousAddress(true)}>
                     <Translations text="HOUSEHOLD.SHOW_PREVIOUS_BTN_TEXT" />
@@ -642,7 +649,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </FormControl>
               </FieldWithTooltip>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12}>
               {['GETRENNT_LEBEND', 'LEBENSPARTNERSCHAFT', 'VERHEIRATET'].includes(
                 formik.values?.personData?.maritalStatus?.['@type']
               ) && (
@@ -680,7 +687,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                 </>
               )}
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={5}>
               <FieldWithTooltip
                 action={switchValueAction}
                 name="personData.nationality"
@@ -723,7 +730,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             {!euCountry.includes(formik.values?.personData?.nationality) && (
               <>
-                <Grid item xs={12} sm={3}>
+                <Grid item xs={12} sm={4}>
                   <FieldWithTooltip
                     action={switchValueAction}
                     name={`personData.notEUCitizen.inGermanySince`}
@@ -1360,126 +1367,160 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </Grid>
             )}
             {formik.values?.financialData?.occupation?.['@type'] !== 'RENTNER' && (
-              <>
-                <Grid item xs={12}>
-                  <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
-                  <Typography as="h4" mt={1} fontWeight={600}>
-                    <Translations text="HOUSEHOLD.SITUATION_AFTER_RETIREMENT" />
-                  </Typography>
-                </Grid>
-                <Grid item xs={12} sm={3}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name={`financialData.occupation.situationAfterRetirement.retirementDate`}
-                    label={<Translations text="HOUSEHOLD.START_OF_RETIREMENT" />}
-                    serverData={moment(
-                      formik.values?.financialData?.occupation?.situationAfterRetirement
-                        ?.retirementDate
-                    ).format('YYYY-MM-DD')}
-                    thirdPartyData={
-                      firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
-                        ?.retirementDate
-                    }>
-                    <CsTextFieldSM
-                      fullWidth
-                      type="date"
-                      className="border_0 c_input"
-                      name="financialData.occupation.situationAfterRetirement.retirementDate"
-                      value={serverDateFormat(
+              <Grid item xs={12}>
+                <Grid container spacing={3}>
+                  <Grid item xs={12}>
+                    <Divider sx={{ borderColor: '#fff', borderWidth: '1px' }} />
+                    <Typography as="h4" mt={1} fontWeight={600}>
+                      <Translations text="HOUSEHOLD.SITUATION_AFTER_RETIREMENT" />
+                    </Typography>
+                  </Grid>
+                  <Grid item xs={12} sm={6} md={6} lg={3}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
+                      name={`financialData.occupation.situationAfterRetirement.retirementDate`}
+                      label={<Translations text="HOUSEHOLD.START_OF_RETIREMENT" />}
+                      serverData={moment(
                         formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.retirementDate
-                      )}
-                      onChange={formik.handleChange}
-                    />
-                  </FieldWithTooltip>
-                </Grid>
-                <Grid item xs={12} sm={3}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name={`financialData.occupation.situationAfterRetirement.statutoryPensionMonthly`}
-                    label={
-                      <>
-                        {formik.values?.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
-                          <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
-                        ) : (
-                          <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                      ).format('YYYY-MM-DD')}
+                      thirdPartyData={
+                        firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                          ?.retirementDate
+                      }>
+                      <CsTextFieldSM
+                        fullWidth
+                        type="date"
+                        className="border_0 c_input"
+                        name="financialData.occupation.situationAfterRetirement.retirementDate"
+                        value={serverDateFormat(
+                          formik.values?.financialData?.occupation?.situationAfterRetirement
+                            ?.retirementDate
                         )}
-                      </>
-                    }
-                    serverData={
-                      formik.values?.financialData?.occupation?.situationAfterRetirement
-                        ?.statutoryPensionMonthly
-                    }
-                    thirdPartyData={
-                      firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
-                        ?.statutoryPensionMonthly
-                    }>
-                    <CsTextFieldSM
-                      fullWidth
-                      type="number"
-                      className="border_0 c_input"
-                      name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
-                      value={
+                        onChange={formik.handleChange}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
+                  <Grid item xs={12} sm={6} md={6} lg={3}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
+                      name={`financialData.occupation.situationAfterRetirement.statutoryPensionMonthly`}
+                      label={
+                        <Tooltip
+                          title={
+                            formik.values?.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                              <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                            ) : (
+                              <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                            )
+                          }
+                          placement="top">
+                          <Typography
+                            as="span"
+                            sx={{
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis'
+                            }}
+                            variant="label4">
+                            {formik.values?.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                              <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                            ) : (
+                              <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                            )}
+                          </Typography>
+                        </Tooltip>
+                      }
+                      serverData={
                         formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.statutoryPensionMonthly
                       }
-                      onChange={formik.handleChange}
-                    />
-                  </FieldWithTooltip>
-                </Grid>
-                <Grid item xs={12} sm={3}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name={`financialData.occupation.situationAfterRetirement.privatePensionMonthly`}
-                    label={<Translations text="HOUSEHOLD.PRIVATE_RENT" />}
-                    serverData={
-                      formik.values?.financialData?.occupation?.situationAfterRetirement
-                        ?.privatePensionMonthly
-                    }
-                    thirdPartyData={
-                      firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
-                        ?.privatePensionMonthly
-                    }>
-                    <CsTextFieldSM
-                      fullWidth
-                      type="number"
-                      className="border_0 c_input"
-                      name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
-                      value={
+                      thirdPartyData={
+                        firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                          ?.statutoryPensionMonthly
+                      }>
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="border_0 c_input"
+                        name="financialData.occupation.situationAfterRetirement.statutoryPensionMonthly"
+                        value={
+                          formik.values?.financialData?.occupation?.situationAfterRetirement
+                            ?.statutoryPensionMonthly
+                        }
+                        onChange={formik.handleChange}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
+                  <Grid item xs={12} sm={6} md={6} lg={3}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
+                      name={`financialData.occupation.situationAfterRetirement.privatePensionMonthly`}
+                      label={<Translations text="HOUSEHOLD.PRIVATE_RENT" />}
+                      serverData={
                         formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.privatePensionMonthly
                       }
-                      onChange={formik.handleChange}
-                    />
-                  </FieldWithTooltip>
-                </Grid>
-                <Grid item xs={12} sm={3}>
-                  <FieldWithTooltip
-                    action={switchValueAction}
-                    name={`financialData.occupation.situationAfterRetirement.otherIncomeMonthly`}
-                    label={<Translations text="HOUSEHOLD.OTHER_INCOME" />}
-                    serverData={
-                      formik.values?.financialData?.occupation?.situationAfterRetirement
-                        ?.otherIncomeMonthly
-                    }
-                    thirdPartyData={
-                      firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
-                        ?.otherIncomeMonthly
-                    }>
-                    <CsTextFieldSM
-                      fullWidth
-                      type="number"
-                      className="border_0 c_input"
-                      name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
-                      value={
+                      thirdPartyData={
+                        firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                          ?.privatePensionMonthly
+                      }>
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="border_0 c_input"
+                        name="financialData.occupation.situationAfterRetirement.privatePensionMonthly"
+                        value={
+                          formik.values?.financialData?.occupation?.situationAfterRetirement
+                            ?.privatePensionMonthly
+                        }
+                        onChange={formik.handleChange}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
+                  <Grid item xs={12} sm={6} md={6} lg={3}>
+                    <FieldWithTooltip
+                      action={switchValueAction}
+                      name={`financialData.occupation.situationAfterRetirement.otherIncomeMonthly`}
+                      label={
+                        <Tooltip
+                          title={<Translations text="HOUSEHOLD.OTHER_INCOME" />}
+                          placement="top">
+                          <Typography
+                            as="span"
+                            sx={{
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis'
+                            }}
+                            variant="label4">
+                            <Translations text="HOUSEHOLD.OTHER_INCOME" />
+                          </Typography>
+                        </Tooltip>
+                      }
+                      serverData={
                         formik.values?.financialData?.occupation?.situationAfterRetirement
                           ?.otherIncomeMonthly
                       }
-                      onChange={formik.handleChange}
-                    />
-                  </FieldWithTooltip>
+                      thirdPartyData={
+                        firstApplicantNewData?.financialData?.occupation?.situationAfterRetirement
+                          ?.otherIncomeMonthly
+                      }>
+                      <CsTextFieldSM
+                        fullWidth
+                        type="number"
+                        className="border_0 c_input"
+                        name="financialData.occupation.situationAfterRetirement.otherIncomeMonthly"
+                        value={
+                          formik.values?.financialData?.occupation?.situationAfterRetirement
+                            ?.otherIncomeMonthly
+                        }
+                        onChange={formik.handleChange}
+                      />
+                    </FieldWithTooltip>
+                  </Grid>
                 </Grid>
-              </>
+              </Grid>
             )}
 
             <Grid item xs={12}>
@@ -1492,7 +1533,22 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`financialData.otherInfo.socialSecurityNumber`}
-                label={<Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />}
+                label={
+                  <Tooltip
+                    title={<Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />}
+                    placement="top">
+                    <Typography
+                      as="span"
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                      variant="label4">
+                      <Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />
+                    </Typography>
+                  </Tooltip>
+                }
                 serverData={formik.values?.financialData?.otherInfo?.socialSecurityNumber}
                 thirdPartyData={
                   firstApplicantNewData?.financialData?.otherInfo?.socialSecurityNumber
@@ -1511,7 +1567,22 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`financialData.otherInfo.prevGrossAnnualIncome`}
-                label={<Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />}
+                label={
+                  <Tooltip
+                    title={<Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />}
+                    placement="top">
+                    <Typography
+                      as="span"
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                      variant="label4">
+                      <Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />
+                    </Typography>
+                  </Tooltip>
+                }
                 serverData={formik.values?.financialData?.otherInfo?.prevGrossAnnualIncome}
                 thirdPartyData={
                   firstApplicantNewData?.financialData?.otherInfo?.prevGrossAnnualIncome
@@ -1530,7 +1601,22 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`financialData.otherInfo.grossAnnualIncomeExpected`}
-                label={<Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />}
+                label={
+                  <Tooltip
+                    title={<Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />}
+                    placement="top">
+                    <Typography
+                      as="span"
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                      variant="label4">
+                      <Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />
+                    </Typography>
+                  </Tooltip>
+                }
                 serverData={formik.values?.financialData?.otherInfo?.grossAnnualIncomeExpected}
                 thirdPartyData={
                   firstApplicantNewData?.financialData?.otherInfo?.grossAnnualIncomeExpected

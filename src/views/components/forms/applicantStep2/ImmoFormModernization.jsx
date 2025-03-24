@@ -84,9 +84,8 @@ function ImmoFormModernization() {
   };
 
   return (
-    <Stack direction="row" alignItems="start" gap={4}>
-  
-      <Box>
+    <>
+      <Box flex={1}>
         <Typography as="label" variant="label4" mb={1}>
           Wurde das Objekt in der <br />
           Vergangenheit modernisiert?
@@ -113,39 +112,42 @@ function ImmoFormModernization() {
           />
         </RadioGroup>
       </Box>
-      {applicantData?.financeObject?.immobilie?.typ?.building?.modernizationCapture?.['@type'] ===
-        ModernizationCaptureEnum.VORHANDENE_MODERNISIERUNG && (
-        <>
-          <Box>
-            <Typography as="label" variant="label4" mb={1}>
-              Modernisierungsjahr
-            </Typography>
-            <CsTextFieldSM
-              value={
-                applicantData?.financeObject?.immobilie?.typ?.building?.modernizationCapture
-                  ?.year || ''
-              }
-              onChange={handleInputChange}
-            />
-          </Box>
-          <Box>
-            <Typography as="label" variant="label4" mb={1}>
-              Modernisierungsgrad
-            </Typography>
-            <CsSelectSM
-              value={
-                applicantData?.financeObject?.immobilie?.typ?.building?.modernizationCapture?.grade
-              }
-              onChange={selectHandler}>
-              <MenuItem value="">Wähle bitte ...</MenuItem>
-              <MenuItem value={BuildingModernizationGradeEnum.HOCH}>Hoch</MenuItem>
-              <MenuItem value={BuildingModernizationGradeEnum.MITTEL}>Mittel</MenuItem>
-              <MenuItem value={BuildingModernizationGradeEnum.GERING}>Gering</MenuItem>
-            </CsSelectSM>
-          </Box>
-        </>
-      )}
-    </Stack>
+      <Stack direction="row" alignItems="start" gap={4}>
+        {applicantData?.financeObject?.immobilie?.typ?.building?.modernizationCapture?.['@type'] ===
+          ModernizationCaptureEnum.VORHANDENE_MODERNISIERUNG && (
+          <>
+            <Box>
+              <Typography as="label" variant="label4" mb={1}>
+                Modernisierungsjahr
+              </Typography>
+              <CsTextFieldSM
+                value={
+                  applicantData?.financeObject?.immobilie?.typ?.building?.modernizationCapture
+                    ?.year || ''
+                }
+                onChange={handleInputChange}
+              />
+            </Box>
+            <Box>
+              <Typography as="label" variant="label4" mb={1}>
+                Modernisierungsgrad
+              </Typography>
+              <CsSelectSM
+                value={
+                  applicantData?.financeObject?.immobilie?.typ?.building?.modernizationCapture
+                    ?.grade
+                }
+                onChange={selectHandler}>
+                <MenuItem value="">Wähle bitte ...</MenuItem>
+                <MenuItem value={BuildingModernizationGradeEnum.HOCH}>Hoch</MenuItem>
+                <MenuItem value={BuildingModernizationGradeEnum.MITTEL}>Mittel</MenuItem>
+                <MenuItem value={BuildingModernizationGradeEnum.GERING}>Gering</MenuItem>
+              </CsSelectSM>
+            </Box>
+          </>
+        )}
+      </Stack>
+    </>
   );
 }
 

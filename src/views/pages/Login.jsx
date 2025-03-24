@@ -39,7 +39,7 @@ const Login = () => {
 
   const [loging, setLoging] = useState(false);
   const [showPassword, setShowPassword] = useState(true);
-  const { setUser } = useAuth();
+  const { setUser, setImpersonated } = useAuth();
   const schema = yup.object().shape({
     email: yup
       .string()
@@ -65,7 +65,10 @@ const Login = () => {
   const submit = (data) => {
     setLoging(true);
     const { email, password } = data;
-
+    window.localStorage.removeItem('applicationData');
+    window.localStorage.removeItem('userParentData');
+    window.localStorage.removeItem('userParentToken');
+    setImpersonated(false);
     login({ email, password })
       .then((res) => {
         if (res && res.success) {

@@ -414,7 +414,7 @@ function Nutzung({ type = undefined, editIndex, destroy, submitForms, setSubmitF
               </FieldWithTooltip>
             </Grid>
           )}
-        <Grid item xs={12} sm={4}>
+        <Grid item xs={12} sm={6}>
           {[TypeOfUseEnum.TEILVERMIETET].includes(
             formik.values.businessCapture?.business?.typeOfUse?.['@type']
           ) &&

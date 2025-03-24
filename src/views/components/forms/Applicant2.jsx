@@ -12,7 +12,8 @@ import {
   Typography,
   Checkbox,
   Button,
-  InputAdornment
+  InputAdornment,
+  Tooltip
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
@@ -716,7 +717,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </FormControl>
               </FieldWithTooltip>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12}>
               {['GETRENNT_LEBEND', 'LEBENSPARTNERSCHAFT', 'VERHEIRATET'].includes(
                 formik.values.personData?.maritalStatus?.['@type']
               ) && (
@@ -754,7 +755,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </>
               )}
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid item xs={12} sm={5}>
               <FieldWithTooltip
                 action={switchValueAction}
                 name="personData.nationality"
@@ -797,7 +798,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
             </Grid>
             {!euCountry.includes(formik.values.personData?.nationality) && (
               <>
-                <Grid item xs={12} sm={6}>
+                <Grid item xs={12} sm={4}>
                   <FieldWithTooltip
                     action={switchValueAction}
                     name={`personData.notEUCitizen.inGermanySince`}
@@ -999,7 +1000,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                 </FormControl>
               </FieldWithTooltip>
             </Grid>
-            <Grid item xs={12} sm={3}>
+            <Grid item xs={12} sm={6}>
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`financialData.monthlyIncome`}
@@ -1454,7 +1455,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     thirdPartyData={
                       secondApplicantNewData?.financialData?.occupation?.situationAfterRetirement
                         ?.retirementDate
-                        
                     }>
                     <CsTextFieldSM
                       fullWidth
@@ -1474,13 +1474,30 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     action={switchValueAction}
                     name={`financialData.occupation.situationAfterRetirement.statutoryPensionMonthly`}
                     label={
-                      <>
-                        {formik.values.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
-                          <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
-                        ) : (
-                          <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
-                        )}
-                      </>
+                      <Tooltip
+                        title={
+                          formik.values?.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                            <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                          ) : (
+                            <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                          )
+                        }
+                        placement="top">
+                        <Typography
+                          as="span"
+                          sx={{
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis'
+                          }}
+                          variant="label4">
+                          {formik.values?.financialData?.occupation?.['@type'] === 'BEAMTER' ? (
+                            <Translations text="HOUSEHOLD.STATTUTORY_PENSION" />
+                          ) : (
+                            <Translations text="HOUSEHOLD.STATTUTORY_PENSION_O" />
+                          )}
+                        </Typography>
+                      </Tooltip>
                     }
                     serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
@@ -1533,7 +1550,22 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                   <FieldWithTooltip
                     action={switchValueAction}
                     name={`financialData.occupation.situationAfterRetirement.otherIncomeMonthly`}
-                    label={<Translations text="HOUSEHOLD.OTHER_INCOME" />}
+                    label={
+                      <Tooltip
+                        title={<Translations text="HOUSEHOLD.OTHER_INCOME" />}
+                        placement="top">
+                        <Typography
+                          as="span"
+                          sx={{
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis'
+                          }}
+                          variant="label4">
+                          <Translations text="HOUSEHOLD.OTHER_INCOME" />
+                        </Typography>
+                      </Tooltip>
+                    }
                     serverData={
                       formik.values.financialData?.occupation?.situationAfterRetirement
                         ?.otherIncomeMonthly || ''
@@ -1567,7 +1599,22 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`financialData.otherInfo.socialSecurityNumber`}
-                label={<Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />}
+                label={
+                  <Tooltip
+                    title={<Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />}
+                    placement="top">
+                    <Typography
+                      as="span"
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                      variant="label4">
+                      <Translations text="HOUSEHOLD.SOCIAL_SECURITY_NO" />
+                    </Typography>
+                  </Tooltip>
+                }
                 serverData={formik.values.financialData?.otherInfo?.socialSecurityNumber}
                 thirdPartyData={
                   secondApplicantNewData?.financialData?.otherInfo?.socialSecurityNumber
@@ -1586,7 +1633,22 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`financialData.otherInfo.prevGrossAnnualIncome`}
-                label={<Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />}
+                label={
+                  <Tooltip
+                    title={<Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />}
+                    placement="top">
+                    <Typography
+                      as="span"
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                      variant="label4">
+                      <Translations text="HOUSEHOLD.INCOME_PREVIOUS_YEAR" />
+                    </Typography>
+                  </Tooltip>
+                }
                 serverData={formik.values.financialData?.otherInfo?.prevGrossAnnualIncome}
                 thirdPartyData={
                   secondApplicantNewData?.financialData?.otherInfo?.prevGrossAnnualIncome
@@ -1605,7 +1667,22 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`financialData.otherInfo.grossAnnualIncomeExpected`}
-                label={<Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />}
+                label={
+                  <Tooltip
+                    title={<Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />}
+                    placement="top">
+                    <Typography
+                      as="span"
+                      sx={{
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}
+                      variant="label4">
+                      <Translations text="HOUSEHOLD.INCOME_ACT_YEAR" />
+                    </Typography>
+                  </Tooltip>
+                }
                 serverData={formik.values.financialData?.otherInfo?.grossAnnualIncomeExpected}
                 thirdPartyData={
                   secondApplicantNewData?.financialData?.otherInfo?.grossAnnualIncomeExpected

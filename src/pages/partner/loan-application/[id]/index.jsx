@@ -459,7 +459,7 @@ function LoanApplication({ id }) {
   return (
     <>
       <Grid container spacing={4}>
-        <Grid item xs={12} sm={12} md={12} lg={9} xl={10}>
+        <Grid item xs={12} sm={12} md={12} lg={10} xl={10}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
             <Box
               sx={{
@@ -959,7 +959,7 @@ function LoanApplication({ id }) {
         <Grid
           item
           xs={12}
-          lg={3}
+          lg={2}
           xl={2}
           justifySelf={'end'}
           margin="0 auto"

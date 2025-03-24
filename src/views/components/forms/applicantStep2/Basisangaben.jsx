@@ -314,7 +314,7 @@ function Basisangaben({
             {formik.touched.city && formik.errors.city}
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={5}>
           <FieldWithTooltip
             isDifference={formik.values?.immobilie?.isDifferent ?? false}
             action={switchValueAction}
@@ -377,7 +377,7 @@ function Basisangaben({
           </Typography>
         </Grid>
         {/* plot size */}
-        <Grid item xs={12} sm={3}>
+        <Grid item xs={12} sm={4} md={5} lg={4}>
           <FieldWithTooltip
             isDifference={formik.values?.immobilie?.isDifferent ?? false}
             action={switchValueAction}
@@ -503,7 +503,7 @@ function Basisangaben({
             'ZWEIFAMILIENHAUS'
           ].includes(formik.values?.immobilie?.typ?.['@type']) && (
             <>
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={2}>
                 <FieldWithTooltip
                   isDifference={formik.values?.immobilie?.isDifferent ?? false}
                   action={switchValueAction}
@@ -637,7 +637,7 @@ function Basisangaben({
           'ZWEIFAMILIENHAUS'
         ].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <>
-            <Grid item xs={12} sm={4}>
+            <Grid item xs={12} sm={6}>
               <FieldWithTooltip
                 isDifference={formik.values?.immobilie?.isDifferent ?? false}
                 action={switchValueAction}

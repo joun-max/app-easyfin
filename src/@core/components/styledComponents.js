@@ -30,7 +30,7 @@ export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   borderRadius: '3px',
   backgroundColor: theme.palette.common.white,
   height: '27px',
-  fontSize: '14px',
+  fontSize: '12px',
   '& .text_area': {
     height: 'auto !important',
     '& .MuiInputBase-root': {
@@ -40,12 +40,12 @@ export const CsTextFieldSM = styled(TextField)(({ theme }) => ({
   '& .MuiInputBase-root': {
     borderRadius: '3px',
     height: '27px',
-    fontSize: '14px',
+    fontSize: '12px',
     padding: '0px !important',
-    paddingRight: '6px !important'
+    paddingRight: '3px !important'
   },
   '& .MuiInputBase-input': {
-    padding: '2px 6px'
+    padding: '2px  0px 2px 4px'
   }
 }));
 
