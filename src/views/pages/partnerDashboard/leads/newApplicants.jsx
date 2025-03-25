@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
+import { debounce } from 'lodash';
 import {
   Box,
   Button,
@@ -80,7 +81,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
-  const [filters, setFilters] = useState({ advisor: LocalServices.getServices('user').roleId });
+  const [filters, setFilters] = useState({ advisor: [LocalServices.getServices('user').roleId] });
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
@@ -96,6 +97,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [savingLoading, setSavingLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const tableRef = useRef(null);
 
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
@@ -123,16 +125,6 @@ const NewApplicants = ({ customers, partners }) => {
     }
     setViewLoading(true);
   };
-
-  useEffect(() => {
-    if (view === 'list') {
-      setAlignment('listView');
-    } else if (view === 'board') {
-      setAlignment('boardView');
-    } else {
-      setAlignment('listView');
-    }
-  }, [route]);
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
@@ -188,6 +180,9 @@ const NewApplicants = ({ customers, partners }) => {
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
     getApplications(newPage);
+    if (tableRef.current) {
+      tableRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleChangeRowsPerPage = (event) => {
@@ -200,23 +195,6 @@ const NewApplicants = ({ customers, partners }) => {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
-
-  useEffect(() => {
-    if (window.localStorage.getItem('LoanListFilters')) {
-      let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
-      setFilters((prev) => ({ ...prev, ...filter }));
-    }
-  }, [reload]);
-
-  useEffect(() => {
-    if (limit) setRowsPerPage(limit);
-    if (alignment === 'listView') {
-      getApplications(page);
-    } else {
-      setViewLoading(false);
-      // getApplicationsKanbanView(page);
-    }
-  }, [q, filters, limit, route.query, alignment]);
 
   const getApplications = async (p) => {
     //mock.restore()
@@ -431,8 +409,45 @@ const NewApplicants = ({ customers, partners }) => {
     }
   };
 
+  const debouncedGetApplications = debounce(getApplications, 300);
+  const memoizedFilters = useMemo(() => filters, [JSON.stringify(filters)]);
+
+  useEffect(() => {
+    if (window.localStorage.getItem('LoanListFilters')) {
+      let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
+      setFilters((prev) => {
+        // Prevent unnecessary updates
+        return JSON.stringify(prev) === JSON.stringify(filter) ? prev : { ...prev, ...filter };
+      });
+    }
+  }, [reload]);
+
+  useEffect(() => {
+    console.log('EFFECT 2', q, memoizedFilters, limit, route.query, alignment);
+    if (limit) setRowsPerPage(limit);
+    if (alignment === 'listView') {
+      debouncedGetApplications(page);
+      // getApplications(page);
+    } else {
+      setViewLoading(false);
+      // getApplicationsKanbanView(page);
+    }
+  }, [q, memoizedFilters, limit, route.query, alignment]);
+
+  useEffect(() => {
+    console.log('effect3', route);
+    if (view === 'list') {
+      setAlignment('listView');
+    } else if (view === 'board') {
+      setAlignment('boardView');
+    } else {
+      setAlignment('listView');
+    }
+  }, [route]);
+
   return (
     <Box sx={{ width: '100%' }}>
+      {console.log('filters', memoizedFilters)}
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">
@@ -534,7 +549,7 @@ const NewApplicants = ({ customers, partners }) => {
       {!viewLoading && alignment === 'listView' && (
         <Paper sx={{ width: '100%', mb: 2, height: '65vh' }}>
           {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
-          <TableContainer sx={{ height: '65vh', overflowY: 'scroll' }}>
+          <TableContainer ref={tableRef} sx={{ height: '65vh', overflowY: 'scroll' }}>
             <Table
               stickyHeader
               sx={{ minWidth: 750, tableLayout: { md: 'auto', lg: 'fixed' } }}
@@ -608,38 +623,42 @@ const NewApplicants = ({ customers, partners }) => {
                         <Tooltip
                           title={
                             <Box>
-                              <Typography color={'#fff'}>
+                              <Typography color={'#fff'} as="p" variant="label3" mb={2}>
                                 1<sup>st</sup> <Translations text="APPLICANT" /> :{' '}
                                 {row?.firstName && (
                                   <Typography
                                     color={'#fff'}
                                     as="span"
-                                    variant="label2"
+                                    variant="label3"
                                     sx={{ display: 'inline !important' }}>
                                     {row?.firstName + ' ' + row?.lastName}
                                   </Typography>
                                 )}
                               </Typography>
-                              <Typography color="#fff">
-                                2<sup>st</sup> <Translations text="APPLICANT" /> :
-                                {row?.secondApplicant.trim() && (
-                                  <Typography
-                                    color={'#fff'}
-                                    as="span"
-                                    variant="label2"
-                                    sx={{ display: 'inline !important' }}>
-                                    <Typography
-                                      as="span"
-                                      variant="label2"
-                                      sx={{
-                                        display: 'inline !important',
-                                        fontWeight: 600,
-                                        margin: '0 5px 0 0'
-                                      }}></Typography>
-                                    {row?.secondApplicant}
+                              {row?.secondApplicant.trim() && (
+                                <>
+                                  <Typography color="#fff" as="p" variant="label3">
+                                    2<sup>st</sup> <Translations text="APPLICANT" /> :
+                                    {row?.secondApplicant.trim() && (
+                                      <Typography
+                                        color={'#fff'}
+                                        as="span"
+                                        variant="label3"
+                                        sx={{ display: 'inline !important' }}>
+                                        <Typography
+                                          as="span"
+                                          variant="label3"
+                                          sx={{
+                                            display: 'inline !important',
+                                            fontWeight: 600,
+                                            margin: '0 5px 0 0'
+                                          }}></Typography>
+                                        {row?.secondApplicant}
+                                      </Typography>
+                                    )}
                                   </Typography>
-                                )}
-                              </Typography>
+                                </>
+                              )}
                             </Box>
                           }
                           placement="top">

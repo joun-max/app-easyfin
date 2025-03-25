@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
 import {
@@ -45,9 +45,9 @@ const CustomerList = () => {
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
   const [page, setPage] = React.useState(0);
-  const [rowsPerPage, setRowsPerPage] = React.useState(10);
   const route = useRouter();
   const { q, limit, view } = route.query;
+  const [rowsPerPage, setRowsPerPage] = React.useState(limit || 10);
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
@@ -58,6 +58,7 @@ const CustomerList = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [filters, setFilters] = useState({});
+  const tableRef = useRef(null);
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
@@ -89,6 +90,9 @@ const CustomerList = () => {
       setRows(cachedPages[newPage]);
     } else {
       getCustomers(newPage);
+    }
+    if (tableRef.current) {
+      tableRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
   const handleRequestSort = (event, property) => {
@@ -296,7 +300,7 @@ const CustomerList = () => {
 
       <Paper sx={{ width: '100%', mb: 2, height: '60.5vh' }}>
         {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
-        <TableContainer sx={{ height: '60.5vh', overflowY: 'scroll' }}>
+        <TableContainer ref={tableRef} sx={{ height: '60.5vh', overflowY: 'scroll' }}>
           <Table stickyHeader sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size="small">
             <EnhancedTableHead
               numSelected={selected.length}
