@@ -4180,3 +4180,11 @@ export const BusinessRelationshipEnum = {
   ARBEITNEHMER: <Translations text="COMMON.RELATION.ARBEITNEHMER" />,
   SONSTIGES: <Translations text="COMMON.RELATION.SONSTIGES" />
 };
+
+export const activityModuleEnum = {
+  LOAN_APPLICATION: 'loan application'
+};
+
+export const activityEventEnum = {
+  CREATED: 'created'
+};

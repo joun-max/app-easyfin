@@ -180,7 +180,7 @@ export const reSendPartnerInviteApi = (id) => {
     .catch((err) => err.response);
 };
 
-export const partnerInvitesApi = (page,  q,  limit) => {
+export const partnerInvitesApi = (page, q, limit) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -731,6 +731,26 @@ export const switchUser = (roleId, partnerId) => {
   };
   return axios
     .get(`${configs.api}/switch-partner/${roleId}/${partnerId}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Activity logs
+ *
+ *
+ */
+
+export const getActivityLogs = (type) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/activity`, { moduleType: type }, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
