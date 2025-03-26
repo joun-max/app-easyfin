@@ -72,7 +72,6 @@ const NewApplicants = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);
   const [viewLoading, setViewLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
-  const [lastpage, setLastPage] = useState(0);
   const route = useRouter();
   const { q, limit, view } = route.query;
   const [reload, setReload] = useState(false);
@@ -89,15 +88,14 @@ const NewApplicants = ({ customers, partners }) => {
   const [orderBy, setOrderBy] = React.useState('caseId');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(0);
-  const [dense, setDense] = React.useState(false);
   const [rowsPerPage, setRowsPerPage] = React.useState(25);
   const [rows, setRows] = React.useState([]);
   const [alignment, setAlignment] = React.useState('listView');
-  const [kanbanViewData, setKanbanViewData] = useState(null);
   const [savingLoading, setSavingLoading] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const tableRef = useRef(null);
+  const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
 
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
@@ -158,28 +156,14 @@ const NewApplicants = ({ customers, partners }) => {
     setSelected([]);
   };
 
-  const handleClick = (event, id) => {
-    const selectedIndex = selected.indexOf(id);
-    let newSelected = [];
-
-    if (selectedIndex === -1) {
-      newSelected = newSelected.concat(selected, id);
-    } else if (selectedIndex === 0) {
-      newSelected = newSelected.concat(selected.slice(1));
-    } else if (selectedIndex === selected.length - 1) {
-      newSelected = newSelected.concat(selected.slice(0, -1));
-    } else if (selectedIndex > 0) {
-      newSelected = newSelected.concat(
-        selected.slice(0, selectedIndex),
-        selected.slice(selectedIndex + 1)
-      );
-    }
-    setSelected(newSelected);
-  };
-
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
-    getApplications(newPage);
+    if (cachedPages[newPage]) {
+      // If data for the page exists, use it instead of fetching
+      setRows(cachedPages[newPage]);
+    } else {
+      getApplications(newPage);
+    }
     if (tableRef.current) {
       tableRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -188,13 +172,11 @@ const NewApplicants = ({ customers, partners }) => {
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value));
     setPage(0);
+    setCachedPages({});
     let path = route.pathname;
     let query = route.query;
     route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
   };
-
-  // Avoid a layout jump when reaching the last page with empty rows.
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   const getApplications = async (p) => {
     //mock.restore()
@@ -208,6 +190,7 @@ const NewApplicants = ({ customers, partners }) => {
 
             setRows(res?.data?.applications?.docs);
             setTotalRow(res?.data?.applications?.totalDocs);
+            setCachedPages((prevCache) => ({ ...prevCache, [p]: res?.data?.applications?.docs }));
           }
         })
         .catch(() => {
@@ -222,66 +205,6 @@ const NewApplicants = ({ customers, partners }) => {
     } catch (error) {
       setViewLoading(false);
 
-      setLoading(false);
-      toast.error('Somthing went wrong', {
-        position: toast.POSITION.BOTTOM_LEFT
-      });
-    }
-  };
-  const getApplicationsKanbanView = async (p) => {
-    //mock.restore()
-    setLoading(true);
-    try {
-      loanApplicationKanbanViewApi(p + 1, q, filters, rowsPerPage)
-        .then((res) => {
-          if (res && res.success) {
-            setViewLoading(false);
-
-            setLoading(false);
-
-            setKanbanViewData();
-          }
-        })
-        .catch(() => {
-          setViewLoading(false);
-
-          setLoading(false);
-
-          toast.error('Failed to fetch applications', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
-        });
-    } catch (error) {
-      setViewLoading(false);
-
-      setLoading(false);
-      toast.error('Somthing went wrong', {
-        position: toast.POSITION.BOTTOM_LEFT
-      });
-    }
-  };
-
-  const fetchApplications = async (p) => {
-    //mock.restore()
-    setLoading(true);
-    try {
-      loanApplicationApi(p + 1, q, filter)
-        .then((res) => {
-          if (res && res.success) {
-            setLoading(false);
-
-            setRows((prevData) => [...res?.data?.applications?.docs]);
-            setTotalRow(res?.data?.applications?.totalDocs);
-          }
-        })
-        .catch(() => {
-          setLoading(false);
-
-          toast.error('Failed to fetch applications', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
-        });
-    } catch (error) {
       setLoading(false);
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
@@ -299,21 +222,6 @@ const NewApplicants = ({ customers, partners }) => {
         toast.success('Successfully archive the loan application');
       } else {
         toast.error('Failed to archive loan application');
-      }
-    } catch (error) {
-      toast.error(error);
-    }
-  };
-  const undoArchiveApp = async (id) => {
-    setLoading(true);
-    try {
-      let res = await undoArchiveLoanApp(id);
-      if (res && res.success) {
-        setLoading(false);
-        setReload(true);
-        toast.success('Successfully restored  the loan application');
-      } else {
-        toast.error('Failed to restore loan application');
       }
     } catch (error) {
       toast.error(error);
@@ -378,16 +286,6 @@ const NewApplicants = ({ customers, partners }) => {
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
     setActiveRow(null);
-  };
-
-  const handlePageChange = (params) => {
-    setLoading(true);
-    setPage(params);
-    if (params > lastpage) {
-      setLastPage(params);
-      fetchApplications(params);
-    }
-    setLoading(false);
   };
 
   const handleVisibility = async (row) => {
@@ -540,6 +438,8 @@ const NewApplicants = ({ customers, partners }) => {
         setLoading={setLoading}
         customers={customers}
         partners={partners}
+        setCachedPages={setCachedPages}
+        setPage={setPage}
       />
       {viewLoading && (
         <Stack direction="column" height={'60vh'} justifyContent={'center'} alignItems={'center'}>
@@ -957,7 +857,12 @@ const NewApplicants = ({ customers, partners }) => {
                                       createNewCustomer(row);
                                       handleActionClose(row.id, e);
                                     }}>
-                                    <Icon icon="carbon:view" style={{ marginRight: '8px' }} />{' '}
+                                    <Icon
+                                      icon="carbon:view"
+                                      width="26px"
+                                      height="26px"
+                                      style={{ marginRight: '8px' }}
+                                    />{' '}
                                     Ansehen
                                   </MenuItem>
                                 )}
@@ -969,6 +874,8 @@ const NewApplicants = ({ customers, partners }) => {
                                     handleActionClose(row.id, e);
                                   }}>
                                   <Icon
+                                    width="22px"
+                                    height="22px"
                                     icon="carbon:document-export"
                                     style={{ marginRight: '8px' }}
                                   />{' '}
@@ -983,8 +890,8 @@ const NewApplicants = ({ customers, partners }) => {
                                     }}>
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
-                                      width="1.2em"
-                                      height="1.2em"
+                                      width="22"
+                                      height="22"
                                       viewBox="0 0 24 24"
                                       style={{ marginRight: '8px' }}>
                                       <g
@@ -1092,9 +999,19 @@ const NewApplicants = ({ customers, partners }) => {
                                     handleActionClose(row.id, e);
                                   }}>
                                   {row?.visibility === false ? (
-                                    <Icon icon="tabler:eye" style={{ marginRight: '8px' }} />
+                                    <Icon
+                                      icon="tabler:eye"
+                                      width="22"
+                                      height="22"
+                                      style={{ marginRight: '8px' }}
+                                    />
                                   ) : (
-                                    <Icon icon="tabler:eye-off" style={{ marginRight: '8px' }} />
+                                    <Icon
+                                      icon="tabler:eye-off"
+                                      width="22"
+                                      height="22"
+                                      style={{ marginRight: '8px' }}
+                                    />
                                   )}
                                   {row?.visibility === false ? 'Show' : 'Hide'}
                                 </MenuItem>
@@ -1105,7 +1022,9 @@ const NewApplicants = ({ customers, partners }) => {
                                     handleActionClose(row.id, e);
                                   }}>
                                   <Icon
-                                    icon="icon-park-outline:switch"
+                                    icon="hugeicons:user-switch"
+                                    width="22px"
+                                    height="22px"
                                     style={{ marginRight: '8px' }}
                                   />
                                   Bearbeiter neu zuordnen
@@ -1129,7 +1048,12 @@ const NewApplicants = ({ customers, partners }) => {
                                     archiveApp(row.id);
                                     handleActionClose(row.id, e);
                                   }}>
-                                  <Icon icon="tabler:archive" style={{ marginRight: '8px' }} />{' '}
+                                  <Icon
+                                    icon="tabler:archive"
+                                    width="18px"
+                                    height="18px"
+                                    style={{ marginRight: '8px' }}
+                                  />{' '}
                                   Archive
                                 </MenuItem>
                                 <MenuItem
@@ -1139,7 +1063,13 @@ const NewApplicants = ({ customers, partners }) => {
                                     handleOpenDeleteConfirmation(true);
                                     handleActionClose(row.id, e);
                                   }}>
-                                  <Icon icon="tabler:trash" style={{ marginRight: '8px' }} /> Delete
+                                  <Icon
+                                    icon="tabler:trash"
+                                    width="18px"
+                                    height="18px"
+                                    style={{ marginRight: '8px' }}
+                                  />{' '}
+                                  Delete
                                 </MenuItem>
                               </Menu>
                             </Box>
@@ -1163,6 +1093,7 @@ const NewApplicants = ({ customers, partners }) => {
           <Backdrop open={savingLoading}>
             <CircularProgress />
           </Backdrop>
+          {console.log(469786446, page)}
           <TablePagination
             labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
             labelDisplayedRows={({ from, to, count }) =>
@@ -1201,7 +1132,7 @@ const NewApplicants = ({ customers, partners }) => {
           alignItems="center"
           marginBottom="1rem">
           <Box>
-            <Typography as="p" variant="body2">
+            <Typography as="h4" variant="body2" fontSize={'18px'}>
               <Translations text="COMMON.CREATE_LOAN_APPLICATION" />
             </Typography>
           </Box>

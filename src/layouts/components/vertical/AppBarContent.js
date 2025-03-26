@@ -189,7 +189,7 @@ const AppBarContent = (props) => {
             </IconButton>
           </Tooltip>
           <ShortCuts settings={settings} />
-          <UserDropdown settings={settings} />
+          <UserDropdown settings={settings} isFullscreen={isFullscreen} toggleFullscreen={toggleFullscreen}/>
         </Box>
       </Box>
       <SwipeableDrawer

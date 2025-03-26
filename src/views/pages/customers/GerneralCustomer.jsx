@@ -114,7 +114,7 @@ const GerneralCustomer = () => {
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
-          <Typography as="label">Anrede</Typography>
+          <Typography as="label" variant='label2'>Anrede</Typography>
 
           <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
@@ -153,7 +153,7 @@ const GerneralCustomer = () => {
         <Grid item xs={12} sm={6}>
           <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
-              <Typography as="label">
+              <Typography as="label" variant='label2'>
                 <Translations text="COMMON.FIRST_NAME" />
               </Typography>
               <FormControl fullWidth>
@@ -167,7 +167,7 @@ const GerneralCustomer = () => {
               </FormControl>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label">
+              <Typography as="label" variant='label2'>
                 <Translations text="COMMON.LAST_NAME" />
               </Typography>
               <FormControl fullWidth>
@@ -186,7 +186,7 @@ const GerneralCustomer = () => {
         <Grid item xs={12} sm={6}>
           <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
-              <Typography as="label">
+              <Typography as="label" variant='label2'>
                 <Translations text="COMMON.EMAIL" />
               </Typography>
               <FormControl fullWidth>
@@ -200,7 +200,7 @@ const GerneralCustomer = () => {
               </FormControl>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography as="label">
+              <Typography as="label" variant='label2'>
                 <Translations text="COMMON.PHONE" />
               </Typography>
               <FormControl fullWidth>
@@ -216,7 +216,7 @@ const GerneralCustomer = () => {
           </Grid>
         </Grid>
         <Grid item xs={12} sm={6}>
-          <Typography as="label">
+          <Typography as="label" variant='label2'>
             <Translations text="HOUSEHOLD.DOB" />
           </Typography>
           <FormControl fullWidth>
@@ -231,7 +231,7 @@ const GerneralCustomer = () => {
           </FormControl>
         </Grid>
         <Grid item xs={12} sm={6}>
-          <Typography as="label">
+          <Typography as="label" variant='label2'>
             <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
           <FormControl fullWidth>
@@ -248,7 +248,7 @@ const GerneralCustomer = () => {
         <Grid item xs={12} sm={6}>
           <Grid container spacing={4}>
             <Grid item xs={12} sm={4}>
-              <Typography as="label">
+              <Typography as="label" variant='label2'>
                 <Translations text="COMMON.ADDRESS.ZIP" />
               </Typography>
               <FormControl fullWidth>
@@ -262,7 +262,7 @@ const GerneralCustomer = () => {
               </FormControl>
             </Grid>
             <Grid item xs={12} sm={8}>
-              <Typography as="label">
+              <Typography as="label" variant='label2'>
                 <Translations text="COMMON.ADDRESS.CITY" />
               </Typography>
               <FormControl fullWidth>
@@ -279,7 +279,7 @@ const GerneralCustomer = () => {
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <Typography as="label">
+          <Typography as="label" variant='label2'>
             <Translations text="COMMON.ADDRESS.NATIONALITY" />
           </Typography>
           <FormControl fullWidth error={formik.touched.country && Boolean(formik.errors.country)}>
@@ -305,7 +305,7 @@ const GerneralCustomer = () => {
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <Typography as="label">Vermittier</Typography>
+          <Typography as="label" variant='label2'>Vermittier</Typography>
           <FormControl fullWidth>
             <CsTextField
               type="text"

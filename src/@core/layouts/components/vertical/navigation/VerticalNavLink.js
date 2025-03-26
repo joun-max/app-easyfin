@@ -162,7 +162,7 @@ const VerticalNavLink = ({
               ...(navCollapsed && !navHover ? { opacity: 0 } : { opacity: 1 })
             }}>
             <Typography
-              sx={{ color: `${theme.palette.text.primary} !important` }}
+              sx={{ color: `${theme.palette.text.primary} !important`,fontSize:"17px",fontWeight:500 }}
               {...((themeConfig.menuTextTruncate ||
                 (!themeConfig.menuTextTruncate && navCollapsed && !navHover)) && {
                 noWrap: true

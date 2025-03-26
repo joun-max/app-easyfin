@@ -8,7 +8,8 @@ import {
   Typography,
   Select,
   Autocomplete,
-  FormHelperText
+  FormHelperText,
+  Divider
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { CsFormLabel } from '../../../@core/components/styledComponents';
@@ -167,9 +168,10 @@ function CreateLoan({ close, customers, reload, partners }) {
             )}
           </Grid>
           <Grid item xs={12}>
-            <Typography as="h6" variant="body2" mt={5}>
+            <Typography as="h6" variant="body2" fontSize={'18px'} mt={5}>
               <Translations text="APPLICANT_FORM.LOAN_APPLICATION_DETAILS" />
             </Typography>
+            <Divider sx={{ borderColor: '#222', marginTop: '5px' }} />
           </Grid>
           <Grid item xs={6}>
             <CsFormLabel className="required">

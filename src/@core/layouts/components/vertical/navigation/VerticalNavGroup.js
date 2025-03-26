@@ -242,6 +242,11 @@ const VerticalNavGroup = (props) => {
             <MenuItemTextWrapper
               sx={{ ...menuGroupCollapsedStyles, ...(isSubToSub ? { ml: 2 } : {}) }}>
               <Typography
+                sx={{
+                  color: `${theme.palette.text.primary} !important`,
+                  fontSize: '17px',
+                  fontWeight: 500
+                }}
                 {...((themeConfig.menuTextTruncate ||
                   (!themeConfig.menuTextTruncate && navCollapsed && !navHover)) && {
                   noWrap: true

@@ -43,7 +43,7 @@ const UserDropdown = (props) => {
   const { user } = useAuth();
   const route = useRouter();
   // ** Props
-  const { settings } = props;
+  const { settings, isFullscreen, toggleFullscreen } = props;
   const [isImageError, setIsImageError] = useState(false); // Track image error
 
   // ** States
@@ -263,7 +263,7 @@ const UserDropdown = (props) => {
               handleDropdownClose();
             }}>
             <Box sx={styles}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={22} height={22} viewBox="0 0 20 20">
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20">
                 <path
                   fill="currentColor"
                   d="M3.25 6a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5M7 4.75A.75.75 0 0 1 7.75 4h9.5a.75.75 0 0 1 0 1.5h-9.5A.75.75 0 0 1 7 4.75M7.75 9a.75.75 0 0 0 0 1.5h9.5a.75.75 0 0 0 0-1.5zm4 5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5zM4.5 9.75a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0M7.25 16a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5"></path>
@@ -272,6 +272,29 @@ const UserDropdown = (props) => {
             </Box>
           </MenuItemStyled>
         </Link>
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            toggleFullscreen();
+            handleDropdownClose();
+          }}>
+          <Box sx={styles}>
+            {!isFullscreen ? (
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="M8 3v2H4v4H2V3zM2 21v-6h2v4h4v2zm20 0h-6v-2h4v-4h2zm0-12h-2V5h-4V3h6z"></path>
+              </svg>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="M18 7h4v2h-6V3h2zM8 9H2V7h4V3h2zm10 8v4h-2v-6h6v2zM8 15v6H6v-4H2v-2z"></path>
+              </svg>
+            )}
+            {!isFullscreen ? 'Full screen' : 'Exist full screen'}
+          </Box>
+        </MenuItemStyled>
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
 
         <MenuItemStyled

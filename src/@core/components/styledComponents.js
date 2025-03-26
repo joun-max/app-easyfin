@@ -19,6 +19,7 @@ import { right } from '@popperjs/core';
 export const CsFormLabel = styled(FormLabel)(({ theme }) => ({
   color: '#222',
   marginBottom: '5px',
+  fontWeight: 500,
   '&.required::after': {
     content: '" *"',
     color: theme.palette.error.main,

@@ -508,35 +508,13 @@ const AllPartners = () => {
                 <Typography>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="1.2em"
-                    height="1.2em"
-                    viewBox="0 0 36 36"
-                    style={{ marginRight: '5px' }}>
+                    width={25}
+                    height={25}
+                    style={{ marginRight: '8px' }}
+                    viewBox="0 0 256 256">
                     <path
                       fill="currentColor"
-                      d="M5.71 14h15.21v-2H5.71l3.71-3.73A1 1 0 1 0 8 6.86L1.89 13L8 19.14a1 1 0 1 0 1.42-1.4Z"
-                      className="clr-i-outline clr-i-outline-path-1"></path>
-                    <path
-                      fill="currentColor"
-                      d="M23 12h3v2h-3z"
-                      className="clr-i-outline clr-i-outline-path-2"></path>
-                    <path
-                      fill="currentColor"
-                      d="M28 12h2v2h-2z"
-                      className="clr-i-outline clr-i-outline-path-3"></path>
-                    <path
-                      fill="currentColor"
-                      d="M27.92 17.86a1 1 0 0 0-1.42 1.41L30.21 23H15v2h15.21l-3.71 3.74a1 1 0 1 0 1.42 1.4L34 24Z"
-                      className="clr-i-outline clr-i-outline-path-4"></path>
-                    <path
-                      fill="currentColor"
-                      d="M10 23h3v2h-3z"
-                      className="clr-i-outline clr-i-outline-path-5"></path>
-                    <path
-                      fill="currentColor"
-                      d="M6 23h2v2H6z"
-                      className="clr-i-outline clr-i-outline-path-6"></path>
-                    <path fill="none" d="M0 0h36v36H0z"></path>
+                      d="m252.24 132.24l-24 24a6 6 0 0 1-8.48 0l-24-24a6 6 0 1 1 8.48-8.48L218 137.51V128A90 90 0 0 0 54.87 75.5a6 6 0 1 1-9.74-7A102 102 0 0 1 230 128v9.51l13.76-13.75a6 6 0 1 1 8.48 8.48m-41.39 55.26A102 102 0 0 1 26 128v-9.51l-13.76 13.75a6 6 0 0 1-8.48-8.48l24-24a6 6 0 0 1 8.48 0l24 24a6 6 0 1 1-8.48 8.48L38 118.49V128a89.65 89.65 0 0 0 24.49 61.64a77.53 77.53 0 0 1 40-31.38a46 46 0 1 1 51 0a77.5 77.5 0 0 1 40 31.41a89 89 0 0 0 7.58-9.17a6 6 0 1 1 9.74 7ZM128 154a34 34 0 1 0-34-34a34 34 0 0 0 34 34m0 64a90.24 90.24 0 0 0 56.57-20a66 66 0 0 0-113.13 0A89.58 89.58 0 0 0 128 218"></path>
                   </svg>
                   Switch account
                 </Typography>

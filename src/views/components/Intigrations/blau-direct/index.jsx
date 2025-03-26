@@ -19,7 +19,7 @@ import { styled } from '@mui/system';
 import { Switch, switchClasses } from '@mui/base/Switch';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
-import BlauDirect from '@/images/BlauDirekt.png';
+import BlauDirect from '@/images/blauDirekt.svg';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { Icon } from '@iconify/react';

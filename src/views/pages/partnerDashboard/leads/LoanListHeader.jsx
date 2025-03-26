@@ -131,6 +131,8 @@ const LoanListHeader = (props) => {
         pathname: router.pathname, // Keep the current page
         query: updatedQuery // Pass the updated query
       });
+      props.setCachedPages({});
+      props.setPage(0);
       setClearSearch(true);
     } else {
       removeSearchParam();

@@ -641,7 +641,7 @@ const LoanApplications = ({ customers, partners }) => {
           alignItems="center"
           marginBottom="1rem">
           <Box>
-            <Typography as="p" variant="body2">
+            <Typography as="h6" variant="body2" fontSize={'18px'}>
               <Translations text="COMMON.CREATE_LOAN_APPLICATION" />
             </Typography>
           </Box>
