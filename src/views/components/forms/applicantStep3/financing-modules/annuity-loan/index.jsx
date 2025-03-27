@@ -1002,9 +1002,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                 <Typography as="p" variant="label4">
                   Tarif
                 </Typography>
-                {console.log(
-                  formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.rateList
-                )}
+                
                 <ClickAwayListener onClickAway={terifClickAway}>
                   <FormControl sx={{ minWidth: '300px' }}>
                     <Button

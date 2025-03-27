@@ -6,7 +6,11 @@ import {
   Typography,
   IconButton,
   SwipeableDrawer,
-  Tooltip
+  Tooltip,
+  Popper,
+  ClickAwayListener,
+  Fade,
+  Paper
 } from '@mui/material';
 import LanguageDropdown from 'src/@core/layouts/components/shared-components/LanguageDropdown';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -15,21 +19,39 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import UserDropdown from 'src/@core/layouts/components/shared-components/UserDropdown';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'react-toastify';
 import { switchUser } from '@/services/api/private';
 import { useRouter } from 'next/router';
 import ShortCuts from '@/@core/layouts/components/shared-components/ShortCuts';
+import Page from '@/views/pages/activity/Page';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 const AppBarContent = (props) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const { impersonated, setLoading, loading, setImpersonated, setUser } = useAuth();
   const [searchBaropen, setSearchBarOpen] = useState(false);
+  const [activityEl, setActivityEl] = useState(false);
+  const poperRef = useRef(null);
   const router = useRouter();
   // ** Props
   const { hidden, settings, saveSettings, toggleNavVisibility } = props;
   const hiddenDmd = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  const handleClick = (event) => {
+    setActivityEl(activityEl ? null : event.currentTarget);
+  };
+
+  const open = Boolean(activityEl);
+  const id = open ? 'simple-popper' : undefined;
+
+  const activityClickAway = (event) => {
+    if (poperRef.current && poperRef.current.contains(event.target)) {
+      return; // Ignore clicks inside Popper
+    }
+    setActivityEl(null);
+  };
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -188,10 +210,78 @@ const AppBarContent = (props) => {
               )}
             </IconButton>
           </Tooltip>
+          <ClickAwayListener onClickAway={activityClickAway}>
+            <Tooltip title="Activity" placement="top">
+              <IconButton onClick={handleClick}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    color="currentColor">
+                    <path d="M4.318 19.682C3 18.364 3 16.242 3 12s0-6.364 1.318-7.682S7.758 3 12 3s6.364 0 7.682 1.318S21 7.758 21 12s0 6.364-1.318 7.682S16.242 21 12 21s-6.364 0-7.682-1.318"></path>
+                    <path d="M6 12h2.5l2-4l3 8l2-4H18"></path>
+                  </g>
+                </svg>
+              </IconButton>
+            </Tooltip>
+          </ClickAwayListener>
           <ShortCuts settings={settings} />
           <UserDropdown settings={settings} />
         </Box>
       </Box>
+      <Popper
+        id={id}
+        open={open}
+        anchorEl={activityEl}
+        ref={poperRef}
+        placement={'bottom-end'}
+        transition
+        modifiers={[
+          {
+            name: 'flip',
+            enabled: true,
+            options: {
+              altBoundary: true,
+              rootBoundary: 'document',
+              padding: 8
+            }
+          },
+          {
+            name: 'preventOverflow',
+            enabled: true,
+            options: {
+              altAxis: true,
+              altBoundary: true,
+              tether: true,
+              rootBoundary: 'document',
+              padding: 8
+            }
+          }
+        ]}>
+        {({ TransitionProps }) => (
+          <Fade {...TransitionProps} timeout={350}>
+            <Box
+              sx={{
+                minWidth: '320px',
+                width: { xs: '90%', sm: '350px' },
+                height: '60vh',
+                overflowX: 'hidden',
+                overflowY: 'auto',
+                boxShadow:
+                  '0px 5px 11px 3px rgba(51, 48, 60, 0.03),0px 8px 11px 1px rgba(51, 48, 60, 0.02),0px 3px 8px 4px rgba(51, 48, 60, 0.01)'
+              }}>
+              <ErrorBoundary>
+                <Paper sx={{ padding: '1.2rem 0' }}>
+                  <Page titleSection={false} />
+                </Paper>
+              </ErrorBoundary>
+            </Box>
+          </Fade>
+        )}
+      </Popper>
       <SwipeableDrawer
         anchor={'top'}
         open={searchBaropen}
