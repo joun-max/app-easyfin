@@ -841,6 +841,7 @@ const NewApplicants = ({ customers, partners }) => {
                                     href={`/customers/${row?.profileId}/overview`}
                                     style={{ display: 'block' }}>
                                     <MenuItem
+                                      sx={{ paddingLeft: '0.6rem' }}
                                       onClick={(e) => {
                                         setActiveRow(row);
                                         // setExportSideBar(true);
@@ -852,6 +853,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   </Link>
                                 ) : (
                                   <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
                                     onClick={(e) => {
                                       setActiveRow(row);
                                       createNewCustomer(row);
@@ -868,6 +870,7 @@ const NewApplicants = ({ customers, partners }) => {
                                 )}
 
                                 <MenuItem
+                                  sx={{ paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
                                     setExportSideBar(true);
@@ -885,6 +888,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   href={`/partner/loan-application/${row.id}/export/list`}
                                   style={{ display: 'block' }}>
                                   <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
                                     onClick={(e) => {
                                       handleActionClose(row.id, e);
                                     }}>
@@ -993,6 +997,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   </MenuItem>
                                 </Link>
                                 <MenuItem
+                                  sx={{ paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
                                     handleVisibility(row);
@@ -1016,6 +1021,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   {row?.visibility === false ? 'Show' : 'Hide'}
                                 </MenuItem>
                                 <MenuItem
+                                  sx={{ paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
                                     setReassignAgent(true);
@@ -1030,6 +1036,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   Bearbeiter neu zuordnen
                                 </MenuItem>
                                 <MenuItem
+                                  sx={{ paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
                                     setStageChange(true);
@@ -1042,7 +1049,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   Stage change
                                 </MenuItem>
                                 <MenuItem
-                                  sx={{ color: '#f00' }}
+                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
                                     archiveApp(row.id);
@@ -1057,7 +1064,7 @@ const NewApplicants = ({ customers, partners }) => {
                                   Archive
                                 </MenuItem>
                                 <MenuItem
-                                  sx={{ color: '#f00' }}
+                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
                                     handleOpenDeleteConfirmation(true);

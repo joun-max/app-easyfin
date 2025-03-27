@@ -210,6 +210,7 @@ const AppBarContent = (props) => {
               )}
             </IconButton>
           </Tooltip>
+          <ShortCuts settings={settings} />
           <ClickAwayListener onClickAway={activityClickAway}>
             <Tooltip title="Activity" placement="top">
               <IconButton onClick={handleClick}>
@@ -228,8 +229,12 @@ const AppBarContent = (props) => {
               </IconButton>
             </Tooltip>
           </ClickAwayListener>
-          <ShortCuts settings={settings} />
-          <UserDropdown settings={settings} isFullscreen={isFullscreen} toggleFullscreen={toggleFullscreen}/>
+
+          <UserDropdown
+            settings={settings}
+            isFullscreen={isFullscreen}
+            toggleFullscreen={toggleFullscreen}
+          />
         </Box>
       </Box>
       <Popper
@@ -239,6 +244,7 @@ const AppBarContent = (props) => {
         ref={poperRef}
         placement={'bottom-end'}
         transition
+        sx={{ zIndex: 999999 }}
         modifiers={[
           {
             name: 'flip',
@@ -264,19 +270,22 @@ const AppBarContent = (props) => {
         {({ TransitionProps }) => (
           <Fade {...TransitionProps} timeout={350}>
             <Box
+              component={Paper}
               sx={{
                 minWidth: '320px',
-                width: { xs: '90%', sm: '350px' },
-                height: '60vh',
+                width: { xs: '90%', sm: '400px' },
+                minHeight: '43vh',
+                maxHeight: '65vh',
                 overflowX: 'hidden',
                 overflowY: 'auto',
+                padding: '1.2rem 0',
                 boxShadow:
                   '0px 5px 11px 3px rgba(51, 48, 60, 0.03),0px 8px 11px 1px rgba(51, 48, 60, 0.02),0px 3px 8px 4px rgba(51, 48, 60, 0.01)'
               }}>
               <ErrorBoundary>
-                <Paper sx={{ padding: '1.2rem 0' }}>
-                  <Page titleSection={false} />
-                </Paper>
+                {/* <Paper sx={{ padding: '1.2rem 0' }}> */}
+                <Page titleSection={false} />
+                {/* </Paper> */}
               </ErrorBoundary>
             </Box>
           </Fade>

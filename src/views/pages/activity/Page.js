@@ -12,8 +12,10 @@ import { toast, ToastContainer } from 'react-toastify';
 import { getActivityLogs } from '@/services/api/private';
 import moment from 'moment';
 import Image from 'next/image';
+import NoRecord from '@/images/NoRecord.jpg';
 
 const Page = ({ titleSection = true }) => {
+  const [emptyActivity, setEmptyActivity] = useState(false);
   const [activities, setActivity] = useState(null);
   const [loading, setLoading] = useState(true);
   const groupByDate = (data) => {
@@ -47,6 +49,9 @@ const Page = ({ titleSection = true }) => {
     try {
       let res = await getActivityLogs();
       if (res && res.success) {
+        if (res?.data?.activities.length === 0) {
+          setEmptyActivity(true);
+        }
         setActivity(groupByDate(res?.data?.activities));
       } else {
         toast.error('Failed');
@@ -262,6 +267,27 @@ const Page = ({ titleSection = true }) => {
           )}
         </>
       )}
+      {console.log(emptyActivity)}
+      {emptyActivity && (
+        <Stack direction="column" gap={'2rem'} justifyContent={'center'} alignItems={'center'}>
+          <Box height={'250px'}>
+            <Image
+              src={NoRecord}
+              width={250}
+              height={250}
+              alt="no record"
+              style={{ width: '100%', height: 'auto' }}
+            />
+          </Box>
+          <Box>
+            <Typography as="h4" variant="body1">
+              {' '}
+              No activity found
+            </Typography>
+          </Box>
+        </Stack>
+      )}
+      {console.log('activities', activities)}
 
       <ToastContainer />
     </>

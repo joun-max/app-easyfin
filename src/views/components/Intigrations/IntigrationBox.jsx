@@ -19,7 +19,7 @@ const IntigrationBox = ({
         height: '350px'
       }}>
       <Stack direction="row" alignItems="center" gap={5} sx={{ padding: '18px 25px 8px 25px' }}>
-        <Box>
+        <Box sx={{ maxWidth: '250px' }}>
           <Image
             src={intigrationImage}
             width={200}
