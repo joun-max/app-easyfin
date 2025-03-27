@@ -523,7 +523,7 @@ const NewApplicants = ({ customers, partners }) => {
                         <Tooltip
                           title={
                             <Box>
-                              <Typography color={'#fff'} as="p" variant="label3" mb={2}>
+                              <Typography color={'#fff'} as="p" variant="label3">
                                 1<sup>st</sup> <Translations text="APPLICANT" /> :{' '}
                                 {row?.firstName && (
                                   <Typography
@@ -537,7 +537,7 @@ const NewApplicants = ({ customers, partners }) => {
                               </Typography>
                               {row?.secondApplicant.trim() && (
                                 <>
-                                  <Typography color="#fff" as="p" variant="label3">
+                                  <Typography color="#fff" as="p" variant="label3" mt={2}>
                                     2<sup>st</sup> <Translations text="APPLICANT" /> :
                                     {row?.secondApplicant.trim() && (
                                       <Typography
