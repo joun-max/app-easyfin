@@ -1,4 +1,4 @@
-import { Box, CircularProgress, Container, Paper, Stack, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Container, Paper, Stack, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import Timeline from '@mui/lab/Timeline';
 import TimelineItem, { timelineItemClasses } from '@mui/lab/TimelineItem';
@@ -12,10 +12,14 @@ import { toast, ToastContainer } from 'react-toastify';
 import { getActivityLogs } from '@/services/api/private';
 import moment from 'moment';
 import Image from 'next/image';
+import { useAuth } from '@/hooks/useAuth';
 
-const Page = ({ titleSection = true }) => {
+const Page = ({ titleSection = true, more = true }) => {
+  const { setRecentActivity, recentActivity } = useAuth();
   const [activities, setActivity] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(more);
   const groupByDate = (data) => {
     const groupedData = {
       today: [],
@@ -40,27 +44,73 @@ const Page = ({ titleSection = true }) => {
         groupedData.older[dateStr].push(item);
       }
     });
-    console.log(groupedData);
+
     return groupedData;
   };
-  const getLogs = async () => {
+  const getLogs = async (pageNum = 1, append = false) => {
     try {
-      let res = await getActivityLogs();
+      let res = await getActivityLogs({ page: pageNum });
+
       if (res && res.success) {
-        setActivity(groupByDate(res?.data?.activities));
+        const newLogs = groupByDate(res?.data?.activities);
+
+        setActivity((prev) => {
+          if (!append || !prev) return newLogs;
+          // Merge older logs correctly
+          const mergedOlder = { ...prev.older };
+
+          Object.keys(newLogs.older).forEach((date) => {
+            if (mergedOlder[date]) {
+              mergedOlder[date] = [...mergedOlder[date], ...newLogs.older[date]];
+            } else {
+              mergedOlder[date] = newLogs.older[date];
+            }
+          });
+          console.log(prev.older, newLogs.older);
+          return {
+            today: [...prev.today, ...newLogs.today],
+            yesterday: [...prev.yesterday, ...newLogs.yesterday],
+            older: mergedOlder
+          };
+        });
+
+        if (pageNum === 1) {
+          setRecentActivity(newLogs);
+        }
+
+        if (res.data.activities.length < (pageNum === 1 ? 20 : 10)) {
+          setHasMore(false); // No more data if less than expected limit
+        }
       } else {
-        toast.error('Failed');
+        toast.error('Failed to load logs');
       }
     } catch (error) {
-      toast.error(error);
+      toast.error(error.message || 'Error fetching logs');
     } finally {
       setLoading(false);
     }
   };
 
+  // Initial fetch on mount
   useEffect(() => {
-    getLogs();
+    if (!recentActivity || Object.keys(recentActivity).length === 0) {
+      getLogs(1);
+    } else {
+      setLoading(false);
+      setActivity(recentActivity);
+    }
   }, []);
+
+  // Load More Handler
+  const loadMore = () => {
+    if (hasMore) {
+      setPage((prevPage) => {
+        const nextPage = prevPage + 1;
+        getLogs(nextPage, true);
+        return nextPage;
+      });
+    }
+  };
 
   return (
     <>
@@ -89,11 +139,26 @@ const Page = ({ titleSection = true }) => {
                 }}>
                 {activities && activities.today && activities.today.length > 0 && (
                   <>
-                    {activities?.today.map((activity) => {
+                    {activities?.today.map((activity, index) => {
                       return (
                         <TimelineItem>
                           <TimelineSeparator>
-                            <TimelineDot>
+                            <TimelineDot
+                              sx={{
+                                fontSize: '14px',
+                                width: '30px',
+                                height: '30px',
+                                backgroundColor: accountName(
+                                  activity?.userRoleId?.userId?.firstName ?? '',
+                                  activity?.userRoleId?.userId?.lastName ?? ''
+                                ).color,
+                                margin: '3px 0',
+                                color: 'white',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                fontWeight: 'bold'
+                              }}>
                               {/* <Box
                                   sx={{
                                     display: 'flex',
@@ -108,24 +173,35 @@ const Page = ({ titleSection = true }) => {
                                     alt={'userProfle'}
                                   />
                                 </Box> */}
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width={15}
-                                height={15}
-                                viewBox="0 0 24 24">
-                                <path
-                                  fill="currentColor"
-                                  d="M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3z"></path>
-                              </svg>
+                              {accountName(
+                                activity?.userRoleId?.userId?.firstName ?? '',
+                                activity?.userRoleId?.userId?.lastName ?? ''
+                              ).initials ? (
+                                accountName(
+                                  activity?.userRoleId?.userId?.firstName ?? '',
+                                  activity?.userRoleId?.userId?.lastName ?? ''
+                                ).initials
+                              ) : (
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width={28}
+                                  height={28}
+                                  viewBox="0 0 24 24">
+                                  <path
+                                    fill="currentColor"
+                                    d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
+                                </svg>
+                              )}
                             </TimelineDot>
-                            <TimelineConnector />
+                            {activities.today.length !== index + 1 && <TimelineConnector />}
                           </TimelineSeparator>
                           <TimelineContent>
                             <ActivityTemplate
                               eventType={activity?.eventType}
                               modelType={activity?.module}
                               moduleId={activity?.moduleId}
-                              userId={activity?.userRoleId?._id}
+                              userId={activity?.userRoleId?.userId?._id}
+                              userRoleId={activity?.userRoleId?._id}
                               createdAt={moment(activity.createdAt).format('LT')}
                               metaData={{
                                 caseId: activity?.caseId,
@@ -157,33 +233,55 @@ const Page = ({ titleSection = true }) => {
                 }}>
                 {activities && activities?.yesterday && activities?.yesterday.length > 0 && (
                   <>
-                    {activities?.yesterday.map((activity) => {
+                    {activities?.yesterday.map((activity, index) => {
                       return (
                         <TimelineItem>
-                          {console.log('METADAT', {
-                            ...activity?.metadata,
-                            ...activity?.userRoleId?.userId
-                          })}
                           <TimelineSeparator>
-                            <TimelineDot>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width={15}
-                                height={15}
-                                viewBox="0 0 24 24">
-                                <path
-                                  fill="currentColor"
-                                  d="M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3z"></path>
-                              </svg>
+                            <TimelineDot
+                              sx={{
+                                fontSize: '14px',
+                                width: '30px',
+                                height: '30px',
+                                backgroundColor: accountName(
+                                  activity?.userRoleId?.userId?.firstName ?? '',
+                                  activity?.userRoleId?.userId?.lastName ?? ''
+                                ).color,
+                                margin: '3px 0',
+                                color: 'white',
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                fontWeight: 'bold'
+                              }}>
+                              {accountName(
+                                activity?.userRoleId?.userId?.firstName ?? '',
+                                activity?.userRoleId?.userId?.lastName ?? ''
+                              ).initials ? (
+                                accountName(
+                                  activity?.userRoleId?.userId?.firstName ?? '',
+                                  activity?.userRoleId?.userId?.lastName ?? ''
+                                ).initials
+                              ) : (
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width={28}
+                                  height={28}
+                                  viewBox="0 0 24 24">
+                                  <path
+                                    fill="currentColor"
+                                    d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
+                                </svg>
+                              )}
                             </TimelineDot>
-                            <TimelineConnector />
+                            {activities.yesterday.length !== index + 1 && <TimelineConnector />}
                           </TimelineSeparator>
                           <TimelineContent>
                             <ActivityTemplate
                               eventType={activity?.eventType}
                               modelType={activity?.module}
                               moduleId={activity?.moduleId}
-                              userId={activity?.userId?._id}
+                              userId={activity?.userRoleId?.userId?._id}
+                              userRoleId={activity?.userRoleId?._id}
                               createdAt={moment(activity.createdAt).format('LT')}
                               metaData={{
                                 caseId: activity?.caseId,
@@ -218,29 +316,57 @@ const Page = ({ titleSection = true }) => {
                           }
                         }}>
                         <>
-                          {activities?.older[oldActivity].map((activity) => {
+                          {activities?.older[oldActivity].map((activity, index) => {
                             return (
                               <TimelineItem>
                                 <TimelineSeparator>
-                                  <TimelineDot>
-                                    <svg
-                                      xmlns="http://www.w3.org/2000/svg"
-                                      width={15}
-                                      height={15}
-                                      viewBox="0 0 24 24">
-                                      <path
-                                        fill="currentColor"
-                                        d="M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3z"></path>
-                                    </svg>
+                                  <TimelineDot
+                                    sx={{
+                                      fontSize: '14px',
+                                      width: '30px',
+                                      height: '30px',
+                                      backgroundColor: accountName(
+                                        activity?.userRoleId?.userId?.firstName ?? '',
+                                        activity?.userRoleId?.userId?.lastName ?? ''
+                                      ).color,
+                                      margin: '3px 0',
+                                      color: 'white',
+                                      display: 'flex',
+                                      justifyContent: 'center',
+                                      alignItems: 'center',
+                                      fontWeight: 'bold'
+                                    }}>
+                                    {accountName(
+                                      activity?.userRoleId?.userId?.firstName ?? '',
+                                      activity?.userRoleId?.userId?.lastName ?? ''
+                                    ).initials ? (
+                                      accountName(
+                                        activity?.userRoleId?.userId?.firstName ?? '',
+                                        activity?.userRoleId?.userId?.lastName ?? ''
+                                      ).initials
+                                    ) : (
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width={28}
+                                        height={28}
+                                        viewBox="0 0 24 24">
+                                        <path
+                                          fill="currentColor"
+                                          d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
+                                      </svg>
+                                    )}
                                   </TimelineDot>
-                                  <TimelineConnector />
+                                  {Object.keys(activities?.older).length !== index + 1 && (
+                                    <TimelineConnector />
+                                  )}
                                 </TimelineSeparator>
                                 <TimelineContent>
                                   <ActivityTemplate
                                     eventType={activity?.eventType}
                                     modelType={activity?.module}
                                     moduleId={activity?.moduleId}
-                                    userId={activity?.userId?._id}
+                                    userId={activity?.userRoleId?.userId?._id}
+                                    userRoleId={activity?.userRoleId?._id}
                                     createdAt={moment(activity.createdAt).format('LT')}
                                     metaData={{
                                       caseId: activity?.caseId,
@@ -262,10 +388,61 @@ const Page = ({ titleSection = true }) => {
           )}
         </>
       )}
-
+      <Stack direction={'row'} justifyContent={'center'} alignItems={'center'}>
+        {hasMore && (
+          <Button variant="contained" onClick={loadMore} disabled={loading}>
+            {loading ? 'Loading...' : 'Load More'}
+          </Button>
+        )}
+      </Stack>
       <ToastContainer />
     </>
   );
 };
 
 export default Page;
+
+export const accountName = (firstName = '', lastName = '') => {
+  if (firstName || lastName) {
+    // let nameArry = nameTitle.split(' ');
+    let FirtChar = firstName && firstName.charAt(0);
+    let lastChar = lastName && lastName.charAt(0);
+    let color = getColorForInitial(firstName && firstName.charAt(0));
+
+    return { initials: `${FirtChar}${lastChar}`, color: color };
+  }
+  return 'NA';
+};
+
+export const getColorForInitial = (initial) => {
+  return letterColors[initial.toUpperCase()] || '#000'; // Default to black if not found
+};
+
+const letterColors = {
+  A: '#FF5733',
+  B: '#33FF57',
+  C: '#3357FF',
+  D: '#FF33A1',
+  E: '#A133FF',
+  F: '#33FFF5',
+  G: '#F5FF33',
+  H: '#F533FF',
+  I: '#FF8C33',
+  J: '#8C33FF',
+  K: '#33FF8C',
+  L: '#FF3333',
+  M: '#33FFA1',
+  N: '#A1FF33',
+  O: '#5733FF',
+  P: '#FF3357',
+  Q: '#33A1FF',
+  R: '#FF5733',
+  S: '#3fcf20',
+  T: '#3357A1',
+  U: '#A157FF',
+  V: '#57A1FF',
+  W: '#A1A133',
+  X: '#A1FF57',
+  Y: '#FF33F5',
+  Z: '#33F5FF'
+};

@@ -159,7 +159,7 @@ const Login = () => {
                 <Grid container spacing={3}>
                   <Grid item xs={12}>
                     <FormControl fullWidth className="input-group-meta mb-25">
-                      <Typography as="label" className={styles.required}>
+                      <Typography as="label" variant="body2" className={styles.required}>
                         Email
                       </Typography>
                       <Controller
@@ -182,6 +182,7 @@ const Login = () => {
                     <FormControl fullWidth className="input-group-meta mb-25">
                       <Typography
                         as="label"
+                        variant="body2"
                         className={styles.required}
                         sx={{ position: 'relative' }}>
                         Password

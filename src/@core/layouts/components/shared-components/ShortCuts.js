@@ -1,5 +1,5 @@
 // ** React Imports
-import { useState, Fragment } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 
 // ** Next Import
 import { useRouter } from 'next/router';
@@ -40,7 +40,6 @@ const MenuItemStyled = styled(MenuItem)(({ theme }) => ({
 
 const ShortCuts = (props) => {
   const { user } = useAuth();
-  const route = useRouter();
   // ** Props
   const { settings } = props;
 
@@ -87,6 +86,10 @@ const ShortCuts = (props) => {
     handleDropdownClose();
   };
 
+  useEffect(() => {
+    handleDropdownClose();
+  }, [router]);
+
   return (
     <Fragment>
       <Badge
@@ -118,7 +121,7 @@ const ShortCuts = (props) => {
           <Grid item xs={6}>
             <Link
               className="header-grid-menu"
-              href="/customers"
+              href="/customers/new"
               style={{ ...styles, borderRight: '1px solid #ccc', borderBottom: '1px solid #ccc' }}>
               <Stack direction="column" gap={3} justifyContent={'center'} alignItems={'center'}>
                 <Box sx={BoxStyle}>
@@ -143,7 +146,7 @@ const ShortCuts = (props) => {
           <Grid item xs={6}>
             <Link
               className="header-grid-menu"
-              href="/partner/applicants"
+              href="/partner/applicants?add=application"
               style={{ ...styles, borderBottom: '1px solid #ccc' }}>
               <Stack direction="column" gap={3} justifyContent={'center'} alignItems={'center'}>
                 <Box sx={BoxStyle}>
@@ -168,7 +171,7 @@ const ShortCuts = (props) => {
           <Grid item xs={6}>
             <Link
               className="header-grid-menu"
-              href="/partner/invites"
+              href="/partner/invites?invite=partner"
               style={{ ...styles, borderBottom: '1px solid #ccc', borderRight: '1px solid #ccc' }}>
               <Stack direction="column" gap={3} justifyContent={'center'} alignItems={'center'}>
                 <Box sx={BoxStyle}>

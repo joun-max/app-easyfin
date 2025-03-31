@@ -73,7 +73,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
   const route = useRouter();
-  const { q, limit, view } = route.query;
+  const { q, limit, view, add } = route.query;
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
@@ -217,6 +217,10 @@ const NewApplicants = ({ customers, partners }) => {
       // getApplicationsKanbanView(page);
     }
   }, [q, filters, limit, route.query, alignment]);
+
+  useEffect(() => {
+    if (add === 'application') setSideDrawer(true);
+  }, []);
 
   const getApplications = async (p) => {
     //mock.restore()
@@ -395,7 +399,18 @@ const NewApplicants = ({ customers, partners }) => {
   };
 
   const newApplicantForm = useCallback(() => {
-    setSideDrawer((prevState) => !prevState);
+    setSideDrawer((prevState) => {
+      if (!prevState) {
+        route.push('/partner/applicants?add=application', undefined, {
+          shallow: true
+        });
+      } else {
+        route.push('/partner/applicants', undefined, {
+          shallow: true
+        });
+      }
+      return !prevState;
+    });
   });
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);

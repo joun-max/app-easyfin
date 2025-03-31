@@ -742,7 +742,7 @@ export const switchUser = (roleId, partnerId) => {
  *
  */
 
-export const getActivityLogs = (type) => {
+export const getActivityLogs = (page, type) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -750,7 +750,7 @@ export const getActivityLogs = (type) => {
     }
   };
   return axios
-    .post(`${configs.api}/activity`, { moduleType: type }, options)
+    .post(`${configs.api}/activity?page=${page.page}`, { moduleType: type }, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
