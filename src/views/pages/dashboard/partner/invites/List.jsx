@@ -59,7 +59,7 @@ const List = () => {
   const newPartner = () => {
     setSideDrawer((prevState) => {
       if (!prevState) {
-        route.push('/partner/invites?invite=patner', undefined, {
+        route.push('/partner/invites?invite=partner', undefined, {
           shallow: true
         });
       } else {
