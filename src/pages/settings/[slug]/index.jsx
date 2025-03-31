@@ -73,9 +73,7 @@ function SettingsSlug() {
             <TabPanel value={tab} index={0}>
               <Intigrations />
             </TabPanel>
-            <TabPanel value={tab} index={1}>
-              <Imports />
-            </TabPanel>
+         
             <TabPanel value={tab} index={2}>
               <Page />
             </TabPanel>

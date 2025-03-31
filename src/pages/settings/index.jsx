@@ -38,8 +38,8 @@ function Settings(props) {
             {...a11yProps(2)}
             sx={
               downMd
-                ? { borderRight: tab === 2 ? '2px solid #1976d2' : 'none' }
-                : { borderBottom: tab === 2 ? '2px solid #1976d2' : 'none' }
+                ? { borderRight: value === 2 ? '2px solid #1976d2' : 'none' }
+                : { borderBottom: value === 2 ? '2px solid #1976d2' : 'none' }
             }
           />
 

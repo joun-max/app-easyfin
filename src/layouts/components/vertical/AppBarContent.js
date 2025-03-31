@@ -199,6 +199,7 @@ const AppBarContent = (props) => {
             </IconButton>
           </Tooltip>
 
+          <ShortCuts settings={settings} />
           <Tooltip title="Activity" placement="top">
             <IconButton onClick={handleClick}>
               <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
@@ -215,8 +216,6 @@ const AppBarContent = (props) => {
               </svg>
             </IconButton>
           </Tooltip>
-
-          <ShortCuts settings={settings} />
           <UserDropdown settings={settings} />
         </Box>
       </Box>
