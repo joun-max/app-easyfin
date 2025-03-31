@@ -3,6 +3,7 @@ import { Tabs, Tab, Typography, Box, Card, CardHeader, useMediaQuery } from '@mu
 import Intigrations from '@/views/pages/settings/Intigrations';
 import Link from 'next/link';
 import Translations from '@/layouts/components/Translations';
+import Page from '@/views/pages/activity/Page';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
@@ -15,6 +16,7 @@ function Settings(props) {
 
   return (
     <>
+      {console.log('VALUESS', value)}
       <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
         <Tabs
           orientation={downMd ? 'horizontal' : 'vertical'}
@@ -23,13 +25,33 @@ function Settings(props) {
           onChange={handleChange}
           aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
           sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
-          <Tab label={<Translations text="INTEGRATIONS" />} {...a11yProps(0)} />
+          <Tab
+            label={<Translations text="INTEGRATIONS" />}
+            component={Link}
+            href="/settings/integrations"
+            {...a11yProps(0)}
+          />
+          <Tab
+            label={<Translations text="ACTIVITY" />}
+            component={Link}
+            href="/settings/activity"
+            {...a11yProps(2)}
+            sx={
+              downMd
+                ? { borderRight: tab === 2 ? '2px solid #1976d2' : 'none' }
+                : { borderBottom: tab === 2 ? '2px solid #1976d2' : 'none' }
+            }
+          />
+
           {/* <Link href="/settings/imports">
             <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
           </Link> */}
         </Tabs>
         <TabPanel value={value} index={0}>
           <Intigrations />
+        </TabPanel>
+        <TabPanel value={value} index={2}>
+          <Page />
         </TabPanel>
       </Box>
     </>

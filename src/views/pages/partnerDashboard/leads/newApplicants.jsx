@@ -73,7 +73,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [viewLoading, setViewLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
   const route = useRouter();
-  const { q, limit, view } = route.query;
+  const { q, limit, view, add } = route.query;
   const [reload, setReload] = useState(false);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
@@ -178,6 +178,30 @@ const NewApplicants = ({ customers, partners }) => {
     route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
   };
 
+  // Avoid a layout jump when reaching the last page with empty rows.
+  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
+
+  useEffect(() => {
+    if (window.localStorage.getItem('LoanListFilters')) {
+      let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
+      setFilters((prev) => ({ ...prev, ...filter }));
+    }
+  }, [reload]);
+
+  useEffect(() => {
+    if (limit) setRowsPerPage(limit);
+    if (alignment === 'listView') {
+      getApplications(page);
+    } else {
+      setViewLoading(false);
+      // getApplicationsKanbanView(page);
+    }
+  }, [q, filters, limit, route.query, alignment]);
+
+  useEffect(() => {
+    if (add === 'application') setSideDrawer(true);
+  }, []);
+
   const getApplications = async (p) => {
     //mock.restore()
     setLoading(true);
@@ -281,7 +305,18 @@ const NewApplicants = ({ customers, partners }) => {
   };
 
   const newApplicantForm = useCallback(() => {
-    setSideDrawer((prevState) => !prevState);
+    setSideDrawer((prevState) => {
+      if (!prevState) {
+        route.push('/partner/applicants?add=application', undefined, {
+          shallow: true
+        });
+      } else {
+        route.push('/partner/applicants', undefined, {
+          shallow: true
+        });
+      }
+      return !prevState;
+    });
   });
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);

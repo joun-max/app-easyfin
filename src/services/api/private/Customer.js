@@ -293,3 +293,17 @@ export const RemoveRelationship = (id, relationId) => {
       return err;
     });
 };
+export const loanApplications = (id, relationId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/customers/${id}/loan-applications`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};

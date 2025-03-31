@@ -256,7 +256,7 @@ const UserDropdown = (props) => {
             </Box>
           </MenuItemStyled>
         </Link>
-        <Link href="/activity" style={{ display: 'block' }}>
+        <Link href="/settings/activity" style={{ display: 'block' }}>
           <MenuItemStyled
             sx={{ p: 0 }}
             onClick={() => {

@@ -39,6 +39,7 @@ const AuthContext = createContext(defaultProvider);
 
 const AuthProvider = ({ children }) => {
   // ** States
+  const [recentActivity, setRecentActivity] = useState([]);
   const [customers, setCustomers] = useState(defaultProvider.customers);
   const [serverApplicantData, setServerApllicantData] = useState(
     defaultProvider.serverApplicantData
@@ -795,7 +796,9 @@ const AuthProvider = ({ children }) => {
     customers,
     addAllCustomer: setCustomers,
     provisionState,
-    setProvisionState
+    setProvisionState,
+    recentActivity,
+    setRecentActivity
   };
 
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;

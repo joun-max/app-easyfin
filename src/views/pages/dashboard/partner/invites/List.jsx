@@ -35,7 +35,7 @@ import { useRouter } from 'next/router';
 
 const List = () => {
   const route = useRouter();
-  const { q, limit, view } = route.query;
+  const { q, limit, view, invite } = route.query;
   const [loading, setLoading] = useState(true);
   const [bloading, setBloading] = useState(false);
   const [rows, setRows] = useState([]);
@@ -57,9 +57,22 @@ const List = () => {
   };
 
   const newPartner = () => {
-    setSideDrawer((prevState) => !prevState);
+    setSideDrawer((prevState) => {
+      if (!prevState) {
+        route.push('/partner/invites?invite=partner', undefined, {
+          shallow: true
+        });
+      } else {
+        route.push('/partner/invites', undefined, {
+          shallow: true
+        });
+      }
+
+      return !prevState;
+    });
   };
   useEffect(() => {
+    if (invite === 'partner') setSideDrawer(true);
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);

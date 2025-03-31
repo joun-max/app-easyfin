@@ -5,13 +5,14 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Imports from '@/views/pages/settings/Imports';
 import Translations from '@/layouts/components/Translations';
+import Page from '@/views/pages/activity/Page';
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'imports'];
+  const tabs = ['integrations', 'imports', 'activity'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
@@ -32,27 +33,53 @@ function SettingsSlug() {
   return (
     <>
       {!loading ? (
-        <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
+        <Box
+          sx={{
+            flexGrow: 1,
+            bgcolor: 'background.paper',
+            display: 'flex',
+            flexDirection: downMd ? 'column' : 'row'
+          }}>
+          {console.log('SLUG VALUE', tab)}
           <Tabs
             orientation={downMd ? 'horizontal' : 'vertical'}
             variant="scrollable"
             value={tab}
             onChange={handleChange}
-            aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
-            sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
-            <Link href="/settings/integrations">
-              <Tab label={<Translations text="INTEGRATIONS" />} {...a11yProps(0)} />
-            </Link>
+            aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}>
+            <Tab
+              label={<Translations text="INTEGRATIONS" />}
+              component={Link}
+              href="/settings/integrations"
+              {...a11yProps(0)}
+            />
+            <Tab
+              label={<Translations text="ACTIVITY" />}
+              component={Link}
+              href="/settings/activity"
+              {...a11yProps(2)}
+              sx={
+                downMd
+                  ? { borderBottom: tab === 2 ? '2px solid #1976d2' : 'none' }
+                  : { borderRight: tab === 2 ? '2px solid #1976d2' : 'none' }
+              }
+            />
             {/* <Link href="/settings/imports">
               <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
             </Link> */}
           </Tabs>
-          <TabPanel value={tab} index={0}>
-            <Intigrations />
-          </TabPanel>
-          <TabPanel value={tab} index={1}>
-            <Imports />
-          </TabPanel>
+
+          <Box sx={{ flexGrow: 1, width: '100%' }}>
+            <TabPanel value={tab} index={0}>
+              <Intigrations />
+            </TabPanel>
+            <TabPanel value={tab} index={1}>
+              <Imports />
+            </TabPanel>
+            <TabPanel value={tab} index={2}>
+              <Page />
+            </TabPanel>
+          </Box>
         </Box>
       ) : (
         <Stack sx={{ minHeight: '80vh' }} justifyContent="center" alignItems="center">

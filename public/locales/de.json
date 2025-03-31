@@ -78,6 +78,7 @@
     "AGENT_INFO": "Vermittlerinformationen",
     "BASIC_NFO": "Basis Informationen",
     "CONTACT": "Kontakt",
+    "ACTIVITY":"AKTIVITÄT",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
