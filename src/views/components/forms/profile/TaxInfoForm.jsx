@@ -88,7 +88,6 @@ const TaxInfoForm = ({ partnerOnboarding, toggleSideBar }) => {
 
   return (
     <Fragment>
-      {console.log('isDirty', isDirty)}
       <form onSubmit={handleSubmit(submit)} style={{ padding: '1rem' }}>
         <Grid container spacing={3}>
           <Grid item xs={11}>

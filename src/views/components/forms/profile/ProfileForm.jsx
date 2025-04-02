@@ -115,6 +115,8 @@ function ProfileForm({ profileData, user, profileId }) {
         firstName: data.firstName,
         lastName: data.lastName,
         phoneNumber: data.phoneNumber,
+        dob: data.dob,
+        fax: data.fax,
         address: {
           building: data.building,
           street: data.street,

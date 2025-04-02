@@ -12,7 +12,7 @@ function SettingsSlug() {
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'imports', 'activity'];
+  const tabs = ['integrations', 'activity'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
@@ -57,11 +57,11 @@ function SettingsSlug() {
               label={<Translations text="ACTIVITY" />}
               component={Link}
               href="/settings/activity"
-              {...a11yProps(2)}
+              {...a11yProps(1)}
               sx={
                 downMd
-                  ? { borderBottom: tab === 2 ? '2px solid #1976d2' : 'none' }
-                  : { borderRight: tab === 2 ? '2px solid #1976d2' : 'none' }
+                  ? { borderBottom: tab === 1 ? '2px solid #1976d2' : 'none' }
+                  : { borderRight: tab === 1 ? '2px solid #1976d2' : 'none' }
               }
             />
             {/* <Link href="/settings/imports">
@@ -73,8 +73,8 @@ function SettingsSlug() {
             <TabPanel value={tab} index={0}>
               <Intigrations />
             </TabPanel>
-         
-            <TabPanel value={tab} index={2}>
+
+            <TabPanel value={tab} index={1}>
               <Page />
             </TabPanel>
           </Box>

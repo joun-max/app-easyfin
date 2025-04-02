@@ -128,7 +128,7 @@ const Organization = ({ profileData, user, profileId }) => {
 
     let sendData = {
       organization: {
-        haveCompany: data.isCompany,
+        haveCompany: data.haveCompany,
         impressumLink: data.impressumLink,
         impressum: data.impressum,
         org: {

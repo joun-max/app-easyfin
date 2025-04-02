@@ -80,119 +80,118 @@ const SteuerInformation = ({ profileData, user }) => {
   };
   return (
     <form onSubmit={formik.handleSubmit}>
-        <Grid container spacing={4}>
-          <Grid item xs={12} sm={12} md={6}>
-            <Typography as="label" display="block">
-              Steuer ID
-            </Typography>
-            <FormControl fullWidth>
-              <TextField
-                size="small"
-                name="taxId"
-                value={formik.values.taxId}
-                onChange={formik.handleChange}
-                error={formik.touched.taxId && Boolean(formik.errors.taxId)}
-                helperText={formik.touched.taxId && formik.errors.taxId}
-              />
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={12} md={6}>
-            <Typography as="label" display="block">
-              Unternehmensform
-            </Typography>
-            <FormControl size="small" fullWidth>
-              <Select
-                name="company_form"
-                onChange={formik.handleChange}
-                value={formik.values.company_form}
-                size="small">
-                <MenuItem value="Einzelunternehmen">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION1" />
-                </MenuItem>
-                <MenuItem value="Gesellschaft bürgerlichen Rechts (GbR)">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION2" />
-                </MenuItem>
-                <MenuItem value="Eingetragener Kaufmann (e.K.)">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION3" />
-                </MenuItem>
-                <MenuItem value="Offene Handelsgesellschaft (OHG)">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION4" />
-                </MenuItem>
-                <MenuItem value="Kommanditgesellschaft (KG)">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION5" />
-                </MenuItem>
-                <MenuItem value="GmbH">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION6" />
-                </MenuItem>
-                <MenuItem value="UG">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION7" />
-                </MenuItem>
-                <MenuItem value="Aktiengesellschaft (AG)">
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION8" />
-                </MenuItem>
-                <MenuItem value="GmbH & Co KG">
-                  {' '}
-                  <Translations text="COMPANY_FORM_OPTIONS.OPTION9" />
-                </MenuItem>
-              </Select>
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={12} md={6}>
-            <Typography as="label" display="block">
-              IBAN
-            </Typography>
-            <FormControl fullWidth>
-              <TextField
-                size="small"
-                name="iban"
-                value={formik.values.iban}
-                onChange={formik.handleChange}
-                error={formik.touched.iban && Boolean(formik.errors.iban)}
-                helperText={formik.touched.iban && formik.errors.iban}
-              />
-            </FormControl>
-          </Grid>
-          <Grid item xs={12} sm={12} md={6}>
-            <Typography as="label" display="block">
-              Empfehlung von
-            </Typography>
-            <FormControl fullWidth>
-              <TextField
-                size="small"
-                name="referred_from"
-                value={formik.values.referred_from}
-                onChange={formik.handleChange}
-                error={formik.touched.referred_from && Boolean(formik.errors.referred_from)}
-                helperText={formik.touched.referred_from && formik.errors.referred_from}
-              />
-            </FormControl>
-          </Grid>
-          <Grid item xs={12}>
-            <Typography as="label" display="block">
-              Gibt es Beteiligungen von Versicherungen von mehr als 10% an deinem Unternehmen?
-            </Typography>
-            <FormControl fullWidth>
-              <RadioGroup
-                row
-                value={formik.values.holding_over_10p}
-                name="simple-radio"
-                onChange={formik.handleChange}
-                aria-label="simple-radio">
-                <FormControlLabel value={true} control={<Radio />} label="Ja" />
-                <FormControlLabel value={false} control={<Radio />} label="Nein" />
-              </RadioGroup>
-            </FormControl>
-          </Grid>
-          <Grid xs={12}>
-            <Box textAlign="right">
-              <Button variant="contained" type="submit" disabled={loading}>
-                {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-                <Translations text="COMMON.SUBMIT" />
-              </Button>
-            </Box>
-          </Grid>
+      <Grid container spacing={4}>
+        <Grid item xs={12} sm={12} md={6}>
+          <Typography as="label" display="block">
+            Steuer ID
+          </Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="taxId"
+              value={formik.values.taxId}
+              onChange={formik.handleChange}
+              error={formik.touched.taxId && Boolean(formik.errors.taxId)}
+              helperText={formik.touched.taxId && formik.errors.taxId}
+            />
+          </FormControl>
         </Grid>
-   
+        <Grid item xs={12} sm={12} md={6}>
+          <Typography as="label" display="block">
+            Unternehmensform
+          </Typography>
+          <FormControl size="small" fullWidth>
+            <Select
+              name="company_form"
+              onChange={formik.handleChange}
+              value={formik.values.company_form}
+              size="small">
+              <MenuItem value="Einzelunternehmen">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION1" />
+              </MenuItem>
+              <MenuItem value="Gesellschaft bürgerlichen Rechts (GbR)">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION2" />
+              </MenuItem>
+              <MenuItem value="Eingetragener Kaufmann (e.K.)">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION3" />
+              </MenuItem>
+              <MenuItem value="Offene Handelsgesellschaft (OHG)">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION4" />
+              </MenuItem>
+              <MenuItem value="Kommanditgesellschaft (KG)">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION5" />
+              </MenuItem>
+              <MenuItem value="GmbH">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION6" />
+              </MenuItem>
+              <MenuItem value="UG">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION7" />
+              </MenuItem>
+              <MenuItem value="Aktiengesellschaft (AG)">
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION8" />
+              </MenuItem>
+              <MenuItem value="GmbH & Co KG">
+                {' '}
+                <Translations text="COMPANY_FORM_OPTIONS.OPTION9" />
+              </MenuItem>
+            </Select>
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={12} md={6}>
+          <Typography as="label" display="block">
+            IBAN
+          </Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="iban"
+              value={formik.values.iban}
+              onChange={formik.handleChange}
+              error={formik.touched.iban && Boolean(formik.errors.iban)}
+              helperText={formik.touched.iban && formik.errors.iban}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12} sm={12} md={6}>
+          <Typography as="label" display="block">
+            Empfehlung von
+          </Typography>
+          <FormControl fullWidth>
+            <TextField
+              size="small"
+              name="referred_from"
+              value={formik.values.referred_from}
+              onChange={formik.handleChange}
+              error={formik.touched.referred_from && Boolean(formik.errors.referred_from)}
+              helperText={formik.touched.referred_from && formik.errors.referred_from}
+            />
+          </FormControl>
+        </Grid>
+        <Grid item xs={12}>
+          <Typography as="label" display="block">
+            Gibt es Beteiligungen von Versicherungen von mehr als 10% an deinem Unternehmen?
+          </Typography>
+          <FormControl fullWidth>
+            <RadioGroup
+              row
+              value={formik.values.holding_over_10p}
+              name="holding_over_10p"
+              onChange={formik.handleChange}
+              aria-label="simple-radio">
+              <FormControlLabel value={true} control={<Radio />} label="Ja" />
+              <FormControlLabel value={false} control={<Radio />} label="Nein" />
+            </RadioGroup>
+          </FormControl>
+        </Grid>
+        <Grid xs={12}>
+          <Box textAlign="right">
+            <Button variant="contained" type="submit" disabled={loading}>
+              {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+              <Translations text="COMMON.SUBMIT" />
+            </Button>
+          </Box>
+        </Grid>
+      </Grid>
     </form>
   );
 };

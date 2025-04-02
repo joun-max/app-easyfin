@@ -35,22 +35,20 @@ function Settings(props) {
             label={<Translations text="ACTIVITY" />}
             component={Link}
             href="/settings/activity"
-            {...a11yProps(2)}
+            {...a11yProps(1)}
             sx={
               downMd
-                ? { borderRight: value === 2 ? '2px solid #1976d2' : 'none' }
-                : { borderBottom: value === 2 ? '2px solid #1976d2' : 'none' }
+                ? { borderRight: value === 1 ? '2px solid #1976d2' : 'none' }
+                : { borderBottom: value === 1 ? '2px solid #1976d2' : 'none' }
             }
           />
 
-          {/* <Link href="/settings/imports">
-            <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
-          </Link> */}
+         
         </Tabs>
         <TabPanel value={value} index={0}>
           <Intigrations />
         </TabPanel>
-        <TabPanel value={value} index={2}>
+        <TabPanel value={value} index={1}>
           <Page />
         </TabPanel>
       </Box>

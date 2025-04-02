@@ -17,7 +17,8 @@ import {
   Chip,
   Backdrop,
   CircularProgress,
-  useMediaQuery
+  useMediaQuery,
+  useTheme
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -61,6 +62,34 @@ const AllPartners = () => {
   const mediaDownXS = useMediaQuery((theme) => theme.breakpoints.down('sm'));
   const mediaDownMD = useMediaQuery((theme) => theme.breakpoints.down('lg'));
   const mediaUpLG = useMediaQuery((theme) => theme.breakpoints.up('lg'));
+  const [anchorElContact, setAnchorElContact] = React.useState({});
+  const [copied, setCopied] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
+  const theme = useTheme();
+
+  const handleCopy = (row, type) => {
+    if (row?.email && type === 'email') {
+      navigator.clipboard.writeText(row?.email);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+      }, 1500);
+    }
+    if (row?.phoneNumber && type === 'phone') {
+      navigator.clipboard.writeText(row?.phoneNumber);
+      setCopiedPhone(true);
+      setTimeout(() => {
+        setCopiedPhone(false);
+      }, 1500);
+    }
+  };
+
+  const handleContactClick = (id, event) => {
+    setAnchorElContact((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
+  const handleContactClose = (id) => {
+    setAnchorElContact((prev) => ({ ...prev, [id]: null }));
+  };
   const closeFilterSideBAr = () => {
     setFilterSideBar(false);
   };
@@ -358,29 +387,132 @@ const AllPartners = () => {
       sortable: false,
       renderCell: ({ row }) => {
         return (
-          <Tooltip placement="top" title={row?.email}>
-            <Typography
-              as="span"
+          <>
+            <Stack
+              onClick={(e) => handleContactClick(row.id, e)}
+              direction={'row'}
+              alignItems={'center'}
+              gap={2}
               sx={{
-                maxWidth: '200px',
-                width: 'fit-content',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis'
+                cursor: 'pointer',
+                '&:hover': { color: theme.palette.primary.main }
               }}>
-              {row?.email}
-            </Typography>
-          </Tooltip>
+              {row?.email && (
+                <Typography
+                  as="p"
+                  // href={`mailto:${row.email}`}
+                  variant="label2"
+                  sx={{
+                    cursor: 'pointer',
+                    color: 'inherit'
+                    // '&:hover': { color: theme.palette.primary.main }
+                  }}>
+                  <Icon icon="line-md:email" width="25" height="25" />
+                </Typography>
+              )}
+              {row?.phoneNumber && row?.phoneNumber.trim() !== '' && (
+                <Typography
+                  as="p"
+                  // href={`tel:${row.phone}`}
+                  variant="label2"
+                  sx={{
+                    cursor: 'pointer',
+                    color: 'inherit'
+                    // '&:hover': { color: theme.palette.primary.main }
+                  }}>
+                  <Icon icon="line-md:phone" width="25" height="25" />
+                </Typography>
+              )}
+            </Stack>
+            {(row?.email || row?.phoneNumber) && (
+              <Box>
+                <Menu
+                  id={`b-${row.id}`}
+                  anchorEl={anchorElContact[row.id]}
+                  open={Boolean(anchorElContact[row.id])}
+                  onClose={(e) => handleContactClose(row.id, e)}
+                  MenuListProps={{
+                    'aria-labelledby': 'basic-button'
+                  }}>
+                  {row?.email && (
+                    <MenuItem
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                      onClick={(e) => {
+                        handleActionClose(row.id, e);
+                      }}>
+                      <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
+                        <Icon
+                          icon="line-md:email"
+                          width="18"
+                          height="18"
+                          style={{ marginRight: '5px' }}
+                        />
+                        {row?.email}
+                      </Link>
+                      <IconButton
+                        onClick={() => handleCopy(row, 'email')}
+                        size="small"
+                        style={{ marginLeft: '15px' }}>
+                        <Icon
+                          icon={copied ? 'mdi:check' : 'mdi:content-copy'}
+                          width="18"
+                          height="18"
+                        />
+                      </IconButton>{' '}
+                    </MenuItem>
+                  )}
+                  {row?.phoneNumber && row?.phoneNumber.trim() !== '' && (
+                    <MenuItem
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                      onClick={(e) => {
+                        handleActionClose(row.id, e);
+                      }}>
+                      <Link href={`tel:${row.phoneNumber}`} style={{ display: 'block' }}>
+                        <Icon
+                          icon="line-md:phone"
+                          width="18"
+                          height="18"
+                          style={{ marginRight: '5px' }}
+                        />
+                        {row?.phoneNumber}
+                      </Link>
+                      <IconButton
+                        onClick={() => handleCopy(row, 'phone')}
+                        size="small"
+                        style={{ marginLeft: '15px' }}>
+                        <Icon
+                          icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
+                          width="18"
+                          height="18"
+                        />
+                      </IconButton>
+                    </MenuItem>
+                  )}
+                </Menu>
+              </Box>
+            )}
+          </>
         );
       }
     },
     {
-      field: 'phoneNumber',
-      headerName: <Translations text="COMMON.PHONE" />,
+      field: 'fax',
+      headerName: 'Fax',
       width: 150,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-        return <Typography as="span">{row?.phoneNumber}</Typography>;
+        return <Typography as="span">{row?.fax}</Typography>;
+      }
+    },
+    {
+      field: 'dob',
+      headerName: <Translations text="COMMON.DOB" />,
+      width: 150,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        return <Typography as="span">{moment(row?.dob).format('MMM DD, YYYY')}</Typography>;
       }
     },
     {
@@ -736,8 +868,8 @@ const AllPartners = () => {
         <CardContent sx={{ padding: 0 }}>
           <DataGrid
             getRowId={(row) => row.id}
-            autoHeight
-            rowHeight={62}
+            sx={{ height: 640 }}
+            rowHeight={52}
             rows={rows}
             columns={columns}
             rowCount={totalRow}

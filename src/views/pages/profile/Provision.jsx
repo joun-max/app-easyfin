@@ -36,6 +36,7 @@ const Provision = ({ profileData, user, profileId }) => {
   const [editBank, setEditBank] = useState(null);
   const [editBankIndex, setEditBankIndex] = useState(null);
   const [fileLoader, setFileLoader] = useState(false);
+  const [fileLoaderF, setFileLoaderF] = useState(false);
   const [baufixDoc, setBaufixDoc] = useState(null);
   const [forumnDoc, setForumnDoc] = useState(null);
   const handleEditBank = (e, i) => {
@@ -257,7 +258,7 @@ const Provision = ({ profileData, user, profileId }) => {
       return;
     }
     try {
-      setFileLoader(true);
+      setFileLoaderF(true);
       let formData = new FormData();
       formData.append('baufinexStatusProof', file);
       let res = await uploadBaufinexStatus(profileId, formData);
@@ -268,7 +269,7 @@ const Provision = ({ profileData, user, profileId }) => {
         toast.success('Erfolgreich hochgeladen ', {
           position: toast.POSITION.BOTTOM_LEFT
         });
-        setFileLoader(false);
+        setFileLoaderF(false);
       } else if (res.code === 400) {
         // Bad request handling
         toast.error('Ungültige Daten übermittelt', {
@@ -285,9 +286,9 @@ const Provision = ({ profileData, user, profileId }) => {
           position: toast.POSITION.BOTTOM_LEFT
         });
       }
-      setFileLoader(false);
+      setFileLoaderF(false);
     } catch (err) {
-      setFileLoader(false);
+      setFileLoaderF(false);
       if (err.response && err.response.status === 500) {
         // Server error
         toast.error('Server error occurred', {
@@ -521,7 +522,7 @@ const Provision = ({ profileData, user, profileId }) => {
                             </Button>
                           </Link>
                         </Box>
-                        <Box>{fileLoader ? <CircularProgress size={20} /> : baufixDoc?.name}</Box>
+                        <Box>{fileLoaderF ? <CircularProgress size={20} /> : baufixDoc?.name}</Box>
                         <Box>
                           <label htmlFor="baufixProof" style={{ cursor: 'pointer' }}>
                             <input
