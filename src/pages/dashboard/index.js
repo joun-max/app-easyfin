@@ -27,6 +27,7 @@ import ErrorBoundary from '@/services/ErrorBoundary';
 import Image from 'next/image';
 import { EuropaceLogin, EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
 import Link from 'next/link';
+import { toast } from 'react-toastify';
 
 const Dashboard = () => {
   const [integrations, seIntegrations] = useState([]);

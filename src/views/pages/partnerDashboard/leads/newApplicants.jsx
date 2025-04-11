@@ -66,6 +66,7 @@ import LoanListHeader from './LoanListHeader';
 import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import configs from '@/configs/config';
 
 const NewApplicants = ({ customers, partners }) => {
   const theme = useTheme();
@@ -1083,6 +1084,25 @@ const NewApplicants = ({ customers, partners }) => {
                                   />
                                   Stage change
                                 </MenuItem>
+                                <Link
+                                  href={`${configs.api}/customers/${row?.id}/generate-pdf`}
+                                  target="_blank">
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="teenyicons:pdf-outline"
+                                      width="18px"
+                                      height="18px"
+                                      style={{ marginRight: '8px' }}
+                                    />
+                                    Neue Selbstauskunft
+                                  </MenuItem>
+                                </Link>
                                 <MenuItem
                                   sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                   onClick={(e) => {

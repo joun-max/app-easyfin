@@ -58,6 +58,7 @@ import SideBarHeader from '@/views/components/SideBarHeader';
 import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import DialogAlert from '@/views/components/DialogAlert';
 import StageChange from '@/views/components/forms/StageChange';
+import configs from '@/configs/config';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -631,6 +632,15 @@ function LoanApplication({ id }) {
                     <Icon icon="icon-park-outline:switch" style={{ marginRight: '8px' }} />
                     Stage change
                   </MenuItem>
+                  <Link href={`${configs.api}/customers/${id}/generate-pdf`} target="_blank">
+                    <MenuItem
+                      onClick={(e) => {
+                        handleActionClose(id, e);
+                      }}>
+                      <Icon icon="teenyicons:pdf-outline" style={{ marginRight: '8px' }} />
+                      Neue Selbstauskunft
+                    </MenuItem>
+                  </Link>
                   <MenuItem
                     sx={{ color: '#f00' }}
                     onClick={(e) => {
