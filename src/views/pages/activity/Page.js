@@ -13,6 +13,7 @@ import { getActivityLogs } from '@/services/api/private';
 import moment from 'moment';
 import Image from 'next/image';
 import { useAuth } from '@/hooks/useAuth';
+import LocalServices from '@/services/LocalServices';
 
 const Page = ({ titleSection = true, more = true }) => {
   const { setRecentActivity, recentActivity } = useAuth();
@@ -159,20 +160,6 @@ const Page = ({ titleSection = true, more = true }) => {
                                 alignItems: 'center',
                                 fontWeight: 'bold'
                               }}>
-                              {/* <Box
-                                  sx={{
-                                    display: 'flex',
-                                    justifyContent: 'center',
-                                    alignItems: 'center'
-                                  }}>
-                                  <Image
-                                    src={activity?.userId?.avatar?.url}
-                                    width={20}
-                                    height={20}
-                                    style={{ objectFit: 'contain' }}
-                                    alt={'userProfle'}
-                                  />
-                                </Box> */}
                               {accountName(
                                 activity?.userRoleId?.userId?.firstName ?? '',
                                 activity?.userRoleId?.userId?.lastName ?? ''
@@ -201,6 +188,7 @@ const Page = ({ titleSection = true, more = true }) => {
                               marginTop: '0 !important'
                             }}>
                             <ActivityTemplate
+                              loggedInUser={LocalServices.getServices('user')?.roleId}
                               eventType={activity?.eventType}
                               modelType={activity?.module}
                               moduleId={activity?.moduleId}
@@ -282,6 +270,7 @@ const Page = ({ titleSection = true, more = true }) => {
                           <TimelineContent
                             sx={{ padding: '0 16px 6px !important', marginTop: '0 !important' }}>
                             <ActivityTemplate
+                              loggedInUser={LocalServices.getServices('user')?.roleId}
                               eventType={activity?.eventType}
                               modelType={activity?.module}
                               moduleId={activity?.moduleId}
@@ -361,7 +350,7 @@ const Page = ({ titleSection = true, more = true }) => {
                                       </svg>
                                     )}
                                   </TimelineDot>
-                                  {Object.keys(activities?.older).length !== index + 1 && (
+                                  {activities?.older[oldActivity].length !== index + 1 && (
                                     <TimelineConnector />
                                   )}
                                 </TimelineSeparator>
@@ -371,6 +360,7 @@ const Page = ({ titleSection = true, more = true }) => {
                                     marginTop: '0 !important'
                                   }}>
                                   <ActivityTemplate
+                                    loggedInUser={LocalServices.getServices('user')?.roleId}
                                     eventType={activity?.eventType}
                                     modelType={activity?.module}
                                     moduleId={activity?.moduleId}

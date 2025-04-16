@@ -7,6 +7,7 @@ import moment from 'moment';
 import React from 'react';
 
 const ActivityTemplate = ({
+  loggedInUser,
   eventType,
   modelType,
   metaData,
@@ -15,6 +16,8 @@ const ActivityTemplate = ({
   userRoleId,
   createdAt
 }) => {
+  let link = loggedInUser === userRoleId ? `/profile` : `/partner/${userRoleId}/show`;
+
   if (modelType === 'LOAN_APPLICATION') {
     if (eventType === EventTypeEnum.CREATED) {
       return (
@@ -23,9 +26,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -49,9 +50,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -75,9 +74,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -101,11 +98,12 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
-              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
-            </Link>
+            {metaData?.firstName && (
+              <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+                {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
+              </Link>
+            )}
+
             <Typography
               as="span"
               variant="label2"
@@ -127,9 +125,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -153,9 +149,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             {metaData?.newStage ? (
@@ -192,9 +186,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -219,9 +211,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -246,9 +236,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.user?.name ?? 'John doe'}
             </Link>
             <Typography
@@ -275,9 +263,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -304,9 +290,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -333,9 +317,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -368,9 +350,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -400,9 +380,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -433,9 +411,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -465,9 +441,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -495,9 +469,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Typography as="p" variant="label1">
-            <Link
-              href={`/partner/${userRoleId}/show`}
-              style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
               {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
             </Link>
             <Typography
@@ -522,43 +494,63 @@ const ActivityTemplate = ({
   if (modelType === 'USER') {
     if (eventType === EventTypeEnum.LOGIN) {
       return (
-        <Login
-          partnerLink={`/partner/${userRoleId}/show`}
-          name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
-          createdAt={createdAt}
-        />
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Login
+            partnerLink={`/partner/${userRoleId}/show`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+          />
+        </>
       );
     }
     if (eventType === EventTypeEnum.ACCEPT_INVITE) {
       return (
-        <AcceptInvite
-          partnerLink={''}
-          name={`${metaData?.invited ?? ''}`}
-          createdAt={createdAt}
-          invitedBy={metaData?.invitedBy}
-        />
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <AcceptInvite
+            partnerLink={''}
+            name={`${metaData?.invited ?? ''}`}
+            createdAt={createdAt}
+            invitedBy={metaData?.invitedBy}
+          />
+        </>
       );
     }
   }
   if (modelType === 'ONBOARDING') {
     if (eventType === EventTypeEnum.ONBOARDING) {
       return (
-        <OnBoarding
-          partnerLink={null}
-          name={`${metaData?.name ?? ''}`}
-          createdAt={createdAt}
-          metaData={metaData}
-        />
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <OnBoarding
+            partnerLink={null}
+            name={`${metaData?.name ?? ''}`}
+            createdAt={createdAt}
+            metaData={metaData}
+          />
+        </>
       );
     }
     if (eventType === EventTypeEnum.ONBORDING_COMPLETED) {
       return (
-        <OnBoarding
-          partnerLink={null}
-          name={`${metaData?.name ?? ''}`}
-          createdAt={createdAt}
-          metaData={metaData}
-        />
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <OnBoarding
+            partnerLink={null}
+            name={`${metaData?.name ?? ''}`}
+            createdAt={createdAt}
+            metaData={metaData}
+          />
+        </>
       );
     }
   }
@@ -566,9 +558,7 @@ const ActivityTemplate = ({
   return (
     <>
       <Typography as="p" variant="label1">
-        <Link
-          href={`/partner/${userRoleId}/show`}
-          style={{ marginRight: '8px', textDecoration: 'underline' }}>
+        <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
           {metaData?.user?.name ?? 'John doe'}
         </Link>
         <Typography

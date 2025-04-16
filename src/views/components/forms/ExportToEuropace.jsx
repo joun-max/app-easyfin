@@ -663,11 +663,12 @@ function ExportToEuropace({ application, close }) {
                           </Box>
                           <Box>
                             <Typography as="label" fontSize={'14px'} htmlFor={`${data.caseId}`}>
-                              we find some diffrence in{' '}
+                              Wir haben unterschiedliche Informationen über deinen Kunden in deinem{' '}
                               <Typography as="span" fontWeight={600}>
                                 {data.label}
                               </Typography>{' '}
-                              in data of what in europace, review before export.
+                              account festgestellt. Bitte überprüfe die Daten bevor du Sie
+                              exportierst.
                             </Typography>
                           </Box>
                         </Stack>

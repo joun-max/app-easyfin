@@ -65,6 +65,7 @@ const AllPartners = () => {
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedFax, setCopiedFax] = useState(false);
   const theme = useTheme();
 
   const handleCopy = (row, type) => {
@@ -80,6 +81,13 @@ const AllPartners = () => {
       setCopiedPhone(true);
       setTimeout(() => {
         setCopiedPhone(false);
+      }, 1500);
+    }
+    if (row?.fax && type === 'fax') {
+      navigator.clipboard.writeText(row?.fax);
+      setCopiedFax(true);
+      setTimeout(() => {
+        setCopiedFax(false);
       }, 1500);
     }
   };
@@ -381,8 +389,8 @@ const AllPartners = () => {
 
     {
       field: 'email',
-      headerName: <Translations text="COMMON.EMAIL" />,
-      width: 230,
+      headerName: <Translations text="COMMON.CONTACT" />,
+      width: 130,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
@@ -488,21 +496,40 @@ const AllPartners = () => {
                       </IconButton>
                     </MenuItem>
                   )}
+                  {row?.fax && (
+                    <MenuItem
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                      onClick={(e) => {
+                        handleActionClose(row.id, e);
+                      }}>
+                      <Box>
+                        <Icon
+                          icon="cil:fax"
+                          width="18"
+                          height="18"
+                          style={{ marginRight: '5px' }}
+                        />
+
+                        {row?.fax}
+                      </Box>
+
+                      <IconButton
+                        onClick={() => handleCopy(row, 'fax')}
+                        size="small"
+                        style={{ marginLeft: '15px' }}>
+                        <Icon
+                          icon={copiedFax ? 'mdi:check' : 'mdi:content-copy'}
+                          width="18"
+                          height="18"
+                        />
+                      </IconButton>
+                    </MenuItem>
+                  )}
                 </Menu>
               </Box>
             )}
           </>
         );
-      }
-    },
-    {
-      field: 'fax',
-      headerName: 'Fax',
-      width: 150,
-      disableColumnMenu: true,
-      sortable: false,
-      renderCell: ({ row }) => {
-        return <Typography as="span">{row?.fax}</Typography>;
       }
     },
     {
