@@ -67,7 +67,7 @@ const Page = ({ titleSection = true, more = true }) => {
               mergedOlder[date] = newLogs.older[date];
             }
           });
-          console.log(prev.older, newLogs.older);
+        
           return {
             today: [...prev.today, ...newLogs.today],
             yesterday: [...prev.yesterday, ...newLogs.yesterday],

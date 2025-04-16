@@ -356,7 +356,7 @@ function LoanApplication({ id }) {
     }
 
     if (submitForms && Object.keys(changesData).length > 0) {
-      console.log(changesData);
+     
       setSaving(true);
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
