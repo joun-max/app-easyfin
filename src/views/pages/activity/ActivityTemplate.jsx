@@ -1,4 +1,4 @@
-import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import { EventTypeEnum, EventTypeName, LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
 import OnBoarding from '@/views/components/activity/onBoarding/OnBoarding';
 import AcceptInvite from '@/views/components/activity/userModule/AcceptInvite';
 import Login from '@/views/components/activity/userModule/Login';
@@ -16,10 +16,13 @@ const ActivityTemplate = ({
   createdAt
 }) => {
   if (modelType === 'LOAN_APPLICATION') {
-    if (eventType === 'CREATED') {
+    if (eventType === EventTypeEnum.CREATED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -39,10 +42,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'UPDATED') {
+    } else if (eventType === EventTypeEnum.UPDATED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -62,10 +68,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'DELETED') {
+    } else if (eventType === EventTypeEnum.DELETED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -85,10 +94,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'CREATED_FROM_EP2') {
+    } else if (eventType === EventTypeEnum.CREATED_FROM_EP2) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -108,10 +120,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'ARCHIVED') {
+    } else if (eventType === EventTypeEnum.ARCHIVED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -131,10 +146,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'STATUS_CHANGED') {
+    } else if (eventType === EventTypeEnum.STATUS_CHANGED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -167,10 +185,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'EXPORTED') {
+    } else if (eventType === EventTypeEnum.STATUS_CHANGED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -191,10 +212,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'ADVISORY_CHANGED') {
+    } else if (eventType === EventTypeEnum.ADVISORY_CHANGED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -218,7 +242,10 @@ const ActivityTemplate = ({
     } else {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -241,10 +268,13 @@ const ActivityTemplate = ({
     return <></>;
   }
   if (modelType === 'COMPANY_USER_INVITES') {
-    if (eventType === 'INVITE_DELETE') {
+    if (eventType === EventTypeEnum.INVITE_DELETE) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -267,10 +297,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'PARTNER_INVITE') {
+    } else if (eventType === EventTypeEnum.PARTNER_INVITE) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -293,10 +326,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'RESEND_INVITE') {
+    } else if (eventType === EventTypeEnum.RESEND_INVITE) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -325,10 +361,13 @@ const ActivityTemplate = ({
   }
 
   if (modelType === 'PARTNER') {
-    if (eventType === 'PARTNER_APPROVED') {
+    if (eventType === EventTypeEnum.PARTNER_APPROVED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -354,10 +393,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'PARTNER_REVISION') {
+    } else if (eventType === EventTypeEnum.PARTNER_REVISION) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -384,10 +426,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'PARTNER_DECLINED') {
+    } else if (eventType === EventTypeEnum.PARTNER_DECLINED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -413,10 +458,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'PARTNER_ARCHIVED') {
+    } else if (eventType === EventTypeEnum.PARTNER_ARCHIVED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -440,10 +488,13 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
-    } else if (eventType === 'PARTNER_INVITE_RECOMMENDED') {
+    } else if (eventType === EventTypeEnum.PARTNER_INVITE_RECOMMENDED) {
       return (
         <>
-          <Typography as="p" variant="body2">
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
             <Link
               href={`/partner/${userRoleId}/show`}
               style={{ marginRight: '8px', textDecoration: 'underline' }}>
@@ -469,7 +520,7 @@ const ActivityTemplate = ({
     }
   }
   if (modelType === 'USER') {
-    if (eventType === 'LOGIN') {
+    if (eventType === EventTypeEnum.LOGIN) {
       return (
         <Login
           partnerLink={`/partner/${userRoleId}/show`}
@@ -478,7 +529,7 @@ const ActivityTemplate = ({
         />
       );
     }
-    if (eventType === 'ACCEPT_INVITE') {
+    if (eventType === EventTypeEnum.ACCEPT_INVITE) {
       return (
         <AcceptInvite
           partnerLink={''}
@@ -490,7 +541,7 @@ const ActivityTemplate = ({
     }
   }
   if (modelType === 'ONBOARDING') {
-    if (eventType === 'ONBOARDING') {
+    if (eventType === EventTypeEnum.ONBOARDING) {
       return (
         <OnBoarding
           partnerLink={null}
@@ -500,7 +551,7 @@ const ActivityTemplate = ({
         />
       );
     }
-    if (eventType === 'ONBOARDING_COMPLETED') {
+    if (eventType === EventTypeEnum.ONBORDING_COMPLETED) {
       return (
         <OnBoarding
           partnerLink={null}
@@ -514,7 +565,7 @@ const ActivityTemplate = ({
 
   return (
     <>
-      <Typography as="p" variant="body2">
+      <Typography as="p" variant="label1">
         <Link
           href={`/partner/${userRoleId}/show`}
           style={{ marginRight: '8px', textDecoration: 'underline' }}>

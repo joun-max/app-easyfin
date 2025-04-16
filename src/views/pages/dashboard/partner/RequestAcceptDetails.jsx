@@ -35,6 +35,7 @@ import Translations from '@/layouts/components/Translations';
 import CommentOnPartnerDetails from '@/views/components/CommentOnPartnerDetails';
 import VerifyContent from '@/views/components/VerifyContent';
 import CommentBox from '@/views/components/CommentBox';
+import { countries, getCountryName } from '@/utils/hepler';
 
 function RequestAcceptDetails({ id }) {
   const [loading, setLoading] = useState(false);
@@ -143,10 +144,6 @@ function RequestAcceptDetails({ id }) {
   }, [id]);
 
   const getDetails = () => {
-    toast.error('Email is not registered with us.', {
-      position: toast.POSITION.BOTTOM_RIGHT
-    });
-
     setLoading(true);
     showPartnerApi(id)
       .then((res) => {
@@ -438,7 +435,7 @@ function RequestAcceptDetails({ id }) {
                       </Typography>
                       <Typography as="p" fontWeight={500}>
                         <Tooltip title="DD/MM/YYYY" placement="top">
-                          {moment(data.dob).format('DD/MM/YYYY')}
+                          {moment(data.dob).format('DD.MM.YYYY')}
                         </Tooltip>
                       </Typography>
                     </Stack>
@@ -452,7 +449,7 @@ function RequestAcceptDetails({ id }) {
                   <Stack gap={3} mt={2}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'150px'}>
-                        <Translations text="COMMON.ADDRESS.HOUSE_NO" />
+                        <Translations text="COMMON.ADDRESS.HOUSE_NO_2" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -502,7 +499,7 @@ function RequestAcceptDetails({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data?.address?.country}
+                        {data?.address?.country ? getCountryName(data?.address?.country, 3) : ''}
                       </Typography>
                     </Stack>
                   </Stack>
@@ -628,7 +625,7 @@ function RequestAcceptDetails({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('taxInfo')}>
-                  steuerinformation
+                  Steuerinformationen
                 </Typography>
               </Box>
             </Stack>
@@ -693,7 +690,7 @@ function RequestAcceptDetails({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('taxInfo')}>
-                  Document
+                  Dokumente
                 </Typography>
               </Box>
             </Stack>
@@ -1083,7 +1080,7 @@ function RequestAcceptDetails({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('organization')}>
-                  Organization
+                  Organisation
                 </Typography>
               </Box>
             </Stack>

@@ -1,5 +1,5 @@
 import { CustomerGetAddresses, DeleteAddress } from '@/services/api/private/Customer';
-import { formatAddress } from '@/utils/hepler';
+import { formatAddress, formatAddress2 } from '@/utils/hepler';
 import AddNewAddress from '@/views/components/forms/AddNewAddress';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
@@ -29,6 +29,7 @@ function Adressen(props) {
   const [loading, setLoading] = useState(false);
   const [deleteAlert, setDeleteAlert] = useState(false);
   const [addressToDelete, setAddressToDelete] = useState(null);
+  const [mainAddress, setMainAddress] = useState({});
 
   const openDeleteAlert = (contact) => {
     setAddressToDelete(contact);
@@ -59,6 +60,10 @@ function Adressen(props) {
       let res = await CustomerGetAddresses(props.id);
       if (res && res.success) {
         setLoading(false);
+
+        let mainAdd = res.data.addresses && res.data.addresses.find((item) => item.isMain);
+
+        setMainAddress(mainAdd);
         setAddresses(res.data.addresses);
       } else {
         setLoading(false);
@@ -155,7 +160,8 @@ function Adressen(props) {
                 </Typography>
               </Box>
             </Stack>
-            <Typography mb={8}>von-Martels-Straße, 48683 Ahaus Deutschland</Typography>
+
+            <Typography mb={8}>{formatAddress2(mainAddress)}</Typography>
 
             <Button variant="outlined" onClick={handleOpen}>
               Bearbeiten{' '}
@@ -177,11 +183,11 @@ function Adressen(props) {
                         textAlign: 'center',
                         borderRadius: '4px'
                       })}>
-                      {address['type'].charAt(0)}
+                      {address['type'] && address['type']?.charAt(0)}
                     </Typography>
                   </Box>
                   <Box>
-                    <Typography variant="body1">{formatAddress(address)}</Typography>
+                    <Typography variant="body1">{formatAddress2(address)}</Typography>
                   </Box>
                   <Box marginLeft="auto">
                     <Button

@@ -195,7 +195,11 @@ const Page = ({ titleSection = true, more = true }) => {
                             </TimelineDot>
                             {activities.today.length !== index + 1 && <TimelineConnector />}
                           </TimelineSeparator>
-                          <TimelineContent>
+                          <TimelineContent
+                            sx={{
+                              padding: '0 16px 6px !important',
+                              marginTop: '0 !important'
+                            }}>
                             <ActivityTemplate
                               eventType={activity?.eventType}
                               modelType={activity?.module}
@@ -275,7 +279,8 @@ const Page = ({ titleSection = true, more = true }) => {
                             </TimelineDot>
                             {activities.yesterday.length !== index + 1 && <TimelineConnector />}
                           </TimelineSeparator>
-                          <TimelineContent>
+                          <TimelineContent
+                            sx={{ padding: '0 16px 6px !important', marginTop: '0 !important' }}>
                             <ActivityTemplate
                               eventType={activity?.eventType}
                               modelType={activity?.module}
@@ -360,7 +365,11 @@ const Page = ({ titleSection = true, more = true }) => {
                                     <TimelineConnector />
                                   )}
                                 </TimelineSeparator>
-                                <TimelineContent>
+                                <TimelineContent
+                                  sx={{
+                                    padding: '0 16px 6px !important',
+                                    marginTop: '0 !important'
+                                  }}>
                                   <ActivityTemplate
                                     eventType={activity?.eventType}
                                     modelType={activity?.module}

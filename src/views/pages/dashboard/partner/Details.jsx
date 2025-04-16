@@ -36,6 +36,7 @@ import VerifyContent from '@/views/components/VerifyContent';
 import CommentBox from '@/views/components/CommentBox';
 import DialogAlert from '@/views/components/DialogAlert';
 import { useAuth } from '@/hooks/useAuth';
+import { countries, getCountryName } from '@/utils/hepler';
 // keys = DECLINE,APPROVE,REVISION
 function Details({ id }) {
   const { getRole, user } = useAuth();
@@ -537,7 +538,7 @@ function Details({ id }) {
                       </Typography>
                       <Typography as="p" fontWeight={500}>
                         <Tooltip title="DD/MM/YYYY" placement="top">
-                          {moment(data.dob).format('DD/MM/YYYY')}
+                          {moment(data.dob).format('DD.MM.YYYY')}
                         </Tooltip>
                       </Typography>
                       <CommentBox
@@ -661,7 +662,7 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data?.address?.country}
+                        {data?.address?.country ? getCountryName(data?.address?.country,3) : ''}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
@@ -928,7 +929,7 @@ function Details({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('taxInfo')}>
-                  steuer Informationen
+                  Steuerinformationen
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'row' }}>
@@ -1078,7 +1079,7 @@ function Details({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('document')}>
-                  Document
+                  Dokumente
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'row' }}>
@@ -1728,7 +1729,7 @@ function Details({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('organization')}>
-                  Organization
+                  Organisation
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'row' }}>

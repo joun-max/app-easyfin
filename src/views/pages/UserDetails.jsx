@@ -30,9 +30,7 @@ function Details({ id }) {
   }, [id]);
 
   const getDetails = () => {
-    toast.error('Email is not registered with us.', {
-      position: toast.POSITION.BOTTOM_RIGHT
-    });
+   
 
     setLoading(true);
     ShowCompanyApi(id)

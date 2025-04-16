@@ -7,7 +7,7 @@ import {
   RemoveRelationship
 } from '@/services/api/private/Customer';
 import ErrorBoundary from '@/services/ErrorBoundary';
-import { formatPhoneNumber, groupByType } from '@/utils/hepler';
+import { formatPhoneNumber, getCountryName, groupByType } from '@/utils/hepler';
 import Dcard from '@/views/components/Cards/Dcard';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
@@ -40,6 +40,10 @@ import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import { CsFormLabel } from '@/@core/components/styledComponents';
 import { BusinessRelationshipEnum, RelationshipEnum } from '@/utils/LoanAppEnums ';
+import moment from 'moment';
+import GerneralCustomer from '@/views/pages/customers/GerneralCustomer';
+import BusinesCustomer from '@/views/pages/customers/BusinesCustomer';
+import EditOverview from '@/views/pages/customers/EditOverview';
 
 function Overview(props) {
   const dispatch = useDispatch();
@@ -49,11 +53,19 @@ function Overview(props) {
   const [relationShipEl, setRelationShipEl] = useState(false);
   const { customers, addAllCustomer } = useAuth();
   const [reload, setReload] = useState(false);
+  const [isMainaddress, setIsMainAddress] = useState(false);
+  const [editOverview, setEditOverview] = useState(false);
 
   const initialValues = {
     customer: '',
     relationshipType: '',
     value: ''
+  };
+
+  const handleEditOpen = () => setEditOverview(true);
+  const handleEdiClose = () => {
+    setReload((prev) => !prev);
+    setEditOverview(false);
   };
 
   const schema = yup.object().shape({
@@ -134,6 +146,10 @@ function Overview(props) {
     try {
       let profile = await CustomerOverview(props.id);
       if (profile && profile.success) {
+        let isMainAddress =
+          Array.isArray(profile?.data?.profile?.data?.addresses) &&
+          profile?.data?.profile?.data?.addresses.find((item) => item?.isMain);
+        setIsMainAddress(isMainAddress);
         dispatch(setSingleCustomer(profile.data.profile));
         if (profile.data.profile.contacts) {
           let contactGroup = groupByType(profile.data.profile.contacts, '@type');
@@ -179,7 +195,7 @@ function Overview(props) {
     if (props.id) {
       getOverview();
     }
-  }, [dispatch]);
+  }, [dispatch, reload]);
 
   return (
     <>
@@ -438,11 +454,11 @@ function Overview(props) {
                 <Typography variant="h6">
                   {overview?.data?.['@type'] === 'GENERAL' ? (
                     <>
-                      {overview?.data?.firstName ? overview?.data?.firstName : 'John'}
-                      {overview?.data?.lastName ? overview.lastName : 'doe'}
+                      {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
+                      {overview?.data?.lastName ? overview?.data?.lastName : 'doe'}
                     </>
                   ) : (
-                    <>{overview?.data?.company ? overview?.data?.company : 'Compnay name'}</>
+                    <>{overview?.data?.company ? overview?.data?.company : 'Company Name'}</>
                   )}
                 </Typography>
               </Box>
@@ -457,8 +473,8 @@ function Overview(props) {
                 <ErrorBoundary>
                   {overview?.data?.['@type'] === 'GENERAL' ? (
                     <>
-                      {overview?.data?.firstName ? overview?.data?.firstName : 'John'}
-                      {overview?.data?.lastName ? overview.lastName : 'doe'}
+                      {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
+                      {overview?.data?.lastName ? overview?.data?.lastName : 'doe'}
                     </>
                   ) : (
                     <>{overview?.data?.company ? overview?.data?.company : 'Compnay name'}</>
@@ -467,13 +483,14 @@ function Overview(props) {
               </Typography>
               <Typography my={6}>Hauptwohnsitz:</Typography>
               <Typography mb={2} variant="label1">
-                Untermarkt 21
+                {!isMainaddress && 'Kein Hauptwohnsitz'}
+                {isMainaddress?.street} {isMainaddress?.address1}
               </Typography>
               <Typography mb={2} variant="label1">
-                65589 Hadamar
+                {isMainaddress?.zipCode} {isMainaddress?.city}
               </Typography>
               <Typography mb={8} variant="label1">
-                Deutschland
+                {getCountryName(isMainaddress?.country, 2)}
               </Typography>
 
               <Stack direction="row" gap={'4rem'} alignItems="center">
@@ -489,18 +506,24 @@ function Overview(props) {
                   <Icon icon="raphael:chat" width={25} />
                   <Typography>per Sie</Typography>
                 </Box>
-                <Box
-                  sx={{
-                    display: 'flex',
-                    border: '1px solid #eee',
-                    backgroundColor: '#f5f5f5',
-                    borderRadius: '4px',
-                    padding: '10px 18px',
-                    gap: '10px'
-                  }}>
-                  <Icon icon="majesticons:cake-line" width={25} />
-                  <Typography>35</Typography>
-                </Box>
+                {overview?.data?.dob && (
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      border: '1px solid #eee',
+                      backgroundColor: '#f5f5f5',
+                      borderRadius: '4px',
+                      padding: '10px 18px',
+                      gap: '10px'
+                    }}>
+                    <Icon icon="majesticons:cake-line" width={25} />
+                    <Typography>
+                      {overview?.data?.dob
+                        ? moment().diff(overview?.data?.dob, 'years', false)
+                        : ''}
+                    </Typography>
+                  </Box>
+                )}
               </Stack>
               <Typography mt={8}>Verträge:</Typography>
               <Stack
@@ -527,27 +550,58 @@ function Overview(props) {
             <Grid item xs={12} sm={6}>
               <Box mb={6}>
                 <Typography>Vermittler:</Typography>
-                <Typography variant="h6">
-                  2815DC - KH24 Service GmbH <Chip label="Betreuer" color="primary" />
-                </Typography>
+                {overview?.data?.mediator ? (
+                  <Typography variant="h6">
+                    {overview?.data?.mediator?.profileId?.profileId}{' '}
+                    {overview?.data?.mediator?.userId?.firstName
+                      ? ' - ' + overview?.data?.mediator?.userId?.firstName
+                      : ''}{' '}
+                    {overview?.data?.mediator?.userId?.lastName
+                      ? overview?.data?.mediator?.userId?.lastName
+                      : ''}
+                    <Chip label="Betreuer" color="primary" sx={{ marginLeft: '.85rem' }} />
+                  </Typography>
+                ) : (
+                  'Kein Vermittler'
+                )}
               </Box>
               <Box mb={6}>
-                <Typography>Geburtsdatum::</Typography>
-                <Typography variant="h6">11.04.1989</Typography>
+                <Typography>
+                  {overview?.data?.['@type'] === 'GENERAL' ? 'Geburtsdatum' : 'Ursprungsdatum'}:
+                </Typography>
+                {overview?.data?.['@type'] === 'GENERAL' && (
+                  <Typography variant="h6">
+                    {overview?.data?.dob
+                      ? moment(overview?.data?.dob).format('DD.MM.YYYY')
+                      : 'Kein Geburtsdatum'}
+                  </Typography>
+                )}
+                {overview?.data?.['@type'] === 'BUSINESS' && (
+                  <Typography variant="h6">
+                    {overview?.data?.origin
+                      ? moment(overview?.data?.origin).format('DD.MM.YYYY')
+                      : 'Kein Geburtsdatum'}
+                  </Typography>
+                )}
               </Box>
               <Box mb={6}>
                 <Typography>Beruf:</Typography>
-                <Typography variant="h6">Versicherungsmakler</Typography>
+                <Typography variant="h6">
+                  {overview?.data?.profession ? overview?.data?.profession : 'Kein beruf'}
+                </Typography>
               </Box>
               <Box mb={6}>
                 <Typography>Staatsangehörigkeit:</Typography>
-                <Typography variant="h6">Deutschland</Typography>
+                <Typography variant="h6">
+                  {overview?.data?.nationality && getCountryName(overview?.data?.nationality, 2)}
+                </Typography>
               </Box>
               <Box>
                 <Box sx={{ display: 'flex', justifyContent: 'end' }}>
-                  <ErrorBoundary>
-                    <Dcard text="Bearbeiten"></Dcard>
-                  </ErrorBoundary>
+                  <Button variant="outlined" onClick={handleEditOpen}>
+                    <Icon icon="tabler:edit" width={20} style={{ marginRight: '8px' }} />
+                    Bearbeiten
+                  </Button>
                 </Box>
               </Box>
             </Grid>
@@ -679,6 +733,49 @@ function Overview(props) {
           </Box>
         </Box>
       </CustomerLayout>
+
+      <Drawer
+        anchor="right"
+        open={editOverview}
+        onClose={handleEdiClose}
+        sx={{
+          '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
+        }}>
+        <Stack direction="row" justifyContent="space-between" mb={5}>
+          <Typography as="p" variant="h6">
+            Übersicht
+          </Typography>
+          <IconButton onClick={handleEdiClose}>
+            <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="M20.48 3.512a11.97 11.97 0 0 0-8.486-3.514C5.366-.002-.007 5.371-.007 11.999c0 3.314 1.344 6.315 3.516 8.487A11.97 11.97 0 0 0 11.995 24c6.628 0 12.001-5.373 12.001-12.001c0-3.314-1.344-6.315-3.516-8.487m-1.542 15.427a9.8 9.8 0 0 1-6.943 2.876c-5.423 0-9.819-4.396-9.819-9.819a9.8 9.8 0 0 1 2.876-6.943a9.8 9.8 0 0 1 6.942-2.876c5.422 0 9.818 4.396 9.818 9.818a9.8 9.8 0 0 1-2.876 6.942z"></path>
+              <path
+                fill="currentColor"
+                d="m13.537 12l3.855-3.855a1.091 1.091 0 0 0-1.542-1.541l.001-.001l-3.855 3.855l-3.855-3.855A1.091 1.091 0 0 0 6.6 8.145l-.001-.001l3.855 3.855l-3.855 3.855a1.091 1.091 0 1 0 1.541 1.542l.001-.001l3.855-3.855l3.855 3.855a1.091 1.091 0 1 0 1.542-1.541l-.001-.001z"></path>
+            </svg>
+          </IconButton>
+        </Stack>
+
+        {overview?.data?.['@type'] === 'GENERAL' ? (
+          <EditOverview
+            type="GENERAL"
+            data={overview}
+            address={isMainaddress}
+            id={props.id}
+            close={handleEdiClose}
+          />
+        ) : (
+          <EditOverview
+            type="BUSINESS"
+            data={overview}
+            address={isMainaddress}
+            id={props.id}
+            close={handleEdiClose}
+          />
+        )}
+      </Drawer>
+
       <Drawer
         anchor="right"
         open={relationShipEl}

@@ -83,6 +83,7 @@
       "ADDRESS": "Address",
       "STREET": "Street",
       "HOUSE_NO": "House no.",
+      "HOUSE_NO_2": "House no.",
       "STATE": "State",
       "CITY": "City",
       "ZIP": "Zip",

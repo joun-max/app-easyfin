@@ -307,3 +307,17 @@ export const loanApplications = (id, relationId) => {
       return err;
     });
 };
+export const updateOverviewApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/customers/overview/${id}/edit`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};

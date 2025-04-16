@@ -14,17 +14,39 @@ import {
   Button,
   ButtonGroup
 } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
+import { ToastContainer, toast } from 'react-toastify';
 import GerneralCustomer from './GerneralCustomer';
 import BusinesCustomer from './BusinesCustomer';
+import { partnerAllActiveApi } from '@/services/api/private';
 
 function NewCustomer() {
   const [alignment, setAlignment] = React.useState('Private');
+  const [partners, setPartners] = useState([]);
 
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
   };
+
+  const getAllPartners = async () => {
+    try {
+      let res = await partnerAllActiveApi();
+      if (res && res.success) {
+        setPartners(res.data.partners);
+      } else {
+        toast.error('Es konnten nicht alle Partner abgerufen werden');
+      }
+    } catch (error) {
+      toast.error(error);
+      console.log('CATCH ERROR ALL PARTNER', error);
+    }
+  };
+
+  useEffect(() => {
+    getAllPartners();
+  }, []);
+
   return (
     <Card>
       <CardHeader title="Neuer Kunde" />
@@ -48,11 +70,11 @@ function NewCustomer() {
 
           {alignment === 'Private' ? (
             <Grid item xs={12}>
-              <GerneralCustomer />
+              <GerneralCustomer partners={partners} />
             </Grid>
           ) : (
             <Grid item xs={12}>
-              <BusinesCustomer/>
+              <BusinesCustomer partners={partners} />
             </Grid>
           )}
         </Grid>

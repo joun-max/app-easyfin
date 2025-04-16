@@ -6,7 +6,9 @@ import {
   Typography,
   Button,
   FormHelperText,
-  CircularProgress
+  CircularProgress,
+  Select,
+  MenuItem
 } from '@mui/material';
 import React from 'react';
 import { countries } from '@/utils/hepler';
@@ -14,8 +16,9 @@ import * as yup from 'yup';
 import { Form, useFormik } from 'formik';
 import { createNewCustomer } from '@/services/api/private/Customer';
 import { toast, ToastContainer } from 'react-toastify';
+import LocalServices from '@/services/LocalServices';
 
-const BusinesCustomer = () => {
+const BusinesCustomer = ({ partners }) => {
   const [loading, setLoading] = React.useState(false);
   const schema = yup.object().shape({
     email: yup
@@ -104,6 +107,17 @@ const BusinesCustomer = () => {
       toast.error(error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const getAdvisorName = () => {
+    let match = partners.find((partner) => partner?.id === formik.values?.advisor);
+
+    if (match) {
+      return match?.name;
+    }
+    if (formik?.values?.advisor === LocalServices.getServices('user').id) {
+      return LocalServices.getServices('user').name;
     }
   };
   return (
@@ -304,13 +318,19 @@ const BusinesCustomer = () => {
             Vermittier
           </Typography>
 
-          <FormControl fullWidth>
-            <CsTextField
-              type="text"
-              name="mediator"
-              value={formik.values?.mediator}
-              onChange={formik.handleChange}
-            />
+          <FormControl fullWidth size="small">
+            <Select name="mediator" value={getAdvisorName()} onChange={formik.handleChange} native>
+              <option disabled selected>
+                Wähle bitte
+              </option>
+              <option value={LocalServices.getServices('user').roleId}>
+                {LocalServices.getServices('user').name}
+              </option>
+              {partners &&
+                partners.map((partner) => {
+                  return <option value={partner.id}>{partner.name}</option>;
+                })}
+            </Select>
           </FormControl>
         </Grid>
         <Grid item xs={12} textAlign="right">
