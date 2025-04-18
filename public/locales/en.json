@@ -128,6 +128,10 @@
     "DE_ACTIVATE": "De-activate",
     "ACTIVATE": "Activate"
   },
+    "COMPANIES": {
+      "VIEW_POOLS": "View Pools",
+      "INVITES": "Invites"
+    },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "one-man business",
     "OPTION2": "Civil law partnership (GbR)",

@@ -225,7 +225,7 @@ function Companies() {
                   </Box>
                   <Box>
                     <Typography as="h5" variant="h4" className="hover-text">
-                      View Pools
+                      <Translations text="COMPANIES.VIEW_POOLS" />
                     </Typography>
                   </Box>
                 </Stack>
@@ -257,7 +257,7 @@ function Companies() {
                   </Box>
                   <Box>
                     <Typography as="h5" variant="h4" className="hover-text">
-                      Invites
+                      <Translations text="COMPANIES.INVITES" />
                     </Typography>
                   </Box>
                 </Stack>

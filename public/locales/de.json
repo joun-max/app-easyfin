@@ -71,7 +71,7 @@
     "EMAIL": "E-Mail",
     "PHONE": "Telefon",
     "DOB": "Geburtsdatum",
-    "DATE_OF_ORIGIN": "Ursprungsdatum",
+    "DATE_OF_ORIGIN": "Gründungsdatum",
     "PURPOSE": "Zweck",
     "UPDATED_AT": "Aktualisiert am",
     "CREATED_AT": "Erstellt am",
@@ -127,6 +127,10 @@
     "ROW_PER_PAGE": "Einträge pro Seite",
     "DE_ACTIVATE": "Deaktiviert",
     "ACTIVATE": "Aktivieren"
+  },
+  "COMPANIES": {
+    "VIEW_POOLS": "Deine Pools",
+    "INVITES": "Deine Einladungen"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",

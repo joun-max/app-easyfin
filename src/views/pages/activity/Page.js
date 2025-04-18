@@ -14,10 +14,15 @@ import moment from 'moment';
 import Image from 'next/image';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
+import { useRouter } from 'next/router';
+import NoRecord from '@/images/NoRecord.jpg';
 
-const Page = ({ titleSection = true, more = true }) => {
+const Page = ({ titleSection = true, more = true, refresh = false }) => {
+  const router = useRouter();
+  const { partner } = router?.query;
   const { setRecentActivity, recentActivity } = useAuth();
   const [activities, setActivity] = useState(null);
+  const [activityLength, setActivityLength] = useState(null);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(more);
@@ -50,11 +55,11 @@ const Page = ({ titleSection = true, more = true }) => {
   };
   const getLogs = async (pageNum = 1, append = false) => {
     try {
-      let res = await getActivityLogs({ page: pageNum });
+      let res = await getActivityLogs({ page: pageNum, partner: partner });
 
       if (res && res.success) {
         const newLogs = groupByDate(res?.data?.activities);
-
+        setActivityLength(res?.data?.activities && res?.data?.activities.length);
         setActivity((prev) => {
           if (!append || !prev) return newLogs;
           // Merge older logs correctly
@@ -67,7 +72,7 @@ const Page = ({ titleSection = true, more = true }) => {
               mergedOlder[date] = newLogs.older[date];
             }
           });
-        
+
           return {
             today: [...prev.today, ...newLogs.today],
             yesterday: [...prev.yesterday, ...newLogs.yesterday],
@@ -94,13 +99,13 @@ const Page = ({ titleSection = true, more = true }) => {
 
   // Initial fetch on mount
   useEffect(() => {
-    if (!recentActivity || Object.keys(recentActivity).length === 0) {
+    if (refresh) {
       getLogs(1);
     } else {
       setLoading(false);
       setActivity(recentActivity);
     }
-  }, []);
+  }, [refresh, router]);
 
   // Load More Handler
   const loadMore = () => {
@@ -387,8 +392,28 @@ const Page = ({ titleSection = true, more = true }) => {
           )}
         </>
       )}
-      <Stack direction={'row'} justifyContent={'center'} alignItems={'center'}>
-        {hasMore && (
+      {activityLength === 0 && (
+        <Stack
+          direction={'column'}
+          justifyContent={'center'}
+          alignItems={'center'}
+          minHeight={'40vh'}>
+          <Box>
+            <Image
+              src={NoRecord}
+              width={200}
+              height={200}
+              alt="No_record"
+              style={{ width: '100%', height: 'auto' }}
+            />
+          </Box>
+          <Typography variant="h6" as="h6">
+            No activity
+          </Typography>
+        </Stack>
+      )}
+      <Stack direction={'row'} justifyContent={'center'} alignItems={'center'} my={5}>
+        {hasMore && activityLength > 0 && (
           <Button variant="contained" onClick={loadMore} disabled={loading}>
             {loading ? 'Loading...' : 'Load More'}
           </Button>
@@ -419,7 +444,7 @@ export const getColorForInitial = (initial) => {
 
 const letterColors = {
   A: '#FF5733',
-  B: '#33FF57',
+  B: '#768d57',
   C: '#3357FF',
   D: '#FF33A1',
   E: '#A133FF',
@@ -430,7 +455,7 @@ const letterColors = {
   J: '#8C33FF',
   K: '#33FF8C',
   L: '#FF3333',
-  M: '#33FFA1',
+  M: '#1d955e',
   N: '#A1FF33',
   O: '#5733FF',
   P: '#FF3357',

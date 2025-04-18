@@ -13,7 +13,7 @@ const Activity = () => {
       </Stack>
       <ErrorBoundary>
         <Paper sx={{ padding: '1.5rem' }}>
-          <Page />
+          <Page refresh={true}/>
         </Paper>
       </ErrorBoundary>
     </>

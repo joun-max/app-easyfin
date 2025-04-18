@@ -482,6 +482,17 @@ function RequestAcceptDetails({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.ADDRESS.ZIP" />
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.address?.zipCode}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
                         <Translations text="COMMON.ADDRESS.STATE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
@@ -1106,7 +1117,7 @@ function RequestAcceptDetails({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.partnerPicture?.downloadUrl ?? '/'} target="_blank">
+                              <Link href={data.partnerPicture?.viewUrl ?? '/'} target="_blank">
                                 {data.partnerPicture?.name}
                                 <Icon icon="tabler:download" />
                               </Link>

@@ -42,14 +42,12 @@ function Settings(props) {
                 : { borderBottom: value === 1 ? '2px solid #1976d2' : 'none' }
             }
           />
-
-         
         </Tabs>
         <TabPanel value={value} index={0}>
           <Intigrations />
         </TabPanel>
         <TabPanel value={value} index={1}>
-          <Page />
+          <Page refresh={true} />
         </TabPanel>
       </Box>
     </>

@@ -750,7 +750,11 @@ export const getActivityLogs = (page, type) => {
     }
   };
   return axios
-    .post(`${configs.api}/activity?page=${page.page}`, { moduleType: type }, options)
+    .post(
+      `${configs.api}/activity?page=${page.page}`,
+      { moduleType: type, partner: page.partner },
+      options
+    )
     .then((res) => res.data)
     .catch((err) => err.response);
 };

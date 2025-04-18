@@ -245,11 +245,12 @@ const AppBarContent = (props) => {
               </svg>
             </IconButton>
           </Stack>
-          <Page titleSection={false} recentActivity={recentActivity} more={false} />
-          {recentActivity && (
+          <Page titleSection={false} recentActivity={recentActivity} more={false} refresh={false} />
+          {console.log(recentActivity, recentActivity.length)}
+          {recentActivity &&  (
             <Stack direction={'row'} justifyContent={'center'} alignItems={'center'} my={5}>
               <Link href="/settings/activity">
-                <Button variant="outlined" size="small">
+                <Button variant="outlined" size="small" onClick={() => setActivityEl(false)}>
                   View more
                 </Button>
               </Link>

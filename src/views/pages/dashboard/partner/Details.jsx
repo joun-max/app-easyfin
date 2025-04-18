@@ -625,6 +625,31 @@ function Details({ id }) {
                         keyItem="city"
                       />
                     </Stack>
+
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <VerifyContent
+                        section="basicInfo"
+                        keyItem="zipCode"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
+                      <Typography as="p" fontWeight={600} flexBasis={'150px'}>
+                        <Translations text="COMMON.ADDRESS.ZIP" />
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.address?.zipCode}
+                      </Typography>
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="basicInfo"
+                        keyItem="zipCode"
+                      />
+                    </Stack>
+
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <VerifyContent
                         section="basicInfo"
@@ -662,7 +687,7 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data?.address?.country ? getCountryName(data?.address?.country,3) : ''}
+                        {data?.address?.country ? getCountryName(data?.address?.country, 3) : ''}
                       </Typography>
                       <CommentBox
                         statusState={statusState}

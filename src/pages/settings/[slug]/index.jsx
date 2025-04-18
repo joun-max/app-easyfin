@@ -75,7 +75,7 @@ function SettingsSlug() {
             </TabPanel>
 
             <TabPanel value={tab} index={1}>
-              <Page />
+              <Page refresh={true} />
             </TabPanel>
           </Box>
         </Box>
