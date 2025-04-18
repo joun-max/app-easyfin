@@ -44,7 +44,7 @@ import {
 } from '@/services/api/private/profile';
 import { LoadingButton } from '@mui/lab';
 
-function ProfileForm({ profileData, user, profileId }) {
+function ProfileForm({ profileData, user, profileId, disabled }) {
   const [loading, setLoading] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const schema = yup.object().shape({
@@ -142,7 +142,6 @@ function ProfileForm({ profileData, user, profileId }) {
         })
         .catch((err) => {
           setLoading(false);
-
           toast.error('Somthing went wrong', {
             position: toast.POSITION.BOTTOM_LEFT
           });
@@ -309,31 +308,33 @@ function ProfileForm({ profileData, user, profileId }) {
                         alt={'Profile picture'}
                         style={{ padding: '6px', objectFit: 'contain' }}
                       />
-                      <Box
-                        sx={{
-                          position: 'absolute',
-                          bottom: '2px',
-                          right: '2px',
-                          zIndcex: 1,
-                          background: '#f1f1f1',
-                          borderRadius: '50%'
-                        }}>
-                        <IconButton onClick={removePicture}>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width=".81em"
-                            height=".81em"
-                            viewBox="0 0 24 24">
-                            <path
-                              fill="none"
-                              stroke="#ff0000"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.1}
-                              d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
-                          </svg>
-                        </IconButton>
-                      </Box>
+                      {!disabled && (
+                        <Box
+                          sx={{
+                            position: 'absolute',
+                            bottom: '2px',
+                            right: '2px',
+                            zIndcex: 1,
+                            background: '#f1f1f1',
+                            borderRadius: '50%'
+                          }}>
+                          <IconButton onClick={removePicture}>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width=".81em"
+                              height=".81em"
+                              viewBox="0 0 24 24">
+                              <path
+                                fill="none"
+                                stroke="#ff0000"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={1.1}
+                                d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                            </svg>
+                          </IconButton>
+                        </Box>
+                      )}
                     </>
                   ) : (
                     <>
@@ -354,28 +355,30 @@ function ProfileForm({ profileData, user, profileId }) {
                     </>
                   )}
                 </Box>
-                <Box>
-                  <Typography>Bild einstellen (500X500)</Typography>
-                  <label htmlFor="profilePic" style={{ cursor: 'pointer' }}>
-                    <input
-                      type="file"
-                      style={{ display: 'none' }}
-                      id="profilePic"
-                      onChange={(e) => {
-                        handleProfilePicture(e);
-                      }}
-                    />
-                    <Typography
-                      sx={(theme) => ({
-                        border: `1px solid ${theme.palette.primary.main}`,
-                        borderRadius: '4px',
-                        padding: '2px 8px',
-                        '&:hover': { backgroundColor: theme.palette.primary.light, color: '#fff' }
-                      })}>
-                      Auswählen...
-                    </Typography>
-                  </label>
-                </Box>
+                {!disabled && (
+                  <Box>
+                    <Typography>Bild einstellen (500X500)</Typography>
+                    <label htmlFor="profilePic" style={{ cursor: 'pointer' }}>
+                      <input
+                        type="file"
+                        style={{ display: 'none' }}
+                        id="profilePic"
+                        onChange={(e) => {
+                          handleProfilePicture(e);
+                        }}
+                      />
+                      <Typography
+                        sx={(theme) => ({
+                          border: `1px solid ${theme.palette.primary.main}`,
+                          borderRadius: '4px',
+                          padding: '2px 8px',
+                          '&:hover': { backgroundColor: theme.palette.primary.light, color: '#fff' }
+                        })}>
+                        Auswählen...
+                      </Typography>
+                    </label>
+                  </Box>
+                )}
               </Stack>
             </Grid>
             <Grid item xs={12}>
@@ -385,6 +388,7 @@ function ProfileForm({ profileData, user, profileId }) {
                 render={({ field: { value, onChange, onBlur } }) => (
                   <FormControl fullWidth>
                     <RadioGroup
+                      disabled={disabled}
                       row
                       aria-labelledby="demo-row-radio-buttons-group-label"
                       value={value}
@@ -420,6 +424,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="text"
                       value={value}
                       onChange={onChange}
@@ -439,6 +444,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="text"
                       value={value}
                       onChange={onChange}
@@ -460,6 +466,7 @@ function ProfileForm({ profileData, user, profileId }) {
                     control={control}
                     render={({ field: { value, onChange, onBlur } }) => (
                       <CsDatepicker
+                        disabled={disabled}
                         value={dayjs(value)}
                         onChange={(newValue) => onChange(newValue)}
                         fullWidth
@@ -479,6 +486,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="number"
                       value={value}
                       onChange={onChange}
@@ -502,6 +510,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="number"
                       value={value}
                       onChange={onChange}
@@ -520,7 +529,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   name="email"
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField type="email" value={value} disabled fullWidth />
+                    <CsTextField disabled={disabled} type="email" value={value} fullWidth />
                   )}
                 />
               </FormGroup>
@@ -534,6 +543,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="text"
                       value={value}
                       onChange={onChange}
@@ -553,6 +563,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="text"
                       value={value}
                       onChange={onChange}
@@ -572,6 +583,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="text"
                       value={value}
                       onChange={onChange}
@@ -592,6 +604,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="text"
                       value={value}
                       onChange={onChange}
@@ -611,6 +624,7 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsTextField
+                      disabled={disabled}
                       type="text"
                       value={value}
                       onChange={onChange}
@@ -630,6 +644,8 @@ function ProfileForm({ profileData, user, profileId }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsSelect
+                      disabled={disabled}
+                      className={disabled ? 'j-disabled' : ''}
                       labelId="demo-simple-select-label"
                       id="demo-simple-select"
                       value={value}
@@ -652,19 +668,21 @@ function ProfileForm({ profileData, user, profileId }) {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
-          {!loading && (
-            <Button variant="contained" type="submit" size="medium">
-              <Translations text="COMMON.SUBMIT" />
-            </Button>
-          )}
-          {loading && (
-            <Button variant="outlined" size="medium">
-              <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
-              <Translations text="COMMON.SUBMIT" />
-            </Button>
-          )}
-        </Grid>
+        {!disabled && (
+          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
+            {!loading && (
+              <Button variant="contained" type="submit" size="medium">
+                <Translations text="COMMON.SUBMIT" />
+              </Button>
+            )}
+            {loading && (
+              <Button variant="outlined" size="medium">
+                <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
+                <Translations text="COMMON.SUBMIT" />
+              </Button>
+            )}
+          </Grid>
+        )}
       </Grid>
     </form>
   );

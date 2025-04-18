@@ -44,7 +44,7 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
   // borderTop: '1px solid rgba(0, 0, 0, .125)'
 }));
 
-function AccordianComp({ children, id, header, expanded, handleChange }) {
+function AccordianComp({ children, id, header, expanded, handleChange, by }) {
   // const [expanded, setExpanded] = React.useState('panel1');
 
   // const handleChange = (panel) => (event, newExpanded) => {
@@ -53,7 +53,7 @@ function AccordianComp({ children, id, header, expanded, handleChange }) {
   // };
 
   return (
-    <Accordion expanded={expanded === id} onChange={handleChange(id)}>
+    <Accordion expanded={by === 'boolean' ? expanded : expanded === id} onChange={handleChange(id)}>
       <AccordionSummary aria-controls={`${id}d-content`} id={`${id}d-header`}>
         {header}
       </AccordionSummary>

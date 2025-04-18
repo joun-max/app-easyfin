@@ -30,6 +30,25 @@ export const getPartnerProfile = (id) => {
       }
     });
 };
+export const getPartnerApprovedProfile = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return axios
+    .get(`${configs.api}/partners/${id}/approved/show`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
 
 export const saveBasicInfo = (id, data) => {
   const options = {

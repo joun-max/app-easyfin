@@ -38,10 +38,11 @@ import AccordianComp from '@/views/components/AccordianComp';
 import Image from 'next/image';
 import DefaultLogo from '@/images/default/defaultLogo.svg';
 import DefaultImage from '@/images/default/buildingimage.svg';
+import { CsTextField } from '@/@core/components/styledComponents';
 
 // import { setLocale } from 'yup';
 
-const Organization = ({ profileData, user, profileId }) => {
+const Organization = ({ profileData, user, profileId, disabled }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [haveCompany, setHaveCompany] = useState(false);
@@ -348,7 +349,11 @@ const Organization = ({ profileData, user, profileId }) => {
               row
               value={formik.values?.haveCompany}
               name="haveCompany"
-              onChange={(e) => formik.setFieldValue('haveCompany', e.target.value === 'true')}
+              onChange={
+                !disabled
+                  ? (e) => formik.setFieldValue('haveCompany', e.target.value === 'true')
+                  : () => {}
+              }
               aria-label="simple-radio">
               <FormControlLabel
                 value={true}
@@ -401,43 +406,45 @@ const Organization = ({ profileData, user, profileId }) => {
                         padding: '6px'
                       }}
                     />
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        bottom: '2px',
-                        right: '2px',
-                        background: '#eee',
-                        borderRadius: '50%',
-                        zIndex: 1,
-                        padding: '6px'
-                      }}>
-                      <label htmlFor="companyLogo" style={{ cursor: 'pointer' }}>
-                        <input
-                          accept="image/*"
-                          type="file"
-                          style={{ display: 'none' }}
-                          id="companyLogo"
-                          onChange={(e) => {
-                            handleCompanyLogo(e);
-                          }}
-                        />
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="1.2em"
-                          height="1.2em"
-                          viewBox="0 0 24 24">
-                          <g
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.1}>
-                            <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
-                            <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
-                          </g>
-                        </svg>
-                      </label>
-                    </Box>
+                    {!disabled && (
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          bottom: '2px',
+                          right: '2px',
+                          background: '#eee',
+                          borderRadius: '50%',
+                          zIndex: 1,
+                          padding: '6px'
+                        }}>
+                        <label htmlFor="companyLogo" style={{ cursor: 'pointer' }}>
+                          <input
+                            accept="image/*"
+                            type="file"
+                            style={{ display: 'none' }}
+                            id="companyLogo"
+                            onChange={(e) => {
+                              handleCompanyLogo(e);
+                            }}
+                          />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1.2em"
+                            height="1.2em"
+                            viewBox="0 0 24 24">
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.1}>
+                              <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                              <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                            </g>
+                          </svg>
+                        </label>
+                      </Box>
+                    )}
                   </>
                 )}
               </Box>
@@ -446,7 +453,8 @@ const Organization = ({ profileData, user, profileId }) => {
               <FormGroup>
                 <Typography className="required">Name des Unternehmens</Typography>
 
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="orgName"
                   size="small"
                   type="text"
@@ -461,7 +469,8 @@ const Organization = ({ profileData, user, profileId }) => {
                   Website-URL
                 </Typography>
 
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="orgWebsite"
                   size="small"
                   type="text"
@@ -476,7 +485,8 @@ const Organization = ({ profileData, user, profileId }) => {
                   Rufnummer
                 </Typography>
 
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="phone"
                   size="small"
                   type="number"
@@ -491,7 +501,8 @@ const Organization = ({ profileData, user, profileId }) => {
                   E-Mail des Unternehmens
                 </Typography>
 
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="email"
                   size="small"
                   type="email"
@@ -506,7 +517,8 @@ const Organization = ({ profileData, user, profileId }) => {
                   Adresse des Unternehmens
                 </Typography>
 
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="address"
                   size="small"
                   type="text"
@@ -520,7 +532,8 @@ const Organization = ({ profileData, user, profileId }) => {
                 <Typography as="p" mb={1}>
                   Kammernummer der Organisation
                 </Typography>
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="orgComNumber"
                   size="small"
                   type="text"
@@ -538,7 +551,8 @@ const Organization = ({ profileData, user, profileId }) => {
                 Impressum Link
               </Typography>
 
-              <TextField
+              <CsTextField
+                disabled={disabled}
                 name="impressumLink"
                 size="small"
                 value={formik.values?.impressumLink}
@@ -551,7 +565,8 @@ const Organization = ({ profileData, user, profileId }) => {
               <Typography as="p" mb={1}>
                 Impressum
               </Typography>
-              <TextField
+              <CsTextField
+                disabled={disabled}
                 size="small"
                 name="impressum"
                 multiline
@@ -575,7 +590,8 @@ const Organization = ({ profileData, user, profileId }) => {
                 <Typography as="p" mb={1}>
                   Geschäftsführender Direktor
                 </Typography>
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="manDirector"
                   size="small"
                   type="text"
@@ -589,7 +605,8 @@ const Organization = ({ profileData, user, profileId }) => {
                 <Typography as="p" mb={1}>
                   Registrierungsnummer des Maklers
                 </Typography>
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="brokerRegNumber"
                   size="small"
                   type="text"
@@ -603,7 +620,8 @@ const Organization = ({ profileData, user, profileId }) => {
                 <Typography as="p" mb={1}>
                   Organisation Industrie- und Handelskammer
                 </Typography>
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="orgChCommerce"
                   size="small"
                   type="text"
@@ -617,7 +635,8 @@ const Organization = ({ profileData, user, profileId }) => {
                 <Typography as="p" mb={1}>
                   Link zur Datenschutzrichtlinie
                 </Typography>
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="policylink"
                   size="small"
                   type="text"
@@ -631,7 +650,8 @@ const Organization = ({ profileData, user, profileId }) => {
                 <Typography as="p" mb={1}>
                   Link zu den Allgemeinen Geschäftsbedingungen
                 </Typography>
-                <TextField
+                <CsTextField
+                  disabled={disabled}
                   name="tnclink"
                   size="small"
                   type="text"
@@ -677,43 +697,45 @@ const Organization = ({ profileData, user, profileId }) => {
                         padding: '6px'
                       }}
                     />
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        bottom: '2px',
-                        right: '2px',
-                        background: '#eee',
-                        borderRadius: '50%',
-                        zIndex: 1,
-                        padding: '6px'
-                      }}>
-                      <label htmlFor="buildingPicture" style={{ cursor: 'pointer' }}>
-                        <input
-                          accept="image/*"
-                          type="file"
-                          style={{ display: 'none' }}
-                          id="buildingPicture"
-                          onChange={(e) => {
-                            handleBuildingImage(e);
-                          }}
-                        />
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="1.2em"
-                          height="1.2em"
-                          viewBox="0 0 24 24">
-                          <g
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.1}>
-                            <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
-                            <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
-                          </g>
-                        </svg>
-                      </label>
-                    </Box>
+                    {!disabled && (
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          bottom: '2px',
+                          right: '2px',
+                          background: '#eee',
+                          borderRadius: '50%',
+                          zIndex: 1,
+                          padding: '6px'
+                        }}>
+                        <label htmlFor="buildingPicture" style={{ cursor: 'pointer' }}>
+                          <input
+                            accept="image/*"
+                            type="file"
+                            style={{ display: 'none' }}
+                            id="buildingPicture"
+                            onChange={(e) => {
+                              handleBuildingImage(e);
+                            }}
+                          />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1.2em"
+                            height="1.2em"
+                            viewBox="0 0 24 24">
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.1}>
+                              <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                              <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                            </g>
+                          </svg>
+                        </label>
+                      </Box>
+                    )}
                   </>
                 )}
               </Box>
@@ -722,15 +744,17 @@ const Organization = ({ profileData, user, profileId }) => {
         )}
 
         <Grid item xs={12} textAlign="right">
-          <Box textAlign="right">
-            <Button
-              variant="contained"
-              type="submit"
-              disabled={loading || fileUplading.logo || fileUplading.building}>
-              {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-              <Translations text="COMMON.SUBMIT" />
-            </Button>
-          </Box>
+          {!disabled && (
+            <Box textAlign="right">
+              <Button
+                variant="contained"
+                type="submit"
+                disabled={loading || fileUplading.logo || fileUplading.building}>
+                {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+                <Translations text="COMMON.SUBMIT" />
+              </Button>
+            </Box>
+          )}
         </Grid>
       </Grid>
     </form>

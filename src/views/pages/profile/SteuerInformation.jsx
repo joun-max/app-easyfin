@@ -20,8 +20,9 @@ import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { saveBasicInfo } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
+import { CsTextField } from '@/@core/components/styledComponents';
 
-const SteuerInformation = ({ profileData, user }) => {
+const SteuerInformation = ({ profileData, user, disabled }) => {
   const [loading, setLoading] = useState(false);
 
   const formik = useFormik({
@@ -86,7 +87,8 @@ const SteuerInformation = ({ profileData, user }) => {
             Steuer ID
           </Typography>
           <FormControl fullWidth>
-            <TextField
+            <CsTextField
+              disabled={disabled}
               size="small"
               name="taxId"
               value={formik.values.taxId}
@@ -142,7 +144,8 @@ const SteuerInformation = ({ profileData, user }) => {
             IBAN
           </Typography>
           <FormControl fullWidth>
-            <TextField
+            <CsTextField
+              disabled={disabled}
               size="small"
               name="iban"
               value={formik.values.iban}
@@ -157,7 +160,8 @@ const SteuerInformation = ({ profileData, user }) => {
             Empfehlung von
           </Typography>
           <FormControl fullWidth>
-            <TextField
+            <CsTextField
+              disabled={disabled}
               size="small"
               name="referred_from"
               value={formik.values.referred_from}
@@ -176,21 +180,23 @@ const SteuerInformation = ({ profileData, user }) => {
               row
               value={formik.values.holding_over_10p}
               name="holding_over_10p"
-              onChange={formik.handleChange}
+              onChange={!disabled ? formik.handleChange : () => {}}
               aria-label="simple-radio">
               <FormControlLabel value={true} control={<Radio />} label="Ja" />
               <FormControlLabel value={false} control={<Radio />} label="Nein" />
             </RadioGroup>
           </FormControl>
         </Grid>
-        <Grid xs={12}>
-          <Box textAlign="right">
-            <Button variant="contained" type="submit" disabled={loading}>
-              {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-              <Translations text="COMMON.SUBMIT" />
-            </Button>
-          </Box>
-        </Grid>
+        {!disabled && (
+          <Grid xs={12}>
+            <Box textAlign="right">
+              <Button variant="contained" type="submit" disabled={loading}>
+                {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+                <Translations text="COMMON.SUBMIT" />
+              </Button>
+            </Box>
+          </Grid>
+        )}
       </Grid>
     </form>
   );

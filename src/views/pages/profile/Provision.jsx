@@ -29,8 +29,9 @@ import {
 import Banks from './Banks';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
+import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 
-const Provision = ({ profileData, user, profileId }) => {
+const Provision = ({ profileData, user, profileId, disabled }) => {
   const [loading, setLoading] = useState(false);
   const [bankAdd, setBankAdd] = useState(false);
   const [editBank, setEditBank] = useState(null);
@@ -330,7 +331,7 @@ const Provision = ({ profileData, user, profileId }) => {
                 row
                 value={formik.values?.haveProvision}
                 name="haveProvision"
-                onChange={formik.handleChange}
+                onChange={!disabled ? formik.handleChange : () => {}}
                 aria-label="simple-radio-haveProvision">
                 <FormControlLabel
                   value={true}
@@ -413,72 +414,77 @@ const Provision = ({ profileData, user, profileId }) => {
                             </Grid>
                           </Grid>
                         </Grid>
-                        <Grid item xs={4} sm={2}>
-                          <Stack direction="row" alignItems="center" gap={2}>
-                            <IconButton onClick={() => handleEditBank(item, index)}>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="1em"
-                                height="1em"
-                                viewBox="0 0 24 24">
-                                <g
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={1.1}>
-                                  <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
-                                  <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
-                                </g>
-                              </svg>
-                            </IconButton>
-                            <IconButton onClick={() => handleProivderRemove(index)}>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="1em"
-                                height="1em"
-                                viewBox="0 0 24 24">
-                                <path
-                                  fill="none"
-                                  stroke="#ff0000"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={1.1}
-                                  d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
-                              </svg>
-                            </IconButton>
-                          </Stack>
-                        </Grid>
+                        {!disabled && (
+                          <Grid item xs={4} sm={2}>
+                            <Stack direction="row" alignItems="center" gap={2}>
+                              <IconButton onClick={() => handleEditBank(item, index)}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1em"
+                                  height="1em"
+                                  viewBox="0 0 24 24">
+                                  <g
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}>
+                                    <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                                    <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                                  </g>
+                                </svg>
+                              </IconButton>
+                              <IconButton onClick={() => handleProivderRemove(index)}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1em"
+                                  height="1em"
+                                  viewBox="0 0 24 24">
+                                  <path
+                                    fill="none"
+                                    stroke="#ff0000"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}
+                                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                                </svg>
+                              </IconButton>
+                            </Stack>
+                          </Grid>
+                        )}
                       </Grid>
                     );
                   })}
-
-                  <Box>
-                    <Button variant="outlined" onClick={() => setBankAdd(true)}>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1.5em"
-                        height="1.5em"
-                        viewBox="0 0 24 24"
-                        style={{ marginRight: '5px' }}>
-                        <path
-                          fill="none"
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={1.1}
-                          d="M12 5v14m-7-7h14"></path>
-                      </svg>
-                      Mehr hinzufügen
-                    </Button>
-                  </Box>
+                  {!disabled && (
+                    <Box>
+                      <Button variant="outlined" onClick={() => setBankAdd(true)}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1.5em"
+                          height="1.5em"
+                          viewBox="0 0 24 24"
+                          style={{ marginRight: '5px' }}>
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1.1}
+                            d="M12 5v14m-7-7h14"></path>
+                        </svg>
+                        Mehr hinzufügen
+                      </Button>
+                    </Box>
+                  )}
                 </Grid>
                 <Grid item xs={12} sm={12} md={6}>
                   <Typography as="label" display="block" mb={2}>
                     Welchen Baufinex Status haben Sie
                   </Typography>
                   <FormControl fullWidth size="small">
-                    <Select
+                    <CsSelect
+                      disabled={disabled}
+                      className={disabled ? 'j-disabled' : ''}
                       name="baufinexStatus"
                       onChange={formik.handleChange}
                       value={formik.values?.baufinexStatus}>
@@ -486,7 +492,7 @@ const Provision = ({ profileData, user, profileId }) => {
                       <MenuItem value="Silver">Silver</MenuItem>
                       <MenuItem value="Gold">Gold</MenuItem>
                       <MenuItem value="Platin">Platin</MenuItem>
-                    </Select>
+                    </CsSelect>
                   </FormControl>
                 </Grid>
                 <Grid item xs={12} sm={12} md={6}>
@@ -523,7 +529,53 @@ const Provision = ({ profileData, user, profileId }) => {
                           </Link>
                         </Box>
                         <Box>{fileLoaderF ? <CircularProgress size={20} /> : baufixDoc?.name}</Box>
-                        <Box>
+                        {!disabled && (
+                          <Box>
+                            <label htmlFor="baufixProof" style={{ cursor: 'pointer' }}>
+                              <input
+                                type="file"
+                                style={{ display: 'none' }}
+                                id="baufixProof"
+                                onChange={(e) => {
+                                  handleBaufinexStatus(e);
+                                }}
+                              />
+                              <Typography
+                                sx={(theme) => ({
+                                  border: `1px solid ${theme.palette.primary.main}`,
+                                  borderRadius: '4px',
+                                  padding: '2px 8px',
+                                  color: 'primary.main',
+                                  '&:hover': {
+                                    backgroundColor: theme.palette.primary.light,
+                                    color: '#fff'
+                                  }
+                                })}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1.2em"
+                                  height="1.2em"
+                                  viewBox="0 0 24 24"
+                                  style={{ marginRight: '5px' }}>
+                                  <path
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}
+                                    d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
+                                </svg>
+                                <Typography as="span" color="inherit">
+                                  Auswählen...
+                                </Typography>
+                              </Typography>
+                            </label>
+                          </Box>
+                        )}
+                      </Stack>
+                    ) : (
+                      !disabled && (
+                        <>
                           <label htmlFor="baufixProof" style={{ cursor: 'pointer' }}>
                             <input
                               type="file"
@@ -563,54 +615,12 @@ const Provision = ({ profileData, user, profileId }) => {
                               </Typography>
                             </Typography>
                           </label>
-                        </Box>
-                      </Stack>
-                    ) : (
-                      <>
-                        <label htmlFor="baufixProof" style={{ cursor: 'pointer' }}>
-                          <input
-                            type="file"
-                            style={{ display: 'none' }}
-                            id="baufixProof"
-                            onChange={(e) => {
-                              handleBaufinexStatus(e);
-                            }}
-                          />
-                          <Typography
-                            sx={(theme) => ({
-                              border: `1px solid ${theme.palette.primary.main}`,
-                              borderRadius: '4px',
-                              padding: '2px 8px',
-                              color: 'primary.main',
-                              '&:hover': {
-                                backgroundColor: theme.palette.primary.light,
-                                color: '#fff'
-                              }
-                            })}>
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="1.2em"
-                              height="1.2em"
-                              viewBox="0 0 24 24"
-                              style={{ marginRight: '5px' }}>
-                              <path
-                                fill="none"
-                                stroke="currentColor"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={1.1}
-                                d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
-                            </svg>
-                            <Typography as="span" color="inherit">
-                              Auswählen...
-                            </Typography>
+                          <Typography as="span" marginRight={5} ml={3} mt={1}>
+                            {fileLoader && <CircularProgress size={20} />}
+                            {baufixDoc?.name}
                           </Typography>
-                        </label>
-                        <Typography as="span" marginRight={5} ml={3} mt={1}>
-                          {fileLoader && <CircularProgress size={20} />}
-                          {baufixDoc?.name}
-                        </Typography>
-                      </>
+                        </>
+                      )
                     )}
                   </FormControl>
                 </Grid>
@@ -620,7 +630,8 @@ const Provision = ({ profileData, user, profileId }) => {
                     Welchen Forum Status haben Sie?
                   </Typography>
                   <FormControl fullWidth>
-                    <TextField
+                    <CsTextField
+                      disabled={disabled}
                       size="small"
                       name="forumStatus"
                       value={formik.values.forumStatus}
@@ -662,7 +673,53 @@ const Provision = ({ profileData, user, profileId }) => {
                           </Link>
                         </Box>
                         <Box>{fileLoader ? <CircularProgress size={20} /> : forumnDoc?.name}</Box>
-                        <Box>
+                        {!disabled && (
+                          <Box>
+                            <label htmlFor="forumnProof" style={{ cursor: 'pointer' }}>
+                              <input
+                                type="file"
+                                style={{ display: 'none' }}
+                                id="forumnProof"
+                                onChange={(e) => {
+                                  handleForumStatus(e);
+                                }}
+                              />
+                              <Typography
+                                sx={(theme) => ({
+                                  border: `1px solid ${theme.palette.primary.main}`,
+                                  borderRadius: '4px',
+                                  padding: '2px 8px',
+                                  color: 'primary.main',
+                                  '&:hover': {
+                                    backgroundColor: theme.palette.primary.light,
+                                    color: '#fff'
+                                  }
+                                })}>
+                                <svg
+                                  xmlns="http://www.w3.org/2000/svg"
+                                  width="1.2em"
+                                  height="1.2em"
+                                  viewBox="0 0 24 24"
+                                  style={{ marginRight: '5px' }}>
+                                  <path
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={1.1}
+                                    d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
+                                </svg>
+                                <Typography as="span" color="inherit">
+                                  Auswählen...
+                                </Typography>
+                              </Typography>
+                            </label>
+                          </Box>
+                        )}
+                      </Stack>
+                    ) : (
+                      !disabled && (
+                        <>
                           <label htmlFor="forumnProof" style={{ cursor: 'pointer' }}>
                             <input
                               type="file"
@@ -702,54 +759,12 @@ const Provision = ({ profileData, user, profileId }) => {
                               </Typography>
                             </Typography>
                           </label>
-                        </Box>
-                      </Stack>
-                    ) : (
-                      <>
-                        <label htmlFor="forumnProof" style={{ cursor: 'pointer' }}>
-                          <input
-                            type="file"
-                            style={{ display: 'none' }}
-                            id="forumnProof"
-                            onChange={(e) => {
-                              handleForumStatus(e);
-                            }}
-                          />
-                          <Typography
-                            sx={(theme) => ({
-                              border: `1px solid ${theme.palette.primary.main}`,
-                              borderRadius: '4px',
-                              padding: '2px 8px',
-                              color: 'primary.main',
-                              '&:hover': {
-                                backgroundColor: theme.palette.primary.light,
-                                color: '#fff'
-                              }
-                            })}>
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="1.2em"
-                              height="1.2em"
-                              viewBox="0 0 24 24"
-                              style={{ marginRight: '5px' }}>
-                              <path
-                                fill="none"
-                                stroke="currentColor"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={1.1}
-                                d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5l5 5m-5-5v12"></path>
-                            </svg>
-                            <Typography as="span" color="inherit">
-                              Auswählen...
-                            </Typography>
+                          <Typography as="span" marginRight={5} ml={3} mt={1}>
+                            {fileLoader && <CircularProgress size={20} />}
+                            {forumnDoc?.name}
                           </Typography>
-                        </label>
-                        <Typography as="span" marginRight={5} ml={3} mt={1}>
-                          {fileLoader && <CircularProgress size={20} />}
-                          {forumnDoc?.name}
-                        </Typography>
-                      </>
+                        </>
+                      )
                     )}
                   </FormControl>
                 </Grid>
@@ -758,7 +773,8 @@ const Provision = ({ profileData, user, profileId }) => {
                     Welchen Ehyp-Status haben Sie??
                   </Typography>
                   <FormControl fullWidth>
-                    <TextField
+                    <CsTextField
+                      disabled={disabled}
                       size="small"
                       name="ehypStatus"
                       value={formik.values.ehypStatus}
@@ -775,26 +791,31 @@ const Provision = ({ profileData, user, profileId }) => {
                       row
                       value={formik.values?.isInsuranceWorker}
                       name="isInsuranceWorker"
-                      onChange={(e) => {
-                        formik.setFieldValue('isInsuranceWorker', e.target.value === 'true');
-                        if (e.target.value === 'false') {
-                          formik.setFieldValue('insurencePercent', '');
-                        }
-                      }}
+                      onChange={
+                        !disabled
+                          ? (e) => {
+                              formik.setFieldValue('isInsuranceWorker', e.target.value === 'true');
+                              if (e.target.value === 'false') {
+                                formik.setFieldValue('insurencePercent', '');
+                              }
+                            }
+                          : () => {}
+                      }
                       aria-label="simple-radio">
                       <FormControlLabel value={true} control={<Radio />} label="Ja" />
                       <FormControlLabel value={false} control={<Radio />} label="Nein" />
                     </RadioGroup>
                   </FormControl>
                 </Grid>
-               
+
                 {formik.values?.isInsuranceWorker && (
                   <Grid item xs={12} sm={12} md={6}>
                     <Typography as="label" display="block" mb={2}>
                       Provisionsvereinbarung in %
                     </Typography>
                     <FormControl fullWidth>
-                      <TextField
+                      <CsTextField
+                        disabled={disabled}
                         size="small"
                         name="insurencePercent"
                         value={formik.values?.insurencePercent}
@@ -806,12 +827,14 @@ const Provision = ({ profileData, user, profileId }) => {
               </>
             )}
             <Grid item xs={12}>
-              <Box textAlign="right">
-                <Button variant="contained" type="submit" disabled={loading || fileLoader}>
-                  {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-                  <Translations text="COMMON.SUBMIT" />
-                </Button>
-              </Box>
+              {!disabled && (
+                <Box textAlign="right">
+                  <Button variant="contained" type="submit" disabled={loading || fileLoader}>
+                    {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+                    <Translations text="COMMON.SUBMIT" />
+                  </Button>
+                </Box>
+              )}
             </Grid>
           </Grid>
         </Box>

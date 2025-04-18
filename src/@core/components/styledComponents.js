@@ -138,6 +138,13 @@ export const CsTextField = styled(TextField)(() => ({
   height: '40px',
   '& .MuiInputBase-root': {
     height: '40px'
+  },
+  '& .MuiInputBase-root.Mui-disabled': {
+    color: '#222'
+  },
+  '& .MuiOutlinedInput-input.Mui-disabled': {
+    color: '#222',
+    '-webkit-text-fill-color': '#222'
   }
 }));
 
@@ -173,6 +180,11 @@ export const CsSelect = styled(Select)(() => ({
   },
   '& .Mui-selected': {
     backgroundColor: 'rgba(26, 131, 203, 0.08) !important'
+  },
+  '&.j-disabled': {
+    '& .MuiOutlinedInput-input.Mui-disabled': {
+      '-webkit-text-fill-color': '#222'
+    }
   }
 }));
 
@@ -188,6 +200,9 @@ export const CsDatepicker = styled(DatePicker)(() => ({
   height: '40px',
   '& .MuiInputBase-root': {
     height: '40px'
+  },
+  '& .MuiOutlinedInput-input.Mui-disabled': {
+    '-webkit-text-fill-color': '#222'
   }
 }));
 
