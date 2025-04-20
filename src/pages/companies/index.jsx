@@ -163,8 +163,8 @@ function Companies() {
                 variant="h5"
                 mt={4}
                 sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
-                Easyfin welcomes you to the all in one platform for mortgages, insurances and other
-                financing needs.
+                Easyfin begrüßt Sie auf der Plattform für Hypotheken, Versicherungen und andere
+                Finanzierungsbedürfnisse
               </Typography>
             </Box>
           </Grid>

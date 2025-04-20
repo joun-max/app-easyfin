@@ -16,6 +16,8 @@ import { toast, ToastContainer } from 'react-toastify';
 import { newroleApi, rolesApi } from '@/services/api/private';
 import RolesCard from '@/views/components/Cards/RolesCard';
 import { StyledBox } from '@/@core/components/styledComponents';
+import Translations from '@/layouts/components/Translations';
+
 
 const Pools = () => {
   const { logout, user } = useAuth();

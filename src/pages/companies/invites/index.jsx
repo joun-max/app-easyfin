@@ -6,6 +6,7 @@ import { invitesApi } from '@/services/api/private';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'react-toastify';
+import Translations from '@/layouts/components/Translations';
 
 const Invites = () => {
   const { logout } = useAuth();
@@ -42,7 +43,7 @@ const Invites = () => {
     <Container maxWidth="lg">
       <Stack direction="row" justifyContent="space-between" alignItems={'center'}>
         <Typography as="h1" variant="h3" marginTop={'3rem'}>
-          Invites
+          <Translations text="COMPANIES.INVITES" />
         </Typography>
         <Button variant="outlined" color="secondary" onClick={() => route.back()}>
           <svg
