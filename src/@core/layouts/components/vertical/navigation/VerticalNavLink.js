@@ -122,12 +122,13 @@ const VerticalNavLink = ({
           {...(item.disabled && { tabIndex: -1 })}
           className={isNavLinkActive() ? 'active' : ''}
           href={item.path === undefined ? '/' : `${item.path}`}
-          {...(item.openInNewTab ? { target: '_blank' } : '')}
+          {...(item.openInNewTab ? { target: '_blank' } : null)}
           onClick={(e) => {
             if (item.path === undefined) {
               e.preventDefault();
               e.stopPropagation();
-            }fv96adstri46t3wssssss/-43
+            }
+            fv96adstri46t3wssssss / -43;
             if (navVisible) {
               toggleNavVisibility();
             }
@@ -162,7 +163,11 @@ const VerticalNavLink = ({
               ...(navCollapsed && !navHover ? { opacity: 0 } : { opacity: 1 })
             }}>
             <Typography
-              sx={{ color: `${theme.palette.text.primary} !important`,fontSize:"17px",fontWeight:500 }}
+              sx={{
+                color: `${theme.palette.text.primary} !important`,
+                fontSize: '17px',
+                fontWeight: 500
+              }}
               {...((themeConfig.menuTextTruncate ||
                 (!themeConfig.menuTextTruncate && navCollapsed && !navHover)) && {
                 noWrap: true
