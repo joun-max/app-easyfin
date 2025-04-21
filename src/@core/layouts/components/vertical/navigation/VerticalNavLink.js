@@ -122,7 +122,7 @@ const VerticalNavLink = ({
           {...(item.disabled && { tabIndex: -1 })}
           className={isNavLinkActive() ? 'active' : ''}
           href={item.path === undefined ? '/' : `${item.path}`}
-          {...(item.openInNewTab ? { target: '_blank' } : nulsx  ye tgl)}
+          {...(item.openInNewTab ? { target: '_blank' } : '')}
           onClick={(e) => {
             if (item.path === undefined) {
               e.preventDefault();
