@@ -128,7 +128,6 @@ const VerticalNavLink = ({
               e.preventDefault();
               e.stopPropagation();
             }
-            fv96adstri46t3wssssss / -43;
             if (navVisible) {
               toggleNavVisibility();
             }
