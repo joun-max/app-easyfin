@@ -7,6 +7,8 @@ import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
+import NoReord from '@/images/NoRecord.jpg';
+import Image from 'next/image';
 
 const Invites = () => {
   const { logout } = useAuth();
@@ -60,7 +62,7 @@ const Invites = () => {
               strokeWidth={48}
               d="M244 400L100 256l144-144M120 256h292"></path>
           </svg>
-          Back
+          <Translations text="COMMON.BACK" />
         </Button>
       </Stack>
 
@@ -86,7 +88,15 @@ const Invites = () => {
           ))}
         {!loading && invites && invites.length === 0 && (
           <Grid item xs={12}>
-            <Typography> No invites found</Typography>
+            <Stack
+              direction={'column'}
+              sx={{ justifyContent: 'center', alignItems: 'center', margin: '4rem 0', gap: 5 }}>
+              <Image src={NoReord} width={200} height={200} alt="No_record" />
+              <Typography textAlign={'center'} variant="h6">
+                {' '}
+                <Translations text="COMPANIES.NO_INVITES" />
+              </Typography>
+            </Stack>
           </Grid>
         )}
       </Grid>

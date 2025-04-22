@@ -121,7 +121,7 @@ function Companies() {
           <Grid item xs={12}>
             <Box mt={'3rem'}>
               <Typography as="h2" variant="h2" sx={{ textAlign: { xs: 'center', sm: 'left' } }}>
-                Welcome{' '}
+                Willkommen{' '}
                 {LocalServices.getServices('user') ? LocalServices.getServices('user').name : ''}{' '}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

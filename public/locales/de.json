@@ -130,7 +130,10 @@
   },
   "COMPANIES": {
     "VIEW_POOLS": "Deine Pools",
-    "INVITES": "Deine Einladungen"
+    "INVITES": "Deine Einladungen",
+    "NO_ONBOARDING":"Kein Onboarding gefunden",
+    "NO_INVITES":"Keine Einladungen gefunden",
+    "NO_POOLS":"Keine Pools gefunden"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",

@@ -537,9 +537,9 @@ function Details({ id }) {
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        <Tooltip title="DD/MM/YYYY" placement="top">
-                          {moment(data.dob).format('DD.MM.YYYY')}
-                        </Tooltip>
+                        {/* <Tooltip title="DD/MM/YYYY" placement="top"> */}
+                        {moment(data.dob).format('DD.MM.YYYY')}
+                        {/* </Tooltip> */}
                       </Typography>
                       <CommentBox
                         statusState={statusState}

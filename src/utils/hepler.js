@@ -65,7 +65,6 @@ export const getChangedValues = (obj1, obj2) => {
 };
 
 export const formatAddress = (address) => {
-  
   const { address1, street, city, zipCode, country } = address;
 
   const parts = [
@@ -82,7 +81,7 @@ export const formatAddress = (address) => {
   // Join the parts with a comma and space
   return filteredParts.join(', ');
 };
-export const formatAddress2 = (address) => {
+export const formatAddress2 = (address = {}) => {
   const { address1, street, city, zipCode, country } = address;
 
   const parts = [

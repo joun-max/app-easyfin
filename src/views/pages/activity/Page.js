@@ -99,7 +99,7 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
 
   // Initial fetch on mount
   useEffect(() => {
-    if (refresh) {
+    if (refresh || (recentActivity && recentActivity.length === 0)) {
       getLogs(1);
     } else {
       setLoading(false);

@@ -17,7 +17,8 @@ import { newroleApi, rolesApi } from '@/services/api/private';
 import RolesCard from '@/views/components/Cards/RolesCard';
 import { StyledBox } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
-
+import NoReord from '@/images/NoRecord.jpg';
+import Image from 'next/image';
 
 const Pools = () => {
   const { logout, user } = useAuth();
@@ -100,11 +101,11 @@ const Pools = () => {
               strokeWidth={48}
               d="M244 400L100 256l144-144M120 256h292"></path>
           </svg>
-          Back
+          <Translations text="COMMON.BACK" />
         </Button>
       </Stack>
 
-      <Grid container spacing={10} mt={5}mb={4}>
+      <Grid container spacing={10} mt={5} mb={4}>
         {loading && (
           <Grid item xs={12}>
             <Stack
@@ -166,7 +167,15 @@ const Pools = () => {
 
         {!loading && roles && roles.length === 0 && (
           <Grid item xs={12}>
-            <Typography> No Onboarding found</Typography>
+            <Stack
+              direction={'row'}
+              sx={{ justifyContent: 'center', alignItems: 'center', margin: '4rem 0', gap: 5 }}>
+              <Image src={NoReord} width={200} height={200} alt="No_record" />
+              <Typography textAlign={'center'} variant="h6">
+                {' '}
+                <Translations text="COMPANIES.NO_POOLS" />
+              </Typography>
+            </Stack>
           </Grid>
         )}
       </Grid>

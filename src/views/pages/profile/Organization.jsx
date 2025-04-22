@@ -561,11 +561,12 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </FormGroup>
           </Grid>
           <Grid item xs={12}>
+            {console.log(formik.values?.impressum)}
             <FormGroup>
               <Typography as="p" mb={1}>
                 Impressum
               </Typography>
-              <CsTextField
+              <TextField
                 disabled={disabled}
                 size="small"
                 name="impressum"
@@ -597,6 +598,12 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                   type="text"
                   value={formik.values?.manDirector}
                   onChange={formik.handleChange}
+                  sx={{
+                    '& .MuiOutlinedInput-input.Mui-disabled': {
+                      color: '#222',
+                      '-webkit-text-fill-color': '#222'
+                    }
+                  }}
                 />
               </FormGroup>
             </Grid>

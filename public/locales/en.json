@@ -128,10 +128,13 @@
     "DE_ACTIVATE": "De-activate",
     "ACTIVATE": "Activate"
   },
-    "COMPANIES": {
-      "VIEW_POOLS": "View Pools",
-      "INVITES": "Invites"
-    },
+  "COMPANIES": {
+    "VIEW_POOLS": "View Pools",
+    "INVITES": "Invites",
+    "NO_ONBOARDING": "No onboarding found",
+    "NO_INVITES": "No invites found",
+    "NO_POOLS": "No Pools found"
+  },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "one-man business",
     "OPTION2": "Civil law partnership (GbR)",

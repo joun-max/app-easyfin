@@ -6,6 +6,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'react-toastify';
 import { partnerOnboardingList } from '@/services/api/private';
 import OnboardingCard from '@/views/components/Cards/OnboardingCard';
+import Translations from '@/layouts/components/Translations';
+import NoReord from '@/images/NoRecord.jpg';
+import Image from 'next/image';
 
 const Onboarding = () => {
   const { logout } = useAuth();
@@ -59,7 +62,7 @@ const Onboarding = () => {
               strokeWidth={48}
               d="M244 400L100 256l144-144M120 256h292"></path>
           </svg>
-          Back
+          <Translations text="COMMON.BACK" />
         </Button>
       </Stack>
 
@@ -78,14 +81,22 @@ const Onboarding = () => {
         {!loading &&
           onBoardings &&
           onBoardings.length > 0 &&
-          onBoardings.map((onBoarding,i) => (
+          onBoardings.map((onBoarding, i) => (
             <Grid item xs={12} sm={4} md={4} key={`onboarding-${i}`}>
               <OnboardingCard onboarding={onBoarding} reload={setReload} />
             </Grid>
           ))}
         {!loading && onBoardings && onBoardings.length === 0 && (
           <Grid item xs={12}>
-            <Typography> No Onboarding found</Typography>
+            <Stack
+              direction={'row'}
+              sx={{ justifyContent: 'center', alignItems: 'center', margin: '4rem 0', gap: 5 }}>
+              <Image src={NoReord} width={200} height={200} alt="No_record" />
+              <Typography textAlign={'center'} variant="h6">
+                {' '}
+                <Translations text="COMPANIES.NO_POOLS" />
+              </Typography>
+            </Stack>
           </Grid>
         )}
       </Grid>
