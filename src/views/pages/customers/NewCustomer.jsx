@@ -15,7 +15,7 @@ import {
   ButtonGroup
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
-import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
+import { buildTree, countries, euCountry, serverDateFormat } from '@/utils/hepler';
 import { ToastContainer, toast } from 'react-toastify';
 import GerneralCustomer from './GerneralCustomer';
 import BusinesCustomer from './BusinesCustomer';
@@ -70,11 +70,11 @@ function NewCustomer() {
 
           {alignment === 'Private' ? (
             <Grid item xs={12}>
-              <GerneralCustomer partners={partners} />
+              <GerneralCustomer partners={partners} tree={buildTree(partners)} />
             </Grid>
           ) : (
             <Grid item xs={12}>
-              <BusinesCustomer partners={partners} />
+              <BusinesCustomer partners={partners} tree={buildTree(partners)} />
             </Grid>
           )}
         </Grid>

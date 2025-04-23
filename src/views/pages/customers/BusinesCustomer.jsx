@@ -11,14 +11,14 @@ import {
   MenuItem
 } from '@mui/material';
 import React from 'react';
-import { countries } from '@/utils/hepler';
+import { countries, generateOptions } from '@/utils/hepler';
 import * as yup from 'yup';
 import { Form, useFormik } from 'formik';
 import { createNewCustomer } from '@/services/api/private/Customer';
 import { toast, ToastContainer } from 'react-toastify';
 import LocalServices from '@/services/LocalServices';
 
-const BusinesCustomer = ({ partners }) => {
+const BusinesCustomer = ({ partners, tree }) => {
   const [loading, setLoading] = React.useState(false);
   const schema = yup.object().shape({
     email: yup
@@ -326,10 +326,7 @@ const BusinesCustomer = ({ partners }) => {
               <option value={LocalServices.getServices('user').roleId}>
                 {LocalServices.getServices('user').name}
               </option>
-              {partners &&
-                partners.map((partner) => {
-                  return <option value={partner.id}>{partner.name}</option>;
-                })}
+              {generateOptions(tree)}
             </Select>
           </FormControl>
         </Grid>

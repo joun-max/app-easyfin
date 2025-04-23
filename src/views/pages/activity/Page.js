@@ -10,7 +10,7 @@ import Link from 'next/link';
 import ActivityTemplate from '@/views/pages/activity/ActivityTemplate';
 import { toast, ToastContainer } from 'react-toastify';
 import { getActivityLogs } from '@/services/api/private';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import Image from 'next/image';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
@@ -218,6 +218,7 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
                               userId={activity?.userRoleId?.userId?._id}
                               userRoleId={activity?.userRoleId?._id}
                               createdAt={moment(activity.createdAt).format('LT')}
+                              toolTipDate={moment(activity.createdAt).format('LLLL')}
                               metaData={{
                                 caseId: activity?.caseId,
                                 ...activity?.userRoleId?.userId,
@@ -300,6 +301,7 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
                               userId={activity?.userRoleId?.userId?._id}
                               userRoleId={activity?.userRoleId?._id}
                               createdAt={moment(activity.createdAt).format('LT')}
+                              toolTipDate={moment(activity.createdAt).format('LLLL')}
                               metaData={{
                                 caseId: activity?.caseId,
                                 ...activity?.userRoleId?.userId,
@@ -390,6 +392,7 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
                                     userId={activity?.userRoleId?.userId?._id}
                                     userRoleId={activity?.userRoleId?._id}
                                     createdAt={moment(activity.createdAt).format('LT')}
+                                    toolTipDate={moment(activity.createdAt).format('LLLL')}
                                     metaData={{
                                       caseId: activity?.caseId,
                                       ...activity?.userRoleId?.userId,

@@ -2,7 +2,7 @@ import { EventTypeEnum, EventTypeName, LoanAppStagesEnum } from '@/utils/LoanApp
 import OnBoarding from '@/views/components/activity/onBoarding/OnBoarding';
 import AcceptInvite from '@/views/components/activity/userModule/AcceptInvite';
 import Login from '@/views/components/activity/userModule/Login';
-import { Typography, Link } from '@mui/material';
+import { Typography, Link, Tooltip } from '@mui/material';
 import moment from 'moment';
 import React from 'react';
 
@@ -14,7 +14,8 @@ const ActivityTemplate = ({
   moduleId,
   userId,
   userRoleId,
-  createdAt
+  createdAt,
+  toolTipDate
 }) => {
   let link = loggedInUser === userRoleId ? `/profile` : `/partner/${userRoleId}/show`;
 
@@ -38,9 +39,11 @@ const ActivityTemplate = ({
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.UPDATED) {
@@ -62,9 +65,11 @@ const ActivityTemplate = ({
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.DELETED) {
@@ -86,9 +91,11 @@ const ActivityTemplate = ({
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.CREATED_FROM_EP2) {
@@ -113,9 +120,11 @@ const ActivityTemplate = ({
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.ARCHIVED) {
@@ -137,9 +146,11 @@ const ActivityTemplate = ({
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.STATUS_CHANGED) {
@@ -174,9 +185,11 @@ const ActivityTemplate = ({
               </Typography>
             )}
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.STATUS_CHANGED) {
@@ -199,9 +212,11 @@ const ActivityTemplate = ({
               caseId {metaData?.caseId}
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.ADVISORY_CHANGED) {
@@ -224,9 +239,11 @@ const ActivityTemplate = ({
               other advisor
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.EXPORTED) {
@@ -251,9 +268,11 @@ const ActivityTemplate = ({
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else {
@@ -305,9 +324,11 @@ const ActivityTemplate = ({
               ).
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.PARTNER_INVITE) {
@@ -332,9 +353,11 @@ const ActivityTemplate = ({
               ).
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.RESEND_INVITE) {
@@ -359,9 +382,11 @@ const ActivityTemplate = ({
               ).
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else {
@@ -395,9 +420,11 @@ const ActivityTemplate = ({
               )}
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.PARTNER_REVISION) {
@@ -426,9 +453,11 @@ const ActivityTemplate = ({
               for revision on its onboarding.
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.PARTNER_DECLINED) {
@@ -456,9 +485,11 @@ const ActivityTemplate = ({
               )}
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.PARTNER_ARCHIVED) {
@@ -484,9 +515,11 @@ const ActivityTemplate = ({
               )}
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     } else if (eventType === EventTypeEnum.PARTNER_INVITE_RECOMMENDED) {
@@ -511,9 +544,11 @@ const ActivityTemplate = ({
               ).
             </Typography>
           </Typography>
-          <Typography as="p" variant="subtitle2" mt={2}>
-            {createdAt}
-          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
         </>
       );
     }
@@ -529,6 +564,7 @@ const ActivityTemplate = ({
             partnerLink={`/partner/${userRoleId}/show`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
+            toolTipDate={toolTipDate}
           />
         </>
       );
@@ -543,6 +579,7 @@ const ActivityTemplate = ({
             partnerLink={''}
             name={`${metaData?.invited ?? ''}`}
             createdAt={createdAt}
+            toolTipDate={toolTipDate}
             invitedBy={metaData?.invitedBy}
           />
         </>
@@ -560,6 +597,7 @@ const ActivityTemplate = ({
             partnerLink={null}
             name={`${metaData?.name ?? ''}`}
             createdAt={createdAt}
+            toolTipDate={toolTipDate}
             metaData={metaData}
           />
         </>
@@ -575,6 +613,7 @@ const ActivityTemplate = ({
             partnerLink={null}
             name={`${metaData?.name ?? ''}`}
             createdAt={createdAt}
+            toolTipDate={toolTipDate}
             metaData={metaData}
           />
         </>

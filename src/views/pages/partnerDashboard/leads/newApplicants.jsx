@@ -40,7 +40,13 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 
 import { visuallyHidden } from '@mui/utils';
 import Translations from '@/layouts/components/Translations';
-import { colorCode, dateFormat, finPurposeTypeMap, getContrastColor } from '@/utils/hepler';
+import {
+  buildTree,
+  colorCode,
+  dateFormat,
+  finPurposeTypeMap,
+  getContrastColor
+} from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
 import {
   archiveLoanApp,
@@ -1210,6 +1216,7 @@ const NewApplicants = ({ customers, partners }) => {
             reload={setReload}
             customers={customers}
             partners={partners}
+            tree={buildTree(partners)}
           />
         ) : (
           <LeadForm close={newApplicantForm} reload={setReload} />

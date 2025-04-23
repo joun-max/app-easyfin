@@ -1,8 +1,8 @@
 import Translations from '@/layouts/components/Translations';
-import { Link, Typography } from '@mui/material';
+import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
-const OnBoarding = ({ partnerLink, name, createdAt, metaData }) => {
+const OnBoarding = ({ partnerLink, name, createdAt, metaData, toolTipDate }) => {
   return (
     <>
       <Typography as="p" variant="body2">
@@ -38,9 +38,11 @@ const OnBoarding = ({ partnerLink, name, createdAt, metaData }) => {
           )}
         </Typography>
       </Typography>
-      <Typography as="p" variant="subtitle2" mt={2}>
-        {createdAt}
-      </Typography>
+      <Tooltip placement="top" title={toolTipDate}>
+        <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+          {createdAt}
+        </Typography>
+      </Tooltip>
     </>
   );
 };

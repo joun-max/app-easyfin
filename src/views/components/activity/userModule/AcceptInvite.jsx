@@ -1,7 +1,7 @@
-import { Link, Typography } from '@mui/material';
+import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
-const AcceptInvite = ({ partnerLink, name, createdAt, invitedBy }) => {
+const AcceptInvite = ({ partnerLink, name, createdAt, invitedBy, toolTipDate }) => {
   return (
     <>
       <Typography as="p" variant="body2">
@@ -16,9 +16,11 @@ const AcceptInvite = ({ partnerLink, name, createdAt, invitedBy }) => {
           has accepted the invite sent by {invitedBy}
         </Typography>
       </Typography>
-      <Typography as="p" variant="subtitle2" mt={2}>
-        {createdAt}
-      </Typography>
+      <Tooltip placement="top" title={toolTipDate}>
+        <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+          {createdAt}
+        </Typography>
+      </Tooltip>
     </>
   );
 };

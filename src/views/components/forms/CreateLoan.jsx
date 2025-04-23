@@ -24,8 +24,9 @@ import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
 import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
+import { generateOptions } from '@/utils/hepler';
 
-function CreateLoan({ close, customers, reload, partners }) {
+function CreateLoan({ close, customers, reload, partners, tree }) {
   const { user } = useAuth();
 
   const formik = useFormik({
@@ -209,14 +210,11 @@ function CreateLoan({ close, customers, reload, partners }) {
               fullWidth
               position="relative"
               error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
-              <Select name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
-                <MenuItem value={LocalServices.getServices('user').roleId}>
+              <Select native name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
+                <option value={LocalServices.getServices('user').roleId}>
                   {LocalServices.getServices('user').name}
-                </MenuItem>
-                {partners &&
-                  partners.map((partner) => {
-                    return <MenuItem value={partner.id}>{partner.name}</MenuItem>;
-                  })}
+                </option>
+                {generateOptions(tree)}
               </Select>
               <FormHelperText className="form_error_absolute">
                 {formik.touched.advisor && formik.errors.advisor}

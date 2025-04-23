@@ -1807,3 +1807,35 @@ export const parkingArrayMerge = (original = [], thirdParty = []) => {
   // Combine both arrays
   return [...originalWithSource, ...thirdPartyWithSource];
 };
+
+// Build tree structure
+export const buildTree = (list) => {
+  const map = {};
+  const roots = [];
+
+  list.forEach((item) => {
+    map[item.id] = { ...item, children: [] };
+  });
+
+  list.forEach((item) => {
+    if (item.parentId && map[item.parentId]) {
+      map[item.parentId].children.push(map[item.id]);
+    } else {
+      roots.push(map[item.id]);
+    }
+  });
+
+  return roots;
+};
+
+export const generateOptions = (nodes, level = 1) => {
+  return nodes.flatMap((node) => {
+    const indent = '\u00A0\u00A0\u00A0\u00A0'.repeat(level);
+    const option = (
+      <option key={node.id} value={node.id}>
+        {indent + node.name}
+      </option>
+    );
+    return [option, ...generateOptions(node.children, level + 1)];
+  });
+};

@@ -27,7 +27,7 @@ import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
 import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
-import { CustomerProfileApi } from '@/services/api/private/Customer';
+import { createNewCustomer, CustomerProfileApi } from '@/services/api/private/Customer';
 
 function LeadForm({ close, reload }) {
   const { user } = useAuth();
@@ -41,18 +41,33 @@ function LeadForm({ close, reload }) {
 
   const sendInvite = (values) => {
     let sendData = {
-      gender: values.salutation,
-      firstName: values.firstName,
-      lastName: values.lastName,
-      email: values.email,
-      phoneNumber: values.phone,
-      employmentStatus: values.employmentStatus,
-      monthlyIncome: values.monthlyIncome,
-      nationality: 'DE',
-      residencyStatus: 'NIEDERLASSUNGSERLAUBNIS'
+      email: values?.email,
+      data: {
+        '@type': 'GENERAL',
+        salutation: values?.salutation,
+        firstName: values?.firstName,
+        lastName: values?.lastName,
+        nationality: values?.nationality,
+        employmentStatus: values.employmentStatus,
+        monthlyIncome: values.monthlyIncome,
+        contacts: [
+          {
+            '@type': 'EMAIL',
+            value: values?.email,
+            type: 'PRIVATE',
+            stared: true
+          },
+          {
+            '@type': 'TELEPHONE',
+            value: values?.phone,
+            type: 'PRIVATE',
+            stared: true
+          }
+        ]
+      }
     };
 
-    CustomerProfileApi(sendData)
+    createNewCustomer(sendData)
       .then((res) => {
         if (res && res.success) {
           if (values.doFillLoan) {
