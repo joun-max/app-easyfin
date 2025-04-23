@@ -1,0 +1,512 @@
+import Layout from '@/views/pages/settings/Layout';
+import {
+  Button,
+  Card,
+  CardActions,
+  CardContent,
+  CardHeader,
+  Chip,
+  Stack,
+  Typography,
+  Modal,
+  Box,
+  TextField,
+  Backdrop,
+  CircularProgress,
+  Grid,
+  Tooltip,
+  IconButton,
+  FormControl,
+  Select,
+  MenuItem,
+  FormHelperText
+} from '@mui/material';
+import { styled } from '@mui/system';
+import { Switch, switchClasses } from '@mui/base/Switch';
+
+import Image from 'next/image';
+import React, { useEffect, useState } from 'react';
+// import EuropaceLogo from '@/images/europace_new.png';
+import { useFormik } from 'formik';
+import * as yup from 'yup';
+import { Icon } from '@iconify/react';
+import {
+  EuropaceLogin,
+  EurospaceAccountAdd,
+  EurospaceAccountDelete,
+  EurospaceAccountEnvMode,
+  EurospaceIntigrationLists,
+  PC24AccountAdd,
+  PC24IntigrationLists,
+  PC24SilentSignin
+} from '@/services/api/private/Intigrations';
+import { ToastContainer, toast } from 'react-toastify';
+import { useRouter } from 'next/router';
+import Translations from '@/layouts/components/Translations';
+import EuropaseImport from '@/views/components/Intigrations/europace/import';
+import Pc24Image from '@/images/pc24.png';
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  borderRadius: 1,
+  p: 5
+};
+const style1 = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: '60%',
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  borderRadius: 1,
+  p: 5
+};
+
+const ProCheck24 = () => {
+  const [intigrationAccounts, setIntigrationAccounts] = useState([]);
+  const [accountModal, setAccountModal] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [bloading, setBLoading] = useState(false);
+  const [reload, setReload] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const router = useRouter();
+  const [envState, setEnvState] = useState({});
+  const schema = yup.object({
+    name: yup.string().required('Feild is required'),
+    ssoType: yup.string().required('Feild is required'),
+    ssoValue: yup.string().required('Feild is required')
+  });
+  //   const label = { slotProps: { input: { 'aria-label': 'Demo switch' } } };
+
+  const formik = useFormik({
+    initialValues: { name: '', ssoType: '', ssoValue: '' },
+    validationSchema: schema,
+    onSubmit: (values) => {
+      addPC24Account(values);
+    }
+  });
+
+  const addPC24Account = (value) => {
+    setBLoading(true);
+    PC24AccountAdd({ name: value?.name, type: value?.ssoType, value: value?.ssoValue })
+      .then((res) => {
+        if (res && res.success) {
+          setBLoading(false);
+          setAccountModal(false);
+
+          setIntigrationAccounts((prev) => [
+            ...prev,
+            {
+              name: res.data?.name,
+              _id: res.data?._id,
+              type: res?.data?.ssoType,
+              value: res?.data?.ssoValue
+            }
+          ]);
+          formik.resetForm();
+        } else {
+          setBLoading(false);
+          if (res && !res.success && res?.response?.data?.error) {
+            toast.error(res?.response?.data?.error?.message, {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Somthing went wrong', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        }
+      })
+      .catch((error) => {
+        setBLoading(false);
+        toast.error(error, {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setAccountModal(false);
+      });
+  };
+
+  const getEuropaceAccountList = () => {
+    setLoading(true);
+    setTimeout(() => {
+      PC24IntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            setIntigrationAccounts(res.data?.integrations);
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoading(false);
+        });
+    }, 500);
+  };
+
+  useEffect(() => {
+    getEuropaceAccountList();
+  }, [reload]);
+
+  const handleOpen = () => {
+    setAccountModal(true);
+  };
+  const handleClose = () => {
+    setAccountModal(false);
+  };
+
+  const handleImportOpen = () => {
+    setImportOpen(true);
+  };
+  const handleImportClose = () => {
+    setImportOpen(false);
+  };
+
+  const removeintigrationAccounts = (id) => {
+    setBLoading(true);
+    EurospaceAccountDelete(id)
+      .then((res) => {
+        if (res && res.success) {
+          setBLoading(false);
+          const flt = intigrationAccounts.filter((item) => item._id !== id);
+          setIntigrationAccounts([...flt]);
+        } else {
+          setBLoading(false);
+
+          toast.error('Account deletion failed', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => {
+        toast.error('Somthing went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setBLoading(false);
+      });
+  };
+
+  const handleModeChange = async (e, value) => {
+    let checked = e.target.checked;
+    setBLoading(true);
+    try {
+      let res = await EurospaceAccountEnvMode(value, { mode: checked });
+      if (res && res.success) {
+        setBLoading(false);
+        getEuropaceAccountList();
+      } else {
+        setBLoading(false);
+        toast.error('Aktualisierung des Umgebungsmodus fehlgeschlagen');
+      }
+    } catch (error) {
+      console.error(error);
+      setBLoading(false);
+      toast.error('Aktualisierung des Umgebungsmodus fehlgeschlagen');
+    }
+  };
+
+  const loginToPC24 = async (data) => {
+    try {
+      setBLoading(true);
+      let res = await PC24SilentSignin(data._id);
+      if (res && res.success) {
+        let url = res.data.url;
+        window.open(url, 'blank');
+        setBLoading(false);
+      } else {
+        toast.error('Europace login service is unavailable. Please try again');
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBLoading(false);
+    }
+  };
+  return (
+    <Layout>
+      <Stack direction={'row'} alignItems={'center'}>
+        <Stack direction={'row'} alignItems={'center'} gap={3}>
+          <Image
+            src={Pc24Image}
+            width={40}
+            height={40}
+            alt="icon"
+            style={{
+              border: '1px solid #ccc',
+              borderRadius: '4px',
+              padding: '3px'
+            }}
+          />
+          <Typography as="p" color="text.primary" fontSize={'1.125rem'}>
+            Procheck24 integration accounts
+          </Typography>
+        </Stack>
+
+        <Box ml="auto">
+          <Button variant="outlined" size="small" onClick={() => setAccountModal(true)}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={15}
+              height={15}
+              viewBox="0 0 16 16"
+              style={{ marginRight: '8px' }}>
+              <path
+                fill="currentColor"
+                fillRule="evenodd"
+                d="M8 1.75a.75.75 0 0 1 .75.75v4.75h4.75a.75.75 0 0 1 0 1.5H8.75v4.75a.75.75 0 0 1-1.5 0V8.75H2.5a.75.75 0 0 1 0-1.5h4.75V2.5A.75.75 0 0 1 8 1.75"
+                clipRule="evenodd"></path>
+            </svg>{' '}
+            Add new account
+          </Button>
+        </Box>
+      </Stack>
+
+      <Box mt={10}>
+        {loading && (
+          <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            <CircularProgress />
+          </Box>
+        )}
+        {!loading && (
+          <Box>
+            {intigrationAccounts.length > 0 && (
+              <Grid container spacing={5}>
+                {intigrationAccounts.map((item, index) => {
+                  return (
+                    <Grid item xs={12} sm={3} md={4}>
+                      <Grid
+                        container
+                        alignItems="center"
+                        direction="row"
+                        key={index}
+                        sx={{
+                          boxShadow: 5,
+                          '&:hover': {
+                            boxShadow: 12
+                          }
+                        }}>
+                        <Grid item xs={12}>
+                          <Stack
+                            direction="column"
+                            alignItems="start"
+                            gap={'2px'}
+                            sx={{
+                              padding: '1.5rem 1.5rem 1rem 1.5rem'
+                            }}>
+                            <Box>
+                              <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
+                                {item?.name}
+                              </Typography>
+                            </Box>
+                            <Box mt={3}>
+                              <Typography
+                                as="p"
+                                variant="body1"
+                                sx={{ width: 'fit-content', fontWeight: 500 }}>
+                                {item?.type === 'EMAIL' ? 'E-mail' : 'Username'}
+                              </Typography>
+                              <Typography as="p" variant="body1" sx={{ width: 'fit-content' }}>
+                                {item?.value}
+                              </Typography>
+                            </Box>
+                          </Stack>
+                        </Grid>
+
+                        {/* <Grid item xs={12}>
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            sx={{
+                              padding: '.5rem 1.5rem 1rem 1.5rem'
+                            }}>
+                            <Typography as="p" variant="label2">
+                              Environment
+                            </Typography>
+                            <Typography
+                              as="p"
+                              variant="label4"
+                              ml="auto"
+                              color={item?.settings?.mode === true ? 'secondary' : 'success'}>
+                              Test
+                            </Typography>
+                            <Switch
+                              checked={item?.settings?.mode}
+                              onChange={(e) => handleModeChange(e, item?._id)}
+                              slots={{
+                                root: Root
+                              }}
+                              {...label}
+                            />
+                            <Typography
+                              as="p"
+                              variant="label4"
+                              color={
+                                item?.settings?.mode === false || !item?.settings?.mode
+                                  ? 'secondary'
+                                  : 'success.main'
+                              }>
+                              Live
+                            </Typography>
+                          </Stack>
+                        </Grid> */}
+                        <Grid item xs={12}>
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            justifyContent={'space-between'}
+                            sx={{
+                              padding: '1.2rem',
+                              borderTop: '1px solid #dddddd'
+                            }}>
+                            <Box>
+                              <Tooltip
+                                title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
+                                placement="top">
+                                <Button
+                                  size="small"
+                                  variant="outlined"
+                                  onClick={() => loginToPC24(item)}>
+                                  <Icon
+                                    icon="uil:external-link-alt"
+                                    width="18"
+                                    height="18"
+                                    style={{ marginRight: '5px', marginTop: '-2px' }}
+                                  />
+                                  Anmeldung
+                                </Button>
+                              </Tooltip>
+                            </Box>
+                            {/* <Button
+                              size="small"
+                              variant="outlined"
+                              color="error"
+                              onClick={() => removeintigrationAccounts(item._id)}>
+                              <Icon icon="tabler:trash" style={{ marginRight: '8px' }} />
+                              Löschen
+                            </Button> */}
+                          </Stack>
+                        </Grid>
+                      </Grid>
+                    </Grid>
+                  );
+                })}
+              </Grid>
+            )}
+          </Box>
+        )}
+      </Box>
+      <Modal
+        open={importOpen}
+        onClose={handleImportClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description">
+        <Box sx={style1}>
+          <EuropaseImport close={handleImportClose} integrations={intigrationAccounts} />
+        </Box>
+      </Modal>
+      <Modal
+        open={accountModal}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description">
+        <Box sx={style}>
+          <Typography id="modal-modal-title" variant="h6" component="h2">
+            Account integration
+          </Typography>
+          <Typography id="modal-modal-description" as="p" variant="lable1" sx={{ mt: 3 }}>
+            Vergib dir einen Namen für deinen hinzuzufügenen Account
+          </Typography>
+          <form onSubmit={formik.handleSubmit}>
+            <Box mt={5}>
+              <TextField
+                placeholder="name *"
+                name="name"
+                onChange={formik.handleChange}
+                size="small"
+                fullWidth
+                mt={5}
+                error={formik.touched.name && Boolean(formik.errors.name)}
+                helperText={formik.touched.name && formik.errors.name}
+              />
+            </Box>
+            <Box mt={2}>
+              <FormControl
+                size="small"
+                error={formik.touched.ssoType && Boolean(formik.errors.ssoType)}
+                fullWidth>
+                <Select
+                  displayEmpty
+                  name="ssoType"
+                  value={formik.values.ssoType}
+                  onChange={formik.handleChange}
+                  renderValue={(selected) => {
+                    console.log();
+                    if (!selected) {
+                      return (
+                        <Typography as="span" color="#aaa">
+                          <Translations text="COMMON.SELECT" /> *
+                        </Typography>
+                      );
+                    }
+
+                    return selected === 'EMAIL' ? 'E-mail' : 'Username';
+                  }}>
+                  <MenuItem value="EMAIL">Email</MenuItem>
+                  <MenuItem value="USERNAME">Username</MenuItem>
+                </Select>
+                <FormHelperText error>
+                  {formik.touched.ssoType && formik.errors.ssoType}
+                </FormHelperText>
+              </FormControl>
+            </Box>
+            <Box mt={2}>
+              <FormControl size="small" fullWidth>
+                <TextField
+                  placeholder="email/username *"
+                  name="ssoValue"
+                  value={formik.values.ssoValue}
+                  onChange={formik.handleChange}
+                  size="small"
+                  fullWidth
+                  error={formik.touched.ssoValue && Boolean(formik.errors.ssoValue)}
+                  helperText={formik.touched.ssoValue && formik.errors.ssoValue}
+                />
+              </FormControl>
+            </Box>
+            <Box textAlign="right" mt={5}>
+              <Stack direction="row" justifyContent="end" alignItems="center" gap={4}>
+                <Button variant="outlined" size="small" onClick={handleClose}>
+                  <Translations text="COMMON.CANCEL" />
+                </Button>
+                <Button variant="contained" size="small" type="submit">
+                  <Translations text="COMMON.SAVE" />
+                </Button>
+              </Stack>
+            </Box>
+          </form>
+        </Box>
+      </Modal>
+      <Backdrop sx={{ zIndex: '99999' }} open={bloading}>
+        <CircularProgress />
+      </Backdrop>
+      <ToastContainer
+        position="bottom-left"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick={false}
+        rtl={false}
+        pauseOnFocusLoss
+        pauseOnHover
+      />
+    </Layout>
+  );
+};
+
+export default ProCheck24;

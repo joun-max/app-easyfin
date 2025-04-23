@@ -138,6 +138,7 @@ function ProcheckIntigrations() {
         intigrationTitle="PROCHECK24"
         intigrationContent="PROCHECK24 bietet als eigenständiges Unternehmen die Vergleichsrechner von CHECK24 im
             B2B-Umfeld an."
+        link="/settings/integrations/procheck24"
       />
       {/* <Card sx={{ minWidth: '280px', minHeight: '370px', padding: '1rem', margin: '1.5rem 0 0 0' }}>
         <CardHeader

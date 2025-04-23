@@ -225,3 +225,47 @@ export const BlauDirektExport = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const PC24IntigrationLists = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/integrations/procheck24/list`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
+export const PC24AccountAdd = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/integrations/procheck24/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const PC24SilentSignin = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/integrations/${id}/procheck24/silent-login`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
