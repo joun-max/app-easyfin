@@ -99,7 +99,25 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
 
   // Initial fetch on mount
   useEffect(() => {
-    if (refresh || (recentActivity && recentActivity.length === 0)) {
+    console.log(
+      'recentActivity',
+      recentActivity,
+      refresh,
+      recentActivity && recentActivity.length === 0,
+      recentActivity.older && Object.keys(recentActivity.older).length === 0,
+      recentActivity.yesterday && recentActivity.yesterday.length === 0,
+      recentActivity.today && recentActivity.today.length === 0
+    );
+    if (
+      refresh ||
+      (recentActivity && recentActivity.length === 0) ||
+      (recentActivity.older &&
+        Object.keys(recentActivity.older).length === 0 &&
+        recentActivity.yesterday &&
+        recentActivity.yesterday.length === 0 &&
+        recentActivity.today &&
+        recentActivity.today.length === 0)
+    ) {
       getLogs(1);
     } else {
       setLoading(false);

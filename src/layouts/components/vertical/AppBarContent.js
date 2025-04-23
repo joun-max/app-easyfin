@@ -246,16 +246,19 @@ const AppBarContent = (props) => {
             </IconButton>
           </Stack>
           <Page titleSection={false} recentActivity={recentActivity} more={false} refresh={false} />
-          {console.log(recentActivity, recentActivity.length)}
-          {recentActivity &&  (
-            <Stack direction={'row'} justifyContent={'center'} alignItems={'center'} my={5}>
-              <Link href="/settings/activity">
-                <Button variant="outlined" size="small" onClick={() => setActivityEl(false)}>
-                  View more
-                </Button>
-              </Link>
-            </Stack>
-          )}
+          {console.log(recentActivity)}
+          {recentActivity &&
+            ((recentActivity.older && Object.keys(recentActivity.older).length > 0) ||
+              (recentActivity.yesterday && recentActivity.yesterday.length > 0) ||
+              (recentActivity.today && recentActivity.today.length > 0)) && (
+              <Stack direction={'row'} justifyContent={'center'} alignItems={'center'} my={5}>
+                <Link href="/settings/activity">
+                  <Button variant="outlined" size="small" onClick={() => setActivityEl(false)}>
+                    View more
+                  </Button>
+                </Link>
+              </Stack>
+            )}
         </ErrorBoundary>
       </Drawer>
       <SwipeableDrawer

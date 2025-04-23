@@ -229,6 +229,33 @@ const ActivityTemplate = ({
           </Typography>
         </>
       );
+    } else if (eventType === EventTypeEnum.EXPORTED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            {metaData?.firstName && (
+              <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+                {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
+              </Link>
+            )}
+
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              exported loan application from europace2{' '}
+              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+            </Typography>
+          </Typography>
+          <Typography as="p" variant="subtitle2" mt={2}>
+            {createdAt}
+          </Typography>
+        </>
+      );
     } else {
       return (
         <>
