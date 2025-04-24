@@ -40,7 +40,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import { CsFormLabel } from '@/@core/components/styledComponents';
 import { BusinessRelationshipEnum, RelationshipEnum } from '@/utils/LoanAppEnums ';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import GerneralCustomer from '@/views/pages/customers/GerneralCustomer';
 import BusinesCustomer from '@/views/pages/customers/BusinesCustomer';
 import EditOverview from '@/views/pages/customers/EditOverview';

@@ -245,8 +245,8 @@ const AppBarContent = (props) => {
               </svg>
             </IconButton>
           </Stack>
-          <Page titleSection={false} recentActivity={recentActivity} more={false} refresh={false} />
-          {console.log(recentActivity)}
+          <Page titleSection={false} recentActivity={recentActivity} more={false} company={true} />
+          
           {recentActivity &&
             ((recentActivity.older && Object.keys(recentActivity.older).length > 0) ||
               (recentActivity.yesterday && recentActivity.yesterday.length > 0) ||

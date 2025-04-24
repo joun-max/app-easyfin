@@ -17,7 +17,7 @@ import LocalServices from '@/services/LocalServices';
 import { useRouter } from 'next/router';
 import NoRecord from '@/images/NoRecord.jpg';
 
-const Page = ({ titleSection = true, more = true, refresh = false }) => {
+const Page = ({ titleSection = true, more = true, company = false }) => {
   const router = useRouter();
   const { partner } = router?.query;
   const { setRecentActivity, recentActivity } = useAuth();
@@ -55,7 +55,7 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
   };
   const getLogs = async (pageNum = 1, append = false) => {
     try {
-      let res = await getActivityLogs({ page: pageNum, partner: partner });
+      let res = await getActivityLogs({ page: pageNum, partner: !company ? partner : undefined });
 
       if (res && res.success) {
         const newLogs = groupByDate(res?.data?.activities);
@@ -80,7 +80,7 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
           };
         });
 
-        if (pageNum === 1) {
+        if (pageNum === 1 && !partner) {
           setRecentActivity(newLogs);
         }
 
@@ -99,31 +99,8 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
 
   // Initial fetch on mount
   useEffect(() => {
-    console.log(
-      'recentActivity',
-      recentActivity,
-      refresh,
-      recentActivity && recentActivity.length === 0,
-      recentActivity.older && Object.keys(recentActivity.older).length === 0,
-      recentActivity.yesterday && recentActivity.yesterday.length === 0,
-      recentActivity.today && recentActivity.today.length === 0
-    );
-    if (
-      refresh ||
-      (recentActivity && recentActivity.length === 0) ||
-      (recentActivity.older &&
-        Object.keys(recentActivity.older).length === 0 &&
-        recentActivity.yesterday &&
-        recentActivity.yesterday.length === 0 &&
-        recentActivity.today &&
-        recentActivity.today.length === 0)
-    ) {
-      getLogs(1);
-    } else {
-      setLoading(false);
-      setActivity(recentActivity);
-    }
-  }, [refresh, router]);
+    getLogs(1);
+  }, [router]);
 
   // Load More Handler
   const loadMore = () => {
@@ -167,42 +144,67 @@ const Page = ({ titleSection = true, more = true, refresh = false }) => {
                       return (
                         <TimelineItem>
                           <TimelineSeparator>
-                            <TimelineDot
-                              sx={{
-                                fontSize: '14px',
-                                width: '30px',
-                                height: '30px',
-                                backgroundColor: accountName(
+                            {activity?.userRoleId?.userId?.avatar?.url ? (
+                              <TimelineDot
+                                sx={{
+                                  fontSize: '14px',
+                                  width: '35px',
+                                  height: '35px',
+                                  margin: '3px 0',
+                                  padding: '1px',
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
+                                  fontWeight: 'bold'
+                                }}>
+                                <Image
+                                  src={activity?.userRoleId?.userId?.avatar?.url}
+                                  width={35}
+                                  height={35}
+                                  alt="profilepic"
+                                  objectFit="contained"
+                                  style={{ width: '100%', height: 'auto' }}
+                                />
+                              </TimelineDot>
+                            ) : (
+                              <TimelineDot
+                                sx={{
+                                  fontSize: '14px',
+                                  width: '30px',
+                                  height: '30px',
+                                  backgroundColor: accountName(
+                                    activity?.userRoleId?.userId?.firstName ?? '',
+                                    activity?.userRoleId?.userId?.lastName ?? ''
+                                  ).color,
+                                  margin: '3px 0',
+                                  color: 'white',
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
+                                  fontWeight: 'bold'
+                                }}>
+                                {accountName(
                                   activity?.userRoleId?.userId?.firstName ?? '',
                                   activity?.userRoleId?.userId?.lastName ?? ''
-                                ).color,
-                                margin: '3px 0',
-                                color: 'white',
-                                display: 'flex',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                fontWeight: 'bold'
-                              }}>
-                              {accountName(
-                                activity?.userRoleId?.userId?.firstName ?? '',
-                                activity?.userRoleId?.userId?.lastName ?? ''
-                              ).initials ? (
-                                accountName(
-                                  activity?.userRoleId?.userId?.firstName ?? '',
-                                  activity?.userRoleId?.userId?.lastName ?? ''
-                                ).initials
-                              ) : (
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width={28}
-                                  height={28}
-                                  viewBox="0 0 24 24">
-                                  <path
-                                    fill="currentColor"
-                                    d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
-                                </svg>
-                              )}
-                            </TimelineDot>
+                                ).initials ? (
+                                  accountName(
+                                    activity?.userRoleId?.userId?.firstName ?? '',
+                                    activity?.userRoleId?.userId?.lastName ?? ''
+                                  ).initials
+                                ) : (
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width={28}
+                                    height={28}
+                                    viewBox="0 0 24 24">
+                                    <path
+                                      fill="currentColor"
+                                      d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
+                                  </svg>
+                                )}
+                              </TimelineDot>
+                            )}
+
                             {activities.today.length !== index + 1 && <TimelineConnector />}
                           </TimelineSeparator>
                           <TimelineContent

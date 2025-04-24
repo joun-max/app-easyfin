@@ -36,7 +36,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import PartnerFilter from '@/views/components/PartnerFilter';
 
 const AllPartners = () => {
@@ -616,7 +616,7 @@ const AllPartners = () => {
       width: 150,
       renderCell: ({ row }) => {
         return (
-          <Tooltip title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')} placement="top">
+          <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
             <Typography as="span">{dateFormat(row.createdAt)}</Typography>
           </Tooltip>
         );

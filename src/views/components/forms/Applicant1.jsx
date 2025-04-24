@@ -32,7 +32,7 @@ import { useFormik } from 'formik';
 import React, { useEffect, useState } from 'react';
 import ShortUniqueId from 'short-unique-id';
 // import { zipCity } from '@/data/zipCity';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import FieldWithTooltip from '../FieldWithTooltip';
 
 function Applicant1({ submitForms, setSubmitForms, collectData }) {

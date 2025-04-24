@@ -32,7 +32,7 @@ import { customersListApi } from '@/services/api/private';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import { Tab } from 'react-bootstrap';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import { countries, dateFormat, formatAddress2, getCountryName } from '@/utils/hepler';
 
 const CustomerList = () => {
@@ -759,9 +759,7 @@ const CustomerList = () => {
                           {!row?.createdAt ? (
                             '-'
                           ) : (
-                            <Tooltip
-                              title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')}
-                              placement="top">
+                            <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
                               <Typography as="p" variant="label2" width={'fit-content'}>
                                 {dateFormat(row?.createdAt)}{' '}
                               </Typography>
@@ -772,9 +770,7 @@ const CustomerList = () => {
                           {!row?.updatedAt ? (
                             '-'
                           ) : (
-                            <Tooltip
-                              title={moment(row?.updatedAt).format('DD.MM.YYYY HH:mm z')}
-                              placement="top">
+                            <Tooltip title={moment(row?.updatedAt).format('LLLL')} placement="top">
                               <Typography as="p" variant="label2" width={'fit-content'}>
                                 {dateFormat(row?.updatedAt)}{' '}
                               </Typography>

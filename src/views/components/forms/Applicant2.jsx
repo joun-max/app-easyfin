@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 import {
   CsTextFieldSM,

@@ -1,6 +1,9 @@
-import moment from 'moment';
-import 'moment/locale/de'; // add more locales if needed
+import moment from 'moment-timezone';
+import 'moment/locale/de';
 
-moment.locale('de'); // set default locale
+moment.locale('de'); // Set German locale
+
+// Optional: Set default timezone to Germany (CET/CEST)
+moment.tz.setDefault('Europe/Berlin');
 
 export default moment;

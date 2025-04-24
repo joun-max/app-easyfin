@@ -7,7 +7,7 @@ import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { externalLoansMerge, mergeArraysWithDiffrences } from '@/utils/hepler';
 import FieldWithTooltip from '../../FieldWithTooltip';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 function ExternalLoans({ submitForms, setSubmitForms }) {
   const [showCapture, setShowCapture] = useState(false);

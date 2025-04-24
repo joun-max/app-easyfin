@@ -3,7 +3,7 @@ import { Box, Typography, Tooltip, Stack, IconButton } from '@mui/material';
 import { useRouter } from 'next/router';
 import { Icon } from '@iconify/react';
 import { isValidDate } from '@/utils/hepler';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 const FieldWithTooltip = ({
   name,

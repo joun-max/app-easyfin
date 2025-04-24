@@ -15,7 +15,7 @@ import Translations from '@/layouts/components/Translations';
 import ChildSideBar from '@/views/components/ChildSideBar';
 import { useAuth } from '@/hooks/useAuth';
 import configs from '@/configs/config';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import AccordianComp from '@/views/components/AccordianComp';
 import { mergeArraysWithDiffrences } from '@/utils/hepler';
 
@@ -199,7 +199,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
                               {item?.dateOfBirth
-                                ? moment(item?.dateOfBirth).format('DD-MM-YYYY')
+                                ? moment(item?.dateOfBirth).format('DD.MM.YYYY')
                                 : ''}
                             </Typography>
                           </Box>

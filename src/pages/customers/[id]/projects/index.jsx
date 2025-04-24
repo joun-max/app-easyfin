@@ -22,7 +22,7 @@ import { Icon } from '@iconify/react';
 import AddNewProject from '@/views/components/forms/AddNewProject';
 import { ListProjects, RemoveProject } from '@/services/api/private/Customer';
 import { formatAddress, propertyTypeMap } from '@/utils/hepler';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import { toast, ToastContainer } from 'react-toastify';
 
 function createData(address, type, date) {
@@ -127,7 +127,7 @@ function Projects(props) {
                       {formatAddress(row)}
                     </TableCell>
                     <TableCell>{propertyTypeMap(row['@type'])}</TableCell>
-                    <TableCell>{moment(row.createdAt).format('DD - MM - YYYY')}</TableCell>
+                    <TableCell>{moment(row.createdAt).format('DD.MM.YYYY')}</TableCell>
                     <TableCell>
                       <IconButton onClick={() => openDeleteAlert(row)}>
                         <Icon icon="tabler:trash" style={{ color: '#f00' }} />

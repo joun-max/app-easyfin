@@ -17,7 +17,7 @@ import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { serverDateFormat } from '@/utils/hepler';
 import Translations from '@/layouts/components/Translations';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 function ChildrenForm({ formik }) {
   const { applicantData, importData } = useAuth();

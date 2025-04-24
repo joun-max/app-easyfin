@@ -13,7 +13,7 @@ import OnBoarding from '@/views/components/activity/onBoarding/OnBoarding';
 import AcceptInvite from '@/views/components/activity/userModule/AcceptInvite';
 import Login from '@/views/components/activity/userModule/Login';
 import { Typography, Link, Tooltip } from '@mui/material';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import React from 'react';
 
 const ActivityTemplate = ({

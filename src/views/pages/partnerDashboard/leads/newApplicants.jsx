@@ -67,7 +67,7 @@ import SideBarHeader from '@/views/components/SideBarHeader';
 import DialogAlert from '@/views/components/DialogAlert';
 import { createCustomer } from '@/services/api/private/Customer';
 import LeadForm from '@/views/components/forms/LeadForm';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import LoanListHeader from './LoanListHeader';
 import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
@@ -835,9 +835,7 @@ const NewApplicants = ({ customers, partners }) => {
                         {!row?.createdAt ? (
                           '-'
                         ) : (
-                          <Tooltip
-                            title={moment(row?.createdAt).format('DD.MM.YYYY HH:mm z')}
-                            placement="top">
+                          <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
                             <Typography as="p" variant="label2">
                               {dateFormat(row?.createdAt)}{' '}
                             </Typography>

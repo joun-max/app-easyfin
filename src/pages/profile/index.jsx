@@ -19,7 +19,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 //import toast from 'react-hot-toast';
 import BasicForm from '@/views/components/forms/profile/BasicForm';
 import Link from 'next/link';

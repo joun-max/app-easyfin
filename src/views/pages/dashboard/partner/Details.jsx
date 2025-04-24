@@ -20,7 +20,7 @@ import {
   Typography
 } from '@mui/material';
 
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 import { PartnerStatusApi, showPartnerApi } from '@/services/api/private';
 import { Backdrop, CircularProgress } from '@mui/material';

@@ -19,7 +19,7 @@ import {
   Tooltip,
   Typography
 } from '@mui/material';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 

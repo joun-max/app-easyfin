@@ -42,7 +42,7 @@ import SideBarHeader from '@/views/components/SideBarHeader';
 import DialogAlert from '@/views/components/DialogAlert';
 import { createCustomer } from '@/services/api/private/Customer';
 import LeadForm from '@/views/components/forms/LeadForm';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 const LoanApplications = ({ customers, partners }) => {
   const [loading, setLoading] = useState(true);

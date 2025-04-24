@@ -1,4 +1,4 @@
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import _ from 'lodash';
 
 export const isDate = (d) => d instanceof Date;
@@ -277,8 +277,8 @@ export const accountName = () => {
 };
 
 export const formatDate = (val) => {
-  // console.log('valaaa0',val,moment(val).format("DD-MM-YYYY"))
-  return moment(val).format('DD-MM-YYYY');
+  // console.log('valaaa0',val,moment(val).format("DD.MM.YYYY"))
+  return moment(val).format('DD.MM.YYYY');
 };
 
 export const serverDateFormat = (date) => {

@@ -1,7 +1,7 @@
 import { isValidDate } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
 import { Stack, Box } from '@mui/material';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 import React from 'react';
 
 const WithoutToolTip = ({ isDiffrence, label, children, serverData, thirdPartyData }) => {

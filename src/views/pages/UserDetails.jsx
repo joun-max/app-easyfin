@@ -10,7 +10,7 @@ import {
   Tooltip,
   Typography
 } from '@mui/material';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 import { CompanyStatusApi, ShowCompanyApi } from '@/services/api/private';
 import { Backdrop, CircularProgress } from '@mui/material';
@@ -30,8 +30,6 @@ function Details({ id }) {
   }, [id]);
 
   const getDetails = () => {
-   
-
     setLoading(true);
     ShowCompanyApi(id)
       .then((res) => {

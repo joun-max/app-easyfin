@@ -34,7 +34,7 @@ import Imp3 from '@/images/mat4.png';
 import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private/Intigrations';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import moment from 'moment';
+import moment from '@/utils/momentWithLocale';
 
 function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);
@@ -418,7 +418,7 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
                           d="M7.5 2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2M6 7h3a2 2 0 0 1 2 2v5.5H9.5V22h-4v-7.5H4V9a2 2 0 0 1 2-2m8.5 5a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-1 3h6v4H18v3h-3v-3h-1.5z"></path>
                       </svg>
                       <Typography as="p">
-                        {child?.name} ({moment(child?.dateOfBirth).format('DD-MM-YYYY')})
+                        {child?.name} ({moment(child?.dateOfBirth).format('DD.MM.YYYY')})
                       </Typography>
                     </Box>
                   );
