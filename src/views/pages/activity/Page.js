@@ -162,8 +162,8 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                                   width={35}
                                   height={35}
                                   alt="profilepic"
-                                  objectFit="contained"
-                                  style={{ width: '100%', height: 'auto' }}
+                                  objectFit="contain"
+                                  style={{ width: '100%', height: '100%', borderRadius: '50%' }}
                                 />
                               </TimelineDot>
                             ) : (
@@ -427,7 +427,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
               width={200}
               height={200}
               alt="No_record"
-              style={{ width: '100%', height: 'auto' }}
+              style={{ width: '100%', height: 'auto', borderRadius: '50%' }}
             />
           </Box>
           <Typography variant="h6" as="h6">
