@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import e from 'cors';
 import React, { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import AlertDialog from '@/views/components/AlertDialog';
 
 function Adressen(props) {
@@ -241,7 +241,7 @@ function Adressen(props) {
           content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
         />
       </CustomerLayout>
-
+      <ToastContainer position="bottom-left" autoClose={5000} />
       {/* <Documnet/> */}
     </>
   );

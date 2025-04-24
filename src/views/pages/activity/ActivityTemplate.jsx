@@ -1,4 +1,14 @@
 import { EventTypeEnum, EventTypeName, LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import AddressAdded from '@/views/components/activity/customer/AddressAdded';
+import AddressDeleted from '@/views/components/activity/customer/AddressDeleted';
+import AddressEdited from '@/views/components/activity/customer/AddressEdited';
+import ContactAdded from '@/views/components/activity/customer/ContactAdded';
+import ContactDeleted from '@/views/components/activity/customer/ContactDeleted';
+import ContactEdited from '@/views/components/activity/customer/ContactEdited';
+import Created from '@/views/components/activity/customer/Created';
+import CreatedViaEP2 from '@/views/components/activity/customer/CreatedViaEP2';
+import ProjectAdded from '@/views/components/activity/customer/ProjectAdded';
+import ProjectDeleted from '@/views/components/activity/customer/ProjectDeleted';
 import OnBoarding from '@/views/components/activity/onBoarding/OnBoarding';
 import AcceptInvite from '@/views/components/activity/userModule/AcceptInvite';
 import Login from '@/views/components/activity/userModule/Login';
@@ -612,6 +622,173 @@ const ActivityTemplate = ({
           <OnBoarding
             partnerLink={null}
             name={`${metaData?.name ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+  }
+
+  if (modelType === 'CUSTOMER') {
+    if (eventType === EventTypeEnum.CUSTOMER_CREATED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Created
+            partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_CREATED_EP2) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <CreatedViaEP2
+            partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_ADDRESS_ADDED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <AddressAdded
+            partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_ADDRESS_EDITED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <AddressEdited
+            partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_ADDRESS_DELETED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <AddressDeleted
+            partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_CONTACT_ADDED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <ContactAdded
+            partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_CONTACT_EDITED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <ContactEdited
+            partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_CONTACT_DELETED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <ContactDeleted
+            partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CUSTOMER_PROJECT_ADDED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <ProjectAdded
+            partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
+
+    if (eventType === EventTypeEnum.CUSTOMER_PROJECT_DELETED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <ProjectDeleted
+            partnerLink={link}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
             metaData={metaData}

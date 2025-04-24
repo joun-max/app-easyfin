@@ -23,7 +23,7 @@ import AddNewProject from '@/views/components/forms/AddNewProject';
 import { ListProjects, RemoveProject } from '@/services/api/private/Customer';
 import { formatAddress, propertyTypeMap } from '@/utils/hepler';
 import moment from 'moment';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 
 function createData(address, type, date) {
   return { address, type, date };
@@ -41,7 +41,6 @@ function Projects(props) {
   const [reload, setReload] = useState(false);
   const [deleteAlert, setDeleteAlert] = useState(false);
   const [projectToDelete, setProjectToDelete] = useState(null);
-  
 
   const openDeleteAlert = (project) => {
     setProjectToDelete(project);
@@ -175,6 +174,7 @@ function Projects(props) {
         content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
       />
       {/* <Documnet /> */}
+      <ToastContainer position="bottom-left" autoClose={5000} />
     </>
   );
 }

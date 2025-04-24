@@ -17,7 +17,7 @@ import {
   IconButton
 } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { CsTextField } from '@/@core/components/styledComponents';
 import { CustomerGetContacts, DeleteContact, EditContacts } from '@/services/api/private/Customer';
 import Email from './Email';
@@ -326,6 +326,7 @@ function Kontaktdaten(props) {
         title="Sind Sie sicher, dass Sie löschen wollen?"
         content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
       />
+      <ToastContainer position="bottom-left" autoClose={5000} />
     </CustomerLayout>
   );
 }

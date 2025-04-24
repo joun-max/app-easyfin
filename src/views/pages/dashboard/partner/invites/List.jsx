@@ -32,6 +32,7 @@ import Swal from 'sweetalert2';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useRouter } from 'next/router';
+import configs from '@/configs/config';
 
 const List = () => {
   const route = useRouter();
@@ -48,6 +49,8 @@ const List = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
+  const [showCopyIcon, setShowCopyIcon] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
@@ -262,6 +265,16 @@ const List = () => {
     }
   };
 
+  const handleCopy = (row) => {
+    if (row?.inviteKey) {
+      navigator.clipboard.writeText(`${configs.publicURL}/accept-invite/${row?.inviteKey}`);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+      }, 1500);
+    }
+  };
+
   const columns = [
     {
       field: 'id',
@@ -348,6 +361,43 @@ const List = () => {
                   Re-send
                 </MenuItem>
               )}
+              {!row.accepted && (
+                <MenuItem
+                  title="Click to copy"
+                  onClick={(e) => {
+                    handleCopy(row);
+                    handleActionClose(row.id, e);
+                  }}
+                  onMouseEnter={() => setShowCopyIcon(true)}
+                  onMouseLeave={() => setShowCopyIcon(false)}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={18}
+                    height={18}
+                    style={{ marginRight: '8px' }}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      strokeDasharray={28}
+                      strokeDashoffset={28}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M13 6l2 -2c1 -1 3 -1 4 0l1 1c1 1 1 3 0 4l-5 5c-1 1 -3 1 -4 0M11 18l-2 2c-1 1 -3 1 -4 0l-1 -1c-1 -1 -1 -3 0 -4l5 -5c1 -1 3 -1 4 0">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        dur="0.6s"
+                        values="28;0"></animate>
+                    </path>
+                  </svg>
+                  Invite link
+                  <Typography as="span" style={!showCopyIcon ? { opacity: 0 ,marginLeft:'8px'} : { opacity: 1,marginLeft:'8px' }}>
+                    <Icon icon={copied ? 'mdi:check' : 'mdi:content-copy'} width="18" height="18" />
+                  </Typography>
+                </MenuItem>
+              )}
             </Menu>
           </>
         );
@@ -429,7 +479,7 @@ const List = () => {
         <CardContent sx={{ padding: 0 }}>
           <DataGrid
             getRowId={(row) => row.id}
-            autoHeight
+            sx={{ height: 640 }}
             rowHeight={62}
             rows={rows}
             columns={columns}

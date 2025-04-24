@@ -1,0 +1,39 @@
+import Translations from '@/layouts/components/Translations';
+import { Link, Tooltip, Typography } from '@mui/material';
+import React from 'react';
+
+const AddressDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, toolTipDate }) => {
+  return (
+    <>
+      <Typography as="p" variant="body2">
+        {partnerLink ? (
+          <Link href={partnerLink} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+            {name}
+          </Link>
+        ) : (
+          <>{name}</>
+        )}
+
+        <Typography
+          as="span"
+          variant="label2"
+          fontWeight={400}
+          sx={{ display: 'inline !important' }}>
+          have deleted an address of customer{' '}
+          <Link href={customerLink}>
+            {metaData?.name && metaData?.name !== 'undefined undefined' && (
+              <span style={{ fontWeight: 500 }}>{metaData?.name}</span>
+            )}
+          </Link>
+        </Typography>
+      </Typography>
+      <Tooltip placement="top" title={toolTipDate}>
+        <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+          {createdAt}
+        </Typography>
+      </Tooltip>
+    </>
+  );
+};
+
+export default AddressDeleted;
