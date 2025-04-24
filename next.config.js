@@ -4,7 +4,7 @@
 
 module.exports = {
   trailingSlash: false,
-  reactStrictMode: false,
+  reactStrictMode: process.env.NODE_ENV === 'development' ? true : false,
   env: {
     // API_URL:"https://kh24.api.healthywealthyzone.com/v1"
     API_URL_APP: 'http://localhost:7001/v1',

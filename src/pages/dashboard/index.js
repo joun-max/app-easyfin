@@ -31,7 +31,7 @@ import { toast } from 'react-toastify';
 
 const Dashboard = () => {
   const [integrations, seIntegrations] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
@@ -60,7 +60,6 @@ const Dashboard = () => {
   ];
 
   const getEuropaceAccountList = () => {
-    setLoading(true);
     setTimeout(() => {
       EurospaceIntigrationLists()
         .then((res) => {
@@ -70,7 +69,6 @@ const Dashboard = () => {
           }
         })
         .catch(() => {
-          console.log('CATCH ERRORS');
           setLoading(false);
         });
     }, 500);
@@ -88,7 +86,6 @@ const Dashboard = () => {
         let otp = res.data.opt;
         let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
         window.open(url, 'blank');
-        setBLoading(false);
       } else {
         toast.error('Europace login service is unavailable. Please try again');
       }
@@ -320,7 +317,7 @@ const Dashboard = () => {
         <CircularProgress />
       </Backdrop>
       <ErrorBoundary>
-        <KanbanBoard q="" filters={[]} rowsPerPage={25} />
+        {!loading && <KanbanBoard q="" filters={[]} rowsPerPage={25} />}
       </ErrorBoundary>
     </>
   );
