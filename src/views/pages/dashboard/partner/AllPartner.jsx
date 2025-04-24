@@ -220,7 +220,7 @@ const AllPartners = () => {
   };
 
   const switchAccount = async (roleId, userId) => {
-    setLoading(true);
+    setActionLoading(true);
     try {
       let res = await switchUser(roleId, userId);
       if (res && res.success) {
@@ -237,17 +237,14 @@ const AllPartners = () => {
           accessToken: res.data.accessToken,
           role: 'admin'
         });
-        router.push('/dashboard');
-        setTimeout(() => {
-          router.reload();
-        }, 1500);
+
+        window.location.replace('/');
       } else {
-        setLoading(false);
+        setActionLoading(false);
         toast.error('Failed to switch account');
       }
     } catch (error) {
-      console.log(error);
-      setLoading(false);
+      setActionLoading(false);
 
       toast.error('Failed to switch account');
     }
