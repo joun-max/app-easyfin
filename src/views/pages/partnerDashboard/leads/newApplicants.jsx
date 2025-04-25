@@ -189,29 +189,12 @@ const NewApplicants = ({ customers, partners }) => {
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   useEffect(() => {
-    if (window.localStorage.getItem('LoanListFilters')) {
-      let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
-      setFilters((prev) => ({ ...prev, ...filter }));
-    }
-  }, [reload]);
-
-  useEffect(() => {
-    if (limit) setRowsPerPage(limit);
-    if (alignment === 'listView') {
-      getApplications(page);
-    } else {
-      setViewLoading(false);
-      // getApplicationsKanbanView(page);
-    }
-  }, [q, filters, limit, route.query, alignment]);
-
-  useEffect(() => {
     if (add === 'application') setSideDrawer(true);
   }, []);
 
   const getApplications = async (p) => {
     //mock.restore()
-    setLoading(true);
+    // setLoading(true);
     try {
       loanApplicationApi(p + 1, q, filters, rowsPerPage)
         .then((res) => {
@@ -387,7 +370,14 @@ const NewApplicants = ({ customers, partners }) => {
 
   return (
     <Box sx={{ width: '100%' }}>
-      {console.log('filters', memoizedFilters)}
+      {console.log(
+        'q, filters, limit, route.query, alignment',
+        q,
+        filters,
+        limit,
+        route.query,
+        alignment
+      )}
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">

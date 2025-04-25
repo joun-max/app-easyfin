@@ -151,7 +151,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                                   width: '35px',
                                   height: '35px',
                                   margin: '3px 0',
-                                  padding: '1px',
+                                  padding: '0px',
                                   display: 'flex',
                                   justifyContent: 'center',
                                   alignItems: 'center',
@@ -163,7 +163,13 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                                   height={35}
                                   alt="profilepic"
                                   objectFit="contain"
-                                  style={{ width: '100%', height: '100%', borderRadius: '50%' }}
+                                  style={{
+                                    borderWidth: '0px',
+                                    width: '100%',
+                                    height: '100%',
+                                    borderRadius: '50%',
+                                    objectFit: 'cover'
+                                  }}
                                 />
                               </TimelineDot>
                             ) : (
@@ -255,42 +261,72 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                       return (
                         <TimelineItem>
                           <TimelineSeparator>
-                            <TimelineDot
-                              sx={{
-                                fontSize: '14px',
-                                width: '30px',
-                                height: '30px',
-                                backgroundColor: accountName(
+                            {activity?.userRoleId?.userId?.avatar?.url ? (
+                              <TimelineDot
+                                sx={{
+                                  fontSize: '14px',
+                                  width: '35px',
+                                  height: '35px',
+                                  margin: '3px 0',
+                                  padding: '0px',
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
+                                  fontWeight: 'bold'
+                                }}>
+                                <Image
+                                  src={activity?.userRoleId?.userId?.avatar?.url}
+                                  width={35}
+                                  height={35}
+                                  alt="profilepic"
+                                  objectFit="contain"
+                                  style={{
+                                    borderWidth: '0px',
+                                    width: '100%',
+                                    height: '100%',
+                                    borderRadius: '50%',
+                                    objectFit: 'cover'
+                                  }}
+                                />
+                              </TimelineDot>
+                            ) : (
+                              <TimelineDot
+                                sx={{
+                                  fontSize: '14px',
+                                  width: '30px',
+                                  height: '30px',
+                                  backgroundColor: accountName(
+                                    activity?.userRoleId?.userId?.firstName ?? '',
+                                    activity?.userRoleId?.userId?.lastName ?? ''
+                                  ).color,
+                                  margin: '3px 0',
+                                  color: 'white',
+                                  display: 'flex',
+                                  justifyContent: 'center',
+                                  alignItems: 'center',
+                                  fontWeight: 'bold'
+                                }}>
+                                {accountName(
                                   activity?.userRoleId?.userId?.firstName ?? '',
                                   activity?.userRoleId?.userId?.lastName ?? ''
-                                ).color,
-                                margin: '3px 0',
-                                color: 'white',
-                                display: 'flex',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                fontWeight: 'bold'
-                              }}>
-                              {accountName(
-                                activity?.userRoleId?.userId?.firstName ?? '',
-                                activity?.userRoleId?.userId?.lastName ?? ''
-                              ).initials ? (
-                                accountName(
-                                  activity?.userRoleId?.userId?.firstName ?? '',
-                                  activity?.userRoleId?.userId?.lastName ?? ''
-                                ).initials
-                              ) : (
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width={28}
-                                  height={28}
-                                  viewBox="0 0 24 24">
-                                  <path
-                                    fill="currentColor"
-                                    d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
-                                </svg>
-                              )}
-                            </TimelineDot>
+                                ).initials ? (
+                                  accountName(
+                                    activity?.userRoleId?.userId?.firstName ?? '',
+                                    activity?.userRoleId?.userId?.lastName ?? ''
+                                  ).initials
+                                ) : (
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width={28}
+                                    height={28}
+                                    viewBox="0 0 24 24">
+                                    <path
+                                      fill="currentColor"
+                                      d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
+                                  </svg>
+                                )}
+                              </TimelineDot>
+                            )}
                             {activities.yesterday.length !== index + 1 && <TimelineConnector />}
                           </TimelineSeparator>
                           <TimelineContent
@@ -341,42 +377,72 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                             return (
                               <TimelineItem>
                                 <TimelineSeparator>
-                                  <TimelineDot
-                                    sx={{
-                                      fontSize: '14px',
-                                      width: '30px',
-                                      height: '30px',
-                                      backgroundColor: accountName(
+                                  {activity?.userRoleId?.userId?.avatar?.url ? (
+                                    <TimelineDot
+                                      sx={{
+                                        fontSize: '14px',
+                                        width: '35px',
+                                        height: '35px',
+                                        margin: '3px 0',
+                                        padding: '0px',
+                                        display: 'flex',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        fontWeight: 'bold'
+                                      }}>
+                                      <Image
+                                        src={activity?.userRoleId?.userId?.avatar?.url}
+                                        width={35}
+                                        height={35}
+                                        alt="profilepic"
+                                        objectFit="contain"
+                                        style={{
+                                          borderWidth: '0px',
+                                          width: '100%',
+                                          height: '100%',
+                                          borderRadius: '50%',
+                                          objectFit: 'cover'
+                                        }}
+                                      />
+                                    </TimelineDot>
+                                  ) : (
+                                    <TimelineDot
+                                      sx={{
+                                        fontSize: '14px',
+                                        width: '30px',
+                                        height: '30px',
+                                        backgroundColor: accountName(
+                                          activity?.userRoleId?.userId?.firstName ?? '',
+                                          activity?.userRoleId?.userId?.lastName ?? ''
+                                        ).color,
+                                        margin: '3px 0',
+                                        color: 'white',
+                                        display: 'flex',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        fontWeight: 'bold'
+                                      }}>
+                                      {accountName(
                                         activity?.userRoleId?.userId?.firstName ?? '',
                                         activity?.userRoleId?.userId?.lastName ?? ''
-                                      ).color,
-                                      margin: '3px 0',
-                                      color: 'white',
-                                      display: 'flex',
-                                      justifyContent: 'center',
-                                      alignItems: 'center',
-                                      fontWeight: 'bold'
-                                    }}>
-                                    {accountName(
-                                      activity?.userRoleId?.userId?.firstName ?? '',
-                                      activity?.userRoleId?.userId?.lastName ?? ''
-                                    ).initials ? (
-                                      accountName(
-                                        activity?.userRoleId?.userId?.firstName ?? '',
-                                        activity?.userRoleId?.userId?.lastName ?? ''
-                                      ).initials
-                                    ) : (
-                                      <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width={28}
-                                        height={28}
-                                        viewBox="0 0 24 24">
-                                        <path
-                                          fill="currentColor"
-                                          d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
-                                      </svg>
-                                    )}
-                                  </TimelineDot>
+                                      ).initials ? (
+                                        accountName(
+                                          activity?.userRoleId?.userId?.firstName ?? '',
+                                          activity?.userRoleId?.userId?.lastName ?? ''
+                                        ).initials
+                                      ) : (
+                                        <svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          width={28}
+                                          height={28}
+                                          viewBox="0 0 24 24">
+                                          <path
+                                            fill="currentColor"
+                                            d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M6.5 7.5a5.5 5.5 0 1 1 11 0a5.5 5.5 0 0 1-11 0M3 19a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3H3zm5-3a3 3 0 0 0-3 3v1h14v-1a3 3 0 0 0-3-3z"></path>
+                                        </svg>
+                                      )}
+                                    </TimelineDot>
+                                  )}
                                   {activities?.older[oldActivity].length !== index + 1 && (
                                     <TimelineConnector />
                                   )}
@@ -427,7 +493,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
               width={200}
               height={200}
               alt="No_record"
-              style={{ width: '100%', height: 'auto', borderRadius: '50%' }}
+              style={{ width: '100%', height: 'auto' }}
             />
           </Box>
           <Typography variant="h6" as="h6">

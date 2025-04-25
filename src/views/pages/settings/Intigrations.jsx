@@ -12,9 +12,8 @@ function Intigrations() {
     <Grid container spacing={5} flexWrap="wrap" mb={5}>
       <Grid item xs={12}>
         <Typography as="p" color="text.primary" fontSize={'1.125rem'}>
-          EasyFin <Translations text="INTEGRATIONS"/>
+          EasyFin <Translations text="INTEGRATIONS" />
         </Typography>
-        
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
         <EuropaceIntigrations />
@@ -23,13 +22,13 @@ function Intigrations() {
         <BlauDirectIntigrations />
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
+        <ProcheckIntigrations />
+      </Grid>
+      <Grid item xs={12} sm={6} md={6} lg={4}>
         <FincompareIntigrations />
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
         <TelesonIntigrations />
-      </Grid>
-      <Grid item xs={12} sm={6} md={6} lg={4}>
-        <ProcheckIntigrations/>
       </Grid>
     </Grid>
   );

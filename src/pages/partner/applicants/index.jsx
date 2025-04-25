@@ -9,10 +9,11 @@ import { toast } from 'react-toastify';
 
 const Applicants = () => {
   const [loading, setLoading] = useState(true);
-  const [customers, setCustomers] = useState(null);
+  const [customers, setCustomers] = useState([]);
   const [partners, setPartners] = useState([]);
   const { addAllCustomer } = useAuth();
   useEffect(() => {
+    setLoading(true);
     getCustomers();
     getAllPartners();
   }, []);
@@ -21,28 +22,26 @@ const Applicants = () => {
     try {
       let res = await partnerAllActiveApi();
       if (res && res.success) {
-        setPartners(res.data.partners);
+        setPartners(res.data.partners || []);
       } else {
         toast.error('Es konnten nicht alle Partner abgerufen werden');
       }
     } catch (error) {
       toast.error(error);
       console.log('CATCH ERROR ALL PARTNER', error);
+    } finally {
+      setLoading(false);
     }
   };
 
   const getCustomers = () => {
-    setLoading(true);
     try {
       allCustomerApi()
         .then((res) => {
           if (res && res.success) {
-            setCustomers(res.data.customers);
+            setCustomers(res.data.customers || []);
             addAllCustomer(res.data.customers);
-            setLoading(false);
           } else {
-            setLoading(false);
-
             toast.error('Failed to fetch customers', {
               position: toast.POSITION.BOTTOM_LEFT
             });
@@ -50,7 +49,6 @@ const Applicants = () => {
         })
         .catch(() => {});
     } catch (error) {
-      setLoading(false);
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
       });
@@ -61,7 +59,7 @@ const Applicants = () => {
     <>
       <ErrorBoundary>
         {/* <LoanApplications customers={customers} partners={partners} /> */}
-        <NewApplicants customers={customers} partners={partners} />
+        {!loading && <NewApplicants customers={customers} partners={partners} />}
       </ErrorBoundary>
       {/*     {loading && (
         <Card sx={{ minHeight: '450px', padding: '1rem' }}>

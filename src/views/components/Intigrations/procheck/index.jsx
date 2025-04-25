@@ -134,7 +134,7 @@ function ProcheckIntigrations() {
     <>
       <IntigrationBox
         intigrationImage={Procheck}
-        active={false}
+        active={true}
         intigrationTitle="PROCHECK24"
         intigrationContent="PROCHECK24 bietet als eigenständiges Unternehmen die Vergleichsrechner von CHECK24 im
             B2B-Umfeld an."

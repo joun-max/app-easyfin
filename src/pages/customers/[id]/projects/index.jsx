@@ -104,7 +104,7 @@ function Projects(props) {
           </Typography>
           <Button variant="contained" onClick={handleOpen}>
             <Icon icon="ic:round-plus" width={25} />
-            Neue project
+            Neues Projekt
           </Button>
         </Stack>
         <TableContainer component={Paper} sx={{ marginTop: '2rem' }}>
@@ -149,7 +149,7 @@ function Projects(props) {
           }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={6}>
             <Typography variant="h6" fontWeight={600}>
-              Neue project
+              Neues Projekt
             </Typography>
             <IconButton size="small" onClick={handleClose}>
               <svg

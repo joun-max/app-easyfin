@@ -15,6 +15,11 @@ import Login from '@/views/components/activity/userModule/Login';
 import { Typography, Link, Tooltip } from '@mui/material';
 import moment from '@/utils/momentWithLocale';
 import React from 'react';
+import InitiatedEP2 from '@/views/components/activity/integration/InitiatedEP2';
+import FailedEP2 from '@/views/components/activity/integration/FailedEP2';
+import CreatedEP2 from '@/views/components/activity/integration/CreatedEP2';
+import CreatedCP24 from '@/views/components/activity/integration/CreatedCP24';
+import FailedCP24 from '@/views/components/activity/integration/FailedCP24';
 
 const ActivityTemplate = ({
   loggedInUser,
@@ -792,6 +797,89 @@ const ActivityTemplate = ({
             createdAt={createdAt}
             toolTipDate={toolTipDate}
             metaData={metaData}
+          />
+        </>
+      );
+    }
+  }
+
+  if (modelType === 'INETEGRATION') {
+    if (eventType === EventTypeEnum.INTEGRATION_INITIATED_EP2) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <InitiatedEP2
+            partnerLink={`/partner/${userRoleId}/show`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            integrationName={`${metaData?.integrationName}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.INTEGRATION_ADDED_EP2) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <CreatedEP2
+            partnerLink={`/partner/${userRoleId}/show`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            integrationName={`${metaData?.integrationName}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.INTEGRATION_FAILED_EP2) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <FailedEP2
+            partnerLink={`/partner/${userRoleId}/show`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            integrationName={`${metaData?.integrationName}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.INTEGRATION_ADDED_PC24) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <CreatedCP24
+            partnerLink={`/partner/${userRoleId}/show`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            integrationName={`${metaData?.integrationName}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+          />
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.INTEGRATION_FAILED_PC24) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <FailedCP24
+            partnerLink={`/partner/${userRoleId}/show`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            integrationName={`${metaData?.integrationName}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
           />
         </>
       );
