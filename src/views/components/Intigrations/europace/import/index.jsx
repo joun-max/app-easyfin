@@ -19,9 +19,15 @@ import {
   LinearProgress,
   IconButton,
   InputAdornment,
-  Backdrop
+  Backdrop,
+  Select
 } from '@mui/material';
-import { CsAutoComplete, CsSelect, CsTextField } from '@/@core/components/styledComponents';
+import {
+  CsAutoComplete,
+  CsFormLabel,
+  CsSelect,
+  CsTextField
+} from '@/@core/components/styledComponents';
 import React, { useEffect, useState, useMemo } from 'react';
 import { ToastContainer, toast } from 'react-toastify';
 import { useFormik } from 'formik';
@@ -35,6 +41,7 @@ import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
+import { RelationshipEnum } from '@/utils/LoanAppEnums ';
 
 function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);
@@ -43,6 +50,8 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
   const [importId, setImportId] = useState(null);
   const [europaceData, setEuropaceData] = useState(null);
   const router = useRouter();
+  const [relation, setRelation] = useState('');
+  const [otherRelation, setOtherRelation] = useState('');
   const initialState = {
     service: 'BAUFI_SMART',
     account: '',
@@ -101,11 +110,22 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
   };
 
   const importData = async () => {
-    console.log('importId', importId);
     try {
       setSaveLoading(true);
       if (importId) {
-        let save = await saveImportDataApi(importId);
+        let sentData;
+
+        if (relation === 'SONSTIGES' && !otherRelation) {
+          sentData = {
+            relationshipType: relation
+          };
+        } else {
+          sentData = {
+            relationshipType: relation,
+            otherValue: otherRelation
+          };
+        }
+        let save = await saveImportDataApi(importId, sentData);
         if (save && save.success) {
           setImportId(null);
           formik.resetForm();
@@ -321,6 +341,10 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             importSave={importData}
             newData={europaceData}
             loading={loading}
+            relation={relation}
+            setRelation={setRelation}
+            otherRelation={otherRelation}
+            setOtherRelation={setOtherRelation}
           />
         )}
         <Backdrop open={loading}>
@@ -333,7 +357,18 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
 
 export default EuropaseImport;
 
-const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, loading }) => {
+const ImportPreview = ({
+  integrationId,
+  caseId,
+  setNext,
+  importSave,
+  newData,
+  loading,
+  relation,
+  setRelation,
+  otherRelation,
+  setOtherRelation
+}) => {
   return (
     <>
       <Grid container spacing={4}>
@@ -392,6 +427,53 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
             </Box>
           )}
         </Grid>
+        {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName && (
+          <>
+            <Grid item xs={6}>
+              <FormControl fullWidth size="small">
+                <CsFormLabel>Beziehung</CsFormLabel>
+                <Select
+                  size="small"
+                  native
+                  name="relationshipType"
+                  value={relation || ''}
+                  onChange={(e) => setRelation(e.target.value)}>
+                  <option disabled selected value="">
+                    <Translations text="COMMON.SELECT" />
+                  </option>
+
+                  {Object.keys(RelationshipEnum).map((r) => {
+                    return (
+                      <option key={r} value={r}>
+                        {RelationshipEnum[r]}
+                      </option>
+                    );
+                  })}
+                </Select>
+              </FormControl>
+            </Grid>
+            {relation === 'SONSTIGES' && (
+              <>
+                <Grid item xs={6}>
+                  <FormControl fullWidth>
+                    <CsFormLabel>
+                      <Translations text="COMMON.RELATION.SONSTIGES" />
+                    </CsFormLabel>
+                    <TextField
+                      size="small"
+                      name="value"
+                      value={otherRelation}
+                      onChange={(e) => setOtherRelation(e.target.value)}
+                      error={relation === 'SONSTIGES' && !otherRelation}
+                      helperText={relation === 'SONSTIGES' && !otherRelation && 'Field is required'}
+                    />
+                  </FormControl>
+                </Grid>
+              </>
+            )}
+            {relation !== 'SONSTIGES' && <Grid item xs={6}></Grid>}
+          </>
+        )}
 
         {newData?.households?.['0']?.childCapture?.children &&
           newData?.households?.['0']?.childCapture?.children.length > 0 && (
@@ -467,7 +549,7 @@ const ImportPreview = ({ integrationId, caseId, setNext, importSave, newData, lo
           size="small"
           onClick={importSave}
           // onClick={getCaseData}
-          disabled={loading}>
+          disabled={loading || (relation === 'SONSTIGES' && !otherRelation)}>
           Importieren
           {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
         </Button>

@@ -1027,7 +1027,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   </FormControl>
                 </ClickAwayListener>
               </Grid>
-              {console.log(formik.values)}
+           
               {formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.desiredParameter &&
                 formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.desiredParameter.map(
                   (parameter, index) => {

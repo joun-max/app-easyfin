@@ -91,10 +91,11 @@
       "LOCATION": "Location"
     },
     "RELATION": {
-      "SPOUSE": "SPOUSE",
+      "LEBENSPARTNER": "Life partner",
       "FATHER": "FATHER",
       "MOTHER": "MOTHER",
       "SISTER": "Sister",
+      "BROTHER":"Brother",
       "DAUGHTER": "DAUGHTER",
       "SON": "SON",
       "BUSINESS_PARTNER": "BUSINESS_PARTNER",

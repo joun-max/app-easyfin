@@ -92,7 +92,7 @@
       "LOCATION": "Ort"
     },
     "RELATION": {
-      "SPOUSE": "Ehepartner",
+      "LEBENSPARTNER": "Lebenspartner",
       "FATHER": "Vater",
       "MOTHER": "Mutter",
       "SISTER": "Schwester",

@@ -162,7 +162,7 @@ export const ImportFromEuropaceApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
-export const saveImportDataApi = (id) => {
+export const saveImportDataApi = (id, relation) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -170,7 +170,7 @@ export const saveImportDataApi = (id) => {
     }
   };
   return axios
-    .post(`${configs.api}/integrations/${id}/europace/save/import-case`, {}, options)
+    .post(`${configs.api}/integrations/${id}/europace/save/import-case`, relation, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

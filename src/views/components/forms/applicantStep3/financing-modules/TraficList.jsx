@@ -193,35 +193,291 @@ const data = [
   {
     category: 'LBS Saar',
     options: [
-      { id: 304, label: 'BW 50', checked: false },
-      { id: 305, label: 'BW 60', checked: false },
-      { id: 306, label: 'BW 70', checked: false },
-      { id: 307, label: 'BW 80', checked: false },
-      { id: 308, label: 'BW 90', checked: false },
-      { id: 309, label: 'BW 100', checked: false }
+      {
+        id: BuildingSocietyRateListEnum.LBS_SAAR_FINANZIERER_MAX,
+        label: 'LBS_FinanziererMax',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SAAR_KLASSIK,
+        label: 'LBS_Klassik',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SAAR_KLIMAFIT,
+        label: 'LBS_Klimafit',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SAAR_TOP_RATE,
+        label: 'LBS_KlimaLBS_TopRatefit',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SAAR_TOP_ZINS,
+        label: 'LBS_TopZins',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SAAR_TOP_ZINS,
+        label: 'LBS_TopZins',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SAAR_WOHNFIT,
+        label: 'LBS_Wohnfit',
+        checked: false
+      }
     ]
   },
   {
-    category: 'LBS Süd',
+    category: 'LBS Süd (Marktgebiet Bayern)',
     options: [
-      { id: 304, label: 'BW 50', checked: false },
-      { id: 305, label: 'BW 60', checked: false },
-      { id: 306, label: 'BW 70', checked: false },
-      { id: 307, label: 'BW 80', checked: false },
-      { id: 308, label: 'BW 90', checked: false },
-      { id: 309, label: 'BW 100', checked: false }
+      {
+        id: BuildingSocietyRateListEnum.LBS_SUED_ANKOMMER_3_5,
+        label: 'LBS-Ankommer 3,5 - (Basistarif/3,5‰) 0,10% | 2,49%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SUED_ANKOMMER_5,
+        label: 'LBS-Ankommer 5 - (Basistarif/5‰) 0,10% | 2,39%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SUED_ANKOMMER_6,
+        label: 'LBS-Ankommer 6 - (Basistarif/6‰) 0,10% | 2,29%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SUED_BONUSBRINGER,
+        label: 'LBS-Bonusbringer - (Sparen/VL-Anlage) 0,60% | +6,00% Bonus',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SUED_SPRINTER_E,
+        label: 'LBS-Sprinter - (Energetische Modern./7‰) 0,10% | 2,39%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SUED_SPRINTER,
+        label: 'LBS-Sprinter - (Schnelle Zuteilung/7‰) 0,10% | 2,69%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.LBS_SUED_ZINSSPARER,
+        label: 'LBS-Zinssparer - (Bester Darlehenszins/8‰) 0,10% | 1,09%',
+        checked: false
+      }
     ]
   },
   {
-    category: 'LBS West',
+    category: 'Alte Leipziger Bauspar',
     options: [
-      { id: 310, label: 'LBS Classic 10', checked: false },
-      { id: 311, label: 'LBS Classic 15', checked: false },
-      { id: 312, label: 'LBS Classic 20', checked: false },
-      { id: 313, label: 'LBS Premium 10', checked: false },
-      { id: 314, label: 'LBS Premium 15', checked: false },
-      { id: 315, label: 'LBS Premium 20', checked: false },
-      { id: 316, label: 'LBS Premium 25', checked: false }
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_21XX_33,
+        label: 'AL_Neo Klassik - ausgewogener Tarif (1,0) 0,90% | 3,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_22XX_33,
+        label: 'AL_Neo Klassik - ausgewogener Tarif (1,6) 0,90% | 3,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_21XX_20,
+        label: 'AL_Neo Klassik - flexibler Tarif (1,0) 0,90% | 3,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_22XX_20,
+        label: 'AL_Neo Klassik - flexibler Tarif (1,6) 0,90% | 3,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_25XX_45,
+        label: 'AL_Neo Niedrig - ausgewogener Tarif (1,0) 0,90% | 2,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_26XX_45,
+        label: 'AL_Neo Niedrig - ausgewogener Tarif (1,6) 0,90% | 2,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_25XX_30,
+        label: 'AL_Neo Niedrig - flexibler Tarif (1,0) 0,90% | 2,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_26XX_30,
+        label: 'AL_Neo Niedrig - flexibler Tarif (1,6) 0,90% | 2,15%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.ALTE_LEIPZIGER_BS_22XX_33,
+        label: 'Baufi Spezial 40 – Klassik ausgewogen (1,6) 0,90% | 3,15%',
+        checked: false
+      }
+    ]
+  },
+  {
+    category: 'BHW Bausparkasse',
+    options: [
+      {
+        id: BuildingSocietyRateListEnum.BHW_TARIF_FI1N,
+        label: 'BHW WohnBausparen (FI1N) 0,10% | 1,00%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BHW_TARIF_FI2N,
+        label: 'BHW WohnBausparen (FI2N) 0,10% | 2,35%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BHW_TARIF_FX1N,
+        label: 'BHW WohnBausparen Plus (FX1N) 0,10% | 1,25%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BHW_TARIF_FX2N,
+        label: 'BHW WohnBausparen Plus (FX2N) 0,10% | 2,35%',
+        checked: false
+      }
+    ]
+  },
+  {
+    category: 'BKM',
+    options: [
+      {
+        id: BuildingSocietyRateListEnum.BKM_HAUS_PLUS_BESTER_ZINS,
+        label: 'HausPlus (Bester Zins) 0,01% | 0,99%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BKM_HAUS_PLUS_NIEDRIGE_SPARRATE,
+        label: 'HausPlus (Niedrige Sparrate) 0,01% | 2,29%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BKM_HAUS_PLUS_NIEDRIGE_TILGUNG,
+        label: 'HausPlus (Niedrige Tilgung) 0,01% | 2,29%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BKM_HAUS_PLUS_OPTIMAL,
+        label: 'HausPlus (Optimal) 0,01% | 2,29%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BKM_HAUS_PLUS_WAHLZUTEILUNG,
+        label: 'HausPlus (Wahlzuteilung) 0,01% | 2,29%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BKM_ZINS_PLUS_2_BONUS,
+        label: 'ZinsPlus (2% Bonusvariante) 0,25% | 2,99%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.BKM_ZINS_PLUS_3_BONUS,
+        label: 'ZinsPlus (3% Bonusvariante) 0,25% | 2,99%',
+        checked: false
+      }
+    ]
+  },
+  {
+    category: 'Bausparkasse Wüstenrot',
+    options: [
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01089_04_0000,
+        label: 'Flex - 10 J. ZB – niedrige Sparrate Premium 1,25/1,50%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01090_04_0000,
+        label: 'Flex - 10 J. ZB – niedrige Sparrate Premium 2,00/2,25%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01090_04_5000,
+        label: 'Flex - 15 J. ZB – Zuteilung ca. 15 J. Premium 2,00/2,25%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01085_10_0000,
+        label: 'Komfort - 10 ‰ Tilgung 0,01 % | 0,45 %',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01086_03_5000,
+        label: 'Komfort - 3,5 ‰ Tilgung 0,01 % | 1,95 %',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01088_04_0000,
+        label: 'Premium - 4 ‰ ZGM 0,01 % | 2,00 % bzw. 2,25 %',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01088_07_5000,
+        label: 'Premium - ausgewogen 0,01 % | 2,00 % bzw. 2,25 %',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01088_08_0000,
+        label: 'Premium - niedrige Sparrate 0,01 % | 2,00 % bzw. 2,25 %',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01087_08_0000,
+        label: 'Premium - niedriger Zins 0,01 % | 1,25 % bzw. 1,50 %',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01094_04_5000,
+        label: 'Spezial - ab 250 TEUR BSS 0,01 % | 1,60%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.WUESTENROT_01093_05_0000,
+        label: 'Trend - variabel - 0,20-4,00 % | ab 2,69 %',
+        checked: false
+      }
+    ]
+  },
+  {
+    category: 'Signal Iduna',
+    options: [
+      {
+        id: BuildingSocietyRateListEnum.SIGNAL_IDUNA_FREIRAUM_F_30,
+        label: 'FREIraum 30 1% AG 0,20% | 2,48%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.SIGNAL_IDUNA_FREIRAUM_F_30_16,
+        label: 'FREIraum 30 1,6% AG 0,20% | 2,48%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.SIGNAL_IDUNA_FREIRAUM_F_40,
+        label: 'FREIraum 40 1% AG 0,70% | 2,49%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.SIGNAL_IDUNA_FREIRAUM_F_40_16,
+        label: 'FREIraum 40 1,6% AG 0,70% | 2,49',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.SIGNAL_IDUNA_FREIRAUM_F_50,
+        label: 'FREIraum 50 1% AG 0,20% | 1,78%',
+        checked: false
+      },
+      {
+        id: BuildingSocietyRateListEnum.SIGNAL_IDUNA_FREIRAUM_F_50_16,
+        label: 'FREIraum 50 1,6% AG 0,20% | 1,78%',
+        checked: false
+      }
     ]
   }
 ];
@@ -232,17 +488,20 @@ const TraficList = ({ formik, value }) => {
   const handleChange = (categoryIndex, selectedOptionIndex) => {
     const updatedCategories = [...categories];
 
-    // Ensure only one checkbox is selected at a time in each category
     updatedCategories[categoryIndex].options = updatedCategories[categoryIndex].options.map(
-      (option, optionIndex) => ({
-        ...option,
-        checked: optionIndex === selectedOptionIndex // Only the selected checkbox is true
-      })
+      (option, optionIndex) => {
+        if (optionIndex === selectedOptionIndex) {
+          // Toggle: if already checked, uncheck it; otherwise check it
+          return { ...option, checked: !option.checked };
+        }
+        return { ...option, checked: false }; // Uncheck all others
+      }
     );
 
     setCategories(updatedCategories);
+
     const updatedCheckedData = updatedCategories
-      .map((cat) => cat.options.find((opt) => opt.checked)) // Get selected in each category
+      .map((cat) => cat.options.find((opt) => opt.checked))
       .filter(Boolean); // Remove null values
 
     setCheckedData(updatedCheckedData);
@@ -277,7 +536,6 @@ const TraficList = ({ formik, value }) => {
 
   return (
     <div>
-      {console.log()}
       {categories.map((category, categoryIndex) => (
         <Box key={category.category} mb={4}>
           <Typography>{category.category}</Typography>
