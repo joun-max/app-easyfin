@@ -30,6 +30,7 @@
     "PARTNER": "Partner",
     "CUSTOMERS": "Kunden",
     "SETTINGS": "Einstellungen",
+    "LEADS": "Leads",
     "INVITES": "Einladungen",
     "ACTIVE_LIST": "Aktive Liste",
     "REQUEST_LIST": "Anforderungsliste",
@@ -131,9 +132,9 @@
   "COMPANIES": {
     "VIEW_POOLS": "Deine Pools",
     "INVITES": "Deine Einladungen",
-    "NO_ONBOARDING":"Kein Onboarding gefunden",
-    "NO_INVITES":"Keine Einladungen gefunden",
-    "NO_POOLS":"Keine Pools gefunden"
+    "NO_ONBOARDING": "Kein Onboarding gefunden",
+    "NO_INVITES": "Keine Einladungen gefunden",
+    "NO_POOLS": "Keine Pools gefunden"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",

@@ -370,14 +370,6 @@ const NewApplicants = ({ customers, partners }) => {
 
   return (
     <Box sx={{ width: '100%' }}>
-      {console.log(
-        'q, filters, limit, route.query, alignment',
-        q,
-        filters,
-        limit,
-        route.query,
-        alignment
-      )}
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">
@@ -1149,7 +1141,7 @@ const NewApplicants = ({ customers, partners }) => {
           <Backdrop open={savingLoading}>
             <CircularProgress />
           </Backdrop>
-          {console.log(469786446, page)}
+
           <TablePagination
             labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
             labelDisplayedRows={({ from, to, count }) =>

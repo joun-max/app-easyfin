@@ -1,0 +1,142 @@
+import Translations from '@/layouts/components/Translations';
+import { CreateLoanApplicationApi, leadDetails } from '@/services/api/private';
+import { createNewCustomer } from '@/services/api/private/Customer';
+import { leadEnum } from '@/utils/LoanAppEnums ';
+import Hauskauf from '@/views/pages/lead/Hauskauf';
+import Neubau from '@/views/pages/lead/Neubau';
+import Umschuldung from '@/views/pages/lead/Umschuldung';
+import { Box, Button, Card, CardHeader, Grid, Stack, Typography } from '@mui/material';
+import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
+import { toast, ToastContainer } from 'react-toastify';
+
+const LeadDetails = () => {
+  const [loading, setLoading] = useState(true);
+  const [details, setDetails] = useState(null);
+  const route = useRouter();
+  const { id } = route.query;
+
+  const getDetails = async (leadId) => {
+    try {
+      let res = await leadDetails(leadId);
+      if (res && res.success) {
+        setDetails(res?.data);
+      } else {
+        if (res && !res.success && res?.response?.data?.error) {
+          toast.error(res?.response?.data?.error?.message);
+        } else {
+          toast.error('Failed to fetch lead details');
+        }
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const convertCustomer = async (data) => {
+    try {
+      let res = await createNewCustomer({ ...data, leadId: id });
+      if (res && res.success) {
+        toast.success('Customer created successfully');
+        return res;
+      } else {
+        if (res && !res.success && res?.response?.data?.error) {
+          toast.error(res?.response?.data?.error?.message);
+          return false;
+        } else {
+          toast.error('Failed to create customer');
+          return false;
+        }
+      }
+    } catch (error) {
+      toast.error(error);
+      return false;
+    }
+  };
+
+  const addLoanapp = async (data) => {
+    CreateLoanApplicationApi(id, data)
+      .then((res) => {
+        if (res && res.success) {
+          m;
+          toast.success('Loan application created successfully', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+          return true;
+        } else {
+          return false;
+
+          toast.error('Loan application creatation failed.', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        }
+      })
+      .catch(() => {
+        return false;
+
+        toast.error('somthing went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      });
+  };
+
+  useEffect(() => {
+    if (id) {
+      getDetails(id);
+    }
+  }, [id]);
+
+  return (
+    <>
+      <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
+        <Box>
+          <Typography as="h3" variant="h5">
+            Lead details
+          </Typography>
+        </Box>
+        <Box ml="auto">
+          <Button variant="outlined" onClick={() => route.back()} color="secondary">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={22}
+              height={22}
+              style={{ marginRight: '8px' }}
+              viewBox="0 0 512 512">
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={48}
+                d="M244 400L100 256l144-144M120 256h292"></path>
+            </svg>
+            <Translations text="COMMON.BACK" />
+          </Button>
+        </Box>
+      </Stack>
+
+      {!loading && details && (
+        <Box mb={10}>
+          {details.type === leadEnum.HAUSKAUF && (
+            <Hauskauf details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+          )}
+          {details.type === leadEnum.NEUBAU && (
+            <Neubau details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+          )}
+          {details.type === leadEnum.UMSCHULDUNG && (
+            <Umschuldung
+              details={details}
+              convertCustomer={convertCustomer}
+              addLoanapp={addLoanapp}
+            />
+          )}
+        </Box>
+      )}
+      <ToastContainer position="bottom-left" autoClose={5000} />
+    </>
+  );
+};
+
+export default LeadDetails;

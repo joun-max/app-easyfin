@@ -117,7 +117,7 @@ export const formatPhoneNumber = (phoneNumber) => {
   const cleaned = phoneNumber.replace(/\D/g, '');
 
   // Ensure the cleaned phone number has the correct length
-  if (cleaned.length !== 10) return phoneNumber;
+  if (cleaned.length < 7) return phoneNumber;
 
   // Format the phone number
   const part1 = cleaned.slice(0, 4);

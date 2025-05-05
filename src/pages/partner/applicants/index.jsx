@@ -61,20 +61,6 @@ const Applicants = () => {
         {/* <LoanApplications customers={customers} partners={partners} /> */}
         {!loading && <NewApplicants customers={customers} partners={partners} />}
       </ErrorBoundary>
-      {/*     {loading && (
-        <Card sx={{ minHeight: '450px', padding: '1rem' }}>
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-          <Skeleton animation="wave" height={'40px'} />
-        </Card>
-      )} */}
     </>
   );
 };
