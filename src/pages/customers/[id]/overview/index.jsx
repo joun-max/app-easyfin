@@ -114,9 +114,9 @@ function Overview(props) {
     setRelationShipEl(false);
   };
   useEffect(() => {
-    if (customers && !customers.length) {
+ 
       getCustomers();
-    }
+    
   }, []);
   const getCustomers = () => {
     dispatch(setLoading(true));
@@ -195,7 +195,7 @@ function Overview(props) {
     if (props.id) {
       getOverview();
     }
-  }, [dispatch, reload]);
+  }, [dispatch, reload,props.id]);
 
   return (
     <>

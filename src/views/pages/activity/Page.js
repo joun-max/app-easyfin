@@ -144,7 +144,10 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                       return (
                         <TimelineItem>
                           <TimelineSeparator>
-                            {activity?.userRoleId?.userId?.avatar?.url ? (
+                            {activity?.userRoleId?.userId?.avatar?.url &&
+                            ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                              activity?.userRoleId?.userId?.avatar?.fileType
+                            ) ? (
                               <TimelineDot
                                 sx={{
                                   fontSize: '14px',
@@ -261,7 +264,10 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                       return (
                         <TimelineItem>
                           <TimelineSeparator>
-                            {activity?.userRoleId?.userId?.avatar?.url ? (
+                            {activity?.userRoleId?.userId?.avatar?.url &&
+                            ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                              activity?.userRoleId?.userId?.avatar?.fileType
+                            ) ? (
                               <TimelineDot
                                 sx={{
                                   fontSize: '14px',
@@ -377,7 +383,10 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                             return (
                               <TimelineItem>
                                 <TimelineSeparator>
-                                  {activity?.userRoleId?.userId?.avatar?.url ? (
+                                  {activity?.userRoleId?.userId?.avatar?.url &&
+                                  ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                                    activity?.userRoleId?.userId?.avatar?.fileType
+                                  ) ? (
                                     <TimelineDot
                                       sx={{
                                         fontSize: '14px',

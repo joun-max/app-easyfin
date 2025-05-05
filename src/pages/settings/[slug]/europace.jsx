@@ -201,8 +201,10 @@ const Europace = () => {
       let res = await EuropaceLogin(data._id);
       if (res && res.success) {
         let otp = res.data.opt;
-        let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
-        window.open(url, 'blank');
+        if (otp) {
+          let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
+          window.open(url, 'blank');
+        }
         setBLoading(false);
       } else {
         toast.error('Europace login service is unavailable. Please try again');
@@ -270,14 +272,12 @@ const Europace = () => {
                         alignItems="center"
                         direction="row"
                         key={index}
-                        
                         sx={{
                           boxShadow: 5,
                           '&:hover': {
                             boxShadow: 12
                           }
-                        }}
-                        >
+                        }}>
                         <Grid item xs={12}>
                           <Stack
                             direction="row"
