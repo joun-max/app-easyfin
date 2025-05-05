@@ -114,9 +114,7 @@ function Overview(props) {
     setRelationShipEl(false);
   };
   useEffect(() => {
- 
-      getCustomers();
-    
+    getCustomers();
   }, []);
   const getCustomers = () => {
     dispatch(setLoading(true));
@@ -195,7 +193,7 @@ function Overview(props) {
     if (props.id) {
       getOverview();
     }
-  }, [dispatch, reload,props.id]);
+  }, [dispatch, reload, props.id]);
 
   return (
     <>
@@ -454,6 +452,21 @@ function Overview(props) {
                 <Typography variant="h6">
                   {overview?.data?.['@type'] === 'GENERAL' ? (
                     <>
+                      {overview?.data?.salutation ? (
+                        overview?.data?.salutation === 'FRAU' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.FRAU" />{' '}
+                          </>
+                        ) : overview?.data?.salutation === 'HERR' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.HERR" />{' '}
+                          </>
+                        ) : (
+                          ''
+                        )
+                      ) : (
+                        ''
+                      )}
                       {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
                       {overview?.data?.lastName ? overview?.data?.lastName : 'doe'}
                     </>
@@ -473,6 +486,21 @@ function Overview(props) {
                 <ErrorBoundary>
                   {overview?.data?.['@type'] === 'GENERAL' ? (
                     <>
+                      {overview?.data?.salutation ? (
+                        overview?.data?.salutation === 'FRAU' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.FRAU" />{' '}
+                          </>
+                        ) : overview?.data?.salutation === 'HERR' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.HERR" />{' '}
+                          </>
+                        ) : (
+                          ''
+                        )
+                      ) : (
+                        ''
+                      )}
                       {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
                       {overview?.data?.lastName ? overview?.data?.lastName : 'doe'}
                     </>

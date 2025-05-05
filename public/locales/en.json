@@ -95,9 +95,11 @@
       "FATHER": "FATHER",
       "MOTHER": "MOTHER",
       "SISTER": "Sister",
-      "BROTHER":"Brother",
+      "BROTHER": "Brother",
       "DAUGHTER": "DAUGHTER",
       "SON": "SON",
+      "HUSBAND": "Husband",
+      "WIFE": "Wife",
       "BUSINESS_PARTNER": "BUSINESS_PARTNER",
       "FRIEND": "FRIEND",
       "REFERRED_BY": "REFERRED_BY",
@@ -230,7 +232,8 @@
     "HOUSEHOLD": "haushalte",
     "GENDER": {
       "HERR": "Mr.",
-      "FRAU": "Women"
+      "FRAU": "Mrs.",
+      "DIVERSE": "Other"
     },
     "DOB": "Date of birth",
     "BIRTH_PLACE": "Birth place",
