@@ -59,6 +59,8 @@ import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import DialogAlert from '@/views/components/DialogAlert';
 import StageChange from '@/views/components/forms/StageChange';
 import configs from '@/configs/config';
+import AdditionInfoNoLiving from '@/views/pages/dashboard/partner/applicant/AdditionInfoNoLiving';
+import AdditionlInfoCar from '@/views/pages/dashboard/partner/applicant/AdditionlInfoCar';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -356,7 +358,6 @@ function LoanApplication({ id }) {
     }
 
     if (submitForms && Object.keys(changesData).length > 0) {
-     
       setSaving(true);
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
@@ -793,12 +794,26 @@ function LoanApplication({ id }) {
                             <Typography as="h4" fontSize={'15px'} fontWeight={600} mb={4}>
                               <Translations text="ADDITIONAL_INFORMATION" />
                             </Typography>
-                            <Box bgcolor={'#fff'} mb={3}>
+                            <Box>
                               <ErrorBoundary>
-                                <AdditionalInformation
-                                  submitForms={submitForms}
-                                  setSubmitForms={setSubmitForms}
-                                />
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionalInformation
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionlInfoCar
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionInfoNoLiving
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
                               </ErrorBoundary>
                             </Box>
                           </Box>

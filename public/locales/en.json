@@ -376,6 +376,10 @@
       "NO_PROPERTY_AVAILABLE": "No property available",
       "ADDITIONAL_PROPERTY_DETAILS": "Additional property details",
       "COLLECT_ADDITIONAL_DATA": "Collect additional data"
+    },
+    "ADDITIONAL_INFORMATION": {
+      "CARS": "Number of cars in the household",
+      "COSTOFLIVING": "Cost of living"
     }
   },
   "REAL_ESTATE": {

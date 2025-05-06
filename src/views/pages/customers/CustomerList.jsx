@@ -30,10 +30,12 @@ import LeadForm from '@/views/components/forms/LeadForm';
 import Translations from '@/layouts/components/Translations';
 import { customersListApi } from '@/services/api/private';
 import { useRouter } from 'next/router';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { Tab } from 'react-bootstrap';
 import moment from '@/utils/momentWithLocale';
 import { countries, dateFormat, formatAddress2, getCountryName } from '@/utils/hepler';
+import DialogAlert from '@/views/components/DialogAlert';
+import { deleteHard, deletesoft } from '@/services/api/private/Customer';
 
 const CustomerList = () => {
   const theme = useTheme();
@@ -42,6 +44,7 @@ const CustomerList = () => {
   const [orderBy, setOrderBy] = React.useState('_id');
   const [selected, setSelected] = React.useState([]);
   const [loading, setLoading] = useState(true);
+  const [actionLoading, setActinLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
   const [page, setPage] = React.useState(0);
@@ -49,16 +52,20 @@ const CustomerList = () => {
   const { q, limit, view } = route.query;
   const [rowsPerPage, setRowsPerPage] = React.useState(limit || 10);
   const [reload, setReload] = useState(false);
+  const [activeRow, setActiveRow] = useState(null);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
+  const [anchorElMenu, setAnchorElMenu] = React.useState({});
   const [anchorElContact, setAnchorElContact] = React.useState({});
-  const [savingLoading, setSavingLoading] = useState(false);
+
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [filters, setFilters] = useState({});
   const tableRef = useRef(null);
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
@@ -69,11 +76,20 @@ const CustomerList = () => {
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
   };
+  const handleActionMenuClick = (id, event) => {
+    setAnchorElMenu((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
+  const handleActionMenuClose = (id) => {
+    setAnchorElMenu((prev) => ({ ...prev, [id]: null }));
+  };
   const handleContactClick = (id, event) => {
     setAnchorElContact((prev) => ({ ...prev, [id]: event.currentTarget }));
   };
   const handleContactClose = (id) => {
     setAnchorElContact((prev) => ({ ...prev, [id]: null }));
+  };
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
   };
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
@@ -231,6 +247,34 @@ const CustomerList = () => {
       return contacts.find((contact) => contact['@type'] === type);
     }
     return null; // Return null if contacts is undefined or empty
+  };
+
+  const deleteCustomer = async (id) => {
+    setActinLoading(true);
+    try {
+      let res;
+      if (process.env.NODE_ENV === 'development') {
+        res = await deleteHard(id);
+      } else {
+        res = await deletesoft(id);
+      }
+      if (res && res.success) {
+        setDeleteConfermation(false);
+
+        toast.success('Successfully deleted the customer');
+        setReload((prev) => !prev);
+      } else {
+        if (res && !res.success && res?.response?.data?.error) {
+          toast.error(res?.response?.data?.error?.message);
+        } else {
+          toast.error('Failed to delete customer');
+        }
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setActinLoading(false);
+    }
   };
 
   return (
@@ -797,6 +841,35 @@ const CustomerList = () => {
                                   <Icon icon="tabler:edit" />
                                 </IconButton>
                               </Link>
+                              <IconButton
+                                id="basic-button"
+                                onClick={(e) => handleActionMenuClick(row?._id, e)}>
+                                <Icon icon="bi:three-dots-vertical" />
+                              </IconButton>
+                              <Menu
+                                id={`b-${row?._id}`}
+                                anchorEl={anchorElMenu[row?._id]}
+                                open={Boolean(anchorElMenu[row?._id])}
+                                onClose={(e) => handleActionMenuClose(row?._id, e)}
+                                MenuListProps={{
+                                  'aria-labelledby': 'basic-button'
+                                }}>
+                                <MenuItem
+                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    handleOpenDeleteConfirmation(true);
+                                    handleActionMenuClose(row?._id, e);
+                                  }}>
+                                  <Icon
+                                    icon="tabler:trash"
+                                    width="18px"
+                                    height="18px"
+                                    style={{ marginRight: '8px' }}
+                                  />{' '}
+                                  Delete
+                                </MenuItem>
+                              </Menu>
                             </Stack>
                           </>
                         </TableCell>
@@ -824,9 +897,10 @@ const CustomerList = () => {
             )}
           </Table>
         </TableContainer>
-        <Backdrop open={savingLoading}>
+        <Backdrop open={actionLoading} sx={{ zIndex: 1000 }}>
           <CircularProgress />
         </Backdrop>
+        <ToastContainer position="bottom-left" />
         <TablePagination
           labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
           labelDisplayedRows={({ from, to, count }) =>
@@ -870,6 +944,17 @@ const CustomerList = () => {
         </Stack>
         <LeadForm close={newApplicantForm} reload={setReload} />
       </Drawer>
+
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => deleteCustomer(activeRow?._id)}
+      />
     </>
   );
 };
