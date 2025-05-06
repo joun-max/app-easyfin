@@ -4180,10 +4180,20 @@ export const RelationshipEnum = {
   MOTHER: <Translations text="COMMON.RELATION.MOTHER" />,
   DAUGHTER: <Translations text="COMMON.RELATION.DAUGHTER" />,
   SON: <Translations text="COMMON.RELATION.SON" />,
-  LEBENSPARTNER: <Translations text="COMMON.RELATION.LEBENSPARTNER" />,
   SONSTIGES: <Translations text="COMMON.RELATION.SONSTIGES" />,
   HUSBAND: <Translations text="COMMON.RELATION.HUSBAND" />,
   WIFE: <Translations text="COMMON.RELATION.WIFE" />
+};
+
+export const relationshipOptions = {
+  FATHER: ['SON', 'DAUGHTER'],
+  MOTHER: ['SON', 'DAUGHTER'],
+  SISTER: ['BROTHER', 'SISTER'],
+  BROTHER: ['BROTHER', 'SISTER'],
+  HUSBAND: ['WIFE'],
+  WIFE: ['HUSBAND'],
+  SON: ['FATHER', 'MOTHER'],
+  DAUGHTER: ['FATHER', 'MOTHER'],
 };
 
 export const BusinessRelationshipEnum = {

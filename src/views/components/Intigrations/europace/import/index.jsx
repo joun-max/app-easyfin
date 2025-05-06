@@ -41,7 +41,7 @@ import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
-import { RelationshipEnum } from '@/utils/LoanAppEnums ';
+import { RelationshipEnum, relationshipOptions } from '@/utils/LoanAppEnums ';
 
 function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);
@@ -468,6 +468,7 @@ const ImportPreview = ({
               <Box sx={{ flex: 0.4 }}>
                 <FormControl fullWidth size="large">
                   <Select
+                    disabled={!relation.imFirst}
                     size="large"
                     native
                     name="relationshipType"
@@ -479,14 +480,15 @@ const ImportPreview = ({
                       Beziehung
                     </option>
 
-                    {Object.keys(RelationshipEnum).map((r) => {
-                      if (r === 'SONSTIGES') return null;
-                      return (
-                        <option key={r} value={r}>
-                          {RelationshipEnum[r]}
-                        </option>
-                      );
-                    })}
+                    {relation.imFirst &&
+                      relationshipOptions[relation.imFirst].map((r) => {
+                        if (r === 'SONSTIGES') return null;
+                        return (
+                          <option key={r} value={r}>
+                            {RelationshipEnum[r]}
+                          </option>
+                        );
+                      })}
                   </Select>
                 </FormControl>
               </Box>
@@ -524,7 +526,7 @@ const ImportPreview = ({
 
         {newData?.households?.['0']?.childCapture?.children &&
           newData?.households?.['0']?.childCapture?.children.length > 0 && (
-            <Grid item xs={12} sm={8} lg={6}>
+            <Grid item xs={12} lg={10}>
               <Typography as="p" variant="label1" mb={2}>
                 Kinder
               </Typography>
@@ -581,6 +583,38 @@ const ImportPreview = ({
                           {child?.name} ({moment(child?.dateOfBirth).format('DD.MM.YYYY')})
                         </Typography>
                       </Box>
+                      {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                        ?.firstName && (
+                        <Box>
+                          <FormControl fullWidth size="small">
+                            <Select
+                              size="small"
+                              native
+                              name={`relationshipTypeKinder-${index}`}
+                              value={relation[`child_${index}`] || ''}
+                              onChange={(e) =>
+                                setRelation((prev) => ({
+                                  ...prev,
+                                  [`child_${index}`]: e.target.value
+                                }))
+                              }>
+                              <option disabled selected value="">
+                                <Translations text="COMMON.SELECT" />
+                              </option>
+
+                              <option key={'SON'} value={'firstApplicant'}>
+                                <Translations text="APPLICANT" /> 1
+                              </option>
+                              <option key={'DAUGHTER'} value={'secondApplicant'}>
+                                <Translations text="APPLICANT" /> 2
+                              </option>
+                              <option key={'DAUGHTER'} value={'both'}>
+                                Beide
+                              </option>
+                            </Select>
+                          </FormControl>
+                        </Box>
+                      )}
                     </Stack>
                   );
                 })}
