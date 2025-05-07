@@ -61,11 +61,14 @@ import StageChange from '@/views/components/forms/StageChange';
 import configs from '@/configs/config';
 import AdditionInfoNoLiving from '@/views/pages/dashboard/partner/applicant/AdditionInfoNoLiving';
 import AdditionlInfoCar from '@/views/pages/dashboard/partner/applicant/AdditionlInfoCar';
+import Offers from '@/views/components/forms/applicantStep3/Offers';
+import { offerData } from '@/data/offer';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
     household: true,
-    banking: true
+    banking: true,
+    offers: true
   });
   const [saving, setSaving] = useState(false);
   const [submitForms, setSubmitForms] = useState(false);
@@ -978,6 +981,35 @@ function LoanApplication({ id }) {
                   {...a11yProps(2)}
                 />
               </Tabs>
+            </Box>
+          </Box>
+          <Box mt={4}>
+            <Stack
+              direction="row"
+              gap={2}
+              mb={4}
+              alignItems="center"
+              color="#fff"
+              p={2}
+              borderRadius={0.5}
+              sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+              onClick={() =>
+                setAccordian((prevState) => ({
+                  ...prevState,
+                  offers: !prevState.offers
+                }))
+              }>
+              <Box>
+                <Icon
+                  icon="tabler:chevron-down"
+                  width={22}
+                  style={!accordian.offers ? { rotate: '360deg' } : { rotate: '180deg' }}
+                />
+              </Box>
+              <Box>Angebote</Box>
+            </Stack>
+            <Box sx={accordian.offers ? { display: 'block' } : { display: 'none' }}>
+              <Offers offers={offerData} />
             </Box>
           </Box>
         </Grid>

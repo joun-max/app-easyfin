@@ -33,6 +33,8 @@ import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
 import { newMerge } from '@/utils/hepler';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { useRouter } from 'next/router';
+import Offers from '@/views/components/forms/applicantStep3/Offers';
+import OffersData from '@/data/offer';
 
 function Vorhaban({ submitForms, setSubmitForms }) {
   const {
@@ -55,7 +57,8 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     financialNeed: true,
     assets: false,
     preferences: false,
-    financingRequest: false
+    financingRequest: false,
+    offers: false
   });
   const [finAmount, setFinAmount] = useState(null);
 
@@ -561,7 +564,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
             finAmount={finAmount > 0 ? Math.abs(finAmount ? finAmount : 0) : ''}
           />
         </Box>
+        
       </Box>
+      
     </>
   );
 }

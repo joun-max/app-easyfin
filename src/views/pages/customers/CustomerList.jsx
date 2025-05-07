@@ -253,11 +253,11 @@ const CustomerList = () => {
     setActinLoading(true);
     try {
       let res;
-      if (process.env.NODE_ENV === 'development') {
-        res = await deleteHard(id);
-      } else {
-        res = await deletesoft(id);
-      }
+      // if (process.env.NODE_ENV === 'development') {
+      //   res = await deleteHard(id);
+      // } else {
+      res = await deletesoft(id);
+      // }
       if (res && res.success) {
         setDeleteConfermation(false);
 
