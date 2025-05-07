@@ -372,6 +372,30 @@ const ImportPreview = ({
   otherRelation,
   setOtherRelation
 }) => {
+  const [errors, setErrors] = useState({});
+  const [showErrors, setShowErrors] = useState(true);
+
+  useEffect(() => {
+    if (!relation.imFirst) setErrors((prev) => ({ ...prev, imFirst: 'Field is required' }));
+    if (
+      !relation.imSecond &&
+      newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName
+    ) {
+      setErrors((prev) => ({ ...prev, imSecond: 'Field is required' }));
+    }
+
+    if (
+      newData?.households?.['0']?.childCapture?.children &&
+      newData?.households?.['0']?.childCapture?.children.length > 0
+    ) {
+      newData?.households?.['0']?.childCapture?.children.forEach((child, index) => {
+        if (!relation[`child_${index}`]) {
+          setErrors((prev) => ({ ...prev, [`child_${index}`]: 'Field is required' }));
+        }
+      });
+    }
+  }, []);
+
   return (
     <>
       <Grid container spacing={4}>
@@ -386,15 +410,19 @@ const ImportPreview = ({
               ?.firstName && (
               <Box sx={{ flex: 0.4 }}>
                 <>
-                  <FormControl fullWidth size="large">
+                  <FormControl
+                    fullWidth
+                    size="large"
+                    error={showErrors && Boolean(errors?.imFirst)}>
                     <Select
                       size="large"
                       native
                       name="relationshipType"
                       value={relation.imFirst || ''}
-                      onChange={(e) =>
-                        setRelation((prev) => ({ ...prev, imFirst: e.target.value }))
-                      }>
+                      onChange={(e) => {
+                        setRelation((prev) => ({ ...prev, imFirst: e.target.value }));
+                        delete errors.imFirst;
+                      }}>
                       <option disabled selected value="">
                         Beziehung
                       </option>
@@ -466,16 +494,17 @@ const ImportPreview = ({
             ?.firstName && (
             <Stack direction="row" alignItems={'center'} gap={3}>
               <Box sx={{ flex: 0.4 }}>
-                <FormControl fullWidth size="large">
+                <FormControl fullWidth size="large" error={showErrors && Boolean(errors?.imSecond)}>
                   <Select
                     disabled={!relation.imFirst}
                     size="large"
                     native
                     name="relationshipType"
                     value={relation.imSecond || ''}
-                    onChange={(e) =>
-                      setRelation((prev) => ({ ...prev, imSecond: e.target.value }))
-                    }>
+                    onChange={(e) => {
+                      setRelation((prev) => ({ ...prev, imSecond: e.target.value }));
+                      delete errors.imSecond;
+                    }}>
                     <option disabled selected value="">
                       Beziehung
                     </option>
@@ -540,18 +569,22 @@ const ImportPreview = ({
                       mb={2}
                       key={`${child?.name}-${index}`}>
                       <Box sx={{ flex: 0.4 }}>
-                        <FormControl fullWidth size="small">
+                        <FormControl
+                          fullWidth
+                          size="small"
+                          error={showErrors && Boolean(errors?.[`child_${index}`])}>
                           <Select
                             size="small"
                             native
                             name={`relationshipTypeKinder-${index}`}
                             value={relation[`child_${index}`] || ''}
-                            onChange={(e) =>
+                            onChange={(e) => {
                               setRelation((prev) => ({
                                 ...prev,
                                 [`child_${index}`]: e.target.value
-                              }))
-                            }>
+                              }));
+                              delete errors[`child_${index}`];
+                            }}>
                             <option disabled selected value="">
                               Beziehung
                             </option>
@@ -590,27 +623,27 @@ const ImportPreview = ({
                             <Select
                               size="small"
                               native
-                              name={`relationshipTypeKinder-${index}`}
-                              value={relation[`child_${index}`] || ''}
+                              name={`relationshipTypeKinder-${index}-with`}
+                              value={relation[`child_${index}_with`] || ''}
                               onChange={(e) =>
                                 setRelation((prev) => ({
                                   ...prev,
-                                  [`child_${index}`]: e.target.value
+                                  [`child_${index}_with`]: e.target.value
                                 }))
                               }>
-                              <option disabled selected value="">
-                                <Translations text="COMMON.SELECT" />
+                              <option value={'firstApplicant'}>
+                                {
+                                  newData?.households?.['0']?.applicants?.firstApplicant?.personData
+                                    ?.person?.firstName
+                                }
                               </option>
-
-                              <option key={'SON'} value={'firstApplicant'}>
-                                <Translations text="APPLICANT" /> 1
+                              <option value={'secondApplicant'}>
+                                {
+                                  newData?.households?.['0']?.applicants?.secondApplicant
+                                    ?.personData?.person?.firstName
+                                }
                               </option>
-                              <option key={'DAUGHTER'} value={'secondApplicant'}>
-                                <Translations text="APPLICANT" /> 2
-                              </option>
-                              <option key={'DAUGHTER'} value={'both'}>
-                                Beide
-                              </option>
+                              <option value={'both'}>Beide</option>
                             </Select>
                           </FormControl>
                         </Box>
@@ -621,6 +654,7 @@ const ImportPreview = ({
               </Box>
             </Grid>
           )}
+
         {newData?.financeObject?.immobilie?.address &&
           !!Object.values(newData?.financeObject?.immobilie?.address) && (
             <>
@@ -662,7 +696,7 @@ const ImportPreview = ({
           size="small"
           onClick={importSave}
           // onClick={getCaseData}
-          disabled={loading || (relation === 'SONSTIGES' && !otherRelation)}>
+          disabled={loading || Object.values(errors).length > 0}>
           Importieren
           {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
         </Button>
