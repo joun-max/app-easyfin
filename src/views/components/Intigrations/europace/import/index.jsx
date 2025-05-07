@@ -376,7 +376,11 @@ const ImportPreview = ({
   const [showErrors, setShowErrors] = useState(true);
 
   useEffect(() => {
-    if (!relation.imFirst) setErrors((prev) => ({ ...prev, imFirst: 'Field is required' }));
+    if (
+      !relation.imFirst &&
+      newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName
+    )
+      setErrors((prev) => ({ ...prev, imFirst: 'Field is required' }));
     if (
       !relation.imSecond &&
       newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName
