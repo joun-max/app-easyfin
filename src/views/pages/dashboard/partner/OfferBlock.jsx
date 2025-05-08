@@ -16,7 +16,7 @@ const OfferBlock = ({ offer, key, index }) => {
         flexDirection: { xs: 'column', md: 'row' },
         border: '1px solid #E0E0E0',
         borderRadius: '2px',
-        padding: '16px',
+        padding: '24px 32px',
         backgroundColor: '#FFFFFF',
         boxShadow: '0px 4px 8px rgba(0, 0, 0, 0.1)',
         width: '100%',
@@ -79,7 +79,7 @@ const OfferBlock = ({ offer, key, index }) => {
             </Stack>
           </Box>
           <Box>
-            <Icon icon="lucide:heart" width="25" height="25" style={{ cursor: 'pointer' }} />
+            {/* <Icon icon="lucide:heart" width="25" height="25" style={{ cursor: 'pointer' }} /> */}
           </Box>
         </Stack>
       </Box>
@@ -92,7 +92,7 @@ const OfferBlock = ({ offer, key, index }) => {
           flex: 0.3,
           display: { xs: 'flex', md: 'unset' },
           flexDirection: { xs: 'row', md: 'unset' },
-          justifyContent: { xs: 'space-between' , md: 'unset' },
+          justifyContent: { xs: 'space-between', md: 'unset' }
         }}>
         <Box
           sx={
@@ -113,7 +113,11 @@ const OfferBlock = ({ offer, key, index }) => {
         </Box>
         {downSm && (
           <Box>
-            <Stack direction="column" justifyContent={'space-between'} gap={8} alignItems={'end'}>
+            <Stack
+              direction="column"
+              justifyContent={'space-between'}
+              gap={'1.5rem'}
+              alignItems={'end'}>
               <Box>
                 <Typography as="p" variant="label3" mb={3} textAlign={'end'}>
                   monatl. Rate ab
@@ -145,7 +149,11 @@ const OfferBlock = ({ offer, key, index }) => {
       </Box>
       {!downSm && (
         <Box sx={{ flex: 0.3 }}>
-          <Stack direction="column" justifyContent={'space-between'} gap={8} alignItems={'end'}>
+          <Stack
+            direction="column"
+            justifyContent={'space-between'}
+            gap={'1.5rem'}
+            alignItems={'end'}>
             <Box>
               <Typography as="p" variant="label3" mb={3} textAlign={'end'}>
                 monatl. Rate ab

@@ -408,65 +408,8 @@ const ImportPreview = ({
             <Translations text="APPLICANT" />
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={6}>
-          <Stack direction="row" gap={2} mb={2}>
-            {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
-              ?.firstName && (
-              <Box sx={{ flex: 0.4 }}>
-                <>
-                  <FormControl
-                    fullWidth
-                    size="large"
-                    error={showErrors && Boolean(errors?.imFirst)}>
-                    <Select
-                      size="large"
-                      native
-                      name="relationshipType"
-                      value={relation.imFirst || ''}
-                      onChange={(e) => {
-                        setRelation((prev) => ({ ...prev, imFirst: e.target.value }));
-                        delete errors.imFirst;
-                      }}>
-                      <option disabled selected value="">
-                        Beziehung
-                      </option>
-
-                      {Object.keys(RelationshipEnum).map((r) => {
-                        if (r === 'SONSTIGES') return null;
-                        return (
-                          <option key={r} value={r}>
-                            {RelationshipEnum[r]}
-                          </option>
-                        );
-                      })}
-                    </Select>
-                  </FormControl>
-
-                  {/* {relation === 'SONSTIGES' && (
-                    <>
-                      <Grid item xs={6}>
-                        <FormControl fullWidth>
-                          <CsFormLabel>
-                            <Translations text="COMMON.RELATION.SONSTIGES" />
-                          </CsFormLabel>
-                          <TextField
-                            size="small"
-                            name="value"
-                            value={otherRelation}
-                            onChange={(e) => setOtherRelation(e.target.value)}
-                            error={relation === 'SONSTIGES' && !otherRelation}
-                            helperText={
-                              relation === 'SONSTIGES' && !otherRelation && 'Field is required'
-                            }
-                          />
-                        </FormControl>
-                      </Grid>
-                    </>
-                  )}
-                  {relation !== 'SONSTIGES' && <Grid item xs={6}></Grid>} */}
-                </>
-              </Box>
-            )}
+        <Grid item xs={12}>
+          <Stack direction="row" alignItems={'center'} gap={3} mb={2}>
             <Box
               border="1px solid #c7c4c4"
               borderRadius={1}
@@ -491,40 +434,74 @@ const ImportPreview = ({
                 </Typography>
               </Box>
             </Box>
-          </Stack>
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
-            ?.firstName && (
-            <Stack direction="row" alignItems={'center'} gap={3}>
+            {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+              ?.firstName && (
               <Box sx={{ flex: 0.4 }}>
-                <FormControl fullWidth size="large" error={showErrors && Boolean(errors?.imSecond)}>
+                <FormControl fullWidth size="large" error={showErrors && Boolean(errors?.imFirst)}>
+                  <Typography variant="label2" mb={1}>
+                    Beziehung
+                  </Typography>
                   <Select
-                    disabled={!relation.imFirst}
                     size="large"
                     native
                     name="relationshipType"
-                    value={relation.imSecond || ''}
+                    value={relation.imFirst || ''}
                     onChange={(e) => {
-                      setRelation((prev) => ({ ...prev, imSecond: e.target.value }));
-                      delete errors.imSecond;
+                      setRelation((prev) => ({ ...prev, imFirst: e.target.value }));
+                      delete errors.imFirst;
                     }}>
-                    <option disabled selected value="">
-                      Beziehung
-                    </option>
+                    <option selected value="" style={{ display: 'none' }}></option>
 
-                    {relation.imFirst &&
-                      relationshipOptions[relation.imFirst].map((r) => {
-                        if (r === 'SONSTIGES') return null;
-                        return (
-                          <option key={r} value={r}>
-                            {RelationshipEnum[r]}
-                          </option>
-                        );
-                      })}
+                    {Object.keys(RelationshipEnum).map((r) => {
+                      if (r === 'SONSTIGES') return null;
+                      return (
+                        <option key={r} value={r}>
+                          {RelationshipEnum[r]}
+                        </option>
+                      );
+                    })}
                   </Select>
+                  <Typography variant="label2" mt={1}>
+                    to{' '}
+                    {
+                      newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                        ?.firstName
+                    }{' '}
+                    {newData?.households?.[0]?.applicants?.secondApplicant?.personData?.person
+                      ?.lastName ?? ''}
+                  </Typography>
                 </FormControl>
+
+                {/* {relation === 'SONSTIGES' && (
+                    <>
+                      <Grid item xs={6}>
+                        <FormControl fullWidth>
+                          <CsFormLabel>
+                            <Translations text="COMMON.RELATION.SONSTIGES" />
+                          </CsFormLabel>
+                          <TextField
+                            size="small"
+                            name="value"
+                            value={otherRelation}
+                            onChange={(e) => setOtherRelation(e.target.value)}
+                            error={relation === 'SONSTIGES' && !otherRelation}
+                            helperText={
+                              relation === 'SONSTIGES' && !otherRelation && 'Field is required'
+                            }
+                          />
+                        </FormControl>
+                      </Grid>
+                    </>
+                  )}
+                  {relation !== 'SONSTIGES' && <Grid item xs={6}></Grid>} */}
               </Box>
+            )}
+          </Stack>
+        </Grid>
+        <Grid item xs={12}>
+          {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+            ?.firstName && (
+            <Stack direction="row" alignItems={'center'} gap={3}>
               <Box
                 border="1px solid #c7c4c4"
                 borderRadius={1}
@@ -552,6 +529,44 @@ const ImportPreview = ({
                     <Translations text="APPLICANT" /> 2
                   </Typography>
                 </Box>
+              </Box>
+              <Box sx={{ flex: 0.4 }}>
+                <FormControl fullWidth size="large" error={showErrors && Boolean(errors?.imSecond)}>
+                  <Typography variant="label2" mb={1}>
+                    Beziehung
+                  </Typography>
+                  <Select
+                    disabled={!relation.imFirst}
+                    size="large"
+                    native
+                    name="relationshipType"
+                    value={relation.imSecond || ''}
+                    onChange={(e) => {
+                      setRelation((prev) => ({ ...prev, imSecond: e.target.value }));
+                      delete errors.imSecond;
+                    }}>
+                    <option selected value="" style={{ display: 'none' }}></option>
+
+                    {relation.imFirst &&
+                      relationshipOptions[relation.imFirst].map((r) => {
+                        if (r === 'SONSTIGES') return null;
+                        return (
+                          <option key={r} value={r}>
+                            {RelationshipEnum[r]}
+                          </option>
+                        );
+                      })}
+                  </Select>
+                  <Typography variant="label2" mt={1}>
+                    to{' '}
+                    {
+                      newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person
+                        ?.firstName
+                    }{' '}
+                    {newData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                      ?.lastName ?? ''}
+                  </Typography>
+                </FormControl>
               </Box>
             </Stack>
           )}
@@ -589,9 +604,7 @@ const ImportPreview = ({
                               }));
                               delete errors[`child_${index}`];
                             }}>
-                            <option disabled selected value="">
-                              Beziehung
-                            </option>
+                            <option selected value="" style={{ display: 'none' }}></option>
                             return (
                             <option key={'SON'} value={'SON'}>
                               {RelationshipEnum['SON']}
