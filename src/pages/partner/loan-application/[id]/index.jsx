@@ -64,6 +64,7 @@ import AdditionlInfoCar from '@/views/pages/dashboard/partner/applicant/Addition
 import Offers from '@/views/components/forms/applicantStep3/Offers';
 import { offerData } from '@/data/offer';
 import AdditionalInfoMHB from '@/views/pages/dashboard/partner/applicant/AdditionalInfoMHB';
+import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/AdditionalInfoING';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -801,7 +802,7 @@ function LoanApplication({ id }) {
                             <Box>
                               <ErrorBoundary>
                                 <Box bgcolor={'#fff'} mb={3}>
-                                  <AdditionalInformation
+                                  <AdditionalInfoING
                                     submitForms={submitForms}
                                     setSubmitForms={setSubmitForms}
                                   />

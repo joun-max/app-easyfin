@@ -10,9 +10,11 @@ import Bank1 from '@/images/bank1.svg';
 import Bank2 from '@/images/bank2.svg';
 import Bank3 from '@/images/bank3.svg';
 import Bank4 from '@/images/bank4.svg';
+import IngBank from '@/images/providers/img.svg';
 import Image from 'next/image';
 import AditionalInfoForm from '@/views/components/forms/banks/AditionalInfoForm';
 import { useAuth } from '@/hooks/useAuth';
+import Ing from '@/views/components/forms/additionInfoHaushold/Ing';
 
 const AdditionalInfoING = ({ submitForms, setSubmitForms }) => {
   const { applicantData } = useAuth();
@@ -32,25 +34,18 @@ const AdditionalInfoING = ({ submitForms, setSubmitForms }) => {
             alignItems: 'center',
             gap: 2
           }}>
-          <Image src={Bank1} width={20} height={20} alt="bank_one" />
-          <Image src={Bank2} width={20} height={20} alt="bank_one" />
-          <Image src={Bank3} width={20} height={20} alt="bank_one" />
-          <Image src={Bank4} width={20} height={20} alt="bank_one" />
+          <Image src={IngBank} width={20} height={20} alt="bank_one" />
         </Box>
       </AccordionSummary>
       <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
         <Grid container spacing={4}>
           <Grid item xs={12} sm={6}>
-            <AditionalInfoForm
-              submitForms={submitForms}
-              setSubmitForms={setSubmitForms}
-              name="firstApplicant"
-            />
+            <Ing submitForms={submitForms} setSubmitForms={setSubmitForms} name="firstApplicant" />
           </Grid>
           <Grid item xs={12} sm={6}>
             {applicantData?.households?.['0']?.applicants?.secondApplicant &&
               applicantData?.households?.['0']?.applicants?.secondApplicant?.id && (
-                <AditionalInfoForm
+                <Ing
                   submitForms={submitForms}
                   setSubmitForms={setSubmitForms}
                   name="secondApplicant"
