@@ -806,18 +806,32 @@ function LoanApplication({ id }) {
                                     setSubmitForms={setSubmitForms}
                                   />
                                 </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionalInformation
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
                                 <Box bgcolor={'#fff'} mb={3}>
                                   <AdditionalInfoMHB
                                     submitForms={submitForms}
                                     setSubmitForms={setSubmitForms}
                                   />
                                 </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
                                 <Box bgcolor={'#fff'} mb={3}>
                                   <AdditionlInfoCar
                                     submitForms={submitForms}
                                     setSubmitForms={setSubmitForms}
                                   />
                                 </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
                                 <Box bgcolor={'#fff'} mb={3}>
                                   <AdditionInfoNoLiving
                                     submitForms={submitForms}
