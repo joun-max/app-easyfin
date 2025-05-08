@@ -4193,7 +4193,7 @@ export const relationshipOptions = {
   HUSBAND: ['WIFE'],
   WIFE: ['HUSBAND'],
   SON: ['FATHER', 'MOTHER'],
-  DAUGHTER: ['FATHER', 'MOTHER'],
+  DAUGHTER: ['FATHER', 'MOTHER']
 };
 
 export const BusinessRelationshipEnum = {
@@ -4317,4 +4317,23 @@ export const EventTypeName = {
   INTEGRATION_FAILED_EP2: 'EP2 Integration failed',
   INTEGRATION_ADDED_PC24: 'PC24 Integration Added',
   INTEGRATION_FAILED_PC24: 'PC24 Integration failed'
+};
+
+export const industriesMHBEnum = {
+  BAUGEWERBE: 'Baugewerbe',
+  DIENSTLEISTUNGEN: 'Dienstleistungen',
+  ENERGIE_UND_WASSERVERSORGUNG_BERGBAU: 'Energie- und Wasserversorgung, Bergbau',
+  GEBIETSKOERPERSCHAFTEN_UND_SOZIALVERSICHERUNGEN: 'Gebietskörperschaften, Sozialversicherungen',
+  GESUNDHEITSWESEN: 'Gesundheitswesen',
+  HANDEL: 'Handel',
+  HOTEL_UND_GASTRONOMIE: 'Hotel, Gastronomie',
+  KREDITINSTITUTE: 'Kreditinstitute',
+  LAND_UND_FORSTWIRTSCHAFT_FISCHEREI: 'Land- und Forstwirtschaft, Fischerei',
+  OEFFENTLICHER_DIENST: 'Öffentlicher Dienst',
+  ORGANISATIONEN_OHNE_ERWERBSZWECK_PRIVATE_HAUSHALTE:
+    'Organisationen ohne Erwerbszweck, private Haushalte',
+  VERARBEITENDES_GEWERBE: 'Verarbeitendes Gewerbe',
+  VERKEHR_UND_NACHRICHTENUEBERMITTLUNG: 'Verkehr, Nachrichtenübermittlung',
+  VERSICHERUNGEN: 'Versicherungen',
+  SONSTIGE: 'Sonstige'
 };

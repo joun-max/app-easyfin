@@ -84,8 +84,8 @@ const AdditionlInfoCar = ({ submitForms, setSubmitForms }) => {
             gap: 2
           }}>
           <Image src={Bank1} width={20} height={20} alt="bank_one" />
-          <Image src={Bank2} width={20} height={20} alt="bank_one" />
-          <Image src={Bank3} width={20} height={20} alt="bank_one" />
+          {/* <Image src={Bank2} width={20} height={20} alt="bank_one" />
+          <Image src={Bank3} width={20} height={20} alt="bank_one" /> */}
           <Image src={Bank4} width={20} height={20} alt="bank_one" />
         </Box>
       </AccordionSummary>
