@@ -90,6 +90,7 @@ export const offerData = {
       bausparAngebote: [
         {
           text1: 'Sondertilgung 1x jährlich (flexibler Termin)',
+          text3: '',
           text2: 'Bearbeitungszeit ca. 9 Tage',
           id: '681a02ceeeb0fa3c941599cc',
           tarif: 'ht_home_xl',
@@ -245,7 +246,8 @@ export const offerData = {
       bausparAngebote: [
         {
           text1: 'Sondertilgung 1x jährlich (flexibler Termin)',
-          text2: 'Bearbeitungszeit ca. 9 Tage',
+          text3: 'Tilgungssatzänderung 3x kostenfrei',
+          text2: 'Bearbeitungszeit ca. 10 Tage',
           id: '681a02ceeeb0fa3c941599cc',
           tarif: 'ht_home_xl',
           vertragsBeginn: '2025-06-01',
@@ -265,12 +267,12 @@ export const offerData = {
           tilgungsPhaseInJahren: 13,
           sollZinsNachZuteilung: 1.69,
           bausparkasse: {
-            produktAnbieterId: 'LBS_HESSEN_THUERINGEN',
-            partnerId: 'BSN04',
-            name: 'LBS Hessen-Thüringen',
+            produktAnbieterId: 'ALLIANZ',
+            partnerId: 'WXS37',
+            name: 'Allianz Lebensversicherung AG',
             _links: {
               logo: {
-                href: 'https://www.europace2.de/produktanbieter-logos/logo/LBS_HESSEN_THUERINGEN.svg'
+                href: 'https://www.europace2.de/produktanbieter-logos/logo/ALLIANZ.svg'
               }
             }
           },
@@ -392,7 +394,7 @@ export const offerData = {
       bausparAngebote: [
         {
           text1: 'Sondertilgung 1x jährlich (flexibler Termin)',
-          text2: 'Bearbeitungszeit ca. 9 Tage',
+          text2: 'Bearbeitungszeit ca. 15 Tage',
           id: '681a02ceeeb0fa3c941599cc',
           tarif: 'ht_home_xl',
           vertragsBeginn: '2025-06-01',
