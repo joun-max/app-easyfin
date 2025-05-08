@@ -462,7 +462,7 @@ const ImportPreview = ({
                     })}
                   </Select>
                   <Typography variant="label2" mt={1}>
-                    to{' '}
+                    von{' '}
                     {
                       newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
                         ?.firstName
@@ -558,7 +558,7 @@ const ImportPreview = ({
                       })}
                   </Select>
                   <Typography variant="label2" mt={1}>
-                    to{' '}
+                    von{' '}
                     {
                       newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person
                         ?.firstName
