@@ -990,7 +990,7 @@ function LoanApplication({ id }) {
               </Tabs>
             </Box>
           </Box>
-          {/* <Box mt={4}>
+          <Box mt={4}>
             <Stack
               direction="row"
               gap={2}
@@ -1018,7 +1018,7 @@ function LoanApplication({ id }) {
             <Box sx={accordian.offers ? { display: 'block' } : { display: 'none' }}>
               <Offers offers={offerData} />
             </Box>
-          </Box> */}
+          </Box>
         </Grid>
         <Grid
           item
