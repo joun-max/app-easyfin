@@ -51,9 +51,8 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   const fetchZipCityData = async (plz, setState) => {
     const response = await fetch('/data/zipCity.json');
     const zipCityR = await response.json();
-    console.log('zipCity', zipCityR);
     const filtered = zipCityR.filter((item) => item.PLZ === plz);
-    console.log(filtered);
+   
     setState(filtered);
   };
 
