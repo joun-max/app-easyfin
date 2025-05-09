@@ -8,7 +8,7 @@ import {
   RadioGroup,
   Typography
 } from '@mui/material';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
@@ -28,11 +28,11 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
   const initalState = {
     '@type': 'ZUSATZANGABEN_KUNDE_ING',
     professionGroup: 'PREVIOUS',
-    industry: '',
-    birthLand: '',
-    privateHealthMonthlyExpense: '',
+    industry: undefined,
+    birthLand: undefined,
+    privateHealthMonthlyExpense: undefined,
     otherNatinality: {
-      '@type': '',
+      '@type': undefined,
       otherNatinalities: []
     }
   };
@@ -44,7 +44,49 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
     }
   });
 
+  useEffect(() => {
+    // debugger;
+    if (
+      applicantData?.households?.['0']?.applicants?.[name]?.additionalInfo
+        ?.additional_informationProProduct_provider
+    ) {
+      const previousArray =
+        applicantData?.households?.['0']?.applicants?.[name]?.additionalInfo
+          ?.additional_informationProProduct_provider || [];
+
+      const filteredArray = previousArray.find(
+        (item) => item?.['@type'] === 'ZUSATZANGABEN_KUNDE_ING'
+      );
+
+      // const newValues = filteredArray.find((item) => item['@type'] === 'ZUSATZANGABEN_KUNDE_ING');
+      if (filteredArray) {
+        formik.setValues(filteredArray);
+      }
+    }
+  }, []);
+
   const handleSubmit = (values) => {
+    if (
+      values.professionGroup === 'PREVIOUS' ||
+      [
+        'ARBEITSLOSER',
+        'HAUSHALTENDE_PERSON',
+        'ANGESTELLTER',
+        'ARBEITER',
+        'BEAMTER',
+        'SELBSTSTAENDIGER',
+        'FREIBERUFLER',
+        'RENTNER'
+      ].includes(values.professionGroup)
+    ) {
+      values.professionGroup =
+        applicantData?.households?.['0']?.applicants?.[name]?.financialData?.occupation?.['@type'];
+    }
+
+    if (values.otherNatinality?.['@type'] === 'KEINE_WEITERE_STAATSANGEHOERIGKEITEN') {
+      values.otherNatinality.otherNatinalities = undefined;
+    }
+
     setApplicantData((prevState) => {
       const newHouseholds = [...prevState.households];
       const household = newHouseholds[0];
@@ -53,11 +95,16 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
       const previousArray =
         applicants[name]?.additionalInfo?.additional_informationProProduct_provider || [];
 
+      // Remove existing items with @type: "ZUSATZANGABEN_KUNDE_ING"
+      const filteredArray = previousArray.filter(
+        (item) => item?.['@type'] !== 'ZUSATZANGABEN_KUNDE_ING'
+      );
+
       applicants[name] = {
         ...applicants[name],
         additionalInfo: {
           ...applicants[name]?.additionalInfo,
-          additional_informationProProduct_provider: [...previousArray, values]
+          additional_informationProProduct_provider: [...filteredArray, values]
         }
       };
 
@@ -102,6 +149,7 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
 
   return (
     <>
+      {console.log(formik.values)}
       <Typography as="p" variant="label3" mb={4}>
         Antragsteller: {getFullName()}
       </Typography>
@@ -125,7 +173,22 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
               Weitere Auswahlmöglichkeiten
             </Typography>
             <FormControl fullWidth>
-              <CsSelectSM size="small" native>
+              <CsSelectSM
+                size="small"
+                native
+                name="professionGroup"
+                onChange={(e) => {
+                  if (e.target.value === 'PREVIOUS') {
+                    formik.setFieldValue(
+                      'professionGroup',
+                      applicantData?.households?.['0']?.applicants?.firstApplicant?.financialData
+                        ?.occupation?.['@type']
+                    );
+                  } else {
+                    formik.setFieldValue('professionGroup', e.target.value);
+                  }
+                }}
+                value={formik.values.professionGroup}>
                 <option value="PREVIOUS">Bisherige Auswahl übernehmen</option>
                 {Object.keys(AdditionlInfoINGProffesianlGroupEnum).map((item) => {
                   return (
@@ -138,36 +201,59 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
             </FormControl>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <Typography as="p" variant="label4" mb={1}>
-              Branche
-            </Typography>
-            <FormControl fullWidth style={{ width: '100%', maxWidth: '100%' }}>
-              <CsSelectSM
-                fullWidth
-                value={formik.values.industry}
-                name="industry"
-                onChange={formik.handleChange}
-                native>
-                <option value="" disabled selected>
-                  Wähle bitte ...
-                </option>
-                {Object.keys(industriesMHBEnum).map((item) => {
-                  return (
-                    <option key={item} value={item}>
-                      {industriesMHBEnum[item]}
+            {(formik.values.professionGroup === 'PREVIOUS' ||
+              [
+                'ARBEITSLOSER',
+                'HAUSHALTENDE_PERSON',
+                'ANGESTELLTER',
+                'ARBEITER',
+                'BEAMTER',
+                'SELBSTSTAENDIGER',
+                'FREIBERUFLER',
+                'RENTNER'
+              ].includes(formik.values?.professionGroup)) && (
+              <>
+                <Typography as="p" variant="label4" mb={1}>
+                  Branche
+                </Typography>
+                <FormControl fullWidth style={{ width: '100%', maxWidth: '100%' }}>
+                  <CsSelectSM
+                    fullWidth
+                    value={formik.values.industry}
+                    name="industry"
+                    onChange={formik.handleChange}
+                    native>
+                    <option value="" disabled selected>
+                      Wähle bitte ...
                     </option>
-                  );
-                })}
-              </CsSelectSM>
-            </FormControl>
+                    {Object.keys(industriesMHBEnum).map((item) => {
+                      return (
+                        <option key={item} value={item}>
+                          {industriesMHBEnum[item]}
+                        </option>
+                      );
+                    })}
+                  </CsSelectSM>
+                </FormControl>
+              </>
+            )}
           </Grid>
+
           <Grid item xs={12} sm={6}></Grid>
           <Grid item xs={12} sm={6}>
             <Typography as="p" variant="label4" mb={1}>
               Geburtsland
             </Typography>
             <FormControl fullWidth>
-              <CsSelectSM size="small" native>
+              <CsSelectSM
+                size="small"
+                native
+                name="birthLand"
+                onChange={formik.handleChange}
+                value={formik.values.birthLand}>
+                <option value="" disabled selected>
+                  Wähle bitte ...
+                </option>
                 {countries.map((item) => {
                   return (
                     <option key={item.code3} value={item.code}>
@@ -203,48 +289,115 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
             <RadioGroup
               row
               aria-labelledby="demo-row-radio-buttons-group-label"
-              name="row-radio-buttons-group">
+              name="otherNatinality['@type']"
+              onChange={formik.handleChange}
+              value={formik.values.otherNatinality?.['@type']}>
               <FormControlLabel
+                checked={
+                  formik.values.otherNatinality?.['@type'] ===
+                  'VORHANDENE_WEITERE_STAATSANGEHOERIGKEITEN'
+                }
                 value={'VORHANDENE_WEITERE_STAATSANGEHOERIGKEITEN'}
                 control={<Radio />}
                 label={<Translations text="COMMON.YES" />}
               />
               <FormControlLabel
+                checked={
+                  formik.values.otherNatinality?.['@type'] ===
+                  'KEINE_WEITERE_STAATSANGEHOERIGKEITEN'
+                }
                 value={'KEINE_WEITERE_STAATSANGEHOERIGKEITEN'}
                 control={<Radio />}
                 label={<Translations text="COMMON.NO" />}
               />
             </RadioGroup>
           </Grid>
-          <Grid item xs={12}>
-            <Typography as="p" variant="label4" mb={1}>
-              Wählen Sie bis zu maximal zwei weitere Staatsangehörigkeiten an
-            </Typography>
-          </Grid>
-          <Grid item xs={12} sm={6}>
-            <FormControl fullWidth sx={{ marginBottom: '16px' }}>
-              <CsSelectSM size="small" native mb={4}>
-                {countries.map((item) => {
-                  return (
-                    <option key={item.code3} value={item.code}>
-                      {item.label}
+          {formik.values.otherNatinality?.['@type'] ===
+            'VORHANDENE_WEITERE_STAATSANGEHOERIGKEITEN' && (
+            <>
+              <Grid item xs={12}>
+                <Typography as="p" variant="label4" mb={1}>
+                  Wählen Sie bis zu maximal zwei weitere Staatsangehörigkeiten an
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormControl fullWidth sx={{ marginBottom: '16px' }}>
+                  <CsSelectSM
+                    size="small"
+                    native
+                    mb={4}
+                    name="otherNatinality.otherNatinalities[0]"
+                    value={formik.values.otherNatinality.otherNatinalities?.['0']}
+                    onChange={formik.handleChange}>
+                    <option value="" disabled selected>
+                      Wähle bitte ...
                     </option>
-                  );
-                })}
-              </CsSelectSM>
-            </FormControl>
-            <FormControl fullWidth>
-              <CsSelectSM size="small" native>
-                {countries.map((item) => {
-                  return (
-                    <option key={item.code3} value={item.code}>
-                      {item.label}
+                    {countries.map((item) => {
+                      return (
+                        <option key={item.code3} value={item.code}>
+                          {item.label}
+                        </option>
+                      );
+                    })}
+                  </CsSelectSM>
+                </FormControl>
+                <FormControl fullWidth>
+                  <CsSelectSM
+                    size="small"
+                    native
+                    name="otherNatinality.otherNatinalities[1]"
+                    value={formik.values.otherNatinality.otherNatinalities?.['1']}
+                    onChange={formik.handleChange}>
+                    <option value="" disabled selected>
+                      Wähle bitte ...
                     </option>
-                  );
-                })}
-              </CsSelectSM>
-            </FormControl>
-          </Grid>
+                    {countries.map((item) => {
+                      return (
+                        <option key={item.code3} value={item.code}>
+                          {item.label}
+                        </option>
+                      );
+                    })}
+                  </CsSelectSM>
+                </FormControl>
+              </Grid>
+            </>
+          )}
+          {console.log(
+            'applicantData?.',
+            applicantData?.households?.['0']?.applicants?.financialSituation?.expenses
+              ?.totalPrivateHealthInsurancesMonthly
+          )}
+          {applicantData?.households?.['0']?.financialSituation?.expenses
+            ?.totalPrivateHealthInsurancesMonthly && (
+            <>
+              <Grid item xs={12} sm={6}>
+                <Typography as="p" variant="label4" mb={1}>
+                  Ausgaben für Private Krankenversicherung
+                </Typography>
+                <Typography as="p" variant="label3" mb={1}>
+                  {
+                    applicantData?.households?.['0']?.financialSituation?.expenses
+                      ?.totalPrivateHealthInsurancesMonthly
+                  }
+                </Typography>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography as="p" variant="label4" mb={1}>
+                  {' '}
+                  Davon für {getFullName()}
+                </Typography>
+                <FormControl fullWidth>
+                  <CsTextFieldSM
+                    name="privateHealthMonthlyExpense"
+                    value={formik.values.privateHealthMonthlyExpense}
+                    onChange={formik.handleChange}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} sm={6}></Grid>
+            </>
+          )}
         </Grid>
       </form>
     </>
