@@ -110,6 +110,7 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
   };
 
   const getAdvisorName = () => {
+    // debugger;
     let match = partners.find((partner) => partner?.id === formik.values?.advisor);
 
     if (match) {
@@ -210,7 +211,11 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
               fullWidth
               position="relative"
               error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
-              <Select native name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
+              <Select
+                native
+                name="advisor"
+                value={formik.values.advisor}
+                onChange={formik.handleChange}>
                 <option value={LocalServices.getServices('user').roleId}>
                   {LocalServices.getServices('user').name}
                 </option>

@@ -38,8 +38,7 @@ const AdditionalInfoMHB = ({ submitForms, setSubmitForms }) => {
           <Image src={Bank2} width={20} height={20} alt="bank_one" />
           <Image src={Bank3} width={20} height={20} alt="bank_one" />
           <Image src={Bank4} width={20} height={20} alt="bank_one" />
-                   <Image src={Bank1} width={20} height={20} alt="bank_one" />
-         
+          <Image src={Bank1} width={20} height={20} alt="bank_one" />
         </Box>
       </AccordionSummary>
       <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
@@ -53,7 +52,7 @@ const AdditionalInfoMHB = ({ submitForms, setSubmitForms }) => {
           </Grid>
           <Grid item xs={12} sm={6}>
             {applicantData?.households?.['0']?.applicants?.secondApplicant &&
-              applicantData?.households?.['0']?.applicants?.secondApplicant?.id && (
+              applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId && (
                 <MhbSector
                   submitForms={submitForms}
                   setSubmitForms={setSubmitForms}
