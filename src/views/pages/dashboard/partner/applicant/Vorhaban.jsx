@@ -186,6 +186,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     //   validationSchema: Schema,
     onSubmit: (values) => {
       if (submitForms) {
+
+        
+
         setApplicantData((prevState) => ({
           ...prevState,
           financeRequirement: {
@@ -199,6 +202,8 @@ function Vorhaban({ submitForms, setSubmitForms }) {
       }
     }
   });
+
+
 
   useEffect(() => {
     let financingModules = applicantData?.financeRequirement?.financingModules;

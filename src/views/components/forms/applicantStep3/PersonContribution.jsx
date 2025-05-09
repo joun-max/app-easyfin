@@ -161,11 +161,7 @@ function PersonContribution({ finPurposeType }) {
 
   const handleAmount = (e) => {
     let val = e.target.value;
-    if (val >= 0) {
-      personalContricutionCost(val);
-    } else {
-      personalContricutionCost(0);
-    }
+
     let purpose = applicantData?.financeRequirement?.finPurpose?.['@type'];
     if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
       setApplicantData((prev) => ({
@@ -216,6 +212,12 @@ function PersonContribution({ finPurposeType }) {
         }
       }));
     }
+
+    if (val >= 0) {
+      personalContricutionCost(val);
+    } else {
+      personalContricutionCost(0);
+    }
   };
 
   return (
@@ -261,7 +263,7 @@ function PersonContribution({ finPurposeType }) {
               </Typography>
               <CsTextFieldSM
                 value={getValues('amount')}
-                onChange={handleAmount}
+                onChange={(e) => handleAmount(e)}
                 InputProps={{
                   endAdornment: <InputAdornment position="end">€</InputAdornment>
                 }}
