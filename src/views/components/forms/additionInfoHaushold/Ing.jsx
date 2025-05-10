@@ -27,7 +27,7 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
   const AddInfo = importData?.households?.['0']?.applicants[name]?.additionalInfo?.industry;
   const initalState = {
     '@type': 'ZUSATZANGABEN_KUNDE_ING',
-    professionGroup: 'PREVIOUS',
+    professionGroup: undefined,
     industry: undefined,
     birthLand: undefined,
     privateHealthMonthlyExpense: undefined,
@@ -201,7 +201,9 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
             </FormControl>
           </Grid>
           <Grid item xs={12} sm={6}>
+            {console.log('formik.values', formik.values)}
             {(formik.values.professionGroup === 'PREVIOUS' ||
+              !formik.values.professionGroup ||
               [
                 'ARBEITSLOSER',
                 'HAUSHALTENDE_PERSON',

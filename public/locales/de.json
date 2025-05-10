@@ -339,9 +339,9 @@
       "PRIVATE_LOAN": "Privatkredit",
       "OTHER_LIABILITIES": "Andere Verbindlichkeiten"
     },
-    "ADDITIONAL_INFORMATION":{
-      "CARS":"Anzahl der KFZ im Haushalt",
-      "COSTOFLIVING":"Lebenshaltungskosten"
+    "ADDITIONAL_INFORMATION": {
+      "CARS": "Anzahl der KFZ im Haushalt",
+      "COSTOFLIVING": "Lebenshaltungskosten"
     },
     "FORM_FIELDS": {
       "CREDIT": "Kredit",
@@ -467,7 +467,7 @@
       "HOW_COMMMERCIAL_AREA_USED": "Wie wird die Gewerbefläche genutzt?"
     },
     "ADDITIONAL_INFORMATION": {
-      "ADDITIONAL_INFORMATION": "Zusätzliche Angaben",
+      "ADDITIONAL_INFORMATION": "Zusatzangaben",
       "FURNISHING": "Ausstattung",
       "ADDITIONAL_OPTIONS": {
         "OPTION_1": "Stark gehoben",
