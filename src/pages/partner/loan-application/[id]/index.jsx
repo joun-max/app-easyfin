@@ -65,6 +65,7 @@ import Offers from '@/views/components/forms/applicantStep3/Offers';
 import { offerData } from '@/data/offer';
 import AdditionalInfoMHB from '@/views/pages/dashboard/partner/applicant/AdditionalInfoMHB';
 import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/AdditionalInfoING';
+import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalInfo';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -937,6 +938,31 @@ function LoanApplication({ id }) {
                         submitForms={submitForms}
                         setSubmitForms={setSubmitForms}
                         collectData={collectData}
+                      />
+                    </Box>
+                  </Box>
+                  <Box>
+                    <Stack
+                      direction="row"
+                      className="acc-head"
+                      mb={3}
+                      borderRadius={0.5}
+                      alignItems="center"
+                      color="#fff"
+                      p={2}
+                      sx={{
+                        backgroundColor: 'primary.main',
+                        cursor: 'pointer'
+                      }}>
+                      <Icon icon="tabler:chevron-down" width={22} />
+                      <Typography as="h4" color="inherit">
+                        <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_INFORMATION" />
+                      </Typography>
+                    </Stack>
+                    <Box className="bg_main">
+                      <ImmobileAdditionalInfo
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
                       />
                     </Box>
                   </Box>

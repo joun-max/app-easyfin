@@ -295,7 +295,6 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             />
           </ErrorBoundary>
         </Grid>
-        
       </Grid>
     </>
   );
