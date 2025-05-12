@@ -960,7 +960,10 @@ function LoanApplication({ id }) {
                       </Typography>
                     </Stack>
                     <Box className="bg_main">
-                      <ImmobileAdditionalInfo />
+                      <ImmobileAdditionalInfo
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                      />
                     </Box>
                   </Box>
                 </CustomTabPanel>
