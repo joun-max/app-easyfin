@@ -112,7 +112,6 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
 
   return (
     <>
-     
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
           <Box
@@ -136,9 +135,9 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
               <Grid item xs={12} sm={3}>
                 <FieldWithTooltip
                   isDifference={
-                    (applicantData.financeObject?.immobilie?.typ?.building.furnishing
+                    (applicantData.financeObject?.immobilie?.typ?.building?.furnishing
                       ?.isDifferent ||
-                      applicantData.financeObject?.immobilie?.typ?.building.furnishing?.isNew) ??
+                      applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.isNew) ??
                     false
                   }
                   action={switchValueAction}
@@ -147,10 +146,10 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                   serverData={
                     applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
                       ? applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
-                      : applicantData.financeObject?.immobilie?.typ?.building.furnishing || ''
+                      : applicantData.financeObject?.immobilie?.typ?.building?.furnishing || ''
                   }
                   thirdPartyData={
-                    applicantData.financeObject?.immobilie?.typ?.building.furnishing?.thirdParty ||
+                    applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.thirdParty ||
                     ''
                   }>
                   <FormControl fullWidth>
@@ -178,7 +177,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                       value={
                         applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
                           ? applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
-                          : applicantData.financeObject?.immobilie?.typ?.building.furnishing || ''
+                          : applicantData.financeObject?.immobilie?.typ?.building?.furnishing || ''
                       }>
                       {/* <MenuItem value="">
                     <Translations text="COMMON.SELECT" />
@@ -260,6 +259,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                   thirdPartyData={formik.values.landValue?.cubature?.thirdParty || ''}>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name="landValue.cubature"
                       value={formik.values?.landValue?.cubature}
                       onChange={formik.handleChange}
@@ -296,6 +296,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                   }>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name="landValue.comparativeRentForLivingSpacePerSquareM"
                       value={formik.values?.landValue?.comparativeRentForLivingSpacePerSquareM}
                       onChange={formik.handleChange}
@@ -324,6 +325,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                   thirdPartyData={formik.values.provider?.managementCostAnnually?.thirdParty || ''}>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name="provider.managementCostAnnually"
                       value={formik.values?.provider?.managementCostAnnually}
                       onChange={formik.handleChange}
