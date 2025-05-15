@@ -23,7 +23,7 @@ const Home = () => {
   const auth = useAuth();
   const router = useRouter();
   useEffect(() => {
-    if (window.location.host !== configs.appHost) window.open('https://app.easyfin.io');
+
     if (auth.user) {
       const homeRoute = getHomeRoute();
 
