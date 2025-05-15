@@ -18,6 +18,7 @@ import configs from '@/configs/config';
 import moment from '@/utils/momentWithLocale';
 import AccordianComp from '@/views/components/AccordianComp';
 import { mergeArraysWithDiffrences } from '@/utils/hepler';
+import { isArray } from 'lodash';
 
 function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
   const [sideBar, setSideBar] = useState(false);
@@ -29,6 +30,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
   const [loading, setLoading] = useState(false);
 
   const removeKeys = (arr, keysToRemove) => {
+    console.log(arr);
     return arr.map((obj) =>
       Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)))
     );
@@ -56,25 +58,21 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
         importData?.households?.['0']?.childCapture?.children
       )
     );
-
-    // setApplicantData((prevState) => ({
-    //   ...prevState,
-    //   households: prevState.households.map((household) => ({
-    //     ...household,
-    //     childCapture: {
-    //       ...household.childCapture,
-    //       children: mergeArraysWithDiffrences(
-    //         ...household.childCapture?.children?.map((child) =>
-    //           removeKeys(child, ['isDifferent', 'isNew', 'thirdPartyData'])
-    //         ),
-    //         importData?.households?.['0']?.childCapture?.children?.map((child) =>
-    //           removeKeys(child, ['isDifferent', 'isNew', 'thirdPartyData'])
-    //         )
-    //       )
-    //     }
-    //   }))
-    // }));
   }, []);
+
+  useEffect(() => {
+    if (
+      !applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId &&
+      Array.isArray(childs)
+    ) {
+      setChilds((prev) => {
+        return prev.map((item) => ({
+          ...item,
+          referenceId: 'false'
+        }));
+      });
+    }
+  }, [applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId]);
   const handleSideBarClose = () => {
     setEditChild(null);
     setSideBar(false);
@@ -103,7 +101,6 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
 
   return (
     <>
-      {console.log(applicantData)}
       <AccordianComp
         expanded={expanded}
         handleChange={handleChange}
@@ -159,7 +156,11 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                 )}
               </Box>
             </Stack>
-
+            {console.log(
+              'childs',
+              childs,
+              applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId
+            )}
             {childs && childs.length > 0 && (
               <>
                 {childs.map((item, index) => {
@@ -221,29 +222,41 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                               <Translations text="HOUSEHOLD.MAINTENAINCE_INCOME" />
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
-                              {item?.maintenance || item?.ismaintenance ? (
+                              {(item?.maintenance || item?.ismaintenance) &&
+                              item.ismaintenance !== 'false' ? (
                                 <Translations text="COMMON.YES" />
                               ) : (
                                 <Translations text="COMMON.NO" />
                               )}
                             </Typography>
                           </Box>
-                          {(item?.maintenance || item?.ismaintenance) && (
-                            <Box mb={3} mt={3} flexBasis={'15%'}>
-                              <Typography as="label" variant="label1" mb={1}>
-                                <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
-                              </Typography>
-                              <Typography as="label" variant="label2" mb={1}>
-                                {item?.maintenance} €
-                              </Typography>
-                            </Box>
-                          )}
+                          {(item?.maintenance || item?.ismaintenance) &&
+                            item.ismaintenance !== 'false' && (
+                              <Box mb={3} mt={3} flexBasis={'15%'}>
+                                <Typography as="label" variant="label1" mb={1}>
+                                  <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
+                                </Typography>
+                                <Typography as="label" variant="label2" mb={1}>
+                                  {item?.maintenance} €
+                                </Typography>
+                              </Box>
+                            )}
                           <Box mb={3} mt={3} flexBasis={'20%'}>
                             <Typography as="label" variant="label1" mb={1}>
                               <Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
-                              {!item?.referenceId ? (
+                              {console.log(
+                                8888,
+                                item?.referenceId === 'false' ||
+                                  !item?.referenceId ||
+                                  !applicantData?.households?.['0']?.applicants?.secondApplicant
+                                    ?.referenceId
+                              )}
+                              {item?.referenceId === 'false' ||
+                              !item?.referenceId ||
+                              !applicantData?.households?.['0']?.applicants?.secondApplicant
+                                ?.referenceId ? (
                                 <Translations text="COMMON.NO_S" />
                               ) : applicantData.households?.['0'].applicants?.firstApplicant
                                   ?.referenceId === item?.referenceId ? (
