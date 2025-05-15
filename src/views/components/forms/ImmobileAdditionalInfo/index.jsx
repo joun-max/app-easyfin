@@ -6,6 +6,7 @@ import LoanValueInfo from './LoanValueInfo';
 import EffectiveIncreasingCost from './EffectiveIncreasingCost';
 import Modernization from './Modernization';
 import DslBank from './DslBank';
+import IngBank from './IngBank';
 
 const ImmobileAdditionalInfo = ({ submitForms, setSubmitForms }) => {
   return (
@@ -13,6 +14,11 @@ const ImmobileAdditionalInfo = ({ submitForms, setSubmitForms }) => {
       <ErrorBoundary>
         <Box bgcolor={'#fff'} mb={3}>
           <LoanValueInfo submitForms={submitForms} setSubmitForms={setSubmitForms} />
+        </Box>
+      </ErrorBoundary>
+      <ErrorBoundary>
+        <Box bgcolor={'#fff'} mb={3}>
+          <IngBank submitForms={submitForms} setSubmitForms={setSubmitForms} />
         </Box>
       </ErrorBoundary>
       <ErrorBoundary>

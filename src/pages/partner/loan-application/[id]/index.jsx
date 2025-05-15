@@ -959,7 +959,7 @@ function LoanApplication({ id }) {
                         <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_INFORMATION" />
                       </Typography>
                     </Stack>
-                    <Box className="bg_main">
+                    <Box className="">
                       <ImmobileAdditionalInfo
                         submitForms={submitForms}
                         setSubmitForms={setSubmitForms}
