@@ -4339,10 +4339,19 @@ export const industriesMHBEnum = {
 };
 
 export const AdditionlInfoINGProffesianlGroupEnum = {
-
   PRIVATIER: 'Privatier',
   SOLDAT: 'Soldat',
   SCHUELER: 'Schüler',
   AZUBI: 'Auszubildender',
   STUDENT: 'Student'
+};
+
+export const floorOptionsENUM = {
+  UNTERGESCHOSS: 'Untergeschoss',
+  ERDGESCHOSS: 'Erdgeschoss',
+  ERSTES_OBERGESCHOSS: 'Erstes Obergeschoss',
+  ZWEITES_OBERGESCHOSS: 'Zweites Obergeschoss',
+  DRITTES_BIS_FUENFTES_OBERGESCHOSS: 'Drittes bis fünftes Obergeschoss',
+  AB_SECHSTES_OBERGESCHOSS: 'Ab dem sechstem Obergeschoss',
+  UNBEKANNT: 'Unbekannt'
 };

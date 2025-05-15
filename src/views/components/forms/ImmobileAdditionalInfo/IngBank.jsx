@@ -24,6 +24,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { newMerge, serverDateFormat } from '@/utils/hepler';
 import {
   BuildingFurnishingEnum,
+  floorOptionsENUM,
   IdCardTypeEnum,
   ImmobilientypEnum,
   industriesMHBEnum
@@ -235,77 +236,44 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
               </Grid>
             </Box>
             <Box>
-              <Typography as="p" variant="label2">
+              <Typography as="p" variant="label2" mt={3} mb={1}>
                 Eigentumswohnung
               </Typography>
-              <Grid container spacing={4}>
-                <Grid item xs={12} sm={4}>
-                  <Typography as="p" variant="label4">
-                    Geschoss
-                  </Typography>
-                  <FormControl size=''>
-                    {/* <CsSelectSM */}
-                  </FormControl>
+              <Box style={{ background: '#f4f2f2', padding: '14px' }}>
+                <Grid container spacing={4}>
+                  <Grid item xs={12} sm={4}>
+                    <Typography as="p" variant="label4">
+                      Geschoss
+                    </Typography>
+                    <FormControl size="">
+                      <CsSelectSM
+                        name="collateralObject.floor"
+                        value={formik.values?.collateralObject?.floor}
+                        onChange={formik.handleChange}>
+                        {Object.keys(floorOptionsENUM).map((item) => {
+                          return <MenuItem value={item}>{floorOptionsENUM[item]}</MenuItem>;
+                        })}
+                      </CsSelectSM>
+                    </FormControl>
+                  </Grid>
                 </Grid>
-              </Grid>
+              </Box>
             </Box>
-            <Grid container spacing={4}>
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="coreRenovation"
-                label="Kernsanierung"
-                formik={formik}
-              />
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="roofRenewal"
-                label="Dacherneuerung"
-                formik={formik}
-              />
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="window"
-                label="Verbesserung der Fenster"
-                formik={formik}
-              />
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="piping"
-                label="Verbesserung der Rohrleitungen"
-                formik={formik}
-              />
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="roomLayout"
-                label="Wesentliche Grundrissänderung"
-                formik={formik}
-              />
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="heating"
-                label="Modernisierung der Heizung"
-                formik={formik}
-              />
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="thermalInsulation"
-                label="Außenwanddämmung"
-                formik={formik}
-              />
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="bathrooms"
-                label="Modernisierung der Bäder"
-                formik={formik}
-              />
-
-              <FormComponent
-                checkboxHandler={checkboxHandler}
-                name="interiorFittings"
-                label="Interior design"
-                formik={formik}
-              />
-            </Grid>
+            <Box>
+              <Typography as="" variant="label2" mt={3} mb={1}>
+                Umfang der bereits durchgeführten oder anstehenden Modernisierungen
+              </Typography>
+              <Box style={{ background: '#f4f2f2', padding: '14px' }}>
+                <Grid container spacing={4}>
+                  <FormComponent
+                    checkboxHandler={checkboxHandler}
+                    name="coreRenovation"
+                    label="Kernsanierung"
+                    formik={formik}
+                  />
+                </Grid>
+              </Box>
+            </Box>
           </form>
         </AccordionDetails>
       </Accordion>
