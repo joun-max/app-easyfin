@@ -168,7 +168,7 @@ function ChildrenForm({ formik }) {
           </RadioGroup>
         </FormControl>
       </Box>
-      {console.log('maintenance', formik.values.ismaintenance, formik.values?.maintenance)}
+  
       {(formik.values.ismaintenance === 'true' || formik.values?.maintenance) && (
         <Box mb={4}>
           <WithToolTip

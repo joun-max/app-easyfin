@@ -110,9 +110,9 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
               <Grid item xs={12} sm={3}>
                 <FieldWithTooltip
                   isDifference={
-                    (applicantData.financeObject?.immobilie?.typ?.building.furnishing
+                    (applicantData.financeObject?.immobilie?.typ?.building?.furnishing
                       ?.isDifferent ||
-                      applicantData.financeObject?.immobilie?.typ?.building.furnishing?.isNew) ??
+                      applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.isNew) ??
                     false
                   }
                   action={switchValueAction}
@@ -121,10 +121,10 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   serverData={
                     applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
                       ? applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
-                      : applicantData.financeObject?.immobilie?.typ?.building.furnishing || ''
+                      : applicantData.financeObject?.immobilie?.typ?.building?.furnishing || ''
                   }
                   thirdPartyData={
-                    applicantData.financeObject?.immobilie?.typ?.building.furnishing?.thirdParty ||
+                    applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.thirdParty ||
                     ''
                   }>
                   <FormControl fullWidth>
@@ -152,7 +152,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                       value={
                         applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
                           ? applicantData.financeObject?.immobilie?.typ?.building?.furnishing?.value
-                          : applicantData.financeObject?.immobilie?.typ?.building.furnishing || ''
+                          : applicantData.financeObject?.immobilie?.typ?.building?.furnishing || ''
                       }>
                       {/* <MenuItem value="">
                     <Translations text="COMMON.SELECT" />
@@ -233,6 +233,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   thirdPartyData={formik.values.cubature?.thirdParty || ''}>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name="cubature"
                       value={formik.values?.cubature}
                       onChange={formik.handleChange}
@@ -267,6 +268,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   }>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name="comparativeRentForLivingSpacePerSquareM"
                       value={formik.values?.comparativeRentForLivingSpacePerSquareM}
                       onChange={formik.handleChange}
@@ -295,6 +297,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   thirdPartyData={formik.values.marketPurchasePricePerSquareM?.thirdParty || ''}>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name="marketPurchasePricePerSquareM"
                       value={formik.values?.marketPurchasePricePerSquareM}
                       onChange={formik.handleChange}
@@ -325,16 +328,17 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   }>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       value={applicantData.financeObject?.immobilie?.typ?.plotSize}
                       onChange={(e) => {
                         setApplicantData((prevState) => ({
                           ...prevState,
                           financeObject: {
-                            ...prevState.financeObject,
+                            ...prevState?.financeObject,
                             immobilie: {
-                              ...prevState.financeObject.immobilie,
+                              ...prevState?.financeObject?.immobilie,
                               typ: {
-                                ...prevState.financeObject.immobilie.typ,
+                                ...prevState?.financeObject?.immobilie?.typ,
                                 plotSize: e.target.value
                               }
                             }
@@ -370,6 +374,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   thirdPartyData={formik.values.noBuildingLandArea?.thirdParty || ''}>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name={'noBuildingLandArea'}
                       value={formik.values?.noBuildingLandArea}
                       onChange={formik.handleChange}
@@ -401,6 +406,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   thirdPartyData={formik.values.landValue?.thirdParty || ''}>
                   <FormControl fullWidth>
                     <CsTextFieldSM
+                      type="number"
                       name="landValue"
                       value={formik.values?.landValue}
                       onChange={formik.handleChange}

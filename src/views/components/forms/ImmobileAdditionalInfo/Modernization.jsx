@@ -221,9 +221,21 @@ const FormComponent = ({ checkboxHandler, formik, label, name }) => {
               Jahr
             </Typography>
             <CsTextFieldSM
+              type="number"
               name={`${name}.year`}
               value={formik.values?.[name]?.year}
-              onChange={formik.handleChange}
+              onChange={(e) => {
+                const inputValue = e.target.value;
+                // Allow only up to 4 digits
+                if (inputValue.length <= 4) {
+                  formik.handleChange(e);
+                }
+              }}
+              inputProps={{
+                min: 1000,
+                max: 9999,
+                maxLength: 4 // Might not restrict on type="number" in all browsers
+              }}
             />
           </FormControl>
         )}
