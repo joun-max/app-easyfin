@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { styled } from '@mui/material/styles';
 
 import MuiAccordion from '@mui/material/Accordion';
@@ -23,6 +23,7 @@ const AdditionalInfoING = ({ submitForms, setSubmitForms }) => {
   const handleChange = (panel) => (event, newExpanded) => {
     setExpanded(newExpanded ? panel : false);
   };
+
   return (
     <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
@@ -40,15 +41,29 @@ const AdditionalInfoING = ({ submitForms, setSubmitForms }) => {
       <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
         <Grid container spacing={4}>
           <Grid item xs={12} sm={6}>
-            <Ing submitForms={submitForms} setSubmitForms={setSubmitForms} name="firstApplicant" />
+            <Ing
+              submitForms={submitForms}
+              setSubmitForms={setSubmitForms}
+              name="firstApplicant"
+              occupation={
+                applicantData?.households?.['0']?.applicants?.firstApplicant?.financialData
+                  ?.occupation?.['@type']
+              }
+            />
           </Grid>
           <Grid item xs={12} sm={6}>
             {applicantData?.households?.['0']?.applicants?.secondApplicant &&
-              applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId && (
+              applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId &&
+              applicantData?.households?.['0']?.applicants?.secondApplicant?.financialData
+                ?.occupation?.['@type'] && (
                 <Ing
                   submitForms={submitForms}
                   setSubmitForms={setSubmitForms}
                   name="secondApplicant"
+                  occupation={
+                    applicantData?.households?.['0']?.applicants?.secondApplicant?.financialData
+                      ?.occupation?.['@type']
+                  }
                 />
               )}
           </Grid>

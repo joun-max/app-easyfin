@@ -52,7 +52,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
     const response = await fetch('/data/zipCity.json');
     const zipCityR = await response.json();
     const filtered = zipCityR.filter((item) => item.PLZ === plz);
-   
+
     setState(filtered);
   };
 
@@ -965,7 +965,30 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
                     className="border_0 c_input"
                     name="financialData.occupation['@type']"
                     value={formik.values.financialData?.occupation?.['@type'] || ''}
-                    onChange={formik.handleChange}>
+                    onChange={(e) => {
+                      formik.handleChange(e);
+
+                      setApplicantData((prevState) => ({
+                        ...prevState,
+                        households: prevState.households.map((household) => ({
+                          ...household,
+                          applicants: {
+                            ...household.applicants, // Preserve other applicants data
+                            secondApplicant: {
+                              ...household.applicants?.secondApplicant,
+                              financialData: {
+                                ...household?.applicantData?.secondApplicant?.financialData,
+                                occupation: {
+                                  ...household?.applicantData?.secondApplicant?.financialData
+                                    ?.occupation,
+                                  '@type': e.target.value
+                                }
+                              }
+                            }
+                          }
+                        }))
+                      }));
+                    }}>
                     <MenuItem value="">
                       --
                       <Translations text="COMMON.SELECT" />

@@ -10,11 +10,11 @@ import DslBank from './DslBank';
 const ImmobileAdditionalInfo = ({ submitForms, setSubmitForms }) => {
   return (
     <Box>
-      <ErrorBoundary>
+      {/* <ErrorBoundary>
         <Box bgcolor={'#fff'} mb={3}>
           <LoanValueInfo submitForms={submitForms} setSubmitForms={setSubmitForms} />
         </Box>
-      </ErrorBoundary>
+      </ErrorBoundary> */}
       <ErrorBoundary>
         <Box bgcolor={'#fff'} mb={3}>
           <EffectiveIncreasingCost submitForms={submitForms} setSubmitForms={setSubmitForms} />
@@ -25,11 +25,11 @@ const ImmobileAdditionalInfo = ({ submitForms, setSubmitForms }) => {
           <Modernization submitForms={submitForms} setSubmitForms={setSubmitForms} />
         </Box>
       </ErrorBoundary>
-      <ErrorBoundary>
+      {/* <ErrorBoundary>
         <Box bgcolor={'#fff'} mb={3}>
           <DslBank submitForms={submitForms} setSubmitForms={setSubmitForms} />
         </Box>
-      </ErrorBoundary>
+      </ErrorBoundary> */}
     </Box>
   );
 };

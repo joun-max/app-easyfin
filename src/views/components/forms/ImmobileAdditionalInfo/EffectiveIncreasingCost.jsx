@@ -63,7 +63,7 @@ const EffectiveIncreasingCost = ({ submitForms, setSubmitForms }) => {
         immobilie: {
           ...prevState.financeObject?.immobilie,
           additionalInformation: {
-            ...prevState?.immobilie?.additionalInformation,
+            ...prevState.financeObject?.immobilie?.additionalInformation,
             effectiveinterestincreasingcosts: {
               ...prevState?.immobilie?.additionalInformation?.effectiveinterestincreasingcosts,
               ...values
