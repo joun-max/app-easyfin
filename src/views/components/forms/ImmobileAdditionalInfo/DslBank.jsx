@@ -72,7 +72,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
           immobilie: {
             ...prevState.financeObject?.immobilie,
             additionalInformation: {
-              ...prevState?.financeObject?.immobilie?.additionalInformation,
+              ...prevState.financeObject?.immobilie?.additionalInformation,
               mortgageLendingValueInformation: {
                 ...prevState?.financeObject?.immobilie?.additionalInformation
                   ?.mortgageLendingValueInformation,

@@ -8,7 +8,7 @@ import {
   RadioGroup,
   Typography
 } from '@mui/material';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
@@ -22,9 +22,10 @@ import {
 import FieldWithTooltip from '../../FieldWithTooltip';
 import Translations from '@/layouts/components/Translations';
 
-const Ing = ({ submitForms, setSubmitForms, name }) => {
+const Ing = ({ submitForms, setSubmitForms, name, occupation }) => {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const AddInfo = importData?.households?.['0']?.applicants[name]?.additionalInfo?.industry;
+  const [occup, setOccup] = useState(occupation);
   const initalState = {
     '@type': 'ZUSATZANGABEN_KUNDE_ING',
     professionGroup: undefined,
@@ -43,6 +44,9 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
       handleSubmit(values);
     }
   });
+  useEffect(() => {
+    setOccup(occupation);
+  }, [occupation]);
 
   useEffect(() => {
     // debugger;
@@ -149,7 +153,6 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
 
   return (
     <>
-      {console.log(formik.values)}
       <Typography as="p" variant="label3" mb={4}>
         Antragsteller: {getFullName()}
       </Typography>
@@ -160,12 +163,7 @@ const Ing = ({ submitForms, setSubmitForms, name }) => {
               Bisher ausgewählt
             </Typography>
             <Typography as="p" variant="label3">
-              {
-                OccupationEnum[
-                  applicantData?.households?.['0']?.applicants?.firstApplicant?.financialData
-                    ?.occupation?.['@type']
-                ]
-              }
+              {OccupationEnum[occup]}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={8}>

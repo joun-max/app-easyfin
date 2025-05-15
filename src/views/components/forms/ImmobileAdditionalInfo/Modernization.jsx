@@ -77,9 +77,9 @@ const Modernization = ({ submitForms, setSubmitForms }) => {
         immobilie: {
           ...prevState.financeObject?.immobilie,
           additionalInformation: {
-            ...prevState?.immobilie?.additionalInformation,
+            ...prevState.financeObject?.immobilie?.additionalInformation,
             modernization: {
-              ...prevState?.immobilie?.additionalInformation?.modernization,
+              ...prevState.financeObject?.immobilie?.additionalInformation?.modernization,
               ...values
             }
           }
@@ -111,7 +111,6 @@ const Modernization = ({ submitForms, setSubmitForms }) => {
 
   return (
     <>
-      {console.log('lojp', formik.values)}
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
           <Box
