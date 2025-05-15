@@ -66,10 +66,19 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
       Array.isArray(childs)
     ) {
       setChilds((prev) => {
-        return prev.map((item) => ({
-          ...item,
-          referenceId: 'false'
-        }));
+        return prev.map((item) => {
+          if (
+            item.referenceId ===
+            applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId
+          ) {
+            return {
+              ...item,
+              referenceId: 'false'
+            };
+          } else {
+            return item;
+          }
+        });
       });
     }
   }, [applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId]);
@@ -246,22 +255,16 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                               <Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
-                              {console.log(
-                                8888,
-                                item?.referenceId === 'false' ||
-                                  !item?.referenceId ||
-                                  !applicantData?.households?.['0']?.applicants?.secondApplicant
-                                    ?.referenceId
-                              )}
-                              {item?.referenceId === 'false' ||
-                              !item?.referenceId ||
-                              !applicantData?.households?.['0']?.applicants?.secondApplicant
-                                ?.referenceId ? (
+                              {console.log(item?.referenceId, 'item?.referenceId')}
+                              {(item?.referenceId === 'false' || !item?.referenceId) && (
                                 <Translations text="COMMON.NO_S" />
-                              ) : applicantData.households?.['0'].applicants?.firstApplicant
-                                  ?.referenceId === item?.referenceId ? (
+                              )}
+                              {applicantData.households?.['0'].applicants?.firstApplicant
+                                ?.referenceId === item?.referenceId && (
                                 <Translations text="APPLICANT1" />
-                              ) : (
+                              )}
+                              {applicantData.households?.['0'].applicants?.secondApplicant
+                                ?.referenceId === item?.referenceId && (
                                 <Translations text="APPLICANT2" />
                               )}
                             </Typography>

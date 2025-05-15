@@ -127,6 +127,7 @@ const EffectiveIncreasingCost = ({ submitForms, setSubmitForms }) => {
                 </Typography>
                 <FormControl fullWidth>
                   <CsTextFieldSM
+                    type="number"
                     name="landRegistryEntryCostsOne"
                     value={formik.values?.landRegistryEntryCostsOne}
                     onChange={formik.handleChange}
@@ -143,6 +144,7 @@ const EffectiveIncreasingCost = ({ submitForms, setSubmitForms }) => {
 
                 <FormControl fullWidth>
                   <CsTextFieldSM
+                    type="number"
                     name="residentialBuildingInsurance"
                     value={formik.values?.residentialBuildingInsurance}
                     onChange={formik.handleChange}
@@ -159,6 +161,7 @@ const EffectiveIncreasingCost = ({ submitForms, setSubmitForms }) => {
 
                 <FormControl fullWidth>
                   <CsTextFieldSM
+                    type="number"
                     name="otherCosts.amountOneTime"
                     value={formik.values?.otherCosts?.amountOneTime}
                     onChange={formik.handleChange}
