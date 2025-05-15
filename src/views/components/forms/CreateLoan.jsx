@@ -121,6 +121,12 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
     }
   };
 
+  useEffect(() => {
+    if (LocalServices.getServices('user')?.roleId) {
+      formik.setFieldValue('advisor', LocalServices.getServices('user')?.roleId);
+    }
+  }, []);
+
   return (
     <>
       <form onSubmit={formik.handleSubmit}>

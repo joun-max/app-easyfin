@@ -370,14 +370,7 @@ const NewApplicants = ({ customers, partners }) => {
 
   return (
     <Box sx={{ width: '100%' }}>
-      {console.log(
-        'q, filters, limit, route.query, alignment',
-        q,
-        filters,
-        limit,
-        route.query,
-        alignment
-      )}
+      
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">

@@ -663,7 +663,8 @@ function Overview(props) {
               mt={3}
               sx={{
                 border: '1px solid #ccc',
-                borderRadius: '4px'
+                borderRadius: '4px',
+                minHeight: '100px'
               }}>
               {customers &&
                 customers.length > 0 &&
