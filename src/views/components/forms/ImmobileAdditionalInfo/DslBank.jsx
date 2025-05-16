@@ -73,11 +73,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
             ...prevState.financeObject?.immobilie,
             additionalInformation: {
               ...prevState.financeObject?.immobilie?.additionalInformation,
-              mortgageLendingValueInformation: {
-                ...prevState?.financeObject?.immobilie?.additionalInformation
-                  ?.mortgageLendingValueInformation,
-                ...values.landValue
-              },
+
               additionalInformationProProductProvider: [
                 ...existingProviders,
                 { '@type': 'ZUSATZANGABEN_IMMOBILIE_DSL', ...values.provider }
@@ -88,6 +84,23 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
       };
     });
   };
+
+  useEffect(() => {
+    const AddInfoProvider =
+      applicantData?.financeObject?.immobilie?.additionalInformation
+        ?.mortgageLendingValueInformation;
+
+    if (AddInfoProvider) {
+      formik.setFieldValue('landValue.cubature', AddInfoProvider?.cubature);
+      formik.setFieldValue('landValue.residentialLocation', AddInfoProvider?.residentialLocation);
+      formik.setFieldValue(
+        'landValue.comparativeRentForLivingSpacePerSquareM',
+        AddInfoProvider?.comparativeRentForLivingSpacePerSquareM
+      );
+    }
+  }, [
+    applicantData?.financeObject?.immobilie?.additionalInformation?.mortgageLendingValueInformation
+  ]);
 
   useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -217,7 +230,28 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                   <FormControl fullWidth>
                     <CsSelectSM
                       className="w_100 border_0 c_input"
-                      onChange={formik.handleChange}
+                      onChange={(e) => {
+                        formik.handleChange(e);
+                        setApplicantData((prevState) => {
+                          return {
+                            ...prevState,
+                            financeObject: {
+                              ...prevState.financeObject,
+                              immobilie: {
+                                ...prevState.financeObject?.immobilie,
+                                additionalInformation: {
+                                  ...prevState.financeObject?.immobilie?.additionalInformation,
+                                  mortgageLendingValueInformation: {
+                                    ...prevState?.financeObject?.immobilie?.additionalInformation
+                                      ?.mortgageLendingValueInformation,
+                                    residentialLocation: e.target.value
+                                  }
+                                }
+                              }
+                            }
+                          };
+                        });
+                      }}
                       name="landValue.residentialLocation"
                       value={
                         formik.values?.landValue?.residentialLocation?.value
@@ -262,7 +296,28 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                       type="number"
                       name="landValue.cubature"
                       value={formik.values?.landValue?.cubature}
-                      onChange={formik.handleChange}
+                      onChange={(e) => {
+                        formik.handleChange(e);
+                        setApplicantData((prevState) => {
+                          return {
+                            ...prevState,
+                            financeObject: {
+                              ...prevState.financeObject,
+                              immobilie: {
+                                ...prevState.financeObject?.immobilie,
+                                additionalInformation: {
+                                  ...prevState.financeObject?.immobilie?.additionalInformation,
+                                  mortgageLendingValueInformation: {
+                                    ...prevState?.financeObject?.immobilie?.additionalInformation
+                                      ?.mortgageLendingValueInformation,
+                                    cubature: e.target.value
+                                  }
+                                }
+                              }
+                            }
+                          };
+                        });
+                      }}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end">
@@ -299,7 +354,28 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                       type="number"
                       name="landValue.comparativeRentForLivingSpacePerSquareM"
                       value={formik.values?.landValue?.comparativeRentForLivingSpacePerSquareM}
-                      onChange={formik.handleChange}
+                      onChange={(e) => {
+                        formik.handleChange(e);
+                        setApplicantData((prevState) => {
+                          return {
+                            ...prevState,
+                            financeObject: {
+                              ...prevState.financeObject,
+                              immobilie: {
+                                ...prevState.financeObject?.immobilie,
+                                additionalInformation: {
+                                  ...prevState.financeObject?.immobilie?.additionalInformation,
+                                  mortgageLendingValueInformation: {
+                                    ...prevState?.financeObject?.immobilie?.additionalInformation
+                                      ?.mortgageLendingValueInformation,
+                                    comparativeRentForLivingSpacePerSquareM: e.target.value
+                                  }
+                                }
+                              }
+                            }
+                          };
+                        });
+                      }}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">€</InputAdornment>
                       }}

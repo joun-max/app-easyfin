@@ -106,6 +106,12 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
     }
   });
   useEffect(() => {
+    formik.setFieldValue(
+      'furnishing',
+      applicantData?.financeObject?.immobilie?.typ?.building?.furnishing
+    );
+  }, [applicantData?.financeObject?.immobilie?.typ?.building?.furnishing]);
+  useEffect(() => {
     setFormDirty(!!formik.dirty);
   }, [formik.dirty]);
   useEffect(() => {
@@ -131,7 +137,6 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
 
   return (
     <form>
-    
       <Grid
         container
         spacing={2}
@@ -155,7 +160,25 @@ function Additional({ type = undefined, destroy, editIndex, submitForms, setSubm
             <FormControl fullWidth>
               <CsSelectSM
                 className="w_100 border_0 c_input"
-                onChange={formik.handleChange}
+                onChange={(e) => {
+                  formik.handleChange(e);
+                  setApplicantData((prevState) => ({
+                    ...prevState,
+                    financeObject: {
+                      ...prevState.financeObject,
+                      immobilie: {
+                        ...prevState.financeObject?.immobilie,
+                        typ: {
+                          ...prevState.financeObject?.immobilie?.typ,
+                          building: {
+                            ...prevState.financeObject?.immobilie?.typ?.building,
+                            furnishing: e.target.value
+                          }
+                        }
+                      }
+                    }
+                  }));
+                }}
                 name="furnishing"
                 value={
                   formik.values?.furnishing?.value

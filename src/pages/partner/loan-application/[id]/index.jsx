@@ -421,7 +421,7 @@ function LoanApplication({ id }) {
       financeRequirement: {
         ...prev.financeRequirement,
         finPurpose: {
-          ...prev.financeRequirement.finPurpose,
+          ...prev?.financeRequirement?.finPurpose,
           '@type': val
         }
       }
