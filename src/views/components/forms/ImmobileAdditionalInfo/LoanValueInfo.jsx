@@ -65,6 +65,23 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
   };
 
   useEffect(() => {
+    const AddInfoProvider =
+      applicantData?.financeObject?.immobilie?.additionalInformation
+        ?.mortgageLendingValueInformation;
+
+    if (AddInfoProvider) {
+      formik.setFieldValue('cubature', AddInfoProvider?.cubature);
+      formik.setFieldValue('residentialLocation', AddInfoProvider?.residentialLocation);
+      formik.setFieldValue(
+        'comparativeRentForLivingSpacePerSquareM',
+        AddInfoProvider?.comparativeRentForLivingSpacePerSquareM
+      );
+    }
+  }, [
+    applicantData?.financeObject?.immobilie?.additionalInformation?.mortgageLendingValueInformation
+  ]);
+
+  useEffect(() => {
     setFormDirty(!!formik.dirty);
   }, [formik.dirty]);
 
@@ -192,7 +209,28 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   <FormControl fullWidth>
                     <CsSelectSM
                       className="w_100 border_0 c_input"
-                      onChange={formik.handleChange}
+                      onChange={(e) => {
+                        formik.handleChange(e);
+                        setApplicantData((prevState) => {
+                          return {
+                            ...prevState,
+                            financeObject: {
+                              ...prevState.financeObject,
+                              immobilie: {
+                                ...prevState.financeObject?.immobilie,
+                                additionalInformation: {
+                                  ...prevState.financeObject?.immobilie?.additionalInformation,
+                                  mortgageLendingValueInformation: {
+                                    ...prevState?.financeObject?.immobilie?.additionalInformation
+                                      ?.mortgageLendingValueInformation,
+                                    residentialLocation: e.target.value
+                                  }
+                                }
+                              }
+                            }
+                          };
+                        });
+                      }}
                       name="residentialLocation"
                       value={
                         formik.values?.residentialLocation?.value
@@ -236,7 +274,28 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                       type="number"
                       name="cubature"
                       value={formik.values?.cubature}
-                      onChange={formik.handleChange}
+                      onChange={(e) => {
+                        formik.handleChange(e);
+                        setApplicantData((prevState) => {
+                          return {
+                            ...prevState,
+                            financeObject: {
+                              ...prevState.financeObject,
+                              immobilie: {
+                                ...prevState.financeObject?.immobilie,
+                                additionalInformation: {
+                                  ...prevState.financeObject?.immobilie?.additionalInformation,
+                                  mortgageLendingValueInformation: {
+                                    ...prevState?.financeObject?.immobilie?.additionalInformation
+                                      ?.mortgageLendingValueInformation,
+                                    cubature: e.target.value
+                                  }
+                                }
+                              }
+                            }
+                          };
+                        });
+                      }}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end">
@@ -271,7 +330,28 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                       type="number"
                       name="comparativeRentForLivingSpacePerSquareM"
                       value={formik.values?.comparativeRentForLivingSpacePerSquareM}
-                      onChange={formik.handleChange}
+                      onChange={(e) => {
+                        formik.handleChange(e);
+                        setApplicantData((prevState) => {
+                          return {
+                            ...prevState,
+                            financeObject: {
+                              ...prevState.financeObject,
+                              immobilie: {
+                                ...prevState.financeObject?.immobilie,
+                                additionalInformation: {
+                                  ...prevState.financeObject?.immobilie?.additionalInformation,
+                                  mortgageLendingValueInformation: {
+                                    ...prevState?.financeObject?.immobilie?.additionalInformation
+                                      ?.mortgageLendingValueInformation,
+                                    comparativeRentForLivingSpacePerSquareM: e.target.value
+                                  }
+                                }
+                              }
+                            }
+                          };
+                        });
+                      }}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">€</InputAdornment>
                       }}

@@ -125,6 +125,13 @@ function Basisangaben({
   });
 
   React.useEffect(() => {
+    formik.setFieldValue(
+      'immobilie.typ.plotSize',
+      applicantData?.financeObject?.immobilie?.typ?.plotSize
+    );
+  }, [applicantData?.financeObject?.immobilie?.typ?.plotSize]);
+
+  React.useEffect(() => {
     const plz = formik.values?.immobilie?.address?.plz;
     if (plz && plz.length > 2) fetchZipCityData(plz, setCities);
   }, [formik.values?.immobilie?.address?.plz]);
@@ -400,7 +407,22 @@ function Basisangaben({
                     ? formik.values?.immobilie?.server?.typ?.plotSize
                     : formik.values?.immobilie?.typ?.plotSize
                 }
-                onChange={formik.handleChange}
+                onChange={(e) => {
+                  formik.handleChange(e);
+                  setApplicantData((prevState) => ({
+                    ...prevState,
+                    financeObject: {
+                      ...prevState.financeObject,
+                      immobilie: {
+                        ...prevState.financeObject?.immobilie,
+                        typ: {
+                          ...prevState.financeObject?.immobilie?.typ,
+                          plotSize: e.target.value
+                        }
+                      }
+                    }
+                  }));
+                }}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">
