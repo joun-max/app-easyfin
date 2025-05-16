@@ -26,7 +26,7 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import { useFormik } from 'formik';
 import { useRouter } from 'next/router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
 import Popper from '@mui/material/Popper';
 import Fade from '@mui/material/Fade';
@@ -66,9 +66,9 @@ const LoanListHeader = (props) => {
   const [openExtraFilter, setOpenExtraFilter] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
 
-  useEffect(() => {
-    if (defaultAdvisor) props.setFilters((prev) => ({ ...prev, advisor: [defaultAdvisor] }));
-  }, []);
+  // useEffect(() => {
+  //   if (defaultAdvisor) props.setFilters((prev) => ({ ...prev, advisor: [defaultAdvisor] }));
+  // }, []);
 
   const handleFilterPoperClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -403,7 +403,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
   };
 
   const formik = useFormik({
-    initialValues: { ...filter, advisor: [defaultAdvisor] },
+    initialValues: { ...filter, advisor: [] },
     onSubmit: (values) => {
       const filteredValues = Object.fromEntries(
         Object.entries(values).filter(([_, value]) => value !== '' && value.length !== 0) // Exclude empty values
@@ -428,8 +428,8 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       formik.setFieldValue(
         'advisor',
         Array.isArray(filters.advisor) && filters.advisor.length
-          ? [...new Set([defaultAdvisor, ...filters.advisor])] // Ensure default is always present
-          : [defaultAdvisor]
+          ? [...new Set([...filters.advisor])] // Ensure default is always present
+          : []
       );
       formik.setFieldValue('visibility', filters.visibility || '');
     }
@@ -455,6 +455,17 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       })
       .filter(Boolean);
   };
+
+  const userOption = {
+    id: LocalServices.getServices('user').roleId,
+    name: `${LocalServices.getServices('user').name} ${LocalServices.getServices('user')?.roleData?.role === 'OWNER' && '(Owner)'}`
+  };
+
+  const allOptions = useMemo(
+    () => [{ id: 'All', name: 'All' }, userOption, ...(partners || [])],
+    [partners]
+  );
+
   return (
     <>
       <form onSubmit={formik.handleSubmit}>
@@ -532,6 +543,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
           />
         </FormControl>
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+          {console.log(formik.values.advisor)}
           <Typography as="label" variant="label3" mb={1}>
             <Translations text="APPLICANT_FORM.ADVISOR" />
           </Typography>
@@ -543,40 +555,37 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             <Autocomplete
               size="small"
               multiple
-              options={[
-                {
-                  id: LocalServices.getServices('user').roleId,
-                  name: LocalServices.getServices('user').name
-                },
-                ...(partners || [])
-              ]}
+              options={allOptions}
               getOptionLabel={(option) => option.name}
               value={formik.values.advisor
-                .map((id) =>
-                  [
-                    {
-                      id: LocalServices.getServices('user').roleId,
-                      name: LocalServices.getServices('user').name
-                    },
-                    ...(partners || [])
-                  ].find((opt) => opt.id === id)
-                )
+                .map((id) => allOptions.find((opt) => opt.id === id))
                 .filter(Boolean)}
               onChange={(_, newValue) => {
-                formik.setFieldValue(
-                  'advisor',
-                  newValue.map((item) => item.id)
-                );
+                const hasAll = newValue.some((item) => item.id === 'All');
+
+                if (hasAll) {
+                  // Only keep "All", discard all others
+                  formik.setFieldValue('advisor', ['All']);
+                } else {
+                  // Remove "All" if it was somehow included
+                  const cleaned = newValue.filter((item) => item.id !== 'All');
+                  formik.setFieldValue(
+                    'advisor',
+                    cleaned.map((item) => item.id)
+                  );
+                }
               }}
               isOptionEqualToValue={(option, value) => option.id === value.id}
               clearOnEscape
               renderInput={(params) => <TextField {...params} />}
             />
+
             <FormHelperText className="form_error_absolute">
               {formik.touched.advisor && formik.errors.advisor}
             </FormHelperText>
           </FormControl>
         </FormControl>
+        {console.log('filters', filters)}
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             Stage
@@ -685,6 +694,7 @@ const ShowFilters = ({
         if (roleId === LocalServices.getServices('user').roleId) {
           return LocalServices.getServices('user').name;
         }
+        if (roleId === 'All') return 'All Bearbeiter';
         return '';
       })
       .filter(Boolean) // Remove empty values
