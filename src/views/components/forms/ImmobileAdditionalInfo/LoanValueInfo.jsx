@@ -16,6 +16,9 @@ import Bank1 from '@/images/bank1.svg';
 import Bank2 from '@/images/bank2.svg';
 import Bank3 from '@/images/bank3.svg';
 import Bank4 from '@/images/bank4.svg';
+import Bank8 from "@/images/providers/bank8.svg"
+import Bank9 from "@/images/providers/bank9.svg"
+import Bank10 from "@/images/providers/bank10.svg"
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 
@@ -76,6 +79,10 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
         'comparativeRentForLivingSpacePerSquareM',
         AddInfoProvider?.comparativeRentForLivingSpacePerSquareM
       );
+      formik.setFieldValue(
+        'comparativeRentForCommercialSpacePerSquareM',
+        AddInfoProvider?.comparativeRentForCommercialSpacePerSquareM
+      );
     }
   }, [
     applicantData?.financeObject?.immobilie?.additionalInformation?.mortgageLendingValueInformation
@@ -116,6 +123,11 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
             }}>
             <Image src={Bank1} width={20} height={20} alt="bank_one" />
             <Image src={Bank2} width={20} height={20} alt="bank_two" />
+            <Image src={Bank3} width={20} height={20} alt="bank_two" />
+            <Image src={Bank4} width={20} height={20} alt="bank_two" />
+            <Image src={Bank8} width={20} height={20} alt="bank_two" />
+            <Image src={Bank9} width={20} height={20} alt="bank_two" />
+            <Image src={Bank10} width={20} height={20} alt="bank_two" />
           </Box>
         </AccordionSummary>
         <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
@@ -124,7 +136,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
           </Typography>
           <form onSubmit={formik.handleSubmit} style={{ background: '#f4f2f2', padding: '4px' }}>
             <Grid container columnSpacing={4} rowSpacing={2} flexWrap="wrap">
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={2}>
                 <FieldWithTooltip
                   isDifference={
                     (applicantData.financeObject?.immobilie?.typ?.building?.furnishing
@@ -190,7 +202,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   </FormControl>
                 </FieldWithTooltip>
               </Grid>
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={2}>
                 <FieldWithTooltip
                   isDifference={
                     (formik.values?.residentialLocation?.isDifferent ||
@@ -254,7 +266,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   </FormControl>
                 </FieldWithTooltip>
               </Grid>
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={2}>
                 <FieldWithTooltip
                   isDifference={
                     (formik.values?.cubature?.isDifferent || formik.values?.cubature?.isNew) ??
@@ -345,6 +357,58 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                                     ...prevState?.financeObject?.immobilie?.additionalInformation
                                       ?.mortgageLendingValueInformation,
                                     comparativeRentForLivingSpacePerSquareM: e.target.value
+                                  }
+                                }
+                              }
+                            }
+                          };
+                        });
+                      }}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">€</InputAdornment>
+                      }}
+                    />
+                  </FormControl>
+                </FieldWithTooltip>
+              </Grid>
+              <Grid item xs={12} sm={3}>
+                <FieldWithTooltip
+                  isDifference={
+                    (formik.values?.comparativeRentForCommercialSpacePerSquareM?.isDifferent ||
+                      formik.values?.comparativeRentForCommercialSpacePerSquareM?.isNew) ??
+                    false
+                  }
+                  action={switchValueAction}
+                  name="comparativeRentForCommercialSpacePerSquareM"
+                  label={'Vergleichsmiete je m²-Gewerbefläche'}
+                  serverData={
+                    formik.values?.comparativeRentForCommercialSpacePerSquareM?.value
+                      ? formik.values?.comparativeRentForCommercialSpacePerSquareM?.value
+                      : formik.values.comparativeRentForCommercialSpacePerSquareM || ''
+                  }
+                  thirdPartyData={
+                    formik.values.comparativeRentForCommercialSpacePerSquareM?.thirdParty || ''
+                  }>
+                  <FormControl fullWidth>
+                    <CsTextFieldSM
+                      type="number"
+                      name="comparativeRentForCommercialSpacePerSquareM"
+                      value={formik.values?.comparativeRentForCommercialSpacePerSquareM}
+                      onChange={(e) => {
+                        formik.handleChange(e);
+                        setApplicantData((prevState) => {
+                          return {
+                            ...prevState,
+                            financeObject: {
+                              ...prevState.financeObject,
+                              immobilie: {
+                                ...prevState.financeObject?.immobilie,
+                                additionalInformation: {
+                                  ...prevState.financeObject?.immobilie?.additionalInformation,
+                                  mortgageLendingValueInformation: {
+                                    ...prevState?.financeObject?.immobilie?.additionalInformation
+                                      ?.mortgageLendingValueInformation,
+                                    comparativeRentForCommercialSpacePerSquareM: e.target.value
                                   }
                                 }
                               }

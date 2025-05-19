@@ -77,9 +77,9 @@ const Modernization = ({ submitForms, setSubmitForms }) => {
         immobilie: {
           ...prevState.financeObject?.immobilie,
           additionalInformation: {
-            ...prevState.financeObject?.immobilie?.additionalInformation,
+            ...prevState?.financeObject?.immobilie?.additionalInformation,
             modernization: {
-              ...prevState.financeObject?.immobilie?.additionalInformation?.modernization,
+              ...prevState?.financeObject?.immobilie?.additionalInformation?.modernization,
               ...values
             }
           }
@@ -87,6 +87,7 @@ const Modernization = ({ submitForms, setSubmitForms }) => {
       }
     }));
   };
+  
 
   useEffect(() => {
     setFormDirty(!!formik.dirty);

@@ -71,7 +71,7 @@ function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
     household: true,
     banking: true,
-    offers: true
+    offers: false
   });
   const [saving, setSaving] = useState(false);
   const [submitForms, setSubmitForms] = useState(false);
@@ -959,7 +959,7 @@ function LoanApplication({ id }) {
                         <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_INFORMATION" />
                       </Typography>
                     </Stack>
-                    <Box className="bg_main">
+                    <Box className="">
                       <ImmobileAdditionalInfo
                         submitForms={submitForms}
                         setSubmitForms={setSubmitForms}
