@@ -27,6 +27,7 @@ import Fax from './Fax';
 import Website from './Website';
 import Link from 'next/link';
 import AlertDialog from '@/views/components/AlertDialog';
+import { formatPhoneNumber } from '@/utils/hepler';
 
 function Kontaktdaten(props) {
   const [showAdd, setShowAdd] = useState(false);
@@ -102,7 +103,7 @@ function Kontaktdaten(props) {
         return (
           <Link href={`tel:${value}`}>
             <Button variant="outlined" sx={{ minWidth: '120px' }}>
-              Anrufenl
+              Anrufen
             </Button>
           </Link>
         );
@@ -110,7 +111,7 @@ function Kontaktdaten(props) {
         return (
           <Link href={`tel:${value}`}>
             <Button variant="outlined" sx={{ minWidth: '120px' }}>
-              Anrufenl
+              Anrufen
             </Button>
           </Link>
         );
@@ -118,7 +119,7 @@ function Kontaktdaten(props) {
         return (
           <Link href={`tel:${value}`}>
             <Button variant="outlined" sx={{ minWidth: '120px' }}>
-              Anrufenl
+              Anrufen
             </Button>
           </Link>
         );
@@ -130,6 +131,23 @@ function Kontaktdaten(props) {
             </Button>
           </Link>
         );
+      default:
+        break;
+    }
+  };
+
+  const valueSwitch = (type, value) => {
+    switch (type) {
+      case 'EMAIL':
+        return <Typography variant="h6"> {value}</Typography>;
+      case 'MOBILE':
+        return <Typography variant="h6"> {formatPhoneNumber(value)}</Typography>;
+      case 'TELEPHONE':
+        return <Typography variant="h6"> {formatPhoneNumber(value)}</Typography>;
+      case 'FAX':
+        return <Typography variant="h6"> {value}</Typography>;
+      case 'WEBSITE':
+        return <Typography variant="h6"> {value}</Typography>;
       default:
         break;
     }
@@ -277,8 +295,8 @@ function Kontaktdaten(props) {
                 <Grid container spacing={4} alignItems="center" p={2}>
                   <Grid item xs={12} sm={6}>
                     <Stack direction="row" alignItems="center" gap={3}>
-                      {iconSwitch(contact['@type'])}
-                      <Typography variant="h6"> {contact.value}</Typography>
+                      {iconSwitch(contact?.['@type'])}
+                      {valueSwitch(contact?.['@type'], contact?.value)}
                     </Stack>
                   </Grid>
                   <Grid item xs={12} sm={1}>
@@ -305,7 +323,7 @@ function Kontaktdaten(props) {
                   </Grid>
                   <Grid item xs={12} sm={3}>
                     <Stack direction="row" justifyContent="end">
-                      <Box>{actionSwitch(contact['@type'], contact.value)}</Box>
+                      <Box>{actionSwitch(contact?.['@type'], contact?.value)}</Box>
                       <Box>
                         <IconButton onClick={() => openDeleteAlert(contact)}>
                           <Icon icon="tabler:trash" style={{ color: '#f00' }} />
