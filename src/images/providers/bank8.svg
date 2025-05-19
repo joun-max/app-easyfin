@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:cc="http://creativecommons.org/ns#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+    width="72.861488mm"
+    height="55.011105mm"
+    viewBox="0 0 72.861488 55.011105"
+    version="1.1"
+    id="svg3850"
+    inkscape:version="0.92.3 (2405546, 2018-03-11)"
+    sodipodi:docname="neue_leben_nur_logo_2.svg">
+  <defs
+      id="defs3844"/>
+  <sodipodi:namedview
+      id="base"
+      pagecolor="#ffffff"
+      bordercolor="#666666"
+      borderopacity="1.0"
+      inkscape:pageopacity="0.0"
+      inkscape:pageshadow="2"
+      inkscape:zoom="0.35"
+      inkscape:cx="400.54814"
+      inkscape:cy="-353.18487"
+      inkscape:document-units="mm"
+      inkscape:current-layer="layer1"
+      showgrid="false"
+      inkscape:window-width="1600"
+      inkscape:window-height="835"
+      inkscape:window-x="-9"
+      inkscape:window-y="-9"
+      inkscape:window-maximized="1"
+      fit-margin-top="0"
+      fit-margin-left="0"
+      fit-margin-right="0"
+      fit-margin-bottom="0"/>
+  <metadata
+      id="metadata3847">
+    <rdf:RDF>
+      <cc:Work
+          rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+            rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+      inkscape:label="Ebene 1"
+      inkscape:groupmode="layer"
+      id="layer1"
+      transform="translate(0.14502999,-0.37539834)">
+    <path
+        d="m 36.285978,43.700919 c 8.911962,0 16.133502,-7.223654 16.133502,-16.133498 0,-8.907727 -7.22154,-16.131646 -16.133502,-16.131646 -8.907991,0 -16.131645,7.223654 -16.131645,16.131646 0,8.909844 7.223654,16.133498 16.131645,16.133498 M 54.86423,27.88201 c 0,15.189994 -12.31477,27.504492 -27.506616,27.504492 -15.187876,0 -27.50264399,-12.314498 -27.50264399,-27.504492 H 17.705086 c 0,-15.189993 12.314765,-27.50661166 27.504764,-27.50661166 15.18972,0 27.50661,12.31661866 27.50661,27.50661166 z"
+        id="path3774"
+        inkscape:connector-curvature="0"
+        style="fill:#e00822;stroke-width:0.26458332"/>
+  </g>
+</svg>
