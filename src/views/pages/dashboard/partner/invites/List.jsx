@@ -36,6 +36,7 @@ import * as yup from 'yup';
 import { useRouter } from 'next/router';
 import configs from '@/configs/config';
 import Translations from '@/layouts/components/Translations';
+import { formatPhoneNumber } from '@/utils/hepler';
 
 const List = () => {
   const theme = useTheme();
@@ -55,6 +56,7 @@ const List = () => {
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
   const [showCopyIcon, setShowCopyIcon] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [anchorElContact, setAnchorElContact] = React.useState({});
 
   const handleActionClick = (id, event) => {
@@ -283,6 +285,16 @@ const List = () => {
     }
   };
 
+  const handleCopyPhone = (row, type) => {
+    if (row?.phone && type === 'phone') {
+      navigator.clipboard.writeText(row?.phone);
+      setCopiedPhone(true);
+      setTimeout(() => {
+        setCopiedPhone(false);
+      }, 1500);
+    }
+  };
+
   const handleContactClick = (id, event) => {
     setAnchorElContact((prev) => ({ ...prev, [id]: event.currentTarget }));
   };
@@ -301,6 +313,13 @@ const List = () => {
     },
     {
       field: 'email',
+      headerName: 'E-mail',
+      disableColumnMenu: true,
+      sortable: false,
+      width: 300
+    },
+    {
+      field: 'phone',
       headerName: <Translations text="COMMON.CONTACT" />,
       disableColumnMenu: true,
       sortable: false,
@@ -317,19 +336,6 @@ const List = () => {
                 cursor: 'pointer',
                 '&:hover': { color: theme.palette.primary.main }
               }}>
-              {row?.email && (
-                <Typography
-                  as="p"
-                  // href={`mailto:${row.email}`}
-                  variant="label2"
-                  sx={{
-                    cursor: 'pointer',
-                    color: 'inherit'
-                    // '&:hover': { color: theme.palette.primary.main }
-                  }}>
-                  <Icon icon="line-md:email" width="25" height="25" />
-                </Typography>
-              )}
               {row?.phone && (
                 <Typography
                   as="p"
@@ -344,7 +350,7 @@ const List = () => {
                 </Typography>
               )}
             </Stack>
-            {(row?.email || row?.phone) && (
+            {row?.phone && (
               <Box>
                 <Menu
                   id={`b-${row._id}`}
@@ -354,23 +360,6 @@ const List = () => {
                   MenuListProps={{
                     'aria-labelledby': 'basic-button'
                   }}>
-                  {row?.email && (
-                    <MenuItem
-                      sx={{ display: 'flex', justifyContent: 'space-between' }}
-                      onClick={(e) => {
-                        handleActionClose(row._id, e);
-                      }}>
-                      <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
-                        <Icon
-                          icon="line-md:email"
-                          width="18"
-                          height="18"
-                          style={{ marginRight: '5px' }}
-                        />
-                        {row?.email}
-                      </Link>
-                    </MenuItem>
-                  )}
                   {row?.phone && (
                     <MenuItem
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
@@ -384,8 +373,18 @@ const List = () => {
                           height="18"
                           style={{ marginRight: '5px' }}
                         />
-                        {row?.phone}
+                        {formatPhoneNumber(row?.phone)}
                       </Link>
+                      <IconButton
+                        onClick={() => handleCopyPhone(row, 'phone')}
+                        size="small"
+                        style={{ marginLeft: '15px' }}>
+                        <Icon
+                          icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
+                          width="18"
+                          height="18"
+                        />
+                      </IconButton>
                     </MenuItem>
                   )}
                 </Menu>
