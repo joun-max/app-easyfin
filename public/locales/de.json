@@ -79,6 +79,11 @@
     "BASIC_NFO": "Basis Informationen",
     "CONTACT": "Kontakt",
     "ACTIVITY": "AKTIVITÄT",
+    "INVITED_BY":"Eingeladen von",
+    "INVITES":"Einladungen",
+    "INVITE":"Einladen",
+    "NEW":"einladen",
+    "SEARCH":"Suchen",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",

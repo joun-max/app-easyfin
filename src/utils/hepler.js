@@ -113,18 +113,27 @@ export const getCountryName = (code, type) => {
 export const formatPhoneNumber = (phoneNumber) => {
   if (!phoneNumber || typeof phoneNumber !== 'string') return '';
 
-  // Remove any non-digit characters from the phone number
+  // Remove any non-digit characters
   const cleaned = phoneNumber.replace(/\D/g, '');
 
-  // Ensure the cleaned phone number has the correct length
-  if (cleaned.length !== 10) return phoneNumber;
+  // If number starts with 0, remove it and add +49
+  let international = cleaned;
+  if (cleaned.startsWith('0')) {
+    international = '49' + cleaned.slice(1);
+  } else {
+    international = '49' + cleaned;
+  }
 
-  // Format the phone number
-  const part1 = cleaned.slice(0, 4);
-  const part2 = cleaned.slice(4, 7);
-  const part3 = cleaned.slice(7);
+  // Now international should be like '4917660900327'
+  if (international.length < 9) return phoneNumber;
 
-  return `${part1}-${part2} ${part3}`;
+  const part1 = '+49';
+  const part2 = international.slice(2, 5); // 176
+  const part3 = international.slice(5, 7); // 60
+  const part4 = international.slice(7, 10); // 900
+  const part5 = international.slice(10); // 327
+
+  return `${part1} - ${part2} - ${part3} ${part4} ${part5}`;
 };
 
 export const groupByType = (array, key) => {

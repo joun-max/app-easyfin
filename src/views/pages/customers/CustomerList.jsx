@@ -33,7 +33,13 @@ import { useRouter } from 'next/router';
 import { toast, ToastContainer } from 'react-toastify';
 import { Tab } from 'react-bootstrap';
 import moment from '@/utils/momentWithLocale';
-import { countries, dateFormat, formatAddress2, getCountryName } from '@/utils/hepler';
+import {
+  countries,
+  dateFormat,
+  formatAddress2,
+  formatPhoneNumber,
+  getCountryName
+} from '@/utils/hepler';
 import DialogAlert from '@/views/components/DialogAlert';
 import { deleteHard, deletesoft } from '@/services/api/private/Customer';
 
@@ -60,6 +66,7 @@ const CustomerList = () => {
 
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedTelephone, setCopiedTelephone] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [filters, setFilters] = useState({});
@@ -229,6 +236,13 @@ const CustomerList = () => {
       setCopiedPhone(true);
       setTimeout(() => {
         setCopiedPhone(false);
+      }, 1500);
+    }
+    if (val && type === 'telephone') {
+      navigator.clipboard.writeText(val);
+      setCopiedTelephone(true);
+      setTimeout(() => {
+        setCopiedTelephone(false);
       }, 1500);
     }
   };
@@ -505,7 +519,8 @@ const CustomerList = () => {
                                 <Icon icon="line-md:email" width="25" height="25" />
                               </Typography>
                             )}
-                            {checkContactType(row?.profileId?.data?.contacts, 'MOBILE') && (
+                            {(checkContactType(row?.profileId?.data?.contacts, 'MOBILE') ||
+                              checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')) && (
                               <Typography
                                 as="p"
                                 // href={`tel:${row.phone}`}
@@ -586,10 +601,14 @@ const CustomerList = () => {
                                         style={{ marginRight: '5px' }}
                                       />
 
-                                      {
-                                        checkContactType(row?.profileId?.data?.contacts, 'MOBILE')
-                                          ?.value
-                                      }
+                                      {checkContactType(row?.profileId?.data?.contacts, 'MOBILE')
+                                        ? formatPhoneNumber(
+                                            checkContactType(
+                                              row?.profileId?.data?.contacts,
+                                              'MOBILE'
+                                            )?.value
+                                          )
+                                        : ''}
                                     </Link>
                                     <IconButton
                                       onClick={() =>
@@ -625,12 +644,14 @@ const CustomerList = () => {
                                         style={{ marginRight: '5px' }}
                                       />
 
-                                      {
-                                        checkContactType(
-                                          row?.profileId?.data?.contacts,
-                                          'TELEPHONE'
-                                        )?.value
-                                      }
+                                      {checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')
+                                        ? formatPhoneNumber(
+                                            checkContactType(
+                                              row?.profileId?.data?.contacts,
+                                              'TELEPHONE'
+                                            )?.value
+                                          )
+                                        : ''}
                                     </Link>
                                     <IconButton
                                       onClick={() =>
@@ -645,7 +666,7 @@ const CustomerList = () => {
                                       size="small"
                                       style={{ marginLeft: '15px' }}>
                                       <Icon
-                                        icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
+                                        icon={copiedTelephone ? 'mdi:check' : 'mdi:content-copy'}
                                         width="18"
                                         height="18"
                                       />
