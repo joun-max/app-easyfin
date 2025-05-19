@@ -15,7 +15,9 @@ import {
   TextField,
   MenuItem,
   Menu,
-  InputAdornment
+  InputAdornment,
+  FormControl,
+  useTheme
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -33,8 +35,10 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useRouter } from 'next/router';
 import configs from '@/configs/config';
+import Translations from '@/layouts/components/Translations';
 
 const List = () => {
+  const theme = useTheme();
   const route = useRouter();
   const { q, limit, view, invite } = route.query;
   const [loading, setLoading] = useState(true);
@@ -51,6 +55,7 @@ const List = () => {
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
   const [showCopyIcon, setShowCopyIcon] = React.useState(false);
   const [copied, setCopied] = React.useState(false);
+  const [anchorElContact, setAnchorElContact] = React.useState({});
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
@@ -170,25 +175,28 @@ const List = () => {
   const Schema = yup.object({
     partnerEmail: yup
       .string()
-      .email('Invalid email')
-      .required('Feild is required')
-      .typeError('Invalid email')
+      .email(<Translations text="ERRORS.INVALID_EMAIL" />)
+      .required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+      .typeError(<Translations text="ERRORS.INVALID_EMAIL" />),
+    partnerPhoneNumber: yup
+      .string()
+      .min(9, 'muss mindestens 9 Zeichen lang sein')
+      .max(11, 'darf höchstens 11 Zeichen lang sein')
   });
 
   const formik = useFormik({
-    initialValues: { partnerEmail: '' },
+    initialValues: { partnerEmail: '', partnerPhoneNumber: '' },
     validationSchema: Schema,
     onSubmit: (values) => {
-      console.log('valuesErors', values);
-
       sendInvite(values);
     }
   });
 
   const sendInvite = (data) => {
-    const email = data.partnerEmail;
+    const email = data?.partnerEmail;
+    const phone = data?.partnerPhoneNumber;
     setBloading(true);
-    sendPartnerInviteApi({ email })
+    sendPartnerInviteApi({ email, phone })
       .then((res) => {
         if (res && res.success) {
           toast.success('Invite been sent successfully', {
@@ -275,6 +283,13 @@ const List = () => {
     }
   };
 
+  const handleContactClick = (id, event) => {
+    setAnchorElContact((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
+  const handleContactClose = (id) => {
+    setAnchorElContact((prev) => ({ ...prev, [id]: null }));
+  };
+
   const columns = [
     {
       field: 'id',
@@ -286,14 +301,103 @@ const List = () => {
     },
     {
       field: 'email',
-      headerName: 'E-mail',
+      headerName: <Translations text="COMMON.CONTACT" />,
       disableColumnMenu: true,
       sortable: false,
-      width: 300
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <>
+            <Stack
+              onClick={(e) => handleContactClick(row._id, e)}
+              direction={'row'}
+              alignItems={'center'}
+              gap={2}
+              sx={{
+                cursor: 'pointer',
+                '&:hover': { color: theme.palette.primary.main }
+              }}>
+              {row?.email && (
+                <Typography
+                  as="p"
+                  // href={`mailto:${row.email}`}
+                  variant="label2"
+                  sx={{
+                    cursor: 'pointer',
+                    color: 'inherit'
+                    // '&:hover': { color: theme.palette.primary.main }
+                  }}>
+                  <Icon icon="line-md:email" width="25" height="25" />
+                </Typography>
+              )}
+              {row?.phone && (
+                <Typography
+                  as="p"
+                  // href={`tel:${row.phone}`}
+                  variant="label2"
+                  sx={{
+                    cursor: 'pointer',
+                    color: 'inherit'
+                    // '&:hover': { color: theme.palette.primary.main }
+                  }}>
+                  <Icon icon="line-md:phone" width="25" height="25" />
+                </Typography>
+              )}
+            </Stack>
+            {(row?.email || row?.phone) && (
+              <Box>
+                <Menu
+                  id={`b-${row._id}`}
+                  anchorEl={anchorElContact[row._id]}
+                  open={Boolean(anchorElContact[row._id])}
+                  onClose={(e) => handleContactClose(row._id, e)}
+                  MenuListProps={{
+                    'aria-labelledby': 'basic-button'
+                  }}>
+                  {row?.email && (
+                    <MenuItem
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                      onClick={(e) => {
+                        handleActionClose(row._id, e);
+                      }}>
+                      <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
+                        <Icon
+                          icon="line-md:email"
+                          width="18"
+                          height="18"
+                          style={{ marginRight: '5px' }}
+                        />
+                        {row?.email}
+                      </Link>
+                    </MenuItem>
+                  )}
+                  {row?.phone && (
+                    <MenuItem
+                      sx={{ display: 'flex', justifyContent: 'space-between' }}
+                      onClick={(e) => {
+                        handleActionClose(row._id, e);
+                      }}>
+                      <Link href={`tel:${row.phone}`} style={{ display: 'block' }}>
+                        <Icon
+                          icon="line-md:phone"
+                          width="18"
+                          height="18"
+                          style={{ marginRight: '5px' }}
+                        />
+                        {row?.phone}
+                      </Link>
+                    </MenuItem>
+                  )}
+                </Menu>
+              </Box>
+            )}
+          </>
+        );
+      }
     },
     {
       field: 'invitedBy',
-      headerName: 'Invited by',
+      headerName: <Translations text="COMMON.INVITED_BY" />,
       disableColumnMenu: true,
       sortable: false,
       width: 300
@@ -316,7 +420,7 @@ const List = () => {
     },
     {
       field: 'action',
-      headerName: 'Action',
+      headerName: <Translations text="COMMON.ACTION" />,
       width: 200,
       disableColumnMenu: true,
       sortable: false,
@@ -393,7 +497,13 @@ const List = () => {
                     </path>
                   </svg>
                   Invite link
-                  <Typography as="span" style={!showCopyIcon ? { opacity: 0 ,marginLeft:'8px'} : { opacity: 1,marginLeft:'8px' }}>
+                  <Typography
+                    as="span"
+                    style={
+                      !showCopyIcon
+                        ? { opacity: 0, marginLeft: '8px' }
+                        : { opacity: 1, marginLeft: '8px' }
+                    }>
                     <Icon icon={copied ? 'mdi:check' : 'mdi:content-copy'} width="18" height="18" />
                   </Typography>
                 </MenuItem>
@@ -418,12 +528,12 @@ const List = () => {
       <Stack direction="row" justifyContent="space-between" mb={5}>
         <Box>
           <Typography as="h3" variant="h5">
-            Invites
+            <Translations text="COMMON.INVITES" />
           </Typography>
         </Box>
         <Box>
           <Button variant="contained" onClick={newPartner} sx={{ textTransform: 'initial' }}>
-            Invite new partner
+            <Translations text="COMMON.INVITE" /> <Translations text="COMMON.NEW" /> partner
           </Button>
         </Box>
       </Stack>
@@ -437,7 +547,7 @@ const List = () => {
           <TextField
             fullWidth
             size="small"
-            placeholder="Search"
+            placeholder="Suchen"
             value={searchQuery}
             onChange={handleSearchFilter}
             onKeyDown={(e) => {
@@ -490,6 +600,12 @@ const List = () => {
             disableSelectionOnClick
             loading={loading}
             rowsPerPageOptions={[]}
+            localeText={{
+              MuiTablePagination: {
+                labelDisplayedRows: ({ from, to, count }) =>
+                  `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
+              }
+            }}
           />
         </CardContent>
       </Card>
@@ -511,22 +627,42 @@ const List = () => {
 
         <Box mt={'1.5rem'}>
           <form onSubmit={formik.handleSubmit}>
-            <Typography as="label" variant="label1" mb={3}>
-              Partner email
-            </Typography>
+            <FormControl sx={{ marginBottom: '1rem' }} fullWidth>
+              <Typography as="label" variant="label1" mb={1}>
+                Partner E-mail
+              </Typography>
 
-            <TextField
-              name="partnerEmail"
-              type="email"
-              fullWidth
-              size="small"
-              onChange={formik.handleChange}
-              error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
-              helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
-            />
+              <TextField
+                name="partnerEmail"
+                type="email"
+                fullWidth
+                size="small"
+                onChange={formik.handleChange}
+                error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
+                helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
+              />
+            </FormControl>
+            <FormControl sx={{ marginBottom: '1rem' }} fullWidth>
+              <Typography as="label" variant="label1" mb={1}>
+                Partner Rufnummer
+              </Typography>
+
+              <TextField
+                name="partnerPhoneNumber"
+                type="number"
+                fullWidth
+                size="small"
+                onChange={formik.handleChange}
+                error={
+                  formik.touched.partnerPhoneNumber && Boolean(formik.errors.partnerPhoneNumber)
+                }
+                helperText={formik.touched.partnerPhoneNumber && formik.errors.partnerPhoneNumber}
+              />
+            </FormControl>
             <Box textAlign="right" mt={'2rem'}>
               <Button variant="contained" type="submit">
-                Send <Icon icon="carbon:send-alt" style={{ marginLeft: '10px' }} />
+                <Icon icon="carbon:send-alt" style={{ marginRight: '10px' }} />
+                Senden
               </Button>
             </Box>
           </form>

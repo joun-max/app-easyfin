@@ -981,6 +981,12 @@ const AllPartners = () => {
             disableSelectionOnClick
             loading={loading}
             rowsPerPageOptions={[10, 25, 50]}
+            localeText={{
+              MuiTablePagination: {
+                labelDisplayedRows: ({ from, to, count }) =>
+                  `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
+              }
+            }}
             // onPageSizeChange={handleChangeRowsPerPage}
           />
         </CardContent>
