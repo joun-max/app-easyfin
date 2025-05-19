@@ -52,14 +52,14 @@ import Bank1 from '@/images/bank1.svg';
 import Bank2 from '@/images/bank2.svg';
 import Bank3 from '@/images/bank3.svg';
 import Bank4 from '@/images/bank4.svg';
-import Bank8 from "@/images/providers/bank8.svg"
-import Bank9 from "@/images/providers/bank9.svg"
-import Bank10 from "@/images/providers/bank10.svg"
-import Bank11 from "@/images/providers/bank11.svg"
-import Bank12 from "@/images/providers/bank12.svg"
-import Bank13 from "@/images/providers/bank13.svg"
-import Bank14 from "@/images/providers/bank14.svg"
-import Bank15 from "@/images/providers/bank15.svg"
+import Bank8 from '@/images/providers/bank8.svg';
+import Bank9 from '@/images/providers/bank9.svg';
+import Bank10 from '@/images/providers/bank10.svg';
+import Bank11 from '@/images/providers/bank11.svg';
+import Bank12 from '@/images/providers/bank12.svg';
+import Bank13 from '@/images/providers/bank13.svg';
+import Bank14 from '@/images/providers/bank14.svg';
+import Bank15 from '@/images/providers/bank15.svg';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 
@@ -92,26 +92,26 @@ const Genopace = ({ submitForms, setSubmitForms }) => {
         // beleihungswertangaben
         generalValuation: {
           // allgemeineWertermittlung
-          remainingUsefulLifeInYears: 10, // restnutzungsdauerInJahren
+          remainingUsefulLifeInYears: '', // restnutzungsdauerInJahren
           deductionForValueAdjustment: {
             // abzugZurWerteanpassung
-            amount: 21, // betrag
-            reason: 'notes' // grund
+            amount: '', // betrag
+            reason: '' // grund
           },
-          safetyDiscount: 2, // sicherheitsabschlag
+          safetyDiscount: '', // sicherheitsabschlag
           selfUsageCapability: true, // eigennutzungsfaehigkeit
-          parkingSpace: 121, // stellplatz
-          carport: 123, // carport
-          garage: 122, // garage
-          undergroundGarage: 124 // tiefgarage
+          parkingSpace: '', // stellplatz
+          carport: '', // carport
+          garage: '', // garage
+          undergroundGarage: '' // tiefgarage
         }
       },
       assetValueEstimation: {
         // sachwertErmittlung
-        externalFacilities: 2, // aussenanlagen
-        ancillaryBuildingCosts: 3, // baunebenkosten
-        regionalFactor: 12, // regionalfaktor
-        assetValueSustainabilityFactor: 64 // sachwertfaktorNachhaltigkeitsfaktor
+        externalFacilities: '', // aussenanlagen
+        ancillaryBuildingCosts: '', // baunebenkosten
+        regionalFactor: '', // regionalfaktor
+        assetValueSustainabilityFactor: '' // sachwertfaktorNachhaltigkeitsfaktor
       },
       incomeValueEstimation: {
         // ertragswertErmittlung
@@ -119,26 +119,26 @@ const Genopace = ({ submitForms, setSubmitForms }) => {
           // wohnwirtschaftlich
           details: {
             // angaben
-            landInterestRate: 2, // liegenschaftszins
-            capitalizationRate: 2, // kapitalisierungszins
-            administrationCosts: 23, // verwaltungskosten
-            maintenanceCosts: 24, // instandhaltungskosten
-            rentalLossRisk: 25, // mietausfallwagnis
-            nonAllocableOperatingCosts: 26, // nichtUmlagefaehigeBetriebskosten
-            modernizationRisk: 27 // modernisierungsrisiko
+            landInterestRate: '', // liegenschaftszins
+            capitalizationRate: '', // kapitalisierungszins
+            administrationCosts: '', // verwaltungskosten
+            maintenanceCosts: '', // instandhaltungskosten
+            rentalLossRisk: '', // mietausfallwagnis
+            nonAllocableOperatingCosts: '', // nichtUmlagefaehigeBetriebskosten
+            modernizationRisk: '' // modernisierungsrisiko
           },
-          garageOperatingCosts: 25, // bewirtschaftungskostenGarage
-          parkingSpaceOperatingCosts: 28 // bewirtschaftungskostenStellplaetze
+          garageOperatingCosts: '', // bewirtschaftungskostenGarage
+          parkingSpaceOperatingCosts: '' // bewirtschaftungskostenStellplaetze
         },
         commercial: {
           // gewerblich
-          landInterestRate: 3, // liegenschaftszins
-          capitalizationRate: 3, // kapitalisierungszins
-          administrationCosts: 23, // verwaltungskosten
-          maintenanceCosts: 24, // instandhaltungskosten
-          rentalLossRisk: 25, // mietausfallwagnis
-          nonAllocableOperatingCosts: 26, // nichtUmlagefaehigeBetriebskosten
-          modernizationRisk: 27 // modernisierungsrisiko
+          landInterestRate: '', // liegenschaftszins
+          capitalizationRate: '', // kapitalisierungszins
+          administrationCosts: '', // verwaltungskosten
+          maintenanceCosts: '', // instandhaltungskosten
+          rentalLossRisk: '', // mietausfallwagnis
+          nonAllocableOperatingCosts: '', // nichtUmlagefaehigeBetriebskosten
+          modernizationRisk: '' // modernisierungsrisiko
         }
       },
       reasonForChanges: '' //begruendungFuerAenderungen
