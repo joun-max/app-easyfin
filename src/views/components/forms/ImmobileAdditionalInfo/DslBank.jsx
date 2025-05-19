@@ -38,6 +38,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
     landValue: {
       cubature: '',
       comparativeRentForLivingSpacePerSquareM: '',
+      comparativeRentForCommercialSpacePerSquareM:'',
       residentialLocation: ''
     },
     provider: {
@@ -58,9 +59,13 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
       handleSubmit(values);
     }
   });
-
+  useEffect(() => {
+    console.log('applicantData on load', applicantData);
+  }, []);
   const handleSubmit = (values) => {
+    console.log('Before updating:', applicantData);
     setApplicantData((prevState) => {
+      console.log('OPRVSTE0', prevState);
       const existingProviders =
         prevState.financeObject?.immobilie?.additionalInformation
           ?.additionalInformationProProductProvider || [];
@@ -249,7 +254,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                     false
                   }
                   action={switchValueAction}
-                  name="cubature"
+                  name="landValue.cubature"
                   label={'Kubatur'}
                   serverData={
                     formik.values?.landValue?.cubature?.value
@@ -283,7 +288,7 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                     false
                   }
                   action={switchValueAction}
-                  name="comparativeRentForLivingSpacePerSquareM"
+                  name="landValue.comparativeRentForLivingSpacePerSquareM"
                   label={'Vergleichsmiete je m²-Wohnfläche'}
                   serverData={
                     formik.values?.landValue?.comparativeRentForLivingSpacePerSquareM?.value
@@ -299,6 +304,39 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
                       type="number"
                       name="landValue.comparativeRentForLivingSpacePerSquareM"
                       value={formik.values?.landValue?.comparativeRentForLivingSpacePerSquareM}
+                      onChange={formik.handleChange}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">€</InputAdornment>
+                      }}
+                    />
+                  </FormControl>
+                </FieldWithTooltip>
+              </Grid>
+              <Grid item xs={12} sm={3}>
+                <FieldWithTooltip
+                  isDifference={
+                    (formik.values?.landValue?.comparativeRentForCommercialSpacePerSquareM
+                      ?.isDifferent ||
+                      formik.values?.landValue?.comparativeRentForCommercialSpacePerSquareM?.isNew) ??
+                    false
+                  }
+                  action={switchValueAction}
+                  name="landValue.comparativeRentForCommercialSpacePerSquareM"
+                  label={'Vergleichsmiete je m²-Wohnfläche'}
+                  serverData={
+                    formik.values?.landValue?.comparativeRentForCommercialSpacePerSquareM?.value
+                      ? formik.values?.landValue?.comparativeRentForCommercialSpacePerSquareM?.value
+                      : formik.values.comparativeRentForCommercialSpacePerSquareM || ''
+                  }
+                  thirdPartyData={
+                    formik.values.landValue?.comparativeRentForCommercialSpacePerSquareM?.thirdParty ||
+                    ''
+                  }>
+                  <FormControl fullWidth>
+                    <CsTextFieldSM
+                      type="number"
+                      name="landValue.comparativeRentForCommercialSpacePerSquareM"
+                      value={formik.values?.landValue?.comparativeRentForCommercialSpacePerSquareM}
                       onChange={formik.handleChange}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">€</InputAdornment>

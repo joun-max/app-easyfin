@@ -14,6 +14,7 @@ import {
   RadioGroup,
   Radio
 } from '@mui/material';
+import get from 'lodash/get';
 import React, { useState, useEffect } from 'react';
 import MuiAccordion from '@mui/material/Accordion';
 import MuiAccordionSummary from '@mui/material/AccordionSummary';
@@ -46,11 +47,16 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
     applicantData?.financeObject?.immobilie?.additionalInformation
       ?.additionalInformationProProductProvider &&
     applicantData?.financeObject?.immobilie?.additionalInformation?.additionalInformationProProductProvider.find(
-      (item) => item['@type'] === 'ZUSATZANGABEN_IMMOBILIE_ING'
+      (item) => item?.['@type'] === 'ZUSATZANGABEN_IMMOBILIE_ING'
     );
   const innerObject = {
-    grade: '',
-    year: ''
+    modernized: true,
+    modernizeDegree: ''
+  };
+
+  const textobject = {
+    yearOfModernization: '',
+    nuclearRemediation: true
   };
 
   const initalState = {
@@ -71,42 +77,15 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
         basementExtension: undefined,
         shortExtension: undefined,
         modernization: {
-          badWc: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          },
-          floorWallStairs: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          },
-          dach: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          },
-          window: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          },
-          CentralHeating: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          },
-          nuclearRemediation: {
-            yearOfModernization: undefined,
-            nuclearRemediation: undefined
-          },
-          roomLayout: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          },
-          electricityWasteWaterRadiator: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          },
-          thermalInsulation: {
-            modernized: undefined,
-            modernizeDegree: undefined
-          }
+          badWc: undefined,
+          floorWallStairs: undefined,
+          dach: undefined,
+          window: undefined,
+          CentralHeating: undefined,
+          nuclearRemediation: undefined,
+          roomLayout: undefined,
+          electricityWasteWaterRadiator: undefined,
+          thermalInsulation: undefined
         }
       },
       floor: undefined
@@ -122,29 +101,37 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
 
   const checkboxHandler = (name, checkValue) => {
     if (name && checkValue) {
-      formik.setFieldValue(name, innerObject);
+      if (name === 'collateralObject.build.modernization.nuclearRemediation') {
+        formik.setFieldValue(name, textobject);
+      } else {
+        formik.setFieldValue(name, innerObject);
+      }
     } else {
       formik.setFieldValue(name, undefined);
     }
   };
 
   const handleSubmit = (values) => {
-    setApplicantData((prevState) => ({
-      ...prevState,
-      financeObject: {
-        ...prevState.financeObject,
-        immobilie: {
-          ...prevState.financeObject?.immobilie,
-          additionalInformation: {
-            ...prevState?.immobilie?.additionalInformation,
-            modernization: {
-              ...prevState?.immobilie?.additionalInformation?.modernization,
-              ...values
+    console.log(values);
+    setApplicantData((prevState) => {
+      const existingProviders =
+        prevState.financeObject?.immobilie?.additionalInformation
+          ?.additionalInformationProProductProvider || [];
+
+      return {
+        ...prevState,
+        financeObject: {
+          ...prevState.financeObject,
+          immobilie: {
+            ...prevState.financeObject?.immobilie,
+            additionalInformation: {
+              ...(prevState.financeObject?.immobilie?.additionalInformation || {}),
+              additionalInformationProProductProvider: [...existingProviders, values]
             }
           }
         }
-      }
-    }));
+      };
+    });
   };
 
   useEffect(() => {
@@ -170,6 +157,7 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
 
   return (
     <>
+      {console.log('AddInfo', AddInfo)}
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
           <Box
@@ -190,6 +178,37 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
             </Typography>
             <Box style={{ background: '#f4f2f2', padding: '14px' }}>
               <Grid container columnSpacing={4} rowSpacing={2} flexWrap="wrap">
+                {['NEUBAU'].includes(applicantData?.financeRequirement?.finPurpose?.['@type']) && (
+                  <>
+                    <Grid item xs={12} sm={3}>
+                      <Typography as="p" variant="label3">
+                        Aufbaufinanzierung
+                      </Typography>
+                    </Grid>
+                    <Grid item xs={12} sm={9}>
+                      <FormControl>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              size="small"
+                              sx={{ padding: '1px 8px', alignItems: 'start' }}
+                              name="collateralObject.build.developmentFinancing"
+                              value={formik.values?.collateralObject?.build?.developmentFinancing}
+                              onChange={(e) =>
+                                formik.setFieldValue(
+                                  'collateralObject.build.developmentFinancing',
+                                  e.target.checked === true
+                                )
+                              }
+                            />
+                          }
+                          label="  Das Grundstück wurde von der ING vorab finanziert und die Finanzierung dient
+                        zur Errichtung eines Gebäudes."
+                        />
+                      </FormControl>
+                    </Grid>
+                  </>
+                )}
                 <Grid item xs={12} sm={3}>
                   <Typography as="p" variant="label3">
                     Ausstattung
@@ -225,8 +244,8 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
                     </Typography>
                     <RadioGroup
                       row
-                      name="collateralObject.build.elevatorAvailable"
-                      value={formik.values?.collateralObject?.build?.elevatorAvailable}
+                      name="collateralObject.build.developmentFinancing"
+                      value={formik.values?.collateralObject?.build?.developmentFinancing}
                       onChange={formik.handleChange}>
                       <FormControlLabel value={true} control={<Radio />} label="Ja" />
                       <FormControlLabel value={false} control={<Radio />} label="Nein" />
@@ -235,45 +254,104 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
                 </Grid>
               </Grid>
             </Box>
-            <Box>
-              <Typography as="p" variant="label2" mt={3} mb={1}>
-                Eigentumswohnung
-              </Typography>
-              <Box style={{ background: '#f4f2f2', padding: '14px' }}>
-                <Grid container spacing={4}>
-                  <Grid item xs={12} sm={4}>
-                    <Typography as="p" variant="label4">
-                      Geschoss
-                    </Typography>
-                    <FormControl size="">
-                      <CsSelectSM
-                        name="collateralObject.floor"
-                        value={formik.values?.collateralObject?.floor}
-                        onChange={formik.handleChange}>
-                        {Object.keys(floorOptionsENUM).map((item) => {
-                          return <MenuItem value={item}>{floorOptionsENUM[item]}</MenuItem>;
-                        })}
-                      </CsSelectSM>
-                    </FormControl>
+            {applicantData?.financeObject?.immobilie?.typ?.['@type'] ===
+              ImmobilientypEnum.EIGENTUMSWOHNUNG && (
+              <Box>
+                <Typography as="p" variant="label2" mt={3} mb={1}>
+                  Eigentumswohnung
+                </Typography>
+                <Box style={{ background: '#f4f2f2', padding: '14px' }}>
+                  <Grid container spacing={4}>
+                    <Grid item xs={12} sm={4}>
+                      <Typography as="p" variant="label4">
+                        Geschoss
+                      </Typography>
+                      <FormControl size="">
+                        <CsSelectSM
+                          name="collateralObject.floor"
+                          value={formik.values?.collateralObject?.floor}
+                          onChange={formik.handleChange}>
+                          {Object.keys(floorOptionsENUM).map((item) => {
+                            return <MenuItem value={item}>{floorOptionsENUM[item]}</MenuItem>;
+                          })}
+                        </CsSelectSM>
+                      </FormControl>
+                    </Grid>
                   </Grid>
-                </Grid>
+                </Box>
               </Box>
-            </Box>
-            <Box>
-              <Typography as="" variant="label2" mt={3} mb={1}>
-                Umfang der bereits durchgeführten oder anstehenden Modernisierungen
-              </Typography>
-              <Box style={{ background: '#f4f2f2', padding: '14px' }}>
-                <Grid container spacing={4}>
-                  <FormComponent
-                    checkboxHandler={checkboxHandler}
-                    name="coreRenovation"
-                    label="Kernsanierung"
-                    formik={formik}
-                  />
-                </Grid>
+            )}
+            {[
+              'KAUF',
+              'MODERNISIERUNG_UMBAU_ANBAU',
+              'ANSCHLUSSFINANZIERUNG',
+              'KAPITALBESCHAFFUNG'
+            ].includes(applicantData?.financeRequirement?.finPurpose?.['@type']) && (
+              <Box>
+                <Typography as="" variant="label2" mt={3} mb={1}>
+                  Umfang der bereits durchgeführten oder anstehenden Modernisierungen
+                </Typography>
+                <Box style={{ background: '#f4f2f2', padding: '14px' }}>
+                  <Grid container spacing={4}>
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.nuclearRemediation"
+                      label="Kernsanierung"
+                      formik={formik}
+                      type={'text'}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.floorWallStairs"
+                      label="Bodenbeläge, Wandbekleidung oder Treppenhaus"
+                      formik={formik}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.badWc"
+                      label="Bäder und WCs, Fliesen oder Sanitärobjekte"
+                      formik={formik}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.CentralHeating"
+                      label="Heizung (Brenner, ggf. Kessel)"
+                      formik={formik}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.electricityWasteWaterRadiator"
+                      label="Strom, (Ab-) Wasser, Heizungsleitung oder Heizkörper"
+                      formik={formik}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.window"
+                      label="Fenster (Rahmen oder Isolierung)"
+                      formik={formik}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.thermalInsulation"
+                      label="FWärmedämmung"
+                      formik={formik}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.dach"
+                      label="Dach (Eindeckung oder Wärmedämmung)"
+                      formik={formik}
+                    />
+                    <FormComponent
+                      checkboxHandler={checkboxHandler}
+                      name="collateralObject.build.modernization.roomLayout"
+                      label="Raumaufteilung (Grundriss, Zimmergrößen)"
+                      formik={formik}
+                    />
+                  </Grid>
+                </Box>
               </Box>
-            </Box>
+            )}
           </form>
         </AccordionDetails>
       </Accordion>
@@ -283,16 +361,18 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
 
 export default IngBank;
 
-const FormComponent = ({ checkboxHandler, formik, label, name }) => {
+const FormComponent = ({ checkboxHandler, formik, label, name, type }) => {
   return (
     <>
-      <Grid item xs={12} sm={4}>
+      <Grid item xs={12} sm={7}>
         <FormGroup>
           <FormControlLabel
+            sx={{ fontSize: '12px' }}
             control={
               <Checkbox
+                size="small"
                 name={name}
-                checked={formik.values[name] !== undefined}
+                checked={get(formik.values, name) !== undefined}
                 onChange={(e) => checkboxHandler(name, e.target.checked)}
               />
             }
@@ -300,39 +380,54 @@ const FormComponent = ({ checkboxHandler, formik, label, name }) => {
           />
         </FormGroup>
       </Grid>
-      <Grid item xs={12} sm={3}>
-        {formik.values[name] && (
-          <FormControl>
-            <Typography as="p" variant="label4">
-              Jahr
-            </Typography>
-            <CsTextFieldSM
-              name={`${name}.year`}
-              value={formik.values?.[name]?.year}
-              onChange={formik.handleChange}
-            />
-          </FormControl>
-        )}
-      </Grid>
-      <Grid item xs={12} sm={3}>
-        {formik.values[name] && (
-          <FormControl>
-            <Typography as="p" variant="label4">
-              Grad
-            </Typography>
-            <CsSelectSM
-              name={`${name}.grade`}
-              value={formik.values?.[name]?.grade}
-              onChange={formik.handleChange}>
-              <MenuItem>
-                <Translations text="COMMON.SELECT" />
-              </MenuItem>
-              <MenuItem value="EINFACH">einfach</MenuItem>
-              <MenuItem value="MITTEL">mittel</MenuItem>
-              <MenuItem value="UEBERWIEGEND">überwiegend</MenuItem>
-              <MenuItem value="UMFASSEND">umfassend</MenuItem>
-            </CsSelectSM>
-          </FormControl>
+
+      <Grid item xs={12} sm={5}>
+        {type !== 'text' ? (
+          <>
+            {get(formik.values, name) && (
+              <FormControl>
+                <Typography as="p" variant="label4">
+                  Grad
+                </Typography>
+                <CsSelectSM
+                  name={`${name}.modernizeDegree`}
+                  value={get(formik.values, name)?.modernizeDegree}
+                  onChange={formik.handleChange}>
+                  <MenuItem>
+                    <Translations text="COMMON.SELECT" />
+                  </MenuItem>
+                  <MenuItem value="TEILWEISE">teilweise</MenuItem>
+                  <MenuItem value="KOMPLETT">komplett</MenuItem>
+                </CsSelectSM>
+              </FormControl>
+            )}
+          </>
+        ) : (
+          <>
+            {get(formik.values, name) && (
+              <FormControl>
+                <Typography as="p" variant="label4">
+                  Kernsanierung im Jahr:
+                </Typography>
+                <CsTextFieldSM
+                  name={`${name}.yearOfModernization`}
+                  value={get(formik.values, name)?.yearOfModernization}
+                  onChange={(e) => {
+                    const inputValue = e.target.value;
+                    // Allow only up to 4 digits
+                    if (inputValue.length <= 4) {
+                      formik.handleChange(e);
+                    }
+                  }}
+                  inputProps={{
+                    min: 1000,
+                    max: 9999,
+                    maxLength: 4 // Might not restrict on type="number" in all browsers
+                  }}
+                />
+              </FormControl>
+            )}
+          </>
         )}
       </Grid>
     </>

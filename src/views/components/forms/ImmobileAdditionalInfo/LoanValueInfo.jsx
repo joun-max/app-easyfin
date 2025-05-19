@@ -107,7 +107,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
           </Typography>
           <form onSubmit={formik.handleSubmit} style={{ background: '#f4f2f2', padding: '4px' }}>
             <Grid container columnSpacing={4} rowSpacing={2} flexWrap="wrap">
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={2}>
                 <FieldWithTooltip
                   isDifference={
                     (applicantData.financeObject?.immobilie?.typ?.building?.furnishing
@@ -173,7 +173,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   </FormControl>
                 </FieldWithTooltip>
               </Grid>
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={2}>
                 <FieldWithTooltip
                   isDifference={
                     (formik.values?.residentialLocation?.isDifferent ||
@@ -216,7 +216,7 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                   </FormControl>
                 </FieldWithTooltip>
               </Grid>
-              <Grid item xs={12} sm={3}>
+              <Grid item xs={12} sm={2}>
                 <FieldWithTooltip
                   isDifference={
                     (formik.values?.cubature?.isDifferent || formik.values?.cubature?.isNew) ??
@@ -271,6 +271,37 @@ const LoanValueInfo = ({ submitForms, setSubmitForms }) => {
                       type="number"
                       name="comparativeRentForLivingSpacePerSquareM"
                       value={formik.values?.comparativeRentForLivingSpacePerSquareM}
+                      onChange={formik.handleChange}
+                      InputProps={{
+                        endAdornment: <InputAdornment position="end">€</InputAdornment>
+                      }}
+                    />
+                  </FormControl>
+                </FieldWithTooltip>
+              </Grid>
+              <Grid item xs={12} sm={3}>
+                <FieldWithTooltip
+                  isDifference={
+                    (formik.values?.comparativeRentForCommercialSpacePerSquareM?.isDifferent ||
+                      formik.values?.comparativeRentForCommercialSpacePerSquareM?.isNew) ??
+                    false
+                  }
+                  action={switchValueAction}
+                  name="comparativeRentForCommercialSpacePerSquareM"
+                  label={'Vergleichsmiete je m²-Gewerbefläche'}
+                  serverData={
+                    formik.values?.comparativeRentForCommercialSpacePerSquareM?.value
+                      ? formik.values?.comparativeRentForCommercialSpacePerSquareM?.value
+                      : formik.values.comparativeRentForCommercialSpacePerSquareM || ''
+                  }
+                  thirdPartyData={
+                    formik.values.comparativeRentForCommercialSpacePerSquareM?.thirdParty || ''
+                  }>
+                  <FormControl fullWidth>
+                    <CsTextFieldSM
+                      type="number"
+                      name="comparativeRentForCommercialSpacePerSquareM"
+                      value={formik.values?.comparativeRentForCommercialSpacePerSquareM}
                       onChange={formik.handleChange}
                       InputProps={{
                         endAdornment: <InputAdornment position="end">€</InputAdornment>
