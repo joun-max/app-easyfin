@@ -92,6 +92,21 @@ export const newroleApi = () => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+// quick partner add
+export const quickPartner = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/partner/add-quick-partner`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
 export const rolesApi = () => {
   const options = {
     headers: {
