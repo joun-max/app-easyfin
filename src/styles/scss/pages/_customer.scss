@@ -1,14 +1,26 @@
-.radio-box{
-    border: 1px solid rgba(0, 0, 255, 0.3);
-    cursor: pointer;
-    display: block;
-    height: 50px;
-    display: flex;
+.radio-box {
+  border: 1px solid rgba(0, 0, 255, 0.3);
+  cursor: pointer;
+  display: block;
+  height: 50px;
+  display: flex;
 }
-.radio-box:hover{
-    border: 1px solid rgba(0, 0, 255, .6);
+.radio-box:hover {
+  border: 1px solid rgba(0, 0, 255, 0.6);
 }
-.radio-box.active{
-    border: 1px solid rgba(0, 0, 255, 1);
-    background-color:  rgba(0, 0, 255, .1);
+.radio-box.active {
+  border: 1px solid rgba(0, 0, 255, 1);
+  background-color: rgba(0, 0, 255, 0.1);
+}
+
+.custumer-type-chip {
+  width: fit-content;
+  border-radius: 4px;
+  padding: 7px 15px;
+}
+.custumer-type-chip-general {
+  background-color: rgba(138, 209, 23, 0.2);
+}
+.custumer-type-chip-business {
+  background-color: rgba(209, 107, 23, 0.2);
 }

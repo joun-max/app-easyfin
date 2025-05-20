@@ -265,6 +265,14 @@ const CustomerList = () => {
     return null; // Return null if contacts is undefined or empty
   };
 
+  const removeSpace = (value) => {
+    if (value) {
+      return value.split(' ').join('');
+    } else {
+      return '';
+    }
+  };
+
   const deleteCustomer = async (id) => {
     setActinLoading(true);
     try {
@@ -319,7 +327,7 @@ const CustomerList = () => {
           <TextField
             fullWidth
             size="small"
-            placeholder="Business / Kunde"
+            placeholder="Kunde"
             value={searchQuery}
             onChange={handleSearchFilter}
             onKeyDown={(e) => {
@@ -594,7 +602,7 @@ const CustomerList = () => {
                                       handleActionClose(row.id, e);
                                     }}>
                                     <Link
-                                      href={`tel:${checkContactType(row?.profileId?.data?.contacts, 'MOBILE')?.value}`}
+                                      href={`tel:${removeSpace(checkContactType(row?.profileId?.data?.contacts, 'MOBILE')?.value)}`}
                                       style={{ display: 'block' }}>
                                       <Icon
                                         icon="ant-design:mobile-outlined"
@@ -637,7 +645,7 @@ const CustomerList = () => {
                                       handleActionClose(row.id, e);
                                     }}>
                                     <Link
-                                      href={`tel:${checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')?.value}`}
+                                      href={`tel:${removeSpace(checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')?.value)}`}
                                       style={{ display: 'block' }}>
                                       <Icon
                                         icon="tabler:phone"
@@ -760,7 +768,14 @@ const CustomerList = () => {
                         </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
                           {row?.profileId?.data?.['@type'] ? (
-                            <Typography as="p" variant="label2">
+                            <Typography
+                              as="p"
+                              variant="label2"
+                              className={
+                                row?.profileId?.data?.['@type'] === 'GENERAL'
+                                  ? 'custumer-type-chip custumer-type-chip-general'
+                                  : 'custumer-type-chip custumer-type-chip-business'
+                              }>
                               {row?.profileId?.data?.['@type'] === 'GENERAL'
                                 ? 'Privatkunde'
                                 : 'Geschäftskunde'}
@@ -999,7 +1014,7 @@ const headCells = [
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: 'Business / Kunde',
+    label: ' Kunde',
     width: '150px',
     position: {}
   },
@@ -1021,7 +1036,7 @@ const headCells = [
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: 'Type',
+    label: 'Kunde Type',
     width: '120px',
     position: {}
   },
