@@ -39,7 +39,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import { CsFormLabel } from '@/@core/components/styledComponents';
-import { BusinessRelationshipEnum, RelationshipEnum } from '@/utils/LoanAppEnums ';
+import { BusinessRelationshipEnum, RelationshipEnum } from '@/utils/LoanAppEnums';
 import moment from '@/utils/momentWithLocale';
 import GerneralCustomer from '@/views/pages/customers/GerneralCustomer';
 import BusinesCustomer from '@/views/pages/customers/BusinesCustomer';
@@ -114,9 +114,7 @@ function Overview(props) {
     setRelationShipEl(false);
   };
   useEffect(() => {
-    if (customers && !customers.length) {
-      getCustomers();
-    }
+    getCustomers();
   }, []);
   const getCustomers = () => {
     dispatch(setLoading(true));
@@ -195,7 +193,7 @@ function Overview(props) {
     if (props.id) {
       getOverview();
     }
-  }, [dispatch, reload]);
+  }, [dispatch, reload, props.id]);
 
   return (
     <>
@@ -454,6 +452,21 @@ function Overview(props) {
                 <Typography variant="h6">
                   {overview?.data?.['@type'] === 'GENERAL' ? (
                     <>
+                      {overview?.data?.salutation ? (
+                        overview?.data?.salutation === 'FRAU' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.FRAU" />{' '}
+                          </>
+                        ) : overview?.data?.salutation === 'HERR' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.HERR" />{' '}
+                          </>
+                        ) : (
+                          ''
+                        )
+                      ) : (
+                        ''
+                      )}
                       {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
                       {overview?.data?.lastName ? overview?.data?.lastName : 'doe'}
                     </>
@@ -473,6 +486,21 @@ function Overview(props) {
                 <ErrorBoundary>
                   {overview?.data?.['@type'] === 'GENERAL' ? (
                     <>
+                      {overview?.data?.salutation ? (
+                        overview?.data?.salutation === 'FRAU' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.FRAU" />{' '}
+                          </>
+                        ) : overview?.data?.salutation === 'HERR' ? (
+                          <>
+                            <Translations text="HOUSEHOLD.GENDER.HERR" />{' '}
+                          </>
+                        ) : (
+                          ''
+                        )
+                      ) : (
+                        ''
+                      )}
                       {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
                       {overview?.data?.lastName ? overview?.data?.lastName : 'doe'}
                     </>
@@ -635,58 +663,61 @@ function Overview(props) {
               mt={3}
               sx={{
                 border: '1px solid #ccc',
-                borderRadius: '4px'
+                borderRadius: '4px',
+                minHeight: '100px'
               }}>
-              {overview?.data?.relationships.map((relation, index) => {
-                return (
-                  <Stack
-                    direction="row"
-                    justifyContent={'space-between'}
-                    alignItems="center"
-                    sx={{
-                      padding: '5px 10px',
-                      mb: 1,
-                      borderBottom:
-                        overview?.data?.relationships.length - 1 === index
-                          ? 'unset'
-                          : '1px solid #ccc'
-                    }}>
-                    <Box sx={{ flexBasis: '30%' }}>
-                      <Link href={`/customers/${relation.relatedCustomerId}/overview`}>
-                        <Typography
-                          as="p"
-                          color={'primary'}
-                          sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
-                          {
-                            customers.find(
-                              (customer) => customer.profileId === relation.relatedCustomerId
-                            )?.name
+              {customers &&
+                customers.length > 0 &&
+                overview?.data?.relationships.map((relation, index) => {
+                  return (
+                    <Stack
+                      direction="row"
+                      justifyContent={'space-between'}
+                      alignItems="center"
+                      sx={{
+                        padding: '5px 10px',
+                        mb: 1,
+                        borderBottom:
+                          overview?.data?.relationships.length - 1 === index
+                            ? 'unset'
+                            : '1px solid #ccc'
+                      }}>
+                      <Box sx={{ flexBasis: '30%' }}>
+                        <Link href={`/customers/${relation.relatedCustomerId}/overview`}>
+                          <Typography
+                            as="p"
+                            color={'primary'}
+                            sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
+                            {
+                              customers.find(
+                                (customer) => customer.profileId === relation.relatedCustomerId
+                              )?.name
+                            }
+                          </Typography>
+                        </Link>
+                      </Box>
+                      <Box>
+                        <Chip
+                          label={
+                            overview?.data?.['@type'] !== 'BUSINESS'
+                              ? relation.relationshipType === 'SONSTIGES'
+                                ? relation?.value
+                                : RelationshipEnum[relation.relationshipType]
+                              : relation.relationshipType === 'SONSTIGES'
+                                ? relation?.value
+                                : BusinessRelationshipEnum[relation.relationshipType]
                           }
-                        </Typography>
-                      </Link>
-                    </Box>
-                    <Box>
-                      <Chip
-                        label={
-                          overview?.data?.['@type'] !== 'BUSINESS'
-                            ? relation.relationshipType === 'SONSTIGES'
-                              ? relation?.value
-                              : RelationshipEnum[relation.relationshipType]
-                            : relation.relationshipType === 'SONSTIGES'
-                              ? relation?.value
-                              : BusinessRelationshipEnum[relation.relationshipType]
-                        }
-                        sx={{ borderRadius: '4px', background: '#666', color: '#fff' }}
-                      />
-                    </Box>
-                    <Box>
-                      <IconButton onClick={() => deleteRelationship(relation._id)}>
-                        <Icon icon="tabler:trash" style={{ color: '#f00' }} />
-                      </IconButton>
-                    </Box>
-                  </Stack>
-                );
-              })}
+                          sx={{ borderRadius: '4px', background: '#666', color: '#fff' }}
+                        />
+                      </Box>
+                      <Box>
+                        <IconButton onClick={() => deleteRelationship(relation._id)}>
+                          <Icon icon="tabler:trash" style={{ color: '#f00' }} />
+                        </IconButton>
+                      </Box>
+                    </Stack>
+                  );
+                })}
             </Box>
           )}
         </Box>

@@ -84,8 +84,10 @@ const Dashboard = () => {
       let res = await EuropaceLogin(data._id);
       if (res && res.success) {
         let otp = res.data.opt;
-        let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
-        window.open(url, 'blank');
+        if (otp) {
+          let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
+          window.open(url, 'blank');
+        }
       } else {
         toast.error('Europace login service is unavailable. Please try again');
       }

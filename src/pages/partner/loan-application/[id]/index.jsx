@@ -59,11 +59,19 @@ import ReAssignAgent from '@/views/components/forms/ReAssignAgent';
 import DialogAlert from '@/views/components/DialogAlert';
 import StageChange from '@/views/components/forms/StageChange';
 import configs from '@/configs/config';
+import AdditionInfoNoLiving from '@/views/pages/dashboard/partner/applicant/AdditionInfoNoLiving';
+import AdditionlInfoCar from '@/views/pages/dashboard/partner/applicant/AdditionlInfoCar';
+import Offers from '@/views/components/forms/applicantStep3/Offers';
+import { offerData } from '@/data/offer';
+import AdditionalInfoMHB from '@/views/pages/dashboard/partner/applicant/AdditionalInfoMHB';
+import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/AdditionalInfoING';
+import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalInfo';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
     household: true,
-    banking: true
+    banking: true,
+    offers: false
   });
   const [saving, setSaving] = useState(false);
   const [submitForms, setSubmitForms] = useState(false);
@@ -356,7 +364,6 @@ function LoanApplication({ id }) {
     }
 
     if (submitForms && Object.keys(changesData).length > 0) {
-     
       setSaving(true);
       setSubmitForms(false);
       saveLoanApplicationApi(id, changesData)
@@ -414,7 +421,7 @@ function LoanApplication({ id }) {
       financeRequirement: {
         ...prev.financeRequirement,
         finPurpose: {
-          ...prev.financeRequirement.finPurpose,
+          ...prev?.financeRequirement?.finPurpose,
           '@type': val
         }
       }
@@ -793,12 +800,46 @@ function LoanApplication({ id }) {
                             <Typography as="h4" fontSize={'15px'} fontWeight={600} mb={4}>
                               <Translations text="ADDITIONAL_INFORMATION" />
                             </Typography>
-                            <Box bgcolor={'#fff'} mb={3}>
+                            <Box>
                               <ErrorBoundary>
-                                <AdditionalInformation
-                                  submitForms={submitForms}
-                                  setSubmitForms={setSubmitForms}
-                                />
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionalInfoING
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionalInformation
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionalInfoMHB
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionlInfoCar
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
+                              </ErrorBoundary>
+                              <ErrorBoundary>
+                                <Box bgcolor={'#fff'} mb={3}>
+                                  <AdditionInfoNoLiving
+                                    submitForms={submitForms}
+                                    setSubmitForms={setSubmitForms}
+                                  />
+                                </Box>
                               </ErrorBoundary>
                             </Box>
                           </Box>
@@ -900,6 +941,31 @@ function LoanApplication({ id }) {
                       />
                     </Box>
                   </Box>
+                  <Box>
+                    <Stack
+                      direction="row"
+                      className="acc-head"
+                      mb={3}
+                      borderRadius={0.5}
+                      alignItems="center"
+                      color="#fff"
+                      p={2}
+                      sx={{
+                        backgroundColor: 'primary.main',
+                        cursor: 'pointer'
+                      }}>
+                      <Icon icon="tabler:chevron-down" width={22} />
+                      <Typography as="h4" color="inherit">
+                        <Translations text="REAL_ESTATE.ADDITIONAL_INFORMATION.ADDITIONAL_INFORMATION" />
+                      </Typography>
+                    </Stack>
+                    <Box className="">
+                      <ImmobileAdditionalInfo
+                        submitForms={submitForms}
+                        setSubmitForms={setSubmitForms}
+                      />
+                    </Box>
+                  </Box>
                 </CustomTabPanel>
 
                 <CustomTabPanel value={tabValue} index={2}>
@@ -963,6 +1029,35 @@ function LoanApplication({ id }) {
                   {...a11yProps(2)}
                 />
               </Tabs>
+            </Box>
+          </Box>
+          <Box mt={4}>
+            <Stack
+              direction="row"
+              gap={2}
+              mb={4}
+              alignItems="center"
+              color="#fff"
+              p={2}
+              borderRadius={0.5}
+              sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
+              onClick={() =>
+                setAccordian((prevState) => ({
+                  ...prevState,
+                  offers: !prevState.offers
+                }))
+              }>
+              <Box>
+                <Icon
+                  icon="tabler:chevron-down"
+                  width={22}
+                  style={!accordian.offers ? { rotate: '360deg' } : { rotate: '180deg' }}
+                />
+              </Box>
+              <Box>Angebote</Box>
+            </Stack>
+            <Box sx={accordian.offers ? { display: 'block' } : { display: 'none' }}>
+              <Offers offers={offerData} />
             </Box>
           </Box>
         </Grid>

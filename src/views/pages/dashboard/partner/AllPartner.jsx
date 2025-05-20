@@ -23,7 +23,7 @@ import {
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { countries, dateFormat, formatAddress } from '../../../../utils/hepler';
+import { countries, dateFormat, formatAddress, formatPhoneNumber } from '../../../../utils/hepler';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import {
@@ -492,7 +492,7 @@ const AllPartners = () => {
                           height="18"
                           style={{ marginRight: '5px' }}
                         />
-                        {row?.phoneNumber}
+                        {row?.phoneNumber ? formatPhoneNumber(row?.phoneNumber) : ''}
                       </Link>
                       <IconButton
                         onClick={() => handleCopy(row, 'phone')}
@@ -549,7 +549,11 @@ const AllPartners = () => {
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-        return <Typography as="span">{moment(row?.dob).format('MMM DD, YYYY')}</Typography>;
+        return (
+          <Typography as="span">
+            {row?.dob ? moment(row?.dob).format('MMM DD, YYYY') : '-'}
+          </Typography>
+        );
       }
     },
     {
@@ -981,6 +985,12 @@ const AllPartners = () => {
             disableSelectionOnClick
             loading={loading}
             rowsPerPageOptions={[10, 25, 50]}
+            localeText={{
+              MuiTablePagination: {
+                labelDisplayedRows: ({ from, to, count }) =>
+                  `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
+              }
+            }}
             // onPageSizeChange={handleChangeRowsPerPage}
           />
         </CardContent>

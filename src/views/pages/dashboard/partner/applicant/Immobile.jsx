@@ -11,7 +11,7 @@ import LeaseHold from '@/views/components/forms/applicantStep2/LeaseHold';
 import LandRegister from '@/views/components/landRegistration';
 import ParkingSpaces from '@/views/components/parkingBlock';
 import Translations from '@/layouts/components/Translations';
-import { FinancePurposeEnum, parsedLenders } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum, parsedLenders } from '@/utils/LoanAppEnums';
 import ImmoFormModernization from '@/views/components/forms/applicantStep2/ImmoFormModernization';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import ErrorBoundary from '@/services/ErrorBoundary';

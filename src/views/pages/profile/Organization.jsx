@@ -393,7 +393,14 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                 ) : (
                   <>
                     <Image
-                      src={logo?.viewUrl ? logo.viewUrl : DefaultLogo}
+                      src={
+                        logo?.viewUrl &&
+                        ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                          logo?.fileType
+                        )
+                          ? logo.viewUrl
+                          : DefaultLogo
+                      }
                       width={300}
                       height={150}
                       alt="logo"
@@ -690,7 +697,14 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                 ) : (
                   <>
                     <Image
-                      src={buildingImage?.viewUrl ? buildingImage.viewUrl : DefaultImage}
+                      src={
+                        buildingImage?.viewUrl &&
+                        ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                          buildingImage?.fileType
+                        )
+                          ? buildingImage.viewUrl
+                          : DefaultImage
+                      }
                       width={300}
                       height={150}
                       alt="logo"

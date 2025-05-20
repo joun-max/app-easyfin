@@ -9,6 +9,7 @@ import Spinner from 'src/@core/components/spinner';
 
 // ** Hook Imports
 import { useAuth } from 'src/hooks/useAuth';
+import configs from '@/configs/config';
 
 /**
  *  Set Home URL based on User Roles
@@ -22,7 +23,7 @@ const Home = () => {
   const auth = useAuth();
   const router = useRouter();
   useEffect(() => {
-    console.log('auth.user', auth.user);
+
     if (auth.user) {
       const homeRoute = getHomeRoute();
 
@@ -31,7 +32,7 @@ const Home = () => {
     }
   }, []);
 
-  return <Spinner sx={{ height: '100%' }} />
+  return <Spinner sx={{ height: '100%' }} />;
 };
 
 export default Home;

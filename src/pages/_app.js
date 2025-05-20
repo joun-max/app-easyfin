@@ -125,18 +125,25 @@ const App = (props) => {
   }, [router]);
 
   useEffect(() => {
-    const handleAppMessage = (event) => {
-      if (event.origin === `${configs.publicURL}`) {
-        localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
-        localStorage.setItem('userData', JSON.stringify(event.data.user));
+    // Run only on client
+    if (typeof window !== 'undefined') {
+      if (window.location.host !== configs.appHost) {
+        window.location.href = 'https://app.easyfin.io'; // redirect, don't open in new tab
       }
-    };
 
-    window.addEventListener('message', handleAppMessage);
+      const handleAppMessage = (event) => {
+        if (event.origin === configs.publicURL) {
+          localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
+          localStorage.setItem('userData', JSON.stringify(event.data.user));
+        }
+      };
 
-    return () => {
-      window.removeEventListener('message', handleAppMessage);
-    };
+      window.addEventListener('message', handleAppMessage);
+
+      return () => {
+        window.removeEventListener('message', handleAppMessage);
+      };
+    }
   }, []);
 
   // Check if the current page is a 404 page

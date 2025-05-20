@@ -72,7 +72,7 @@ const List = () => {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('caseId');
   const [selected, setSelected] = React.useState([]);
-  const [rowsPerPage, setRowsPerPage] = React.useState(25);
+  const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
   useEffect(() => {
     fetchLeads();
@@ -84,7 +84,7 @@ const List = () => {
 
   const fetchLeads = async () => {
     try {
-      let res = await getLeads(1);
+      let res = await getLeads(page + 1);
       if (res && res.success) {
         setRows(res?.data?.leads);
         setTotalRow(res?.data?.totalDocs);
@@ -167,7 +167,7 @@ const List = () => {
                   <TableRow key={idx}>
                     <TableCell>
                       <Typography as="p" variant="label1">
-                        {(page - 1) * rowsPerPage + idx + 1}
+                        {page * rowsPerPage + idx + 1}
                       </Typography>
                     </TableCell>
                     <TableCell>

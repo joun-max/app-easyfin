@@ -49,7 +49,7 @@ import {
   ExistingImmobilienUseEnum,
   FinancePurposeEnum,
   ImmobilientypEnum
-} from './LoanAppEnums ';
+} from './LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 
 export const getChangedValues = (obj1, obj2) => {
@@ -110,21 +110,36 @@ export const getCountryName = (code, type) => {
   return '-';
 };
 
-export const formatPhoneNumber = (phoneNumber) => {
-  if (!phoneNumber || typeof phoneNumber !== 'string') return '';
+export const formatPhoneNumber = (phone) => {
+  if (!phone) return '';
+  let phoneNumber = String(phone);
 
-  // Remove any non-digit characters from the phone number
-  const cleaned = phoneNumber.replace(/\D/g, '');
+  // Remove all non-digit characters
+  const digitsOnly = String(phoneNumber).replace(/\D/g, '');
 
-  // Ensure the cleaned phone number has the correct length
-  if (cleaned.length < 7) return phoneNumber;
+  let international;
 
-  // Format the phone number
-  const part1 = cleaned.slice(0, 4);
-  const part2 = cleaned.slice(4, 7);
-  const part3 = cleaned.slice(7);
+  if (phoneNumber.startsWith('+49')) {
+    international = digitsOnly.slice(2); // remove '+' but keep number
+  } else if (digitsOnly.startsWith('0')) {
+    international = digitsOnly.slice(1);
+  } else if (digitsOnly.startsWith('49')) {
+    international = digitsOnly.slice(2);
+  } else {
+    // Assume it's a German number missing the country code
+    international = digitsOnly;
+  }
 
-  return `${part1}-${part2} ${part3}`;
+  if (international.length < 9) return phoneNumber; // too short to format
+
+  // Format as +49 - XXX - XX XXX XX
+  const part1 = '+49';
+  const part2 = international.slice(0, 3); // e.g. 975
+  const part3 = international.slice(3, 5); // 48
+  const part4 = international.slice(5, 8); // 961
+  const part5 = international.slice(8); // 30
+
+  return `${part1} - ${part2} - ${part3} ${part4} ${part5}`;
 };
 
 export const groupByType = (array, key) => {

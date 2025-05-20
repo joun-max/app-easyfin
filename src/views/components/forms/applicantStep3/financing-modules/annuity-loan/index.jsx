@@ -34,7 +34,7 @@ import {
   FinancingModulesEnum,
   RepaymentRequestEnum,
   SpecialPaymentsEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import * as yup from 'yup';
 
@@ -1002,7 +1002,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                 <Typography as="p" variant="label4">
                   Tarif
                 </Typography>
-                
+
                 <ClickAwayListener onClickAway={terifClickAway}>
                   <FormControl sx={{ minWidth: '300px' }}>
                     <Button
@@ -1027,7 +1027,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   </FormControl>
                 </ClickAwayListener>
               </Grid>
-           
+
               {formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.desiredParameter &&
                 formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.desiredParameter.map(
                   (parameter, index) => {

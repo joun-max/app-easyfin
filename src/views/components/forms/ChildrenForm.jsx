@@ -144,7 +144,10 @@ function ChildrenForm({ formik }) {
             }`}
             name={`ismaintenance`}
             value={formik.values?.ismaintenance || formik.values?.maintenance || false}
-            onChange={formik.handleChange}>
+            onChange={(e) => {
+              formik.handleChange(e);
+              formik.setFieldValue('maintenance', false);
+            }}>
             <FormControlLabel
               sx={{ fontSize: '14px' }}
               // checked={formik.values.ismaintenance === false ? true : false}
@@ -165,7 +168,7 @@ function ChildrenForm({ formik }) {
           </RadioGroup>
         </FormControl>
       </Box>
-
+  
       {(formik.values.ismaintenance === 'true' || formik.values?.maintenance) && (
         <Box mb={4}>
           <WithToolTip
@@ -189,7 +192,7 @@ function ChildrenForm({ formik }) {
                 : ''
             }`}
             name="maintenance"
-            value={item?.maintenance}
+            value={formik.values?.maintenance}
             onChange={formik.handleChange}
           />
         </Box>
@@ -229,13 +232,14 @@ function ChildrenForm({ formik }) {
               control={<Radio />}
               label={<Translations text="APPLICANT1" />}
             />
-
-            <FormControlLabel
-              sx={{ fontSize: '14px' }}
-              value={applicantData.households?.['0'].applicants?.secondApplicant?.referenceId}
-              control={<Radio />}
-              label={<Translations text="APPLICANT2" />}
-            />
+            {applicantData.households?.['0'].applicants?.secondApplicant?.referenceId && (
+              <FormControlLabel
+                sx={{ fontSize: '14px' }}
+                value={applicantData.households?.['0'].applicants?.secondApplicant?.referenceId}
+                control={<Radio />}
+                label={<Translations text="APPLICANT2" />}
+              />
+            )}
           </RadioGroup>
         </FormControl>
       </Box>

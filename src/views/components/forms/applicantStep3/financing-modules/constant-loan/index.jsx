@@ -35,13 +35,12 @@ import {
   FinancingModulesEnum,
   RepaymentRequestEnum,
   SpecialPaymentsEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { BuildingSavingOption, serverDateFormat } from '@/utils/hepler';
 import TraficList from '../TraficList';
 
 function ConstantLoan({ close, editKey = undefined, amount, fmodule, provision }) {
- 
   const { applicantData, setApplicantData, calculationResults, setCaculationResults } = useAuth();
 
   const initialState = {

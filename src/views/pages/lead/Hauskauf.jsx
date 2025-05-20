@@ -16,7 +16,7 @@ import {
   Typography
 } from '@mui/material';
 import moment from '@/utils/momentWithLocale';
-import { MarriageStatusName } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum, MarriageStatusName } from '@/utils/LoanAppEnums';
 import { FormatNumber } from '@/utils/Formator';
 import { formatPhoneNumber } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
@@ -28,7 +28,7 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
   const [loading, setLoading] = useState(false);
   const [customerId, setCustomerId] = useState(null);
 
-  const createCustomer = async () => {
+  const createCustomer = async (ress) => {
     try {
       setLoading(true);
       let sentData = {
@@ -44,7 +44,7 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
           addresses: []
         }
       };
-      console.log(sentData);
+
       if (rawData?.personData?.email) {
         sentData?.data?.contacts.push({
           '@type': 'EMAIL',
@@ -76,6 +76,7 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
       if (res && res.success) {
         let id = res.data?.customer?._id;
         if (id) setCustomerId(id);
+        if (res) return id;
       }
     } catch (error) {
       console.log(error);
@@ -97,7 +98,7 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
         netIncome: rawData?.netIncome,
         propertyType: rawData?.typeOfProperty ?? undefined,
         finPurpose: {
-          '@type': 'KAUF',
+          '@type': FinancePurposeEnum.KAUF,
           purchasePrice: rawData?.purchasePrice,
           otherCosts: rawData?.additionalCost?.otherCosts
             ? {
@@ -108,8 +109,13 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
             : undefined
         }
       };
+      let cid = null;
 
-      await addLoanapp(sentData);
+      if (!details?.customerId) {
+        cid = createCustomer(true);
+      }
+
+      if (cid || details?.customerId) await addLoanapp(sentData, details?.customerId || cid);
     } catch (error) {
       console.log(error);
     } finally {
@@ -142,10 +148,13 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
       </Stack>
 
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-          {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-        </Button>
+        {!details?.customerId && (
+          <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
+            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+            {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+          </Button>
+        )}
+
         <Button variant="contained" size="small" onClick={createApplication}>
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
         </Button>

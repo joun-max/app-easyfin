@@ -9,7 +9,7 @@ import {
   ParkingSpaceRecordEnum,
   ParkingSpaceRentalRecordEnum,
   ParkingSpaceTypEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import { concat } from 'lodash';
 import Translations from '@/layouts/components/Translations';
 import {
@@ -65,7 +65,7 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
         importData?.financeObject?.immobilie?.parkingSpacesCapture
       );
     }
-   
+
     if (
       space?.['@type'] === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE ||
       space?.['@type']?.thirdPartyData === ParkingSpaceRecordEnum.VORHANDENE_STELLPLAETZE
@@ -75,7 +75,6 @@ function ParkingSpaces({ type, editIndex, submitForms, setSubmitForms }) {
         ? space?.parkingSpaces?.thirdPartyData
         : space?.parkingSpaces;
 
-     
       parkingMap.map((parking) => {
         if (parking.typ === ParkingSpaceTypEnum.STELLPLATZ) {
           formik.setFieldValue(

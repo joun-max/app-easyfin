@@ -14,7 +14,7 @@ import {
 import LocalServices from '@/services/LocalServices';
 import Translations from '@/layouts/components/Translations';
 import { loanApplicationStageApi, reAssignAgent } from '@/services/api/private';
-import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 
 const StageChange = ({ application, close, reload }) => {
   const [loading, setLoading] = useState(false);
@@ -40,7 +40,7 @@ const StageChange = ({ application, close, reload }) => {
       let res = await loanApplicationStageApi({ id: application.id, stage: values.stage });
       if (res && res.success) {
         close();
-        reload(true);
+        reload((prev) => !prev);
       } else {
         toast.error('Failed to update');
       }

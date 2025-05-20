@@ -35,7 +35,7 @@ import {
   ExtraBuildingSavingsBank,
   BuildingSocietyLoanDesiredParametersEnum,
   SpecialPaymentsEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { BuildingSavingOption, serverDateFormat } from '@/utils/hepler';
 import TraficList from '../TraficList';

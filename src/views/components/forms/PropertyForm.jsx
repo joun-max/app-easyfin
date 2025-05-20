@@ -18,7 +18,7 @@ import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 
-import { TypeOfUseEnum } from '@/utils/LoanAppEnums ';
+import { TypeOfUseEnum } from '@/utils/LoanAppEnums';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { mergeArraysWithDiffrences, mergeImmobileWithDifferences } from '@/utils/hepler';
 import FieldWithTooltip from '../FieldWithTooltip';
@@ -41,8 +41,6 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
 
     setState(filtered);
   };
-
-
 
   const initialState = {
     immobilie: {
@@ -166,7 +164,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
   });
   React.useEffect(() => {
     const plz = formik.values.immobilie?.address?.plz;
-    if (plz && plz.length>2) fetchZipCityData(plz, setCities);
+    if (plz && plz.length > 2) fetchZipCityData(plz, setCities);
   }, [formik.values.immobilie?.address?.plz]);
   React.useEffect(() => {
     setFormDirty(!!formik.dirty);

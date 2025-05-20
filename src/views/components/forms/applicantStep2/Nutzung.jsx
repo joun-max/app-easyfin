@@ -13,7 +13,7 @@ import {
 import React, { useEffect } from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { CommercialRegEnum, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
+import { CommercialRegEnum, TypeOfUseEnum } from '@/utils/LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 import { mergeImmobileObjects, mergeImmobileWithDifferences } from '@/utils/hepler';
 import FieldWithTooltip from '../../FieldWithTooltip';

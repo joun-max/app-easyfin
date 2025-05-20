@@ -30,7 +30,7 @@ import {
   LenderEnum,
   ProductProvidersEnum,
   ExistLoanRecordDARLEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 
 import Translations from '@/layouts/components/Translations';
 import { getLoanTypeName, mergeImmobileWithDifferences } from '@/utils/hepler';
@@ -394,7 +394,7 @@ function ExistingPropertyLoans({
                             sx={{ width: 300 }}
                             renderOption={(props, option) => {
                               const { key, ...optionProps } = props;
-                           
+
                               return (
                                 <Box key={key} component="li" {...optionProps}>
                                   {option.label}

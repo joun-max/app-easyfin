@@ -16,7 +16,7 @@ import {
   CircularProgress
 } from '@mui/material';
 import moment from '@/utils/momentWithLocale';
-import { MarriageStatusName } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum, LoanAppStagesEnum, MarriageStatusName } from '@/utils/LoanAppEnums';
 import { FormatNumber } from '@/utils/Formator';
 import { formatPhoneNumber } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
@@ -26,8 +26,7 @@ const Neubau = ({ details, convertCustomer }) => {
   const [loading, setLoading] = useState(false);
   const [customerId, setCustomerId] = useState(null);
 
-  const createCustomer = async () => {
-    console.log('asssssssssssssss');
+  const createCustomer = async (res) => {
     try {
       setLoading(true);
       let sentData = {
@@ -43,7 +42,7 @@ const Neubau = ({ details, convertCustomer }) => {
           addresses: []
         }
       };
-      console.log(sentData);
+
       if (rawData?.personData?.email) {
         sentData?.data?.contacts.push({
           '@type': 'EMAIL',
@@ -75,6 +74,7 @@ const Neubau = ({ details, convertCustomer }) => {
       if (res && res.success) {
         let id = res.data?.customer?._id;
         if (id) setCustomerId(id);
+        if (res) return id;
       }
     } catch (error) {
       alert(error);
@@ -82,6 +82,45 @@ const Neubau = ({ details, convertCustomer }) => {
       setLoading(false);
     }
   };
+
+  const createApplication = async () => {
+    try {
+      let sentData = {
+        advisorId: user.roleId,
+        address: {
+          street: rawData?.personData?.address?.street ?? '',
+          plz: rawData?.personData?.address?.plz ?? '',
+          ort: rawData?.personData?.address?.ort ?? ''
+        },
+        employmentStatus: rawData?.employment,
+        netIncome: rawData?.netIncome,
+        propertyType: rawData?.typeOfProperty ?? undefined,
+        finPurpose: {
+          '@type': FinancePurposeEnum.KAUF_NEUBAU_VOM_BAUTRAEGER,
+          purchasePrice: rawData?.purchasePrice,
+          otherCosts: rawData?.additionalCost?.otherCosts
+            ? {
+                otherCosts: {
+                  amount: rawData?.additionalCost?.otherCosts
+                }
+              }
+            : undefined
+        }
+      };
+      let cid = null;
+
+      if (!details?.customerId) {
+        cid = createCustomer(true);
+      }
+
+      if (cid || details?.customerId) await addLoanapp(sentData, details?.customerId || cid);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Stack direction="row">

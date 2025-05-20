@@ -13,7 +13,7 @@ import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import { useFormik } from 'formik';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
-import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums ';
+import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
 
 function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
   const {

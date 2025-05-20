@@ -23,7 +23,7 @@ import { CreateLoanApplicationApi, partnerAllActiveApi } from '@/services/api/pr
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
-import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
+import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums';
 import { generateOptions } from '@/utils/hepler';
 
 function CreateLoan({ close, customers, reload, partners, tree }) {
@@ -110,6 +110,7 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
   };
 
   const getAdvisorName = () => {
+    // debugger;
     let match = partners.find((partner) => partner?.id === formik.values?.advisor);
 
     if (match) {
@@ -119,6 +120,12 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
       return LocalServices.getServices('user').name;
     }
   };
+
+  useEffect(() => {
+    if (LocalServices.getServices('user')?.roleId) {
+      formik.setFieldValue('advisor', LocalServices.getServices('user')?.roleId);
+    }
+  }, []);
 
   return (
     <>
@@ -147,9 +154,9 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
                     getOptionLabel={(option) => option.name || ''}
                     renderOption={(props, option) => (
                       <Box component="li" {...props}>
-                        <Typography as="p">{option.name}</Typography>
+                        <Typography as="p">{option?.name}</Typography>
                         <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
-                          ({option.email})
+                          {option?.email ? `(${option.email})` : ''}
                         </Typography>
                       </Box>
                     )}
@@ -210,7 +217,11 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
               fullWidth
               position="relative"
               error={formik.touched.advisor && Boolean(formik.errors.advisor)}>
-              <Select native name="advisor" value={getAdvisorName()} onChange={formik.handleChange}>
+              <Select
+                native
+                name="advisor"
+                value={formik.values.advisor}
+                onChange={formik.handleChange}>
                 <option value={LocalServices.getServices('user').roleId}>
                   {LocalServices.getServices('user').name}
                 </option>

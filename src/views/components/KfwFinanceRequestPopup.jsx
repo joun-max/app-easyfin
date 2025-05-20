@@ -1,6 +1,6 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
-import { RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
+import { RepaymentRequestEnum } from '@/utils/LoanAppEnums';
 import { Icon } from '@iconify/react';
 import {
   Grid,
@@ -43,8 +43,7 @@ function KfwFinanceRequestPopup({ formik, close, duration, rate }) {
       <Grid container spacing={4}>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-          <Translations text="PLAN_OBJECT_DATA.KFW.DURATION" />
-
+            <Translations text="PLAN_OBJECT_DATA.KFW.DURATION" />
           </Typography>
           <RadioGroup
             name="duration"
@@ -150,7 +149,7 @@ function KfwFinanceRequestPopup({ formik, close, duration, rate }) {
         </Grid>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-          <Translations text="PLAN_OBJECT_DATA.KFW.REPAYMENT_FREE_STARTUP" />
+            <Translations text="PLAN_OBJECT_DATA.KFW.REPAYMENT_FREE_STARTUP" />
           </Typography>
           <RadioGroup
             name="repayment-year"
@@ -214,7 +213,7 @@ function KfwFinanceRequestPopup({ formik, close, duration, rate }) {
         </Grid>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-           <Translations text="PLAN_OBJECT_DATA.KFW.FIXED_INTEREST_RATE" />
+            <Translations text="PLAN_OBJECT_DATA.KFW.FIXED_INTEREST_RATE" />
           </Typography>
           <RadioGroup
             name="fixed-interest-rate"
@@ -262,7 +261,7 @@ function KfwFinanceRequestPopup({ formik, close, duration, rate }) {
         </Grid>
         <Grid item xs={6}>
           <Typography as="p" variant="label2">
-          <Translations text="PLAN_OBJECT_DATA.KFW.FINAL_DUE" />
+            <Translations text="PLAN_OBJECT_DATA.KFW.FINAL_DUE" />
           </Typography>
           <RadioGroup
             name="finalDue"

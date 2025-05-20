@@ -216,7 +216,7 @@ const AppBarContent = (props) => {
               </svg>
             </IconButton>
           </Tooltip>
-          <UserDropdown settings={settings} />
+          <UserDropdown settings={settings} toggleFullscreen={toggleFullscreen} />
         </Box>
       </Box>
       <Drawer
@@ -246,7 +246,7 @@ const AppBarContent = (props) => {
             </IconButton>
           </Stack>
           <Page titleSection={false} recentActivity={recentActivity} more={false} company={true} />
-          
+
           {recentActivity &&
             ((recentActivity.older && Object.keys(recentActivity.older).length > 0) ||
               (recentActivity.yesterday && recentActivity.yesterday.length > 0) ||

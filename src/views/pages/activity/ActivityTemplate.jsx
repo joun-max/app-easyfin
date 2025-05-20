@@ -1,4 +1,4 @@
-import { EventTypeEnum, EventTypeName, LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import { EventTypeEnum, EventTypeName, LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import AddressAdded from '@/views/components/activity/customer/AddressAdded';
 import AddressDeleted from '@/views/components/activity/customer/AddressDeleted';
 import AddressEdited from '@/views/components/activity/customer/AddressEdited';

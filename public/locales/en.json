@@ -80,6 +80,11 @@
     "BASIC_NFO": "Basic information",
     "CONTACT": "Contact",
     "ACTIVITY": "Activity",
+    "INVITED_BY": "Invited by",
+    "INVITES": "Invites",
+    "INVITE": "Invite",
+    "NEW": "new",
+    "SEARCH": "Search",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",
@@ -96,9 +101,11 @@
       "FATHER": "FATHER",
       "MOTHER": "MOTHER",
       "SISTER": "Sister",
-      "BROTHER":"Brother",
+      "BROTHER": "Brother",
       "DAUGHTER": "DAUGHTER",
       "SON": "SON",
+      "HUSBAND": "Husband",
+      "WIFE": "Wife",
       "BUSINESS_PARTNER": "BUSINESS_PARTNER",
       "FRIEND": "FRIEND",
       "REFERRED_BY": "REFERRED_BY",
@@ -231,7 +238,8 @@
     "HOUSEHOLD": "haushalte",
     "GENDER": {
       "HERR": "Mr.",
-      "FRAU": "Women"
+      "FRAU": "Mrs.",
+      "DIVERSE": "Other"
     },
     "DOB": "Date of birth",
     "BIRTH_PLACE": "Birth place",
@@ -374,6 +382,10 @@
       "NO_PROPERTY_AVAILABLE": "No property available",
       "ADDITIONAL_PROPERTY_DETAILS": "Additional property details",
       "COLLECT_ADDITIONAL_DATA": "Collect additional data"
+    },
+    "ADDITIONAL_INFORMATION": {
+      "CARS": "Number of cars in the household",
+      "COSTOFLIVING": "Cost of living"
     }
   },
   "REAL_ESTATE": {

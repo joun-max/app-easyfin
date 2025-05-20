@@ -6,7 +6,7 @@ import {
 } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import { JobTitleEnum, NoOfSalariesPerYearEnum } from '@/utils/LoanAppEnums ';
+import { JobTitleEnum, NoOfSalariesPerYearEnum } from '@/utils/LoanAppEnums';
 import { applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
 import {
@@ -36,7 +36,7 @@ import moment from '@/utils/momentWithLocale';
 import FieldWithTooltip from '../FieldWithTooltip';
 
 function Applicant1({ submitForms, setSubmitForms, collectData }) {
-  const { applicantData, setFormDirty, importData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const firstApplicantNewData = importData?.households?.[0]?.applicants?.firstApplicant;
   const uid = new ShortUniqueId();
   const [cities, setCities] = useState([]);
@@ -898,7 +898,30 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
                     className="border_0 c_input"
                     name="financialData.occupation['@type']"
                     value={formik.values?.financialData?.occupation?.['@type'] || ''}
-                    onChange={formik.handleChange}>
+                    onChange={(e) => {
+                      formik.handleChange(e);
+
+                      setApplicantData((prevState) => ({
+                        ...prevState,
+                        households: prevState.households.map((household) => ({
+                          ...household,
+                          applicants: {
+                            ...household.applicants, // Preserve other applicants data
+                            firstApplicant: {
+                              ...household.applicants?.firstApplicant,
+                              financialData: {
+                                ...household?.applicantData?.firstApplicant?.financialData,
+                                occupation: {
+                                  ...household?.applicantData?.firstApplicant?.financialData
+                                    ?.occupation,
+                                  '@type': e.target.value
+                                }
+                              }
+                            }
+                          }
+                        }))
+                      }));
+                    }}>
                     <MenuItem value="">
                       --
                       <Translations text="COMMON.SELECT" />

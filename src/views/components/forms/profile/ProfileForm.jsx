@@ -302,7 +302,14 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
                   {profileImage ? (
                     <>
                       <Image
-                        src={profileImage?.viewUrl ? profileImage?.viewUrl : DefaultProfile}
+                        src={
+                          profileImage?.viewUrl &&
+                          ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                            profileImage?.fileType
+                          )
+                            ? profileImage?.viewUrl
+                            : DefaultProfile
+                        }
                         fill={1}
                         size={150}
                         alt={'Profile picture'}
@@ -395,19 +402,19 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
                       onChange={onChange}>
                       <FormControlLabel
                         sx={{ fontSize: '14px' }}
-                        value="Herr"
+                        value="HERR"
                         control={<Radio />}
                         label="Herr"
                       />
                       <FormControlLabel
                         sx={{ fontSize: '14px' }}
-                        value="Frau"
+                        value="FRAU"
                         control={<Radio />}
                         label="Frau"
                       />
                       <FormControlLabel
                         sx={{ fontSize: '14px' }}
-                        value="Divers"
+                        value="DIVERS"
                         control={<Radio />}
                         label="Divers"
                       />

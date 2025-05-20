@@ -14,7 +14,7 @@ import { Icon } from '@iconify/react';
 import { CsTextField } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { FinancingModulesEnum } from '@/utils/LoanAppEnums ';
+import { FinancingModulesEnum } from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 
 function PersonalLoan({ close, editKey = undefined, amount, fmodule, provision }) {

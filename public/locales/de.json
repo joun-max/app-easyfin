@@ -80,6 +80,11 @@
     "BASIC_NFO": "Basis Informationen",
     "CONTACT": "Kontakt",
     "ACTIVITY": "AKTIVITÄT",
+    "INVITED_BY":"Eingeladen von",
+    "INVITES":"Einladungen",
+    "INVITE":"Einladen",
+    "NEW":"einladen",
+    "SEARCH":"Suchen",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -98,8 +103,10 @@
       "MOTHER": "Mutter",
       "SISTER": "Schwester",
       "BROTHER": "Bruder",
-      "DAUGHTER": "Tochte",
+      "DAUGHTER": "Tochter",
       "SON": "Sohn",
+      "HUSBAND": "Ehemann",
+      "WIFE": "Ehefrau",
       "INHABER": "Inhaber",
       "GESCHAEFTSFUEHRER": "Geschäftsführer",
       "GESCHAEFTSFUEHRER_GESELLSCHAFTER": "Geschäftsführer-Gesellschafter",
@@ -230,7 +237,8 @@
     "HOUSEHOLD": "Haushalt",
     "GENDER": {
       "HERR": "Herr",
-      "FRAU": "Frau"
+      "FRAU": "Frau",
+      "DIVERSE": "Diverse"
     },
     "DOB": "Geburtsdatum",
     "BIRTH_PLACE": "Geburtsort",
@@ -336,6 +344,10 @@
       "INSTALLMENT_LOAN_LEASING": "Ratenkredit/Leasing",
       "PRIVATE_LOAN": "Privatkredit",
       "OTHER_LIABILITIES": "Andere Verbindlichkeiten"
+    },
+    "ADDITIONAL_INFORMATION": {
+      "CARS": "Anzahl der KFZ im Haushalt",
+      "COSTOFLIVING": "Lebenshaltungskosten"
     },
     "FORM_FIELDS": {
       "CREDIT": "Kredit",
@@ -461,7 +473,7 @@
       "HOW_COMMMERCIAL_AREA_USED": "Wie wird die Gewerbefläche genutzt?"
     },
     "ADDITIONAL_INFORMATION": {
-      "ADDITIONAL_INFORMATION": "Zusätzliche Angaben",
+      "ADDITIONAL_INFORMATION": "Zusatzangaben",
       "FURNISHING": "Ausstattung",
       "ADDITIONAL_OPTIONS": {
         "OPTION_1": "Stark gehoben",

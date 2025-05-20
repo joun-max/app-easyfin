@@ -71,7 +71,7 @@ import moment from '@/utils/momentWithLocale';
 import LoanListHeader from './LoanListHeader';
 import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
-import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 
 const NewApplicants = ({ customers, partners }) => {
@@ -87,7 +87,7 @@ const NewApplicants = ({ customers, partners }) => {
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
-  const [filters, setFilters] = useState({ advisor: [LocalServices.getServices('user').roleId] });
+  const [filters, setFilters] = useState({});
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
@@ -195,8 +195,23 @@ const NewApplicants = ({ customers, partners }) => {
   const getApplications = async (p) => {
     //mock.restore()
     // setLoading(true);
+
     try {
-      loanApplicationApi(p + 1, q, filters, rowsPerPage)
+      const sentFilters =
+        Object.keys(filters).length > 0
+          ? Object.entries(filters).reduce((acc, [key, value]) => {
+              console.log(key, value);
+              if (key === 'advisor' && value?.includes?.('All')) {
+                acc[key] = [];
+              } else {
+                acc[key] = value;
+              }
+              return acc;
+            }, {})
+          : {};
+
+      console.log(sentFilters);
+      loanApplicationApi(p + 1, q, sentFilters, rowsPerPage)
         .then((res) => {
           if (res && res.success) {
             setViewLoading(false);
@@ -218,7 +233,7 @@ const NewApplicants = ({ customers, partners }) => {
         });
     } catch (error) {
       setViewLoading(false);
-
+      console.log(error);
       setLoading(false);
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
@@ -355,7 +370,7 @@ const NewApplicants = ({ customers, partners }) => {
       setViewLoading(false);
       // getApplicationsKanbanView(page);
     }
-  }, [q, memoizedFilters, limit, route.query, alignment]);
+  }, [q, memoizedFilters, limit, route.query, alignment, reload]);
 
   useEffect(() => {
     console.log('effect3', route);

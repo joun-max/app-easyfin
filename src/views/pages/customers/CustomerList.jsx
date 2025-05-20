@@ -30,10 +30,18 @@ import LeadForm from '@/views/components/forms/LeadForm';
 import Translations from '@/layouts/components/Translations';
 import { customersListApi } from '@/services/api/private';
 import { useRouter } from 'next/router';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { Tab } from 'react-bootstrap';
 import moment from '@/utils/momentWithLocale';
-import { countries, dateFormat, formatAddress2, getCountryName } from '@/utils/hepler';
+import {
+  countries,
+  dateFormat,
+  formatAddress2,
+  formatPhoneNumber,
+  getCountryName
+} from '@/utils/hepler';
+import DialogAlert from '@/views/components/DialogAlert';
+import { deleteHard, deletesoft } from '@/services/api/private/Customer';
 
 const CustomerList = () => {
   const theme = useTheme();
@@ -42,6 +50,7 @@ const CustomerList = () => {
   const [orderBy, setOrderBy] = React.useState('_id');
   const [selected, setSelected] = React.useState([]);
   const [loading, setLoading] = useState(true);
+  const [actionLoading, setActinLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
   const [page, setPage] = React.useState(0);
@@ -49,16 +58,21 @@ const CustomerList = () => {
   const { q, limit, view } = route.query;
   const [rowsPerPage, setRowsPerPage] = React.useState(limit || 10);
   const [reload, setReload] = useState(false);
+  const [activeRow, setActiveRow] = useState(null);
   const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
+  const [anchorElMenu, setAnchorElMenu] = React.useState({});
   const [anchorElContact, setAnchorElContact] = React.useState({});
-  const [savingLoading, setSavingLoading] = useState(false);
+
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copiedTelephone, setCopiedTelephone] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [filters, setFilters] = useState({});
   const tableRef = useRef(null);
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
@@ -69,11 +83,20 @@ const CustomerList = () => {
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
   };
+  const handleActionMenuClick = (id, event) => {
+    setAnchorElMenu((prev) => ({ ...prev, [id]: event.currentTarget }));
+  };
+  const handleActionMenuClose = (id) => {
+    setAnchorElMenu((prev) => ({ ...prev, [id]: null }));
+  };
   const handleContactClick = (id, event) => {
     setAnchorElContact((prev) => ({ ...prev, [id]: event.currentTarget }));
   };
   const handleContactClose = (id) => {
     setAnchorElContact((prev) => ({ ...prev, [id]: null }));
+  };
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
   };
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
@@ -102,8 +125,10 @@ const CustomerList = () => {
   };
 
   const handleChangeRowsPerPage = (event) => {
+    setCachedPages({});
     setRowsPerPage(parseInt(event.target.value));
     setPage(0);
+
     let path = route.pathname;
     let query = route.query;
     route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
@@ -215,6 +240,13 @@ const CustomerList = () => {
         setCopiedPhone(false);
       }, 1500);
     }
+    if (val && type === 'telephone') {
+      navigator.clipboard.writeText(val);
+      setCopiedTelephone(true);
+      setTimeout(() => {
+        setCopiedTelephone(false);
+      }, 1500);
+    }
   };
 
   const getContacts = (contacts) => {
@@ -231,6 +263,42 @@ const CustomerList = () => {
       return contacts.find((contact) => contact['@type'] === type);
     }
     return null; // Return null if contacts is undefined or empty
+  };
+
+  const removeSpace = (value) => {
+    if (value) {
+      return value.split(' ').join('');
+    } else {
+      return '';
+    }
+  };
+
+  const deleteCustomer = async (id) => {
+    setActinLoading(true);
+    try {
+      let res;
+      // if (process.env.NODE_ENV === 'development') {
+      //   res = await deleteHard(id);
+      // } else {
+      res = await deletesoft(id);
+      // }
+      if (res && res.success) {
+        setDeleteConfermation(false);
+
+        toast.success('Successfully deleted the customer');
+        setReload((prev) => !prev);
+      } else {
+        if (res && !res.success && res?.response?.data?.error) {
+          toast.error(res?.response?.data?.error?.message);
+        } else {
+          toast.error('Failed to delete customer');
+        }
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setActinLoading(false);
+    }
   };
 
   return (
@@ -259,7 +327,7 @@ const CustomerList = () => {
           <TextField
             fullWidth
             size="small"
-            placeholder="Business / Kunde"
+            placeholder="Kunde"
             value={searchQuery}
             onChange={handleSearchFilter}
             onKeyDown={(e) => {
@@ -461,7 +529,8 @@ const CustomerList = () => {
                                 <Icon icon="line-md:email" width="25" height="25" />
                               </Typography>
                             )}
-                            {checkContactType(row?.profileId?.data?.contacts, 'MOBILE') && (
+                            {(checkContactType(row?.profileId?.data?.contacts, 'MOBILE') ||
+                              checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')) && (
                               <Typography
                                 as="p"
                                 // href={`tel:${row.phone}`}
@@ -533,7 +602,7 @@ const CustomerList = () => {
                                       handleActionClose(row.id, e);
                                     }}>
                                     <Link
-                                      href={`tel:${checkContactType(row?.profileId?.data?.contacts, 'MOBILE')?.value}`}
+                                      href={`tel:${removeSpace(checkContactType(row?.profileId?.data?.contacts, 'MOBILE')?.value)}`}
                                       style={{ display: 'block' }}>
                                       <Icon
                                         icon="ant-design:mobile-outlined"
@@ -542,10 +611,14 @@ const CustomerList = () => {
                                         style={{ marginRight: '5px' }}
                                       />
 
-                                      {
-                                        checkContactType(row?.profileId?.data?.contacts, 'MOBILE')
-                                          ?.value
-                                      }
+                                      {checkContactType(row?.profileId?.data?.contacts, 'MOBILE')
+                                        ? formatPhoneNumber(
+                                            checkContactType(
+                                              row?.profileId?.data?.contacts,
+                                              'MOBILE'
+                                            )?.value
+                                          )
+                                        : ''}
                                     </Link>
                                     <IconButton
                                       onClick={() =>
@@ -572,7 +645,7 @@ const CustomerList = () => {
                                       handleActionClose(row.id, e);
                                     }}>
                                     <Link
-                                      href={`tel:${checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')?.value}`}
+                                      href={`tel:${removeSpace(checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')?.value)}`}
                                       style={{ display: 'block' }}>
                                       <Icon
                                         icon="tabler:phone"
@@ -581,12 +654,14 @@ const CustomerList = () => {
                                         style={{ marginRight: '5px' }}
                                       />
 
-                                      {
-                                        checkContactType(
-                                          row?.profileId?.data?.contacts,
-                                          'TELEPHONE'
-                                        )?.value
-                                      }
+                                      {checkContactType(row?.profileId?.data?.contacts, 'TELEPHONE')
+                                        ? formatPhoneNumber(
+                                            checkContactType(
+                                              row?.profileId?.data?.contacts,
+                                              'TELEPHONE'
+                                            )?.value
+                                          )
+                                        : ''}
                                     </Link>
                                     <IconButton
                                       onClick={() =>
@@ -601,7 +676,7 @@ const CustomerList = () => {
                                       size="small"
                                       style={{ marginLeft: '15px' }}>
                                       <Icon
-                                        icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
+                                        icon={copiedTelephone ? 'mdi:check' : 'mdi:content-copy'}
                                         width="18"
                                         height="18"
                                       />
@@ -693,7 +768,14 @@ const CustomerList = () => {
                         </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
                           {row?.profileId?.data?.['@type'] ? (
-                            <Typography as="p" variant="label2">
+                            <Typography
+                              as="p"
+                              variant="label2"
+                              className={
+                                row?.profileId?.data?.['@type'] === 'GENERAL'
+                                  ? 'custumer-type-chip custumer-type-chip-general'
+                                  : 'custumer-type-chip custumer-type-chip-business'
+                              }>
                               {row?.profileId?.data?.['@type'] === 'GENERAL'
                                 ? 'Privatkunde'
                                 : 'Geschäftskunde'}
@@ -797,6 +879,35 @@ const CustomerList = () => {
                                   <Icon icon="tabler:edit" />
                                 </IconButton>
                               </Link>
+                              <IconButton
+                                id="basic-button"
+                                onClick={(e) => handleActionMenuClick(row?._id, e)}>
+                                <Icon icon="bi:three-dots-vertical" />
+                              </IconButton>
+                              <Menu
+                                id={`b-${row?._id}`}
+                                anchorEl={anchorElMenu[row?._id]}
+                                open={Boolean(anchorElMenu[row?._id])}
+                                onClose={(e) => handleActionMenuClose(row?._id, e)}
+                                MenuListProps={{
+                                  'aria-labelledby': 'basic-button'
+                                }}>
+                                <MenuItem
+                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    handleOpenDeleteConfirmation(true);
+                                    handleActionMenuClose(row?._id, e);
+                                  }}>
+                                  <Icon
+                                    icon="tabler:trash"
+                                    width="18px"
+                                    height="18px"
+                                    style={{ marginRight: '8px' }}
+                                  />{' '}
+                                  Delete
+                                </MenuItem>
+                              </Menu>
                             </Stack>
                           </>
                         </TableCell>
@@ -824,9 +935,10 @@ const CustomerList = () => {
             )}
           </Table>
         </TableContainer>
-        <Backdrop open={savingLoading}>
+        <Backdrop open={actionLoading} sx={{ zIndex: 1000 }}>
           <CircularProgress />
         </Backdrop>
+        <ToastContainer position="bottom-left" />
         <TablePagination
           labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
           labelDisplayedRows={({ from, to, count }) =>
@@ -870,6 +982,17 @@ const CustomerList = () => {
         </Stack>
         <LeadForm close={newApplicantForm} reload={setReload} />
       </Drawer>
+
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => deleteCustomer(activeRow?._id)}
+      />
     </>
   );
 };
@@ -891,7 +1014,7 @@ const headCells = [
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: 'Business / Kunde',
+    label: ' Kunde',
     width: '150px',
     position: {}
   },
@@ -913,7 +1036,7 @@ const headCells = [
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: 'Type',
+    label: 'Kunde Type',
     width: '120px',
     position: {}
   },

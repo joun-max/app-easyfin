@@ -321,3 +321,34 @@ export const updateOverviewApi = (id, data) => {
       return err;
     });
 };
+
+/*
+ *
+ *
+ * Delete application
+ *
+ */
+export const deletesoft = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/customers/${id}/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const deleteHard = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/customers/${id}/hard-delete`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

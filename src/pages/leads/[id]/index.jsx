@@ -1,7 +1,7 @@
 import Translations from '@/layouts/components/Translations';
 import { CreateLoanApplicationApi, leadDetails } from '@/services/api/private';
 import { createNewCustomer } from '@/services/api/private/Customer';
-import { leadEnum } from '@/utils/LoanAppEnums ';
+import { leadEnum } from '@/utils/LoanAppEnums';
 import Hauskauf from '@/views/pages/lead/Hauskauf';
 import Neubau from '@/views/pages/lead/Neubau';
 import Umschuldung from '@/views/pages/lead/Umschuldung';
@@ -56,8 +56,8 @@ const LeadDetails = () => {
     }
   };
 
-  const addLoanapp = async (data) => {
-    CreateLoanApplicationApi(id, data)
+  const addLoanapp = async (data, customerId) => {
+    CreateLoanApplicationApi(customerId, data)
       .then((res) => {
         if (res && res.success) {
           m;

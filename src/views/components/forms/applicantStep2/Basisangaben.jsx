@@ -19,12 +19,12 @@ import {
   CustomeToolTip
 } from '@/@core/components/styledComponents';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 
 import Translations from '@/layouts/components/Translations';
-import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum } from '@/utils/LoanAppEnums';
 import { Icon } from '@iconify/react';
 import { mergeImmobileObjects, mergeImmobileWithDifferences } from '@/utils/hepler';
 import FieldWithTooltip from '../../FieldWithTooltip';
@@ -123,6 +123,19 @@ function Basisangaben({
       }
     }
   });
+
+  React.useEffect(() => {
+    formik.setFieldValue(
+      'immobilie.typ.plotSize',
+      applicantData?.financeObject?.immobilie?.typ?.plotSize
+    );
+  }, [applicantData?.financeObject?.immobilie?.typ?.plotSize]);
+
+  useEffect(() => {
+    if (!applicantData?.financeObject?.immobilie?.typ?.['@type']) {
+      formik.setFieldValue('immobilie.typ["@type"]', 'IMMOBILIE_OHNE_TYP');
+    }
+  }, []);
 
   React.useEffect(() => {
     const plz = formik.values?.immobilie?.address?.plz;
@@ -400,7 +413,22 @@ function Basisangaben({
                     ? formik.values?.immobilie?.server?.typ?.plotSize
                     : formik.values?.immobilie?.typ?.plotSize
                 }
-                onChange={formik.handleChange}
+                onChange={(e) => {
+                  formik.handleChange(e);
+                  setApplicantData((prevState) => ({
+                    ...prevState,
+                    financeObject: {
+                      ...prevState.financeObject,
+                      immobilie: {
+                        ...prevState.financeObject?.immobilie,
+                        typ: {
+                          ...prevState.financeObject?.immobilie?.typ,
+                          plotSize: e.target.value
+                        }
+                      }
+                    }
+                  }));
+                }}
                 InputProps={{
                   endAdornment: (
                     <InputAdornment position="end">

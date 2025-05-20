@@ -41,7 +41,7 @@ import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
-import { RelationshipEnum } from '@/utils/LoanAppEnums ';
+import { RelationshipEnum, relationshipOptions } from '@/utils/LoanAppEnums';
 
 function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);
@@ -50,8 +50,11 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
   const [importId, setImportId] = useState(null);
   const [europaceData, setEuropaceData] = useState(null);
   const router = useRouter();
-  const [relation, setRelation] = useState('');
-  const [otherRelation, setOtherRelation] = useState('');
+  const [relation, setRelation] = useState({
+    imFirst: '',
+    imSecond: ''
+  });
+  const [otherRelation, setOtherRelation] = useState({});
   const initialState = {
     service: 'BAUFI_SMART',
     account: '',
@@ -134,7 +137,8 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             close();
             setReload((prev) => !prev);
           } else {
-            router.push('/partner/applicants');
+            setReload((prev) => !prev);
+            // router.push('/partner/applicants');
           }
         } else {
           setSaveLoading(false);
@@ -276,7 +280,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                       width={400}
                       height={200}
                       alt="vorgangsnummner1"
-                      style={{ width: '100%', height: 'auto' }}
+                      style={{ width: '100%', height: '135px' }}
                     />
                   </Box>
                 </Grid>
@@ -287,7 +291,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                       width={400}
                       height={200}
                       alt="vorgangsnummner2"
-                      style={{ width: '100%', height: 'auto' }}
+                      style={{ width: '100%', height: '82px' }}
                     />
                   </Box>
                   <Box>
@@ -296,7 +300,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                       width={400}
                       height={200}
                       alt="vorgangsnummner3"
-                      style={{ width: '100%', height: 'auto' }}
+                      style={{ width: '100%', height: '80px' }}
                     />
                   </Box>
                 </Grid>
@@ -340,7 +344,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             setNext={setNext}
             importSave={importData}
             newData={europaceData}
-            loading={loading}
+            loading={saveLoading}
             relation={relation}
             setRelation={setRelation}
             otherRelation={otherRelation}
@@ -369,6 +373,34 @@ const ImportPreview = ({
   otherRelation,
   setOtherRelation
 }) => {
+  const [errors, setErrors] = useState({});
+  const [showErrors, setShowErrors] = useState(true);
+
+  useEffect(() => {
+    if (
+      !relation.imFirst &&
+      newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName
+    )
+      setErrors((prev) => ({ ...prev, imFirst: 'Field is required' }));
+    if (
+      !relation.imSecond &&
+      newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName
+    ) {
+      setErrors((prev) => ({ ...prev, imSecond: 'Field is required' }));
+    }
+
+    if (
+      newData?.households?.['0']?.childCapture?.children &&
+      newData?.households?.['0']?.childCapture?.children.length > 0
+    ) {
+      newData?.households?.['0']?.childCapture?.children.forEach((child, index) => {
+        if (!relation[`child_${index}`]) {
+          setErrors((prev) => ({ ...prev, [`child_${index}`]: 'Field is required' }));
+        }
+      });
+    }
+  }, []);
+
   return (
     <>
       <Grid container spacing={4}>
@@ -377,137 +409,270 @@ const ImportPreview = ({
             <Translations text="APPLICANT" />
           </Typography>
         </Grid>
-        <Grid item xs={12} sm={6}>
-          <Box
-            border="1px solid #c7c4c4"
-            borderRadius={1}
-            p={2}
-            sx={{ display: 'flex', flexDirection: 'row', gap: 1, alignItems: 'center' }}>
-            <Box>
-              <Icon icon="lets-icons:user-fill" width={22} />
-            </Box>
-            <Box>
-              <Typography as="p">
-                {
-                  newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person
-                    ?.firstName
-                }{' '}
-                {newData?.households?.[0]?.applicants?.firstApplicant?.personData?.person?.lastName}
-              </Typography>
-              <Typography as="p" variant="label4" color="secondary">
-                <Translations text="APPLICANT" /> 1
-              </Typography>
-            </Box>
-          </Box>
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
-            ?.firstName && (
+        <Grid item xs={12}>
+          <Stack direction="row" alignItems={'center'} gap={3} mb={2}>
             <Box
               border="1px solid #c7c4c4"
               borderRadius={1}
-              p={2}
-              sx={{ display: 'flex', flexDirection: 'row', gap: 3, alignItems: 'center' }}>
+              p={1.9}
+              sx={{ display: 'flex', flex: 1, flexDirection: 'row', gap: 1, alignItems: 'center' }}>
               <Box>
                 <Icon icon="lets-icons:user-fill" width={22} />
               </Box>
               <Box>
                 <Typography as="p">
                   {
-                    newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                    newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person
                       ?.firstName
                   }{' '}
-                  {newData?.households?.[0]?.applicants?.secondApplicant?.personData?.person
-                    ?.lastName ?? ''}
+                  {
+                    newData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                      ?.lastName
+                  }
                 </Typography>
                 <Typography as="p" variant="label4" color="secondary">
-                  <Translations text="APPLICANT" /> 2
+                  <Translations text="APPLICANT" /> 1
                 </Typography>
               </Box>
             </Box>
+            {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+              ?.firstName && (
+              <Box sx={{ flex: 0.4 }}>
+                <FormControl fullWidth size="large" error={showErrors && Boolean(errors?.imFirst)}>
+                  <Typography variant="label2" mb={1}>
+                    Beziehung
+                  </Typography>
+                  <Select
+                    size="large"
+                    native
+                    name="relationshipType"
+                    value={relation.imFirst || ''}
+                    onChange={(e) => {
+                      setRelation((prev) => ({ ...prev, imFirst: e.target.value }));
+                      delete errors.imFirst;
+                    }}>
+                    <option selected value="" style={{ display: 'none' }}></option>
+
+                    {Object.keys(RelationshipEnum).map((r) => {
+                      if (r === 'SONSTIGES') return null;
+                      return (
+                        <option key={r} value={r}>
+                          {RelationshipEnum[r]}
+                        </option>
+                      );
+                    })}
+                  </Select>
+                  <Typography variant="label2" mt={1}>
+                    von{' '}
+                    {
+                      newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                        ?.firstName
+                    }{' '}
+                    {newData?.households?.[0]?.applicants?.secondApplicant?.personData?.person
+                      ?.lastName ?? ''}
+                  </Typography>
+                </FormControl>
+
+                {/* {relation === 'SONSTIGES' && (
+                    <>
+                      <Grid item xs={6}>
+                        <FormControl fullWidth>
+                          <CsFormLabel>
+                            <Translations text="COMMON.RELATION.SONSTIGES" />
+                          </CsFormLabel>
+                          <TextField
+                            size="small"
+                            name="value"
+                            value={otherRelation}
+                            onChange={(e) => setOtherRelation(e.target.value)}
+                            error={relation === 'SONSTIGES' && !otherRelation}
+                            helperText={
+                              relation === 'SONSTIGES' && !otherRelation && 'Field is required'
+                            }
+                          />
+                        </FormControl>
+                      </Grid>
+                    </>
+                  )}
+                  {relation !== 'SONSTIGES' && <Grid item xs={6}></Grid>} */}
+              </Box>
+            )}
+          </Stack>
+        </Grid>
+        <Grid item xs={12}>
+          {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+            ?.firstName && (
+            <Stack direction="row" alignItems={'center'} gap={3}>
+              <Box
+                border="1px solid #c7c4c4"
+                borderRadius={1}
+                p={1.9}
+                sx={{
+                  display: 'flex',
+                  flex: 1,
+                  flexDirection: 'row',
+                  gap: 3,
+                  alignItems: 'center'
+                }}>
+                <Box>
+                  <Icon icon="lets-icons:user-fill" width={22} />
+                </Box>
+                <Box>
+                  <Typography as="p">
+                    {
+                      newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                        ?.firstName
+                    }{' '}
+                    {newData?.households?.[0]?.applicants?.secondApplicant?.personData?.person
+                      ?.lastName ?? ''}
+                  </Typography>
+                  <Typography as="p" variant="label4" color="secondary">
+                    <Translations text="APPLICANT" /> 2
+                  </Typography>
+                </Box>
+              </Box>
+              <Box sx={{ flex: 0.4 }}>
+                <FormControl fullWidth size="large" error={showErrors && Boolean(errors?.imSecond)}>
+                  <Typography variant="label2" mb={1}>
+                    Beziehung
+                  </Typography>
+                  <Select
+                    disabled={!relation.imFirst}
+                    size="large"
+                    native
+                    name="relationshipType"
+                    value={relation.imSecond || ''}
+                    onChange={(e) => {
+                      setRelation((prev) => ({ ...prev, imSecond: e.target.value }));
+                      delete errors.imSecond;
+                    }}>
+                    <option selected value="" style={{ display: 'none' }}></option>
+
+                    {relation.imFirst &&
+                      relationshipOptions[relation.imFirst].map((r) => {
+                        if (r === 'SONSTIGES') return null;
+                        return (
+                          <option key={r} value={r}>
+                            {RelationshipEnum[r]}
+                          </option>
+                        );
+                      })}
+                  </Select>
+                  <Typography variant="label2" mt={1}>
+                    von{' '}
+                    {
+                      newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person
+                        ?.firstName
+                    }{' '}
+                    {newData?.households?.[0]?.applicants?.firstApplicant?.personData?.person
+                      ?.lastName ?? ''}
+                  </Typography>
+                </FormControl>
+              </Box>
+            </Stack>
           )}
         </Grid>
-        {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName && (
-          <>
-            <Grid item xs={6}>
-              <FormControl fullWidth size="small">
-                <CsFormLabel>Beziehung</CsFormLabel>
-                <Select
-                  size="small"
-                  native
-                  name="relationshipType"
-                  value={relation || ''}
-                  onChange={(e) => setRelation(e.target.value)}>
-                  <option disabled selected value="">
-                    <Translations text="COMMON.SELECT" />
-                  </option>
-
-                  {Object.keys(RelationshipEnum).map((r) => {
-                    return (
-                      <option key={r} value={r}>
-                        {RelationshipEnum[r]}
-                      </option>
-                    );
-                  })}
-                </Select>
-              </FormControl>
-            </Grid>
-            {relation === 'SONSTIGES' && (
-              <>
-                <Grid item xs={6}>
-                  <FormControl fullWidth>
-                    <CsFormLabel>
-                      <Translations text="COMMON.RELATION.SONSTIGES" />
-                    </CsFormLabel>
-                    <TextField
-                      size="small"
-                      name="value"
-                      value={otherRelation}
-                      onChange={(e) => setOtherRelation(e.target.value)}
-                      error={relation === 'SONSTIGES' && !otherRelation}
-                      helperText={relation === 'SONSTIGES' && !otherRelation && 'Field is required'}
-                    />
-                  </FormControl>
-                </Grid>
-              </>
-            )}
-            {relation !== 'SONSTIGES' && <Grid item xs={6}></Grid>}
-          </>
-        )}
 
         {newData?.households?.['0']?.childCapture?.children &&
           newData?.households?.['0']?.childCapture?.children.length > 0 && (
-            <Grid item xs={6}>
+            <Grid item xs={12} lg={10}>
               <Typography as="p" variant="label1" mb={2}>
                 Kinder
               </Typography>
               <Box mt={4}>
                 {newData?.households?.['0']?.childCapture?.children.map((child, index) => {
                   return (
-                    <Box
-                      border="1px solid #c7c4c4"
-                      borderRadius={1}
-                      p={2}
+                    <Stack
+                      direction="row"
+                      alignItems="center"
+                      gap={3}
                       mb={2}
-                      sx={{ display: 'flex', direction: 'row', gap: 2 }}>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1.5em"
-                        height="1.5em"
-                        viewBox="0 0 24 24">
-                        <path
-                          fill="black"
-                          d="M7.5 2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2M6 7h3a2 2 0 0 1 2 2v5.5H9.5V22h-4v-7.5H4V9a2 2 0 0 1 2-2m8.5 5a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-1 3h6v4H18v3h-3v-3h-1.5z"></path>
-                      </svg>
-                      <Typography as="p">
-                        {child?.name} ({moment(child?.dateOfBirth).format('DD.MM.YYYY')})
-                      </Typography>
-                    </Box>
+                      key={`${child?.name}-${index}`}>
+                      <Box sx={{ flex: 0.4 }}>
+                        <FormControl
+                          fullWidth
+                          size="small"
+                          error={showErrors && Boolean(errors?.[`child_${index}`])}>
+                          <Select
+                            size="small"
+                            native
+                            name={`relationshipTypeKinder-${index}`}
+                            value={relation[`child_${index}`] || ''}
+                            onChange={(e) => {
+                              setRelation((prev) => ({
+                                ...prev,
+                                [`child_${index}`]: e.target.value
+                              }));
+                              delete errors[`child_${index}`];
+                            }}>
+                            <option selected value="" style={{ display: 'none' }}></option>
+                            return (
+                            <option key={'SON'} value={'SON'}>
+                              {RelationshipEnum['SON']}
+                            </option>
+                            <option key={'DAUGHTER'} value={'DAUGHTER'}>
+                              {RelationshipEnum['DAUGHTER']}
+                            </option>
+                          </Select>
+                        </FormControl>
+                      </Box>
+                      <Box
+                        border="1px solid #c7c4c4"
+                        borderRadius={1}
+                        p={2}
+                        sx={{ display: 'flex', flex: 1, direction: 'row', gap: 2 }}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1.5em"
+                          height="1.5em"
+                          viewBox="0 0 24 24">
+                          <path
+                            fill="black"
+                            d="M7.5 2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2M6 7h3a2 2 0 0 1 2 2v5.5H9.5V22h-4v-7.5H4V9a2 2 0 0 1 2-2m8.5 5a2 2 0 0 1 2-2a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2m-1 3h6v4H18v3h-3v-3h-1.5z"></path>
+                        </svg>
+                        <Typography as="p">
+                          {child?.name} ({moment(child?.dateOfBirth).format('DD.MM.YYYY')})
+                        </Typography>
+                      </Box>
+                      {newData?.households?.['0']?.applicants?.secondApplicant?.personData?.person
+                        ?.firstName && (
+                        <Box>
+                          <FormControl fullWidth size="small">
+                            <Select
+                              size="small"
+                              native
+                              name={`relationshipTypeKinder-${index}-with`}
+                              value={relation[`child_${index}_with`] || ''}
+                              onChange={(e) =>
+                                setRelation((prev) => ({
+                                  ...prev,
+                                  [`child_${index}_with`]: e.target.value
+                                }))
+                              }>
+                              <option value={'firstApplicant'}>
+                                {
+                                  newData?.households?.['0']?.applicants?.firstApplicant?.personData
+                                    ?.person?.firstName
+                                }
+                              </option>
+                              <option value={'secondApplicant'}>
+                                {
+                                  newData?.households?.['0']?.applicants?.secondApplicant
+                                    ?.personData?.person?.firstName
+                                }
+                              </option>
+                              <option value={'both'}>Beide</option>
+                            </Select>
+                          </FormControl>
+                        </Box>
+                      )}
+                    </Stack>
                   );
                 })}
               </Box>
             </Grid>
           )}
+
         {newData?.financeObject?.immobilie?.address &&
           !!Object.values(newData?.financeObject?.immobilie?.address) && (
             <>
@@ -549,7 +714,7 @@ const ImportPreview = ({
           size="small"
           onClick={importSave}
           // onClick={getCaseData}
-          disabled={loading || (relation === 'SONSTIGES' && !otherRelation)}>
+          disabled={loading || Object.values(errors).length > 0}>
           Importieren
           {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
         </Button>

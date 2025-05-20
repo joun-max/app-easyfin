@@ -17,7 +17,7 @@ import { Icon } from '@iconify/react';
 import PropertyForm from '@/views/components/forms/PropertyForm';
 import { useAuth } from '@/hooks/useAuth';
 import AdditionalPropertyDetails from './AdditionalPropertyDetails';
-import { ExistRealEstateRecEnum, parsedLenders, TypeOfUseEnum } from '@/utils/LoanAppEnums ';
+import { ExistRealEstateRecEnum, parsedLenders, TypeOfUseEnum } from '@/utils/LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 import ExistingPropertyLoans from '@/views/components/forms/applicantStep2/ExistingPropertyLoans';
 import { FormatNumber } from '@/utils/Formator';
