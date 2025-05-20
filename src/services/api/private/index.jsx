@@ -4,34 +4,41 @@ import axios from 'axios';
 import { useRouter } from 'next/router';
 
 axios.interceptors.response.use(
-  (response) => {
-    // console.log('RESPONSE', response);
-    return response;
-  },
-  function (error) {
+  (response) => response,
+  async (error) => {
     const originalRequest = error.config;
-    // console.log('error iiiii');
 
-    if (error?.response?.status === 401 && error?.response?.data?.error?.code === 'TOKEN_EXPIRED') {
+    // Token expired - try refreshing
+    if (
+      error?.response?.status === 401 &&
+      error?.response?.data?.error?.code === 'TOKEN_EXPIRED' &&
+      !originalRequest._retry
+    ) {
       originalRequest._retry = true;
+
       const access_token = error?.response?.data?.data?.accessToken;
       if (access_token) {
-        // console.log('RESPONSE hhhhhhhhhhh');
-
+        // Save token locally
         LocalServices.setService('token', access_token);
-        axios.options.headers.Authorization = `Bearer ${access_token}`;
+
+        // Update original request with new token
+        originalRequest.headers['Authorization'] = `Bearer ${access_token}`;
+
+        // Retry original request
         return axios(originalRequest);
       } else {
-        // console.log('RESPONSE ggggggggggg');
-
         redirectToLoginPage();
+        return Promise.reject(error);
       }
     }
-    if (error?.response?.status === 403 && error?.response?.data?.error?.code === 'TOKEN_REVOKED') {
-      // console.log('RESPONSE rrrrrrrrrrr');
 
+    // Token revoked - logout
+    if (error?.response?.status === 403 && error?.response?.data?.error?.code === 'TOKEN_REVOKED') {
       redirectToLoginPage();
+      return Promise.reject(error);
     }
+
+    // All other errors
     return Promise.reject(error);
   }
 );

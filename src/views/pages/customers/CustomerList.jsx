@@ -125,8 +125,10 @@ const CustomerList = () => {
   };
 
   const handleChangeRowsPerPage = (event) => {
+    setCachedPages({});
     setRowsPerPage(parseInt(event.target.value));
     setPage(0);
+
     let path = route.pathname;
     let query = route.query;
     route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });

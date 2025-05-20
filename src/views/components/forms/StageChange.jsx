@@ -40,7 +40,7 @@ const StageChange = ({ application, close, reload }) => {
       let res = await loanApplicationStageApi({ id: application.id, stage: values.stage });
       if (res && res.success) {
         close();
-        reload(true);
+        reload((prev) => !prev);
       } else {
         toast.error('Failed to update');
       }

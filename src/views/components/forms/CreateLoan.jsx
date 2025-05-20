@@ -154,9 +154,9 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
                     getOptionLabel={(option) => option.name || ''}
                     renderOption={(props, option) => (
                       <Box component="li" {...props}>
-                        <Typography as="p">{option.name}</Typography>
+                        <Typography as="p">{option?.name}</Typography>
                         <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
-                          ({option.email})
+                          {option?.email ? `(${option.email})` : ''}
                         </Typography>
                       </Box>
                     )}

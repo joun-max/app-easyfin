@@ -39,7 +39,7 @@ const ReAssignAgent = ({ application, close, reload, partners }) => {
       let res = await reAssignAgent(application.id, values);
       if (res && res.success) {
         close();
-        reload(true);
+        reload((prev) => !prev);
       } else {
         toast.error('Failed to update');
       }

@@ -137,7 +137,8 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             close();
             setReload((prev) => !prev);
           } else {
-            router.push('/partner/applicants');
+            setReload((prev) => !prev);
+            // router.push('/partner/applicants');
           }
         } else {
           setSaveLoading(false);
@@ -279,7 +280,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                       width={400}
                       height={200}
                       alt="vorgangsnummner1"
-                      style={{ width: '100%', height: 'auto' }}
+                      style={{ width: '100%', height: '135px' }}
                     />
                   </Box>
                 </Grid>
@@ -290,7 +291,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                       width={400}
                       height={200}
                       alt="vorgangsnummner2"
-                      style={{ width: '100%', height: 'auto' }}
+                      style={{ width: '100%', height: '82px' }}
                     />
                   </Box>
                   <Box>
@@ -299,7 +300,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
                       width={400}
                       height={200}
                       alt="vorgangsnummner3"
-                      style={{ width: '100%', height: 'auto' }}
+                      style={{ width: '100%', height: '80px' }}
                     />
                   </Box>
                 </Grid>
@@ -343,7 +344,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             setNext={setNext}
             importSave={importData}
             newData={europaceData}
-            loading={loading}
+            loading={saveLoading}
             relation={relation}
             setRelation={setRelation}
             otherRelation={otherRelation}

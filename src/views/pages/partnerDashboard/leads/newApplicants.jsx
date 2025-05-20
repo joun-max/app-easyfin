@@ -370,7 +370,7 @@ const NewApplicants = ({ customers, partners }) => {
       setViewLoading(false);
       // getApplicationsKanbanView(page);
     }
-  }, [q, memoizedFilters, limit, route.query, alignment]);
+  }, [q, memoizedFilters, limit, route.query, alignment, reload]);
 
   useEffect(() => {
     console.log('effect3', route);
