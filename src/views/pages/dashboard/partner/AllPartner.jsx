@@ -566,9 +566,10 @@ const AllPartners = () => {
       renderCell: ({ row }) => {
         return (
           <Tooltip title={formatAddress(row?.address)} placement="top">
-            <Typography as="span">
-              {row?.address?.zipCode}, {row?.address?.city},{' '}
-              {countries.find((item) => item.code3 === row?.address?.country)?.label}
+            <Typography as="span" sx={{overflow:'hidden',textOverflow:'ellipsis'}}>
+              {formatAddress(row?.address)}
+              {/* {row?.address?.zipCode}, {row?.address?.city},{' '}
+              {countries.find((item) => item.code3 === row?.address?.country)?.label} */}
             </Typography>
           </Tooltip>
         );

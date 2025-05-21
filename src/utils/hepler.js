@@ -79,7 +79,7 @@ export const formatAddress = (address = {}) => {
   const filteredParts = parts.filter((part) => part && part.length > 0);
 
   // Join the parts with a comma and space
-  return filteredParts.join(', ');
+  return filteredParts.length > 0 ? filteredParts.join(', ') : '';
 };
 export const formatAddress2 = (address = {}) => {
   const { address1, street, city, zipCode, country } = address;
