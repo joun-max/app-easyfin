@@ -34,6 +34,8 @@ import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums ';
 import ShortUniqueId from 'short-unique-id';
 
 import FieldWithTooltip from '../FieldWithTooltip';
+import Link from 'next/link';
+import ApplicantUser from '@/images/svgComp/ApplicantUser';
 
 function applicant2({ submitForms, setSubmitForms, collectData }) {
   // eslint
@@ -153,8 +155,17 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   return (
     <>
       <Stack direction="row" justifyContent="space-between" mb={2}>
-        <Typography as="p" fontWeight={600}>
+        <Typography
+          as="p"
+          fontWeight={600}
+          sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 4 }}>
           <Translations text="APPLICANT" /> 2
+          {applicantData?.households?.['0']?.applicants?.secondApplicant?.externalId && (
+            <Link
+              href={`/customers/${applicantData?.households?.['0']?.applicants?.secondApplicant?.externalId}/overview`}>
+              <ApplicantUser width={30} height={30} />
+            </Link>
+          )}
         </Typography>
         <Typography as="span">
           Optional &nbsp;&nbsp;

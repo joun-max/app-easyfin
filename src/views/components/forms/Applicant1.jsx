@@ -34,6 +34,8 @@ import ShortUniqueId from 'short-unique-id';
 // import { zipCity } from '@/data/zipCity';
 import moment from '@/utils/momentWithLocale';
 import FieldWithTooltip from '../FieldWithTooltip';
+import Link from 'next/link';
+import ApplicantUser from '@/images/svgComp/ApplicantUser';
 
 function Applicant1({ submitForms, setSubmitForms, collectData }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
@@ -104,8 +106,18 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
 
   return (
     <>
-      <Typography as="p" fontWeight={600} mb={2}>
-        <Translations text="APPLICANT" /> 1
+      <Typography
+        as="p"
+        fontWeight={600}
+        mb={2}
+        sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+        <Translations text="APPLICANT" /> 1{' '}
+        {applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId && (
+          <Link
+            href={`/customers/${applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId}/overview`}>
+            <ApplicantUser width={30} height={30}/>
+          </Link>
+        )}
       </Typography>
       <form>
         <Box className="applicant_form bg_main " mt={-0.5} sx={{ background: '#fff' }}>
