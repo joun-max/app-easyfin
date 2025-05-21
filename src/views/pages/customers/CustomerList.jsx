@@ -267,7 +267,7 @@ const CustomerList = () => {
 
   const removeSpace = (value) => {
     if (value) {
-      return value.split(' ').join('');
+      return value?.split(' ').join('');
     } else {
       return '';
     }
