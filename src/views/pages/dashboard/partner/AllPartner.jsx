@@ -38,6 +38,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import moment from '@/utils/momentWithLocale';
 import PartnerFilter from '@/views/components/PartnerFilter';
+import LocalServices from '@/services/LocalServices';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -824,11 +825,20 @@ const AllPartners = () => {
 
   return (
     <>
-      <Stack direction="row" justifyContent="space-between" mb={5}>
+      <Stack direction="row" mb={5} gap={4}>
         <Box>
           <Typography as="h3" variant="h5">
             Partners
           </Typography>
+        </Box>
+        <Box ml="auto">
+          {LocalServices.getServices('user')?.roleData?.role === 'OWNER' && (
+            <Link href="/partner/new">
+              <Button variant="contained" sx={{ textTransform: 'initial' }}>
+                Add new partner
+              </Button>
+            </Link>
+          )}
         </Box>
         <Box>
           <Button variant="contained" onClick={newPartner} sx={{ textTransform: 'initial' }}>

@@ -9,15 +9,20 @@ import {
   CircularProgress,
   Grid,
   TextField,
-  Paper
+  Paper,
+  FormControl,
+  Select
 } from '@mui/material';
 import { useFormik } from 'formik';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import React, { useEffect, useRef, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import * as yup from 'yup';
+import { countries, generateOptions } from '@/utils/hepler';
 
 const NewPartner = () => {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const firstNameRef = useRef();
   const Schema = yup.object().shape({
@@ -34,7 +39,11 @@ const NewPartner = () => {
       firstName: '',
       lastName: '',
       email: '',
-      phone: ''
+      phone: '',
+      street: '',
+      zip: '',
+      city: '',
+      country: ''
     },
     validationSchema: Schema,
     onSubmit: (values) => {
@@ -49,7 +58,13 @@ const NewPartner = () => {
         firstName: values?.firstName,
         lastName: values?.lastName,
         email: values?.email,
-        phone: values?.phone
+        phone: values?.phone,
+        address: {
+          street: values.street,
+          city: values.city,
+          zip: values.zip,
+          country: values.country
+        }
       };
 
       let res = await quickPartner(sentData);
@@ -57,6 +72,7 @@ const NewPartner = () => {
       if (res && res.success) {
         formik.resetForm();
         toast.success('Partner created successfully');
+        router.push('/partner/list');
       } else {
         if (res && !res.success && res?.response?.data?.error) {
           toast.error(res?.response?.data?.error?.message);
@@ -99,59 +115,153 @@ const NewPartner = () => {
           <form onSubmit={formik.handleSubmit}>
             <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
-                <Typography a="p" variant="label1" mb={1}>
-                  <Translations text="COMMON.FIRST_NAME" />
-                </Typography>
-                <TextField
-                  size="small"
-                  name="firstName"
-                  value={formik.values?.firstName}
-                  onChange={formik.handleChange}
-                  error={formik.touched.firstName && Boolean(formik.errors?.firstName)}
-                  helperText={formik.touched.firstName && formik.errors?.firstName}
-                  InputProps={{
-                    inputRef: firstNameRef
-                  }}
-                />
+                <FormControl fullWidth>
+                  <Typography a="p" variant="label1" mb={1}>
+                    <Translations text="COMMON.FIRST_NAME" />
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    name="firstName"
+                    value={formik.values?.firstName}
+                    onChange={formik.handleChange}
+                    error={formik.touched.firstName && Boolean(formik.errors?.firstName)}
+                    helperText={formik.touched.firstName && formik.errors?.firstName}
+                    InputProps={{
+                      inputRef: firstNameRef
+                    }}
+                  />
+                </FormControl>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <Typography a="p" variant="label1" mb={1}>
-                  <Translations text="COMMON.LAST_NAME" />
-                </Typography>
-                <TextField
-                  size="small"
-                  name="lastName"
-                  value={formik.values?.lastName}
-                  onChange={formik.handleChange}
-                  error={formik.touched.lastName && Boolean(formik.errors?.lastName)}
-                  helperText={formik.touched.lastName && formik.errors?.lastName}
-                />
+                <FormControl fullWidth>
+                  <Typography a="p" variant="label1" mb={1}>
+                    <Translations text="COMMON.LAST_NAME" />
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    name="lastName"
+                    value={formik.values?.lastName}
+                    onChange={formik.handleChange}
+                    error={formik.touched.lastName && Boolean(formik.errors?.lastName)}
+                    helperText={formik.touched.lastName && formik.errors?.lastName}
+                  />
+                </FormControl>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <Typography a="p" variant="label1" mb={1}>
-                  <Translations text="COMMON.EMAIL" />
-                </Typography>
-                <TextField
-                  size="small"
-                  name="email"
-                  value={formik.values?.email}
-                  onChange={formik.handleChange}
-                  error={formik.touched.email && Boolean(formik.errors?.email)}
-                  helperText={formik.touched.email && formik.errors?.email}
-                />
+                <FormControl fullWidth>
+                  <Typography a="p" variant="label1" mb={1}>
+                    <Translations text="COMMON.EMAIL" />
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    name="email"
+                    value={formik.values?.email}
+                    onChange={formik.handleChange}
+                    error={formik.touched.email && Boolean(formik.errors?.email)}
+                    helperText={formik.touched.email && formik.errors?.email}
+                  />
+                </FormControl>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <Typography a="p" variant="label1" mb={1}>
-                  <Translations text="COMMON.PHONE" />
+                <FormControl fullWidth>
+                  <Typography a="p" variant="label1" mb={1}>
+                    <Translations text="COMMON.PHONE" />
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    name="phone"
+                    value={formik.values?.phone}
+                    onChange={formik.handleChange}
+                    error={formik.touched.phone && Boolean(formik.errors?.phone)}
+                    helperText={formik.touched.phone && formik.errors?.phone}
+                  />
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography as="label" variant="label2">
+                  <Translations text="COMMON.ADDRESS.STREET" />
                 </Typography>
-                <TextField
+                <FormControl fullWidth>
+                  <TextField
+                    size="small"
+                    fullWidth
+                    name="street"
+                    value={formik.values?.street}
+                    onChange={formik.handleChange}
+                    error={formik.touched.street && Boolean(formik.errors.street)}
+                    helperText={formik.touched.street && formik.errors.street}
+                  />
+                </FormControl>
+              </Grid>
+
+              <Grid item xs={12} sm={6}>
+                <Grid container spacing={4}>
+                  <Grid item xs={12} sm={4}>
+                    <Typography as="label" variant="label2">
+                      <Translations text="COMMON.ADDRESS.ZIP" />
+                    </Typography>
+                    <FormControl fullWidth>
+                      <TextField
+                        size="small"
+                        fullWidth
+                        name="zip"
+                        value={formik.values?.zip}
+                        onChange={formik.handleChange}
+                        error={formik.touched.zip && Boolean(formik.errors.zip)}
+                        helperText={formik.touched.zip && formik.errors.zip}
+                      />
+                    </FormControl>
+                  </Grid>
+                  <Grid item xs={12} sm={8}>
+                    <Typography as="label" variant="label2">
+                      <Translations text="COMMON.ADDRESS.CITY" />
+                    </Typography>
+                    <FormControl fullWidth>
+                      <TextField
+                        size="small"
+                        fullWidth
+                        name="city"
+                        value={formik.values?.city}
+                        onChange={formik.handleChange}
+                        error={formik.touched.city && Boolean(formik.errors.city)}
+                        helperText={formik.touched.city && formik.errors.city}
+                      />
+                    </FormControl>
+                  </Grid>
+                </Grid>
+              </Grid>
+
+              <Grid item xs={12} sm={6}>
+                <Typography as="label" variant="label2">
+                  <Translations text="COMMON.ADDRESS.NATIONALITY" />
+                </Typography>
+                <FormControl
                   size="small"
-                  name="phone"
-                  value={formik.values?.phone}
-                  onChange={formik.handleChange}
-                  error={formik.touched.phone && Boolean(formik.errors?.phone)}
-                  helperText={formik.touched.phone && formik.errors?.phone}
-                />
+                  fullWidth
+                  error={formik.touched.country && Boolean(formik.errors.country)}>
+                  <Select
+                    size="small"
+                    className="border_0 c_input"
+                    name="country"
+                    native
+                    value={formik.values?.country}
+                    onChange={formik.handleChange}>
+                    <option value="" disabled>
+                      <Translations text="COMMON.SELECT" />
+                    </option>
+                    {countries.map((country) => {
+                      return (
+                        <option value={country.code3} key={country.code}>
+                          {country.label}
+                        </option>
+                      );
+                    })}
+                  </Select>
+                </FormControl>
               </Grid>
 
               <Grid item xs={12}>
