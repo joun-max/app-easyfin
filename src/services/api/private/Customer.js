@@ -352,3 +352,16 @@ export const deleteHard = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const getRelatedCustomer = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/customers/${id}/relatedCustomers`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

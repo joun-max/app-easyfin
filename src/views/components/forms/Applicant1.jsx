@@ -37,7 +37,7 @@ import FieldWithTooltip from '../FieldWithTooltip';
 import Link from 'next/link';
 import ApplicantUser from '@/images/svgComp/ApplicantUser';
 
-function Applicant1({ submitForms, setSubmitForms, collectData }) {
+function Applicant1({ submitForms, setSubmitForms, collectData, LoanCustmerId }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const firstApplicantNewData = importData?.households?.[0]?.applicants?.firstApplicant;
   const uid = new ShortUniqueId();
@@ -50,9 +50,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
   const fetchZipCityData = async (plz, setState) => {
     const response = await fetch('/data/zipCity.json');
     const zipCityR = await response.json();
-    console.log('zipCity', zipCityR);
+
     const filtered = zipCityR.filter((item) => item.PLZ === plz);
-    console.log(filtered);
+
     setState(filtered);
   };
 
@@ -73,6 +73,25 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
       if (submitForms) collectData('firstApplicant', { ...values, referenceId: ranDomId });
     }
   });
+
+  useEffect(() => {
+    if (applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId) {
+      formik.setFieldValue('externalId', LoanCustmerId);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          applicants: {
+            ...household.applicants, // Preserve other applicants data
+            firstApplicant: {
+              ...household.applicants?.secondApplicant,
+              externalId: LoanCustmerId
+            }
+          }
+        }))
+      }));
+    }
+  }, []);
 
   useEffect(() => {
     const plz = formik.values?.livingSituation?.address?.plz;
@@ -115,7 +134,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
         {applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId && (
           <Link
             href={`/customers/${applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId}/overview`}>
-            <ApplicantUser width={30} height={30}/>
+            <ApplicantUser width={30} height={30} />
           </Link>
         )}
       </Typography>
@@ -277,7 +296,6 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={3}>
-              {console.log(formik.values?.personData?.dob, firstApplicantNewData?.personData?.dob)}
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`personData.dob`}

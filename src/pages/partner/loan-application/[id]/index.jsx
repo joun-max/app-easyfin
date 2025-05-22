@@ -94,6 +94,7 @@ function LoanApplication({ id }) {
   const [deleteConfermation, setDeleteConfermation] = useState(false);
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
+  const [LoanCustmerId,setLoanCustomerId] = useState(null);
 
   const handleActionClick = (event) => {
     setAnchorElAction(event.currentTarget);
@@ -134,7 +135,7 @@ function LoanApplication({ id }) {
       .then((res) => {
         if (res && res.success) {
           // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
-
+          setLoanCustomerId(res?.data?.customerId);
           setApplicantData(res.data.application);
           setChildren(res.data.application);
           setTimeout(() => {
@@ -713,6 +714,7 @@ function LoanApplication({ id }) {
                               submitForms={submitForms}
                               setSubmitForms={setSubmitForms}
                               collectData={collectData}
+                              LoanCustmerId={LoanCustmerId}
                             />
                           </ErrorBoundary>
                         </Grid>
@@ -722,6 +724,7 @@ function LoanApplication({ id }) {
                               submitForms={submitForms}
                               setSubmitForms={setSubmitForms}
                               collectData={collectData}
+                              LoanCustmerId={LoanCustmerId}
                             />
                           </ErrorBoundary>
                         </Grid>

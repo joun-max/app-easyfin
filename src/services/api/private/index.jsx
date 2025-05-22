@@ -604,7 +604,7 @@ export const deleteLoanApp = (id) => {
  * All Customer list
  *
  */
-export const allCustomerApi = () => {
+export const allCustomerApi = (getData=false) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -612,7 +612,7 @@ export const allCustomerApi = () => {
     }
   };
   return axios
-    .get(`${configs.api}/customers/all`, options)
+    .get(`${configs.api}/customers/all?getData=${getData}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
