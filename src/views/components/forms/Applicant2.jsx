@@ -269,7 +269,6 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
   };
 
   const handle2ApplicantChange = (event, newValue) => {
-   
     setSelectedCustomer(newValue);
 
     if (newValue?.value === '_newCustomer') {
@@ -1900,25 +1899,32 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
         sx={{ height: { xs: 'initial', md: '400px' } }}
         direction="column"
         alignItems={'center'}
-        justifyContent={'center'}
+        justifyContent={'start'}
         gap={3}>
         {!showAddCustomerOption && (
-          <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 3,
+              width: '100%',
+              marginTop: '2.2rem'
+            }}>
             <Box
               sx={{
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
                 alignItems: 'center',
-                borderRadius: '50%',
                 boxShadow: '0 0 11px 1px #c9c9c9',
                 '&:hover': {
                   boxShadow: '0 0 22px 1px #c9c9c9'
                 },
                 padding: '10px',
                 cursor: 'pointer',
-                width: '170px',
-                height: '170px'
+                width: '100%',
+                height: '200px'
               }}
               onClick={() => setOpenSideBar(true)}>
               <Box
