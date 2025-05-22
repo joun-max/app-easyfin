@@ -13,7 +13,8 @@ import {
   Checkbox,
   Button,
   InputAdornment,
-  Tooltip
+  Tooltip,
+  Menu
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
@@ -49,6 +50,7 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   const [findOldCity, setFindOldCity] = useState(false);
   const [showPreviousAddress, setShowPreviousAddress] = useState(false);
   const [showAddress, setShowAddress] = useState(false);
+  const [addApplicantMenu, setAddApplicantMenu] = useState(null);
 
   const fetchZipCityData = async (plz, setState) => {
     const response = await fetch('/data/zipCity.json');
@@ -129,7 +131,6 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   };
 
   const submit = () => {
-    console.log(3333333333);
     formik.submitForm();
   };
 
@@ -151,6 +152,14 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
   const switchValueAction = (name, value) => {
     formik.setFieldValue(name, value);
   };
+  const addApplicantMenuHandler = () => {};
+  const open = Boolean(addApplicantMenu);
+  const addApplicantMenuHandlerOpen = (event) => {
+    setAddApplicantMenu(event.currentTarget);
+  };
+  const addApplicantMenuHandlerClose = () => {
+    setAddApplicantMenu(null);
+  };
 
   return (
     <>
@@ -166,6 +175,31 @@ function applicant2({ submitForms, setSubmitForms, collectData }) {
               <ApplicantUser width={30} height={30} />
             </Link>
           )}
+          {!applicantData?.households?.['0']?.applicants?.secondApplicant?.externalId &&
+            !applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId && (
+              <>
+                <Icon
+                  icon="ph:user-circle-plus"
+                  width="30"
+                  height="30"
+                  onClick={addApplicantMenuHandler}
+                />
+
+                <Menu
+                  id="basic-menu"
+                  anchorEl={addApplicantMenu}
+                  open={open}
+                  onClose={addApplicantMenuHandlerClose}
+                  MenuListProps={{
+                    'aria-labelledby': 'basic-button'
+                  }}>
+                  <MenuItem onClick={addApplicantMenuHandlerClose}>Select customers</MenuItem>
+                  {applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId && (
+                    <MenuItem onClick={addApplicantMenuHandlerClose}>Use provided data</MenuItem>
+                  )}
+                </Menu>
+              </>
+            )}
         </Typography>
         <Typography as="span">
           Optional &nbsp;&nbsp;
