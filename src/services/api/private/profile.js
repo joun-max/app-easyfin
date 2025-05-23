@@ -176,3 +176,84 @@ export const uploadBuildingPicture = (id, data) => {
       return handleError(err);
     });
 };
+
+export const uploadCreditScore = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return axios
+    .post(`${configs.api}/partner/${id}/uploadCreditCardDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const uploadPoliceCertificate = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return axios
+    .post(`${configs.api}/partner/${id}/uploadCriminalRecordDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const uploadTradeRegisterDoc = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return axios
+    .post(`${configs.api}/partner/${id}/uploadTradeRegisterDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const uploadPhotoIdDoc = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return axios
+    .post(`${configs.api}/partner/${id}/uploadPhotoIdDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const uploadInsuranceDoc = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return axios
+    .post(`${configs.api}/partner/${id}/uploadInsuranceDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
