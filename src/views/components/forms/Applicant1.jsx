@@ -84,7 +84,7 @@ function Applicant1({ submitForms, setSubmitForms, collectData, LoanCustmerId })
           applicants: {
             ...household.applicants, // Preserve other applicants data
             firstApplicant: {
-              ...household.applicants?.secondApplicant,
+              ...household.applicants?.firstApplicant,
               externalId: LoanCustmerId
             }
           }

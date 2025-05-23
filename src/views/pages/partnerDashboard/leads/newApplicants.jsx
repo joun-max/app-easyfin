@@ -45,6 +45,7 @@ import {
   colorCode,
   dateFormat,
   finPurposeTypeMap,
+  formatPhoneNumber,
   getContrastColor
 } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
@@ -720,7 +721,7 @@ const NewApplicants = ({ customers, partners }) => {
                                       height="18"
                                       style={{ marginRight: '5px' }}
                                     />
-                                    {row?.phone}
+                                    {row?.phone ? formatPhoneNumber(row?.phone) : ''}
                                   </Link>
                                   <IconButton
                                     onClick={() => handleCopy(row, 'phone')}
