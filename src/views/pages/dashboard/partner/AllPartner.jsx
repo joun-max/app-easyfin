@@ -28,6 +28,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import {
   partnerActiveApi,
+  partnerArchive,
   partnerChangeStatusApi,
   sendPartnerInviteApi,
   switchUser
@@ -39,6 +40,7 @@ import Translations from '@/layouts/components/Translations';
 import moment from '@/utils/momentWithLocale';
 import PartnerFilter from '@/views/components/PartnerFilter';
 import LocalServices from '@/services/LocalServices';
+import DialogAlert from '@/views/components/DialogAlert';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -68,6 +70,11 @@ const AllPartners = () => {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedFax, setCopiedFax] = useState(false);
   const theme = useTheme();
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
+  };
 
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
@@ -122,7 +129,7 @@ const AllPartners = () => {
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
     getActiveList(0, q ? q : '', limit);
-  }, [router.query, filters]);
+  }, [router.query, filters, reload]);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -166,6 +173,21 @@ const AllPartners = () => {
         }
       })
       .catch(() => setLoading(false));
+  };
+
+  const archivePartner = async (id) => {
+    try {
+      let res = await partnerArchive(id);
+      if (res && res.success) {
+        handleOpenDeleteConfirmation(false);
+        setReload((prev) => !prev);
+        toast.success('Partner successfully removed from active list.');
+      } else {
+        toast.error('Failed to archive the partner');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
   };
 
   const Schema = yup.object({
@@ -800,45 +822,46 @@ const AllPartners = () => {
                     Approved profile
                   </Typography>
                 </MenuItem>
-                {!row?.archived && (
-                  <MenuItem
-                    color="#f00"
-                    sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
-                    onClick={(e) => {
-                      setActiveRow(row);
-                      handleActionClose(row.id, e);
-                    }}>
-                    <Icon
-                      icon="tabler:archive"
-                      width="22px"
-                      height="22px"
-                      color="#f00"
-                      style={{ marginRight: '8px' }}
-                    />{' '}
-                    <Typography as="span" color="#f00">
-                      {' '}
-                      Archive
-                    </Typography>
-                  </MenuItem>
-                )}
-                {row?.archived && (
-                  <MenuItem
-                    sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
-                    onClick={(e) => {
-                      setActiveRow(row);
-                      handleActionClose(row.id, e);
-                    }}>
-                    <Icon
-                      icon="tabler:archive"
-                      width="18px"
-                      height="18px"
-                      color="#f00"
-                      style={{ marginRight: '8px' }}
-                    />{' '}
-                    Restore
-                  </MenuItem>
-                )}
               </Link>
+              {!row?.archived && (
+                <MenuItem
+                  color="#f00"
+                  sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                  onClick={(e) => {
+                    setActiveRow(row);
+                    handleOpenDeleteConfirmation(true);
+                    handleActionClose(row.id, e);
+                  }}>
+                  <Icon
+                    icon="tabler:archive"
+                    width="22px"
+                    height="22px"
+                    color="#f00"
+                    style={{ marginRight: '8px' }}
+                  />{' '}
+                  <Typography as="span" color="#f00">
+                    {' '}
+                    Archive
+                  </Typography>
+                </MenuItem>
+              )}
+              {row?.archived && (
+                <MenuItem
+                  sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                  onClick={(e) => {
+                    setActiveRow(row);
+                    handleActionClose(row.id, e);
+                  }}>
+                  <Icon
+                    icon="tabler:archive"
+                    width="18px"
+                    height="18px"
+                    color="#f00"
+                    style={{ marginRight: '8px' }}
+                  />{' '}
+                  Restore
+                </MenuItem>
+              )}
             </Menu>
           </>
         );
@@ -1045,6 +1068,16 @@ const AllPartners = () => {
         </CardContent>
       </Card>
 
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => archivePartner(activeRow.id)}
+      />
       <Drawer
         anchor="right"
         open={filterSideBar}

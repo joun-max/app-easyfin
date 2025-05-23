@@ -780,3 +780,22 @@ export const getActivityLogs = (page, type) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+/*
+ *
+ *
+ * Archive application
+ *
+ */
+export const partnerArchive = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/partner/${id}/archive`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
