@@ -118,6 +118,10 @@ const Login = () => {
             toast.error(<Translations text="TOAST_MSG.INCORRECT_PASSWORD" />, {
               position: toast.POSITION.BOTTOM_LEFT
             });
+          } else if (res?.error?.code === 'INACTIVE_USER') {
+            toast.error('Konto ist nicht aktiv', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
           } else {
             toast.error(<Translations text="TOAST_MSG.SOMTHING_WENT_WRONG" />, {
               position: toast.POSITION.BOTTOM_LEFT

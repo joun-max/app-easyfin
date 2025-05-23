@@ -566,7 +566,7 @@ const AllPartners = () => {
       renderCell: ({ row }) => {
         return (
           <Tooltip title={formatAddress(row?.address)} placement="top">
-            <Typography as="span" sx={{overflow:'hidden',textOverflow:'ellipsis'}}>
+            <Typography as="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {formatAddress(row?.address)}
               {/* {row?.address?.zipCode}, {row?.address?.city},{' '}
               {countries.find((item) => item.code3 === row?.address?.country)?.label} */}
@@ -800,6 +800,44 @@ const AllPartners = () => {
                     Approved profile
                   </Typography>
                 </MenuItem>
+                {!row?.archived && (
+                  <MenuItem
+                    color="#f00"
+                    sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                    onClick={(e) => {
+                      setActiveRow(row);
+                      handleActionClose(row.id, e);
+                    }}>
+                    <Icon
+                      icon="tabler:archive"
+                      width="22px"
+                      height="22px"
+                      color="#f00"
+                      style={{ marginRight: '8px' }}
+                    />{' '}
+                    <Typography as="span" color="#f00">
+                      {' '}
+                      Archive
+                    </Typography>
+                  </MenuItem>
+                )}
+                {row?.archived && (
+                  <MenuItem
+                    sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                    onClick={(e) => {
+                      setActiveRow(row);
+                      handleActionClose(row.id, e);
+                    }}>
+                    <Icon
+                      icon="tabler:archive"
+                      width="18px"
+                      height="18px"
+                      color="#f00"
+                      style={{ marginRight: '8px' }}
+                    />{' '}
+                    Restore
+                  </MenuItem>
+                )}
               </Link>
             </Menu>
           </>
