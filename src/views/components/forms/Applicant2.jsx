@@ -104,13 +104,23 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
           }
         }))
       }));
+      setOpenSideBar(false);
       setShowAddCustomerOption(false);
+      setSelectedCustomer(null);
     } catch (error) {
       console.log('ERROR', error);
     }
   };
 
   const onCustomerSubmit = () => {
+    let ap1Id = applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId;
+    let ap2Id = selectedCustomer?.profileId || selectedCustomer?._id;
+    if (ap1Id && ap2Id) {
+      if (ap1Id.toString() === ap2Id.toString()) {
+        toast.error('Kunde existiert als Antragsteller 1');
+        return false;
+      }
+    }
     if (selectedCustomer && selectedCustomer?.relation) {
       getNewCustomer(selectedCustomer?.profileId);
     } else {
