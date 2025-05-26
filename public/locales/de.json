@@ -162,6 +162,14 @@
     "option6": "Gebundene Versicherungsvertreter nach § 34d Absatz 7 Nummer 1 GewO",
     "option7": "Annexvermittler nach § 34d Absatz 8 GewO"
   },
+  "ANGEBOT":{
+    "REAL_ESTATE_MORTGAGE": "Immobilienhypothek",
+    "PRIVATE_LOAN": "Privatkredit",
+    "COMPANY_LOAN": "Firmenkredit",
+    "POWER_AND_GAS": "Strom und Gas",
+    "HEALTH_TRAVEL_INSURANCE": "Kranken-/Reiseversicherung",
+    "MISCELLANEOUS": "Sonstiges"
+  },
   "ERRORS": {
     "INVALID_EMAIL": "Ungültige E-Mail",
     "EMAIL_REQUIRED": "E-Mail-Feld ist erforderlich",

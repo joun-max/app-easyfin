@@ -163,6 +163,14 @@
     "option6": "Tied insurance agents in accordance with Section 34d Paragraph 7 Number 1 GewO",
     "option7": "Annex broker according to Section 34d Paragraph 8 GewO"
   },
+  "ANGEBOT": {
+    "REAL_ESTATE_MORTGAGE": "Real Estate Mortgage",
+    "PRIVATE_LOAN": "Private Loan",
+    "COMPANY_LOAN": "Company Loan",
+    "POWER_AND_GAS": "Power and Gas",
+    "HEALTH_TRAVEL_INSURANCE": "Health/Travel Insurance",
+    "MISCELLANEOUS": "Miscellaneous"
+  },
   "ERRORS": {
     "INVALID_EMAIL": "Invalid email",
     "EMAIL_REQUIRED": "Email field is required",

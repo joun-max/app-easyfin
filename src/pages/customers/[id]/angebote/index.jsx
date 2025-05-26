@@ -241,7 +241,7 @@ function index(props) {
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <Box>
                         <Typography as="h5" variant="h5" sx={{ color: 'inherit' }}>
-                          Real Estate Mortgage
+                          <Translations text="ANGEBOT.REAL_ESTATE_MORTGAGE" />
                         </Typography>
                       </Box>
                       <Box color="prmary.main">
@@ -269,8 +269,7 @@ function index(props) {
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <Box>
                         <Typography as="h5" variant="h5" sx={{ color: 'inherit' }}>
-                          {' '}
-                          Private Loan{' '}
+                          <Translations text="ANGEBOT.PRIVATE_LOAN" />
                         </Typography>
                       </Box>
                       <Box color="prmary.main">
@@ -298,7 +297,7 @@ function index(props) {
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <Box>
                         <Typography as="h5" variant="h5" sx={{ color: 'inherit' }}>
-                          Company Loan{' '}
+                          <Translations text="ANGEBOT.COMPANY_LOAN" />
                         </Typography>
                       </Box>
                       <Box color="prmary.main">
@@ -326,8 +325,7 @@ function index(props) {
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <Box>
                         <Typography as="h5" variant="h5" sx={{ color: 'inherit' }}>
-                          {' '}
-                          Power and Gas
+                          <Translations text="ANGEBOT.POWER_AND_GAS" />
                         </Typography>
                       </Box>
                       <Box color="prmary.main">
@@ -355,7 +353,7 @@ function index(props) {
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <Box>
                         <Typography as="h5" variant="h5" sx={{ color: 'inherit' }}>
-                          Health/Travel Insurance{' '}
+                          <Translations text="ANGEBOT.HEALTH_TRAVEL_INSURANCE" />
                         </Typography>
                       </Box>
                       <Box color="prmary.main">
@@ -383,7 +381,7 @@ function index(props) {
                     <Stack direction="row" justifyContent="space-between" alignItems="center">
                       <Box>
                         <Typography as="h5" variant="h5" sx={{ color: 'inherit' }}>
-                          Miscellaneous{' '}
+                          <Translations text="ANGEBOT.MISCELLANEOUS" />
                         </Typography>
                       </Box>
                       <Box color="prmary.main">
