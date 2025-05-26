@@ -138,6 +138,11 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
         }
         toast.success('Successfully created customer');
       } else {
+        if (getNewCustomer !== undefined) {
+          getNewCustomer({
+            error: res?.response?.data?.error?.message || 'Failed to create customer'
+          });
+        }
         if (res && !res.success && res.data.error) {
           toast.error(res?.data?.error?.message);
         } else {
@@ -433,6 +438,8 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
         closeOnClick={false}
         pauseOnFocusLoss
         pauseOnHover
+        style={{ zIndex: 9400 }} // higher than MUI Drawer (default 1200)
+        toastStyle={{ zIndex: 9400 }} // ensures individual toasts also have high z-index
       />
     </form>
   );

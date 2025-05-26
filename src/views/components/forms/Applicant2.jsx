@@ -46,7 +46,7 @@ import ApplicantUser from '@/images/svgComp/ApplicantUser';
 import Drawer from '@/@core/layouts/components/vertical/navigation/Drawer';
 import MuiDrawer from '../Cards/MuiDrawer';
 import GerneralCustomer from '@/views/pages/customers/GerneralCustomer';
-import { toast } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { getRelatedCustomer } from '@/services/api/private/Customer';
 import { allCustomerApi } from '@/services/api/private';
 
@@ -71,7 +71,10 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
   const [selectedCustomer, setSelectedCustomer] = useState(null);
 
   const getNewCustomer = (data, existingCustomer = false) => {
-    debugger;
+    if (data?.error) {
+      toast.error(data?.error);
+      return;
+    }
     try {
       setOpenGeneralCustomer(false);
 
@@ -80,7 +83,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
         data?.data?.contacts.find((item) => item?.['@type'] === 'EMAIL')?.value || data?.email;
       const phone =
         data?.data?.contacts.find((item) => item?.['@type'] === 'TELEPHONE')?.value || '';
-      console.log('POEMEJJDH', phone);
+
       formik.setFieldValue('personData.person.firstName', data?.data?.firstName);
       formik.setFieldValue('personData.person.lastName', data?.data?.lastName);
       formik.setFieldValue('personData.dob', data?.data?.dob);
@@ -389,21 +392,20 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
   const handle2ApplicantChange = (event, newValue) => {
     setSelectedCustomer(newValue);
 
-    if (newValue?.value === '_newCustomer') {
-      setOpenGeneralCustomer(true);
-    }
+    // if (newValue?.value === '_newCustomer') {
+    //   setOpenGeneralCustomer(true);
+    // }
   };
 
   const allOptions = [
     ...allCustomer.map((customer) => ({
       label: customer?.relation
-        ? `${customer?.profileId?.data?.firstName || ''} ${customer?.profileId?.data?.lastName || ''} (related)`
+        ? `${customer?.profileId?.data?.firstName || ''} ${customer?.profileId?.data?.lastName || ''} (zugehörige)`
         : customer?.name,
       value: customer?._id,
       isRelation: !!customer?.relation,
       ...customer
-    })),
-    { label: 'Neuen Kunden anlegen', value: '_newCustomer', isRelation: false }
+    }))
   ];
 
   if (
@@ -2076,7 +2078,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
             }}>
             <Stack direction="row" alignItems={'center'} gap={3} mb={8}>
               <Typography as="p" variant="h5">
-                Neuen Kunden hinzufügen
+                Antragsteller 2
               </Typography>
               <IconButton
                 onClick={() => {
@@ -2096,41 +2098,47 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
             </Stack>
 
             {!openGeneralCustomer ? (
-              <Stack direction={'column'} gap={3}>
-                {allCustomer && Array.isArray(allCustomer) && (
-                  <Box>
-                    <FormControl fullWidth>
-                      <Typography as="p" variant="label3">
-                        Kunde auswählen
-                      </Typography>
-                      <Autocomplete
-                        size="small"
-                        options={allOptions}
-                        getOptionLabel={(option) => option.label || ''}
-                        onChange={handle2ApplicantChange}
-                        value={selectedCustomer}
-                        renderInput={(params) => <TextField {...params} variant="outlined" />}
-                        isOptionEqualToValue={(option, value) => option.value === value?.value}
-                      />
-                    </FormControl>
-                  </Box>
-                )}
+              <>
+                <Stack direction={'column'} gap={3} maxWidth={'450px'}>
+                  {allCustomer && Array.isArray(allCustomer) && (
+                    <Box>
+                      <FormControl fullWidth>
+                        <Typography as="p" variant="label3">
+                          Kunde auswählen
+                        </Typography>
+                        <Autocomplete
+                          size="small"
+                          options={allOptions}
+                          getOptionLabel={(option) => option.label || ''}
+                          onChange={handle2ApplicantChange}
+                          value={selectedCustomer}
+                          renderInput={(params) => <TextField {...params} variant="outlined" />}
+                          isOptionEqualToValue={(option, value) => option.value === value?.value}
+                        />
+                      </FormControl>
+                    </Box>
+                  )}
 
-                {/* <Box>
-                    <Typography as="p" variant="label1" textAlign={'center'}>
-                      Or
-                    </Typography>
-                  </Box>
                   <Box>
-                    <Button variant="outlined" onClick={() => setOpenGeneralCustomer(true)}>
-                      Create new customer
+                    <Button
+                      variant="contained"
+                      sx={{ marginTop: '1.5rem' }}
+                      onClick={onCustomerSubmit}>
+                      <Translations text="COMMON.SUBMIT" />
                     </Button>
-                  </Box> */}
-
-                <Button variant="contained" sx={{ marginTop: '1.5rem' }} onClick={onCustomerSubmit}>
-                  <Translations text="COMMON.SUBMIT" />
-                </Button>
-              </Stack>
+                  </Box>
+                </Stack>
+                <Box mt={10}>
+                  <Typography as="p" variant="h6">
+                    oder
+                  </Typography>
+                </Box>
+                <Box mt={5}>
+                  <Button variant="outlined" onClick={() => setOpenGeneralCustomer(true)}>
+                    Neuen Kunden anlegen
+                  </Button>
+                </Box>
+              </>
             ) : (
               <GerneralCustomer
                 sm={12}
@@ -2138,6 +2146,17 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                 profileId={applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId}
               />
             )}
+            <ToastContainer
+              position="bottom-left"
+              autoClose={5000}
+              hideProgressBar={false}
+              newestOnTop={false}
+              closeOnClick={false}
+              pauseOnFocusLoss
+              pauseOnHover
+              style={{ zIndex: 9900 }} // higher than MUI Drawer (default 1200)
+              toastStyle={{ zIndex: 900 }} // ensures individual toasts also have high z-index
+            />
           </MuiDrawer>
         </>
 
