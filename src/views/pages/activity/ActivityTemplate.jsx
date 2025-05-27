@@ -32,7 +32,7 @@ const ActivityTemplate = ({
   createdAt,
   toolTipDate
 }) => {
-  let link = loggedInUser === userRoleId ? `/profile` : `/partner/${userRoleId}/show`;
+  let link = loggedInUser === userRoleId ? `/profile` : `/partner/${userRoleId}/details`;
 
   if (modelType === 'LOAN_APPLICATION') {
     if (eventType === EventTypeEnum.CREATED) {
@@ -427,7 +427,7 @@ const ActivityTemplate = ({
               sx={{ display: 'inline !important' }}>
               approved partner{' '}
               {metaData?.name && (
-                <Link href={`/partner/${moduleId}/show`}>
+                <Link href={`/partner/${moduleId}/details`}>
                   <Typography as="span" color={'primary'}>
                     {metaData?.name}
                   </Typography>
@@ -459,7 +459,7 @@ const ActivityTemplate = ({
               sx={{ display: 'inline !important' }}>
               sends partner{' '}
               {metaData?.name && (
-                <Link href={`/partner/${moduleId}/show`}>
+                <Link href={`/partner/${moduleId}/details`}>
                   <Typography as="span" color={'primary'}>
                     {metaData?.name}
                   </Typography>
@@ -492,7 +492,7 @@ const ActivityTemplate = ({
               sx={{ display: 'inline !important' }}>
               approved partner{' '}
               {metaData?.name && (
-                <Link href={`/partner/${moduleId}/show`}>
+                <Link href={`/partner/${moduleId}/details`}>
                   <Typography as="span" color={'primary'}>
                     {metaData?.name}
                   </Typography>
@@ -576,7 +576,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <Login
-            partnerLink={`/partner/${userRoleId}/show`}
+            partnerLink={`/partner/${userRoleId}/details`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             createdAt={createdAt}
             toolTipDate={toolTipDate}
@@ -811,7 +811,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <InitiatedEP2
-            partnerLink={`/partner/${userRoleId}/show`}
+            partnerLink={`/partner/${userRoleId}/details`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             integrationName={`${metaData?.integrationName}`}
             createdAt={createdAt}
@@ -827,7 +827,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <CreatedEP2
-            partnerLink={`/partner/${userRoleId}/show`}
+            partnerLink={`/partner/${userRoleId}/details`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             integrationName={`${metaData?.integrationName}`}
             createdAt={createdAt}
@@ -843,7 +843,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <FailedEP2
-            partnerLink={`/partner/${userRoleId}/show`}
+            partnerLink={`/partner/${userRoleId}/details`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             integrationName={`${metaData?.integrationName}`}
             createdAt={createdAt}
@@ -859,7 +859,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <CreatedCP24
-            partnerLink={`/partner/${userRoleId}/show`}
+            partnerLink={`/partner/${userRoleId}/details`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             integrationName={`${metaData?.integrationName}`}
             createdAt={createdAt}
@@ -875,7 +875,7 @@ const ActivityTemplate = ({
             {EventTypeName[eventType]}
           </Typography>
           <FailedCP24
-            partnerLink={`/partner/${userRoleId}/show`}
+            partnerLink={`/partner/${userRoleId}/details`}
             name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
             integrationName={`${metaData?.integrationName}`}
             createdAt={createdAt}

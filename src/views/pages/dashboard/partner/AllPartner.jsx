@@ -379,7 +379,7 @@ const AllPartners = () => {
           as="span"
           color={'primary.main'}
           sx={{ position: 'relative', width: 'fit-content' }}>
-          <Link href={`/partner/${row.id}/show`}>
+          <Link href={`/partner/${row.id}/details`}>
             {row?.partnerId}
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -681,7 +681,7 @@ const AllPartners = () => {
               MenuListProps={{
                 'aria-labelledby': 'basic-button'
               }}>
-              <Link href={`/partner/${row.id}/show`} style={{ display: 'block' }}>
+              <Link href={`/partner/${row.id}/details`} style={{ display: 'block' }}>
                 <MenuItem
                   sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
                   onClick={(e) => {

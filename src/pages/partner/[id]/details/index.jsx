@@ -28,6 +28,7 @@ import Translations from '@/layouts/components/Translations';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
 import Image from 'next/image';
+import NewDetails from '@/views/pages/profile/NewDetails';
 
 function Index() {
   const { setUser, setImpersonated } = useAuth();
@@ -340,14 +341,7 @@ function Index() {
         </Stack>
 
         <ErrorBoundary>
-          <ProfileDetails
-            loading={loading}
-            userData={userData}
-            profileId={profileId}
-            disabled={true}
-            dref={divRef}
-            expandAll={expandAll}
-          />
+          <NewDetails user={userData} />
         </ErrorBoundary>
         <Backdrop open={bLoading}>
           <CircularProgress />

@@ -792,7 +792,7 @@ const NewApplicants = ({ customers, partners }) => {
                           </Link>
                         ) : (
                           <Link
-                            href={`/partner/${row?.roleId}/show`}
+                            href={`/partner/${row?.roleId}/details`}
                             target="_blank"
                             sx={{ '&:hover': { textDecoration: 'underline' } }}>
                             <Typography as="p" variant="label2" color="primary">
