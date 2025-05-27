@@ -20,7 +20,8 @@ import {
   Select,
   IconButton,
   Autocomplete,
-  TextField
+  TextField,
+  Alert
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
@@ -2044,7 +2045,8 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                 padding: '10px',
                 cursor: 'pointer',
                 width: '100%',
-                height: '200px'
+                minHeight: '200px',
+                height: { xs: 'initial', sm: '40vh' }
               }}
               onClick={() => setOpenSideBar(true)}>
               <Box
@@ -2099,11 +2101,38 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
 
             {!openGeneralCustomer ? (
               <>
-                <Stack direction={'column'} gap={3} maxWidth={'450px'}>
+                <Stack direction={'column'} gap={3}>
                   {allCustomer && Array.isArray(allCustomer) && (
                     <Box>
+                      <Stack
+                        direction="row"
+                        gap={5}
+                        backgroundColor={'rgb(229, 246, 253)'}
+                        sx={{ padding: '10px 20px', borderRadius: '4px', marginBottom: '2rem' }}>
+                        <Box>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={22}
+                            height={22}
+                            style={{ marginTop: '-5px' }}
+                            viewBox="0 0 24 24">
+                            <path
+                              fill="currentColor"
+                              d="M12 17q.425 0 .713-.288T13 16v-4q0-.425-.288-.712T12 11t-.712.288T11 12v4q0 .425.288.713T12 17m0-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8"></path>
+                          </svg>
+                        </Box>
+                        <Box>
+                          <Typography as="p" variant="label2" mb={2} fontWeight={600}>
+                            Hinweis:
+                          </Typography>
+                          <Typography as="p" variant="label3" color={'#444'}>
+                            Sie können einen bestehenden Kunden auswählen oder einen neuen Kunden
+                            anlegen, um ihn als Antragsteller hinzuzufügen
+                          </Typography>
+                        </Box>
+                      </Stack>
                       <FormControl fullWidth>
-                        <Typography as="p" variant="label3">
+                        <Typography as="p" variant="label3" mb={1}>
                           Kunde auswählen
                         </Typography>
                         <Autocomplete
@@ -2119,25 +2148,25 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                     </Box>
                   )}
 
-                  <Box>
+                  <Stack direction="row" alignItems={'center'} gap={3} mt={3}>
                     <Button
                       variant="contained"
                       sx={{ marginTop: '1.5rem' }}
                       onClick={onCustomerSubmit}>
                       <Translations text="COMMON.SUBMIT" />
                     </Button>
-                  </Box>
+                    <Box ml="auto">
+                      <Typography as="p" variant="h6">
+                        Oder
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Button variant="outlined" onClick={() => setOpenGeneralCustomer(true)}>
+                        Neuen Kunden anlegen
+                      </Button>
+                    </Box>
+                  </Stack>
                 </Stack>
-                <Box mt={10}>
-                  <Typography as="p" variant="h6">
-                    oder
-                  </Typography>
-                </Box>
-                <Box mt={5}>
-                  <Button variant="outlined" onClick={() => setOpenGeneralCustomer(true)}>
-                    Neuen Kunden anlegen
-                  </Button>
-                </Box>
               </>
             ) : (
               <GerneralCustomer
