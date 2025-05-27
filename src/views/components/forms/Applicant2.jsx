@@ -2106,15 +2106,15 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                     <Box>
                       <Stack
                         direction="row"
-                        gap={5}
+                        gap={4}
                         backgroundColor={'rgb(229, 246, 253)'}
-                        sx={{ padding: '10px 20px', borderRadius: '4px', marginBottom: '2rem' }}>
+                        sx={{ padding: '16px 16px', borderRadius: '4px', marginBottom: '2rem' }}>
                         <Box>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width={22}
                             height={22}
-                            style={{ marginTop: '-5px' }}
+                            style={{ marginTop: '-5px', color: 'rgb(2, 136, 209)' }}
                             viewBox="0 0 24 24">
                             <path
                               fill="currentColor"
@@ -2122,10 +2122,15 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                           </svg>
                         </Box>
                         <Box>
-                          <Typography as="p" variant="label2" mb={2} fontWeight={600}>
+                          <Typography
+                            as="p"
+                            fontSize={'14px'}
+                            mb={1}
+                            fontWeight={600}
+                            color={'rgb(1, 67, 97)'}>
                             Hinweis:
                           </Typography>
-                          <Typography as="p" variant="label3" color={'#444'}>
+                          <Typography as="p" color={'rgb(1, 67, 97)'} fontSize={'14px'}>
                             Sie können einen bestehenden Kunden auswählen oder einen neuen Kunden
                             anlegen, um ihn als Antragsteller hinzuzufügen
                           </Typography>
@@ -2151,7 +2156,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                   <Stack direction="row" alignItems={'center'} gap={3} mt={3}>
                     <Button
                       variant="contained"
-                      sx={{ marginTop: '1.5rem' }}
+                    
                       onClick={onCustomerSubmit}>
                       <Translations text="COMMON.SUBMIT" />
                     </Button>
