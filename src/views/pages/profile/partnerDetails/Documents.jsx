@@ -6,7 +6,7 @@ const Documents = ({ user }) => {
   return (
     <>
       <Typography as="h4" variant="h4" mb={5}>
-        Overview
+        Dokumente
       </Typography>
 
       <Box mb={8}>
