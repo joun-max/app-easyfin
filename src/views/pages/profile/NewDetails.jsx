@@ -16,7 +16,7 @@ import Company from './partnerDetails/Company';
 import { useRouter } from 'next/router';
 
 const NewDetails = ({ user, slug }) => {
-  const [currentTab, setCurrentTab] = React.useState('personen-kontaktdaten');
+  const [currentTab, setCurrentTab] = React.useState('overview');
   const router = useRouter();
   const tabs = [
     { id: 'overview', label: 'Overview' },
