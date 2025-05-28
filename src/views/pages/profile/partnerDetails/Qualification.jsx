@@ -18,7 +18,7 @@ const Qualification = ({ user }) => {
             Registrierungsnummer"
             />
 
-            <Grid container spacing={3}>
+            <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard title={'Registrierungsnummer'} value={user?.licenceNo34d || 'N/A'} />
               </Grid>
@@ -41,7 +41,7 @@ const Qualification = ({ user }) => {
               Registrierungsnummer"
             />
 
-            <Grid container spacing={3}>
+            <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard title={'Registrierungsnummer'} value={user?.licenceNo34i || 'N/A'} />
               </Grid>
@@ -64,7 +64,7 @@ const Qualification = ({ user }) => {
               Registrierungsnummer"
             />
 
-            <Grid container spacing={3}>
+            <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard title={'Registrierungsnummer'} value={user?.licenceNo34f || 'N/A'} />
               </Grid>
@@ -87,7 +87,7 @@ const Qualification = ({ user }) => {
               Registrierungsnummer"
             />
 
-            <Grid container spacing={3}>
+            <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard title={'Aufsichtsbehörde'} value={user?.approvalAuth34c || 'N/A'} />
               </Grid>

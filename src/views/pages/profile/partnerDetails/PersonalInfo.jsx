@@ -26,7 +26,7 @@ const PersonalInfo = ({ user }) => {
               overflow: 'hidden',
               width: 95,
               height: 95,
-              flexShrink:0,
+              flexShrink: 0,
               border: '1px solid #cfcfcf'
             }}>
             <Image
@@ -92,7 +92,7 @@ const PersonalInfo = ({ user }) => {
               </svg>
               <Box>
                 <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                  {user?.address ? formatAddress(user?.address) : '-' || '-'}
+                  {user?.address ? formatAddress(user?.address) : 'N/A'}
                 </Typography>
               </Box>
             </Stack>
@@ -128,7 +128,7 @@ const PersonalInfo = ({ user }) => {
 
                 <Box>
                   <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {user?.dob ? moment(user?.dob).format('LL') : '-'}
+                    {user?.dob ? moment(user?.dob).format('LL') : 'N/A'}
                   </Typography>
                 </Box>
               </Stack>
@@ -154,7 +154,7 @@ const PersonalInfo = ({ user }) => {
                 </svg>
                 <Box>
                   <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {user?.phoneNumber ? formatPhoneNumber(user?.phoneNumber) : '-'}
+                    {user?.phoneNumber ? formatPhoneNumber(user?.phoneNumber) : 'N/A'}
                   </Typography>
                 </Box>
               </Stack>
@@ -169,7 +169,7 @@ const PersonalInfo = ({ user }) => {
                 <Icon icon="cil:fax" width="18" height="18" />
                 <Box>
                   <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {user?.fax || '-'}
+                    {user?.fax || 'N/A'}
                   </Typography>
                 </Box>
               </Stack>

@@ -44,7 +44,7 @@ const NewDetails = ({ user, slug }) => {
     <>
       {console.log(slug)}
       <Grid container spacing={2}>
-        <Grid item xs={12} sm={3}>
+        <Grid item xs={12} sm={2}>
           <Box as="ul" m={0} p={0}>
             {tabs.map((tab) => (
               <Box
@@ -60,7 +60,7 @@ const NewDetails = ({ user, slug }) => {
           </Box>
         </Grid>
 
-        <Grid item xs={12} sm={9}>
+        <Grid item xs={12} sm={10}>
           <Card
             sx={{
               minHeight: '80vh',

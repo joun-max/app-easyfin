@@ -262,7 +262,7 @@ const Company = ({ user }) => {
           Rechtliche Einzelheiten
         </Typography>
         <Box sx={{ marginBottom: '1.5rem' }}>
-          <Grid container spacing={3}>
+          <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
               <InfoCard
                 title="Geschäftsführender Direktor"
