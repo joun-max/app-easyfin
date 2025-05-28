@@ -1,0 +1,150 @@
+import { Box, Button, Grid, Stack, Tooltip, Typography, useTheme } from '@mui/material';
+import { Icon } from '@iconify/react';
+import Link from 'next/link';
+
+export const InfoCard = ({ title, value, description = undefined, link = false }) => {
+  return (
+    <div className={`PP-card-container ${value !== 'N/A' ? '' : ''}`}>
+      {value !== 'N/A' ? (
+        <div className="PP-icon-wrapper">
+          <Icon
+            icon="emojione-monotone:smiling-face"
+            width="40"
+            height="40"
+            style={{ color: '#65d054' }}
+          />
+        </div>
+      ) : (
+        <div className="PP-icon-wrapper">
+          <Icon
+            icon="emojione-monotone:frowning-face"
+            width="40"
+            height="40"
+            style={{ color: '#d06f54' }}
+          />
+        </div>
+      )}
+
+      <div className="PP-content">
+        <div className="PP-title">
+          <Typography as="p" variant="body2">
+            {title}
+          </Typography>
+        </div>
+        {link && value !== 'N/A' ? (
+          <Link href={value}>
+            <Typography as="p" className="PP-description">
+              {value}{' '}
+              {link && value !== 'N/A' && (
+                <Icon icon="humbleicons:external-link" width="18" height="18" />
+              )}
+            </Typography>
+          </Link>
+        ) : (
+          <Typography as="p" className="PP-description">
+            {value}
+          </Typography>
+        )}
+      </div>
+      <div className="PP-help-icon">
+        {description && (
+          <Tooltip placement="top" title={description}>
+            <Icon icon="material-symbols:info-outline-rounded" width="20" height="20" />
+          </Tooltip>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export const CardTitle = ({ title, description }) => {
+  return (
+    <Stack direction="row" alignItems={'center'} gap={4} mb={2}>
+      <Typography as="p" variant="body1" fontWeight={600}>
+        {title}
+      </Typography>
+      <Box>
+        {description && (
+          <Tooltip
+            placement="top"
+            title="Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner
+              Registrierungsnummer">
+            <Icon icon="material-symbols:info-outline-rounded" width="20" height="20" />
+          </Tooltip>
+        )}
+      </Box>
+    </Stack>
+  );
+};
+
+export const DocumentCard = ({ name, fileName, fileType, fileSize, link }) => {
+  const theme = useTheme();
+  const showIcom = () => {
+    switch (fileType) {
+      case 'image/jpeg':
+      case 'image/jpg':
+      case 'image/png':
+      case 'image/webp':
+        return <Icon icon="mdi-light:image" width="30" height="30" color="#1A83CB" />;
+
+      case 'applicantion/pdf':
+        return <Icon icon="qlementine-icons:pdf-16" width="30" height="30" color="#1A83CB" />;
+
+      default:
+        return <Icon icon="hugeicons:doc-02" width="30" height="30" color="#1A83CB" />;
+    }
+  };
+
+  return (
+    <Box className="PP-document-container">
+      <Stack direction="row" alignItems="center" gap={4} flexWrap={'wrap'}>
+        <Box>
+          <Box className="PP-image-container">{showIcom()}</Box>
+        </Box>
+        <Box>
+          <Typography as="p" variant="h6" mb={1}>
+            {name}
+          </Typography>
+          <Stack direction="row" alignItems="center" gap={3}>
+            <Box>
+              <Typography as="p" variant="label4">
+                {fileName}
+              </Typography>
+            </Box>
+            <Box>
+              <Icon icon="fluent:line-horizontal-1-dashes-16-regular" width="18" height="18" />
+            </Box>
+            <Box>
+              <Typography as="p" variant="label4">
+                {fileSize ? (fileSize / 1024).toFixed(2) + ' KB' : 'N/A'}
+              </Typography>
+            </Box>
+          </Stack>
+        </Box>
+        <Box sx={{ marginLeft: { xs: 'unset', sm: 'auto' } }}>
+          {link && (
+            <Link href={link}>
+              <Button variant="outlined">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="1.5em"
+                  height="1.5em"
+                  style={{ marginRight: '5px' }}
+                  viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.1}
+                    d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
+                </svg>
+                Datei anzeigen
+              </Button>
+            </Link>
+          )}
+        </Box>
+      </Stack>
+    </Box>
+  );
+};

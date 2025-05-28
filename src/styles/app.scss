@@ -225,6 +225,115 @@ label.form-label {
   color: var(--kh-primary);
 }
 
+.profile-active-li {
+  list-style: none;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.profile-active-li.active {
+  background: #0188cc1a;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.profile-active-li.active p {
+  color: var(--kh-primary);
+}
+.profile-active-li:hover {
+  background: #0188cc1a;
+}
+.profile-active-li:hover p {
+  color: var(--kh-primary);
+}
+
+.PP-card-container.active {
+  border: 1px solid var(--kh-primary);
+}
+.PP-card-container {
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: sans-serif;
+  position: relative;
+  max-width: 500px;
+}
+
+.PP-icon-wrapper {
+  min-width: 40px;
+  min-height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0; /* prevents shrinking */
+}
+
+.PP-radio-input {
+  accent-color: #2563eb;
+  margin-top: 4px;
+}
+
+.PP-icon {
+  font-size: 20px;
+  margin-top: 2px;
+}
+
+.PP-content {
+  flex-grow: 1;
+}
+
+.PP-title {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.PP-description {
+  color: #6b7280;
+  font-size: 14px !important;
+  margin-top: 10px !important;
+}
+
+.help-icon {
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+.PP-document-container {
+  border-radius: 8px;
+  box-shadow:
+    0 0 5px rgba(230, 230, 230, 0.8),
+    0 0 9px rgba(230, 230, 230, 0.8),
+    0 0 13px rgba(230, 230, 230, 0.8),
+    0 0 17px rgba(230, 230, 230, 0.1);
+  padding: 16px 24px;
+}
+.PP-image-container {
+  background-color: rgb(26 131 203 / 9%);
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%; /* or set fixed width */
+  // border: 1px solid #e0e0e0;
+}
+
+.hover-link:hover p {
+  color: var(--kh-primary) !important;
+}
+.hover-link:hover {
+  color: var(--kh-primary);
+}
+
 @media screen and (min-width: 600px) {
   .main_logo {
     width: 100%;
