@@ -87,7 +87,7 @@ export const DocumentCard = ({ name, fileName, fileType, fileSize, link }) => {
       case 'image/webp':
         return <Icon icon="mdi-light:image" width="30" height="30" color="#1A83CB" />;
 
-      case 'applicantion/pdf':
+      case 'application/pdf':
         return <Icon icon="qlementine-icons:pdf-16" width="30" height="30" color="#1A83CB" />;
 
       default:

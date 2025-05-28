@@ -277,7 +277,7 @@ const Company = ({ user }) => {
                       organization?.buildingImage?.fileType
                     )
                       ? organization?.buildingImage.viewUrl
-                      : DefaultImage
+                      : '/data/buildingimage.svg'
                   }
                 />
                 <CardContent>
