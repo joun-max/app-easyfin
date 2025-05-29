@@ -18,6 +18,11 @@ export const GenderEnum = {
   FRAU: 'FRAU'
 };
 
+export const PartnerProfileTypeEnum = {
+  MAKLER: 'Makler',
+  MANAGEMENT: 'Management'
+};
+
 /**
  * Loan App Enums
  */
