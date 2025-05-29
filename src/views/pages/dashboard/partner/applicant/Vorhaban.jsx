@@ -210,7 +210,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     let sum =
       financingModules &&
       financingModules?.reduce((sum, loan) => {
-        return sum + (loan.loanAmount || 0);
+        return sum + (loan?.loanAmount || 0);
       }, 0);
     // setCaculationResults((prev) => ({ ...prev, loanAmount: sum }));aa
     let finA = getFianance();

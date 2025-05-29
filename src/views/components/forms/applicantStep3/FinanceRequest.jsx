@@ -99,7 +99,6 @@ function FinanceRequest({ finAmount }) {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSideBar = (comp, mode = undefined, modul = undefined) => {
-   
     if (
       !applicantData?.financeRequirement?.financingModules ||
       applicantData.financeRequirement.financingModules.length < 5
@@ -366,10 +365,10 @@ function FinanceRequest({ finAmount }) {
                       <Stack
                         direction="row"
                         gap={5}
-                        className={financingModule.isNew ? 'diffrence' : ''}>
+                        className={financingModule?.isNew ? 'diffrence' : ''}>
                         <Box>
                           <WithoutToolTip
-                            isDiffrence={financingModule.isDifferent}
+                            isDiffrence={financingModule?.isDifferent}
                             label={
                               <Typography as="label" variant="label4" mb={1}>
                                 <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
