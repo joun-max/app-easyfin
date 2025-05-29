@@ -341,7 +341,7 @@ function Index() {
         </Stack>
 
         <ErrorBoundary>
-          <NewDetails user={userData} />
+          <NewDetails user={userData} loading={loading} />
         </ErrorBoundary>
         <Backdrop open={bLoading}>
           <CircularProgress />

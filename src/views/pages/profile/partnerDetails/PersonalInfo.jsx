@@ -1,4 +1,4 @@
-import { Box, Grid, Stack, Typography } from '@mui/material';
+import { Box, Grid, Skeleton, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
 import React from 'react';
 import DefaultProfile from '@/images/default/defaultProfile.png';
@@ -9,14 +9,20 @@ import ErrorBoundary from '@/services/ErrorBoundary';
 import Qualification from './Qualification';
 import SteuerInformation from './SteuerInformation';
 
-const PersonalInfo = ({ user }) => {
+const PersonalInfo = ({ user, loading }) => {
   return (
     <>
       <Typography as="h4" variant="h4" mb={5}>
         Overview
       </Typography>
       <Box sx={{ border: '1px solid #cfcfcf', borderRadius: '4px', marginBottom: '1.5rem' }}>
-        <Stack direction="row" alignItems={'center'} spacing={5} padding={8}>
+        <Stack
+          direction="row"
+          alignItems={'center'}
+         
+          padding={8}
+          flexWrap="wrap"
+          gap={5}>
           <Box
             display={'flex'}
             justifyContent="center"
@@ -29,27 +35,38 @@ const PersonalInfo = ({ user }) => {
               flexShrink: 0,
               border: '1px solid #cfcfcf'
             }}>
-            <Image
-              src={
-                user?.partnerPicture?.viewUrl &&
-                ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
-                  user?.partnerPicture?.fileType
-                )
-                  ? user?.partnerPicture?.viewUrl
-                  : DefaultProfile
-              }
-              alt="Description"
-              width={95}
-              height={95}
-              style={{ borderRadius: '50%', objectFit: 'contain' }}
-              loading="lazy"
-            />
+            {loading ? (
+              <Skeleton variant="circular" width={95} height={95} animation="wave" />
+            ) : (
+              <Image
+                src={
+                  user?.partnerPicture?.viewUrl &&
+                  ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                    user?.partnerPicture?.fileType
+                  )
+                    ? user?.partnerPicture?.viewUrl
+                    : DefaultProfile
+                }
+                alt="Description"
+                width={95}
+                height={95}
+                style={{ borderRadius: '50%', objectFit: 'contain' }}
+                loading="lazy"
+              />
+            )}
           </Box>
           <Box>
-            <Typography as="p" variant="h5" textTransform="capitalize">
-              {user?.gender ? (user?.gender === 'FRAU' ? 'Frau ' : 'Herr ') : ''}
-              {user?.firstName} {user?.lastName}
-            </Typography>
+            {loading ? (
+              <>
+                <Skeleton variant="text" animation="wave" width={'150px'} />
+              </>
+            ) : (
+              <Typography as="p" variant="h5" textTransform="capitalize">
+                {user?.gender ? (user?.gender === 'FRAU' ? 'Frau ' : 'Herr ') : ''}
+                {user?.firstName} {user?.lastName}
+              </Typography>
+            )}
+
             <Stack direction="row" gap={2} alignItems={'start'} justifyContent="start" mt={3}>
               <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24">
                 <g
@@ -80,7 +97,13 @@ const PersonalInfo = ({ user }) => {
               </svg>
               <Box>
                 <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                  {user?.email || 'N/A'}
+                  {loading ? (
+                    <>
+                      <Skeleton variant="text" animation="wave" width="150px" />
+                    </>
+                  ) : (
+                    <>{user?.email || 'N/A'}</>
+                  )}
                 </Typography>
               </Box>
             </Stack>
@@ -92,7 +115,13 @@ const PersonalInfo = ({ user }) => {
               </svg>
               <Box>
                 <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                  {user?.address ? formatAddress(user?.address) : 'N/A'}
+                  {loading ? (
+                    <>
+                      <Skeleton variant="text" animation="wave" width="150px" />
+                    </>
+                  ) : (
+                    <>{user?.address ? formatAddress(user?.address) : 'N/A'}</>
+                  )}
                 </Typography>
               </Box>
             </Stack>
@@ -128,7 +157,13 @@ const PersonalInfo = ({ user }) => {
 
                 <Box>
                   <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {user?.dob ? moment(user?.dob).format('LL') : 'N/A'}
+                    {loading ? (
+                      <>
+                        <Skeleton variant="text" animation="wave" width="150px" />
+                      </>
+                    ) : (
+                      <>{user?.dob ? moment(user?.dob).format('LL') : 'N/A'}</>
+                    )}
                   </Typography>
                 </Box>
               </Stack>
@@ -154,7 +189,13 @@ const PersonalInfo = ({ user }) => {
                 </svg>
                 <Box>
                   <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {user?.phoneNumber ? formatPhoneNumber(user?.phoneNumber) : 'N/A'}
+                    {loading ? (
+                      <>
+                        <Skeleton variant="text" animation="wave" width="150px" />
+                      </>
+                    ) : (
+                      <>{user?.phoneNumber ? formatPhoneNumber(user?.phoneNumber) : 'N/A'}</>
+                    )}
                   </Typography>
                 </Box>
               </Stack>
@@ -169,7 +210,13 @@ const PersonalInfo = ({ user }) => {
                 <Icon icon="cil:fax" width="18" height="18" />
                 <Box>
                   <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {user?.fax || 'N/A'}
+                    {loading ? (
+                      <>
+                        <Skeleton variant="text" animation="wave" width="150px" />
+                      </>
+                    ) : (
+                      <>{user?.fax || 'N/A'}</>
+                    )}
                   </Typography>
                 </Box>
               </Stack>
@@ -179,8 +226,8 @@ const PersonalInfo = ({ user }) => {
       </Box>
 
       <ErrorBoundary>
-        <Qualification user={user} />
-        <SteuerInformation user={user} />
+        <Qualification user={user} loading={loading} />
+        <SteuerInformation user={user} loading={loading} />
       </ErrorBoundary>
     </>
   );

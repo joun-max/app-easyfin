@@ -15,7 +15,7 @@ import Documents from './partnerDetails/Documents';
 import Company from './partnerDetails/Company';
 import { useRouter } from 'next/router';
 
-const NewDetails = ({ user, slug }) => {
+const NewDetails = ({ user, slug, loading }) => {
   const [currentTab, setCurrentTab] = React.useState('overview');
   const router = useRouter();
   const tabs = [
@@ -42,9 +42,8 @@ const NewDetails = ({ user, slug }) => {
 
   return (
     <>
-      {console.log(slug)}
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={2}>
+      <Stack gap={3} alignItems={'start'} sx={{ flexDirection: { xs: 'column', sm: 'row' } }}>
+        <Box sx={{ flex: '0 0 150px', position: 'sticky', top: '20px' }}>
           <Box as="ul" m={0} p={0}>
             {tabs.map((tab) => (
               <Box
@@ -58,32 +57,32 @@ const NewDetails = ({ user, slug }) => {
               </Box>
             ))}
           </Box>
-        </Grid>
+        </Box>
 
-        <Grid item xs={12} sm={10}>
+        <Box sx={{ flex: 1 }}>
           <Card
             sx={{
               minHeight: '80vh',
-              padding: '28px'
+              padding: { xs: '12px', sm: '28px' }
             }}>
             {currentTab === 'overview' && (
               <ErrorBoundary>
-                <PersonalInfo user={user} />
+                <PersonalInfo user={user} loading={loading} />
               </ErrorBoundary>
             )}
             {currentTab === 'document' && (
               <ErrorBoundary>
-                <Documents user={user} />
+                <Documents user={user} loading={loading} />
               </ErrorBoundary>
             )}
             {currentTab === 'company' && (
               <ErrorBoundary>
-                <Company user={user} />
+                <Company user={user} loading={loading} />
               </ErrorBoundary>
             )}
           </Card>
-        </Grid>
-      </Grid>
+        </Box>
+      </Stack>
     </>
   );
 };

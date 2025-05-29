@@ -2,7 +2,7 @@ import { Button, Stack, Typography, Box } from '@mui/material';
 import React from 'react';
 import { DocumentCard } from './components';
 
-const Documents = ({ user }) => {
+const Documents = ({ user, loading }) => {
   return (
     <>
       <Typography as="h4" variant="h4" mb={5}>
@@ -11,6 +11,7 @@ const Documents = ({ user }) => {
 
       <Box mb={8}>
         <DocumentCard
+          loading={loading}
           name="Schufaauskunft"
           fileName={user?.creditScoreDoc?.name}
           fileSize={user?.creditScoreDoc?.fileSize}
@@ -20,6 +21,7 @@ const Documents = ({ user }) => {
       </Box>
       <Box mb={8}>
         <DocumentCard
+          loading={loading}
           name="Polizeiliches Führungszeugnis"
           fileName={user?.criminalRecordDoc?.name}
           fileSize={user?.criminalRecordDoc?.fileSize}
@@ -29,6 +31,7 @@ const Documents = ({ user }) => {
       </Box>
       <Box mb={8}>
         <DocumentCard
+          loading={loading}
           name="Gewerbezentralregister"
           fileName={user?.tradeRegisterDoc?.name}
           fileSize={user?.tradeRegisterDoc?.fileSize}
@@ -38,6 +41,7 @@ const Documents = ({ user }) => {
       </Box>
       <Box mb={8}>
         <DocumentCard
+          loading={loading}
           name="Personalausweis"
           fileName={user?.photoIdDoc?.name}
           fileSize={user?.photoIdDoc?.fileSize}
@@ -47,6 +51,7 @@ const Documents = ({ user }) => {
       </Box>
       <Box mb={8}>
         <DocumentCard
+          loading={loading}
           name="Vermögensschadenhaftpflichtversicherung"
           fileName={user?.insuranceDoc?.name}
           fileSize={user?.insuranceDoc?.fileSize}

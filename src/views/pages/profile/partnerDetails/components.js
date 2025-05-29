@@ -1,8 +1,8 @@
-import { Box, Button, Grid, Stack, Tooltip, Typography, useTheme } from '@mui/material';
+import { Box, Button, Grid, Stack, Tooltip, Typography, useTheme, Skeleton } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
 
-export const InfoCard = ({ title, value, description = undefined, link = false }) => {
+export const InfoCard = ({ title, value, description = undefined, link = false, loading }) => {
   return (
     <div className={`PP-card-container ${value !== 'N/A' ? '' : ''}`}>
       {value !== 'N/A' ? (
@@ -34,15 +34,29 @@ export const InfoCard = ({ title, value, description = undefined, link = false }
         {link && value !== 'N/A' ? (
           <Link href={value}>
             <Typography as="p" className="PP-description">
-              {value}{' '}
-              {link && value !== 'N/A' && (
-                <Icon icon="humbleicons:external-link" width="18" height="18" />
+              {loading ? (
+                <>
+                  <Skeleton variant="text" animation="wave" width="150px" />
+                </>
+              ) : (
+                <>
+                  {value}{' '}
+                  {link && value !== 'N/A' && (
+                    <Icon icon="humbleicons:external-link" width="18" height="18" />
+                  )}
+                </>
               )}
             </Typography>
           </Link>
         ) : (
           <Typography as="p" className="PP-description">
-            {value}
+            {loading ? (
+              <>
+                <Skeleton variant="text" animation="wave" width="150px" />
+              </>
+            ) : (
+              <>{value}</>
+            )}
           </Typography>
         )}
       </div>
@@ -77,7 +91,7 @@ export const CardTitle = ({ title, description }) => {
   );
 };
 
-export const DocumentCard = ({ name, fileName, fileType, fileSize, link }) => {
+export const DocumentCard = ({ name, fileName, fileType, fileSize, link, loading }) => {
   const theme = useTheme();
   const showIcom = () => {
     switch (fileType) {
@@ -91,7 +105,7 @@ export const DocumentCard = ({ name, fileName, fileType, fileSize, link }) => {
         return <Icon icon="qlementine-icons:pdf-16" width="30" height="30" color="#1A83CB" />;
 
       default:
-        return <Icon icon="hugeicons:doc-02" width="30" height="30" color="#1A83CB" />;
+        return <Skeleton variant="rectangle" animation="wave" width={'55px'} height={'30px'} />;
     }
   };
 
@@ -99,7 +113,11 @@ export const DocumentCard = ({ name, fileName, fileType, fileSize, link }) => {
     <Box className="PP-document-container">
       <Stack direction="row" alignItems="center" gap={4} flexWrap={'wrap'}>
         <Box>
-          <Box className="PP-image-container">{showIcom()}</Box>
+          {loading ? (
+            <Skeleton variant="rectangle" animation="wave" width={'55px'} height={'30px'} />
+          ) : (
+            <Box className="PP-image-container">{showIcom()}</Box>
+          )}
         </Box>
         <Box>
           <Typography as="p" variant="h6" mb={1}>
@@ -108,7 +126,11 @@ export const DocumentCard = ({ name, fileName, fileType, fileSize, link }) => {
           <Stack direction="row" alignItems="center" gap={3}>
             <Box>
               <Typography as="p" variant="label4">
-                {fileName}
+                {loading ? (
+                  <Skeleton variant="text" animation="wave" width={'150px'} />
+                ) : (
+                  <>{fileName}</>
+                )}
               </Typography>
             </Box>
             <Box>
@@ -116,7 +138,11 @@ export const DocumentCard = ({ name, fileName, fileType, fileSize, link }) => {
             </Box>
             <Box>
               <Typography as="p" variant="label4">
-                {fileSize ? (fileSize / 1024).toFixed(2) + ' KB' : 'N/A'}
+                {loading ? (
+                  <Skeleton variant="text" animation="wave" width={'150px'} />
+                ) : (
+                  <>{fileSize ? (fileSize / 1024).toFixed(2) + ' KB' : 'N/A'}</>
+                )}
               </Typography>
             </Box>
           </Stack>

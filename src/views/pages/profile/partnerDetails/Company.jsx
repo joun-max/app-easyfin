@@ -1,5 +1,15 @@
 import Translations from '@/layouts/components/Translations';
-import { Box, Card, CardContent, CardMedia, Grid, Stack, Tooltip, Typography } from '@mui/material';
+import {
+  Box,
+  Card,
+  CardContent,
+  CardMedia,
+  CircularProgress,
+  Grid,
+  Stack,
+  Tooltip,
+  Typography
+} from '@mui/material';
 import React from 'react';
 import NotFound from '@/images/NoRecord.jpg';
 import Image from 'next/image';
@@ -10,8 +20,21 @@ import Link from 'next/link';
 import { InfoCard } from './components';
 import DefaultImage from '@/images/default/buildingimage.svg';
 
-const Company = ({ user }) => {
+const Company = ({ user, loading }) => {
   const organization = user?.organization || {};
+
+  if (loading) {
+    return (
+      <Stack
+        direction="column"
+        alignItems="center"
+        justifyContent="center"
+        mt={5}
+        minHeight={'40vh'}>
+        <CircularProgress />
+      </Stack>
+    );
+  }
 
   if (user?.haveCompany) {
     return (
@@ -34,27 +57,36 @@ const Company = ({ user }) => {
                 flexShrink: 0,
                 border: '1px solid #cfcfcf'
               }}>
-              <Image
-                src={
-                  organization?.companyLogo?.viewUrl &&
-                  ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
-                    user?.companyLogo?.fileType
-                  )
-                    ? organization?.companyLogo?.viewUrl
-                    : DefaultLogo
-                }
-                alt="Description"
-                width={95}
-                height={95}
-                style={{ borderRadius: '50%', objectFit: 'contain' }}
-                loading="lazy"
-              />
+              {loading ? (
+                <Skeleton variant="circular" width={95} height={95} animation="wave" />
+              ) : (
+                <Image
+                  src={
+                    organization?.companyLogo?.viewUrl &&
+                    ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                      user?.companyLogo?.fileType
+                    )
+                      ? organization?.companyLogo?.viewUrl
+                      : DefaultLogo
+                  }
+                  alt="Description"
+                  width={95}
+                  height={95}
+                  style={{ borderRadius: '50%', objectFit: 'contain' }}
+                  loading="lazy"
+                />
+              )}
             </Box>
             <Box>
-              <Typography as="p" variant="h5" textTransform="capitalize">
-                {organization?.orgName ? organization?.orgName : 'N/A'}
-              </Typography>
-
+              {loading ? (
+                <>
+                  <Skeleton variant="text" animation="wave" width={'150px'} />
+                </>
+              ) : (
+                <Typography as="p" variant="h5" textTransform="capitalize">
+                  {organization?.orgName ? organization?.orgName : 'N/A'}
+                </Typography>
+              )}
               <Stack direction="row" gap={2} alignItems={'start'} justifyContent="start" mt={3}>
                 <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24">
                   <g
@@ -84,9 +116,15 @@ const Company = ({ user }) => {
                   </g>
                 </svg>
                 <Box>
-                  <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {organization?.email || 'N/A'}
-                  </Typography>
+                  {loading ? (
+                    <>
+                      <Skeleton variant="text" animation="wave" width={'150px'} />
+                    </>
+                  ) : (
+                    <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
+                      {organization?.email || 'N/A'}
+                    </Typography>
+                  )}
                 </Box>
               </Stack>
               <Stack direction="row" gap={2} alignItems={'start'} justifyContent="start" mt={3}>
@@ -96,9 +134,15 @@ const Company = ({ user }) => {
                     d="M19.367 18.102L18 14h-1.5l.833 4H2.667l.833-4H2L.632 18.102C.285 19.146.9 20 2 20h16c1.1 0 1.715-.854 1.367-1.898M15 5A5 5 0 1 0 5 5c0 4.775 5 10 5 10s5-5.225 5-10m-7.7.06A2.7 2.7 0 0 1 10 2.361a2.699 2.699 0 1 1 0 5.399a2.7 2.7 0 0 1-2.7-2.7"></path>
                 </svg>
                 <Box>
-                  <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                    {organization?.address ? organization?.address : 'N/A'}
-                  </Typography>
+                  {loading ? (
+                    <>
+                      <Skeleton variant="text" animation="wave" width={'150px'} />
+                    </>
+                  ) : (
+                    <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
+                      {organization?.address ? organization?.address : 'N/A'}
+                    </Typography>
+                  )}
                 </Box>
               </Stack>
             </Box>
@@ -136,9 +180,15 @@ const Company = ({ user }) => {
                   </svg>
 
                   <Box>
-                    <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                      {organization?.orgWebsite ? organization?.orgWebsite : 'N/A'}
-                    </Typography>
+                    {loading ? (
+                      <>
+                        <Skeleton variant="text" animation="wave" width={'150px'} />
+                      </>
+                    ) : (
+                      <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
+                        {organization?.orgWebsite ? organization?.orgWebsite : 'N/A'}
+                      </Typography>
+                    )}
                   </Box>
                 </Stack>
               </Grid>
@@ -166,92 +216,114 @@ const Company = ({ user }) => {
                       clipRule="evenodd"></path>
                   </svg>
                   <Box>
-                    <Link href={`tel:${organization?.phone}`}>
-                      <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                        {organization?.phone ? formatPhoneNumber(organization?.phone) : 'N/A'}
-                      </Typography>
-                    </Link>
-                  </Box>
-                </Stack>
-              </Grid>
-              <Grid item xs={12} sm={4}>
-                {user?.impressumLink ? (
-                  <Link
-                    href={user?.impressumLink}
-                    className="hover-link"
-                    style={{ display: 'block' }}>
-                    <Stack
-                      direction="row"
-                      gap={2}
-                      alignItems={'center'}
-                      justifyContent="center"
-                      padding={5}>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width={18}
-                        height={18}
-                        viewBox="0 0 24 24">
-                        <path
-                          fill="none"
-                          stroke="currentColor"
-                          strokeDasharray={28}
-                          strokeDashoffset={28}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M13 6l2 -2c1 -1 3 -1 4 0l1 1c1 1 1 3 0 4l-5 5c-1 1 -3 1 -4 0M11 18l-2 2c-1 1 -3 1 -4 0l-1 -1c-1 -1 -1 -3 0 -4l5 -5c1 -1 3 -1 4 0">
-                          <animate
-                            fill="freeze"
-                            attributeName="stroke-dashoffset"
-                            dur="0.6s"
-                            values="28;0"></animate>
-                        </path>
-                      </svg>
-                      <Box>
+                    {loading ? (
+                      <>
+                        <Skeleton variant="text" animation="wave" width={'150px'} />
+                      </>
+                    ) : (
+                      <Link href={`tel:${organization?.phone}`}>
                         <Typography
                           as="p"
                           variant="label1"
                           color="rgb(87, 87, 87)"
                           fontWeight={400}>
-                          {'Impressum Link'}
+                          {organization?.phone ? formatPhoneNumber(organization?.phone) : 'N/A'}
                         </Typography>
-                      </Box>
-                    </Stack>
-                  </Link>
+                      </Link>
+                    )}
+                  </Box>
+                </Stack>
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                {loading ? (
+                  <>
+                    <Skeleton variant="text" animation="wave" width={'150px'} />
+                  </>
                 ) : (
-                  <Stack
-                    direction="row"
-                    gap={2}
-                    alignItems={'center'}
-                    justifyContent="center"
-                    padding={5}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={18}
-                      height={18}
-                      viewBox="0 0 24 24">
-                      <path
-                        fill="none"
-                        stroke="currentColor"
-                        strokeDasharray={28}
-                        strokeDashoffset={28}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M13 6l2 -2c1 -1 3 -1 4 0l1 1c1 1 1 3 0 4l-5 5c-1 1 -3 1 -4 0M11 18l-2 2c-1 1 -3 1 -4 0l-1 -1c-1 -1 -1 -3 0 -4l5 -5c1 -1 3 -1 4 0">
-                        <animate
-                          fill="freeze"
-                          attributeName="stroke-dashoffset"
-                          dur="0.6s"
-                          values="28;0"></animate>
-                      </path>
-                    </svg>
-                    <Box>
-                      <Typography as="p" variant="label1" color="rgb(87, 87, 87)" fontWeight={400}>
-                        Impressum Link nicht vorhanden
-                      </Typography>
-                    </Box>
-                  </Stack>
+                  <>
+                    {user?.impressumLink ? (
+                      <Link
+                        href={user?.impressumLink}
+                        className="hover-link"
+                        style={{ display: 'block' }}>
+                        <Stack
+                          direction="row"
+                          gap={2}
+                          alignItems={'center'}
+                          justifyContent="center"
+                          padding={5}>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24">
+                            <path
+                              fill="none"
+                              stroke="currentColor"
+                              strokeDasharray={28}
+                              strokeDashoffset={28}
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M13 6l2 -2c1 -1 3 -1 4 0l1 1c1 1 1 3 0 4l-5 5c-1 1 -3 1 -4 0M11 18l-2 2c-1 1 -3 1 -4 0l-1 -1c-1 -1 -1 -3 0 -4l5 -5c1 -1 3 -1 4 0">
+                              <animate
+                                fill="freeze"
+                                attributeName="stroke-dashoffset"
+                                dur="0.6s"
+                                values="28;0"></animate>
+                            </path>
+                          </svg>
+                          <Box>
+                            <Typography
+                              as="p"
+                              variant="label1"
+                              color="rgb(87, 87, 87)"
+                              fontWeight={400}>
+                              {'Impressum Link'}
+                            </Typography>
+                          </Box>
+                        </Stack>
+                      </Link>
+                    ) : (
+                      <Stack
+                        direction="row"
+                        gap={2}
+                        alignItems={'center'}
+                        justifyContent="center"
+                        padding={5}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={18}
+                          height={18}
+                          viewBox="0 0 24 24">
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            strokeDasharray={28}
+                            strokeDashoffset={28}
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M13 6l2 -2c1 -1 3 -1 4 0l1 1c1 1 1 3 0 4l-5 5c-1 1 -3 1 -4 0M11 18l-2 2c-1 1 -3 1 -4 0l-1 -1c-1 -1 -1 -3 0 -4l5 -5c1 -1 3 -1 4 0">
+                            <animate
+                              fill="freeze"
+                              attributeName="stroke-dashoffset"
+                              dur="0.6s"
+                              values="28;0"></animate>
+                          </path>
+                        </svg>
+                        <Box>
+                          <Typography
+                            as="p"
+                            variant="label1"
+                            color="rgb(87, 87, 87)"
+                            fontWeight={400}>
+                            Impressum Link nicht vorhanden
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    )}
+                  </>
                 )}
               </Grid>
             </Grid>
@@ -265,24 +337,28 @@ const Company = ({ user }) => {
           <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
               <InfoCard
+                loading={loading}
                 title="Geschäftsführender Direktor"
                 value={organization?.manDirector || 'N/A'}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <InfoCard
+                loading={loading}
                 title="Registrierungsnummer des Maklers"
                 value={organization?.brokerRegNumber || 'N/A'}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <InfoCard
+                loading={loading}
                 title="Organisation Industrie- und Handelskammer"
                 value={organization?.orgChCommerce || 'N/A'}
               />
             </Grid>
             <Grid item xs={12} sm={6}>
               <InfoCard
+                loading={loading}
                 title="Link zur Datenschutzrichtlinie"
                 value={organization?.policylink || 'N/A'}
                 link={true}
@@ -290,6 +366,7 @@ const Company = ({ user }) => {
             </Grid>
             <Grid item xs={12} sm={6}>
               <InfoCard
+                loading={loading}
                 title="Link zu den Allgemeinen Geschäftsbedingungen"
                 value={organization?.tnclink || 'N/A'}
                 link={true}
