@@ -1684,6 +1684,11 @@ export const BridgeFinancingIntendedUseEnum = {
   VERKAUF_EINES_ANDEREN_OBJEKTS: 'VERKAUF_EINES_ANDEREN_OBJEKTS',
   SONSTIGE_VERWENDUNG: 'SONSTIGE_VERWENDUNG'
 };
+export const BridgeFinancingIntendedUseName = {
+  VORFINANZIERUNG_OEFFENTLICHER_MITTEL: 'Vorfinanzierung öffentlicher Mittel',
+  VERKAUF_EINES_ANDEREN_OBJEKTS: 'Verkauf eines anderen Objekts',
+  SONSTIGE_VERWENDUNG: 'Sonstige Verwendung'
+};
 export const KFWLoanFinallyEnum = {
   NEIN: 'NEIN',
   ENDFAELLIG_BERECHNET: 'ENDFAELLIG_BERECHNET',
@@ -1691,12 +1696,12 @@ export const KFWLoanFinallyEnum = {
 };
 
 export const BuildingSocietyClosingFeeModeEnum = {
-  SOFORTZAHLUNG: 'SOFORTZAHLUNG',
-  VERRECHNUNG: 'VERRECHNUNG'
+  SOFORTZAHLUNG: 'Sofortzahlung',
+  VERRECHNUNG: 'Verrechnung'
 };
 export const BuildingSocietyUseEnum = {
-  FREI_BESPAREN: 'FREI_BESPAREN',
-  ABTRETEN: 'ABTRETEN'
+  FREI_BESPAREN: 'frei besparen',
+  ABTRETEN: 'abtreten'
 };
 export const BuildingSocietyRateListEnum = {
   BKM_MAX_PREMIUM_OPTIMAL: 'BKM_MAX_PREMIUM_OPTIMAL',
@@ -4360,3 +4365,4 @@ export const floorOptionsENUM = {
   AB_SECHSTES_OBERGESCHOSS: 'Ab dem sechstem Obergeschoss',
   UNBEKANNT: 'Unbekannt'
 };
+

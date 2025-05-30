@@ -345,6 +345,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
             importSave={importData}
             newData={europaceData}
             loading={saveLoading}
+            setLoading={setSaveLoading}
             relation={relation}
             setRelation={setRelation}
             otherRelation={otherRelation}
@@ -368,6 +369,7 @@ const ImportPreview = ({
   importSave,
   newData,
   loading,
+  setLoading,
   relation,
   setRelation,
   otherRelation,
@@ -706,7 +708,14 @@ const ImportPreview = ({
           )}
       </Grid>
       <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
-        <Button variant="outlined" size="small" color="error" onClick={() => setNext(false)}>
+        <Button
+          variant="outlined"
+          size="small"
+          color="error"
+          onClick={() => {
+            setNext(false);
+            setLoading(false);
+          }}>
           <Translations text="COMMON.CANCEL" />
         </Button>
         <Button

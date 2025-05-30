@@ -482,7 +482,11 @@ const data = [
   }
 ];
 
-const TraficList = ({ formik, value }) => {
+const TraficList = ({
+  formik,
+  value,
+  name = 'annuityDetails.repaymentRequest.homeSavingsWish.rateList'
+}) => {
   const [categories, setCategories] = useState(data);
   const [checkedData, setCheckedData] = useState([]); // Stores selected checkboxes
   const handleChange = (categoryIndex, selectedOptionIndex) => {
@@ -509,15 +513,15 @@ const TraficList = ({ formik, value }) => {
 
   useEffect(() => {
     formik.setFieldValue(
-      'annuityDetails.repaymentRequest.homeSavingsWish.rateList',
+      name,
       checkedData.map((item) => item.id)
     );
   }, [checkedData]);
 
   // Update checked state in categories based on formik values
   useEffect(() => {
-    if (value?.annuityDetails?.repaymentRequest?.homeSavingsWish?.rateList) {
-      const selectedIds = value?.annuityDetails.repaymentRequest.homeSavingsWish.rateList;
+    if (value?.[name]) {
+      const selectedIds = value?.[name];
 
       const updatedCategories = categories.map((category) => ({
         ...category,
@@ -532,7 +536,7 @@ const TraficList = ({ formik, value }) => {
         updatedCategories.map((cat) => cat.options.find((opt) => opt.checked)).filter(Boolean)
       ); // Ensure only selected options are stored
     }
-  }, [value?.annuityDetails?.repaymentRequest?.homeSavingsWish?.rateList]);
+  }, [value?.[name]]);
 
   return (
     <div>

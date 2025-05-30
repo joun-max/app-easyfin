@@ -632,7 +632,9 @@
       "FORWARD_LOAN": "Forwarddarlehen",
       "PERSONAL_LOAN": "Privatdarlehen",
       "VARIABLE_LOAN": "Variables Darlehen",
-      "CONSTANT_LOAN": "Kombinationsdarlehen Konstant"
+      "CONSTANT_LOAN": "Kombinationsdarlehen Konstant",
+      "BUILDING_SOCITY_LOAN":"Bauspardarkehen",
+      "BRIDGE_FINANCE":"Zwischenfinanzierung"
     },
     "FINANCING_REQUEST": "Finanzierungswunsch",
     "OVERFINANCING": "Überfinanzierung",
