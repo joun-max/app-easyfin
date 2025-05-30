@@ -615,7 +615,9 @@
       "FORWARD_LOAN": "Forward loan",
       "PERSONAL_LOAN": "Personal loan",
       "VARIABLE_LOAN": "Variable loan",
-      "CONSTANT_LOAN": "Constant loan"
+      "CONSTANT_LOAN": "Constant loan",
+      "BUILDING_SOCITY_LOAN": "Building socity loan",
+      "BRIDGE_FINANCE": "Bridge financing"
     },
     "FINANCING_REQUEST": "Financing request",
     "OVERFINANCING": "Overfinancing",
