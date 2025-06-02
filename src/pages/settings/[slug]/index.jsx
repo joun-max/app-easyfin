@@ -40,7 +40,7 @@ function SettingsSlug() {
             display: 'flex',
             flexDirection: downMd ? 'column' : 'row'
           }}>
-          {console.log('SLUG VALUE', tab)}
+     
           <Tabs
             orientation={downMd ? 'horizontal' : 'vertical'}
             variant="scrollable"

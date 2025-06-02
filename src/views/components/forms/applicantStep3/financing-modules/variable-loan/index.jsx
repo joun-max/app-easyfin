@@ -183,7 +183,6 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
   };
 
   const poperUnitShow = () => {
-    console.log(formik.values?.repaymentRequest?.['@type']);
     if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER) {
       return '';
     } else if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE) {
@@ -814,7 +813,7 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
                 <Typography as="p" variant="label4">
                   Tarif
                 </Typography>
-                {console.log(formik.values?.repaymentRequest?.homeSavingsWish?.rateList)}
+             
                 <ClickAwayListener onClickAway={terifClickAway}>
                   <FormControl sx={{ minWidth: '300px' }}>
                     <Button
@@ -835,7 +834,7 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
                   </FormControl>
                 </ClickAwayListener>
               </Grid>
-              {console.log(formik.values)}
+         
               {formik.values?.repaymentRequest?.homeSavingsWish?.desiredParameter &&
                 formik.values?.repaymentRequest?.homeSavingsWish?.desiredParameter.map(
                   (parameter, index) => {

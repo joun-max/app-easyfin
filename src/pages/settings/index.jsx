@@ -16,7 +16,7 @@ function Settings(props) {
 
   return (
     <>
-      {console.log('VALUESS', value)}
+ 
       <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
         <Tabs
           orientation={downMd ? 'horizontal' : 'vertical'}

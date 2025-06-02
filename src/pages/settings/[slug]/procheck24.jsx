@@ -446,7 +446,7 @@ const ProCheck24 = () => {
                   value={formik.values.ssoType}
                   onChange={formik.handleChange}
                   renderValue={(selected) => {
-                    console.log();
+                  
                     if (!selected) {
                       return (
                         <Typography as="span" color="#aaa">

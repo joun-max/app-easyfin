@@ -299,7 +299,7 @@ export const showPartnerApi = (id) => {
     .get(`${configs.api}/partners/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => {
-      console.log('ERRRRR', err);
+      
       if (err.response) {
         return err.response.data;
       } else {

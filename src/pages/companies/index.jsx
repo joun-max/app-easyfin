@@ -63,7 +63,7 @@ function Companies() {
       let rolesList = await rolesApi({ token });
       let inviteLists = await invitesApi({ token });
       let onbordingList = await partnerOnboardingList({ token });
-      console.log(rolesList, onbordingList);
+      
       if (rolesList && rolesList.success && rolesList.data.roles.length > 0) {
         setRoles(rolesList.data.roles);
       }

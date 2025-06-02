@@ -504,7 +504,6 @@ const NewApplicants = ({ customers, partners }) => {
                 rowCount={rows.length}
               />
               <TableBody>
-                {console.log('rows.length', rows.length, totalRow)}
                 {rows.map((row, index) => {
                   const isItemSelected = selected.includes(row.id);
                   const labelId = `enhanced-table-checkbox-${index}`;
@@ -1157,7 +1156,7 @@ const NewApplicants = ({ customers, partners }) => {
           <Backdrop open={savingLoading}>
             <CircularProgress />
           </Backdrop>
-          {console.log(469786446, page)}
+
           <TablePagination
             labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
             labelDisplayedRows={({ from, to, count }) =>

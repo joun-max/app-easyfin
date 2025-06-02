@@ -199,7 +199,7 @@ const Ing = ({ submitForms, setSubmitForms, name, occupation }) => {
             </FormControl>
           </Grid>
           <Grid item xs={12} sm={6}>
-            {console.log('formik.values', formik.values)}
+            
             {(formik.values.professionGroup === 'PREVIOUS' ||
               !formik.values.professionGroup ||
               [
@@ -363,11 +363,7 @@ const Ing = ({ submitForms, setSubmitForms, name, occupation }) => {
               </Grid>
             </>
           )}
-          {console.log(
-            'applicantData?.',
-            applicantData?.households?.['0']?.applicants?.financialSituation?.expenses
-              ?.totalPrivateHealthInsurancesMonthly
-          )}
+          
           {applicantData?.households?.['0']?.financialSituation?.expenses
             ?.totalPrivateHealthInsurancesMonthly && (
             <>

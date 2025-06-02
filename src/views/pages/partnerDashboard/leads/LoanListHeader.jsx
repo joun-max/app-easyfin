@@ -543,7 +543,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
           />
         </FormControl>
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
-          {console.log(formik.values.advisor)}
+        
           <Typography as="label" variant="label3" mb={1}>
             <Translations text="APPLICANT_FORM.ADVISOR" />
           </Typography>

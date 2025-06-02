@@ -10,7 +10,7 @@ function VerifyContent({ statusState, section, keyItem, saveStatus }) {
           size="small"
           className="verified"
           onClick={() => saveStatus(section, keyItem, true)}>
-          {console.log()}
+       
           <Icon
             icon="lets-icons:check-fill"
             width={30}

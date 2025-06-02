@@ -1333,7 +1333,7 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       filters[filter]
                     )
                   }>
-                  {console.log('filter', filter)}
+               
                   <Typography
                     as="span"
                     fontSize="12px"

@@ -153,7 +153,7 @@ const Genopace = ({ submitForms, setSubmitForms }) => {
   });
 
   const handleSubmit = (values) => {
-    console.log(values);
+
     setApplicantData((prevState) => {
       const existingProviders =
         prevState.financeObject?.immobilie?.additionalInformation

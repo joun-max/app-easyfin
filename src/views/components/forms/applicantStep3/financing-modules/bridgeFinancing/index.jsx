@@ -180,7 +180,7 @@ function BridgeFianacing({ close, editKey = undefined, amount, fmodule, provisio
               </FieldWithTooltip>
             </FormControl>
           </Grid>
-          {console.log('provision', provision)}
+         
           {provision && (
             <Grid item xs={12}>
               <FormControl sx={{ minWidth: '300px' }}>
