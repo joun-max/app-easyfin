@@ -18,7 +18,8 @@ import {
   Backdrop,
   CircularProgress,
   useMediaQuery,
-  useTheme
+  useTheme,
+  FormControl
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -195,15 +196,14 @@ const AllPartners = () => {
       .string()
       .email('Invalid email')
       .required('Feild is required')
-      .typeError('Invalid email')
+      .typeError('Invalid email'),
+    partnerPhone: yup.number().typeError('Invalid email')
   });
 
   const formik = useFormik({
-    initialValues: { partnerEmail: '' },
+    initialValues: { partnerEmail: '', partnerPhone: '' },
     validationSchema: Schema,
     onSubmit: (values) => {
-      console.log('valuesErors', values);
-
       sendInvite(values);
       // setApplicantData({
       //   ...applicantData,
@@ -217,10 +217,10 @@ const AllPartners = () => {
 
   const sendInvite = (data) => {
     const email = data.partnerEmail;
+    const phone = data.partnerPhone;
 
-    sendPartnerInviteApi({ email })
+    sendPartnerInviteApi({ email, phone })
       .then((res) => {
-        console.log('RESPON', res);
         if (res && res.success) {
           toast.success('Invite been sent successfully', {
             position: toast.POSITION.BOTTOM_LEFT
@@ -1129,22 +1129,39 @@ const AllPartners = () => {
 
         <Box mt={'1.5rem'}>
           <form onSubmit={formik.handleSubmit}>
-            <Typography as="label" variant="label1" mb={3}>
-              Partner email
-            </Typography>
+            <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+              <Typography as="label" variant="label1" mb={1}>
+                Partner E-Mail
+              </Typography>
 
-            <TextField
-              name="partnerEmail"
-              type="email"
-              fullWidth
-              size="small"
-              onChange={formik.handleChange}
-              error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
-              helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
-            />
+              <TextField
+                name="partnerEmail"
+                type="email"
+                fullWidth
+                size="small"
+                onChange={formik.handleChange}
+                error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
+                helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
+              />
+            </FormControl>
+            <FormControl fullWidth sx={{ marginBottom: '2rem' }}>
+              <Typography as="label" variant="label1" mb={1}>
+                Partner <Translations text="COMMON.PHONE" />
+              </Typography>
+
+              <TextField
+                name="partnerPhone"
+                type="number"
+                fullWidth
+                size="small"
+                onChange={formik.handleChange}
+                error={formik.touched.partnerPhone && Boolean(formik.errors.partnerPhone)}
+                helperText={formik.touched.partnerPhone && formik.errors.partnerPhone}
+              />
+            </FormControl>
             <Box textAlign="right" mt={'2rem'}>
               <Button variant="contained" type="submit">
-                Send <Icon icon="carbon:send-alt" style={{ marginLeft: '10px' }} />
+                Senden <Icon icon="carbon:send-alt" style={{ marginLeft: '10px' }} />
               </Button>
             </Box>
           </form>

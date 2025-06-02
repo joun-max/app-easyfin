@@ -148,7 +148,7 @@ const Pools = () => {
                 </Box>
                 <Box>
                   <Typography as="h5" variant="h4" className="hover-text" textAlign="center">
-                    Create new pool
+                    Neuen Pool erstellen
                   </Typography>
                   <Typography
                     as="p"
@@ -157,7 +157,7 @@ const Pools = () => {
                     mt={4}
                     textAlign="center"
                     color="secondary">
-                    Build your own company within Easyfin
+                    Bauen Sie Ihr eigenes Unternehmen in Easyfin auf
                   </Typography>
                 </Box>
               </Stack>
