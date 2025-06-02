@@ -14,6 +14,7 @@ import SteuerInformation from './partnerDetails/SteuerInformation';
 import Documents from './partnerDetails/Documents';
 import Company from './partnerDetails/Company';
 import { useRouter } from 'next/router';
+import ClearanceAssign from './partnerDetails/ClearanceAssign';
 
 const NewDetails = ({ user, slug, loading }) => {
   const [currentTab, setCurrentTab] = React.useState('overview');
@@ -21,7 +22,8 @@ const NewDetails = ({ user, slug, loading }) => {
   const tabs = [
     { id: 'overview', label: 'Overview' },
     { id: 'document', label: 'Dokumente' },
-    { id: 'company', label: 'Unternehmen' }
+    { id: 'company', label: 'Unternehmen' },
+    { id: 'clearance', label: 'Clearance' }
   ];
 
   const handleTabChange = (tabId) => {
@@ -78,6 +80,11 @@ const NewDetails = ({ user, slug, loading }) => {
             {currentTab === 'company' && (
               <ErrorBoundary>
                 <Company user={user} loading={loading} />
+              </ErrorBoundary>
+            )}
+            {currentTab === 'clearance' && (
+              <ErrorBoundary>
+                <ClearanceAssign user={user} loading={loading} />
               </ErrorBoundary>
             )}
           </Card>

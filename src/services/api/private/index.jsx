@@ -604,7 +604,7 @@ export const deleteLoanApp = (id) => {
  * All Customer list
  *
  */
-export const allCustomerApi = (getData=false) => {
+export const allCustomerApi = (getData = false) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -784,7 +784,7 @@ export const getActivityLogs = (page, type) => {
 /*
  *
  *
- * Archive application
+ * Archive partner
  *
  */
 export const partnerArchive = (id) => {
@@ -796,6 +796,24 @@ export const partnerArchive = (id) => {
   };
   return axios
     .delete(`${configs.api}/partner/${id}/archive`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Create clearance
+ *
+ */
+export const createClearance = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/partner/${id}/assign-clearance`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
