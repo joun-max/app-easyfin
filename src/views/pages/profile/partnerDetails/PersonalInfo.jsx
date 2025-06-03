@@ -16,13 +16,7 @@ const PersonalInfo = ({ user, loading }) => {
         Overview
       </Typography>
       <Box sx={{ border: '1px solid #cfcfcf', borderRadius: '4px', marginBottom: '1.5rem' }}>
-        <Stack
-          direction="row"
-          alignItems={'center'}
-         
-          padding={8}
-          flexWrap="wrap"
-          gap={5}>
+        <Stack direction="row" alignItems={'center'} padding={8} flexWrap="wrap" gap={5}>
           <Box
             display={'flex'}
             justifyContent="center"
@@ -225,10 +219,12 @@ const PersonalInfo = ({ user, loading }) => {
         </Box>
       </Box>
 
-      <ErrorBoundary>
-        <Qualification user={user} loading={loading} />
-        <SteuerInformation user={user} loading={loading} />
-      </ErrorBoundary>
+      {user?.['@type'] === 'MAKLER' && (
+        <ErrorBoundary>
+          <Qualification user={user} loading={loading} />
+          <SteuerInformation user={user} loading={loading} />
+        </ErrorBoundary>
+      )}
     </>
   );
 };

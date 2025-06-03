@@ -817,3 +817,21 @@ export const createClearance = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * Get clearance list
+ *
+ */
+export const listClearance = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/partner/${id}/clearance-list`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

@@ -15,15 +15,17 @@ import Documents from './partnerDetails/Documents';
 import Company from './partnerDetails/Company';
 import { useRouter } from 'next/router';
 import ClearanceAssign from './partnerDetails/ClearanceAssign';
+import ManagementClearanceList from './partnerDetails/ManagementClearanceList';
 
 const NewDetails = ({ user, slug, loading }) => {
   const [currentTab, setCurrentTab] = React.useState('overview');
   const router = useRouter();
   const tabs = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'document', label: 'Dokumente' },
-    { id: 'company', label: 'Unternehmen' },
-    { id: 'clearance', label: 'Clearance' }
+    { id: 'overview', label: 'Overview', permission: 'ALL' },
+    { id: 'document', label: 'Dokumente', permission: 'MAKLER' },
+    { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
+    { id: 'clearance', label: 'Clearance', permission: 'MAKLER' },
+    { id: 'approval-clearance', label: 'Clearance', permission: 'MANAGEMENT' }
   ];
 
   const handleTabChange = (tabId) => {
@@ -47,20 +49,23 @@ const NewDetails = ({ user, slug, loading }) => {
       <Stack gap={3} alignItems={'start'} sx={{ flexDirection: { xs: 'column', sm: 'row' } }}>
         <Box sx={{ flex: '0 0 150px', position: 'sticky', top: '20px' }}>
           <Box as="ul" m={0} p={0}>
-            {tabs.map((tab) => (
-              <Box
-                as="li"
-                key={tab.id}
-                className={`profile-active-li ${currentTab === tab.id ? 'active' : ''}`}
-                onClick={() => handleTabChange(tab.id)}>
-                <Typography as="p" variant="body1">
-                  {tab.label}
-                </Typography>
-              </Box>
-            ))}
+            {tabs.map((tab) => {
+              if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
+                return (
+                  <Box
+                    as="li"
+                    key={tab.id}
+                    className={`profile-active-li ${currentTab === tab.id ? 'active' : ''}`}
+                    onClick={() => handleTabChange(tab.id)}>
+                    <Typography as="p" variant="body1">
+                      {tab.label}
+                    </Typography>
+                  </Box>
+                );
+              }
+            })}
           </Box>
         </Box>
-
         <Box sx={{ flex: 1 }}>
           <Card
             sx={{
@@ -72,19 +77,24 @@ const NewDetails = ({ user, slug, loading }) => {
                 <PersonalInfo user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            {currentTab === 'document' && (
+            {currentTab === 'document' && user?.['@type'] === 'MAKLER' && (
               <ErrorBoundary>
                 <Documents user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            {currentTab === 'company' && (
+            {currentTab === 'company' && user?.['@type'] === 'MAKLER' && (
               <ErrorBoundary>
                 <Company user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            {currentTab === 'clearance' && (
+            {currentTab === 'clearance' && user?.['@type'] === 'MAKLER' && (
               <ErrorBoundary>
                 <ClearanceAssign user={user} loading={loading} />
+              </ErrorBoundary>
+            )}
+            {currentTab === 'approval-clearance' && user?.['@type'] === 'MANAGEMENT' && (
+              <ErrorBoundary>
+                <ManagementClearanceList user={user} loading={loading} />
               </ErrorBoundary>
             )}
           </Card>

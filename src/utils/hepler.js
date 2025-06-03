@@ -1854,3 +1854,14 @@ export const generateOptions = (nodes, level = 1) => {
     return [option, ...generateOptions(node.children, level + 1)];
   });
 };
+
+export const devLog = (...args) => {
+  if (process.env.NODE_ENV === 'development') {
+    console.log(...args);
+  }
+};
+
+// Attach to window (only in browser environment)
+if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
+  window.devLog = devLog;
+}
