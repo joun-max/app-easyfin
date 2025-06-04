@@ -335,6 +335,18 @@ label.form-label {
   color: var(--kh-primary);
 }
 
+.horizontal-nav-logo {
+  width: auto;
+  height: 60px;
+}
+
+@media screen and (max-width: 600px) {
+  .horizontal-nav-logo {
+    width: auto;
+    height: 45px;
+  }
+}
+
 @media screen and (min-width: 600px) {
   .main_logo {
     width: 100%;
