@@ -15,13 +15,24 @@ const GuestGuard = (props) => {
     if (!router.isReady) {
       return;
     }
-
-    if (window.localStorage.getItem('userData')?.roleId) {
+    if (
+      window.localStorage.getItem('userData') &&
+      JSON.parse(window.localStorage.getItem('userData'))?.roleId && 
+      !['/companies', '/companies/onboarding', '/companies/invites', '/companies/pools'].includes(
+        router.pathname
+      )
+    ) {
       router.replace('/');
     }
   }, [router.route]);
 
-  if (window.localStorage.getItem('userData')?.roleId) {
+  if (
+    window.localStorage.getItem('userData') &&
+    JSON.parse(window.localStorage.getItem('userData'))?.roleId && 
+    !['/companies', '/companies/onboarding', '/companies/invites', '/companies/pools'].includes(
+      router.pathname
+    )
+  ) {
     router.replace('/');
   }
   if (

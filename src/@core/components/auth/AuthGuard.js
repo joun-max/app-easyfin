@@ -25,10 +25,10 @@ const AuthGuard = (props) => {
       } else {
         router.replace('/signin');
       }
-    }
-
-    if (auth.user !== null && !JSON.parse(window.localStorage.getItem('userData'))?.roleId) {
-      router.replace('/companies');
+    } else {
+      if (!JSON.parse(window.localStorage.getItem('userData'))?.roleId) {
+        router.replace('/companies');
+      }
     }
   }, [router.route]);
 
