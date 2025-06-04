@@ -27,7 +27,7 @@ const AuthGuard = (props) => {
       }
     }
 
-    if (!JSON.parse(window.localStorage.getItem('userData'))?.roleId) {
+    if (auth.user !== null && !JSON.parse(window.localStorage.getItem('userData'))?.roleId) {
       router.replace('/companies');
     }
   }, [router.route]);
