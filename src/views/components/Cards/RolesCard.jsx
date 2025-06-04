@@ -168,7 +168,7 @@ const RolesCard = ({ role, reload, active }) => {
             mt={5}
             // minHeight={'50px'}
           >
-            {active !== role.id && (
+            {active !== role.id && !role?.requested && (
               <Button
                 variant="contained"
                 size="small"

@@ -16,15 +16,22 @@ const GuestGuard = (props) => {
       return;
     }
 
-    if (window.localStorage.getItem('userData')) {
+    if (window.localStorage.getItem('userData')?.roleId) {
       router.replace('/');
     }
   }, [router.route]);
 
-  if (window.localStorage.getItem('userData')) {
+  if (window.localStorage.getItem('userData')?.roleId) {
     router.replace('/');
   }
-  if (auth.loading || (!auth.loading && auth.user !== null)) {
+  if (
+    auth.loading ||
+    (!auth.loading &&
+      auth.user !== null &&
+      !['/companies', '/companies/onboarding', '/companies/invites', '/companies/pools'].includes(
+        router.pathname
+      ))
+  ) {
     return fallback;
   }
 

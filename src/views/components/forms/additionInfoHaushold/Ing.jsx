@@ -49,7 +49,6 @@ const Ing = ({ submitForms, setSubmitForms, name, occupation }) => {
   }, [occupation]);
 
   useEffect(() => {
-    // debugger;
     if (
       applicantData?.households?.['0']?.applicants?.[name]?.additionalInfo
         ?.additional_informationProProduct_provider
@@ -199,7 +198,6 @@ const Ing = ({ submitForms, setSubmitForms, name, occupation }) => {
             </FormControl>
           </Grid>
           <Grid item xs={12} sm={6}>
-            
             {(formik.values.professionGroup === 'PREVIOUS' ||
               !formik.values.professionGroup ||
               [
@@ -363,7 +361,7 @@ const Ing = ({ submitForms, setSubmitForms, name, occupation }) => {
               </Grid>
             </>
           )}
-          
+
           {applicantData?.households?.['0']?.financialSituation?.expenses
             ?.totalPrivateHealthInsurancesMonthly && (
             <>

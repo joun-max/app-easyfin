@@ -330,7 +330,6 @@ const NewApplicants = ({ customers, partners }) => {
   };
 
   const handleVisibility = async (row) => {
-    // debugger;
     try {
       let visibility = row?.visibility === false ? true : false;
       setSavingLoading(true);

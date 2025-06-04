@@ -94,7 +94,7 @@ function LoanApplication({ id }) {
   const [deleteConfermation, setDeleteConfermation] = useState(false);
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
-  const [LoanCustmerId,setLoanCustomerId] = useState(null);
+  const [LoanCustmerId, setLoanCustomerId] = useState(null);
 
   const handleActionClick = (event) => {
     setAnchorElAction(event.currentTarget);
@@ -160,7 +160,6 @@ function LoanApplication({ id }) {
 
   // function to add child to sate from server
   const setChildren = (data, importD) => {
-    // debugger;
     if (caseid && integrationid) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
@@ -192,7 +191,6 @@ function LoanApplication({ id }) {
   };
 
   const setChildValue = (e, i, key) => {
-    // // debugger;
     let val = e;
     setChildNumber((prevState) => ({
       ...prevState,

@@ -275,7 +275,6 @@ function Details({ id }) {
 
   // single item comment adding to state funtion
   const saveComments = () => {
-    // // debugger
     if (comment) {
       let items = statusState[activeKey[0]].items;
       let isKey = items.find((k) => k['key'] === activeKey[1]);

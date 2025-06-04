@@ -69,4 +69,6 @@ const ThemeComponent = (props) => {
   );
 };
 
+ThemeComponent.authGard = false;
+
 export default ThemeComponent;

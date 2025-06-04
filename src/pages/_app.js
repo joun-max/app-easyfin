@@ -79,6 +79,7 @@ const clientSideEmotionCache = createEmotionCache();
 // }
 
 const Guard = ({ children, authGuard, guestGuard }) => {
+ 
   if (guestGuard) {
     return <GuestGuard fallback={<Spinner />}>{children}</GuestGuard>;
   } else if (!guestGuard && !authGuard) {
@@ -167,8 +168,9 @@ const App = (props) => {
         </>
       );
     });
+  console.log('LLKKKKKKK', router.pathname);
   const setConfig = Component.setConfig ?? undefined;
-  const authGuard = Component.authGuard ?? true;
+  const authGuard = router.pathname === '/companies' ? false : (Component.authGuard ?? true);
   const guestGuard = Component.guestGuard ?? false;
   const aclAbilities = Component.acl ?? defaultACLObj;
 

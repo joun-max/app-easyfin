@@ -614,7 +614,7 @@ export const compareObjectsWithoutID = (obj1 = {}, obj2 = {}, a) => {
 
 // export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
 //   // if (!arr1 || arr1.length <= 0) {
-//   //   // debugger;
+//   //   ;
 
 //   //   // Return true if arr1 is empty (considered different if no items to compare)
 //   //   return true;

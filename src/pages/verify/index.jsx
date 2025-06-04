@@ -31,7 +31,7 @@ const Verify = ({ token }) => {
             accessToken: token,
             role: 'admin'
           });
-          setLoading(false);
+          if (!res.data.user?.roleId) router.push('/companies');
           router.push('/dashboard');
         } else {
           setLoading(false);

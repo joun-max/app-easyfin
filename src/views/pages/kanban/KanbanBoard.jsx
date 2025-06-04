@@ -242,7 +242,6 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   async function onDragEnd(event) {
-    console.log('DRSG END', event);
     setActiveColumn(null);
     setActiveTask(null);
 
@@ -251,7 +250,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
     const activeId = active.id;
     const overId = over.id;
-    //  debugger
+
     const isActiveATask = active.data.current?.type === 'Task';
     // if (activeId === overId) return;
 

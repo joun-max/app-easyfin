@@ -12,6 +12,7 @@ const AuthGuard = (props) => {
   const auth = useAuth();
   const router = useRouter();
   const path = router.pathname;
+
   useEffect(() => {
     if (!router.isReady) {
       return;
@@ -22,9 +23,12 @@ const AuthGuard = (props) => {
           pathname: '/signin'
         });
       } else {
-        
         router.replace('/signin');
       }
+    }
+
+    if (!JSON.parse(window.localStorage.getItem('userData'))?.roleId) {
+      router.replace('/companies');
     }
   }, [router.route]);
 

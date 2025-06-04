@@ -264,7 +264,6 @@ function RequestAcceptDetails({ id }) {
   const ided = open ? 'simple-popover' : undefined;
 
   const saveComments = () => {
-    // // debugger
     if (comment) {
       let items = statusState[activeKey[0]].items;
       let isKey = items.find((k) => k['key'] === activeKey[1]);

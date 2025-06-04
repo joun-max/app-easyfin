@@ -58,7 +58,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
                   <>
                     {
                       <Image
-                        src={onboarding?.userRole?.profileId?.orgId?.companyLogo?.url}
+                        src={onboarding?.userRole?.profileId?.data?.orgId?.companyLogo?.url}
                         alt="Profile pic"
                         fill={1}
                         style={{ objectFit: 'contain' }}
@@ -84,13 +84,12 @@ const OnboardingCard = ({ onboarding, reload }) => {
             </Box>
             <Box>
               <Typography as="p" variant="body1" textTransform="capitalize">
-                {onboarding?.userRole?.userId?.firstName ?? 'John'}{' '}
-                {onboarding?.userRole?.userId?.lastName ?? 'Doe'}
+                {onboarding?.name ?? 'John'}{' '}
               </Typography>
             </Box>
             <Box>
               <Typography as="p" variant="body2">
-                Owner
+                Partner
               </Typography>
             </Box>
             <Box sx={{ width: '65%' }}>
@@ -117,7 +116,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
                   </Box>
                   <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                     <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                      {onboarding?.userRole?.profileId?.orgId?.orgName ?? '---'}
+                      {onboarding?.userRole?.profileId?.data?.orgId?.orgName ?? '---'}
                     </Typography>
                   </Box>
                 </li>
@@ -129,7 +128,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
                   </Box>
                   <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                     <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                      {onboarding?.userRole?.profileId?.orgId?.email ?? '---'}
+                      {onboarding?.userRole?.profileId?.data?.orgId?.email ?? '---'}
                     </Typography>
                   </Box>
                 </li>
@@ -141,7 +140,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
                   </Box>
                   <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                     <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                      {onboarding?.userRole?.profileId?.orgId?.phone ?? '---'}
+                      {onboarding?.userRole?.profileId?.data?.orgId?.phone ?? '---'}
                     </Typography>
                   </Box>
                 </li>
@@ -153,7 +152,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
                   </Box>
                   <Box sx={{ overflow: 'hidden', textOverflow: 'ellipsis', textAlign: 'right' }}>
                     <Typography as="span" fontWeight={600} fontSize={'15px'}>
-                      {onboarding?.userRole?.profileId?.orgId?.address ?? '---'}
+                      {onboarding?.userRole?.profileId?.data?.orgId?.address ?? '---'}
                     </Typography>
                   </Box>
                 </li>

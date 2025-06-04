@@ -295,7 +295,6 @@ const AllPartners = () => {
   };
 
   const searchGlobal = (val) => {
-    // // debugger;
     if (searchQuery.length >= 3 || val.length >= 3) {
       const updatedQuery = { ...router.query, q: val || searchQuery }; // Keep existing queries and add/update `q`
 
@@ -1333,7 +1332,6 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       filters[filter]
                     )
                   }>
-               
                   <Typography
                     as="span"
                     fontSize="12px"

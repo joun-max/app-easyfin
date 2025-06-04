@@ -171,7 +171,6 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
   }, []);
 
   const paperValueShow = () => {
-    // // debugger;
     if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER) {
       return <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FULL_PAYMENT" />;
     } else if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE) {
@@ -813,7 +812,7 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
                 <Typography as="p" variant="label4">
                   Tarif
                 </Typography>
-             
+
                 <ClickAwayListener onClickAway={terifClickAway}>
                   <FormControl sx={{ minWidth: '300px' }}>
                     <Button
@@ -834,7 +833,7 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
                   </FormControl>
                 </ClickAwayListener>
               </Grid>
-         
+
               {formik.values?.repaymentRequest?.homeSavingsWish?.desiredParameter &&
                 formik.values?.repaymentRequest?.homeSavingsWish?.desiredParameter.map(
                   (parameter, index) => {

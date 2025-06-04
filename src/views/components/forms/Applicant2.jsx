@@ -293,7 +293,6 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
         : FormInitialstate.applicant,
     // enableReinitialize: true,
     onSubmit: (values) => {
-      // // debugger
       let ranDomId;
       if (!applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId) {
         ranDomId = uid.rnd();
@@ -2154,10 +2153,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                   )}
 
                   <Stack direction="row" alignItems={'center'} gap={3} mt={3}>
-                    <Button
-                      variant="contained"
-                    
-                      onClick={onCustomerSubmit}>
+                    <Button variant="contained" onClick={onCustomerSubmit}>
                       <Translations text="COMMON.SUBMIT" />
                     </Button>
                     <Box ml="auto">

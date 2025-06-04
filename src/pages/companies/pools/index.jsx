@@ -61,7 +61,6 @@ const Pools = () => {
         toast.success('successfully created role. Please start onboarding.');
         route.push('/companies/onboarding');
       } else {
-        // debugger;
         setBLoading(false);
         if (
           !res?.data?.success &&
@@ -196,5 +195,7 @@ const Pools = () => {
   );
 };
 Pools.getLayout = (page) => <BlankLayoutWithAppBar>{page}</BlankLayoutWithAppBar>;
-Pools.guestGuard = false;
+
+Pools.guestGuard = true;
+Pools.authGuard = false;
 export default Pools;

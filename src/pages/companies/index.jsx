@@ -32,6 +32,7 @@ import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
 import { StyledBox } from '@/@core/components/styledComponents';
 import BlankLayoutWithAppBar from '@/@core/layouts/BlankLayoutWithAppBar';
+import { stubFalse } from 'lodash';
 function Companies() {
   const refFramce = useRef(null);
   const { user, setUser, logout } = useAuth();
@@ -63,7 +64,7 @@ function Companies() {
       let rolesList = await rolesApi({ token });
       let inviteLists = await invitesApi({ token });
       let onbordingList = await partnerOnboardingList({ token });
-      
+
       if (rolesList && rolesList.success && rolesList.data.roles.length > 0) {
         setRoles(rolesList.data.roles);
       }
@@ -274,6 +275,7 @@ function Companies() {
 }
 
 Companies.getLayout = (page) => <BlankLayoutWithAppBar>{page}</BlankLayoutWithAppBar>;
-Companies.guestGuard = false;
+Companies.guestGuard = true;
+Companies.authGuard = false;
 
 export default Companies;

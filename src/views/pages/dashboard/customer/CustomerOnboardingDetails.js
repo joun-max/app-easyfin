@@ -70,7 +70,7 @@ function CustomerOnboardingDetails({ slug }) {
     if (activeSteps === 0) {
       return;
     }
-    // // debugger
+
     if (steps[activeSteps - 1].subStep && activeSubSteps === 0) {
       setActiveSubSteps(steps[activeSteps - 1].subStep.length - 1);
       setActiveSteps((prev) => prev - 1);

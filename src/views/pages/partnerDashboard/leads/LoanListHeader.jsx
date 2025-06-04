@@ -123,7 +123,6 @@ const LoanListHeader = (props) => {
   };
 
   const searchGlobal = (val) => {
-    // // debugger;
     if (searchQuery.length >= 3 || val.length >= 3) {
       const updatedQuery = { ...router.query, q: val || searchQuery }; // Keep existing queries and add/update `q`
 
@@ -543,7 +542,6 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
           />
         </FormControl>
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
-        
           <Typography as="label" variant="label3" mb={1}>
             <Translations text="APPLICANT_FORM.ADVISOR" />
           </Typography>
