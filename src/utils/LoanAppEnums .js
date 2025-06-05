@@ -2,6 +2,14 @@
 
 import Translations from '@/layouts/components/Translations';
 
+export const UserRoleEnum = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MANAGEMENT: 'MANAGEMENT',
+  PARTNER: 'PARTNER',
+  CUSTOMER: 'CUSTOMER'
+};
+
 /**
  * Common Enums
  */
@@ -4365,4 +4373,3 @@ export const floorOptionsENUM = {
   AB_SECHSTES_OBERGESCHOSS: 'Ab dem sechstem Obergeschoss',
   UNBEKANNT: 'Unbekannt'
 };
-

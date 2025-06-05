@@ -17,15 +17,14 @@ import { useRouter } from 'next/router';
 import ClearanceAssign from './partnerDetails/ClearanceAssign';
 import ManagementClearanceList from './partnerDetails/ManagementClearanceList';
 
-const NewDetails = ({ user, slug, loading }) => {
+const NewDetails = ({ user, slug, loading, role }) => {
   const [currentTab, setCurrentTab] = React.useState('overview');
   const router = useRouter();
   const tabs = [
     { id: 'overview', label: 'Overview', permission: 'ALL' },
     { id: 'document', label: 'Dokumente', permission: 'MAKLER' },
     { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
-    { id: 'clearance', label: 'Clearance', permission: 'MAKLER' },
-    { id: 'approval-clearance', label: 'Clearance', permission: 'MANAGEMENT' }
+
   ];
 
   const handleTabChange = (tabId) => {
@@ -77,6 +76,7 @@ const NewDetails = ({ user, slug, loading }) => {
                 <PersonalInfo user={user} loading={loading} />
               </ErrorBoundary>
             )}
+            
             {currentTab === 'document' && user?.['@type'] === 'MAKLER' && (
               <ErrorBoundary>
                 <Documents user={user} loading={loading} />
@@ -87,16 +87,7 @@ const NewDetails = ({ user, slug, loading }) => {
                 <Company user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            {currentTab === 'clearance' && user?.['@type'] === 'MAKLER' && (
-              <ErrorBoundary>
-                <ClearanceAssign user={user} loading={loading} />
-              </ErrorBoundary>
-            )}
-            {currentTab === 'approval-clearance' && user?.['@type'] === 'MANAGEMENT' && (
-              <ErrorBoundary>
-                <ManagementClearanceList user={user} loading={loading} />
-              </ErrorBoundary>
-            )}
+            
           </Card>
         </Box>
       </Stack>

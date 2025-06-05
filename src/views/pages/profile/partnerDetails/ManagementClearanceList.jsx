@@ -10,16 +10,21 @@ import { toast, ToastContainer } from 'react-toastify';
 import moment from '@/utils/momentWithLocale';
 import { dateFormat } from '@/utils/hepler';
 import Link from 'next/link';
+import { useAuth } from '@/hooks/useAuth';
 
 const ManagementClearanceList = () => {
   const router = useRouter();
-  const { id } = router?.query;
+  const auth = useAuth();
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeRow, setActiveRow] = useState(null);
 
   const handleBack = () => {
-    setActiveRow(null);
+    if (activeRow) {
+      setActiveRow(null);
+    } else {
+      router.back();
+    }
   };
 
   const getList = async (roleId) => {
@@ -42,34 +47,33 @@ const ManagementClearanceList = () => {
   };
 
   useEffect(() => {
-    if (id) getList(id);
-  }, [id]);
+    if (auth?.user?.roleId) getList(auth?.user?.roleId);
+  }, []);
 
   return (
     <>
-      <Stack direction={'row'} alignItems={'center'} mb={8}>
+      <Stack direction={'row'} alignItems={'center'} mb={8} pt={8} pl={8} pr={8}>
         <Typography as="h4" variant="h4">
           Clearance
         </Typography>
-        {activeRow && (
-          <Box ml="auto">
-            <Button variant="outlined" color="secondary" onClick={handleBack}>
-              <Icon
-                icon="si:arrow-left-duotone"
-                width="25"
-                height="25"
-                style={{ marginRight: '10px' }}
-              />
-              <Translations text="COMMON.BACK" />
-            </Button>
-          </Box>
-        )}
+
+        <Box ml="auto">
+          <Button variant="outlined" color="secondary" onClick={handleBack}>
+            <Icon
+              icon="si:arrow-left-duotone"
+              width="25"
+              height="25"
+              style={{ marginRight: '10px' }}
+            />
+            <Translations text="COMMON.BACK" />
+          </Button>
+        </Box>
+
         <Box></Box>
       </Stack>
 
       <Box mt={10}>
         {!activeRow && <TableList list={list} loading={loading} setActiveRow={setActiveRow} />}
-        {activeRow && <ShowDetails activeRow={activeRow} />}
       </Box>
 
       <ToastContainer position="bottom-left" />
@@ -80,6 +84,7 @@ const ManagementClearanceList = () => {
 export default ManagementClearanceList;
 
 const TableList = ({ list, loading, setActiveRow }) => {
+  const router = useRouter();
   const [anchorEl, setAnchorEl] = React.useState({});
   const [sideDrawer, setSideDrawer] = useState(false);
   const [page, setPage] = useState(0);
@@ -158,9 +163,9 @@ const TableList = ({ list, loading, setActiveRow }) => {
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-        return (
+                                                   return (
           <Stack direction="row" alignItems="center">
-            <IconButton onClick={() => setActiveRow(row?._id)}>
+            <IconButton onClick={() => router.push(`/clearance/${row?.roleId?._id}/details`)}>
               <Icon icon="tabler:eye" />
             </IconButton>
           </Stack>

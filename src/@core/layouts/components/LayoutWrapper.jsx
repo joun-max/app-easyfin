@@ -1,23 +1,30 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Error from 'next/error';
 import Backdrop from '@mui/material/Backdrop';
 import CircularProgress from '@mui/material/CircularProgress';
 import LocalServices from '@/services/LocalServices';
 import UserLayout from '@/layouts/UserLayout';
 import ManagementUserLayout from '@/layouts/ManagementUserLayout';
+import { useAuth } from '@/hooks/useAuth';
+import { UserRoleEnum } from '@/utils/LoanAppEnums ';
 
 const LayoutWrapper = ({ children, contentHeightFixed = false, loading = false }) => {
   const [isManagement, setIsManagement] = useState(false);
+  const [role, setRole] = useState(null);
   const [isClient, setIsClient] = useState(false);
+  const auth = useAuth();
 
   useEffect(() => {
     setIsClient(true);
 
     try {
-      const user = JSON.parse(localStorage.getItem('userData'));
-      console.log('pppppppppppppp', user);
-      if (user?.roleData?.role === 'MANAGEMENT') {
-        setIsManagement(true);
+      const user = auth.user;
+
+      if (user?.roleData?.role) {
+        if (user.roleData.role === UserRoleEnum.MANAGEMENT) {
+          setIsManagement(true);
+        }
+        setRole(user.roleData.role);
       }
     } catch (err) {
       console.error('Failed to parse user from localStorage', err);
@@ -37,7 +44,9 @@ const LayoutWrapper = ({ children, contentHeightFixed = false, loading = false }
           </Backdrop>
         )}
         <ManagementUserLayout contentHeightFixed={contentHeightFixed}>
-          {children}
+          {React.cloneElement(children, {
+            role: role // Pass the role to children if needed
+          })}
         </ManagementUserLayout>
       </>
     );
@@ -51,7 +60,11 @@ const LayoutWrapper = ({ children, contentHeightFixed = false, loading = false }
           <CircularProgress sx={{ color: '#1A83CB' }} />
         </Backdrop>
       )}
-      <UserLayout contentHeightFixed={contentHeightFixed}>{children}</UserLayout>
+      <UserLayout contentHeightFixed={contentHeightFixed}>
+        {React.cloneElement(children, {
+          role: role // Pass the role to children if needed
+        })}
+      </UserLayout>
     </>
   );
 };
