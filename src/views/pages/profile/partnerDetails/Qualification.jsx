@@ -59,7 +59,7 @@ const Qualification = ({ user, loading }) => {
                   loading={loading}
                   title={'34i (IHK)'}
                   description="zuständige Aufsichtsbehörde"
-                  value={user?.authority34i || 'N/A'}
+                  value={user?.addRegAuth34i || 'N/A'}
                 />
               </Grid>
             </Grid>
