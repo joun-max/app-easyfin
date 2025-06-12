@@ -15,8 +15,13 @@ function Index(props) {
       if (res && res.success) {
         toast.success('Successfully exported the customer data');
       } else {
+        
         if (res && res.data?.error) {
-          toast.error(res?.data?.error?.message);
+          if (Array.isArray(res?.data?.error?.message)) {
+            toast.error(res?.data?.error?.message.join(', '));
+          } else {
+            toast.error(res?.data?.error?.message);
+          }
         } else {
           toast.error('Failed to export data');
         }
