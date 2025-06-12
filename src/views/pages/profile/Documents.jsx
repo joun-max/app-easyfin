@@ -55,7 +55,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
   });
   const inputRef = useRef(null);
   const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp', 'application/pdf'];
-  const maxSizeInMB = 2;
+  const maxSizeInMB = 25;
   const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
 
   const handleClick = () => {

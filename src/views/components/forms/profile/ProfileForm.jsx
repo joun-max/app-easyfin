@@ -166,7 +166,7 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
     }
 
     // Check file size (max 2MB for example)
-    const maxSizeInMB = 2;
+    const maxSizeInMB = 25;
     const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
     if (file.size > maxSizeInBytes) {
       toast.error(`File size exceeds ${maxSizeInMB} MB.`);
