@@ -1,6 +1,17 @@
-import { Box, Card, Grid, Stack, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Card,
+  CircularProgress,
+  Container,
+  FormControl,
+  Grid,
+  Stack,
+  TextField,
+  Typography
+} from '@mui/material';
 import Image from 'next/image';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import DefaultProfile from '@/images/default/defaultProfile.png';
 import moment from '@/utils/momentWithLocale';
 import { Icon } from '@iconify/react';
@@ -16,32 +27,113 @@ import Company from './partnerDetails/Company';
 import { useRouter } from 'next/router';
 import ClearanceAssign from './partnerDetails/ClearanceAssign';
 import ManagementClearanceList from './partnerDetails/ManagementClearanceList';
+import AlertDialog from '@/views/components/AlertDialog';
+import { approveClearance } from '@/services/api/private';
+import { toast, ToastContainer } from 'react-toastify';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import Translations from '@/layouts/components/Translations';
+import { clearanceStatusEnum } from '@/utils/LoanAppEnums ';
 
-const NewDetails = ({ user, slug, loading, role }) => {
+const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
+  const [declineNote, setDecLineNote] = React.useState('');
+  const [actionLoading, setActionLoading] = React.useState(false);
+  const [dactionLoading, setDActionLoading] = React.useState(false);
   const [currentTab, setCurrentTab] = React.useState('overview');
+  const [confiremationAlert, setConfirmationAlert] = React.useState(false);
+  const [declineState, setDeclineState] = React.useState(false);
   const router = useRouter();
   const tabs = [
     { id: 'overview', label: 'Overview', permission: 'ALL' },
     { id: 'document', label: 'Dokumente', permission: 'MAKLER' },
     { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
-
+    { id: 'clearance', label: 'Clearance', permission: 'MAKLER' }
   ];
+
+  const handleConfirmationOpen = () => {
+    setConfirmationAlert(true);
+  };
+
+  const handleConfirmationClose = () => {
+    setConfirmationAlert(false);
+  };
 
   const handleTabChange = (tabId) => {
     setCurrentTab(tabId);
-    router.push(
-      {
-        pathname: '/partner/[id]/details/[slug]',
-        query: { id: router?.query?.id, slug: tabId }
-      },
-      undefined,
-      { shallow: true }
-    );
+    if (clearance) {
+      router.push(
+        {
+          pathname: '/clearance/[id]/details/[slug]',
+          query: { id: router?.query?.id, slug: tabId }
+        },
+        undefined,
+        { shallow: true }
+      );
+    } else {
+      router.push(
+        {
+          pathname: '/partner/[id]/details/[slug]',
+          query: { id: router?.query?.id, slug: tabId }
+        },
+        undefined,
+        { shallow: true }
+      );
+    }
   };
 
   useEffect(() => {
     if (slug) setCurrentTab(slug);
   }, [slug]);
+
+  async function partnerApproved() {
+    setActionLoading(true);
+    try {
+      let clearanceId = user?.clearanceId;
+      let res = await approveClearance(clearanceId, { status: clearanceStatusEnum.APPROVED });
+      if (res && res.success) {
+        toast.success('Partner approved successfully');
+        setConfirmationAlert(false);
+        router.push('/');
+      } else {
+        if (res && !res.success && res?.data?.error) {
+          toast.error(res?.data?.error?.message);
+        } else {
+          toast.error('Failed to approve partner');
+        }
+      }
+    } catch (error) {
+      toast.error(error.message || 'Failed to approve partner');
+    } finally {
+      setActionLoading(false);
+
+      setConfirmationAlert(false);
+    }
+  }
+
+  async function handleDecline() {
+    setDActionLoading(true);
+    try {
+      let clearanceId = user?.clearanceId;
+      let res = await approveClearance(clearanceId, {
+        status: clearanceStatusEnum.DECLINED,
+        notes: declineNote
+      });
+      if (res && res.success) {
+        toast.success('Partner Declined successfully');
+        setConfirmationAlert(false);
+        router.push('/');
+      } else {
+        if (res && !res.success && res?.data?.error) {
+          toast.error(res?.data?.error?.message);
+        } else {
+          toast.error('Failed to Decline partner');
+        }
+      }
+    } catch (error) {
+      toast.error(error.message || 'Failed to decline partner');
+    } finally {
+      setDActionLoading(false);
+    }
+  }
 
   return (
     <>
@@ -49,6 +141,7 @@ const NewDetails = ({ user, slug, loading, role }) => {
         <Box sx={{ flex: '0 0 150px', position: 'sticky', top: '20px' }}>
           <Box as="ul" m={0} p={0}>
             {tabs.map((tab) => {
+              if (clearance && tab.id === 'clearance') return null;
               if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
                 return (
                   <Box
@@ -76,7 +169,7 @@ const NewDetails = ({ user, slug, loading, role }) => {
                 <PersonalInfo user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            
+
             {currentTab === 'document' && user?.['@type'] === 'MAKLER' && (
               <ErrorBoundary>
                 <Documents user={user} loading={loading} />
@@ -87,10 +180,95 @@ const NewDetails = ({ user, slug, loading, role }) => {
                 <Company user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            
+            {currentTab === 'clearance' && user?.['@type'] === 'MAKLER' && (
+              <ErrorBoundary>
+                <ClearanceAssign user={user} loading={loading} />
+              </ErrorBoundary>
+            )}
+
+            {clearance && (
+              <Box
+                position="fixed"
+                bottom={0}
+                left={0}
+                width="100%"
+                bgcolor="background.paper"
+                py={4}
+                px={4}
+                boxShadow="0 -2px 8px rgba(0,0,0,0.06)"
+                zIndex={1000}>
+                <Container maxWidth="lg">
+                  <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                    <Box>
+                      <Button variant="contained" onClick={handleConfirmationOpen}>
+                        Approve
+                      </Button>
+                    </Box>
+                    <Box>
+                      <Button
+                        variant="contained"
+                        color="error"
+                        onClick={() => setDeclineState(true)}>
+                        Decline
+                      </Button>
+                    </Box>
+                  </Stack>
+                </Container>
+              </Box>
+            )}
           </Card>
         </Box>
+        <AlertDialog
+          loading={actionLoading}
+          open={confiremationAlert}
+          close={handleConfirmationClose}
+          save={partnerApproved}
+          title="Sind Sie sicher, dass Sie diese Aktion ausführen möchten"
+          content="Wenn Sie diese Aktion durchführen, bedeutet dies, dass Sie alle Dokumente und Informationen des Partners genehmigen"
+        />
       </Stack>
+      <MuiDrawer open={declineState} onClose={() => setDeclineState(false)}>
+        <Stack direction="row" justifyContent={'space-between'} alignItems={'center'}>
+          <Typography as="h4" variant="h4">
+            Decline Partner
+          </Typography>
+          <Icon
+            icon="mdi:close"
+            width="25"
+            height="25"
+            style={{ cursor: 'pointer' }}
+            onClick={() => setDeclineState(false)}
+          />
+        </Stack>
+
+        <Box mt={8}>
+          <FormControl fullWidth>
+            <Typography as="p" variant="label2" mb={1}>
+              Reason
+            </Typography>
+            <TextField
+              fullWidth
+              size="small"
+              value={declineNote}
+              onChange={(e) => setDecLineNote(e.target.value)}
+              multiline
+              rows={4}
+              draggable
+            />
+          </FormControl>
+          <Box>
+            <Button
+              variant="contained"
+              sx={{ marginTop: '1.5rem' }}
+              onClick={handleDecline}
+              disabled={dactionLoading}>
+              <Translations text="COMMON.SUBMIT" />{' '}
+              {dactionLoading && <CircularProgress size={18} sx={{ marginLeft: '10px' }} />}
+            </Button>
+          </Box>
+        </Box>
+      </MuiDrawer>
+      <ToastContainer position="bottom-left" />
     </>
   );
 };

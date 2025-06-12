@@ -54,11 +54,11 @@ const ManagementClearanceList = () => {
     <>
       <Stack direction={'row'} alignItems={'center'} mb={8} pt={8} pl={8} pr={8}>
         <Typography as="h4" variant="h4">
-          Clearance
+          Partners
         </Typography>
 
         <Box ml="auto">
-          <Button variant="outlined" color="secondary" onClick={handleBack}>
+          {/* <Button variant="outlined" color="secondary" onClick={handleBack}>
             <Icon
               icon="si:arrow-left-duotone"
               width="25"
@@ -66,7 +66,7 @@ const ManagementClearanceList = () => {
               style={{ marginRight: '10px' }}
             />
             <Translations text="COMMON.BACK" />
-          </Button>
+          </Button> */}
         </Box>
 
         <Box></Box>
@@ -163,7 +163,7 @@ const TableList = ({ list, loading, setActiveRow }) => {
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
-                                                   return (
+        return (
           <Stack direction="row" alignItems="center">
             <IconButton onClick={() => router.push(`/clearance/${row?.roleId?._id}/details`)}>
               <Icon icon="tabler:eye" />

@@ -4,11 +4,12 @@ import DefaultCompanyLogo from '@/images/default/defaultLogo.svg';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import ClearanceList from '@/views/pages/dashboard/management/ClearanceList';
 
 const ManagementDashboard = () => {
   return (
     <>
-      <Grid container spacing={2}>
+      {/* <Grid container spacing={2}>
         <Grid item xs={12} sm={4} md={3}>
           <Link href="/clearance/list" prefetch={false} style={{ display: 'block' }}>
             <Paper sx={{ cursor: 'pointer' }}>
@@ -44,7 +45,8 @@ const ManagementDashboard = () => {
             </Paper>
           </Link>
         </Grid>
-      </Grid>
+      </Grid> */}
+      <ClearanceList />
     </>
   );
 };

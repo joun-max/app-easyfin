@@ -12,9 +12,9 @@ import {
   useSensor,
   useSensors
 } from '@dnd-kit/core';
-import { SortableContext, arrayMove } from '@dnd-kit/sortable';
+import { SortableContext, arrayMove } from '@dnd-kit/sortable'; //3eef4ec77c0e87a68099ab739d9a448c
 import BoardLane from '@/views/components/kanban/BoardLane';
-import StatusCard from '@/views/components/kanban/StatusCard';
+import StatusCard from '@/views/components/kanban/StatusCard'; //855f1061ba8c5415f285ba7726cae047
 import {
   loanApplicationKanbanViewApi,
   loanApplicationOrderApi,
@@ -229,7 +229,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function onDragStart(event) {
-    console.log('drah start');
+    console.log('drah start', event);
     if (event.active.data.current?.type === 'Column') {
       setActiveColumn(event.active.data.current.column);
       return;

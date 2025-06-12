@@ -35,6 +35,7 @@ function Index({ role }) {
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
   const [userData, setUserData] = useState(null);
+  const [userClearanceId, setUserClearanceId] = useState(null);
   const [profileId, setProfileId] = useState(null);
   const [userRoleDetails, setUserRoleDetails] = useState(null);
   const [expandAll, setExpandAll] = useState(false);
@@ -99,6 +100,7 @@ function Index({ role }) {
       let res = await showPartnerApi(id);
       if (res && res.success) {
         setUserData(res?.data?.partner);
+        setUserClearanceId(res?.data?.clearanceId);
         setProfileId(res?.data?.profileId);
         setUserRoleDetails(res?.data?.userRole);
         setProfileNotFound(false);
@@ -182,14 +184,31 @@ function Index({ role }) {
               <Translations text="COMMON.AGENT_INFO" />
             </Typography>
           </Box>
+          <Box ml="auto">
+            <Button variant="outlined" color="secondary" onClick={() => router.back()}>
+              <Icon
+                icon="si:arrow-left-duotone"
+                width="25"
+                height="25"
+                style={{ marginRight: '10px' }}
+              />
+              <Translations text="COMMON.BACK" />
+            </Button>
+          </Box>
         </Stack>
 
         <ErrorBoundary>
-          <NewDetails user={userData} loading={loading} role={role} />
+          <NewDetails
+            user={{ ...userData, clearanceId: userClearanceId }}
+            loading={loading}
+            role={role}
+            clearance={true}
+          />
         </ErrorBoundary>
         <Backdrop open={bLoading}>
           <CircularProgress />
         </Backdrop>
+        <ToastContainer position="bottom-left" />
       </>
     );
   } else {

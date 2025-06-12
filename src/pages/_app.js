@@ -149,40 +149,42 @@ const App = (props) => {
   // Variables
   const contentHeightFixed = Component.contentHeightFixed ?? false;
 
-  const ComponentWithLayout = ({ page }) => {
-    const contentHeightFixed = Component?.contentHeightFixed ?? false;
-    const loading = false; // use real loading if needed
+  // const ComponentWithLayout = ({ page }) => {
+  //   const contentHeightFixed = Component?.contentHeightFixed ?? false;
+  //   const loading = false; // use real loading if needed
 
-    const CustomLayout = Component.getLayout ?? null;
+  //   const CustomLayout = Component.getLayout ?? null;
 
-    if (CustomLayout) {
-      return CustomLayout(page);
-    }
+  //   if (CustomLayout) {
+  //     return CustomLayout(page);
+  //   }
 
-    return (
-      <LayoutWrapper contentHeightFixed={contentHeightFixed} loading={loading}>
-        {page}
-      </LayoutWrapper>
-    );
-  };
+  //   return (
+  //     <LayoutWrapper contentHeightFixed={contentHeightFixed} loading={loading}>
+  //       {page}
+  //     </LayoutWrapper>
+  //   );
+  // };
 
-  // const getLayout =
-  //   Component.getLayout ??
-  //   ((page) => {
-  //     return (
-  //       <>
-  //         {loading && (
-  //           <Backdrop
-  //             open={loading}
-  //             sx={{ zIndex: 9999999, color: '#fff', background: 'rgba(255,255,255,.5)' }}>
-  //             <CircularProgress sx={{ color: '#1A83CB' }} />
-  //           </Backdrop>
-  //         )}
+  const getLayout =
+    Component.getLayout ??
+    ((page) => {
+      return (
+        <>
+          {loading && (
+            <Backdrop
+              open={loading}
+              sx={{ zIndex: 9999999, color: '#fff', background: 'rgba(255,255,255,.5)' }}>
+              <CircularProgress sx={{ color: '#1A83CB' }} />
+            </Backdrop>
+          )}
 
-  //         <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>
-  //       </>
-  //     );
-  //   });
+          <LayoutWrapper contentHeightFixed={contentHeightFixed} loading={loading}>
+            {page}
+          </LayoutWrapper>
+        </>
+      );
+    });
   const setConfig = Component.setConfig ?? undefined;
   const authGuard = Component.authGuard ?? true;
   const guestGuard = Component.guestGuard ?? false;
@@ -211,7 +213,8 @@ const App = (props) => {
                           {is404Page ? (
                             <Component {...pageProps} />
                           ) : (
-                            <ComponentWithLayout page={<Component {...pageProps} />} />
+                            // <ComponentWithLayout page={<Component {...pageProps} />} />
+                            getLayout(<Component {...pageProps} />)
                           )}
                         </AclGuard>
                       </Guard>

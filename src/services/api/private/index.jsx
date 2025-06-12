@@ -835,3 +835,57 @@ export const listClearance = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * Approve partner clearance
+ *
+ */
+export const approveClearance = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/partner/${id}/clearance-approve`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ *  partner clearance
+ *
+ */
+export const getClearance = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/partner/${id}/clearance`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ *  partner clearance
+ *
+ */
+export const removeClearanceApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/partner/${id}/clearance-revoke`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

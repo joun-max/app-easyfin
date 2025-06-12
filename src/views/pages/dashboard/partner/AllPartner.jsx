@@ -41,6 +41,7 @@ import moment from '@/utils/momentWithLocale';
 import PartnerFilter from '@/views/components/PartnerFilter';
 import LocalServices from '@/services/LocalServices';
 import DialogAlert from '@/views/components/DialogAlert';
+import { UserProfileStatusEnum } from '@/utils/LoanAppEnums ';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -600,14 +601,36 @@ const AllPartners = () => {
     {
       field: 'active',
       headerName: 'Status',
-      width: 130,
+      width: 180,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
         return (
           <>
-            {row?.active ? (
+            {row?.active &&
+            !['PENDING_FOR_CLEARANCE', 'CLEARANCE_APPROVED', 'CLEARANCE_DECLINED'].includes(
+              row?.status
+            ) ? (
               <Chip label="Active" color="success" />
+            ) : ['PENDING_FOR_CLEARANCE', 'CLEARANCE_APPROVED', 'CLEARANCE_DECLINED'].includes(
+                row?.status
+              ) ? (
+              <Chip
+                label={
+                  row?.status === 'PENDING_FOR_CLEARANCE'
+                    ? 'Pending clearance'
+                    : row?.status === UserProfileStatusEnum.CLEARANCE_DECLINED
+                      ? 'Clearance declined'
+                      : 'Clearance approved'
+                }
+                color={
+                  row?.status === 'PENDING_FOR_CLEARANCE'
+                    ? 'warning'
+                    : row?.status === UserProfileStatusEnum.CLEARANCE_DECLINED
+                      ? 'error'
+                      : 'info'
+                }
+              />
             ) : (
               <Chip label="Non-active" color="primary" />
             )}

@@ -96,7 +96,7 @@ const ManagementLayout = (props) => {
     <HorizontalLayoutWrapper className="layout-wrapper">
       <MainContentWrapper
         className="layout-content-wrapper"
-        sx={{ ...(contentHeightFixed && { maxHeight: '100vh' }) }}>
+        sx={{ ...(contentHeightFixed && { maxHeight: '100vh' }), xIndex: '1090 !important' }}>
         {/* Navbar (or AppBar) and Navigation Menu Wrapper */}
         <AppBar
           color="default"
@@ -107,7 +107,8 @@ const ManagementLayout = (props) => {
             alignItems: 'center',
             color: 'text.primary',
             justifyContent: 'center',
-            ...(appBar === 'static' && { zIndex: 13 }),
+            ...(appBar === 'static' && { zIndex: 8 }),
+            ...(appBar === 'sticky' && { zIndex: 8 }),
             transition: 'border-bottom 0.2s ease-in-out',
             ...(appBarBlur && { backdropFilter: 'blur(6px)' }),
             backgroundColor: (theme) =>
@@ -115,7 +116,8 @@ const ManagementLayout = (props) => {
             ...(skin === 'bordered' && {
               borderBottom: (theme) => `1px solid ${theme.palette.divider}`
             }),
-            ...userAppBarStyle
+            ...userAppBarStyle,
+            zIndex: 8// Ensure it is above the navigation menu
           }}
           {...userAppBarProps}>
           {/* Navbar / AppBar */}
