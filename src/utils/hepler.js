@@ -66,8 +66,9 @@ export const getChangedValues = (obj1, obj2) => {
 
 export const formatAddress = (address = {}) => {
   const { address1, street, city, zipCode, country } = address;
-
+  const houseNo = address?.building;
   const parts = [
+    houseNo,
     address1 && address1.trim(),
     street && street.trim(),
     city && city.trim(),
