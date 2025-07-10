@@ -7,6 +7,20 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 
+.ml-auto {
+  margin-left: auto;
+}
+
+.main-content {
+  margin: 1.5rem 0;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Firefox */
 input[type='number'] {
   -moz-appearance: textfield;

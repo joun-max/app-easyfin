@@ -1,0 +1,34 @@
+.fixed_slot {
+  background-color: #efefefcc;
+  border-radius: 0.5rem;
+  min-height: 3.15rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.fixed_slot:hover .presents_edit {
+  opacity: 1;
+  visibility: visible;
+}
+
+.presents_edit {
+  opacity: 0;
+  visibility: hidden;
+}
+.context_menu_item{
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.right_context:hover .context_menu_item{
+  background-color: var(--mantine-color-grey-1);
+}
+.right_context {
+  position: fixed;
+
+  background: #fff;
+  z-index: 9999;
+  padding: 4px 0;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  min-width: 120px;
+}
