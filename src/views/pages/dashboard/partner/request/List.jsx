@@ -507,7 +507,7 @@ const RefquestFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
     applicationStatus: yup.string().required(<Translations text="ERRORS.REQUIRED_FIELD" />)
   });
   const initalValues = {
-    applicationStatus: 'requested'
+    applicationStatus: 'all'
   };
   const formik = useFormik({
     initialValues: initalValues,
@@ -555,7 +555,7 @@ const RefquestFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
           name="applicationStatus"
           onChange={formik.handleChange}>
           <option value="all">Alle</option>
-          <option value={'requested'}>Angefordert</option>
+
           <option value="revision">Überprüfung</option>
           <option value="declined">Abgelehnt</option>
         </Select>
