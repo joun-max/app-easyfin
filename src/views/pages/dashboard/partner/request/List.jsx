@@ -248,7 +248,7 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <>
-            {console.log(row.revision, row.requested, row.declined)}
+           
             {row.revision === true ? (
               <Chip label="Revision" color="warning" />
             ) : row.request === true ? (
