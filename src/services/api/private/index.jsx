@@ -271,7 +271,7 @@ export const partnerActiveApi = (page, q, filters, limit = 10) => {
     });
 };
 
-export const partnerRequestApi = (page) => {
+export const partnerRequestApi = (page, q, filters, limit = 10) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -280,7 +280,11 @@ export const partnerRequestApi = (page) => {
   };
 
   return axios
-    .get(`${configs.api}/partners/requests?page=${page}`, options)
+    .post(
+      `${configs.api}/partners/requests?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      filters,
+      options
+    )
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -299,7 +303,6 @@ export const showPartnerApi = (id) => {
     .get(`${configs.api}/partners/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => {
-      
       if (err.response) {
         return err.response.data;
       } else {
@@ -604,7 +607,7 @@ export const deleteLoanApp = (id) => {
  * All Customer list
  *
  */
-export const allCustomerApi = (getData=false) => {
+export const allCustomerApi = (getData = false) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
