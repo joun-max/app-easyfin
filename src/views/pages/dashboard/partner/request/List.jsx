@@ -248,11 +248,14 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <>
-            {row.revision === false ? (
-              <Chip label="Angefordert" color="info" />
-            ) : (
+            {console.log(row.revision, row.requested, row.declined)}
+            {row.revision === true ? (
               <Chip label="Revision" color="warning" />
-            )}
+            ) : row.request === true ? (
+              <Chip label="Angefordert" color="info" />
+            ) : row.rejected === true ? (
+              <Chip label="Abgelehnt" color="error" />
+            ) : null}
           </>
         );
       }
@@ -610,27 +613,15 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                   arrow
                   sx={{ zIndex: '999 !important' }}
                   title={
-                    filter === 'status' ? (
-                      filters.status === 'active' ? (
-                        'Active'
-                      ) : (
-                        'Inactive'
-                      )
-                    ) : filter === 'company' ? (
-                      filters.company === 'haveCompany' ? (
-                        <>
-                          <Translations text="COMMON.YES" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      ) : (
-                        <>
-                          <Translations text="COMMON.NO" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      )
-                    ) : (
-                      filters[filter]
-                    )
+                    filter === 'applicationStatus'
+                      ? filters.applicationStatus === 'all'
+                        ? 'All'
+                        : filters.applicationStatus === 'revision'
+                          ? 'Überprüfung'
+                          : filters.applicationStatus === 'declined'
+                            ? 'Abgelehnt'
+                            : filters[filter]
+                      : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -643,27 +634,15 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       textOverflow: 'ellipsis',
                       zIndex: 999999
                     }}>
-                    {filter === 'status' ? (
-                      filters.status === 'active' ? (
-                        'Active'
-                      ) : (
-                        'Inactive'
-                      )
-                    ) : filter === 'company' ? (
-                      filters.company === 'haveCompany' ? (
-                        <>
-                          <Translations text="COMMON.YES" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      ) : (
-                        <>
-                          <Translations text="COMMON.NO" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      )
-                    ) : (
-                      filters[filter]
-                    )}
+                    {filter === 'applicationStatus'
+                      ? filters.applicationStatus === 'all'
+                        ? 'All'
+                        : filters.applicationStatus === 'revision'
+                          ? 'Überprüfung'
+                          : filters.applicationStatus === 'declined'
+                            ? 'Abgelehnt'
+                            : filters[filter]
+                      : filters[filter]}
                   </Typography>
                 </Tooltip>
 
@@ -703,27 +682,15 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                   position="top"
                   arrow
                   title={
-                    filter === 'status' ? (
-                      filters.status === 'active' ? (
-                        'Active'
-                      ) : (
-                        'Inactive'
-                      )
-                    ) : filter === 'company' ? (
-                      filters.company === 'haveCompany' ? (
-                        <>
-                          <Translations text="COMMON.YES" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      ) : (
-                        <>
-                          <Translations text="COMMON.NO" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      )
-                    ) : (
-                      filters[filter]
-                    )
+                    filter === 'applicationStatus'
+                      ? filters.applicationStatus === 'all'
+                        ? 'All'
+                        : filters.applicationStatus === 'revision'
+                          ? 'Überprüfung'
+                          : filters.applicationStatus === 'declined'
+                            ? 'Abgelehnt'
+                            : filters[filter]
+                      : filters[filter]
                   }>
                   <Typography
                     as="span"
@@ -735,27 +702,15 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       whiteSpace: 'nowrap',
                       textOverflow: 'ellipsis'
                     }}>
-                    {filter === 'status' ? (
-                      filters.status === 'active' ? (
-                        'Active'
-                      ) : (
-                        'Inactive'
-                      )
-                    ) : filter === 'company' ? (
-                      filters.company === 'haveCompany' ? (
-                        <>
-                          <Translations text="COMMON.YES" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      ) : (
-                        <>
-                          <Translations text="COMMON.NO" />{' '}
-                          <Translations text="HOUSEHOLD.COMPANY" />
-                        </>
-                      )
-                    ) : (
-                      filters[filter]
-                    )}
+                    {filter === 'applicationStatus'
+                      ? filters.applicationStatus === 'all'
+                        ? 'All'
+                        : filters.applicationStatus === 'revision'
+                          ? 'Überprüfung'
+                          : filters.applicationStatus === 'declined'
+                            ? 'Abgelehnt'
+                            : filters[filter]
+                      : filters[filter]}
                   </Typography>
                 </Tooltip>
 
