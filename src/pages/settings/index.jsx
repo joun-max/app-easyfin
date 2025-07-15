@@ -4,6 +4,8 @@ import Intigrations from '@/views/pages/settings/Intigrations';
 import Link from 'next/link';
 import Translations from '@/layouts/components/Translations';
 import Page from '@/views/pages/activity/Page';
+import DocumentSettings from '@/views/pages/settings/DocumentSettings';
+import { useRouter } from 'next/router';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
@@ -16,7 +18,6 @@ function Settings(props) {
 
   return (
     <>
- 
       <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
         <Tabs
           orientation={downMd ? 'horizontal' : 'vertical'}
@@ -24,23 +25,62 @@ function Settings(props) {
           value={value}
           onChange={handleChange}
           aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
-          sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
+          sx={
+            downMd
+              ? {
+                  borderRight: 1,
+                  borderColor: 'divider',
+                  textAlign: 'left',
+                  minWidth: '250px',
+                  alignItems: 'left',
+                  textAlign: 'left'
+                }
+              : { minWidth: '250px', alignItems: 'left', textAlign: 'left' }
+          }>
           <Tab
             label={<Translations text="INTEGRATIONS" />}
             component={Link}
             href="/settings/integrations"
             {...a11yProps(0)}
+            sx={{ alignItems: 'start', textTransform: 'initial' }}
           />
           <Tab
-            label={<Translations text="ACTIVITY" />}
+            label={<Translations text="COMMON.ACTIVITY" />}
             component={Link}
             href="/settings/activity"
             {...a11yProps(1)}
             sx={
               downMd
-                ? { borderRight: value === 1 ? '2px solid #1976d2' : 'none' }
-                : { borderBottom: value === 1 ? '2px solid #1976d2' : 'none' }
+                ? {
+                    borderRight: value === 1 ? '2px solid #1976d2' : 'none',
+                    alignItems: 'start',
+                    textTransform: 'initial'
+                  }
+                : {
+                    borderBottom: value === 1 ? '2px solid #1976d2' : 'none',
+                    alignItems: 'start',
+                    textTransform: 'initial'
+                  }
             }
+          />
+          <Tab
+            label={<Translations text="DOCUMENT_SETTINGS" />}
+            component={Link}
+            href="/settings/documents"
+            {...a11yProps(2)}
+            // sx={
+            //   downMd
+            //     ? {
+            //         borderRight: value === 2 ? '2px solid #1976d2' : 'none',
+            //         alignItems: 'start',
+            //         textTransform: 'initial'
+            //       }
+            //     : {
+            //         borderBottom: value === 2 ? '2px solid #1976d2' : 'none',
+            //         alignItems: 'start',
+            //         textTransform: 'initial'
+            //       }
+            // }
           />
         </Tabs>
         <TabPanel value={value} index={0}>
@@ -48,6 +88,9 @@ function Settings(props) {
         </TabPanel>
         <TabPanel value={value} index={1}>
           <Page refresh={true} />
+        </TabPanel>
+        <TabPanel value={value} index={2}>
+          <DocumentSettings />
         </TabPanel>
       </Box>
     </>
