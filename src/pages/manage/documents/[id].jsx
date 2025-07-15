@@ -6,7 +6,12 @@ import styles from '@/styles/components/caseHeader.module.css';
 import { toast, ToastContainer } from 'react-toastify';
 import { useRouter } from 'next/router';
 import { Backdrop, CircularProgress } from '@mui/material';
-import { downloadCaseDocumentApi, getCustomerData, uploadFileToCaseId } from '@/services/api';
+import {
+  downloadCaseDocumentApi,
+  getCustomerData,
+  sendEmail,
+  uploadFileToCaseId
+} from '@/services/api';
 import { useDispatch, useSelector } from 'react-redux';
 import { setUploadLoading, setFetchLoading } from '@/redux/slices/documentSlice';
 import configs from '@/configs/config';
@@ -101,6 +106,19 @@ const DocumentManagement = () => {
     } finally {
     }
   };
+  const sendLinkToCustomer = async () => {
+    try {
+      let res = await sendEmail(id);
+      if (res && res?.data?.success && !res?.data?.error) {
+        toast.success('Email sent');
+      } else {
+        toast.error(res?.data?.error?.message || error);
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+    }
+  };
   useEffect(() => {
     if (id) {
       fetchCustomerDetails();
@@ -159,7 +177,12 @@ const DocumentManagement = () => {
                   </Button>
                 </Box>
                 <Box>
-                  <Button variant="transparent" size="xs" p={0} style={{ cursor: 'not-allowed' }}>
+                  <Button
+                    variant="transparent"
+                    size="xs"
+                    p={0}
+                    style={{ cursor: 'pointer' }}
+                    onClick={sendLinkToCustomer}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={18}
@@ -176,7 +199,7 @@ const DocumentManagement = () => {
                 </Box>
                 {/* CUSTOMER LINK */}
                 <Box>
-                  <Link href={`${configs.publicURL}/case-documents/${id}`}>
+                  <Link href={`${configs.publicURL}/case-documents/${id}`} target="_blank">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={18}

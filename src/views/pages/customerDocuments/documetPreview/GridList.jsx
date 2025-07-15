@@ -3,7 +3,7 @@ import Styles from '../../../../styles/pages/main.module.css';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Flex, Text } from '@mantine/core';
+import { Flex, Stack, Text } from '@mantine/core';
 // import { useClickOutside } from '@mantine/hooks';
 
 const GridList = ({
@@ -70,7 +70,7 @@ const GridList = ({
         </div>
 
         {isDocument && !loading && (
-          <div>
+          <Stack align="center" justify="center" gap={"xs"}>
             <img
               id={`doc_preview_${doc?.id}`}
               onLoad={() => setImageLoading(false)}
@@ -104,7 +104,7 @@ const GridList = ({
                 <Text mt={10}>{index + 1}</Text>
               </Flex>
             )}
-          </div>
+          </Stack>
         )}
       </div>
     </div>

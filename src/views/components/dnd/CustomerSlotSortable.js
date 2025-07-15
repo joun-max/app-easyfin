@@ -15,8 +15,7 @@ const CustomerSlotSortable = ({
   clickHandler,
   active,
   removeSlotItem,
-  activeDragItem,
-  overId
+  activeDragItem
 }) => {
   // Sortable behavior for the category
   const {
@@ -34,51 +33,41 @@ const CustomerSlotSortable = ({
     }
   });
 
-  const {
-    setNodeRef: setDropableRef,
-    isOver,
-    type
-  } = useDroppable({
-    id: `customerSlotDocument:${id}`,
-    data: {
-      slotId: id,
-      categoryId,
-      accepts: ['slotGroup:presents:uploadedDocument']
-    }
-  });
-
-  const isAccepted =
-    overId &&
-    activeDragItem?.type &&
-    ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
-
+  // const isAccepted =
+  //   isOver &&
+  //   activeDragItem?.type &&
+  //   ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
+  // const isHighlighted = isAccepted || active?.id === id;
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
-    cursor: isAccepted ? 'grab' : 'no-drop'
+    cursor: true ? 'grab' : 'no-drop',
+    borderRadius: '4px'
+    // border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent'
   };
-
-  const isHighlighted = isAccepted || active?.id === id;
 
   return (
     <div
       ref={(node) => {
         setSortableRef(node);
-        // setDropableRef(node);
       }}
+      style={style}
       {...attributes}
       {...listeners}
-      style={{
-        transform: CSS.Transform.toString(transform),
-        transition,
-        opacity: isDragging ? 0.5 : 1,
-        cursor: isAccepted ? 'grab' : 'no-drop',
-        border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent',
-        borderRadius: '8px'
-      }}
       onClick={() => clickHandler(id, categoryId, data)}>
-      <Presents name={name} removeSlotItem={removeSlotItem} categoryId={categoryId} presetId={id} />
+      <div>
+        <Presents
+          active={active}
+          activeDragItem={activeDragItem}
+          id={id}
+          name={name}
+          removeSlotItem={removeSlotItem}
+          categoryId={categoryId}
+          presetId={id}
+          status={data?.status}
+        />
+      </div>
     </div>
   );
 };

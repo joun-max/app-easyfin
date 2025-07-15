@@ -1,7 +1,18 @@
-import { Box, Flex, Text } from '@mantine/core';
+import { Box, Center, Flex, Text } from '@mantine/core';
+import { useDraggable, useDroppable } from '@dnd-kit/core';
+
 import React from 'react';
 import styles from '@/styles/components/slot.module.css';
-const Presents = ({ name, removeSlotItem, categoryId, presetId }) => {
+const Presents = ({
+  id,
+  active,
+  activeDragItem,
+  name,
+  removeSlotItem,
+  categoryId,
+  presetId,
+  status
+}) => {
   const [contextMenu, setContextMenu] = React.useState({
     visible: false,
     x: 0,
@@ -32,13 +43,46 @@ const Presents = ({ name, removeSlotItem, categoryId, presetId }) => {
       window.removeEventListener('click', handleClick);
     };
   }, [contextMenu]);
+
+  const {
+    setNodeRef: setDropableRef,
+
+    isOver,
+    type
+  } = useDroppable({
+    id: `customerSlotDocument:${id}`,
+    disabled: activeDragItem?.type === 'customerSlotSorting',
+    data: {
+      slotId: id,
+      categoryId,
+      accepts: ['slotGroup:presents:uploadedDocument']
+    }
+  });
+
+  const isAccepted =
+    isOver &&
+    activeDragItem?.type &&
+    ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
+  const isHighlighted = isAccepted || active?.id === id;
+  const style = {
+    cursor: 'grab',
+    borderRadius: '4px',
+    border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent'
+  };
   return (
-    <div className={styles.fixed_slot}>
-      <Box px={'md'} py={'sm'} onContextMenu={handleContextMenu}>
+    <div className={styles.fixed_slot} style={style}>
+      <Box px={'md'} py={'sm'} onContextMenu={handleContextMenu} ref={setDropableRef}>
         <Flex direction="row" align={'center'} gap={'md'}>
           <Flex align={'center'}>
             <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24">
-              <g fill="currentColor">
+              <g
+                fill={
+                  status === 'APPROVED'
+                    ? '#29d429'
+                    : status === 'REJECTED'
+                      ? '#f00'
+                      : 'currentColor'
+                }>
                 <path
                   fillRule="evenodd"
                   d="M5.625 1.5H9a3.75 3.75 0 0 1 3.75 3.75v1.875c0 1.036.84 1.875 1.875 1.875H16.5a3.75 3.75 0 0 1 3.75 3.75v7.875c0 1.035-.84 1.875-1.875 1.875H5.625a1.875 1.875 0 0 1-1.875-1.875V3.375c0-1.036.84-1.875 1.875-1.875M12.75 12a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25V18a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25z"
@@ -60,6 +104,15 @@ const Presents = ({ name, removeSlotItem, categoryId, presetId }) => {
                   clipRule="evenodd"></path>
               </svg>
             </div>
+          </Box>
+          <Box style={{ marginLeft: 'auto' }}>
+            {status === 'UPLOADED' && (
+              <Flex direction={'row'} align={'center'} justify={'center'}>
+                <div className={styles.dots}>
+                  <div className={styles.ping}></div>
+                </div>
+              </Flex>
+            )}
           </Box>
         </Flex>
       </Box>

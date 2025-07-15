@@ -15,7 +15,14 @@ import {
   setSortingOfDocSlots
 } from '@/services/api';
 import Catalog from './Catalog';
-import { DndContext, useSensor, useSensors, PointerSensor, DragOverlay } from '@dnd-kit/core';
+import {
+  DndContext,
+  useSensor,
+  useSensors,
+  PointerSensor,
+  DragOverlay,
+  pointerWithin
+} from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import UploadedDoc from './UploadedDoc';
 import CustomerDocumetList from './CustomerDocumetList';
@@ -96,7 +103,7 @@ const ManageDocument = () => {
       setActionLoading(true);
       let res = await setCustomerSlotGroup(params?.id, slotGroupList);
       if (res && res.data?.success) {
-        toast.success('Updated slot group');
+        // toast.success('Updated slot group');
         return true;
       } else {
         toast.error(res?.data?.error?.message || 'Failed to update slot group');
@@ -163,7 +170,7 @@ const ManageDocument = () => {
       let res = await createDocumentSlot(params?.id, data);
       if (res && res.data?.success) {
         fetchDocumentGroups();
-        toast.success('Document slot created');
+        // toast.success('Document slot created');
       } else {
         toast.error(res?.data?.error?.message || 'Failed to update document slot ');
       }
@@ -444,6 +451,7 @@ const ManageDocument = () => {
 
   return (
     <DndContext
+      collisionDetection={pointerWithin}
       sensors={sensors}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
@@ -685,11 +693,15 @@ const ManageDocument = () => {
           ) : null}
           {activeDragItemData &&
           activeDragItemData.type === 'slotGroup:presents:uploadedDocument' ? (
-            <UploadedFile
-              type={activeDragItemData?.docType}
-              documentName={activeDragItemData?.docName}
-              id={activeDragItemData?.id}
-            />
+            <div
+              style={{
+                padding: '5px',
+                borderRadius: '6px',
+                border: '1px solid #ccc',
+                background: '#f7f7f7'
+              }}>
+              <p style={{ fontSize: '12px' }}>{activeDragItemData?.docName}</p>
+            </div>
           ) : null}
         </DragOverlay>
       }

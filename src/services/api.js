@@ -590,7 +590,6 @@ export const uploadSlotDocumentApi = async (caseid, slotid, data) => {
     const message = error?.response?.data?.message || error.message || 'Unknown error';
 
     // Optional: log it, or send to Sentry, etc.
-    console.error('getAllModules failed:', message);
 
     return {
       data: null,
@@ -619,7 +618,7 @@ export const downloadPageApi = async (pageid) => {
     };
   } catch (error) {
     const message = error?.response?.data?.message || error.message || 'Unknown error';
-    console.error('downloadPageApi failed:', message);
+
     return {
       data: null,
       error: {
@@ -677,7 +676,7 @@ export const downloadCaseDocumentApi = async (caseid) => {
         Authorization: `Bearer ${LocalServices.getServices('token')}`
       }
     });
-    console.log('response', response);
+
     return {
       data: response.data,
       error: null
@@ -686,8 +685,35 @@ export const downloadCaseDocumentApi = async (caseid) => {
     const message = error?.response?.data?.message || error.message || 'Unknown error';
 
     // Optional: log it, or send to Sentry, etc.
-    console.error('getAllModules failed:', message);
 
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// SEND EMAIL TO CUSTOMER
+export const sendEmail = async (caseid) => {
+  try {
+    const response = await api.get(`/documents/${caseid}/sent-notification`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
     return {
       data: null,
       error: {

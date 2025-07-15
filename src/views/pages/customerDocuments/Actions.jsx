@@ -17,6 +17,8 @@ import {
 } from '@mantine/core';
 import { deleteSlotDocumentAttachment, editDocumentSlot, uploadActionFile } from '@/services/api';
 import { toast } from 'react-toastify';
+import { useDispatch } from 'react-redux';
+import { setFetchLoading } from '@/redux/slices/documentSlice';
 const Actions = ({ activeDocumetSlot }) => {
   const [actionLoading, setActionLoading] = useState(false);
   const [additionInfo, setAdditionalInfo] = useState(false);
@@ -27,6 +29,7 @@ const Actions = ({ activeDocumetSlot }) => {
   const [action, setAction] = useState(false);
   const [actionValue, setActionValue] = useState('');
   const [rejectionRemark, setRejectionRemark] = useState('');
+  const dispatch = useDispatch();
 
   useEffect(() => {
     setAdditionalInfoValue(activeDocumetSlot?.documentSlot?.remark);
@@ -58,19 +61,25 @@ const Actions = ({ activeDocumetSlot }) => {
     if (
       activeDocumetSlot?.documentSlot?.documentPages &&
       Array.isArray(activeDocumetSlot?.documentSlot?.documentPages) &&
-      activeDocumetSlot?.documentSlot?.documentPages.length > 0
+      activeDocumetSlot?.documentSlot?.documentPages.length > 0 &&
+      status === 'APPROVED'
     ) {
       updateSlotDocument({ status, reason: rejectionRemark });
+    } else {
+      if (status === 'REJECTED') {
+        updateSlotDocument({ status, reason: rejectionRemark });
+      }
     }
   };
 
   const updateSlotDocument = async (data) => {
     try {
       setActionLoading(true);
-      let res = await editDocumentSlot(activeDocumetSlot?.documentSlot?.id, data); // TODO: dynamic companyid from user logging details
+      let res = await editDocumentSlot(activeDocumetSlot?.documentSlot?.id, data);
 
       if (res && res?.data?.success && !res?.data?.error) {
         setAdditionalInfoValue(data?.remark);
+        dispatch(setFetchLoading(true));
         toast.success('Updated successfully');
       } else {
         toast.error(res?.data?.error?.message || 'Failed to fetch catalog');

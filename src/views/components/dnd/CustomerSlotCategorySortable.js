@@ -11,8 +11,7 @@ const CustomerSlotCategorySortable = ({
   clickHandler,
   active,
   activeDragItem,
-  removeSlotItem,
-  overId
+  removeSlotItem
 }) => {
   // Sortable behavior for the category
   const {
@@ -51,61 +50,53 @@ const CustomerSlotCategorySortable = ({
   };
 
   return (
-    <Box
-      ref={(node) => {
-        setSortableRef(node);
-        setDropableRef(node);
-      }}
-      style={style}
-      {...attributes}
-      {...listeners}
-      key={slt?.id}
-      className={styles.main_cat}>
-      <div className="header">
-        <Flex direction="row" align={'cewnter'} justify={'space-between'}>
-          <Box>
-            <Text fw={500}>{slt?.name}</Text>
+    <div ref={setSortableRef} style={style} {...attributes} {...listeners} className="Sortable">
+      <Box key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef}>
+        <div className="header">
+          <Flex direction="row" align={'cewnter'} justify={'space-between'}>
+            <Box>
+              <Text fw={500}>{slt?.name}</Text>
+            </Box>
+            <Box>
+              <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 20 20">
+                <g fill="currentColor">
+                  <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
+                  <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
+                </g>
+              </svg>
+            </Box>
+          </Flex>
+        </div>
+        {slt && !Array.isArray(slt?.documentSlots) && (
+          <Box
+            style={{
+              border: '2px dashed var(--mantine-color-grey-3)',
+              padding: '18px',
+              borderRadius: '4px'
+            }}>
+            <Text size="sm" fw={400}>
+              Ziehen Sie einen Slot hierhin
+            </Text>
           </Box>
-          <Box>
-            <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 20 20">
-              <g fill="currentColor">
-                <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
-                <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
-              </g>
-            </svg>
-          </Box>
-        </Flex>
-      </div>
-      {slt && !Array.isArray(slt?.documentSlots) && (
-        <Box
-          style={{
-            border: '2px dashed var(--mantine-color-grey-3)',
-            padding: '18px',
-            borderRadius: '4px'
-          }}>
-          <Text size="sm" fw={400}>
-            Ziehen Sie einen Slot hierhin
-          </Text>
-        </Box>
-      )}
+        )}
 
-      {
-        <CustomerSlotBlock
-          activeDragItem={activeDragItem}
-          slot={slt}
-          clickHandler={clickHandler}
-          active={active}
-          removeSlotItem={removeSlotItem}
-          overId={overId}
-        />
-      }
+        {
+          <CustomerSlotBlock
+            activeDragItem={activeDragItem}
+            slot={slt}
+            clickHandler={clickHandler}
+            active={active}
+            removeSlotItem={removeSlotItem}
+          />
+        }
 
-      <div className={styles.list_footer}>
-        <Button variant="transparent" size="sm" color="var(--mantine-color-grey-5)">
-          + Eigenen Slot erstellen
-        </Button>
-      </div>
-    </Box>
+        <div className={styles.list_footer}>
+          <Button variant="transparent" size="sm" color="var(--mantine-color-grey-5)">
+            + Eigenen Slot erstellen
+          </Button>
+        </div>
+      </Box>
+    </div>
   );
 };
 
