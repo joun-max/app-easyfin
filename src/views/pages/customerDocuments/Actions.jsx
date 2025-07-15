@@ -1,0 +1,688 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { useEditor } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import { RichTextEditor as MantineRichTextEditor } from '@mantine/tiptap';
+import Styles from '../../../styles/pages/main.module.css';
+import {
+  Box,
+  Button,
+  Flex,
+  Input,
+  Progress,
+  Stack,
+  Text,
+  Textarea,
+  TextInput,
+  Title
+} from '@mantine/core';
+import { deleteSlotDocumentAttachment, editDocumentSlot, uploadActionFile } from '@/services/api';
+import { toast } from 'react-toastify';
+import { useDispatch } from 'react-redux';
+import { setFetchLoading } from '@/redux/slices/documentSlice';
+const Actions = ({ activeDocumetSlot }) => {
+  const [actionLoading, setActionLoading] = useState(false);
+  const [additionInfo, setAdditionalInfo] = useState(false);
+  const [additionInfoCount, setAdditionalInfoCount] = useState(0);
+  const [additionInfoValue, setAdditionalInfoValue] = useState(
+    activeDocumetSlot?.documentSlot?.remark || ''
+  );
+  const [action, setAction] = useState(false);
+  const [actionValue, setActionValue] = useState('');
+  const [rejectionRemark, setRejectionRemark] = useState('');
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    setAdditionalInfoValue(activeDocumetSlot?.documentSlot?.remark);
+  }, [activeDocumetSlot]);
+
+  const additionalInfoEditHandler = () => {
+    setAdditionalInfo((prev) => !prev);
+    if (additionInfoValue) {
+      setAdditionalInfoCount(additionInfoValue.length);
+    }
+  };
+  const additionalInfoEditHandlerClose = () => {
+    setAdditionalInfo(false);
+    setAdditionalInfoCount(0);
+    setAdditionalInfoValue(activeDocumetSlot?.documentSlot?.remark || '');
+  };
+  const additionalInfoEditHandlerDone = () => {
+    setAdditionalInfo(false);
+    setAdditionalInfoCount(0);
+    if (additionInfoValue) {
+      updateSlotDocument({
+        remark: additionInfoValue
+      });
+    }
+  };
+
+  const documentSlotStatusHandler = (status) => {
+    if (actionLoading) return;
+    if (
+      activeDocumetSlot?.documentSlot?.documentPages &&
+      Array.isArray(activeDocumetSlot?.documentSlot?.documentPages) &&
+      activeDocumetSlot?.documentSlot?.documentPages.length > 0 &&
+      status === 'APPROVED'
+    ) {
+      updateSlotDocument({ status, reason: rejectionRemark });
+    } else {
+      if (status === 'REJECTED') {
+        updateSlotDocument({ status, reason: rejectionRemark });
+      }
+    }
+  };
+
+  const updateSlotDocument = async (data) => {
+    try {
+      setActionLoading(true);
+      let res = await editDocumentSlot(activeDocumetSlot?.documentSlot?.id, data);
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        setAdditionalInfoValue(data?.remark);
+        dispatch(setFetchLoading(true));
+        toast.success('Updated successfully');
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const actionHanlder = () => {
+    setAction((prev) => !prev);
+  };
+
+  if (!activeDocumetSlot) return null;
+
+  return (
+    <div className={Styles.metaData_section}>
+      <div className={Styles.document_information}>
+        <Title order={5}>{activeDocumetSlot?.documentSlot?.name}</Title>
+        {!additionInfo ? (
+          <Flex direction="row" align="center" gap={'md'}>
+            <Text size="xs">{additionInfoValue || 'Zusatzbezeichnung'}</Text>
+            <div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={12}
+                height={12}
+                viewBox="0 0 24 24"
+                style={{ cursor: 'pointer' }}
+                onClick={additionalInfoEditHandler}>
+                <path
+                  fill="currentColor"
+                  fillRule="evenodd"
+                  d="M14.757 2.621a4.682 4.682 0 0 1 6.622 6.622l-9.486 9.486c-.542.542-.86.86-1.216 1.137q-.628.492-1.35.835c-.406.193-.834.336-1.56.578l-3.332 1.11l-.802.268a1.81 1.81 0 0 1-2.29-2.29l1.378-4.133c.242-.727.385-1.155.578-1.562q.344-.72.835-1.35c.276-.354.595-.673 1.137-1.215zM4.4 20.821l2.841-.948c.791-.264 1.127-.377 1.44-.526q.572-.274 1.073-.663c.273-.214.525-.463 1.115-1.053l7.57-7.57a7.36 7.36 0 0 1-2.757-1.744A7.36 7.36 0 0 1 13.94 5.56l-7.57 7.57c-.59.589-.84.84-1.053 1.114q-.39.5-.663 1.073c-.149.313-.262.649-.526 1.44L3.18 19.6zM15.155 4.343c.035.175.092.413.189.69a5.86 5.86 0 0 0 1.4 2.222a5.86 5.86 0 0 0 2.221 1.4c.278.097.516.154.691.189l.662-.662a3.182 3.182 0 0 0-4.5-4.5z"
+                  clipRule="evenodd"></path>
+              </svg>
+            </div>
+          </Flex>
+        ) : (
+          <Flex direction={'row'} align={'center'} gap={5}>
+            <Flex direction={'column'} align={'end'}>
+              <div>
+                <TextInput
+                  placeholder="Zusatzbezeichnung"
+                  value={additionInfoValue}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    const charCount = value.length;
+
+                    if (charCount <= 50) {
+                      setAdditionalInfoValue(value);
+                      setAdditionalInfoCount(charCount);
+                    }
+                  }}
+                  styles={{
+                    borderTop: 'unset !important',
+                    borderLeft: 'unset !important',
+                    borderRight: 'unset !important',
+                    borderRadius: 'unset !important'
+                  }}
+                />
+              </div>
+              <div>
+                <Text size="xs">{additionInfoCount}/50</Text>
+              </div>
+            </Flex>
+            <Flex direction={'row'} align={'center'}>
+              <Button variant="transparent" p={0} onClick={additionalInfoEditHandlerClose}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={22} height={22} viewBox="0 0 24 24">
+                  <path
+                    fill="#fe5f55"
+                    fillRule="evenodd"
+                    d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
+                    clipRule="evenodd"></path>
+                </svg>
+              </Button>
+              <Button variant="transparent" p={0} onClick={additionalInfoEditHandlerDone}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <path
+                    fill="#06d6a0"
+                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
+                </svg>
+              </Button>
+            </Flex>
+          </Flex>
+        )}
+      </div>
+      <div style={{ marginTop: '1rem' }}>
+        <Title order={6}>Aktionen</Title>
+
+        <Flex direction={'column'}>
+          <Flex
+            direction={'row'}
+            gap="5px"
+            align="center"
+            style={
+              activeDocumetSlot?.documentSlot?.documentPages &&
+              Array.isArray(activeDocumetSlot?.documentSlot?.documentPages) &&
+              activeDocumetSlot?.documentSlot?.documentPages.length > 0
+                ? { cursor: 'pointer' }
+                : { cursor: 'not-allowed' }
+            }
+            onClick={() => documentSlotStatusHandler('APPROVED')}>
+            <div>
+              <Button variant="transparent" p={0}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24">
+                  <path
+                    fill="#06d6a0"
+                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
+                </svg>
+              </Button>
+            </div>
+            <div>
+              <Text size="sm">Als erledigt markieren</Text>
+            </div>
+          </Flex>
+          <Flex
+            direction={'row'}
+            gap="5px"
+            align="center"
+            style={{ cursor: 'pointer' }}
+            onClick={actionHanlder}>
+            <div>
+              <Button variant="transparent" p={0}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <path
+                    fill="#fe5f55"
+                    fillRule="evenodd"
+                    d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
+                    clipRule="evenodd"></path>
+                </svg>
+              </Button>
+            </div>
+            <div>
+              <Text size="sm">Als fehlerhaft markieren</Text>
+            </div>
+          </Flex>
+        </Flex>
+
+        {action || actionValue ? (
+          <div>
+            <Textarea
+              resize="vertical"
+              size="xs"
+              minRows={5}
+              value={rejectionRemark}
+              onChange={(e) => setRejectionRemark(e.target.value)}
+              placeholder="Nachricht für den Kunden"></Textarea>
+            <Button
+              fullWidth
+              size="xs"
+              mt="sm"
+              onClick={() => documentSlotStatusHandler('REJECTED')}>
+              Senden
+            </Button>
+          </div>
+        ) : null}
+      </div>
+      <div>
+        <ActionInformation activeDocumetSlot={activeDocumetSlot} />
+      </div>
+      <div></div>
+      <div></div>
+    </div>
+  );
+};
+
+export default Actions;
+
+const ActionInformation = ({ activeDocumetSlot }) => {
+  const [loading, setLoading] = useState(false);
+  const [noteAction, setNoteAction] = useState({
+    customerNote: false,
+    bankNote: false,
+    internalNote: false,
+    attachment: false
+  });
+  useEffect(() => {
+    setNoteActionValue((prev) => ({
+      ...prev,
+      customerNote: activeDocumetSlot?.documentSlot?.clientInformation
+    }));
+    setNoteActionValue((prev) => ({
+      ...prev,
+      bankNote: activeDocumetSlot?.documentSlot?.externalNote
+    }));
+    setNoteActionValue((prev) => ({
+      ...prev,
+      internalNote: activeDocumetSlot?.documentSlot?.internalNote
+    }));
+  }, []);
+  const [noteActionValue, setNoteActionValue] = useState({
+    customerNote: '',
+    bankNote: '',
+    internalNote: '',
+    attachment: ''
+  });
+
+  const updateSlotDocument = async (data) => {
+    try {
+      setLoading(true);
+      let res = await editDocumentSlot(activeDocumetSlot?.documentSlot?.id, data); // TODO: dynamic companyid from user logging details
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        toast.success('Updated successfully');
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    } finally {
+      setLoading(false);
+
+      setNoteAction((prev) => ({ ...prev, customerNote: false }));
+
+      setNoteAction((prev) => ({ ...prev, bankNote: false }));
+
+      setNoteAction((prev) => ({ ...prev, internalNote: false }));
+    }
+  };
+
+  const customerHandle = () => {
+    let data = {
+      clientInformation: noteActionValue?.customerNote
+    };
+    updateSlotDocument(data);
+  };
+  const bankNoteHandle = () => {
+    debugger;
+    let data = {
+      externalNote: noteActionValue?.bankNote
+    };
+    updateSlotDocument(data);
+  };
+  const internalNoteHandle = () => {
+    let data = {
+      internalNote: noteActionValue?.internalNote
+    };
+    updateSlotDocument(data);
+  };
+
+  return (
+    <Box mt={'lg'}>
+      <Title order={6} mb={'lg'}>
+        Informationen
+      </Title>
+      <Flex direction={'column'} justify={'start'} align={'start'}>
+        {!noteAction?.customerNote && (
+          <Button
+            variant="transparent"
+            c={'var(--mantine-color-grey-8)'}
+            fw={400}
+            p={0}
+            onClick={() => setNoteAction((prev) => ({ ...prev, customerNote: true }))}>
+            + Notiz für den Kunden hinzufügen
+          </Button>
+        )}
+        {!noteAction?.bankNote && (
+          <Button
+            variant="transparent"
+            c={'var(--mantine-color-grey-8)'}
+            fw={400}
+            p={0}
+            onClick={() => setNoteAction((prev) => ({ ...prev, bankNote: true }))}>
+            + Notiz für die Bank hinzufügen
+          </Button>
+        )}
+        {!noteAction?.internalNote && (
+          <Button
+            variant="transparent"
+            c={'var(--mantine-color-grey-8)'}
+            fw={400}
+            p={0}
+            onClick={() => setNoteAction((prev) => ({ ...prev, internalNote: true }))}>
+            + Interne Notiz hinzufügen
+          </Button>
+        )}
+        {!noteAction?.attachment && (
+          <Button
+            variant="transparent"
+            c={'var(--mantine-color-grey-8)'}
+            fw={400}
+            p={0}
+            onClick={() => setNoteAction((prev) => ({ ...prev, attachment: true }))}>
+            + Anhang hinzufügen
+          </Button>
+        )}
+      </Flex>
+
+      <Box mt={'lg'}>
+        {noteAction?.customerNote && (
+          <Box mb={'xl'}>
+            <CloseNotesAction
+              title="Notiz für den Kunden"
+              handler={() => setNoteAction((prev) => ({ ...prev, customerNote: false }))}
+            />
+
+            <RitchEditor
+              value={noteActionValue?.customerNote}
+              onChange={(e) => setNoteActionValue((prev) => ({ ...prev, customerNote: e }))}
+            />
+            <Button mt={'sm'} onClick={customerHandle} disabled={loading}>
+              Speichern
+            </Button>
+          </Box>
+        )}
+        {noteAction?.bankNote && (
+          <Box mb={'xl'}>
+            <CloseNotesAction
+              title="Notiz für die Bank"
+              handler={() => setNoteAction((prev) => ({ ...prev, bankNote: false }))}
+            />
+            <Textarea
+              minRows={6}
+              maxRows={10}
+              resize="vertical"
+              placeholder="Notiz für die Bank"
+              value={noteActionValue?.bankNote}
+              onChange={(e) => {
+                setNoteActionValue((prev) => ({
+                  ...prev,
+                  bankNote: e.target.value
+                }));
+              }}
+              onBlur={bankNoteHandle}></Textarea>
+          </Box>
+        )}
+        {noteAction?.internalNote && (
+          <Box mb={'xl'}>
+            <CloseNotesAction
+              title="Interne Notiz"
+              handler={() => setNoteAction((prev) => ({ ...prev, internalNote: false }))}
+            />
+            <Textarea
+              minRows={6}
+              maxRows={10}
+              resize="vertical"
+              placeholder="Interne Notiz"
+              value={noteActionValue?.internalNote}
+              onChange={(e) => {
+                setNoteActionValue((prev) => ({
+                  ...prev,
+                  internalNote: e.target.value
+                }));
+              }}
+              onBlur={internalNoteHandle}></Textarea>
+          </Box>
+        )}
+        {noteAction?.attachment && (
+          <Box mb={'xl'}>
+            <CloseNotesAction
+              title="Anhang"
+              handler={() => setNoteAction((prev) => ({ ...prev, attachment: false }))}
+            />
+            <Attachment activeDocumetSlot={activeDocumetSlot} />
+          </Box>
+        )}
+      </Box>
+    </Box>
+  );
+};
+
+const CloseNotesAction = ({ title, handler }) => {
+  return (
+    <Flex direction={'row'} justify={'space-between'} align={'center'} mb={'sm'}>
+      <Title order={5}>{title}</Title>
+      <div>
+        <Button variant="transparent" p={0} onClick={handler}>
+          <svg xmlns="http://www.w3.org/2000/svg" width={22} height={22} viewBox="0 0 24 24">
+            <path
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1}
+              d="m7 7l10 10M7 17L17 7"></path>
+          </svg>
+        </Button>
+      </div>
+    </Flex>
+  );
+};
+
+const RitchEditor = ({ value, onChange }) => {
+  const editor = useEditor({
+    extensions: [StarterKit],
+    content: value,
+    onUpdate: ({ editor }) => {
+      onChange(editor.getHTML());
+    }
+  });
+  return (
+    <MantineRichTextEditor editor={editor}>
+      <MantineRichTextEditor.Toolbar>
+        <MantineRichTextEditor.ControlsGroup>
+          <MantineRichTextEditor.Bold />
+          <MantineRichTextEditor.Italic />
+          <MantineRichTextEditor.Underline />
+          <MantineRichTextEditor.Link />
+        </MantineRichTextEditor.ControlsGroup>
+      </MantineRichTextEditor.Toolbar>
+
+      <MantineRichTextEditor.Content />
+    </MantineRichTextEditor>
+  );
+  // return (<></>)
+};
+
+const Attachment = ({ activeDocumetSlot }) => {
+  const [loading, setLoading] = useState(false);
+  const [file, setFile] = useState(null);
+  const fileRef = useRef(null);
+  const [uploadProgress, setUploadProgress] = useState(0);
+
+  useEffect(() => {
+    if (activeDocumetSlot?.documentSlot?.attachment) {
+      setFile({
+        type: activeDocumetSlot?.documentSlot?.attachment?.fileType,
+        name: activeDocumetSlot?.documentSlot?.attachment?.name
+      });
+    }
+  }, [activeDocumetSlot]);
+
+  const fileChangeHandler = (e) => {
+    // fileRef.current = null;
+    const files = e.target.files; // ✅ Correct
+    if (files && files.length > 0) {
+      const file = files[0]; // first selected file
+      setFile(file);
+      if (file?.type !== 'image/png' && file?.type !== 'image/jpeg' && file?.type !== 'image/jpg') {
+        toast.error('Incorrect file type(accepts PNG,JPEG,JPG)');
+        return false;
+      }
+
+      let formData = new FormData();
+      formData.append('documentSlotActionSample', file);
+
+      updateSlotDocument(formData);
+    }
+  };
+
+  const updateSlotDocument = async (formData) => {
+    try {
+      setLoading(true);
+      let res = await uploadActionFile(activeDocumetSlot?.documentSlot?.id, formData, (percent) => {
+        setUploadProgress(percent);
+      }); // TODO: dynamic companyid from user logging details
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        toast.success('Updated successfully');
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to upload attachment');
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteAttachment = async () => {
+    try {
+      setLoading(true);
+      let res = await deleteSlotDocumentAttachment(
+        activeDocumetSlot?.documentSlot?.id,
+        (percent) => {
+          setUploadProgress(percent);
+        }
+      ); // TODO: dynamic companyid from user logging details
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        setFile(null);
+        toast.success('Deleted successfully');
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to delete attachment');
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className={Styles.side_attachment}>
+      <Flex
+        direction="column"
+        gap="1rem"
+        justify={'center'}
+        align={'center'}
+        className={Styles.upload_block}>
+        <div>
+          {file && (
+            <Stack
+              direction="column"
+              style={{
+                background: '#f7f7f7',
+                borderRadius: '8px',
+                padding: '5px 10px',
+                marginBottom: '12px'
+              }}>
+              <div>
+                <Stack style={{ flexDirection: 'row' }} align="center">
+                  <div>
+                    {file && !loading && uploadProgress === 100 && (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={20}
+                        height={20}
+                        viewBox="0 0 24 24">
+                        <path
+                          fill="#52c45a"
+                          fillRule="evenodd"
+                          d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18m-.232-5.36l5-6l-1.536-1.28l-4.3 5.159l-2.225-2.226l-1.414 1.414l3 3l.774.774z"
+                          clipRule="evenodd"></path>
+                      </svg>
+                    )}
+                  </div>
+                  <div>
+                    {['image/png', 'image/jpg', 'image/jpeg'].includes(file?.type) ? (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={18}
+                        height={18}
+                        viewBox="0 0 24 24">
+                        <path
+                          fill="currentColor"
+                          d="M19.999 4h-16c-1.103 0-2 .897-2 2v12c0 1.103.897 2 2 2h16c1.103 0 2-.897 2-2V6c0-1.103-.897-2-2-2m-13.5 3a1.5 1.5 0 1 1 0 3a1.5 1.5 0 0 1 0-3m5.5 10h-7l4-5l1.5 2l3-4l5.5 7z"></path>
+                      </svg>
+                    ) : file?.type === 'application/pdf' ? (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={18}
+                        height={18}
+                        viewBox="0 0 15 15">
+                        <path
+                          fill="currentColor"
+                          d="M3.5 8H3V7h.5a.5.5 0 0 1 0 1M7 10V7h.5a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5z"></path>
+                        <path
+                          fill="currentColor"
+                          fillRule="evenodd"
+                          d="M1 1.5A1.5 1.5 0 0 1 2.5 0h8.207L14 3.293V13.5a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 1 13.5zM3.5 6H2v5h1V9h.5a1.5 1.5 0 1 0 0-3m4 0H6v5h1.5A1.5 1.5 0 0 0 9 9.5v-2A1.5 1.5 0 0 0 7.5 6m2.5 5V6h3v1h-2v1h1v1h-1v2z"
+                          clipRule="evenodd"></path>
+                      </svg>
+                    ) : null}
+                  </div>
+                  <div>
+                    <Text size="sm">{file?.name}</Text>
+                  </div>
+                  <div>
+                    <Button variant="transparent" onClick={deleteAttachment}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={24}
+                        height={24}
+                        viewBox="0 0 24 24">
+                        <g className="trash-outline">
+                          <g
+                            fill="currentColor"
+                            fillRule="evenodd"
+                            className="Vector"
+                            clipRule="evenodd">
+                            <path d="M4.917 6.003a1 1 0 0 1 1.08.914l.849 10.248A2 2 0 0 0 8.839 19h6.322a2 2 0 0 0 1.993-1.835l.85-10.248a1 1 0 0 1 1.993.166l-.85 10.247A4 4 0 0 1 15.162 21H8.84a4 4 0 0 1-3.987-3.67l-.85-10.247a1 1 0 0 1 .914-1.08"></path>
+                            <path d="M3 7a1 1 0 0 1 1-1h16a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1m7 2a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1m4 0a1 1 0 0 1 1 1v4a1 1 0 1 1-2 0v-4a1 1 0 0 1 1-1"></path>
+                            <path d="M10.441 5a1 1 0 0 0-.948.684l-.544 1.632a1 1 0 1 1-1.898-.632l.544-1.633A3 3 0 0 1 10.441 3h3.117a3 3 0 0 1 2.846 2.051l.545 1.633a1 1 0 0 1-1.898.632l-.544-1.632A1 1 0 0 0 13.56 5h-3.117Z"></path>
+                          </g>
+                        </g>
+                      </svg>
+                    </Button>
+                  </div>
+                </Stack>
+              </div>
+              <div>
+                {file && loading && (
+                  <Progress radius="xs" size="lg" value={uploadProgress} striped animated />
+                )}
+              </div>
+            </Stack>
+          )}
+          <label htmlFor="side_upload-file">
+            <div className={Styles.upload_btn}>
+              <Text size="sm" c="#fff">
+                8789147475-sani---2050 - 240 Datei hochladen
+              </Text>
+            </div>
+            <input
+              type="file"
+              id="side_upload-file"
+              style={{ display: 'none' }}
+              ref={fileRef}
+              onChange={fileChangeHandler}
+            />
+          </label>
+        </div>
+        <div>
+          <Text size="sm" style={{ textAlign: 'center' }}>
+            Ziehen Sie Ihre Dateien in das Fenster, um diese hochzuladen - pdf/png/jpg - maximal
+            500MB
+          </Text>
+        </div>
+      </Flex>
+    </div>
+  );
+};

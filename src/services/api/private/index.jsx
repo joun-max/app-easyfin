@@ -802,3 +802,57 @@ export const partnerArchive = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * Document slot category
+ *
+ */
+export const slotCategoriesApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/documents/slot-categories`)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Customer slot creation
+ *
+ */
+export const createCustomSlotDocument = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .post(`${configs.api}/documents/slot-group/${id}/add-custome-slot`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * delete  custome slot
+ *
+ */
+export const deleteCustomSlotDocument = (id, presetid) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .delete(`${configs.api}/documents/slot-group/${id}/delete-slot/${presetid}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
