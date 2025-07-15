@@ -55,7 +55,7 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
       </div>
       {isDocument && !loading && (
         <ScrollIntoView selector={`#doc_preview_${doc?.id}`}>
-          <div style={{ maxHeight: '150px', height: '100%' }}>
+          <div style={{ maxHeight: '150px' }}>
             <img
               // onLoad={() => setImageLoading(false)}
               src={doc?.rotationMedia[`_${doc?.rotation}`]?.mediaId?.url}

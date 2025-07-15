@@ -37,12 +37,14 @@ const CustomerDocumetList = ({
   activeCustomeSlotItem,
   setActiveCustomerSlotItem,
   activeDragItem,
-  setCustomerDocumentList
+  setCustomerDocumentList,
+  overId
 }) => {
   const [loading, setLoading] = useState(false);
   const route = useParams();
   const id = route?.id;
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
+  const fileUploaded = useSelector((state) => state.document.fileUploaded);
   const dispath = useDispatch();
   const previousLoading = usePrevious(fetchLoading);
 
@@ -67,11 +69,12 @@ const CustomerDocumetList = ({
   };
 
   useEffect(() => {
-    if (!previousLoading) {
-      console.log(999999);
-      fetchDocument();
-    }
-  }, [fetchLoading]);
+    fetchDocument({
+      id: activeCustomeSlotItem?.id,
+      categoryId: activeCustomeSlotItem?.categoryId,
+      documentSlot: activeCustomeSlotItem
+    });
+  }, [fileUploaded]);
 
   const clickHandler = (id, catId, data) => {
     setActiveCustomerSlotItem({
@@ -126,6 +129,7 @@ const CustomerDocumetList = ({
               active={activeCustomeSlotItem}
               activeDragItem={activeDragItem}
               removeSlotItem={removeSlotItem}
+              overId={overId}
             />
           );
         })}

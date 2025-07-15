@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styles from '@/styles/pages/main.module.css';
 import { Box, Button, Flex, LoadingOverlay } from '@mantine/core';
@@ -11,7 +11,8 @@ import {
   getSlotCatogories,
   saveDropedDocument,
   setCustomerSlotGroup,
-  setSortingOfDocPages
+  setSortingOfDocPages,
+  setSortingOfDocSlots
 } from '@/services/api';
 import Catalog from './Catalog';
 import { DndContext, useSensor, useSensors, PointerSensor, DragOverlay } from '@dnd-kit/core';
@@ -25,8 +26,14 @@ import Actions from './Actions';
 import { toast, ToastContainer } from 'react-toastify';
 import { useParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
-import { setFetchLoading, setUploadedDocument } from '@/redux/slices/documentSlice';
+import {
+  setFetchLoading,
+  setUploadedDocument,
+  setFileUploaded
+} from '@/redux/slices/documentSlice';
 import { CircularProgress } from '@mui/material';
+import Presents from '@/views/components/atom/Presents';
+import { usePrevious } from '@/hooks/usePrevious';
 
 const ManageDocument = () => {
   const params = useParams();
@@ -37,6 +44,7 @@ const ManageDocument = () => {
   const [customerDocumentList, setCustomerDocumentList] = React.useState([]);
   const [documentById, setDocumentById] = useState([]);
   const [currentSlot, setCurrentSlot] = React.useState('');
+  const [overId, setOverId] = useState(null);
   const [sectionsState, setSectionState] = React.useState({
     catalog: 'open',
     documentList: 'open',
@@ -50,6 +58,10 @@ const ManageDocument = () => {
   const [reload, setReload] = React.useState(false);
   const dispatch = useDispatch();
   const documents = useSelector((state) => state.document.uploadedDocument);
+  const fetchLoading = useSelector((state) => state.document.loading.fetch);
+  const fileUplaoded = useSelector((state) => state.document.fileUploaded);
+
+  const prevLoading = usePrevious(fetchLoading);
   const toggleSection = (section) => {
     setSectionState((prevState) => ({
       ...prevState,
@@ -121,6 +133,29 @@ const ManageDocument = () => {
     return false;
   };
 
+  // Sorting api call for document slots;
+  const updateSortOrderOfDocumentSlots = async (categoryId, SlotList) => {
+    try {
+      setActionLoading(true);
+      let res = await setSortingOfDocSlots(params?.id, {
+        categoryId: categoryId,
+        list: SlotList
+      });
+      if (res && res.data?.success) {
+        toast.success('Updated sorting of slots');
+        return true;
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to update ');
+      }
+    } catch (error) {
+      toast.error(error?.message || 'An error occurred while updating ');
+    } finally {
+      setActionLoading(false);
+    }
+
+    return false;
+  };
+
   // Presets droping update document slot
 
   const dropDocumentSlot = async (data) => {
@@ -167,6 +202,21 @@ const ManageDocument = () => {
       let response = await getCustomerDucumentList(params?.id);
 
       if (response && response?.data?.success) {
+        if (activeCustomeSlotItem) {
+          if (!prevLoading) {
+            let dat = {
+              id: activeCustomeSlotItem?.id,
+              categoryId: activeCustomeSlotItem?.categoryId
+            };
+
+            let activeFreshdata = response?.data?.data
+              .find((gid) => gid?.id === activeCustomeSlotItem?.categoryId)
+              ?.documentSlots.find((sid) => sid?.id === activeCustomeSlotItem?.id);
+
+            setActiveCustomerSlotItem(activeFreshdata);
+            setReload((prev) => !prev);
+          }
+        }
         setCustomerDocumentList(response?.data?.data);
       } else {
         toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
@@ -176,12 +226,18 @@ const ManageDocument = () => {
     }
   };
 
+  useEffect(() => {
+    dispatch(setFileUploaded());
+  }, [reload]);
+
   React.useEffect(() => {
     fetchCatalog();
   }, []);
   React.useEffect(() => {
-    fetchDocumentGroups();
-  }, [params]);
+    if (!prevLoading) {
+      fetchDocumentGroups();
+    }
+  }, [params, fetchLoading]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -198,8 +254,7 @@ const ManageDocument = () => {
   };
   const handleDragEnd = (event) => {
     const { active, over } = event;
-    console.log('Active Drag ', active);
-    console.log('Over dreag item', over);
+
     if (!active || !over) return;
 
     // Drag n drop of slot on customer slot groups
@@ -257,6 +312,7 @@ const ManageDocument = () => {
       }
 
       setCustomerDocumentList([...customerDocumentList]);
+      setActiveDragItemData(null);
     }
 
     // SORTING customer slot group
@@ -302,16 +358,15 @@ const ManageDocument = () => {
       setDocumentById(newList);
       updateSortOrderOfPages(newOrderList);
     }
-    // SORTING of presnets inside slot group
+    // SORTING of presets inside slot group
 
     if (active?.data?.current?.type === 'customerSlotSorting') {
       const catId = active?.data?.current?.categoryId;
 
-      // Get index of the slot category
       const slotIndex = customerDocumentList.findIndex((item) => item?.id === catId);
       if (slotIndex === -1) return;
 
-      const sortArray = customerDocumentList[slotIndex]?.presets ?? [];
+      const sortArray = customerDocumentList[slotIndex]?.documentSlots ?? [];
 
       if (Array.isArray(sortArray)) {
         const oldIndex = sortArray.findIndex((item) => item.id === active.id);
@@ -324,10 +379,15 @@ const ManageDocument = () => {
         const updatedList = [...customerDocumentList];
         updatedList[slotIndex] = {
           ...updatedList[slotIndex],
-          presets: newSortedArray
+          documentSlots: newSortedArray //  update the actual rendered field
         };
-
         setCustomerDocumentList(updatedList);
+        const newOrderList = newSortedArray.map((item, index) => {
+          item.sortOrder = 100 + index * 100;
+          return item;
+        });
+
+        updateSortOrderOfDocumentSlots(catId, newOrderList);
       }
     }
 
@@ -359,7 +419,7 @@ const ManageDocument = () => {
         }
       } else if (activeCustomeSlotItem) {
         res = await downloadDocumentSlotApi(params?.id, activeCustomeSlotItem?.id);
-        
+
         if (res?.data) {
           if (res?.data?.data?.url) {
             window.open(res?.data?.data?.url, '_blank');
@@ -383,7 +443,11 @@ const ManageDocument = () => {
   };
 
   return (
-    <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+    <DndContext
+      sensors={sensors}
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+      onDragOver={({ over }) => setOverId(over?.id ?? null)}>
       <main className={styles.case_file_container}>
         <div
           className={`${styles.section_container} ${
@@ -478,6 +542,7 @@ const ManageDocument = () => {
                 setActiveCustomerSlotItem={setActiveCustomerSlotItem}
                 activeDragItem={activeDragItemData}
                 setCustomerDocumentList={setCustomerDocumentList}
+                overId={overId}
               />
             </div>
             <div className={styles.trash_can}></div>
@@ -562,6 +627,7 @@ const ManageDocument = () => {
               activeDocument={activeDocument}
               setActiveDocument={setActiveDocument}
               activeCustomeSlotItem={activeCustomeSlotItem}
+              setCustomerDocumentList={setCustomerDocumentList}
             />
           </div>
         </div>
@@ -613,7 +679,7 @@ const ManageDocument = () => {
       </main>
 
       {
-        <DragOverlay>
+        <DragOverlay dropAnimation={null}>
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Slot name={activeDragItemData?.data?.name} />
           ) : null}

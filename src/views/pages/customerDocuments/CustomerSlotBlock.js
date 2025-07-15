@@ -3,9 +3,17 @@ import React from 'react';
 import Presents from '@/views/components/atom/Presents';
 import CustomerSlotSortable from '@/views/components/dnd/CustomerSlotSortable';
 
-const CustomerSlotBlock = ({ slot = [], clickHandler, active, removeSlotItem, activeDragItem }) => {
+const CustomerSlotBlock = ({
+  slot = [],
+  clickHandler,
+  active,
+  removeSlotItem,
+  activeDragItem,
+  overId
+}) => {
   let items =
     slot && Array.isArray(slot?.documentSlots) && slot?.documentSlots.map((slt) => slt.id);
+
   return (
     <>
       <SortableContext items={items || []} strategy={verticalListSortingStrategy}>
@@ -23,6 +31,7 @@ const CustomerSlotBlock = ({ slot = [], clickHandler, active, removeSlotItem, ac
                 active={active}
                 removeSlotItem={removeSlotItem}
                 activeDragItem={activeDragItem}
+                overId={overId}
               />
             );
           })}

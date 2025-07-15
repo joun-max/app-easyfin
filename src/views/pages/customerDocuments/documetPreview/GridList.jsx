@@ -4,6 +4,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Flex, Text } from '@mantine/core';
+// import { useClickOutside } from '@mantine/hooks';
 
 const GridList = ({
   doc,
@@ -15,6 +16,7 @@ const GridList = ({
   pageWidth,
   gridColumns,
   isDocument,
+  clickAwayHandler,
   index
 }) => {
   // Sortable behavior for the category
@@ -41,6 +43,8 @@ const GridList = ({
   //     },
   //   });
 
+  // const ref = useClickOutside(() => clickAwayHandler());
+
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -66,7 +70,7 @@ const GridList = ({
         </div>
 
         {isDocument && !loading && (
-          <>
+          <div>
             <img
               id={`doc_preview_${doc?.id}`}
               onLoad={() => setImageLoading(false)}
@@ -100,7 +104,7 @@ const GridList = ({
                 <Text mt={10}>{index + 1}</Text>
               </Flex>
             )}
-          </>
+          </div>
         )}
       </div>
     </div>

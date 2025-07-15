@@ -5,6 +5,7 @@ const documentSlice = createSlice({
   name: 'documents',
   initialState: {
     uploadedDocument: [],
+    fileUploaded: false,
     loading: {
       upload: false,
       fetch: false
@@ -19,9 +20,13 @@ const documentSlice = createSlice({
     },
     setUploadedDocument: (state, action) => {
       state.uploadedDocument = action.payload;
+    },
+    setFileUploaded: (state, action) => {
+      state.fileUploaded = !state.fileUploaded;
     }
   }
 });
 
-export const { setUploadLoading, setFetchLoading, setUploadedDocument } = documentSlice.actions;
+export const { setUploadLoading, setFetchLoading, setUploadedDocument, setFileUploaded } =
+  documentSlice.actions;
 export default documentSlice.reducer;

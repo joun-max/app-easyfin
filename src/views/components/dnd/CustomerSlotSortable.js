@@ -15,7 +15,8 @@ const CustomerSlotSortable = ({
   clickHandler,
   active,
   removeSlotItem,
-  activeDragItem
+  activeDragItem,
+  overId
 }) => {
   // Sortable behavior for the category
   const {
@@ -47,7 +48,7 @@ const CustomerSlotSortable = ({
   });
 
   const isAccepted =
-    isOver &&
+    overId &&
     activeDragItem?.type &&
     ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
 
@@ -62,26 +63,22 @@ const CustomerSlotSortable = ({
 
   return (
     <div
-      ref={setDropableRef}
-      style={
-        isHighlighted
-          ? {
-              border: '2px solid var(--mantine-color-brand-5)',
-              borderRadius: '8px'
-            }
-          : {
-              border: '2px solid transparent'
-            }
-      }
+      ref={(node) => {
+        setSortableRef(node);
+        // setDropableRef(node);
+      }}
+      {...attributes}
+      {...listeners}
+      style={{
+        transform: CSS.Transform.toString(transform),
+        transition,
+        opacity: isDragging ? 0.5 : 1,
+        cursor: isAccepted ? 'grab' : 'no-drop',
+        border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent',
+        borderRadius: '8px'
+      }}
       onClick={() => clickHandler(id, categoryId, data)}>
-      <div ref={setSortableRef} style={style} {...attributes} {...listeners}>
-        <Presents
-          name={name}
-          removeSlotItem={removeSlotItem}
-          categoryId={categoryId}
-          presetId={id}
-        />
-      </div>
+      <Presents name={name} removeSlotItem={removeSlotItem} categoryId={categoryId} presetId={id} />
     </div>
   );
 };

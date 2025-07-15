@@ -24,12 +24,14 @@ import { toast } from 'react-toastify';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { setFetchLoading } from '@/redux/slices/documentSlice';
+import { useClickOutside } from '@mantine/hooks';
 
 const DocumentPreview = ({
   documents,
   activeDocument,
   setActiveDocument,
-  activeCustomeSlotItem
+  activeCustomeSlotItem,
+  setCustomerDocumentList
 }) => {
   const [loading, setLoading] = useState(false);
   const [singleLoading, setSingleLoading] = useState(null);
@@ -41,6 +43,7 @@ const DocumentPreview = ({
   const [files, setFiles] = useState([]);
   const { getRootProps, getInputProps, acceptedFiles } = useDropzone();
   const dispatch = useDispatch();
+  const outClickRef = useClickOutside(() => clickAwayHandler());
 
   const handleDragOver = (e) => {
     e.preventDefault();
@@ -54,6 +57,19 @@ const DocumentPreview = ({
       let res = await deleteSlotDocumentPage(activeDocument?._id);
 
       if (res && res?.data?.success && !res?.data?.error) {
+        setCustomerDocumentList((prev) => {
+          return prev.map((list) => ({
+            ...list,
+            documentSlot:
+              list?.documentSlot &&
+              list.documentSlot.map((slot) => ({
+                ...slot,
+                documentPages:
+                  slot.documentPages &&
+                  slot.documentPages.filter((page) => page._id !== activeDocument?._id)
+              }))
+          }));
+        });
         dispatch(setFetchLoading(true));
         toast.success('Deleted successfully');
       } else {
@@ -129,6 +145,9 @@ const DocumentPreview = ({
 
   const documentSeclectionHandler = (doc) => {
     setActiveDocument(doc);
+  };
+  const clickAwayHandler = () => {
+    setActiveDocument(null);
   };
 
   const handleIncreament = () => {
@@ -213,6 +232,7 @@ const DocumentPreview = ({
         rotation: rotateAng
       });
       if (res && res?.data?.success && !res?.data?.error) {
+        setActiveDocument(null);
         // logic if any this needed
       } else {
         toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
@@ -233,6 +253,7 @@ const DocumentPreview = ({
 
   return (
     <Flex
+      ref={outClickRef}
       direction="column"
       className={Styles.file_drop_zone}
       onDrop={handleDrop}
@@ -297,6 +318,7 @@ const DocumentPreview = ({
                         isDocument={isDocument}
                         index={index}
                         documentSeclectionHandler={documentSeclectionHandler}
+                        clickAwayHandler={clickAwayHandler}
                       />
                     );
                   })}

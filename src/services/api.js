@@ -503,6 +503,42 @@ export const setSortingOfDocPages = async (caseId, data) => {
     };
   }
 };
+// doc slots sorting
+
+export const setSortingOfDocSlots = async (caseId, data) => {
+  try {
+    const response = await api.post(
+      `/documents/customer-document-slots/sorting`,
+      {
+        caseId: caseId,
+        data
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
 
 // Save rotated image
 export const uploadRotatedImage = async (id, data) => {
