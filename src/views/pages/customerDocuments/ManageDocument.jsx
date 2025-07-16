@@ -20,7 +20,8 @@ import {
   useSensors,
   PointerSensor,
   DragOverlay,
-  pointerWithin
+  pointerWithin,
+  closestCorners
 } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import UploadedDoc from './UploadedDoc';
@@ -291,7 +292,7 @@ const ManageDocument = () => {
 
       let categoryId = active?.data?.current?.categoryId; // You may adjust this based on your `over.id` structure
       let overData = over?.data?.current?.slotCategory;
-      console.log(customerDocumentList);
+
       if (categoryId === overData?.categoryId) {
         let sentData = {
           categoryId: categoryId,
@@ -302,22 +303,23 @@ const ManageDocument = () => {
           }
         };
         dropDocumentSlot(sentData);
-      }
 
-      let category = customerDocumentList.find((item) => item.categoryId === categoryId);
+        let category = customerDocumentList.find((item) => item.categoryId === categoryId);
 
-      if (category?.documentSlots) {
-        const alreadyExists = category.documentSlots.some(
-          (p) => p.id === active?.data?.current?.data?.id
-        );
-        if (!alreadyExists) {
-          category.documentSlots.push(active?.data?.current?.data);
+        if (category?.documentSlots) {
+          const alreadyExists = category.documentSlots.some(
+            (p) => p.id === active?.data?.current?.data?.id
+          );
+          if (!alreadyExists) {
+            category.documentSlots.push(active?.data?.current?.data);
+          }
+        } else {
+          category.documentSlots = [active?.data?.current?.data];
         }
-      } else {
-        category.documentSlots = [active?.data?.current?.data];
+
+        setCustomerDocumentList([...customerDocumentList]);
       }
 
-      setCustomerDocumentList([...customerDocumentList]);
       setActiveDragItemData(null);
     }
 
@@ -451,6 +453,7 @@ const ManageDocument = () => {
   return (
     <DndContext
       collisionDetection={pointerWithin}
+      strategy={closestCorners}
       sensors={sensors}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}

@@ -816,7 +816,7 @@ export const slotCategoriesApi = (id) => {
     }
   };
   return axios
-    .get(`${configs.api}/documents/slot-categories`)
+    .get(`${configs.api}/documents/slot-categories`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
