@@ -51,7 +51,9 @@ const Presents = ({
     type
   } = useDroppable({
     id: `customerSlotDocument:${id}`,
-    disabled: activeDragItem?.type === 'slotGroup:presents',
+    disabled:
+      activeDragItem?.type === 'slotGroup:presents' ||
+      activeDragItem?.type === 'customerSlotSorting',
     data: {
       slotId: id,
       categoryId,
@@ -72,7 +74,6 @@ const Presents = ({
   };
   return (
     <div className={styles.fixed_slot} style={style}>
-
       <Box px={'md'} py={'sm'} onContextMenu={handleContextMenu} ref={setDropableRef}>
         <Flex direction="row" align={'center'} gap={'md'}>
           <Flex align={'center'}>
