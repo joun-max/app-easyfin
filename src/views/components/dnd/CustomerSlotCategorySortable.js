@@ -2,7 +2,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import Slot from '@/views/components/atom/Slot';
 import styles from '@/styles/pages/main.module.css';
-import { Box, Flex, Button, Text } from '@mantine/core';
+import { Box, Flex, Button, Text, Stack } from '@mantine/core';
 import { useSortable } from '@dnd-kit/sortable';
 import CustomerSlotBlock from '@/views/pages/customerDocuments/CustomerSlotBlock';
 
@@ -32,7 +32,8 @@ const CustomerSlotCategorySortable = ({
     id: `document:${slt.id}`,
     data: {
       accepts: ['slotGroup:presents'],
-      slotCategory: slt
+      slotCategory: slt,
+      depth: 0
     }
   });
 
@@ -51,7 +52,7 @@ const CustomerSlotCategorySortable = ({
 
   return (
     <div ref={setSortableRef} style={style} {...attributes} {...listeners} className="Sortable">
-      <Box key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef}>
+      <Stack gap={"xs"} key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef}>
         <div className="header">
           <Flex direction="row" align={'cewnter'} justify={'space-between'}>
             <Box>
@@ -95,7 +96,7 @@ const CustomerSlotCategorySortable = ({
             + Eigenen Slot erstellen
           </Button>
         </div>
-      </Box>
+      </Stack>
     </div>
   );
 };

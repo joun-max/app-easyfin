@@ -68,19 +68,10 @@ function Settings(props) {
             component={Link}
             href="/settings/documents"
             {...a11yProps(2)}
-            // sx={
-            //   downMd
-            //     ? {
-            //         borderRight: value === 2 ? '2px solid #1976d2' : 'none',
-            //         alignItems: 'start',
-            //         textTransform: 'initial'
-            //       }
-            //     : {
-            //         borderBottom: value === 2 ? '2px solid #1976d2' : 'none',
-            //         alignItems: 'start',
-            //         textTransform: 'initial'
-            //       }
-            // }
+            sx={{
+              alignItems: 'start',
+              textTransform: 'initial'
+            }}
           />
         </Tabs>
         <TabPanel value={value} index={0}>

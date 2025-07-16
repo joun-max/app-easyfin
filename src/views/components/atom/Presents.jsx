@@ -55,7 +55,8 @@ const Presents = ({
     data: {
       slotId: id,
       categoryId,
-      accepts: ['slotGroup:presents:uploadedDocument']
+      accepts: ['slotGroup:presents:uploadedDocument'],
+      depth: 1
     }
   });
 
