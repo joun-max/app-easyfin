@@ -405,7 +405,7 @@ const ManageDocument = () => {
   };
 
   const downloadDocuments = async (e) => {
-    debugger;
+
     e.stopPropagation();
     setDownloadLoading(true);
     try {

@@ -233,6 +233,7 @@ const DocumentPreview = ({
       });
       if (res && res?.data?.success && !res?.data?.error) {
         setActiveDocument(null);
+        // dispatch(setFetchLoading(true));
         // logic if any this needed
       } else {
         toast.error(res?.data?.error?.message || 'Failed to fetch catalog');

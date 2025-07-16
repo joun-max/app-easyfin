@@ -4,8 +4,10 @@ import { useSortable } from '@dnd-kit/sortable';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import ScrollIntoView from 'react-scroll-into-view';
+import Image from 'next/image';
 
 const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
+  const [imageLoading, setImageLoading] = React.useState(true);
   // Sortable behavior for the category
   const {
     attributes,
@@ -50,16 +52,17 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
       className={Styles.doc_pages_of_view_thumbnail}>
       <div
         className={Styles.loading_image}
-        style={loading ? { display: 'block' } : { display: 'none' }}>
+        style={loading || imageLoading ? { display: 'block' } : { display: 'none' }}>
         <div className={Styles.loading_animation}></div>
       </div>
       {isDocument && !loading && (
         <ScrollIntoView selector={`#doc_preview_${doc?.id}`}>
-          <div style={{ maxHeight: '150px' }}>
-            <img
-              // onLoad={() => setImageLoading(false)}
+          <div style={{ maxHeight: '150px', minHeight: '60px', position: 'relative' }}>
+            <Image
+              onLoad={() => setImageLoading(false)}
               src={doc?.rotationMedia[`_${doc?.rotation}`]?.mediaId?.url}
               alt={doc?.mediaId?.name}
+              fill={1}
             />
           </div>
           <div className={Styles.prev_image_caption}>
