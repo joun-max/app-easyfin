@@ -150,7 +150,7 @@ const ManageDocument = () => {
         list: SlotList
       });
       if (res && res.data?.success) {
-        toast.success('Updated sorting of slots');
+        // toast.success('Updated sorting of slots');
         return true;
       } else {
         toast.error(res?.data?.error?.message || 'Failed to update ');
@@ -593,7 +593,10 @@ const ManageDocument = () => {
                     onClick={downloadDocuments}
                     style={
                       sectionsState.documentEdit === 'open' &&
-                      (activeDocument || activeCustomeSlotItem)
+                      (activeDocument || activeCustomeSlotItem) &&
+                      activeCustomeSlotItem?.documentSlot?.documentPages &&
+                      Array.isArray(activeCustomeSlotItem?.documentSlot?.documentPages) &&
+                      activeCustomeSlotItem?.documentSlot?.documentPages.length > 0
                         ? { display: 'block' }
                         : { display: 'none' }
                     }>
@@ -694,6 +697,9 @@ const ManageDocument = () => {
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Slot name={activeDragItemData?.data?.name} />
           ) : null}
+          {/* {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
+            <Slot name={activeDragItemData?.data?.name} />
+          ) : null} */}
           {activeDragItemData &&
           activeDragItemData.type === 'slotGroup:presents:uploadedDocument' ? (
             <div
