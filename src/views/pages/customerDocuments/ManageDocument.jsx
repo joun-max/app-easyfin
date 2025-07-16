@@ -1,4 +1,3 @@
-'use client';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styles from '@/styles/pages/main.module.css';
@@ -292,7 +291,7 @@ const ManageDocument = () => {
 
       let categoryId = active?.data?.current?.categoryId; // You may adjust this based on your `over.id` structure
       let overData = over?.data?.current?.slotCategory;
-
+      console.log(customerDocumentList);
       if (categoryId === overData?.categoryId) {
         let sentData = {
           categoryId: categoryId,
