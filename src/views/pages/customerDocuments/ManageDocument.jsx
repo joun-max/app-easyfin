@@ -21,7 +21,8 @@ import {
   PointerSensor,
   DragOverlay,
   pointerWithin,
-  closestCorners
+  closestCorners,
+  closestCenter
 } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import UploadedDoc from './UploadedDoc';
@@ -453,7 +454,7 @@ const ManageDocument = () => {
   return (
     <DndContext
       collisionDetection={pointerWithin}
-      strategy={closestCorners}
+      strategy={closestCenter}
       sensors={sensors}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}

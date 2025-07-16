@@ -5,6 +5,7 @@ import styles from '@/styles/pages/main.module.css';
 import { Box, Flex, Button, Text, Stack } from '@mantine/core';
 import { useSortable } from '@dnd-kit/sortable';
 import CustomerSlotBlock from '@/views/pages/customerDocuments/CustomerSlotBlock';
+import { useState } from 'react';
 
 const CustomerSlotCategorySortable = ({
   slt,
@@ -14,6 +15,7 @@ const CustomerSlotCategorySortable = ({
   removeSlotItem
 }) => {
   // Sortable behavior for the category
+  const [collapeGroup, setCollapseGroup] = useState({});
   const {
     attributes,
     listeners,
@@ -52,14 +54,29 @@ const CustomerSlotCategorySortable = ({
 
   return (
     <div ref={setSortableRef} style={style} {...attributes} {...listeners} className="Sortable">
-      <Stack gap={"xs"} key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef}>
+      <Stack
+        gap={'sm'}
+        key={slt?.id}
+        className={`dropable ${styles.main_cat}`}
+        ref={setDropableRef}>
         <div className="header">
           <Flex direction="row" align={'cewnter'} justify={'space-between'}>
             <Box>
               <Text fw={500}>{slt?.name}</Text>
             </Box>
-            <Box>
-              <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 20 20">
+            <Box
+              style={{ cursor: 'pointer' }}
+              onClick={() => setCollapseGroup((prev) => ({ ...prev, [slt?.id]: !prev[slt.id] }))}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={18}
+                height={18}
+                viewBox="0 0 20 20"
+                style={
+                  collapeGroup[slt.id]
+                    ? { transform: 'rotate(180deg)' }
+                    : { transform: 'rotate(0deg)' }
+                }>
                 <g fill="currentColor">
                   <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
                   <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
@@ -68,34 +85,36 @@ const CustomerSlotCategorySortable = ({
             </Box>
           </Flex>
         </div>
-        {slt && !Array.isArray(slt?.documentSlots) && (
-          <Box
-            style={{
-              border: '2px dashed var(--mantine-color-grey-3)',
-              padding: '18px',
-              borderRadius: '4px'
-            }}>
-            <Text size="sm" fw={400}>
-              Ziehen Sie einen Slot hierhin
-            </Text>
-          </Box>
-        )}
+        <Stack gap={'sm'} style={collapeGroup[slt.id] ? { display: 'none' } : { display: 'flex' }}>
+          {slt && !Array.isArray(slt?.documentSlots) && (
+            <Box
+              style={{
+                border: '2px dashed var(--mantine-color-grey-3)',
+                padding: '18px',
+                borderRadius: '4px'
+              }}>
+              <Text size="sm" fw={400}>
+                Ziehen Sie einen Slot hierhin
+              </Text>
+            </Box>
+          )}
 
-        {
-          <CustomerSlotBlock
-            activeDragItem={activeDragItem}
-            slot={slt}
-            clickHandler={clickHandler}
-            active={active}
-            removeSlotItem={removeSlotItem}
-          />
-        }
+          {
+            <CustomerSlotBlock
+              activeDragItem={activeDragItem}
+              slot={slt}
+              clickHandler={clickHandler}
+              active={active}
+              removeSlotItem={removeSlotItem}
+            />
+          }
 
-        <div className={styles.list_footer}>
-          <Button variant="transparent" size="sm" color="var(--mantine-color-grey-5)">
-            + Eigenen Slot erstellen
-          </Button>
-        </div>
+          <div className={styles.list_footer}>
+            <Button variant="transparent" size="sm" color="var(--mantine-color-grey-5)">
+              + Eigenen Slot erstellen
+            </Button>
+          </div>
+        </Stack>
       </Stack>
     </div>
   );
