@@ -1,4 +1,4 @@
-import ManageDocument from '@/views/pages/customerDocuments/manageDocument';
+import ManageDocument from '@/views/pages/customerDocuments/ManageDocument';
 import { Box, Button, Container, Flex, Text } from '@mantine/core';
 import React, { useEffect, useState, useRef } from 'react';
 import Style from '@/styles/pages/main.module.css';
