@@ -22,12 +22,11 @@ import {
 } from '@/services/api';
 import { toast } from 'react-toastify';
 import { Backdrop, CircularProgress } from '@mui/material';
-import { useDispatch } from 'react-redux';
-import { setFetchLoading } from '@/redux/slices/documentSlice';
-
+import { useDispatch, useSelector } from 'react-redux';
+import { setFetchLoading, setPageDocuments } from '@/redux/slices/documentSlice';
 
 const DocumentPreview = ({
-  documents,
+  // documents,
   activeDocument,
   setActiveDocument,
   activeCustomerSlotItem,
@@ -43,12 +42,15 @@ const DocumentPreview = ({
   const [files, setFiles] = useState([]);
   const { getRootProps, getInputProps, acceptedFiles } = useDropzone();
   const dispatch = useDispatch();
-  
-
+  const documents = useSelector((state) => state.document.pageDocuments);
   const handleDragOver = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsDraggingFile(true);
+    const isFile = e.dataTransfer?.types?.includes && event.dataTransfer.types.includes('Files');
+
+    if (isFile) {
+      setIsDraggingFile(true);
+    }
   };
 
   const removePage = async () => {
@@ -83,7 +85,11 @@ const DocumentPreview = ({
   const handleDragEnter = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    setIsDraggingFile(true);
+    const isFile = e.dataTransfer?.types?.includes && event.dataTransfer.types.includes('Files');
+
+    if (isFile) {
+      setIsDraggingFile(true);
+    }
   };
 
   const handleDragLeave = (e) => {
@@ -99,12 +105,15 @@ const DocumentPreview = ({
   const handleDrop = (e) => {
     e.preventDefault();
     setIsDraggingFile(false);
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setIsDraggingFile(true);
+    }
 
     const files = Array.from(e.dataTransfer.files);
-    if (activeCustomerSlotItem) {
+    if (activeCustomerSlotItem && files && files.length > 0) {
       let formData = new FormData();
       formData.append('documentCaseId', files[0]);
-
+      setIsDraggingFile(false);
       uploadSlotDocument(formData);
     }
     // process files
@@ -114,7 +123,7 @@ const DocumentPreview = ({
     try {
       setLoading(true);
       if (activeCustomerSlotItem) {
-        console.log('activeCustomerSlotItem', activeCustomerSlotItem);
+        
         let res = await uploadSlotDocumentApi(
           activeCustomerSlotItem?.documentSlot?.caseId,
           activeCustomerSlotItem?.documentSlot?.id,
@@ -134,6 +143,7 @@ const DocumentPreview = ({
       toast.error(error?.message || error);
     } finally {
       setLoading(false);
+      setIsDraggingFile(false);
     }
   };
 
@@ -151,7 +161,6 @@ const DocumentPreview = ({
   const documentSeclectionHandler = (doc) => {
     setActiveDocument(doc);
   };
-
 
   const handleIncreament = () => {
     if (gridColumns !== 1) {
@@ -210,33 +219,35 @@ const DocumentPreview = ({
 
   useEffect(() => {
     let angle = rotateAngle[activeDocument?.id];
-    let imageUrl = activeDocument?.rotationMedia[`_${activeDocument?.rotation}`]?.mediaId?.url;
-
-    if (activeDocument?.rotationMedia[`_${angle}`]?.mediaId?.url) {
-      updateRotationHandler(angle);
-    } else {
-      if (angle) {
-        updateRotationHandler(angle);
+   
+    if (angle || angle === 0) {
+      let sentAngle;
+      if (angle < 0) {
+        sentAngle = angle + 360;
+      } else if (angle > 0 && angle < 360) {
+        sentAngle = angle;
+      } else if (angle === 360) {
+        sentAngle = 0;
+      } else {
+        sentAngle = 0;
       }
+      updateRotationHandler(sentAngle);
     }
   }, [rotateAngle]);
 
   const updateRotationHandler = async (rotateAng) => {
     try {
-      let rotation;
-      if (rotateAng < 0) {
-        rotation = rotateAng - 360;
-      } else if (rotateAng > 0) {
-        rotateAng = rotateAng;
-      } else {
-        rotateAng = 0;
-      }
       let res = await rotateDocumentPage(activeDocument?.id, {
         rotation: rotateAng
       });
       if (res && res?.data?.success && !res?.data?.error) {
         setActiveDocument(null);
-        // dispatch(setFetchLoading(true));
+        let newDoc = res?.data?.data;
+
+        let newPages = documents.map((item) => (item._id === newDoc?._id ? newDoc : item));
+
+        dispatch(setPageDocuments(newPages));
+        dispatch(setFetchLoading(true));
         // logic if any this needed
       } else {
         toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
@@ -257,7 +268,6 @@ const DocumentPreview = ({
 
   return (
     <Flex
-     
       direction="column"
       className={Styles.file_drop_zone}
       onDrop={handleDrop}
@@ -271,6 +281,7 @@ const DocumentPreview = ({
           </div>
         </div>
       )}
+
       {isDocument && (
         <>
           <Flex direction="row" className={Styles.document_preview_container}>
@@ -322,7 +333,6 @@ const DocumentPreview = ({
                         isDocument={isDocument}
                         index={index}
                         documentSeclectionHandler={documentSeclectionHandler}
-                       
                       />
                     );
                   })}

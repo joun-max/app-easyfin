@@ -37,7 +37,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import {
   setFetchLoading,
   setUploadedDocument,
-  setFileUploaded
+  setFileUploaded,
+  setPageDocuments
 } from '@/redux/slices/documentSlice';
 import { CircularProgress } from '@mui/material';
 import Presents from '@/views/components/atom/Presents';
@@ -67,6 +68,7 @@ const ManageDocument = () => {
   const [reload, setReload] = React.useState(false);
   const dispatch = useDispatch();
   const documents = useSelector((state) => state.document.uploadedDocument);
+  const pageDocument = useSelector((state) => state.document.pageDocuments);
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
   const fileUplaoded = useSelector((state) => state.document.fileUploaded);
   const outClickRef = useClickOutside(() => clickAwayHandler());
@@ -359,26 +361,29 @@ const ManageDocument = () => {
     }
     // SORTING docujmtn preview images side wise
     if (active?.data?.current?.type === 'documentPreviewSortingSide') {
-      const oldIndex = documentById.findIndex((item) => item.id === active.id);
-      const newIndex = documentById.findIndex((item) => item.id === over.id);
-      const newList = arrayMove(documentById, oldIndex, newIndex);
-      const newOrderList = newList.map((item, index) => {
-        item.sortOrder = 100 + index * 100;
-        return item;
-      });
-      setDocumentById(newList);
+      const oldIndex = pageDocument.findIndex((item) => item.id === active.id);
+      const newIndex = pageDocument.findIndex((item) => item.id === over.id);
+      const newList = arrayMove(pageDocument, oldIndex, newIndex);
+      const newOrderList = newList.map((item, index) => ({
+        ...item, // clone the frozen item
+        sortOrder: 100 + index * 100
+      }));
+      dispatch(setPageDocuments(newList));
+      // setDocumentById(newList);
       updateSortOrderOfPages(newOrderList);
     }
     // SORTING docujmtn preview images grid view
     if (active?.data?.current?.type === 'documentPreviewSortingGrid') {
-      const oldIndex = documentById.findIndex((item) => item.id === active.id);
-      const newIndex = documentById.findIndex((item) => item.id === over.id);
-      const newList = arrayMove(documentById, oldIndex, newIndex);
-      const newOrderList = newList.map((item, index) => {
-        item.sortOrder = 100 + index * 100;
-        return item;
-      });
-      setDocumentById(newList);
+      const oldIndex = pageDocument.findIndex((item) => item.id === active.id);
+      const newIndex = pageDocument.findIndex((item) => item.id === over.id);
+      const newList = arrayMove(pageDocument, oldIndex, newIndex);
+
+      const newOrderList = newList.map((item, index) => ({
+        ...item, // clone the frozen item
+        sortOrder: 100 + index * 100
+      }));
+      dispatch(setPageDocuments(newList));
+      // setDocumentById(newList);
       updateSortOrderOfPages(newOrderList);
     }
     // SORTING of presets inside slot group
@@ -708,7 +713,7 @@ const ManageDocument = () => {
 
       {createPortal(
         <DragOverlay dropAnimation={null}>
-          {console.log(activeDragItemData)}
+         
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Slot name={activeDragItemData?.data?.name} />
           ) : null}

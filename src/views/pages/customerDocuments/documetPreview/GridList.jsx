@@ -36,7 +36,7 @@ const GridList = ({
 
   const style = {
     transform: CSS.Transform.toString(transform),
-    transition,
+    transition: transition,
     // opacity: isDragging ? 0.5 : 1,
     cursor: 'grab',
     marginBottom: isDocument && !loading ? '12px' : '24px'
@@ -44,7 +44,7 @@ const GridList = ({
 
   const dragStyle = {
     transform: CSS.Transform.toString(transform),
-    transition,
+    transition: transition,
     border: '1px solid var(--mantine-color-brand-5)',
     width: `${pageWidth}%`
   };
@@ -85,8 +85,8 @@ const GridList = ({
                     ? { display: 'none' }
                     : rotateAngle[doc?.id]
                       ? {
-                          display: 'flex',
-                          transform: `rotate(${rotateAngle[doc?.id] ? rotateAngle[doc?.id] : 0}deg)`
+                          display: 'flex'
+                          // transform: `rotate(${rotateAngle[doc?.id] ? rotateAngle[doc?.id] : 0}deg)`
                         }
                       : { display: 'flex' }
                 }

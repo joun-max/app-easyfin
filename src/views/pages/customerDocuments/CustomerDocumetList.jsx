@@ -28,7 +28,7 @@ import CustomerSlotCategorySortable from '@/views/components/dnd/CustomerSlotCat
 import { useParams } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import { usePrevious } from '@/hooks/usePrevious';
-import { setFetchLoading } from '@/redux/slices/documentSlice';
+import { setFetchLoading, setPageDocuments } from '@/redux/slices/documentSlice';
 
 const CustomerDocumetList = ({
   slotCategories,
@@ -50,21 +50,24 @@ const CustomerDocumetList = ({
 
   const fetchDocument = async (data) => {
     let pages;
-    console.log('DATA', data);
+    // dispath(setFetchLoading(true));
     if (data?.documentSlot?.documentPages && Array.isArray(data?.documentSlot?.documentPages)) {
       pages = data?.documentSlot?.documentPages.map((item) => item._id);
     }
-    console.log(pages);
+
     try {
       let response = await getDocumentById(data?.id, pages);
 
       if (response && response?.data?.success) {
-        setDocumentById(response?.data?.data?.documentByIds);
+        dispath(setPageDocuments(response?.data?.data?.documentByIds));
+        // setDocumentById(response?.data?.data?.documentByIds);
       } else {
         toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
       }
     } catch (error) {
       toast.error(error?.message || error);
+    } finally {
+      // dispath(setFetchLoading(false));
     }
   };
 
