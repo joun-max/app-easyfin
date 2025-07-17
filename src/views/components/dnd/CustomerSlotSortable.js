@@ -27,9 +27,14 @@ const CustomerSlotSortable = ({
     isDragging
   } = useSortable({
     id: id,
+    activationConstraint: {
+      delay: 150,
+      tolerance: 5
+    },
     data: {
       type: 'customerSlotSorting',
-      categoryId
+      categoryId,
+      name
     }
   });
 
@@ -52,21 +57,32 @@ const CustomerSlotSortable = ({
       ref={(node) => {
         setSortableRef(node);
       }}
-      style={style}
+      style={
+        isDragging
+          ? {
+              minHeight: '3.15rem',
+              border: '2px solid var(--mantine-color-brand-5)',
+              transform: CSS.Transform.toString(transform),
+              transition
+            }
+          : style
+      }
       {...attributes}
       {...listeners}
       onClick={() => clickHandler(id, categoryId, data)}>
       <div>
-        <Presents
-          active={active}
-          activeDragItem={activeDragItem}
-          id={id}
-          name={name}
-          removeSlotItem={removeSlotItem}
-          categoryId={categoryId}
-          presetId={id}
-          status={data?.status}
-        />
+        {isDragging ? null : (
+          <Presents
+            active={active}
+            activeDragItem={activeDragItem}
+            id={id}
+            name={name}
+            removeSlotItem={removeSlotItem}
+            categoryId={categoryId}
+            presetId={id}
+            status={data?.status}
+          />
+        )}
       </div>
     </div>
   );

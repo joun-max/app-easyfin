@@ -16,7 +16,7 @@ const CustomerSlotBlock = ({
 
   return (
     <>
-      <SortableContext items={items || []} strategy={verticalListSortingStrategy}>
+      <SortableContext items={items || []}>
         {slot &&
           Array.isArray(slot?.documentSlots) &&
           slot?.documentSlots.map((slotItem) => {

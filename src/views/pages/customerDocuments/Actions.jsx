@@ -19,6 +19,7 @@ import { deleteSlotDocumentAttachment, editDocumentSlot, uploadActionFile } from
 import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setFetchLoading } from '@/redux/slices/documentSlice';
+import { CircularProgress } from '@mui/material';
 const Actions = ({ activeDocumetSlot }) => {
   const [actionLoading, setActionLoading] = useState(false);
   const [additionInfo, setAdditionalInfo] = useState(false);
@@ -231,11 +232,12 @@ const Actions = ({ activeDocumetSlot }) => {
               onChange={(e) => setRejectionRemark(e.target.value)}
               placeholder="Nachricht für den Kunden"></Textarea>
             <Button
+              disabled={actionLoading}
               fullWidth
               size="xs"
               mt="sm"
               onClick={() => documentSlotStatusHandler('REJECTED')}>
-              Senden
+              Senden {actionLoading && <CircularProgress size={18} sx={{ marginLeft: '18px' }} />}
             </Button>
           </div>
         ) : null}

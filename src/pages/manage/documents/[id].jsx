@@ -270,6 +270,9 @@ const DocumentManagement = () => {
                       id="side_upload-file"
                       style={{ display: 'none' }}
                       ref={fileRef}
+                      onClick={(e) => {
+                        e.currentTarget.value = '';
+                      }}
                       onChange={fileChangeHandler}
                     />
                   </label>

@@ -34,7 +34,7 @@ const CustomerDocumetList = ({
   slotCategories,
   setDocumentById,
   documentById,
-  activeCustomeSlotItem,
+  activeCustomerSlotItem,
   setActiveCustomerSlotItem,
   activeDragItem,
   setCustomerDocumentList,
@@ -50,11 +50,11 @@ const CustomerDocumetList = ({
 
   const fetchDocument = async (data) => {
     let pages;
-
+    console.log('DATA', data);
     if (data?.documentSlot?.documentPages && Array.isArray(data?.documentSlot?.documentPages)) {
       pages = data?.documentSlot?.documentPages.map((item) => item._id);
     }
-
+    console.log(pages);
     try {
       let response = await getDocumentById(data?.id, pages);
 
@@ -69,11 +69,17 @@ const CustomerDocumetList = ({
   };
 
   useEffect(() => {
-    fetchDocument({
-      id: activeCustomeSlotItem?.id,
-      categoryId: activeCustomeSlotItem?.categoryId,
-      documentSlot: activeCustomeSlotItem
-    });
+    if (
+      activeCustomerSlotItem &&
+      activeCustomerSlotItem?.id &&
+      activeCustomerSlotItem?.categoryId
+    ) {
+      fetchDocument({
+        id: activeCustomerSlotItem?.id,
+        categoryId: activeCustomerSlotItem?.categoryId,
+        documentSlot: activeCustomerSlotItem?.documentSlot
+      });
+    }
   }, [fileUploaded]);
 
   const clickHandler = (id, catId, data) => {
@@ -82,7 +88,7 @@ const CustomerDocumetList = ({
       categoryId: catId,
       documentSlot: data
     });
-    if (activeCustomeSlotItem?.id != id) {
+    if (activeCustomerSlotItem?.id != id) {
       fetchDocument({
         id: id,
         categoryId: catId,
@@ -126,7 +132,7 @@ const CustomerDocumetList = ({
               key={slt?.id}
               slt={slt}
               clickHandler={clickHandler}
-              active={activeCustomeSlotItem}
+              active={activeCustomerSlotItem}
               activeDragItem={activeDragItem}
               removeSlotItem={removeSlotItem}
               overId={overId}

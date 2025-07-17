@@ -24,13 +24,13 @@ import { toast } from 'react-toastify';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useDispatch } from 'react-redux';
 import { setFetchLoading } from '@/redux/slices/documentSlice';
-import { useClickOutside } from '@mantine/hooks';
+
 
 const DocumentPreview = ({
   documents,
   activeDocument,
   setActiveDocument,
-  activeCustomeSlotItem,
+  activeCustomerSlotItem,
   setCustomerDocumentList
 }) => {
   const [loading, setLoading] = useState(false);
@@ -43,7 +43,7 @@ const DocumentPreview = ({
   const [files, setFiles] = useState([]);
   const { getRootProps, getInputProps, acceptedFiles } = useDropzone();
   const dispatch = useDispatch();
-  const outClickRef = useClickOutside(() => clickAwayHandler());
+  
 
   const handleDragOver = (e) => {
     e.preventDefault();
@@ -101,7 +101,7 @@ const DocumentPreview = ({
     setIsDraggingFile(false);
 
     const files = Array.from(e.dataTransfer.files);
-    if (activeCustomeSlotItem) {
+    if (activeCustomerSlotItem) {
       let formData = new FormData();
       formData.append('documentCaseId', files[0]);
 
@@ -113,17 +113,22 @@ const DocumentPreview = ({
   const uploadSlotDocument = async (formData) => {
     try {
       setLoading(true);
-      let res = await uploadSlotDocumentApi(
-        activeCustomeSlotItem?.documentSlot?.caseId,
-        activeCustomeSlotItem?.documentSlot?.id,
-        formData
-      ); // TODO: dynamic companyid from user logging details
+      if (activeCustomerSlotItem) {
+        console.log('activeCustomerSlotItem', activeCustomerSlotItem);
+        let res = await uploadSlotDocumentApi(
+          activeCustomerSlotItem?.documentSlot?.caseId,
+          activeCustomerSlotItem?.documentSlot?.id,
+          formData
+        ); // TODO: dynamic companyid from user logging details
 
-      if (res && res?.data?.success && !res?.data?.error) {
-        dispatch(setFetchLoading(true));
-        toast.success('Updated successfully');
+        if (res && res?.data?.success && !res?.data?.error) {
+          dispatch(setFetchLoading(true));
+          toast.success('Updated successfully');
+        } else {
+          toast.error(res?.data?.error?.message || 'Failed to upload attachment');
+        }
       } else {
-        toast.error(res?.data?.error?.message || 'Failed to upload attachment');
+        toast.info('Document not selected');
       }
     } catch (error) {
       toast.error(error?.message || error);
@@ -135,20 +140,18 @@ const DocumentPreview = ({
   useEffect(() => {
     if (documents && Array.isArray(documents) && documents.length > 0) {
       setIsDocument(true);
-      setLoading(true);
+      // setLoading(true);
 
-      setTimeout(() => {
-        setLoading(false);
-      }, 3000);
+      // setTimeout(() => {
+      //   setLoading(false);
+      // }, 3000);
     }
   }, [documents]);
 
   const documentSeclectionHandler = (doc) => {
     setActiveDocument(doc);
   };
-  const clickAwayHandler = () => {
-    setActiveDocument(null);
-  };
+
 
   const handleIncreament = () => {
     if (gridColumns !== 1) {
@@ -254,14 +257,14 @@ const DocumentPreview = ({
 
   return (
     <Flex
-      ref={outClickRef}
+     
       direction="column"
       className={Styles.file_drop_zone}
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}>
-      {isDraggingFile && activeCustomeSlotItem && (
+      {isDraggingFile && activeCustomerSlotItem && (
         <div className={Styles.overlay}>
           <div className={Styles.drop_button}>
             <Text c="#fff">Datei hochladen</Text>
@@ -319,7 +322,7 @@ const DocumentPreview = ({
                         isDocument={isDocument}
                         index={index}
                         documentSeclectionHandler={documentSeclectionHandler}
-                        clickAwayHandler={clickAwayHandler}
+                       
                       />
                     );
                   })}

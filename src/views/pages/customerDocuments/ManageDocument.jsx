@@ -42,6 +42,7 @@ import {
 import { CircularProgress } from '@mui/material';
 import Presents from '@/views/components/atom/Presents';
 import { usePrevious } from '@/hooks/usePrevious';
+import { useClickOutside } from '@mantine/hooks';
 
 const ManageDocument = () => {
   const params = useParams();
@@ -61,13 +62,18 @@ const ManageDocument = () => {
   });
   const [activeDragItem, setActiveDragItem] = React.useState(null);
   const [activeDragItemData, setActiveDragItemData] = React.useState(null);
-  const [activeCustomeSlotItem, setActiveCustomerSlotItem] = React.useState(null);
+  const [activeCustomerSlotItem, setActiveCustomerSlotItem] = React.useState(null);
   const [activeDocument, setActiveDocument] = React.useState(null);
   const [reload, setReload] = React.useState(false);
   const dispatch = useDispatch();
   const documents = useSelector((state) => state.document.uploadedDocument);
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
   const fileUplaoded = useSelector((state) => state.document.fileUploaded);
+  const outClickRef = useClickOutside(() => clickAwayHandler());
+
+  const clickAwayHandler = () => {
+    setActiveDocument(null);
+  };
 
   const prevLoading = usePrevious(fetchLoading);
   const toggleSection = (section) => {
@@ -123,7 +129,7 @@ const ManageDocument = () => {
     try {
       setActionLoading(true);
       let res = await setSortingOfDocPages(params?.id, {
-        documentSlotId: activeCustomeSlotItem?.documentSlot?.id,
+        documentSlotId: activeCustomerSlotItem?.documentSlot?.id,
         list: pagesList
       });
       if (res && res.data?.success) {
@@ -207,21 +213,27 @@ const ManageDocument = () => {
 
   const fetchDocumentGroups = async () => {
     try {
+      dispatch(setFetchLoading(true));
       let response = await getCustomerDucumentList(params?.id);
 
       if (response && response?.data?.success) {
-        if (activeCustomeSlotItem) {
+        if (activeCustomerSlotItem) {
           if (!prevLoading) {
             let dat = {
-              id: activeCustomeSlotItem?.id,
-              categoryId: activeCustomeSlotItem?.categoryId
+              id: activeCustomerSlotItem?.id,
+              categoryId: activeCustomerSlotItem?.categoryId
             };
 
             let activeFreshdata = response?.data?.data
-              .find((gid) => gid?.id === activeCustomeSlotItem?.categoryId)
-              ?.documentSlots.find((sid) => sid?.id === activeCustomeSlotItem?.id);
+              .find((gid) => gid?.id === activeCustomerSlotItem?.categoryId)
+              ?.documentSlots.find((sid) => sid?.id === activeCustomerSlotItem?.id);
 
-            setActiveCustomerSlotItem(activeFreshdata);
+            setActiveCustomerSlotItem({
+              categoryId: activeFreshdata?.slotGroupId,
+              documentSlot: activeFreshdata,
+              id: activeFreshdata?.id
+            });
+
             setReload((prev) => !prev);
           }
         }
@@ -231,6 +243,8 @@ const ManageDocument = () => {
       }
     } catch (error) {
       toast.error(error?.message || error);
+    } finally {
+      dispatch(setFetchLoading(false));
     }
   };
 
@@ -405,7 +419,6 @@ const ManageDocument = () => {
   };
 
   const downloadDocuments = async (e) => {
-
     e.stopPropagation();
     setDownloadLoading(true);
     try {
@@ -426,8 +439,8 @@ const ManageDocument = () => {
 
           window.URL.revokeObjectURL(url);
         }
-      } else if (activeCustomeSlotItem) {
-        res = await downloadDocumentSlotApi(params?.id, activeCustomeSlotItem?.id);
+      } else if (activeCustomerSlotItem) {
+        res = await downloadDocumentSlotApi(params?.id, activeCustomerSlotItem?.id);
 
         if (res?.data) {
           if (res?.data?.data?.url) {
@@ -453,8 +466,8 @@ const ManageDocument = () => {
 
   return (
     <DndContext
-      collisionDetection={pointerWithin}
-      strategy={closestCenter}
+      // collisionDetection={closestCorners}
+      // strategy={closestCenter}
       sensors={sensors}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
@@ -549,7 +562,7 @@ const ManageDocument = () => {
                 slotCategories={customerDocumentList}
                 documentById={documentById}
                 setDocumentById={setDocumentById}
-                activeCustomeSlotItem={activeCustomeSlotItem}
+                activeCustomerSlotItem={activeCustomerSlotItem}
                 setActiveCustomerSlotItem={setActiveCustomerSlotItem}
                 activeDragItem={activeDragItemData}
                 setCustomerDocumentList={setCustomerDocumentList}
@@ -568,6 +581,7 @@ const ManageDocument = () => {
         )}
 
         <div
+          ref={outClickRef}
           className={`${styles.section_container} ${
             sectionsState.documentEdit === 'open'
               ? `${styles.state_open} ${styles.state_open_documenEditor}`
@@ -593,10 +607,10 @@ const ManageDocument = () => {
                     onClick={downloadDocuments}
                     style={
                       sectionsState.documentEdit === 'open' &&
-                      (activeDocument || activeCustomeSlotItem) &&
-                      activeCustomeSlotItem?.documentSlot?.documentPages &&
-                      Array.isArray(activeCustomeSlotItem?.documentSlot?.documentPages) &&
-                      activeCustomeSlotItem?.documentSlot?.documentPages.length > 0
+                      (activeDocument || activeCustomerSlotItem) &&
+                      activeCustomerSlotItem?.documentSlot?.documentPages &&
+                      Array.isArray(activeCustomerSlotItem?.documentSlot?.documentPages) &&
+                      activeCustomerSlotItem?.documentSlot?.documentPages.length > 0
                         ? { display: 'block' }
                         : { display: 'none' }
                     }>
@@ -640,7 +654,7 @@ const ManageDocument = () => {
               documents={documentById}
               activeDocument={activeDocument}
               setActiveDocument={setActiveDocument}
-              activeCustomeSlotItem={activeCustomeSlotItem}
+              activeCustomerSlotItem={activeCustomerSlotItem}
               setCustomerDocumentList={setCustomerDocumentList}
             />
           </div>
@@ -681,7 +695,7 @@ const ManageDocument = () => {
             className={`${styles.body}  ${
               sectionsState.actions === 'open' ? styles.body_open : styles.body_closed
             }`}>
-            <Actions activeDocumetSlot={activeCustomeSlotItem} />
+            <Actions activeDocumetSlot={activeCustomerSlotItem} />
           </div>
         </div>
         {/* <LoadingOverlay
@@ -692,14 +706,28 @@ const ManageDocument = () => {
         <ToastContainer position="bottom-left" />
       </main>
 
-      {
+      {createPortal(
         <DragOverlay dropAnimation={null}>
+          {console.log(activeDragItemData)}
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Slot name={activeDragItemData?.data?.name} />
           ) : null}
-          {/* {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
-            <Slot name={activeDragItemData?.data?.name} />
-          ) : null} */}
+          {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
+            <>
+              <Presents name={activeDragItemData?.name} />
+            </>
+          ) : null}
+          {activeDragItemData && activeDragItemData.type === 'documentPreviewSortingGrid' ? (
+            <>
+              <div style={{ width: '40px', height: '40px' }}>
+                <img
+                  alt="sort_image"
+                  src={activeDragItemData?.data?.doc?.mediaId?.url}
+                  style={{ objectFit: 'contain' }}
+                />
+              </div>
+            </>
+          ) : null}
           {activeDragItemData &&
           activeDragItemData.type === 'slotGroup:presents:uploadedDocument' ? (
             <div
@@ -712,8 +740,9 @@ const ManageDocument = () => {
               <p style={{ fontSize: '12px' }}>{activeDragItemData?.docName}</p>
             </div>
           ) : null}
-        </DragOverlay>
-      }
+        </DragOverlay>,
+        document.body
+      )}
     </DndContext>
   );
 };

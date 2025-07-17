@@ -17,6 +17,7 @@ const UploadedDoc = () => {
   const documents = useSelector((state) => state.document.uploadedDocument);
   const prevLoading = usePrevious(fetchLoading); // use the custom hookmn
   const fetchDocument = async () => {
+    dispatch(setFetchLoading(true));
     try {
       if (param?.id) {
         let res = await getDocumentWithoutSlot(param?.id);
@@ -33,11 +34,11 @@ const UploadedDoc = () => {
     } catch (error) {
       toast.error(error?.message || error);
     } finally {
+      dispatch(setFetchLoading(false));
     }
   };
 
   useEffect(() => {
-    
     if (!prevLoading) {
       fetchDocument();
     }

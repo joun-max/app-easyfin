@@ -16,7 +16,6 @@ const GridList = ({
   pageWidth,
   gridColumns,
   isDocument,
-  clickAwayHandler,
   index
 }) => {
   // Sortable behavior for the category
@@ -35,20 +34,30 @@ const GridList = ({
     }
   });
 
-
-
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.5 : 1,
+    // opacity: isDragging ? 0.5 : 1,
     cursor: 'grab',
     marginBottom: isDocument && !loading ? '12px' : '24px'
+  };
+
+  const dragStyle = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    border: '1px solid var(--mantine-color-brand-5)',
+    width: `${pageWidth}%`
   };
 
   const [imageLoading, setImageLoading] = useState(true);
 
   return (
-    <div ref={setSortableRef1} {...listeners} {...attributes} style={style} className="dragable">
+    <div
+      ref={setSortableRef1}
+      {...listeners}
+      {...attributes}
+      style={isDragging ? { ...dragStyle } : style}
+      className="dragable">
       <div className={Styles.page} style={{ width: `${pageWidth}%`, position: 'relative' }}>
         <div
           className={Styles.loading_image}
