@@ -22,22 +22,23 @@ const CustomerSlotCategorySortable = ({
     setNodeRef: setSortableRef,
     transform,
     transition,
-    isDragging
+    isDragging,
+    isOver
   } = useSortable({
     id: slt.id,
     data: {
-      type: 'slotCategorySorting'
+      type: 'slotCategorySorting',
     }
   });
 
-  const { setNodeRef: setDropableRef, isOver } = useDroppable({
-    id: `document:${slt.id}`,
-    data: {
-      accepts: ['slotGroup:presents'],
-      slotCategory: slt,
-      depth: 0
-    }
-  });
+  // const { setNodeRef: setDropableRef, isOver } = useDroppable({
+  //   id: `document:${slt.id}`,
+  //   data: {
+  //     accepts: ['slotGroup:presents'],
+  //     slotCategory: slt,
+  //     depth: 0
+  //   }
+  // });
 
   const isAccepted =
     isOver && activeDragItem?.type && ['slotGroup:presents'].includes(activeDragItem?.type);
@@ -58,7 +59,7 @@ const CustomerSlotCategorySortable = ({
         gap={'sm'}
         key={slt?.id}
         className={`dropable ${styles.main_cat}`}
-        ref={setDropableRef}>
+      >
         <div className="header">
           <Flex direction="row" align={'cewnter'} justify={'space-between'}>
             <Box>

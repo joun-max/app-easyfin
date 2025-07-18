@@ -72,6 +72,7 @@ const ManageDocument = () => {
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
   const fileUplaoded = useSelector((state) => state.document.fileUploaded);
   const outClickRef = useClickOutside(() => clickAwayHandler());
+  const [tempSlotIds, setTempSlotIds] = useState(null);
 
   const clickAwayHandler = () => {
     setActiveDocument(null);
@@ -423,6 +424,36 @@ const ManageDocument = () => {
     setActiveDragItemData(null);
   };
 
+  const handleDragOver = (event) => {
+    const { active, over } = event;
+
+    if (
+      active?.data?.current?.type === 'slotGroup:presents' &&
+      over?.data?.current?.type === 'customerSlotSorting'
+    ) {
+      console.log(active, over);
+
+      /*
+      In "customerDocumentList" add temp item of slotGroup:Presets
+      if drop does not happen than remove that item from list
+      create a state to store the temp items 
+      
+      */
+
+      let tempItem = { ...active?.data?.current?.data, id: `temp_${generateId()}` };
+      setTempSlotIds(tempItem)
+
+      
+
+      console.log(tempItem);
+    }
+  };
+
+  function generateId() {
+    /* Generate a random number between 0 and 10000 */
+    return Math.floor(Math.random() * 10001);
+  }
+
   const downloadDocuments = async (e) => {
     e.stopPropagation();
     setDownloadLoading(true);
@@ -476,7 +507,7 @@ const ManageDocument = () => {
       sensors={sensors}
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
-      onDragOver={({ over }) => setOverId(over?.id ?? null)}>
+      onDragOver={handleDragOver}>
       <main className={styles.case_file_container}>
         <div
           className={`${styles.section_container} ${
@@ -713,7 +744,6 @@ const ManageDocument = () => {
 
       {createPortal(
         <DragOverlay dropAnimation={null}>
-         
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Slot name={activeDragItemData?.data?.name} />
           ) : null}
