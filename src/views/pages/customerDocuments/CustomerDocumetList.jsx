@@ -126,6 +126,7 @@ const CustomerDocumetList = ({
 
   return (
     <>
+   
       <SortableContext
         items={slotCategories.map((slt) => slt.id)}
         strategy={verticalListSortingStrategy}>

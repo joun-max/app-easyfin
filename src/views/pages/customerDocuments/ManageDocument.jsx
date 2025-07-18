@@ -22,9 +22,11 @@ import {
   DragOverlay,
   pointerWithin,
   closestCorners,
-  closestCenter
+  closestCenter,
+  useDroppable
 } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 import UploadedDoc from './UploadedDoc';
 import CustomerDocumetList from './CustomerDocumetList';
 import Slot from '@/views/components/atom/Slot';
@@ -70,9 +72,17 @@ const ManageDocument = () => {
   const documents = useSelector((state) => state.document.uploadedDocument);
   const pageDocument = useSelector((state) => state.document.pageDocuments);
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
-  const fileUplaoded = useSelector((state) => state.document.fileUploaded);
   const outClickRef = useClickOutside(() => clickAwayHandler());
-  const [tempSlotIds, setTempSlotIds] = useState(null);
+  const customerDocumentListRef = React.useRef([]);
+  useEffect(() => {
+    customerDocumentListRef.current = customerDocumentList;
+  }, [customerDocumentList]);
+
+  // Utility: Find target by nested slot id
+  const findTargetBySlotId = (slotId) => {
+    // return customerDocumentList.find((t) => console.log(t));
+    return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
+  };
 
   const clickAwayHandler = () => {
     setActiveDocument(null);
@@ -179,7 +189,7 @@ const ManageDocument = () => {
     try {
       let res = await createDocumentSlot(params?.id, data);
       if (res && res.data?.success) {
-        fetchDocumentGroups();
+        return res?.data?.data;
         // toast.success('Document slot created');
       } else {
         toast.error(res?.data?.error?.message || 'Failed to update document slot ');
@@ -216,7 +226,6 @@ const ManageDocument = () => {
 
   const fetchDocumentGroups = async () => {
     try {
-      dispatch(setFetchLoading(true));
       let response = await getCustomerDucumentList(params?.id);
 
       if (response && response?.data?.success) {
@@ -272,15 +281,40 @@ const ManageDocument = () => {
     })
   );
 
+  const [dragType, setDragType] = useState(null);
+
   const handleDragStart = (event) => {
     const { active } = event;
     setActiveDragItemData(active.data.current);
     setActiveDragItem(active.id); // e.g., catalog:categoryId:presetId
+    setDragType(active.data.current?.data?.type);
+    console.log(customerDocumentList);
   };
-  const handleDragEnd = (event) => {
+
+  const handleDragOver = (event) => {
+    const { active, over } = event;
+    if (!over) return;
+
+    if (active?.data?.current?.type !== 'customerSlotSorting') setOverId(over.id);
+  };
+
+  const handleDragEnd = async (event) => {
     const { active, over } = event;
 
-    if (!active || !over) return;
+    if (!active || !over) {
+      setActiveDragItem(null);
+      setActiveDragItemData(null);
+      return;
+    }
+    // New code
+
+    const activeItem = active.data.current;
+    const overId = over.id;
+    let owner = findTargetBySlotId(overId);
+    if (!owner) {
+      owner = customerDocumentList.find((t) => t.id.toString() === overId.toString());
+    }
+    console.log(owner);
 
     // Drag n drop of slot on customer slot groups
     if (active?.data?.current?.type === 'slotGroup:presents:uploadedDocument') {
@@ -301,41 +335,47 @@ const ManageDocument = () => {
       };
       dropDocumentToSlot(sentData);
     }
+
+    // drag type source---done
     if (active?.data?.current?.type === 'slotGroup:presents') {
-      const allowedTypes = over?.data?.current?.accepts || [];
-
-      if (!allowedTypes.includes('slotGroup:presents')) {
-        return; //  drop not allowed here, early exit to prevent pull-back
-      }
-
+     
       let categoryId = active?.data?.current?.categoryId; // You may adjust this based on your `over.id` structure
-      let overData = over?.data?.current?.slotCategory;
+      let overCategoryId =
+        over?.data?.current?.categoryId || over?.data?.current?.slotCategory?.categoryId;
 
-      if (categoryId === overData?.categoryId) {
+      if (categoryId === overCategoryId) {
+        const overIndex = owner.documentSlots.findIndex((s) => s.id === overId);
+
         let sentData = {
           categoryId: categoryId,
-          customerSlotGroupId: overData?.id,
+          customerSlotGroupId: owner?.id,
           preset: {
             id: active?.data?.current?.data?.id,
             name: active?.data?.current?.data?.name
           }
         };
-        dropDocumentSlot(sentData);
+        let newItem = await dropDocumentSlot(sentData);
 
-        let category = customerDocumentList.find((item) => item.categoryId === categoryId);
+        if (newItem) {
+          const newSlot =
+            overIndex !== -1
+              ? [
+                  ...owner.documentSlots.slice(0, overIndex),
+                  newItem,
+                  ...owner.documentSlots.slice(overIndex)
+                ]
+              : [...owner.documentSlots, newItem];
 
-        if (category?.documentSlots) {
-          const alreadyExists = category.documentSlots.some(
-            (p) => p.id === active?.data?.current?.data?.id
+          let copyCustomerList = [...customerDocumentList];
+
+          let newCustomerList = copyCustomerList.map((t) =>
+            t.id === owner.id ? { ...t, documentSlots: newSlot } : t
           );
-          if (!alreadyExists) {
-            category.documentSlots.push(active?.data?.current?.data);
-          }
-        } else {
-          category.documentSlots = [active?.data?.current?.data];
-        }
+          setCustomerDocumentList(newCustomerList);
 
-        setCustomerDocumentList([...customerDocumentList]);
+          updateSortOrderOfDocumentSlots(categoryId, newSlot);
+          fetchDocumentGroups();
+        }
       }
 
       setActiveDragItemData(null);
@@ -390,63 +430,60 @@ const ManageDocument = () => {
     // SORTING of presets inside slot group
 
     if (active?.data?.current?.type === 'customerSlotSorting') {
-      const catId = active?.data?.current?.categoryId;
+      debugger;
+       const owner = findTargetBySlotId(active.id);
+       if (owner) {
+         const slots = owner.documentSlots;
+         const oldIndex = slots.findIndex((s) => s.id === active.id);
+         const newIndex = slots.findIndex((s) => s.id === over.id);
 
-      const slotIndex = customerDocumentList.findIndex((item) => item?.id === catId);
-      if (slotIndex === -1) return;
+         if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
+           const newSlots = arrayMove(slots, oldIndex, newIndex);
+           setCustomerDocumentList((prev) =>
+             prev.map((t) => (t.id === owner.id ? { ...t, documentSlots: newSlots } : t))
+           );
+             const newOrderList = newSlots.map((item, index) => {
+               item.sortOrder = 100 + index * 100;
+               return item;
+             });
+           updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
+         }
+       }
+      // const catId = active?.data?.current?.categoryId;
+      // const currentList = customerDocumentListRef.current;
+      // console.log(currentList);
+      // const slotIndex = currentList.findIndex((item) => item?.id === catId);
+      // if (slotIndex === -1) return;
 
-      const sortArray = customerDocumentList[slotIndex]?.documentSlots ?? [];
+      // const sortArray = currentList[slotIndex]?.documentSlots ?? [];
 
-      if (Array.isArray(sortArray)) {
-        const oldIndex = sortArray.findIndex((item) => item.id === active.id);
-        const newIndex = sortArray.findIndex((item) => item.id === over.id);
+      // if (Array.isArray(sortArray)) {
+      //   const oldIndex = sortArray.findIndex((item) => item.id === active.id);
+      //   const newIndex = sortArray.findIndex((item) => item.id === over.id);
 
-        if (oldIndex === -1 || newIndex === -1) return;
+      //   if (oldIndex === -1 || newIndex === -1) return;
 
-        const newSortedArray = arrayMove(sortArray, oldIndex, newIndex);
+      //   const newSortedArray = arrayMove(sortArray, oldIndex, newIndex);
 
-        const updatedList = [...customerDocumentList];
-        updatedList[slotIndex] = {
-          ...updatedList[slotIndex],
-          documentSlots: newSortedArray //  update the actual rendered field
-        };
-        setCustomerDocumentList(updatedList);
-        const newOrderList = newSortedArray.map((item, index) => {
-          item.sortOrder = 100 + index * 100;
-          return item;
-        });
+      //   const updatedList = [...currentList];
+      //   updatedList[slotIndex] = {
+      //     ...updatedList[slotIndex],
+      //     documentSlots: newSortedArray //  update the actual rendered field
+      //   };
+      //   setCustomerDocumentList(updatedList);
+      //   const newOrderList = newSortedArray.map((item, index) => {
+      //     item.sortOrder = 100 + index * 100;
+      //     return item;
+      //   });
 
-        updateSortOrderOfDocumentSlots(catId, newOrderList);
-      }
+      //   updateSortOrderOfDocumentSlots(catId, newOrderList);
+      // }
     }
 
     setActiveDragItem(null);
     setActiveDragItemData(null);
-  };
-
-  const handleDragOver = (event) => {
-    const { active, over } = event;
-
-    if (
-      active?.data?.current?.type === 'slotGroup:presents' &&
-      over?.data?.current?.type === 'customerSlotSorting'
-    ) {
-      console.log(active, over);
-
-      /*
-      In "customerDocumentList" add temp item of slotGroup:Presets
-      if drop does not happen than remove that item from list
-      create a state to store the temp items 
-      
-      */
-
-      let tempItem = { ...active?.data?.current?.data, id: `temp_${generateId()}` };
-      setTempSlotIds(tempItem)
-
-      
-
-      console.log(tempItem);
-    }
+    setDragType(null);
+    setOverId(null);
   };
 
   function generateId() {
@@ -502,7 +539,7 @@ const ManageDocument = () => {
 
   return (
     <DndContext
-      // collisionDetection={closestCorners}
+      collisionDetection={closestCenter}
       // strategy={closestCenter}
       sensors={sensors}
       onDragStart={handleDragStart}

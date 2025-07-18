@@ -11,7 +11,7 @@ const CatalaogSlotDragable = ({ id, name, categoryId, data }) => {
     transition,
     isDragging,
   } = useDraggable({
-    id: `catalog:slotPresents:${categoryId}:${id}`,
+    id: id,
     data: {
       type: "slotGroup:presents",
       categoryId: categoryId,

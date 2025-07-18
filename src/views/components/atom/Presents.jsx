@@ -50,10 +50,10 @@ const Presents = ({
     isOver,
     type
   } = useDroppable({
-    id: `customerSlotDocument:${id}`,
-    disabled:
-      activeDragItem?.type === 'slotGroup:presents' ||
-      activeDragItem?.type === 'customerSlotSorting',
+    id: id,
+    // disabled:
+    //   activeDragItem?.type === 'slotGroup:presents' ||
+    //   activeDragItem?.type === 'customerSlotSorting',
     data: {
       slotId: id,
       categoryId,

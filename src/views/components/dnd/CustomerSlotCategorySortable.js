@@ -12,7 +12,8 @@ const CustomerSlotCategorySortable = ({
   clickHandler,
   active,
   activeDragItem,
-  removeSlotItem
+  removeSlotItem,
+  overId
 }) => {
   // Sortable behavior for the category
   const [collapeGroup, setCollapseGroup] = useState({});
@@ -22,23 +23,22 @@ const CustomerSlotCategorySortable = ({
     setNodeRef: setSortableRef,
     transform,
     transition,
-    isDragging,
-    isOver
+    isDragging
   } = useSortable({
     id: slt.id,
     data: {
       type: 'slotCategorySorting',
+      categoryId: slt?.presets?.categoryId
     }
   });
 
-  // const { setNodeRef: setDropableRef, isOver } = useDroppable({
-  //   id: `document:${slt.id}`,
-  //   data: {
-  //     accepts: ['slotGroup:presents'],
-  //     slotCategory: slt,
-  //     depth: 0
-  //   }
-  // });
+  const { setNodeRef: setDropableRef, isOver } = useDroppable({
+    id: slt.id,
+    data: {
+      accepts: ['slotGroup:presents'],
+      slotCategory: slt
+    }
+  });
 
   const isAccepted =
     isOver && activeDragItem?.type && ['slotGroup:presents'].includes(activeDragItem?.type);
@@ -54,12 +54,16 @@ const CustomerSlotCategorySortable = ({
   };
 
   return (
-    <div ref={setSortableRef} style={style} {...attributes} {...listeners} className="Sortable">
-      <Stack
-        gap={'sm'}
-        key={slt?.id}
-        className={`dropable ${styles.main_cat}`}
-      >
+    <div
+      ref={(el) => {
+        setSortableRef(el);
+        setDropableRef(el);
+      }}
+      style={style}
+      {...attributes}
+      {...listeners}
+      className="Sortable">
+      <Stack gap={'sm'} key={slt?.id} className={`dropable ${styles.main_cat}`}>
         <div className="header">
           <Flex direction="row" align={'cewnter'} justify={'space-between'}>
             <Box>
@@ -107,6 +111,7 @@ const CustomerSlotCategorySortable = ({
               clickHandler={clickHandler}
               active={active}
               removeSlotItem={removeSlotItem}
+              overId={overId}
             />
           }
 
