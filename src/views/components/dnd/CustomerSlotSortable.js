@@ -6,6 +6,7 @@ import { Box, Flex, Button, Text } from '@mantine/core';
 import { useSortable } from '@dnd-kit/sortable';
 import CustomerSlotBlock from '@/views/pages/customerDocuments/CustomerSlotBlock';
 import Presents from '@/views/components/atom/Presents';
+import DropIndicator from '@/views/pages/customerDocuments/DropIndicator';
 
 const CustomerSlotSortable = ({
   name,
@@ -15,7 +16,8 @@ const CustomerSlotSortable = ({
   clickHandler,
   active,
   removeSlotItem,
-  activeDragItem
+  activeDragItem,
+  overId
 }) => {
   // Sortable behavior for the category
   const {
@@ -40,13 +42,34 @@ const CustomerSlotSortable = ({
   //   activeDragItem?.type &&
   //   ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
   // const isHighlighted = isAccepted || active?.id === id;
+
+  const {
+    setNodeRef: setDropableRef,
+
+    isOver,
+    type
+  } = useDroppable({
+    id: id,
+    data: {
+      slotId: id,
+      categoryId,
+      accepts: ['slotGroup:presents:uploadedDocument'],
+      depth: 1
+    }
+  });
+
+  const isAccepted =
+    isOver &&
+    activeDragItem?.type &&
+    ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
+  const isHighlighted = isAccepted || active?.id === id;
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
     opacity: isDragging ? 0.5 : 1,
     cursor: true ? 'grab' : 'no-drop',
-    borderRadius: '4px'
-    // border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent'
+    borderRadius: '4px',
+    border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent'
   };
 
   return (
@@ -68,7 +91,13 @@ const CustomerSlotSortable = ({
       {...attributes}
       {...listeners}
       onClick={() => clickHandler(id, categoryId, data)}>
-      <div>
+      <div ref={setDropableRef}>
+        {overId === data.id && isOver &&
+          activeDragItem?.categoryId === data?.preset?.categoryId &&
+          activeDragItem?.type &&
+          ['slotGroup:presents'].includes(activeDragItem?.type) && (
+            <DropIndicator isOver={overId === data.id} />
+          )}
         <Presents
           active={active}
           activeDragItem={activeDragItem}

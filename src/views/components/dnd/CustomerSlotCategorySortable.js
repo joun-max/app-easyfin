@@ -35,13 +35,19 @@ const CustomerSlotCategorySortable = ({
   const { setNodeRef: setDropableRef, isOver } = useDroppable({
     id: slt.id,
     data: {
+      id: slt.id,
       accepts: ['slotGroup:presents'],
       slotCategory: slt
     }
   });
 
+  
+
   const isAccepted =
-    isOver && activeDragItem?.type && ['slotGroup:presents'].includes(activeDragItem?.type);
+    isOver &&
+    slt?.categoryId === activeDragItem?.categoryId &&
+    activeDragItem?.type &&
+    ['slotGroup:presents'].includes(activeDragItem?.type);
   // ["slotGroup:presents"].includes(activeDragItem?.type) && active?.documentSlots?.categoryId===slt?.categoryId;
 
   const style = {
@@ -57,13 +63,16 @@ const CustomerSlotCategorySortable = ({
     <div
       ref={(el) => {
         setSortableRef(el);
-        setDropableRef(el);
       }}
       style={style}
       {...attributes}
       {...listeners}
       className="Sortable">
-      <Stack gap={'sm'} key={slt?.id} className={`dropable ${styles.main_cat}`}>
+      <Stack
+        gap={'sm'}
+        key={slt?.id}
+        className={`dropable ${styles.main_cat}`}
+        ref={setDropableRef}>
         <div className="header">
           <Flex direction="row" align={'cewnter'} justify={'space-between'}>
             <Box>
@@ -104,16 +113,14 @@ const CustomerSlotCategorySortable = ({
             </Box>
           )}
 
-          {
-            <CustomerSlotBlock
-              activeDragItem={activeDragItem}
-              slot={slt}
-              clickHandler={clickHandler}
-              active={active}
-              removeSlotItem={removeSlotItem}
-              overId={overId}
-            />
-          }
+          <CustomerSlotBlock
+            activeDragItem={activeDragItem}
+            slot={slt}
+            clickHandler={clickHandler}
+            active={active}
+            removeSlotItem={removeSlotItem}
+            overId={overId}
+          />
 
           <div className={styles.list_footer}>
             <Button variant="transparent" size="sm" color="var(--mantine-color-grey-5)">

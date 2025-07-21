@@ -1,6 +1,6 @@
-import { useDraggable } from "@dnd-kit/core";
-import { CSS } from "@dnd-kit/utilities";
-import Slot from "../atom/Slot";
+import { useDraggable } from '@dnd-kit/core';
+import { CSS } from '@dnd-kit/utilities';
+import Slot from '../atom/Slot';
 
 const CatalaogSlotDragable = ({ id, name, categoryId, data }) => {
   const {
@@ -10,20 +10,22 @@ const CatalaogSlotDragable = ({ id, name, categoryId, data }) => {
     transform,
     transition,
     isDragging,
+    overCategoryId,
+    activeDragItem
   } = useDraggable({
     id: id,
     data: {
-      type: "slotGroup:presents",
+      type: 'slotGroup:presents',
       categoryId: categoryId,
-      data,
-    },
+      data
+    }
   });
 
   const style = {
     // transform: CSS.Transform.toString(transform),
     // transition,
     // opacity: isDragging ? 0.5 : 1,
-    cursor: "grab",
+    cursor: activeDragItem?.categoryId === overCategoryId ? 'grab' : 'not-allowed'
   };
 
   return (

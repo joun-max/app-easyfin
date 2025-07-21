@@ -57,6 +57,7 @@ const ManageDocument = () => {
   const [documentById, setDocumentById] = useState([]);
   const [currentSlot, setCurrentSlot] = React.useState('');
   const [overId, setOverId] = useState(null);
+  const [overcategoryId, setOverCategoryId] = useState(null);
   const [sectionsState, setSectionState] = React.useState({
     catalog: 'open',
     documentList: 'open',
@@ -81,6 +82,7 @@ const ManageDocument = () => {
   // Utility: Find target by nested slot id
   const findTargetBySlotId = (slotId) => {
     // return customerDocumentList.find((t) => console.log(t));
+ 
     return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
   };
 
@@ -288,14 +290,19 @@ const ManageDocument = () => {
     setActiveDragItemData(active.data.current);
     setActiveDragItem(active.id); // e.g., catalog:categoryId:presetId
     setDragType(active.data.current?.data?.type);
-    console.log(customerDocumentList);
   };
 
   const handleDragOver = (event) => {
     const { active, over } = event;
     if (!over) return;
+    let categoryId = active?.data?.current?.categoryId;
+    let overCategoryId =
+      over?.data?.current?.categoryId || over?.data?.current?.slotCategory?.categoryId;
+    setOverCategoryId(overCategoryId);
 
-    if (active?.data?.current?.type !== 'customerSlotSorting') setOverId(over.id);
+    if (categoryId === overCategoryId) {
+      if (active?.data?.current?.type !== 'customerSlotSorting') setOverId(over.id);
+    }
   };
 
   const handleDragEnd = async (event) => {
@@ -338,7 +345,6 @@ const ManageDocument = () => {
 
     // drag type source---done
     if (active?.data?.current?.type === 'slotGroup:presents') {
-     
       let categoryId = active?.data?.current?.categoryId; // You may adjust this based on your `over.id` structure
       let overCategoryId =
         over?.data?.current?.categoryId || over?.data?.current?.slotCategory?.categoryId;
@@ -373,7 +379,11 @@ const ManageDocument = () => {
           );
           setCustomerDocumentList(newCustomerList);
 
-          updateSortOrderOfDocumentSlots(categoryId, newSlot);
+          const newOrderList = newSlot.map((item, index) => {
+            item.sortOrder = 100 + index * 100;
+            return item;
+          });
+          updateSortOrderOfDocumentSlots(categoryId, newOrderList);
           fetchDocumentGroups();
         }
       }
@@ -430,25 +440,24 @@ const ManageDocument = () => {
     // SORTING of presets inside slot group
 
     if (active?.data?.current?.type === 'customerSlotSorting') {
-      debugger;
-       const owner = findTargetBySlotId(active.id);
-       if (owner) {
-         const slots = owner.documentSlots;
-         const oldIndex = slots.findIndex((s) => s.id === active.id);
-         const newIndex = slots.findIndex((s) => s.id === over.id);
+      const owner = findTargetBySlotId(active.id);
+      if (owner) {
+        const slots = owner.documentSlots;
+        const oldIndex = slots.findIndex((s) => s.id === active.id);
+        const newIndex = slots.findIndex((s) => s.id === over.id);
 
-         if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
-           const newSlots = arrayMove(slots, oldIndex, newIndex);
-           setCustomerDocumentList((prev) =>
-             prev.map((t) => (t.id === owner.id ? { ...t, documentSlots: newSlots } : t))
-           );
-             const newOrderList = newSlots.map((item, index) => {
-               item.sortOrder = 100 + index * 100;
-               return item;
-             });
-           updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
-         }
-       }
+        if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
+          const newSlots = arrayMove(slots, oldIndex, newIndex);
+          setCustomerDocumentList((prev) =>
+            prev.map((t) => (t.id === owner.id ? { ...t, documentSlots: newSlots } : t))
+          );
+          const newOrderList = newSlots.map((item, index) => {
+            item.sortOrder = 100 + index * 100;
+            return item;
+          });
+          updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
+        }
+      }
       // const catId = active?.data?.current?.categoryId;
       // const currentList = customerDocumentListRef.current;
       // console.log(currentList);
@@ -539,7 +548,7 @@ const ManageDocument = () => {
 
   return (
     <DndContext
-      collisionDetection={closestCenter}
+      // collisionDetection={closestCorners}
       // strategy={closestCenter}
       sensors={sensors}
       onDragStart={handleDragStart}
@@ -588,6 +597,7 @@ const ManageDocument = () => {
               setLoading={setLoading}
               activeDragItem={activeDragItem}
               activeDragItemData={activeDragItemData}
+              overCategoryId={overcategoryId}
             />
           </div>
         </div>

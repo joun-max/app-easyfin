@@ -23,8 +23,12 @@ const CustomerSlotBlock = ({
           slot?.documentSlots.map((slotItem) => {
             return (
               <React.Fragment key={slotItem.id}>
-              
-                {overId === slotItem.id && <DropIndicator isOver={overId === slotItem.id} />}
+                {/* {overId === slotItem.id &&
+                  activeDragItem?.categoryId === slotItem?.preset?.categoryId &&
+                  activeDragItem?.type &&
+                  ['slotGroup:presents'].includes(activeDragItem?.type) && (
+                    <DropIndicator isOver={overId === slotItem.id} />
+                  )} */}
                 <CustomerSlotSortable
                   name={slotItem?.name}
                   id={slotItem?.id}
