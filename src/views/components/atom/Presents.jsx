@@ -44,37 +44,10 @@ const Presents = ({
     };
   }, [contextMenu]);
 
-  const {
-    setNodeRef: setDropableRef,
 
-    isOver,
-    type
-  } = useDroppable({
-    id: `customerSlotDocument:${id}`,
-    disabled:
-      activeDragItem?.type === 'slotGroup:presents' ||
-      activeDragItem?.type === 'customerSlotSorting',
-    data: {
-      slotId: id,
-      categoryId,
-      accepts: ['slotGroup:presents:uploadedDocument'],
-      depth: 1
-    }
-  });
-
-  const isAccepted =
-    isOver &&
-    activeDragItem?.type &&
-    ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
-  const isHighlighted = isAccepted || active?.id === id;
-  const style = {
-    cursor: 'grab',
-    borderRadius: '4px',
-    border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent'
-  };
   return (
-    <div className={styles.fixed_slot} style={style}>
-      <Box px={'md'} py={'sm'} onContextMenu={handleContextMenu} ref={setDropableRef}>
+    <div className={styles.fixed_slot} >
+      <Box px={'md'} py={'sm'} onContextMenu={handleContextMenu}>
         <Flex direction="row" align={'center'} gap={'md'}>
           <Flex align={'center'}>
             <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24">

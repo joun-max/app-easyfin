@@ -12,7 +12,8 @@ const CustomerSlotCategorySortable = ({
   clickHandler,
   active,
   activeDragItem,
-  removeSlotItem
+  removeSlotItem,
+  overId
 }) => {
   // Sortable behavior for the category
   const [collapeGroup, setCollapseGroup] = useState({});
@@ -26,21 +27,27 @@ const CustomerSlotCategorySortable = ({
   } = useSortable({
     id: slt.id,
     data: {
-      type: 'slotCategorySorting'
+      type: 'slotCategorySorting',
+      categoryId: slt?.presets?.categoryId
     }
   });
 
   const { setNodeRef: setDropableRef, isOver } = useDroppable({
-    id: `document:${slt.id}`,
+    id: slt.id,
     data: {
+      id: slt.id,
       accepts: ['slotGroup:presents'],
-      slotCategory: slt,
-      depth: 0
+      slotCategory: slt
     }
   });
 
+  
+
   const isAccepted =
-    isOver && activeDragItem?.type && ['slotGroup:presents'].includes(activeDragItem?.type);
+    isOver &&
+    slt?.categoryId === activeDragItem?.categoryId &&
+    activeDragItem?.type &&
+    ['slotGroup:presents'].includes(activeDragItem?.type);
   // ["slotGroup:presents"].includes(activeDragItem?.type) && active?.documentSlots?.categoryId===slt?.categoryId;
 
   const style = {
@@ -53,7 +60,14 @@ const CustomerSlotCategorySortable = ({
   };
 
   return (
-    <div ref={setSortableRef} style={style} {...attributes} {...listeners} className="Sortable">
+    <div
+      ref={(el) => {
+        setSortableRef(el);
+      }}
+      style={style}
+      {...attributes}
+      {...listeners}
+      className="Sortable">
       <Stack
         gap={'sm'}
         key={slt?.id}
@@ -99,15 +113,14 @@ const CustomerSlotCategorySortable = ({
             </Box>
           )}
 
-          {
-            <CustomerSlotBlock
-              activeDragItem={activeDragItem}
-              slot={slt}
-              clickHandler={clickHandler}
-              active={active}
-              removeSlotItem={removeSlotItem}
-            />
-          }
+          <CustomerSlotBlock
+            activeDragItem={activeDragItem}
+            slot={slt}
+            clickHandler={clickHandler}
+            active={active}
+            removeSlotItem={removeSlotItem}
+            overId={overId}
+          />
 
           <div className={styles.list_footer}>
             <Button variant="transparent" size="sm" color="var(--mantine-color-grey-5)">

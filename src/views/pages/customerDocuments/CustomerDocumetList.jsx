@@ -67,7 +67,7 @@ const CustomerDocumetList = ({
     } catch (error) {
       toast.error(error?.message || error);
     } finally {
-      // dispath(setFetchLoading(false));
+      dispath(setFetchLoading(false));
     }
   };
 
@@ -83,7 +83,7 @@ const CustomerDocumetList = ({
         documentSlot: activeCustomerSlotItem?.documentSlot
       });
     }
-  }, [fileUploaded]);
+  }, [fileUploaded, fetchLoading]);
 
   const clickHandler = (id, catId, data) => {
     setActiveCustomerSlotItem({

@@ -9,7 +9,15 @@ import styles from '@/styles/pages/main.module.css';
 import Slot from '@/views/components/atom/Slot';
 import CatalaogSlotDragable from '@/views/components/dnd/CatalogSlotDragable';
 
-const Catalog = ({ slotCategories, currentSlot, setCurrentSlot, loading, setLoading }) => {
+const Catalog = ({
+  slotCategories,
+  currentSlot,
+  setCurrentSlot,
+  loading,
+  setLoading,
+  overCategoryId,
+  activeDragItem
+}) => {
   const [searchValue, setSearchValue] = React.useState('');
 
   const [opened, setOpened] = React.useState(false);
@@ -239,6 +247,8 @@ const Catalog = ({ slotCategories, currentSlot, setCurrentSlot, loading, setLoad
                   name={item?.name}
                   key={item?.id}
                   id={item?.id}
+                  overCategoryId={overCategoryId}
+                  activeDragItem={activeDragItem}
                 />
               );
             })}
