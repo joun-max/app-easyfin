@@ -78,7 +78,7 @@ export const getSlotCatogories = async (companyid) => {
     const message = error?.response?.data?.message || error.message || 'Unknown error';
 
     // Optional: log it, or send to Sentry, etc.
-    console.error('getAllModules failed:', message);
+    // console.error('getAllModules failed:', message);
 
     return {
       data: null,
@@ -111,7 +111,7 @@ export const getCustomerDucumentList = async (caseid) => {
     const message = error?.response?.data?.message || error.message || 'Unknown error';
 
     // Optional: log it, or send to Sentry, etc.
-    console.error('getAllModules failed:', message);
+    // console.error('getAllModules failed:', message);
 
     return {
       data: null,
