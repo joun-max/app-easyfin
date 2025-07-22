@@ -473,6 +473,7 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
                     control={control}
                     render={({ field: { value, onChange, onBlur } }) => (
                       <CsDatepicker
+                        format={'DD.MM.YYYY'}
                         disabled={disabled}
                         value={dayjs(value)}
                         onChange={(newValue) => onChange(newValue)}

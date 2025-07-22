@@ -41,10 +41,8 @@ const CustomerSlotCategorySortable = ({
     }
   });
 
-  
-
   const isAccepted =
-    isOver &&
+    overId &&
     slt?.categoryId === activeDragItem?.categoryId &&
     activeDragItem?.type &&
     ['slotGroup:presents'].includes(activeDragItem?.type);

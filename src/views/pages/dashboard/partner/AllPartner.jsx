@@ -197,7 +197,7 @@ const AllPartners = () => {
       .email('Invalid email')
       .required('Feild is required')
       .typeError('Invalid email'),
-    partnerPhone: yup.number().typeError('Invalid email')
+    partnerPhone: yup.number().typeError('Invalid phone')
   });
 
   const formik = useFormik({

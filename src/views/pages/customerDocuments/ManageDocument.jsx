@@ -251,11 +251,14 @@ const ManageDocument = () => {
             // setReload((prev) => !prev);
           }
         }
+        console.log(99999999999999, response?.data?.data);
         setCustomerDocumentList(response?.data?.data);
       } else {
+        console.log('sssssssssss', response);
         toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
       }
     } catch (error) {
+      console.log('aaaaaaaaa', error);
       toast.error(error?.message || error);
     } finally {
       dispatch(setFetchLoading(false));
@@ -794,6 +797,7 @@ const ManageDocument = () => {
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Slot name={activeDragItemData?.data?.name} />
           ) : null}
+
           {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
             <>
               <Presents name={activeDragItemData?.name} />

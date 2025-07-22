@@ -71,11 +71,7 @@ const CustomerDocumetList = ({
       activeCustomerSlotItem?.id &&
       activeCustomerSlotItem?.categoryId
     ) {
-      console.log({
-        id: activeCustomerSlotItem?.id,
-        categoryId: activeCustomerSlotItem?.categoryId,
-        documentSlot: activeCustomerSlotItem?.documentSlot
-      });
+      
       fetchDocument({
         id: activeCustomerSlotItem?.id,
         categoryId: activeCustomerSlotItem?.categoryId,

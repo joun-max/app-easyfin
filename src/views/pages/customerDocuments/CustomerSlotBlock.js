@@ -12,6 +12,12 @@ const CustomerSlotBlock = ({
   activeDragItem,
   overId
 }) => {
+  const [contextMenu, setContextMenu] = React.useState({
+    visible: false,
+    x: 0,
+    y: 0,
+    id: null
+  });
   let items =
     slot && Array.isArray(slot?.documentSlots) && slot?.documentSlots.map((slt) => slt.id);
 
@@ -40,6 +46,8 @@ const CustomerSlotBlock = ({
                   removeSlotItem={removeSlotItem}
                   activeDragItem={activeDragItem}
                   overId={overId}
+                  contextMenu={contextMenu}
+                  setContextMenu={setContextMenu}
                 />
               </React.Fragment>
             );

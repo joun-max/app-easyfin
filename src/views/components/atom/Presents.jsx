@@ -11,14 +11,10 @@ const Presents = ({
   removeSlotItem,
   categoryId,
   presetId,
-  status
+  status,
+  contextMenu,
+  setContextMenu
 }) => {
-  const [contextMenu, setContextMenu] = React.useState({
-    visible: false,
-    x: 0,
-    y: 0
-  });
-
   const containerRef = React.useRef(null);
 
   const handleContextMenu = (event) => {
@@ -26,27 +22,36 @@ const Presents = ({
     setContextMenu({
       visible: true,
       x: event.clientX,
-      y: event.clientY - 50
+      y: event.clientY - 50,
+      id
     });
   };
 
   const handleClick = () => {
-    if (contextMenu.visible) {
+    if (contextMenu?.visible) {
       setContextMenu({ visible: false, x: 0, y: 0 });
     }
   };
 
   // Close context on outside click
+  // Close context on outside click
   React.useEffect(() => {
+    const handleClick = () => {
+      if (contextMenu?.visible) {
+        setContextMenu({ visible: false, x: 0, y: 0, id: null });
+      }
+    };
+
     window.addEventListener('click', handleClick);
     return () => {
       window.removeEventListener('click', handleClick);
     };
-  }, [contextMenu]);
+  }, [contextMenu?.visible]);
 
+  const isContextOpen = contextMenu?.visible && contextMenu?.id === id;
 
   return (
-    <div className={styles.fixed_slot} >
+    <div className={styles.fixed_slot}>
       <Box px={'md'} py={'sm'} onContextMenu={handleContextMenu}>
         <Flex direction="row" align={'center'} gap={'md'}>
           <Flex align={'center'}>
@@ -93,12 +98,12 @@ const Presents = ({
         </Flex>
       </Box>
       {/* Right-click context menu */}
-      {contextMenu.visible && (
+      {isContextOpen && (
         <Box
           className={styles.right_context}
           style={{
-            top: contextMenu.y,
-            left: contextMenu.x
+            top: contextMenu?.y,
+            left: contextMenu?.x
           }}>
           <Text
             className={styles.context_menu_item}

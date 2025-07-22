@@ -7,6 +7,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import CustomerSlotBlock from '@/views/pages/customerDocuments/CustomerSlotBlock';
 import Presents from '@/views/components/atom/Presents';
 import DropIndicator from '@/views/pages/customerDocuments/DropIndicator';
+import React from 'react';
 
 const CustomerSlotSortable = ({
   name,
@@ -17,7 +18,9 @@ const CustomerSlotSortable = ({
   active,
   removeSlotItem,
   activeDragItem,
-  overId
+  overId,
+  contextMenu,
+  setContextMenu
 }) => {
   // Sortable behavior for the category
   const {
@@ -92,7 +95,8 @@ const CustomerSlotSortable = ({
       {...listeners}
       onClick={() => clickHandler(id, categoryId, data)}>
       <div ref={setDropableRef}>
-        {overId === data.id && isOver &&
+        {overId === data.id &&
+          isOver &&
           activeDragItem?.categoryId === data?.preset?.categoryId &&
           activeDragItem?.type &&
           ['slotGroup:presents'].includes(activeDragItem?.type) && (
@@ -107,6 +111,8 @@ const CustomerSlotSortable = ({
           categoryId={categoryId}
           presetId={id}
           status={data?.status}
+          contextMenu={contextMenu}
+          setContextMenu={setContextMenu}
         />
       </div>
     </div>
