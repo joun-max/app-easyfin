@@ -33,9 +33,7 @@ const UploadedDoc = () => {
       }
     } catch (error) {
       toast.error(error?.message || error);
-    } finally {
-      dispatch(setFetchLoading(false));
-    }
+    } 
   };
 
   useEffect(() => {

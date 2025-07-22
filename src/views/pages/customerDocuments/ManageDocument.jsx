@@ -82,7 +82,7 @@ const ManageDocument = () => {
   // Utility: Find target by nested slot id
   const findTargetBySlotId = (slotId) => {
     // return customerDocumentList.find((t) => console.log(t));
- 
+
     return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
   };
 
@@ -239,16 +239,16 @@ const ManageDocument = () => {
             };
 
             let activeFreshdata = response?.data?.data
-              .find((gid) => gid?.id === activeCustomerSlotItem?.categoryId)
-              ?.documentSlots.find((sid) => sid?.id === activeCustomerSlotItem?.id);
+              .find((gid) => gid?.categoryId === dat?.categoryId)
+              ?.documentSlots.find((sid) => sid?.id === dat?.id);
 
             setActiveCustomerSlotItem({
-              categoryId: activeFreshdata?.slotGroupId,
+              categoryId: activeFreshdata?.preset?.categoryId,
               documentSlot: activeFreshdata,
               id: activeFreshdata?.id
             });
 
-            setReload((prev) => !prev);
+            // setReload((prev) => !prev);
           }
         }
         setCustomerDocumentList(response?.data?.data);
@@ -262,9 +262,9 @@ const ManageDocument = () => {
     }
   };
 
-  useEffect(() => {
-    dispatch(setFileUploaded());
-  }, [reload]);
+  // useEffect(() => {
+  //   dispatch(setFileUploaded());
+  // }, [reload]);
 
   React.useEffect(() => {
     fetchCatalog();

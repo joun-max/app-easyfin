@@ -1,11 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import {
-  deleteSlotDocument,
-  getCustomerDucumentList,
-  getDocumentById,
-  getSlotCatogories
-} from '@/services/api';
+import { deleteSlotDocument, getDocumentById, getSlotCatogories } from '@/services/api';
 import { toast, ToastContainer } from 'react-toastify';
 import Loading from '@/views/components/atom/Loading';
 import { Box, Input, Stack, CloseButton, Menu, Button, Flex, Text } from '@mantine/core';
@@ -60,14 +55,13 @@ const CustomerDocumetList = ({
 
       if (response && response?.data?.success) {
         dispath(setPageDocuments(response?.data?.data?.documentByIds));
+
         // setDocumentById(response?.data?.data?.documentByIds);
       } else {
         toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
       }
     } catch (error) {
       toast.error(error?.message || error);
-    } finally {
-      dispath(setFetchLoading(false));
     }
   };
 
@@ -75,7 +69,8 @@ const CustomerDocumetList = ({
     if (
       activeCustomerSlotItem &&
       activeCustomerSlotItem?.id &&
-      activeCustomerSlotItem?.categoryId
+      activeCustomerSlotItem?.categoryId &&
+      !previousLoading
     ) {
       fetchDocument({
         id: activeCustomerSlotItem?.id,
@@ -86,6 +81,7 @@ const CustomerDocumetList = ({
   }, [fileUploaded, fetchLoading]);
 
   const clickHandler = (id, catId, data) => {
+    
     setActiveCustomerSlotItem({
       id: id,
       categoryId: catId,
@@ -106,12 +102,12 @@ const CustomerDocumetList = ({
       if (res && res?.data?.success && !res?.data?.error) {
         setCustomerDocumentList((prevList) =>
           prevList.map((category) => {
-            if (category.id === categoryId) {
+            // if (category.id === categoryId) {
               return {
                 ...category,
                 documentSlots: category.documentSlots.filter((preset) => preset.id !== presetId)
               };
-            }
+            
             return category;
           })
         );

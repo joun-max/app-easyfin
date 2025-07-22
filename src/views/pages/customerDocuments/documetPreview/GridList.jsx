@@ -43,10 +43,10 @@ const GridList = ({
   };
 
   const dragStyle = {
-    transform: CSS.Transform.toString(transform),
-    transition: transition,
-    border: '1px solid var(--mantine-color-brand-5)',
-    width: `${pageWidth}%`
+    transform: isDragging ? CSS.Transform.toString(transform) : 'unset',
+    transition: isDragging ? transition : 'unset',
+    border: isDragging ? '1px solid var(--mantine-color-brand-5)' : 'unset',
+    width: isDragging ? `${pageWidth}%` : 'unset'
   };
 
   const [imageLoading, setImageLoading] = useState(true);
@@ -58,6 +58,7 @@ const GridList = ({
       {...attributes}
       style={isDragging ? { ...dragStyle } : style}
       className="dragable">
+      {console.log(isDragging)}
       <div className={Styles.page} style={{ width: `${pageWidth}%`, position: 'relative' }}>
         <div
           className={Styles.loading_image}
@@ -114,4 +115,4 @@ const GridList = ({
   );
 };
 
-export default GridList;
+export default React.memo(GridList);

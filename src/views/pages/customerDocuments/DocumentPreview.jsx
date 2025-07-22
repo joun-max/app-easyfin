@@ -41,6 +41,7 @@ const DocumentPreview = ({
   const [isDraggingFile, setIsDraggingFile] = useState(false);
   const [files, setFiles] = useState([]);
   const { getRootProps, getInputProps, acceptedFiles } = useDropzone();
+  const [callRotation, setCallRotation] = useState(false);
   const dispatch = useDispatch();
   const documents = useSelector((state) => state.document.pageDocuments);
   const handleDragOver = (e) => {
@@ -53,25 +54,20 @@ const DocumentPreview = ({
     }
   };
 
+  useEffect(() => {
+    if (documents && Array.isArray(documents)) {
+      documents.map((document) => {
+        setRotateAngle((prev) => ({ ...prev, [document?.id]: document?.rotation }));
+      });
+    }
+  }, [documents]);
+
   const removePage = async () => {
     if (!activeDocument) return false;
     try {
       let res = await deleteSlotDocumentPage(activeDocument?._id);
 
       if (res && res?.data?.success && !res?.data?.error) {
-        setCustomerDocumentList((prev) => {
-          return prev.map((list) => ({
-            ...list,
-            documentSlot:
-              list?.documentSlot &&
-              list.documentSlot.map((slot) => ({
-                ...slot,
-                documentPages:
-                  slot.documentPages &&
-                  slot.documentPages.filter((page) => page._id !== activeDocument?._id)
-              }))
-          }));
-        });
         dispatch(setFetchLoading(true));
         toast.success('Deleted successfully');
       } else {
@@ -123,7 +119,6 @@ const DocumentPreview = ({
     try {
       setLoading(true);
       if (activeCustomerSlotItem) {
-        
         let res = await uploadSlotDocumentApi(
           activeCustomerSlotItem?.documentSlot?.caseId,
           activeCustomerSlotItem?.documentSlot?.id,
@@ -197,6 +192,7 @@ const DocumentPreview = ({
           };
         }
       });
+      setCallRotation((prev) => !prev);
       // }, [3000]);
     }
   };
@@ -214,12 +210,13 @@ const DocumentPreview = ({
           };
         }
       });
+      setCallRotation((prev) => !prev);
     }
   };
 
   useEffect(() => {
     let angle = rotateAngle[activeDocument?.id];
-   
+
     if (angle || angle === 0) {
       let sentAngle;
       if (angle < 0) {
@@ -231,9 +228,13 @@ const DocumentPreview = ({
       } else {
         sentAngle = 0;
       }
-      updateRotationHandler(sentAngle);
+      const timeout = setTimeout(() => {
+        updateRotationHandler(sentAngle);
+      }, 50); // ← short delay avoids race conditions
+
+      return () => clearTimeout(timeout);
     }
-  }, [rotateAngle]);
+  }, [callRotation]);
 
   const updateRotationHandler = async (rotateAng) => {
     try {
@@ -241,13 +242,17 @@ const DocumentPreview = ({
         rotation: rotateAng
       });
       if (res && res?.data?.success && !res?.data?.error) {
-        setActiveDocument(null);
+        // setActiveDocument(null);
         let newDoc = res?.data?.data;
 
-        let newPages = documents.map((item) => (item._id === newDoc?._id ? newDoc : item));
+        // let newPages = documents.map((item) => (item._id === newDoc?._id ? newDoc : item));
+        let newPages = documents.map((item) => {
+          if (item._id === newDoc?._id) return { ...item, ...newDoc };
+          return item;
+        });
 
         dispatch(setPageDocuments(newPages));
-        dispatch(setFetchLoading(true));
+        // dispatch(setFetchLoading(true));
         // logic if any this needed
       } else {
         toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
@@ -258,13 +263,6 @@ const DocumentPreview = ({
       setSingleLoading(null);
     }
   };
-
-  const { setNodeRef: setDropableRef } = useDroppable({
-    id: `unCategoried:document`,
-    data: {
-      type: 'unCategoried:document'
-    }
-  });
 
   return (
     <Flex
@@ -320,9 +318,10 @@ const DocumentPreview = ({
                   documents &&
                   Array.isArray(documents) &&
                   documents.map((doc, index) => {
+                    console.log(doc?.mediaId?.id);
                     return (
                       <GridList
-                        key={doc?.id}
+                        key={doc?.mediaId?.id}
                         doc={doc}
                         loading={loading}
                         singleLoading={singleLoading}
@@ -339,17 +338,19 @@ const DocumentPreview = ({
               </div>
             </SortableContext>
           </Flex>
-          <FloatingAction
-            handleIncreament={handleIncreament}
-            handleDecrement={handleDecrement}
-            handleRotateToLeft={handleRotateToLeft}
-            handleRotateToRight={handleRotateToRight}
-            activeDocument={activeDocument}
-            pageWidth={pageWidth}
-            gridColumns={gridColumns}
-            rotateAngle={rotateAngle}
-            deleteAction={removePage}
-          />
+          {isDocument && documents && Array.isArray(documents) && documents.length > 0 && (
+            <FloatingAction
+              handleIncreament={handleIncreament}
+              handleDecrement={handleDecrement}
+              handleRotateToLeft={handleRotateToLeft}
+              handleRotateToRight={handleRotateToRight}
+              activeDocument={activeDocument}
+              pageWidth={pageWidth}
+              gridColumns={gridColumns}
+              rotateAngle={rotateAngle}
+              deleteAction={removePage}
+            />
+          )}
         </>
       )}
       {/* <Backdrop open={loading}>
