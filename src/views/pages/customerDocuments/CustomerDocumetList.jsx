@@ -49,7 +49,7 @@ const CustomerDocumetList = ({
     if (data?.documentSlot?.documentPages && Array.isArray(data?.documentSlot?.documentPages)) {
       pages = data?.documentSlot?.documentPages.map((item) => item._id);
     }
-
+    console.log(pages, data?.documentSlot?.documentPages);
     try {
       let response = await getDocumentById(data?.id, pages);
 
@@ -69,19 +69,22 @@ const CustomerDocumetList = ({
     if (
       activeCustomerSlotItem &&
       activeCustomerSlotItem?.id &&
-      activeCustomerSlotItem?.categoryId &&
-      !previousLoading
+      activeCustomerSlotItem?.categoryId
     ) {
+      console.log({
+        id: activeCustomerSlotItem?.id,
+        categoryId: activeCustomerSlotItem?.categoryId,
+        documentSlot: activeCustomerSlotItem?.documentSlot
+      });
       fetchDocument({
         id: activeCustomerSlotItem?.id,
         categoryId: activeCustomerSlotItem?.categoryId,
         documentSlot: activeCustomerSlotItem?.documentSlot
       });
     }
-  }, [fileUploaded, fetchLoading]);
+  }, [fileUploaded, activeCustomerSlotItem]);
 
   const clickHandler = (id, catId, data) => {
-    
     setActiveCustomerSlotItem({
       id: id,
       categoryId: catId,
@@ -103,11 +106,11 @@ const CustomerDocumetList = ({
         setCustomerDocumentList((prevList) =>
           prevList.map((category) => {
             // if (category.id === categoryId) {
-              return {
-                ...category,
-                documentSlots: category.documentSlots.filter((preset) => preset.id !== presetId)
-              };
-            
+            return {
+              ...category,
+              documentSlots: category.documentSlots.filter((preset) => preset.id !== presetId)
+            };
+
             return category;
           })
         );

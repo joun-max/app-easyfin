@@ -104,8 +104,12 @@ const DocumentPreview = ({
     if (!e.currentTarget.contains(e.relatedTarget)) {
       setIsDraggingFile(true);
     }
-
     const files = Array.from(e.dataTransfer.files);
+    console.log(files[0]);
+    if (!['image/jpg', 'image/jpeg', 'image/png', 'application/pdf'].includes(files[0].type)) {
+      toast.error("Unsupported file (only accepts 'jpg','jpeg','png','pdf')");
+    }
+
     if (activeCustomerSlotItem && files && files.length > 0) {
       let formData = new FormData();
       formData.append('documentCaseId', files[0]);
