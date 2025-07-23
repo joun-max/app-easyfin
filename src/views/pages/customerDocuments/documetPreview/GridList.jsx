@@ -58,7 +58,6 @@ const GridList = ({
       {...attributes}
       style={isDragging ? { ...dragStyle } : style}
       className="dragable">
-      {console.log(isDragging)}
       <div className={Styles.page} style={{ width: `${pageWidth}%`, position: 'relative' }}>
         <div
           className={Styles.loading_image}
@@ -72,7 +71,7 @@ const GridList = ({
 
         {isDocument && !loading && (
           <Stack align="center" justify="center" gap={'xs'}>
-            <div style={{ position: 'relative', minHeight: '60px' }}>
+            <div style={{ position: 'relative', minHeight: '60px', width: '100px' }}>
               <img
                 id={`doc_preview_${doc?.id}`}
                 onLoad={() => setImageLoading(false)}

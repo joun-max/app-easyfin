@@ -68,9 +68,8 @@ export const formatAddress = (address = {}) => {
   const { address1, street, city, zipCode, country } = address;
   const houseNo = address?.building;
   const parts = [
-    houseNo,
     address1 && address1.trim(),
-    street && street.trim(),
+    `${street && street.trim()} ${houseNo}`,
     city && city.trim(),
     country && countries.find((item) => item.code3 === country.trim())?.label,
     zipCode && zipCode.toString()
