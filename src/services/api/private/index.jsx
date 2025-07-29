@@ -88,7 +88,7 @@ export const newroleApi = () => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/create-role`, {}, options)
+    .post(`${configs.api}/partners/create-role`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -102,7 +102,7 @@ export const quickPartner = (data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/add-quick-partner`, data, options)
+    .post(`${configs.api}/partners/add-quick-partner`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -115,7 +115,7 @@ export const rolesApi = () => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/roles`, options)
+    .get(`${configs.api}/partners/roles`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -128,7 +128,7 @@ export const invitesApi = () => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/invites`, options)
+    .get(`${configs.api}/partners/invites`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -141,7 +141,7 @@ export const acceptInvite = (data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/acceptInvite/${data.inviteId}`, {}, options)
+    .post(`${configs.api}/partners/acceptInvite/${data.inviteId}`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -154,7 +154,7 @@ export const rejectInvite = (data) => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/rejectInvite/${data.inviteId}`, options)
+    .get(`${configs.api}/partners/rejectInvite/${data.inviteId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -167,7 +167,7 @@ export const partnerOnboardingList = () => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/onboardings`, options)
+    .get(`${configs.api}/partners/onboardings`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -795,7 +795,7 @@ export const partnerArchive = (id) => {
     }
   };
   return axios
-    .delete(`${configs.api}/partner/${id}/archive`, options)
+    .delete(`${configs.api}/partners/${id}/archive`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -813,7 +813,7 @@ export const createClearance = (id, data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/${id}/assign-clearance`, data, options)
+    .post(`${configs.api}/partners/${id}/assign-clearance`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -831,7 +831,7 @@ export const listClearance = (id) => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/${id}/clearance-list`, options)
+    .get(`${configs.api}/partners/${id}/clearance-list`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -849,7 +849,7 @@ export const approveClearance = (id, data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/${id}/clearance-approve`, data, options)
+    .post(`${configs.api}/partners/${id}/clearance-approve`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -867,7 +867,7 @@ export const getClearance = (id, data) => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/${id}/clearance`, options)
+    .get(`${configs.api}/partners/${id}/clearance`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -885,7 +885,7 @@ export const removeClearanceApi = (id) => {
     }
   };
   return axios
-    .delete(`${configs.api}/partner/${id}/clearance-revoke`, options)
+    .delete(`${configs.api}/partners/${id}/clearance-revoke`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
