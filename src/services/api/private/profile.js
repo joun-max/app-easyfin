@@ -20,7 +20,7 @@ export const getPartnerProfile = (id) => {
   };
 
   return axios
-    .get(`${configs.api}/partner/${id}/profile`, options)
+    .get(`${configs.api}/partners/${id}/profile`, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {
@@ -59,7 +59,7 @@ export const saveBasicInfo = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/profileUpdate`, data, options)
+    .post(`${configs.api}/partners/${id}/profileUpdate`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {
@@ -79,7 +79,7 @@ export const updateProfilePicture = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/profile-picture`, data, options)
+    .post(`${configs.api}/partners/${id}/profile-picture`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -89,7 +89,7 @@ export const deleteProfilePicture = (id, data) => {
   const options = getAxiosOptions();
 
   return axios
-    .delete(`${configs.api}/partner/${id}/delete/profile-picture`, options)
+    .delete(`${configs.api}/partners/${id}/delete/profile-picture`, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -106,7 +106,7 @@ export const uploadProvisionDoc = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadCurrentProvisionProof`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadCurrentProvisionProof`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -122,7 +122,7 @@ export const uploadBaufinexStatus = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadBaufinexStatus`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadBaufinexStatus`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -138,7 +138,7 @@ export const uploadForumStatus = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadForumStatus`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadForumStatus`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -154,7 +154,7 @@ export const uploadCompanyLogo = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadCompanyLogo`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadCompanyLogo`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -170,7 +170,7 @@ export const uploadBuildingPicture = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadBuildingPicture`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadBuildingPicture`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -187,7 +187,7 @@ export const uploadCreditScore = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadCreditCardDoc`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadCreditCardDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -203,7 +203,7 @@ export const uploadPoliceCertificate = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadCriminalRecordDoc`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadCriminalRecordDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -219,7 +219,7 @@ export const uploadTradeRegisterDoc = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadTradeRegisterDoc`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadTradeRegisterDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -235,7 +235,7 @@ export const uploadPhotoIdDoc = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadPhotoIdDoc`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadPhotoIdDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);
@@ -251,7 +251,7 @@ export const uploadInsuranceDoc = (id, data) => {
   };
 
   return axios
-    .post(`${configs.api}/partner/${id}/uploadInsuranceDoc`, data, options)
+    .post(`${configs.api}/partners/${id}/uploadInsuranceDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return handleError(err);

@@ -2,7 +2,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import Slot from '@/views/components/atom/Slot';
 import styles from '@/styles/pages/main.module.css';
-import { Box, Flex, Button, Text, Stack } from '@mantine/core';
+import { Box, Flex, Button, Text, Stack, Input } from '@mantine/core';
 import { useSortable } from '@dnd-kit/sortable';
 import CustomerSlotBlock from '@/views/pages/customerDocuments/CustomerSlotBlock';
 import { useState } from 'react';
@@ -17,6 +17,24 @@ const CustomerSlotCategorySortable = ({
 }) => {
   // Sortable behavior for the category
   const [collapeGroup, setCollapseGroup] = useState({});
+  const [addNew, setAddnew] = useState(null);
+  const [newSlotValue, setNewSlotValue] = useState('');
+
+  const cancelNewSlot = () => {
+    setAddnew(null);
+    setNewSlotValue(null);
+  };
+
+  const saveNewSlot = () => {};
+
+  const addNewSlotHandler = (categoryId) => {
+    console.log(categoryId);
+    setAddnew(categoryId);
+  };
+  const slotEditTextChnageHandler = (e) => {
+    console.log(e);
+  };
+
   const {
     attributes,
     listeners,
@@ -121,9 +139,56 @@ const CustomerSlotCategorySortable = ({
           />
 
           <div className={styles.list_footer}>
-            <Button variant="transparent" size="sm" color="var(--mantine-color-grey-5)">
-              + Eigenen Slot erstellen
-            </Button>
+            {!addNew && (
+              <Button
+                variant="transparent"
+                size="sm"
+                color="var(--mantine-color-grey-5)"
+                // onClick={() => addNewSlotHandler(slt)}
+              >
+                + Eigenen Slot erstellen
+              </Button>
+            )}
+            {addNew && (
+              <Flex gap={2}>
+                <div>
+                  <Input
+                    size="sm"
+                    onChange={slotEditTextChnageHandler}
+                    value={newSlotValue}
+                    style={{ maxWidth: '135px' }}
+                  />
+                </div>
+                <div>
+                  <Flex direction={'row'} align={'center'}>
+                    <Button variant="transparent" p={0} onClick={cancelNewSlot}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={22}
+                        height={22}
+                        viewBox="0 0 24 24">
+                        <path
+                          fill="#fe5f55"
+                          fillRule="evenodd"
+                          d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
+                          clipRule="evenodd"></path>
+                      </svg>
+                    </Button>
+                    <Button variant="transparent" p={0} onClick={saveNewSlot}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={20}
+                        height={20}
+                        viewBox="0 0 24 24">
+                        <path
+                          fill="#06d6a0"
+                          d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
+                      </svg>
+                    </Button>
+                  </Flex>
+                </div>
+              </Flex>
+            )}
           </div>
         </Stack>
       </Stack>

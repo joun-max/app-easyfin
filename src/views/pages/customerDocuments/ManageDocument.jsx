@@ -101,7 +101,7 @@ const ManageDocument = () => {
   const fetchCatalog = async () => {
     try {
       let res = await getSlotCatogories(params?.id); // TODO: dynamic companyid from user logging details
-
+      console.log('slotGroup', res);
       if (res && res?.data?.success && !res?.data?.error) {
         setSlotCategories(res?.data?.data?.slotCategories || []);
         let copy = res?.data?.data?.slotCategories;

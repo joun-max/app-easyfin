@@ -16,8 +16,10 @@ const CustomerSlotBlock = ({
     visible: false,
     x: 0,
     y: 0,
-    id: null
+    id: null,
+    categoryId:null
   });
+
   let items =
     slot && Array.isArray(slot?.documentSlots) && slot?.documentSlots.map((slt) => slt.id);
 
@@ -29,12 +31,6 @@ const CustomerSlotBlock = ({
           slot?.documentSlots.map((slotItem) => {
             return (
               <React.Fragment key={slotItem.id}>
-                {/* {overId === slotItem.id &&
-                  activeDragItem?.categoryId === slotItem?.preset?.categoryId &&
-                  activeDragItem?.type &&
-                  ['slotGroup:presents'].includes(activeDragItem?.type) && (
-                    <DropIndicator isOver={overId === slotItem.id} />
-                  )} */}
                 <CustomerSlotSortable
                   name={slotItem?.name}
                   id={slotItem?.id}
@@ -48,6 +44,7 @@ const CustomerSlotBlock = ({
                   overId={overId}
                   contextMenu={contextMenu}
                   setContextMenu={setContextMenu}
+                  
                 />
               </React.Fragment>
             );

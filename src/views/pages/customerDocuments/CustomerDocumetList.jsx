@@ -49,7 +49,7 @@ const CustomerDocumetList = ({
     if (data?.documentSlot?.documentPages && Array.isArray(data?.documentSlot?.documentPages)) {
       pages = data?.documentSlot?.documentPages.map((item) => item._id);
     }
-    console.log(pages, data?.documentSlot?.documentPages);
+   
     try {
       let response = await getDocumentById(data?.id, pages);
 

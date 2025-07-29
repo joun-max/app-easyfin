@@ -10,7 +10,9 @@ const documentSlice = createSlice({
     loading: {
       upload: false,
       fetch: false
-    }
+    },
+    editSlot: null,
+    addNewSlot: null
   },
   reducers: {
     setUploadLoading: (state, action) => {
@@ -27,6 +29,12 @@ const documentSlice = createSlice({
     },
     setFileUploaded: (state, action) => {
       state.fileUploaded = !state.fileUploaded;
+    },
+    setEditSlot: (state, action) => {
+      state.editSlot = action.payload;
+    },
+    setAddNewSlot: (state, action) => {
+      state.addNewSlot = action.payload;
     }
   }
 });
@@ -36,6 +44,8 @@ export const {
   setFetchLoading,
   setUploadedDocument,
   setFileUploaded,
-  setPageDocuments
+  setPageDocuments,
+  setEditSlot,
+  setAddNewSlot
 } = documentSlice.actions;
 export default documentSlice.reducer;

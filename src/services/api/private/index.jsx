@@ -88,7 +88,7 @@ export const newroleApi = () => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/create-role`, {}, options)
+    .post(`${configs.api}/partners/create-role`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -102,7 +102,7 @@ export const quickPartner = (data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/add-quick-partner`, data, options)
+    .post(`${configs.api}/partners/add-quick-partner`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -115,7 +115,7 @@ export const rolesApi = () => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/roles`, options)
+    .get(`${configs.api}/partners/roles`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -128,7 +128,7 @@ export const invitesApi = () => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/invites`, options)
+    .get(`${configs.api}/partners/invites`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -141,7 +141,7 @@ export const acceptInvite = (data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partner/acceptInvite/${data.inviteId}`, {}, options)
+    .post(`${configs.api}/partners/acceptInvite/${data.inviteId}`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -154,7 +154,7 @@ export const rejectInvite = (data) => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/rejectInvite/${data.inviteId}`, options)
+    .get(`${configs.api}/partners/rejectInvite/${data.inviteId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -167,7 +167,7 @@ export const partnerOnboardingList = () => {
     }
   };
   return axios
-    .get(`${configs.api}/partner/onboardings`, options)
+    .get(`${configs.api}/partners/onboardings`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -798,7 +798,7 @@ export const partnerArchive = (id) => {
     }
   };
   return axios
-    .delete(`${configs.api}/partner/${id}/archive`, options)
+    .delete(`${configs.api}/partners/${id}/archive`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

@@ -40,11 +40,6 @@ const CustomerSlotSortable = ({
     }
   });
 
-  // const isAccepted =
-  //   isOver &&
-  //   activeDragItem?.type &&
-  //   ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
-  // const isHighlighted = isAccepted || active?.id === id;
 
   const {
     setNodeRef: setDropableRef,

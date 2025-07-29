@@ -96,7 +96,7 @@ const RolesCard = ({ role, reload, active }) => {
             </Box>
             <Box>
               <Typography as="p" variant="body2" textTransform={'capitalize'}>
-                {role?.role.toLowerCase()}
+                {role?.role && role?.role.toLowerCase()}
               </Typography>
             </Box>
           </Stack>
