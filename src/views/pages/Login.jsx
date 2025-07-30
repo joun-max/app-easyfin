@@ -75,10 +75,6 @@ const Login = () => {
           setLoging(false);
           if (res.data.user.accountType === 'PARTNER') {
             console.log('userID', !res.data.user.roleId);
-            if (!res.data.user.roleId) {
-              router.push(`/companies`);
-              return false;
-            }
             localStorage.setItem('userData', JSON.stringify(res.data.user));
             localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
 
@@ -87,6 +83,10 @@ const Login = () => {
               accessToken: res.data.accessToken,
               role: 'admin'
             });
+            if (!res.data.user.roleId) {
+              router.push(`/companies`);
+              return false;
+            }
 
             if (!res.data.user.emailVerified) {
               toast.error(<Translations text="TOAST_MSG.EMAIL_NOT_VERIFIED" />, {

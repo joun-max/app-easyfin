@@ -271,7 +271,7 @@ export const partnerActiveApi = (page, q, filters, limit = 10) => {
     });
 };
 
-export const partnerRequestApi = (page) => {
+export const partnerRequestApi = (page, q, filters, limit = 10) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -280,7 +280,11 @@ export const partnerRequestApi = (page) => {
   };
 
   return axios
-    .get(`${configs.api}/partners/requests?page=${page}`, options)
+    .post(
+      `${configs.api}/partners/requests?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      filters,
+      options
+    )
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -299,7 +303,6 @@ export const showPartnerApi = (id) => {
     .get(`${configs.api}/partners/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => {
-      console.log('ERRRRR', err);
       if (err.response) {
         return err.response.data;
       } else {
@@ -784,7 +787,7 @@ export const getActivityLogs = (page, type) => {
 /*
  *
  *
- * Archive partner
+ * Archive application
  *
  */
 export const partnerArchive = (id) => {
@@ -802,10 +805,10 @@ export const partnerArchive = (id) => {
 /*
  *
  *
- * Create clearance
+ * Document slot category
  *
  */
-export const createClearance = (id, data) => {
+export const slotCategoriesApi = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -813,17 +816,17 @@ export const createClearance = (id, data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partners/${id}/assign-clearance`, data, options)
+    .get(`${configs.api}/documents/slot-categories`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
 /*
  *
  *
- * Get clearance list
+ * Customer slot creation
  *
  */
-export const listClearance = (id) => {
+export const createCustomSlotDocument = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -831,17 +834,17 @@ export const listClearance = (id) => {
     }
   };
   return axios
-    .get(`${configs.api}/partners/${id}/clearance-list`, options)
+    .post(`${configs.api}/documents/slot-group/${id}/add-custome-slot`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
 /*
  *
  *
- * Approve partner clearance
+ * delete  custome slot
  *
  */
-export const approveClearance = (id, data) => {
+export const deleteCustomSlotDocument = (id, presetid) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -849,43 +852,7 @@ export const approveClearance = (id, data) => {
     }
   };
   return axios
-    .post(`${configs.api}/partners/${id}/clearance-approve`, data, options)
-    .then((res) => res.data)
-    .catch((err) => err.response);
-};
-/*
- *
- *
- *  partner clearance
- *
- */
-export const getClearance = (id, data) => {
-  const options = {
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
-    }
-  };
-  return axios
-    .get(`${configs.api}/partners/${id}/clearance`, options)
-    .then((res) => res.data)
-    .catch((err) => err.response);
-};
-/*
- *
- *
- *  partner clearance
- *
- */
-export const removeClearanceApi = (id) => {
-  const options = {
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
-    }
-  };
-  return axios
-    .delete(`${configs.api}/partners/${id}/clearance-revoke`, options)
+    .delete(`${configs.api}/documents/slot-group/${id}/delete-slot/${presetid}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

@@ -99,7 +99,6 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
           : initialState,
     //   validationSchema: Schema,
     onSubmit: (values) => {
-      // // debugger;
       if (submitForms) {
         if (type) {
           let property = mergeImmobileWithDifferences(
@@ -184,13 +183,6 @@ function LandRegister({ type = undefined, editIndex, submitForms, setSubmitForms
 
   return (
     <form>
-      {console.log(
-        '987987987987',
-        mergeNestedObjects(
-          applicantData.financeObject?.immobilie?.landRegInfoCapture,
-          importData.financeObject?.immobilie?.landRegInfoCapture
-        )
-      )}
       <Box mt={4}>
         <Typography as="h4" variant="body2" fontSize={'15px'}>
           <span style={{ fontWeight: 600 }}>

@@ -275,7 +275,6 @@ function Details({ id }) {
 
   // single item comment adding to state funtion
   const saveComments = () => {
-    // // debugger
     if (comment) {
       let items = statusState[activeKey[0]].items;
       let isKey = items.find((k) => k['key'] === activeKey[1]);
@@ -807,7 +806,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Tax Informationen
+                        Steuernummer
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -845,6 +844,29 @@ function Details({ id }) {
                         keyItem="vatId"
                       />
                     </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <VerifyContent
+                        section="maklerInfo"
+                        keyItem="34fRegistration"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
+                      <Typography as="p" fontWeight={600} flexBasis={'140px'}>
+                        Lizenznummer 34f
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data?.licenceNo34f}
+                      </Typography>
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="maklerInfo"
+                        keyItem="34fRegistration"
+                      />
+                    </Stack>
                   </Stack>
                 </Grid>
                 <Grid item xs={12} sm={6}>
@@ -870,6 +892,29 @@ function Details({ id }) {
                         handleCommentAdd={handleCommentAdd}
                         section="maklerInfo"
                         keyItem="34iRegistration"
+                      />
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <VerifyContent
+                        section="maklerInfo"
+                        keyItem="34iIhk"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
+                      <Typography as="p" fontWeight={600} flexBasis={'140px'}>
+                        34i zuständige Aufsichtsbehörde (IHK)
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Typography as="p" fontWeight={500}>
+                        {data.addRegAuth34i}
+                      </Typography>
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="maklerInfo"
+                        keyItem="34iIhk"
                       />
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
@@ -921,24 +966,24 @@ function Details({ id }) {
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <VerifyContent
                         section="maklerInfo"
-                        keyItem="34fRegistration"
+                        keyItem="ihk34f"
                         statusState={statusState}
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        Lizenznummer 34f
+                        34f zuständige Aufsichtsbehörde (IHK)
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
                       </Typography>
                       <Typography as="p" fontWeight={500}>
-                        {data?.licenceNo34f}
+                        {data?.addRegAuth34f}
                       </Typography>
                       <CommentBox
                         statusState={statusState}
                         handleCommentAdd={handleCommentAdd}
                         section="maklerInfo"
-                        keyItem="34fRegistration"
+                        keyItem="ihk34f"
                       />
                     </Stack>
                   </Stack>

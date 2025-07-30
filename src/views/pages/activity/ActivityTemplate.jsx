@@ -490,7 +490,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              approved partner{' '}
+              declined partner{' '}
               {metaData?.name && (
                 <Link href={`/partner/${moduleId}/details`}>
                   <Typography as="span" color={'primary'}>

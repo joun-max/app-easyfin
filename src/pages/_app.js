@@ -2,7 +2,11 @@ import 'react-rangeslider/lib/index.css';
 import '@/styles/globals.css';
 import '@/styles/app.scss';
 // import "@/styles/scss/navbar.css";
-
+import '@mantine/core/styles.css';
+import { SwrProvider } from '@/libs/swrConfigs';
+import '@mantine/tiptap/styles.css';
+import { MantineProvider, ColorSchemeScript, mantineHtmlProps } from '@mantine/core';
+import { mantineTheme } from 'mantineTheme';
 // ** Next Imports
 import Head from 'next/head';
 import { Router, useRouter } from 'next/router';
@@ -91,7 +95,7 @@ const App = (props) => {
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-
+  let path = router.pathname;
   useEffect(() => {
     // Show loader when route change starts
     let previousUrl = router.asPath;
@@ -185,8 +189,9 @@ const App = (props) => {
         </>
       );
     });
+
   const setConfig = Component.setConfig ?? undefined;
-  const authGuard = Component.authGuard ?? true;
+  const authGuard = router.pathname === '/companies' ? false : (Component.authGuard ?? true);
   const guestGuard = Component.guestGuard ?? false;
   const aclAbilities = Component.acl ?? defaultACLObj;
 
@@ -204,23 +209,43 @@ const App = (props) => {
           <SettingsProvider {...(setConfig ? { pageSettings: setConfig() } : {})}>
             <SettingsConsumer>
               {({ settings }) => {
-                return (
-                  <ThemeComponent settings={settings}>
-                    <WindowWrapper>
-                      <Guard authGuard={authGuard} guestGuard={guestGuard}>
-                        <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
-                          {/* Render 404 page without UserLayout */}
-                          {is404Page ? (
-                            <Component {...pageProps} />
-                          ) : (
-                            // <ComponentWithLayout page={<Component {...pageProps} />} />
-                            getLayout(<Component {...pageProps} />)
-                          )}
-                        </AclGuard>
-                      </Guard>
-                    </WindowWrapper>
-                  </ThemeComponent>
-                );
+                if (path.includes('/manage')) {
+                  return (
+                    <ThemeComponent settings={settings}>
+                      <MantineProvider theme={mantineTheme}>
+                        <WindowWrapper>
+                          <Guard authGuard={authGuard} guestGuard={guestGuard}>
+                            <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
+                              {/* Render 404 page without UserLayout */}
+                              {is404Page ? (
+                                <Component {...pageProps} />
+                              ) : (
+                                getLayout(<Component {...pageProps} />)
+                              )}
+                            </AclGuard>
+                          </Guard>
+                        </WindowWrapper>
+                      </MantineProvider>
+                    </ThemeComponent>
+                  );
+                } else {
+                  return (
+                    <ThemeComponent settings={settings}>
+                      <WindowWrapper>
+                        <Guard authGuard={authGuard} guestGuard={guestGuard}>
+                          <AclGuard aclAbilities={aclAbilities} guestGuard={guestGuard}>
+                            {/* Render 404 page without UserLayout */}
+                            {is404Page ? (
+                              <Component {...pageProps} />
+                            ) : (
+                              getLayout(<Component {...pageProps} />)
+                            )}
+                          </AclGuard>
+                        </Guard>
+                      </WindowWrapper>
+                    </ThemeComponent>
+                  );
+                }
               }}
             </SettingsConsumer>
           </SettingsProvider>

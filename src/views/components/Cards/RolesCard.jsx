@@ -96,7 +96,7 @@ const RolesCard = ({ role, reload, active }) => {
             </Box>
             <Box>
               <Typography as="p" variant="body2" textTransform={'capitalize'}>
-                {role?.role.toLowerCase()}
+                {role?.role && role?.role.toLowerCase()}
               </Typography>
             </Box>
           </Stack>
@@ -168,7 +168,7 @@ const RolesCard = ({ role, reload, active }) => {
             mt={5}
             // minHeight={'50px'}
           >
-            {active !== role.id && (
+            {active !== role.id && !role?.requested && (
               <Button
                 variant="contained"
                 size="small"

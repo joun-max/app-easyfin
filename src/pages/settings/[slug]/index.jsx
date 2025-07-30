@@ -6,13 +6,14 @@ import Link from 'next/link';
 import Imports from '@/views/pages/settings/Imports';
 import Translations from '@/layouts/components/Translations';
 import Page from '@/views/pages/activity/Page';
+import DocumentSettings from '@/views/pages/settings/DocumentSettings';
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity'];
+  const tabs = ['integrations', 'activity', 'documents'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
@@ -40,28 +41,56 @@ function SettingsSlug() {
             display: 'flex',
             flexDirection: downMd ? 'column' : 'row'
           }}>
-          {console.log('SLUG VALUE', tab)}
           <Tabs
             orientation={downMd ? 'horizontal' : 'vertical'}
             variant="scrollable"
             value={tab}
             onChange={handleChange}
-            aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}>
+            aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
+            sx={{ minWidth: '250px', alignItems: 'left', textAlign: 'left' }}>
             <Tab
               label={<Translations text="INTEGRATIONS" />}
               component={Link}
               href="/settings/integrations"
               {...a11yProps(0)}
+              sx={{ alignItems: 'start', textTransform: 'initial' }}
             />
             <Tab
-              label={<Translations text="ACTIVITY" />}
+              label={<Translations text="COMMON.ACTIVITY" />}
               component={Link}
               href="/settings/activity"
               {...a11yProps(1)}
               sx={
                 downMd
-                  ? { borderBottom: tab === 1 ? '2px solid #1976d2' : 'none' }
-                  : { borderRight: tab === 1 ? '2px solid #1976d2' : 'none' }
+                  ? {
+                      borderBottom: tab === 1 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderRight: tab === 1 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
+            <Tab
+              label={<Translations text="DOCUMENT_SETTINGS" />}
+              component={Link}
+              href="/settings/documents"
+              {...a11yProps(2)}
+              sx={
+                downMd
+                  ? {
+                      borderBottom: tab === 2 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderRight: tab === 2 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
               }
             />
             {/* <Link href="/settings/imports">
@@ -76,6 +105,9 @@ function SettingsSlug() {
 
             <TabPanel value={tab} index={1}>
               <Page refresh={true} />
+            </TabPanel>
+            <TabPanel value={tab} index={2}>
+              <DocumentSettings />
             </TabPanel>
           </Box>
         </Box>

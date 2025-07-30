@@ -242,7 +242,6 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   async function onDragEnd(event) {
-    console.log('DRSG END', event);
     setActiveColumn(null);
     setActiveTask(null);
 
@@ -251,7 +250,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
     const activeId = active.id;
     const overId = over.id;
-    //  debugger
+
     const isActiveATask = active.data.current?.type === 'Task';
     // if (activeId === overId) return;
 
@@ -329,7 +328,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
       console.log(activeIndex, overIndex);
       setTasks((tasks) => {
         if (tasks[activeIndex].stage != tasks[overIndex].stage) {
-          // Fix introduced after video recording
+       
           tasks[activeIndex].stage = tasks[overIndex].stage;
           changeOrder(arrayMove(tasks, activeIndex, overIndex - 1));
 
@@ -372,3 +371,5 @@ function generateId() {
 }
 
 export default KanbanBoard;
+
+

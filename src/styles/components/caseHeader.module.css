@@ -1,0 +1,10 @@
+.case_file_header {
+  padding-top: 0rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--mantine-color-grey-2);
+}
+
+.logo {
+  width: auto;
+  height: 45px;
+}

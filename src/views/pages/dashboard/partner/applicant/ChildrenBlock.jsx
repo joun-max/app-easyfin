@@ -165,11 +165,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                 )}
               </Box>
             </Stack>
-            {console.log(
-              'childs',
-              childs,
-              applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId
-            )}
+           
             {childs && childs.length > 0 && (
               <>
                 {childs.map((item, index) => {
@@ -255,7 +251,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                               <Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
-                              {console.log(item?.referenceId, 'item?.referenceId')}
+                          
                               {(item?.referenceId === 'false' || !item?.referenceId) && (
                                 <Translations text="COMMON.NO_S" />
                               )}

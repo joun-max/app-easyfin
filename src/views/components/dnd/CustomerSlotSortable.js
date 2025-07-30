@@ -1,0 +1,117 @@
+import { useDraggable, useDroppable } from '@dnd-kit/core';
+import { CSS } from '@dnd-kit/utilities';
+import Slot from '@/views/components/atom/Slot';
+import styles from '@/styles/pages/main.module.css';
+import { Box, Flex, Button, Text } from '@mantine/core';
+import { useSortable } from '@dnd-kit/sortable';
+import CustomerSlotBlock from '@/views/pages/customerDocuments/CustomerSlotBlock';
+import Presents from '@/views/components/atom/Presents';
+import DropIndicator from '@/views/pages/customerDocuments/DropIndicator';
+import React from 'react';
+
+const CustomerSlotSortable = ({
+  name,
+  data,
+  id,
+  categoryId,
+  clickHandler,
+  active,
+  removeSlotItem,
+  activeDragItem,
+  overId,
+  contextMenu,
+  setContextMenu
+}) => {
+  // Sortable behavior for the category
+  const {
+    attributes,
+    listeners,
+    setNodeRef: setSortableRef,
+    transform,
+    transition,
+    isDragging
+  } = useSortable({
+    id: id,
+
+    data: {
+      type: 'customerSlotSorting',
+      categoryId,
+      name
+    }
+  });
+
+
+  const {
+    setNodeRef: setDropableRef,
+
+    isOver,
+    type
+  } = useDroppable({
+    id: id,
+    data: {
+      slotId: id,
+      categoryId,
+      accepts: ['slotGroup:presents:uploadedDocument'],
+      depth: 1
+    }
+  });
+
+  const isAccepted =
+    isOver &&
+    activeDragItem?.type &&
+    ['slotGroup:presents:uploadedDocument'].includes(activeDragItem?.type);
+  const isHighlighted = isAccepted || active?.id === id;
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+    cursor: true ? 'grab' : 'no-drop',
+    borderRadius: '4px',
+    border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent'
+  };
+
+  return (
+    <div
+      ref={(node) => {
+        setSortableRef(node);
+      }}
+      style={
+        isDragging
+          ? {
+              minHeight: '3.15rem',
+              border: '2px solid var(--mantine-color-brand-5)',
+              transform: CSS.Transform.toString(transform),
+              transition,
+              opacity: 0.3
+            }
+          : style
+      }
+      {...attributes}
+      {...listeners}
+      onClick={() => clickHandler(id, categoryId, data)}>
+      <div ref={setDropableRef}>
+        {overId === data.id &&
+          isOver &&
+          activeDragItem?.categoryId === data?.preset?.categoryId &&
+          activeDragItem?.type &&
+          ['slotGroup:presents'].includes(activeDragItem?.type) && (
+            <DropIndicator isOver={overId === data.id} />
+          )}
+        <Presents
+          active={active}
+          activeDragItem={activeDragItem}
+          id={id}
+          name={name}
+          removeSlotItem={removeSlotItem}
+          categoryId={categoryId}
+          presetId={id}
+          status={data?.status}
+          contextMenu={contextMenu}
+          setContextMenu={setContextMenu}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default CustomerSlotSortable;

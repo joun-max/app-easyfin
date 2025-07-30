@@ -66,10 +66,10 @@ export const getChangedValues = (obj1, obj2) => {
 
 export const formatAddress = (address = {}) => {
   const { address1, street, city, zipCode, country } = address;
-
+  const houseNo = address?.building;
   const parts = [
     address1 && address1.trim(),
-    street && street.trim(),
+    `${street && street.trim()} ${houseNo}`,
     city && city.trim(),
     country && countries.find((item) => item.code3 === country.trim())?.label,
     zipCode && zipCode.toString()
@@ -614,7 +614,7 @@ export const compareObjectsWithoutID = (obj1 = {}, obj2 = {}, a) => {
 
 // export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
 //   // if (!arr1 || arr1.length <= 0) {
-//   //   // debugger;
+//   //   ;
 
 //   //   // Return true if arr1 is empty (considered different if no items to compare)
 //   //   return true;

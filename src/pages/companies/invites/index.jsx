@@ -105,4 +105,5 @@ const Invites = () => {
 };
 Invites.getLayout = (page) => <BlankLayoutWithAppBar>{page}</BlankLayoutWithAppBar>;
 Invites.guestGuard = false;
+Invites.authGuard = true;
 export default Invites;

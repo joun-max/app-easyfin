@@ -104,5 +104,7 @@ const Onboarding = () => {
   );
 };
 Onboarding.getLayout = (page) => <BlankLayoutWithAppBar>{page}</BlankLayoutWithAppBar>;
-Onboarding.guestGuard = false;
+
+Onboarding.guestGuard = true;
+Onboarding.authGuard = false;
 export default Onboarding;

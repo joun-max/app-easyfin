@@ -187,7 +187,6 @@ const CustomerList = () => {
   };
 
   const searchGlobal = (val) => {
-    // // debugger;
     if (searchQuery.length >= 3 || val.length >= 3) {
       const updatedQuery = { ...route.query, q: val || searchQuery }; // Keep existing queries and add/update `q`
 

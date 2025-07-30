@@ -330,7 +330,6 @@ const NewApplicants = ({ customers, partners }) => {
   };
 
   const handleVisibility = async (row) => {
-    // debugger;
     try {
       let visibility = row?.visibility === false ? true : false;
       setSavingLoading(true);
@@ -504,7 +503,6 @@ const NewApplicants = ({ customers, partners }) => {
                 rowCount={rows.length}
               />
               <TableBody>
-                {console.log('rows.length', rows.length, totalRow)}
                 {rows.map((row, index) => {
                   const isItemSelected = selected.includes(row.id);
                   const labelId = `enhanced-table-checkbox-${index}`;
@@ -1088,7 +1086,8 @@ const NewApplicants = ({ customers, partners }) => {
                                 </MenuItem>
                                 <Link
                                   href={`${configs.api}/customers/${row?.id}/generate-pdf`}
-                                  target="_blank">
+                                  target="_blank"
+                                  style={{ display: 'block' }}>
                                   <MenuItem
                                     sx={{ paddingLeft: '0.6rem' }}
                                     onClick={(e) => {
@@ -1103,6 +1102,26 @@ const NewApplicants = ({ customers, partners }) => {
                                       style={{ marginRight: '8px' }}
                                     />
                                     Neue Selbstauskunft
+                                  </MenuItem>
+                                </Link>
+                                <Link
+                                  href={`/manage/documents/${row?.id}`}
+                                  target="_blank"
+                                  style={{ display: 'block' }}>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="teenyicons:pdf-outline"
+                                      width="18px"
+                                      height="18px"
+                                      style={{ marginRight: '8px' }}
+                                    />
+                                    Unterlagenliste
                                   </MenuItem>
                                 </Link>
                                 <MenuItem
@@ -1157,7 +1176,7 @@ const NewApplicants = ({ customers, partners }) => {
           <Backdrop open={savingLoading}>
             <CircularProgress />
           </Backdrop>
-          {console.log(469786446, page)}
+
           <TablePagination
             labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
             labelDisplayedRows={({ from, to, count }) =>
