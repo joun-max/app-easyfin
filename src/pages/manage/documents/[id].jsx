@@ -86,7 +86,7 @@ const DocumentManagement = () => {
       } else {
         toast.error(res?.data?.error?.message || 'Failed to upload files');
       }
-      dispatch(setUploadLoading(false));
+      // dispatch(setUploadLoading(false));
     } catch (error) {
       toast.error(error);
     } finally {

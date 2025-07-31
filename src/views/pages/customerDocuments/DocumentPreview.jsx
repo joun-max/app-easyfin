@@ -23,7 +23,7 @@ import {
 import { toast } from 'react-toastify';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { setFetchLoading, setPageDocuments } from '@/redux/slices/documentSlice';
+import { setFetchLoading, setPageDocuments, setUploadLoading } from '@/redux/slices/documentSlice';
 
 const DocumentPreview = ({
   // documents,
@@ -92,10 +92,7 @@ const DocumentPreview = ({
     e.preventDefault();
     e.stopPropagation();
 
-    // Avoid flicker when hovering child elements
-    if (!e.currentTarget.contains(e.relatedTarget)) {
-      setIsDraggingFile(false);
-    }
+    setIsDraggingFile(false);
   };
 
   const handleDrop = (e) => {
@@ -116,10 +113,12 @@ const DocumentPreview = ({
       setIsDraggingFile(false);
       uploadSlotDocument(formData);
     }
+    setIsDraggingFile(false);
     // process files
   };
 
   const uploadSlotDocument = async (formData) => {
+    dispatch(setUploadLoading(true));
     try {
       setLoading(true);
       if (activeCustomerSlotItem) {
@@ -143,6 +142,7 @@ const DocumentPreview = ({
     } finally {
       setLoading(false);
       setIsDraggingFile(false);
+      dispatch(setUploadLoading(false));
     }
   };
 

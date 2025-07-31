@@ -71,7 +71,7 @@ const GridList = ({
 
         {isDocument && !loading && (
           <Stack align="center" justify="center" gap={'xs'}>
-            <div style={{ position: 'relative', minHeight: '60px', width: '100px' }}>
+            <div style={{ position: 'relative', minHeight: '60px' }}>
               <img
                 id={`doc_preview_${doc?.id}`}
                 onLoad={() => setImageLoading(false)}

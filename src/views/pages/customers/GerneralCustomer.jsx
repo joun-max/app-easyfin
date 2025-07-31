@@ -353,7 +353,7 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
               </option>
               {countries.map((country) => {
                 return (
-                  <option value={country.code} key={country.code}>
+                  <option value={country.code} key={country.code3}>
                     {country.label}
                   </option>
                 );

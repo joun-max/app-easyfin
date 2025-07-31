@@ -85,7 +85,7 @@ const CustomerSlotCategorySortable = ({
       {...listeners}
       className="Sortable">
       <Stack
-        gap={'sm'}
+        
         key={slt?.id}
         className={`dropable ${styles.main_cat}`}
         ref={setDropableRef}>
@@ -115,7 +115,7 @@ const CustomerSlotCategorySortable = ({
             </Box>
           </Flex>
         </div>
-        <Stack gap={'sm'} style={collapeGroup[slt.id] ? { display: 'none' } : { display: 'flex' }}>
+        <Stack gap={"0px"} style={collapeGroup[slt.id] ? { display: 'none' } : { display: 'flex' }}>
           {slt && !Array.isArray(slt?.documentSlots) && (
             <Box
               style={{

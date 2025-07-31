@@ -103,13 +103,15 @@ export const getCustomerDucumentList = async (caseid) => {
         }
       }
     );
+  
+
     return {
       data: response.data,
       error: null
     };
   } catch (error) {
-    const message = error?.response?.data?.message || error.message || 'Unknown error';
-
+    const message = error?.response?.data?.message || error?.response?.data?.error?.code || 'Unknown error';
+ console.log('RESO', error);
     // Optional: log it, or send to Sentry, etc.
     // console.error('getAllModules failed:', message);
 

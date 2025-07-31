@@ -63,6 +63,7 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
               src={doc?.rotationMedia[`_${doc?.rotation}`]?.mediaId?.url}
               alt={doc?.mediaId?.name}
               fill={1}
+              objectFit="contain"
             />
           </div>
           <div className={Styles.prev_image_caption}>

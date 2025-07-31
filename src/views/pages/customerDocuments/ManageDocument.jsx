@@ -73,6 +73,7 @@ const ManageDocument = () => {
   const documents = useSelector((state) => state.document.uploadedDocument);
   const pageDocument = useSelector((state) => state.document.pageDocuments);
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
+  const uploadLoading = useSelector((state) => state.document.loading.upload);
   const outClickRef = useClickOutside(() => clickAwayHandler());
   const customerDocumentListRef = React.useRef([]);
   useEffect(() => {
@@ -148,7 +149,7 @@ const ManageDocument = () => {
         list: pagesList
       });
       if (res && res.data?.success) {
-        toast.success('Updated sorting of pages');
+        // toast.success('Updated sorting of pages');
         return true;
       } else {
         toast.error(res?.data?.error?.message || 'Failed to update ');
@@ -255,7 +256,9 @@ const ManageDocument = () => {
         setCustomerDocumentList(response?.data?.data);
       } else {
         console.log('sssssssssss', response);
-        toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
+        if (response?.error?.message !== 'ALREADY_PROCESSING') {
+          toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
+        }
       }
     } catch (error) {
       console.log('aaaaaaaaa', error);
@@ -685,6 +688,7 @@ const ManageDocument = () => {
               </Flex>
 
               <Flex gap="xs" align="center" direction="row">
+                {uploadLoading && <CircularProgress size={17} />}
                 {!downloadLoading ? (
                   <Button
                     variant="transparent"

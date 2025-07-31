@@ -21,7 +21,8 @@ import {
   IconButton,
   Autocomplete,
   TextField,
-  Alert
+  Alert,
+  FormHelperText
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
@@ -70,6 +71,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
   const [relatedCustomer, setRelatedCustomer] = useState([]);
   const [allCustomer, setAllCustomer] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [sameCustomerError, setSameCustomerError] = useState(null);
 
   const getNewCustomer = (data, existingCustomer = false) => {
     if (data?.error) {
@@ -229,7 +231,8 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
     let ap2Id = selectedCustomer?.profileId || selectedCustomer?._id;
     if (ap1Id && ap2Id) {
       if (ap1Id.toString() === ap2Id.toString()) {
-        toast.error('Kunde existiert als Antragsteller 1');
+        setSameCustomerError('Kunde existiert als Antragsteller 1');
+
         return false;
       }
     }
@@ -391,7 +394,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
 
   const handle2ApplicantChange = (event, newValue) => {
     setSelectedCustomer(newValue);
-
+    setSameCustomerError(null);
     // if (newValue?.value === '_newCustomer') {
     //   setOpenGeneralCustomer(true);
     // }
@@ -2148,6 +2151,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                           renderInput={(params) => <TextField {...params} variant="outlined" />}
                           isOptionEqualToValue={(option, value) => option.value === value?.value}
                         />
+                        <FormHelperText error>{sameCustomerError}</FormHelperText>
                       </FormControl>
                     </Box>
                   )}

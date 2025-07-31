@@ -7,7 +7,6 @@ import { TextField } from '@mui/material';
 import { toast } from 'react-toastify';
 import { editDocumentSlot } from '@/services/api';
 
-
 const Presents = ({
   id,
   active,
@@ -18,12 +17,13 @@ const Presents = ({
   presetId,
   status,
   contextMenu,
-  setContextMenu
+  setContextMenu,
+  border
 }) => {
   const containerRef = React.useRef(null);
   const [editSlot, setEditSlot] = useState(null);
   const [editSlotValue, setEditSlotValue] = useState(name);
-  
+
   const slotEdithandler = (slotId, value) => {
     if (slotId) {
       setEditSlot(slotId);
@@ -48,7 +48,6 @@ const Presents = ({
 
       if (res && res?.data?.success) {
         setEditSlot(null);
-    
       } else {
         toast.error('Failed to update name');
       }
@@ -85,7 +84,7 @@ const Presents = ({
   const isContextOpen = contextMenu?.visible && contextMenu?.id === id;
 
   return (
-    <div className={styles.fixed_slot}>
+    <div className={styles.fixed_slot} style={{ border: border }}>
       <Box px={'md'} py={'sm'} onContextMenu={handleContextMenu}>
         <Flex direction="row" align={'center'} gap={'md'}>
           <Flex align={'center'}>

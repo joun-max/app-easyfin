@@ -28,9 +28,7 @@ const UploadedDoc = () => {
         } else {
           toast.error(res?.data?.error?.message || 'Failed to fetch documents');
         }
-      } else {
-        toast.error('Case id on route not found');
-      }
+      } 
     } catch (error) {
       toast.error(error?.message || error);
     } 

@@ -40,7 +40,6 @@ const CustomerSlotSortable = ({
     }
   });
 
-
   const {
     setNodeRef: setDropableRef,
 
@@ -66,8 +65,7 @@ const CustomerSlotSortable = ({
     transition,
     opacity: isDragging ? 0.5 : 1,
     cursor: true ? 'grab' : 'no-drop',
-    borderRadius: '4px',
-    border: isHighlighted ? '2px solid var(--mantine-color-brand-5)' : '2px solid transparent'
+    borderRadius: '4px'
   };
 
   return (
@@ -79,7 +77,7 @@ const CustomerSlotSortable = ({
         isDragging
           ? {
               minHeight: '3.15rem',
-              border: '2px solid var(--mantine-color-brand-5)',
+              // border: '2px solid var(--mantine-color-brand-5)',
               transform: CSS.Transform.toString(transform),
               transition,
               opacity: 0.3
@@ -90,13 +88,21 @@ const CustomerSlotSortable = ({
       {...listeners}
       onClick={() => clickHandler(id, categoryId, data)}>
       <div ref={setDropableRef}>
-        {overId === data.id &&
-          isOver &&
-          activeDragItem?.categoryId === data?.preset?.categoryId &&
-          activeDragItem?.type &&
-          ['slotGroup:presents'].includes(activeDragItem?.type) && (
-            <DropIndicator isOver={overId === data.id} />
-          )}
+        <div
+          style={{
+            opacity:
+              overId === data.id &&
+              isOver &&
+              activeDragItem?.categoryId === data?.preset?.categoryId &&
+              activeDragItem?.type &&
+              ['slotGroup:presents'].includes(activeDragItem?.type)
+                ? 1
+                : 0,
+            transition: 'opacity 0.2s ease-in-out',
+            pointerEvents: 'none'
+          }}>
+          <DropIndicator isOver={overId === data.id} />
+        </div>
         <Presents
           active={active}
           activeDragItem={activeDragItem}
@@ -108,6 +114,11 @@ const CustomerSlotSortable = ({
           status={data?.status}
           contextMenu={contextMenu}
           setContextMenu={setContextMenu}
+          border={
+            isHighlighted || isDragging
+              ? '2px solid var(--mantine-color-brand-5)'
+              : '2px solid transparent'
+          }
         />
       </div>
     </div>
