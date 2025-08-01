@@ -151,7 +151,10 @@ const Presents = ({
           {!editSlot && (
             <Box>
               <div className={styles.presents_edit}>
-                <Button variant="transparent" onClick={() => slotEdithandler(id, name)}>
+                <Button
+                  variant="transparent"
+                  onClick={() => slotEdithandler(id, name)}
+                  style={{ padding: 0 }}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width={12}

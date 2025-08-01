@@ -241,6 +241,7 @@ const DocumentPreview = ({
   }, [callRotation]);
 
   const updateRotationHandler = async (rotateAng) => {
+     setSingleLoading(activeDocument?.id);
     try {
       let res = await rotateDocumentPage(activeDocument?.id, {
         rotation: rotateAng
@@ -265,6 +266,7 @@ const DocumentPreview = ({
       toast.error(error?.message || 'An error occurred while fetching catalog');
     } finally {
       setSingleLoading(null);
+      
     }
   };
 

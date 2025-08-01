@@ -1,6 +1,6 @@
 import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
-import axios from 'axios';
+import api from '@/libs/axios';
 import { handleError } from '../Errors';
 // Common options for axios requests
 const getAxiosOptions = () => ({
@@ -19,7 +19,7 @@ export const getPartnerProfile = (id) => {
     }
   };
 
-  return axios
+  return api
     .get(`${configs.api}/partners/${id}/profile`, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -38,7 +38,7 @@ export const getPartnerApprovedProfile = (id) => {
     }
   };
 
-  return axios
+  return api
     .get(`${configs.api}/partners/${id}/approved/show`, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -58,7 +58,7 @@ export const saveBasicInfo = (id, data) => {
     }
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/profileUpdate`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -78,7 +78,7 @@ export const updateProfilePicture = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/profile-picture`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -88,7 +88,7 @@ export const updateProfilePicture = (id, data) => {
 export const deleteProfilePicture = (id, data) => {
   const options = getAxiosOptions();
 
-  return axios
+  return api
     .delete(`${configs.api}/partners/${id}/delete/profile-picture`, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -105,7 +105,7 @@ export const uploadProvisionDoc = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadCurrentProvisionProof`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -121,7 +121,7 @@ export const uploadBaufinexStatus = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadBaufinexStatus`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -137,7 +137,7 @@ export const uploadForumStatus = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadForumStatus`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -153,7 +153,7 @@ export const uploadCompanyLogo = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadCompanyLogo`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -169,7 +169,7 @@ export const uploadBuildingPicture = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadBuildingPicture`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -186,7 +186,7 @@ export const uploadCreditScore = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadCreditCardDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -202,7 +202,7 @@ export const uploadPoliceCertificate = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadCriminalRecordDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -218,7 +218,7 @@ export const uploadTradeRegisterDoc = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadTradeRegisterDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -234,7 +234,7 @@ export const uploadPhotoIdDoc = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadPhotoIdDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -250,7 +250,7 @@ export const uploadInsuranceDoc = (id, data) => {
     timeout: 10000 // Set a timeout of 10 seconds
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/uploadInsuranceDoc`, data, options)
     .then((res) => res.data)
     .catch((err) => {

@@ -1,4 +1,4 @@
-import api from '../libs/axios';
+import api from '@/libs/axios';
 import LocalServices from '@/services/LocalServices';
 
 export const getCustomerData = async (caseId) => {
