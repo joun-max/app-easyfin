@@ -118,7 +118,14 @@ const EffectiveIncreasingCost = ({ submitForms, setSubmitForms }) => {
         </AccordionSummary>
         <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
           <Typography as="p" variant="label3" mb={4}>
-            Effektivzinsbeeinflussende Kosten Möchtest du Anpassungen nach PAngV vornehmen?
+            Effektivzinsbeeinflussende Kosten{' '}
+            <Typography
+              as="span"
+              fontWeight={400}
+              variant="label3"
+              sx={{ display: 'inline !important' }}>
+              Möchtest du Anpassungen nach PAngV vornehmen?
+            </Typography>
           </Typography>
           <form onSubmit={formik.handleSubmit} style={{ background: '#f4f2f2', padding: '4px' }}>
             <Grid container columnSpacing={4} rowSpacing={2} flexWrap="wrap">

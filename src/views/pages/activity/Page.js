@@ -171,7 +171,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                                     width: '100%',
                                     height: '100%',
                                     borderRadius: '50%',
-                                    objectFit: 'cover'
+                                    objectFit: 'contain'
                                   }}
                                 />
                               </TimelineDot>
@@ -291,7 +291,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                                     width: '100%',
                                     height: '100%',
                                     borderRadius: '50%',
-                                    objectFit: 'cover'
+                                    objectFit: 'contain'
                                   }}
                                 />
                               </TimelineDot>
@@ -410,7 +410,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                                           width: '100%',
                                           height: '100%',
                                           borderRadius: '50%',
-                                          objectFit: 'cover'
+                                          objectFit: 'contain'
                                         }}
                                       />
                                     </TimelineDot>

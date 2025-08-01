@@ -24,6 +24,7 @@
   "side_li_two": "Gern rufen wir Sie zur gewünschten Zeit zurück und nehmen Ihre Anfrage entgegen.",
   "DESCRIPTION": "Beschreibung",
   "ADDITIONAL_INFORMATION": "Zusatzangaben",
+  "DOCUMENT_SETTINGS": "Unterlageneinstellungen",
   "MENU": {
     "HOME": "Dashboard",
     "LOAN_APPLICATION": "Kreditantrag",
@@ -79,12 +80,12 @@
     "AGENT_INFO": "Vermittlerinformationen",
     "BASIC_NFO": "Basis Informationen",
     "CONTACT": "Kontakt",
-    "ACTIVITY": "AKTIVITÄT",
-    "INVITED_BY":"Eingeladen von",
-    "INVITES":"Einladungen",
-    "INVITE":"Einladen",
-    "NEW":"einladen",
-    "SEARCH":"Suchen",
+    "ACTIVITY": "Tätigkeit",
+    "INVITED_BY": "Eingeladen von",
+    "INVITES": "Einladungen",
+    "INVITE": "Einladen",
+    "NEW": "einladen",
+    "SEARCH": "Suchen",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -162,6 +163,14 @@
     "option5": "Erlaubnispflicht nach § 34d Absatz 6 GewO",
     "option6": "Gebundene Versicherungsvertreter nach § 34d Absatz 7 Nummer 1 GewO",
     "option7": "Annexvermittler nach § 34d Absatz 8 GewO"
+  },
+  "ANGEBOT": {
+    "REAL_ESTATE_MORTGAGE": "Immobilienhypothek",
+    "PRIVATE_LOAN": "Privatkredit",
+    "COMPANY_LOAN": "Firmenkredit",
+    "POWER_AND_GAS": "Strom und Gas",
+    "HEALTH_TRAVEL_INSURANCE": "Kranken-/Reiseversicherung",
+    "MISCELLANEOUS": "Sonstiges"
   },
   "ERRORS": {
     "INVALID_EMAIL": "Ungültige E-Mail",
@@ -625,7 +634,9 @@
       "FORWARD_LOAN": "Forwarddarlehen",
       "PERSONAL_LOAN": "Privatdarlehen",
       "VARIABLE_LOAN": "Variables Darlehen",
-      "CONSTANT_LOAN": "Kombinationsdarlehen Konstant"
+      "CONSTANT_LOAN": "Kombinationsdarlehen Konstant",
+      "BUILDING_SOCITY_LOAN": "Bauspardarkehen",
+      "BRIDGE_FINANCE": "Zwischenfinanzierung"
     },
     "FINANCING_REQUEST": "Finanzierungswunsch",
     "OVERFINANCING": "Überfinanzierung",

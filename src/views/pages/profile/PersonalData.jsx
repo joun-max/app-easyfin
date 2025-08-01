@@ -21,7 +21,7 @@ function PersonalData() {
   const { user } = useAuth();
   const router = useRouter();
   const { q, slug } = router.query;
-
+  const [reload, setReload] = useState(false);
   const [expanded, setExpanded] = React.useState('panel1');
 
   const handleChange = (panel) => (event, newExpanded) => {
@@ -68,7 +68,7 @@ function PersonalData() {
 
   useEffect(() => {
     getData();
-  }, []);
+  }, [reload]);
 
   return (
     <>
@@ -106,7 +106,7 @@ function PersonalData() {
         handleChange={handleChange}
         id="dokumente"
         header="Dokumente">
-        <Documents profileData={userData} user={user} profileId={profileId} />
+        <Documents profileData={userData} user={user} profileId={profileId} setReload={setReload} />
       </AccordianComp>
       <AccordianComp
         expanded={expanded}

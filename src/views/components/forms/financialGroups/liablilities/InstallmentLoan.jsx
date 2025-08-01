@@ -97,13 +97,7 @@ function InstallmentLoan({ closeSideBar }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(
-        'rerender',
-       
-          formik.values.installmentLoans,
-          importData?.households?.['0']?.financialSituation?.liabilities?.installmentLoans
-        
-      )}
+      
       <Grid container spacing={4}>
         {mergeAndShowDifferences(
           formik.values.installmentLoans,

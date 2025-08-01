@@ -246,10 +246,16 @@ function ExportToEuropace({ application, close }) {
             return newProgress;
           });
         } else {
+          if (res && !res.success && res?.data?.error) {
+            toast.error(res?.data?.error?.message, {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Export to europace failed', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
           // Handle failure case
-          toast.error('Export to europace failed', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
 
           // Update progress with error
           setExportProgress((prevProgress) => {
@@ -431,9 +437,15 @@ function ExportToEuropace({ application, close }) {
               };
               return newProgress;
             });
-            toast.error('Exported to europace failed', {
-              position: toast.POSITION.BOTTOM_LEFT
-            });
+            if (res && !res.success && res?.data?.error) {
+              toast.error(res?.data?.error?.message, {
+                position: toast.POSITION.BOTTOM_LEFT
+              });
+            } else {
+              toast.error('Export to europace failed', {
+                position: toast.POSITION.BOTTOM_LEFT
+              });
+            }
           }
         } catch (error) {
           setSaveLoading(false);

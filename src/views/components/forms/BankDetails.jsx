@@ -87,7 +87,7 @@ function BankDetails({ submitForms, setSubmitForms }) {
   };
   return (
     <form>
-      {console.log('OWNER', owners)}
+   
       <Grid container spacing={4}>
         <Grid item xs={12} sm={5}>
           <Typography as="label" variant="label1" mb={1}>

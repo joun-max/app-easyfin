@@ -110,7 +110,6 @@ function CreateLoan({ close, customers, reload, partners, tree }) {
   };
 
   const getAdvisorName = () => {
-    // debugger;
     let match = partners.find((partner) => partner?.id === formik.values?.advisor);
 
     if (match) {

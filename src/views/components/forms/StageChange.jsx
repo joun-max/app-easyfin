@@ -18,6 +18,7 @@ import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 
 const StageChange = ({ application, close, reload }) => {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
   const initialValue = {
     stage: ''
   };
@@ -35,7 +36,13 @@ const StageChange = ({ application, close, reload }) => {
   });
 
   const submitForm = async (values) => {
+    let old_stage = application?.stage;
+    if (old_stage === values?.stage) {
+      setError('Application is on same stage as you have selected');
+      return false;
+    }
     setLoading(true);
+    setError(null);
     try {
       let res = await loanApplicationStageApi({ id: application.id, stage: values.stage });
       if (res && res.success) {
@@ -71,6 +78,7 @@ const StageChange = ({ application, close, reload }) => {
             })}
         </Select>
         <FormHelperText error>{formik.touched.stage && formik.errors.stage}</FormHelperText>
+        {error && <FormHelperText error>{error}</FormHelperText>}
       </FormControl>
       <Box
         textAlign="right"

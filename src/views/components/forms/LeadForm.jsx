@@ -71,7 +71,7 @@ function LeadForm({ close, reload }) {
       .then((res) => {
         if (res && res.success) {
           if (values.doFillLoan) {
-            createApplication(values, res.message);
+            createApplication(values, res.data.customer);
           } else {
             toast.success('Customer created successfully', {
               position: toast.POSITION.BOTTOM_LEFT
@@ -149,7 +149,7 @@ function LeadForm({ close, reload }) {
             : undefined
       }
     };
-    CreateLoanApplicationApi(data.roleId, sentData)
+    CreateLoanApplicationApi(data._id, sentData)
       .then((res) => {
         if (res && res.success) {
           toast.success('Loan application created successfully', {

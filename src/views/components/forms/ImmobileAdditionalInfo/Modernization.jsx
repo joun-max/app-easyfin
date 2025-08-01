@@ -126,8 +126,8 @@ const Modernization = ({ submitForms, setSubmitForms }) => {
           </Box>
         </AccordionSummary>
         <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
-          <Typography as="p" variant="label3" mb={4}>
-            Effektivzinsbeeinflussende Kosten Möchtest du Anpassungen nach PAngV vornehmen?
+          <Typography as="p" variant="label3" mb={4} fontWeight={400}>
+            Umfang der bereits durchgeführten oder anstehenden Modernisierungen
           </Typography>
           <form onSubmit={formik.handleSubmit} style={{ background: '#f4f2f2', padding: '4px' }}>
             <Grid container columnSpacing={4} rowSpacing={2} flexWrap="wrap">

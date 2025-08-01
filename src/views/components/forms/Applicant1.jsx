@@ -34,8 +34,10 @@ import ShortUniqueId from 'short-unique-id';
 // import { zipCity } from '@/data/zipCity';
 import moment from '@/utils/momentWithLocale';
 import FieldWithTooltip from '../FieldWithTooltip';
+import Link from 'next/link';
+import ApplicantUser from '@/images/svgComp/ApplicantUser';
 
-function Applicant1({ submitForms, setSubmitForms, collectData }) {
+function Applicant1({ submitForms, setSubmitForms, collectData, LoanCustmerId }) {
   const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
   const firstApplicantNewData = importData?.households?.[0]?.applicants?.firstApplicant;
   const uid = new ShortUniqueId();
@@ -48,9 +50,9 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
   const fetchZipCityData = async (plz, setState) => {
     const response = await fetch('/data/zipCity.json');
     const zipCityR = await response.json();
-    console.log('zipCity', zipCityR);
+
     const filtered = zipCityR.filter((item) => item.PLZ === plz);
-    console.log(filtered);
+
     setState(filtered);
   };
 
@@ -71,6 +73,25 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
       if (submitForms) collectData('firstApplicant', { ...values, referenceId: ranDomId });
     }
   });
+
+  useEffect(() => {
+    if (applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId) {
+      formik.setFieldValue('externalId', LoanCustmerId);
+      setApplicantData((prevState) => ({
+        ...prevState,
+        households: prevState.households.map((household) => ({
+          ...household,
+          applicants: {
+            ...household.applicants, // Preserve other applicants data
+            firstApplicant: {
+              ...household.applicants?.firstApplicant,
+              externalId: LoanCustmerId
+            }
+          }
+        }))
+      }));
+    }
+  }, []);
 
   useEffect(() => {
     const plz = formik.values?.livingSituation?.address?.plz;
@@ -104,8 +125,18 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
 
   return (
     <>
-      <Typography as="p" fontWeight={600} mb={2}>
-        <Translations text="APPLICANT" /> 1
+      <Typography
+        as="p"
+        fontWeight={600}
+        mb={2}
+        sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+        <Translations text="APPLICANT" /> 1{' '}
+        {applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId && (
+          <Link
+            href={`/customers/${applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId}/overview`}>
+            <ApplicantUser width={30} height={30} />
+          </Link>
+        )}
       </Typography>
       <form>
         <Box className="applicant_form bg_main " mt={-0.5} sx={{ background: '#fff' }}>
@@ -265,7 +296,6 @@ function Applicant1({ submitForms, setSubmitForms, collectData }) {
               </FieldWithTooltip>
             </Grid>
             <Grid item xs={12} sm={3}>
-              {console.log(formik.values?.personData?.dob, firstApplicantNewData?.personData?.dob)}
               <FieldWithTooltip
                 action={switchValueAction}
                 name={`personData.dob`}

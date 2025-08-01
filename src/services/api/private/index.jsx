@@ -1,55 +1,54 @@
 import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
-import axios from 'axios';
-import { useRouter } from 'next/router';
+import api from '@/libs/axios';
 
-axios.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const originalRequest = error.config;
+// axios.interceptors.response.use(
+//   (response) => response,
+//   async (error) => {
+//     const originalRequest = error.config;
 
-    // Token expired - try refreshing
-    if (
-      error?.response?.status === 401 &&
-      error?.response?.data?.error?.code === 'TOKEN_EXPIRED' &&
-      !originalRequest._retry
-    ) {
-      originalRequest._retry = true;
+//     // Token expired - try refreshing
+//     if (
+//       error?.response?.status === 401 &&
+//       error?.response?.data?.error?.code === 'TOKEN_EXPIRED' &&
+//       !originalRequest._retry
+//     ) {
+//       originalRequest._retry = true;
 
-      const access_token = error?.response?.data?.data?.accessToken;
-      if (access_token) {
-        // Save token locally
-        LocalServices.setService('token', access_token);
+//       const access_token = error?.response?.data?.data?.accessToken;
+//       if (access_token) {
+//         // Save token locally
+//         LocalServices.setService('token', access_token);
 
-        // Update original request with new token
-        originalRequest.headers['Authorization'] = `Bearer ${access_token}`;
+//         // Update original request with new token
+//         originalRequest.headers['Authorization'] = `Bearer ${access_token}`;
 
-        // Retry original request
-        return axios(originalRequest);
-      } else {
-        redirectToLoginPage();
-        return Promise.reject(error);
-      }
-    }
+//         // Retry original request
+//         return api(originalRequest);
+//       } else {
+//         redirectToLoginPage();
+//         return Promise.reject(error);
+//       }
+//     }
 
-    // Token revoked - logout
-    if (error?.response?.status === 403 && error?.response?.data?.error?.code === 'TOKEN_REVOKED') {
-      redirectToLoginPage();
-      return Promise.reject(error);
-    }
+//     // Token revoked - logout
+//     if (error?.response?.status === 403 && error?.response?.data?.error?.code === 'TOKEN_REVOKED') {
+//       redirectToLoginPage();
+//       return Promise.reject(error);
+//     }
 
-    // All other errors
-    return Promise.reject(error);
-  }
-);
+//     // All other errors
+//     return Promise.reject(error);
+//   }
+// );
 
-function redirectToLoginPage() {
-  // Replace with your logic to redirect to the login page
-  localStorage.removeItem('userData');
-  localStorage.removeItem('accessToken');
+// function redirectToLoginPage() {
+//   // Replace with your logic to redirect to the login page
+//   localStorage.removeItem('userData');
+//   localStorage.removeItem('accessToken');
 
-  window.location.href = '/signin';
-}
+//   window.location.href = '/signin';
+// }
 
 export const validateToken = () => {
   const options = {
@@ -58,7 +57,7 @@ export const validateToken = () => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/validate-token`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -72,7 +71,7 @@ export const forceValidateToken = (token) => {
       Authorization: `Bearer ${token}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/validate-token`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -87,8 +86,8 @@ export const newroleApi = () => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .post(`${configs.api}/partner/create-role`, {}, options)
+  return api
+    .post(`${configs.api}/partners/create-role`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -101,8 +100,8 @@ export const quickPartner = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .post(`${configs.api}/partner/add-quick-partner`, data, options)
+  return api
+    .post(`${configs.api}/partners/add-quick-partner`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -114,8 +113,8 @@ export const rolesApi = () => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/partner/roles`, options)
+  return api
+    .get(`${configs.api}/partners/roles`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -127,8 +126,8 @@ export const invitesApi = () => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/partner/invites`, options)
+  return api
+    .get(`${configs.api}/partners/invites`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -140,8 +139,8 @@ export const acceptInvite = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .post(`${configs.api}/partner/acceptInvite/${data.inviteId}`, {}, options)
+  return api
+    .post(`${configs.api}/partners/acceptInvite/${data.inviteId}`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -153,8 +152,8 @@ export const rejectInvite = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/partner/rejectInvite/${data.inviteId}`, options)
+  return api
+    .get(`${configs.api}/partners/rejectInvite/${data.inviteId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -166,8 +165,8 @@ export const partnerOnboardingList = () => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/partner/onboardings`, options)
+  return api
+    .get(`${configs.api}/partners/onboardings`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -179,7 +178,7 @@ export const sendPartnerInviteApi = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/partners/invite`, data, options)
     .then((res) => {
       return res.data;
@@ -194,7 +193,7 @@ export const reSendPartnerInviteApi = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/resend-invite`, {}, options)
     .then((res) => {
       return res.data;
@@ -210,7 +209,7 @@ export const partnerInvitesApi = (page, q, limit) => {
     }
   };
 
-  return axios
+  return api
     .get(
       `${configs.api}/partners/list-invited?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
       options
@@ -228,7 +227,7 @@ export const deleteInvitesApi = (id) => {
     }
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/invite/${id}/delete`, {}, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -244,7 +243,7 @@ export const partnerAllActiveApi = () => {
     }
   };
 
-  return axios
+  return api
     .get(`${configs.api}/partners/all`, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -259,7 +258,7 @@ export const partnerActiveApi = (page, q, filters, limit = 10) => {
     }
   };
 
-  return axios
+  return api
     .post(
       `${configs.api}/partners/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
       filters,
@@ -271,7 +270,7 @@ export const partnerActiveApi = (page, q, filters, limit = 10) => {
     });
 };
 
-export const partnerRequestApi = (page) => {
+export const partnerRequestApi = (page, q, filters, limit = 10) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -279,8 +278,12 @@ export const partnerRequestApi = (page) => {
     }
   };
 
-  return axios
-    .get(`${configs.api}/partners/requests?page=${page}`, options)
+  return api
+    .post(
+      `${configs.api}/partners/requests?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      filters,
+      options
+    )
     .then((res) => res.data)
     .catch((err) => {
       return err.response;
@@ -295,11 +298,10 @@ export const showPartnerApi = (id) => {
     }
   };
 
-  return axios
+  return api
     .get(`${configs.api}/partners/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => {
-      console.log('ERRRRR', err);
       if (err.response) {
         return err.response.data;
       } else {
@@ -316,7 +318,7 @@ export const PartnerStatusApi = (id, status) => {
     }
   };
 
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/statusUpdate`, status, options)
     .then((res) => res.data)
     .catch((err) => {
@@ -341,7 +343,7 @@ export const switchDashboard = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/switch-dashboard/${id}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -360,7 +362,7 @@ export const InviteCustomerApi = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/customers/invite`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -380,7 +382,7 @@ export const CreateLoanApplicationApi = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/customers/${id}/create-loan-application`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -399,7 +401,7 @@ export const loanApplicationApi = (page, q, filters, limit = 25) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(
       `${configs.api}/loan-applications/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
       filters,
@@ -421,7 +423,7 @@ export const loanApplicationKanbanViewApi = (page, q, filters, limit = 25) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(
       `${configs.api}/loan-applications/kanban?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
       filters,
@@ -444,7 +446,7 @@ export const loanApplicationStageApi = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/loan-applications/kanban/update-stage`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -463,7 +465,7 @@ export const loanApplicationOrderApi = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/loan-applications/kanban/update-order`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -482,7 +484,7 @@ export const showLoanApplicationApi = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/loan-applications/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -500,7 +502,7 @@ export const saveLoanApplicationApi = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .patch(`${configs.api}/loan-applications/${id}/save`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -518,7 +520,7 @@ export const reAssignAgent = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/loan-applications/${id}/update-agent`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -537,7 +539,7 @@ export const visibilityLoanApp = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/loan-applications/${id}/visibility`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -555,7 +557,7 @@ export const archiveLoanApp = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .delete(`${configs.api}/loan-applications/${id}/archive`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -573,7 +575,7 @@ export const undoArchiveLoanApp = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/loan-applications/${id}/undo-archive`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -592,7 +594,7 @@ export const deleteLoanApp = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .delete(`${configs.api}/loan-applications/${id}/delete`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -604,15 +606,15 @@ export const deleteLoanApp = (id) => {
  * All Customer list
  *
  */
-export const allCustomerApi = () => {
+export const allCustomerApi = (getData = false) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/customers/all`, options)
+  return api
+    .get(`${configs.api}/customers/all?getData=${getData}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -630,7 +632,7 @@ export const customersListApi = (page, q, filters, limit) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/customers/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -649,7 +651,7 @@ export const customerShowApi = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/customers/${id}/show`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -668,7 +670,7 @@ export const customerLoansApi = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/customers/${id}/loan-applications`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -689,7 +691,7 @@ export const exportToEuropaceApi = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/loan-applications/${id}/export-europace`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -710,7 +712,7 @@ export const recommendationApi = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/partners/recommend`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -730,7 +732,7 @@ export const partnerChangeStatusApi = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/partners/${id}/status-change`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -751,7 +753,7 @@ export const switchUser = (roleId, partnerId) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/switch-partner/${roleId}/${partnerId}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -771,7 +773,7 @@ export const getActivityLogs = (page, type) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .post(
       `${configs.api}/activity?page=${page.page}`,
       { moduleType: type, partner: page.partner },
@@ -780,63 +782,78 @@ export const getActivityLogs = (page, type) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
 /*
  *
  *
- * Leads
- *
+ * Archive application
  *
  */
-
-export const addLeads = (page, type) => {
+export const partnerArchive = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/lead/create?page=${page.page}`, options)
+  return api
+    .delete(`${configs.api}/partners/${id}/archive`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
 /*
  *
  *
- * Leads list
- *
+ * Document slot category
  *
  */
-
-export const getLeads = (page) => {
+export const slotCategoriesApi = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/lead/list?page=${page}`, options)
+  return api
+    .get(`${configs.api}/documents/slot-categories`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
 /*
  *
  *
- * Leads details
- *
+ * Customer slot creation
  *
  */
-
-export const leadDetails = (id) => {
+export const createCustomSlotDocument = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
-    .get(`${configs.api}/lead/${id}/details`, options)
+  return api
+    .post(`${configs.api}/documents/slot-group/${id}/add-custome-slot`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * delete  custome slot
+ *
+ */
+export const deleteCustomSlotDocument = (id, presetid) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/documents/slot-group/${id}/delete-slot/${presetid}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+

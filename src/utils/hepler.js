@@ -64,12 +64,12 @@ export const getChangedValues = (obj1, obj2) => {
   return changedValues;
 };
 
-export const formatAddress = (address) => {
+export const formatAddress = (address = {}) => {
   const { address1, street, city, zipCode, country } = address;
-
+  const houseNo = address?.building;
   const parts = [
     address1 && address1.trim(),
-    street && street.trim(),
+    `${street && street.trim()} ${houseNo}`,
     city && city.trim(),
     country && countries.find((item) => item.code3 === country.trim())?.label,
     zipCode && zipCode.toString()
@@ -79,7 +79,7 @@ export const formatAddress = (address) => {
   const filteredParts = parts.filter((part) => part && part.length > 0);
 
   // Join the parts with a comma and space
-  return filteredParts.join(', ');
+  return filteredParts.length > 0 ? filteredParts.join(', ') : '';
 };
 export const formatAddress2 = (address = {}) => {
   const { address1, street, city, zipCode, country } = address;
@@ -614,7 +614,7 @@ export const compareObjectsWithoutID = (obj1 = {}, obj2 = {}, a) => {
 
 // export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
 //   // if (!arr1 || arr1.length <= 0) {
-//   //   // debugger;
+//   //   ;
 
 //   //   // Return true if arr1 is empty (considered different if no items to compare)
 //   //   return true;
@@ -1251,7 +1251,6 @@ export const countries = [
   { code: 'GE', code3: 'GEO', label: 'Georgien', number: '268' },
   { code: 'GH', code3: 'GHA', label: 'Ghana', number: '288' },
   { code: 'GI', code3: 'GIB', label: 'Gibraltar', number: '292' },
-  { code: 'GR', code3: 'GRC', label: 'Griechenland', number: '300' },
   { code: 'GL', code3: 'GRL', label: 'Grönland', number: '304' },
   { code: 'GD', code3: 'GRD', label: 'Grenada', number: '308' },
   { code: 'GP', code3: 'GLP', label: 'Guadeloupe', number: '312' },
@@ -1266,16 +1265,13 @@ export const countries = [
   { code: 'VA', code3: 'VAT', label: 'Heiliger Stuhl', number: '336' },
   { code: 'HN', code3: 'HND', label: 'Honduras', number: '340' },
   { code: 'HK', code3: 'HKG', label: 'Hongkong', number: '344' },
-  { code: 'HU', code3: 'HUN', label: 'Ungarn', number: '348' },
   { code: 'IS', code3: 'ISL', label: 'Island', number: '352' },
   { code: 'IN', code3: 'IND', label: 'Indien', number: '356' },
   { code: 'ID', code3: 'IDN', label: 'Indonesien', number: '360' },
   { code: 'IR', code3: 'IRN', label: 'Iran', number: '364' },
   { code: 'IQ', code3: 'IRQ', label: 'Irak', number: '368' },
-  { code: 'IE', code3: 'IRL', label: 'Irland', number: '372' },
   { code: 'IM', code3: 'IMN', label: 'Isle of Man', number: '833' },
   { code: 'IL', code3: 'ISR', label: 'Israel', number: '376' },
-  { code: 'IT', code3: 'ITA', label: 'Italien', number: '380' },
   { code: 'JM', code3: 'JAM', label: 'Jamaika', number: '388' },
   { code: 'JP', code3: 'JPN', label: 'Japan', number: '392' },
   { code: 'JE', code3: 'JEY', label: 'Jersey', number: '832' },
@@ -1288,21 +1284,17 @@ export const countries = [
   { code: 'KW', code3: 'KWT', label: 'Kuwait', number: '414' },
   { code: 'KG', code3: 'KGZ', label: 'Kirgisistan', number: '417' },
   { code: 'LA', code3: 'LAO', label: 'Laos', number: '418' },
-  { code: 'LV', code3: 'LVA', label: 'Lettland', number: '428' },
   { code: 'LB', code3: 'LBN', label: 'Libanon', number: '422' },
   { code: 'LS', code3: 'LSO', label: 'Lesotho', number: '426' },
   { code: 'LR', code3: 'LBR', label: 'Liberia', number: '430' },
   { code: 'LY', code3: 'LBY', label: 'Libyen', number: '434' },
   { code: 'LI', code3: 'LIE', label: 'Liechtenstein', number: '438' },
-  { code: 'LT', code3: 'LTU', label: 'Litauen', number: '440' },
-  { code: 'LU', code3: 'LUX', label: 'Luxemburg', number: '442' },
   { code: 'MO', code3: 'MAC', label: 'Macao', number: '446' },
   { code: 'MG', code3: 'MDG', label: 'Madagaskar', number: '450' },
   { code: 'MW', code3: 'MWI', label: 'Malawi', number: '454' },
   { code: 'MY', code3: 'MYS', label: 'Malaysia', number: '458' },
   { code: 'MV', code3: 'MDV', label: 'Malediven', number: '462' },
   { code: 'ML', code3: 'MLI', label: 'Mali', number: '466' },
-  { code: 'MT', code3: 'MLT', label: 'Malta', number: '470' },
   { code: 'MH', code3: 'MHL', label: 'Marshallinseln', number: '584' },
   { code: 'MQ', code3: 'MTQ', label: 'Martinique', number: '474' },
   { code: 'MR', code3: 'MRT', label: 'Mauretanien', number: '478' },
@@ -1321,7 +1313,6 @@ export const countries = [
   { code: 'NA', code3: 'NAM', label: 'Namibia', number: '516' },
   { code: 'NR', code3: 'NRU', label: 'Nauru', number: '520' },
   { code: 'NP', code3: 'NPL', label: 'Nepal', number: '524' },
-  { code: 'NL', code3: 'NLD', label: 'Niederlande', number: '528' },
   { code: 'NC', code3: 'NCL', label: 'Neukaledonien', number: '540' },
   { code: 'NZ', code3: 'NZL', label: 'Neuseeland', number: '554' },
   { code: 'NI', code3: 'NIC', label: 'Nicaragua', number: '558' },
@@ -1363,8 +1354,6 @@ export const countries = [
   { code: 'SL', code3: 'SLE', label: 'Sierra Leone', number: '694' },
   { code: 'SG', code3: 'SGP', label: 'Singapur', number: '702' },
   { code: 'SX', code3: 'SXM', label: 'Sint Maarten', number: '534' },
-  { code: 'SK', code3: 'SVK', label: 'Slowakei', number: '703' },
-  { code: 'SI', code3: 'SVN', label: 'Slowenien', number: '705' },
   { code: 'SB', code3: 'SLB', label: 'Salomonen', number: '090' },
   { code: 'SO', code3: 'SOM', label: 'Somalia', number: '706' },
   { code: 'ZA', code3: 'ZAF', label: 'Südafrika', number: '710' },
@@ -1375,13 +1364,10 @@ export const countries = [
     number: '239'
   },
   { code: 'SS', code3: 'SSD', label: 'Südsudan', number: '728' },
-  { code: 'ES', code3: 'ESP', label: 'Spanien', number: '724' },
   { code: 'LK', code3: 'LKA', label: 'Sri Lanka', number: '144' },
   { code: 'SD', code3: 'SDN', label: 'Sudan', number: '729' },
   { code: 'SR', code3: 'SUR', label: 'Suriname', number: '740' },
   { code: 'SJ', code3: 'SJM', label: 'Svalbard und Jan Mayen', number: '744' },
-  { code: 'SE', code3: 'SWE', label: 'Schweden', number: '752' },
-  { code: 'CH', code3: 'CHE', label: 'Schweiz', number: '756' },
   { code: 'SY', code3: 'SYR', label: 'Syrien', number: '760' },
   { code: 'TW', code3: 'TWN', label: 'Taiwan', number: '158' },
   { code: 'TJ', code3: 'TJK', label: 'Tadschikistan', number: '762' },
@@ -1393,14 +1379,12 @@ export const countries = [
   { code: 'TO', code3: 'TON', label: 'Tonga', number: '776' },
   { code: 'TT', code3: 'TTO', label: 'Trinidad und Tobago', number: '780' },
   { code: 'TN', code3: 'TUN', label: 'Tunesien', number: '788' },
-  { code: 'TR', code3: 'TUR', label: 'Türkei', number: '792' },
   { code: 'TM', code3: 'TKM', label: 'Turkmenistan', number: '795' },
   { code: 'TC', code3: 'TCA', label: 'Turks- und Caicosinseln', number: '796' },
   { code: 'TV', code3: 'TUV', label: 'Tuvalu', number: '798' },
   { code: 'UG', code3: 'UGA', label: 'Uganda', number: '800' },
   { code: 'UA', code3: 'UKR', label: 'Ukraine', number: '804' },
   { code: 'AE', code3: 'ARE', label: 'Vereinigte Arabische Emirate', number: '784' },
-  { code: 'GB', code3: 'GBR', label: 'Vereinigtes Königreich', number: '826' },
   { code: 'UM', code3: 'UMI', label: 'United States Minor Outlying Islands', number: '581' },
   { code: 'US', code3: 'USA', label: 'Vereinigte Staaten von Amerika', number: '840' },
   { code: 'UY', code3: 'URY', label: 'Uruguay', number: '858' },
@@ -1854,3 +1838,14 @@ export const generateOptions = (nodes, level = 1) => {
     return [option, ...generateOptions(node.children, level + 1)];
   });
 };
+
+export const devLog = (...args) => {
+  if (process.env.NODE_ENV === 'development') {
+    console.log(...args);
+  }
+};
+
+// Attach to window (only in browser environment)
+if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
+  window.devLog = devLog;
+}

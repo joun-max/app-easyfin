@@ -2,6 +2,14 @@
 
 import Translations from '@/layouts/components/Translations';
 
+export const UserRoleEnum = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MANAGEMENT: 'MANAGEMENT',
+  PARTNER: 'PARTNER',
+  CUSTOMER: 'CUSTOMER'
+};
+
 /**
  * Common Enums
  */
@@ -16,6 +24,11 @@ export const Ep2Mode = {
 export const GenderEnum = {
   HERR: 'HERR',
   FRAU: 'FRAU'
+};
+
+export const PartnerProfileTypeEnum = {
+  MAKLER: 'Makler',
+  MANAGEMENT: 'Management'
 };
 
 /**
@@ -1679,6 +1692,11 @@ export const BridgeFinancingIntendedUseEnum = {
   VERKAUF_EINES_ANDEREN_OBJEKTS: 'VERKAUF_EINES_ANDEREN_OBJEKTS',
   SONSTIGE_VERWENDUNG: 'SONSTIGE_VERWENDUNG'
 };
+export const BridgeFinancingIntendedUseName = {
+  VORFINANZIERUNG_OEFFENTLICHER_MITTEL: 'Vorfinanzierung öffentlicher Mittel',
+  VERKAUF_EINES_ANDEREN_OBJEKTS: 'Verkauf eines anderen Objekts',
+  SONSTIGE_VERWENDUNG: 'Sonstige Verwendung'
+};
 export const KFWLoanFinallyEnum = {
   NEIN: 'NEIN',
   ENDFAELLIG_BERECHNET: 'ENDFAELLIG_BERECHNET',
@@ -1686,12 +1704,12 @@ export const KFWLoanFinallyEnum = {
 };
 
 export const BuildingSocietyClosingFeeModeEnum = {
-  SOFORTZAHLUNG: 'SOFORTZAHLUNG',
-  VERRECHNUNG: 'VERRECHNUNG'
+  SOFORTZAHLUNG: 'Sofortzahlung',
+  VERRECHNUNG: 'Verrechnung'
 };
 export const BuildingSocietyUseEnum = {
-  FREI_BESPAREN: 'FREI_BESPAREN',
-  ABTRETEN: 'ABTRETEN'
+  FREI_BESPAREN: 'frei besparen',
+  ABTRETEN: 'abtreten'
 };
 export const BuildingSocietyRateListEnum = {
   BKM_MAX_PREMIUM_OPTIMAL: 'BKM_MAX_PREMIUM_OPTIMAL',
@@ -4354,6 +4372,20 @@ export const floorOptionsENUM = {
   DRITTES_BIS_FUENFTES_OBERGESCHOSS: 'Drittes bis fünftes Obergeschoss',
   AB_SECHSTES_OBERGESCHOSS: 'Ab dem sechstem Obergeschoss',
   UNBEKANNT: 'Unbekannt'
+};
+
+export const clearanceStatusEnum = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED'
+};
+
+export const UserProfileStatusEnum = {
+  ONBOARDING: 'ONBOARDING',
+  ONBOARDING_APPROVED: 'ONBOARDING_APPROVED',
+  PENDING_FOR_CLEARANCE: 'PENDING_FOR_CLEARANCE',
+  CLEARANCE_APPROVED: 'CLEARANCE_APPROVED',
+  CLEARANCE_DECLINED: 'CLEARANCE_DECLINED'
 };
 
 export const leadEnum = {

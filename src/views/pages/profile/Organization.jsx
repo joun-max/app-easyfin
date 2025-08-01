@@ -187,7 +187,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
     }
 
     // Check file size (max 2MB for example)
-    const maxSizeInMB = 2;
+    const maxSizeInMB = 25;
     const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
     if (file.size > maxSizeInBytes) {
       toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
@@ -270,8 +270,8 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       return;
     }
 
-    // Check file size (max 2MB for example)
-    const maxSizeInMB = 2;
+    // Check file size (max 25MB for example)
+    const maxSizeInMB = 25;
     const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
     if (file.size > maxSizeInBytes) {
       toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);

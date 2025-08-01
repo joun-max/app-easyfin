@@ -13,5 +13,6 @@ function Signin() {
 
 Signin.getLayout = (page) => <BlankLayout>{page}</BlankLayout>;
 Signin.guestGuard = true;
+Signin.authGuard = false;
 
 export default Signin;

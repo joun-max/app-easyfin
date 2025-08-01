@@ -45,6 +45,7 @@ import {
   colorCode,
   dateFormat,
   finPurposeTypeMap,
+  formatPhoneNumber,
   getContrastColor
 } from '@/utils/hepler';
 import CreateLoan from '@/views/components/forms/CreateLoan';
@@ -74,7 +75,7 @@ import StageChange from '@/views/components/forms/StageChange';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 
-const NewApplicants = ({ customers, partners }) => {
+const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
   const [loading, setLoading] = useState(true);
   const [viewLoading, setViewLoading] = useState(false);
@@ -329,7 +330,6 @@ const NewApplicants = ({ customers, partners }) => {
   };
 
   const handleVisibility = async (row) => {
-    // debugger;
     try {
       let visibility = row?.visibility === false ? true : false;
       setSavingLoading(true);
@@ -503,7 +503,6 @@ const NewApplicants = ({ customers, partners }) => {
                 rowCount={rows.length}
               />
               <TableBody>
-                {console.log('rows.length', rows.length, totalRow)}
                 {rows.map((row, index) => {
                   const isItemSelected = selected.includes(row.id);
                   const labelId = `enhanced-table-checkbox-${index}`;
@@ -720,7 +719,7 @@ const NewApplicants = ({ customers, partners }) => {
                                       height="18"
                                       style={{ marginRight: '5px' }}
                                     />
-                                    {row?.phone}
+                                    {row?.phone ? formatPhoneNumber(row?.phone) : ''}
                                   </Link>
                                   <IconButton
                                     onClick={() => handleCopy(row, 'phone')}
@@ -791,7 +790,7 @@ const NewApplicants = ({ customers, partners }) => {
                           </Link>
                         ) : (
                           <Link
-                            href={`/partner/${row?.roleId}/show`}
+                            href={`/partner/${row?.roleId}/details`}
                             target="_blank"
                             sx={{ '&:hover': { textDecoration: 'underline' } }}>
                             <Typography as="p" variant="label2" color="primary">
@@ -1087,7 +1086,8 @@ const NewApplicants = ({ customers, partners }) => {
                                 </MenuItem>
                                 <Link
                                   href={`${configs.api}/customers/${row?.id}/generate-pdf`}
-                                  target="_blank">
+                                  target="_blank"
+                                  style={{ display: 'block' }}>
                                   <MenuItem
                                     sx={{ paddingLeft: '0.6rem' }}
                                     onClick={(e) => {
@@ -1102,6 +1102,26 @@ const NewApplicants = ({ customers, partners }) => {
                                       style={{ marginRight: '8px' }}
                                     />
                                     Neue Selbstauskunft
+                                  </MenuItem>
+                                </Link>
+                                <Link
+                                  href={`/manage/documents/${row?.id}`}
+                                  target="_blank"
+                                  style={{ display: 'block' }}>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="teenyicons:pdf-outline"
+                                      width="18px"
+                                      height="18px"
+                                      style={{ marginRight: '8px' }}
+                                    />
+                                    Unterlagenliste
                                   </MenuItem>
                                 </Link>
                                 <MenuItem
@@ -1214,7 +1234,7 @@ const NewApplicants = ({ customers, partners }) => {
             tree={buildTree(partners)}
           />
         ) : (
-          <LeadForm close={newApplicantForm} reload={setReload} />
+          <LeadForm close={newApplicantForm} reload={setRefetchCustomer} />
         )}
       </Drawer>
 

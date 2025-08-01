@@ -141,7 +141,6 @@ function ConstantLoan({ close, editKey = undefined, amount, fmodule, provision }
   }, []);
 
   const paperValueShow = () => {
-    // // debugger;
     if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER) {
       return <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FULL_PAYMENT" />;
     } else if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE) {

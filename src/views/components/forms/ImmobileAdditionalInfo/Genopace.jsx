@@ -153,7 +153,7 @@ const Genopace = ({ submitForms, setSubmitForms }) => {
   });
 
   const handleSubmit = (values) => {
-    console.log(values);
+
     setApplicantData((prevState) => {
       const existingProviders =
         prevState.financeObject?.immobilie?.additionalInformation
@@ -225,7 +225,11 @@ const Genopace = ({ submitForms, setSubmitForms }) => {
         <AccordionDetails sx={{ padding: '1.8rem 1rem !important' }}>
           <form onSubmit={formik.handleSubmit}>
             <Typography as="p" variant="label3" mb={2}>
-              Beleihungswertermittlungen Möchtest du Anpassungen nach BelWertV vornehmen?
+              Beleihungswertermittlungen{' '}
+              <Typography as="span" fontWeight={400} variant="label3" sx={{display: 'inline !important'}}>
+                {' '}
+                Möchtest du Anpassungen nach BelWertV vornehmen?
+              </Typography>
             </Typography>
             <Box p={3} style={{ background: '#f4f2f2', padding: '14px' }}>
               <Stack direction="row" flexWrap="wrap" alignItems={'center'} mb={2} gap={4}>

@@ -99,7 +99,7 @@ const Banks = ({ editBank, editIndex, update, saveNew, data, profileId }) => {
     }
 
     // Check file size (max 2MB for example)
-    const maxSizeInMB = 2;
+    const maxSizeInMB = 25;
     const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
     if (file.size > maxSizeInBytes) {
       toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);

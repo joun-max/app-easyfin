@@ -48,7 +48,7 @@ const AdditionalInformation = ({ submitForms, setSubmitForms }) => {
             />
           </Grid>
           <Grid item xs={12} sm={6}>
-            {console.log('slpls', applicantData)}
+         
             {applicantData?.households?.['0']?.applicants?.secondApplicant &&
               applicantData?.households?.['0']?.applicants?.secondApplicant?.referenceId && (
                 <AditionalInfoForm

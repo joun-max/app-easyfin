@@ -89,7 +89,6 @@ const BusinesCustomer = ({ partners, tree }) => {
   });
 
   const createCustomer = async (data) => {
-    // debugger
     setLoading(true);
     try {
       let res = await createNewCustomer(data);
@@ -331,7 +330,6 @@ const BusinesCustomer = ({ partners, tree }) => {
           </FormControl>
         </Grid>
         <Grid item xs={12} textAlign="right">
-          {console.log(formik.errors)}
           <Button variant="contained" type="submit" disabled={loading}>
             <Translations text="COMMON.SAVE" />{' '}
             {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}

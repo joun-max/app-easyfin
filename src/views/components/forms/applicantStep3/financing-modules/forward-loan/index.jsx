@@ -175,7 +175,6 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
   });
 
   const paperValueShow = () => {
-    // // debugger;
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -900,9 +899,7 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
                 <Typography as="p" variant="label4">
                   Tarif
                 </Typography>
-                {console.log(
-                  formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.rateList
-                )}
+
                 <ClickAwayListener onClickAway={terifClickAway}>
                   <FormControl sx={{ minWidth: '300px' }}>
                     <Button
@@ -925,7 +922,7 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
                   </FormControl>
                 </ClickAwayListener>
               </Grid>
-              {console.log(formik.values)}
+
               {formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.desiredParameter &&
                 formik.values?.annuityDetails?.repaymentRequest?.homeSavingsWish?.desiredParameter.map(
                   (parameter, index) => {

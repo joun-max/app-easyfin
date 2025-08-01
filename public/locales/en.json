@@ -24,6 +24,7 @@
   "side_li_two": "We will be happy to call you back at the desired time and accept your request.",
   "DESCRIPTION": "Description",
   "ADDITIONAL_INFORMATION": "Additional information",
+  "DOCUMENT_SETTINGS": "Document settings",
   "MENU": {
     "HOME": "Dashboard",
     "LOAN_APPLICATION": "Loan application",
@@ -163,6 +164,14 @@
     "option5": "Permission requirement according to Section 34d Paragraph 6 GewO",
     "option6": "Tied insurance agents in accordance with Section 34d Paragraph 7 Number 1 GewO",
     "option7": "Annex broker according to Section 34d Paragraph 8 GewO"
+  },
+  "ANGEBOT": {
+    "REAL_ESTATE_MORTGAGE": "Real Estate Mortgage",
+    "PRIVATE_LOAN": "Private Loan",
+    "COMPANY_LOAN": "Company Loan",
+    "POWER_AND_GAS": "Power and Gas",
+    "HEALTH_TRAVEL_INSURANCE": "Health/Travel Insurance",
+    "MISCELLANEOUS": "Miscellaneous"
   },
   "ERRORS": {
     "INVALID_EMAIL": "Invalid email",
@@ -608,7 +617,9 @@
       "FORWARD_LOAN": "Forward loan",
       "PERSONAL_LOAN": "Personal loan",
       "VARIABLE_LOAN": "Variable loan",
-      "CONSTANT_LOAN": "Constant loan"
+      "CONSTANT_LOAN": "Constant loan",
+      "BUILDING_SOCITY_LOAN": "Building socity loan",
+      "BRIDGE_FINANCE": "Bridge financing"
     },
     "FINANCING_REQUEST": "Financing request",
     "OVERFINANCING": "Overfinancing",

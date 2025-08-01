@@ -53,7 +53,7 @@ const EneryCertificate = ({
           : initialState,
     onSubmit: (values) => {
       if (submitForms) {
-        console.log(753, values);
+   
         if (type) {
           let property = mergeImmobileWithDifferences(
             applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture

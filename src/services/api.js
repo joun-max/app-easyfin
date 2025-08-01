@@ -1,0 +1,727 @@
+import api from '@/libs/axios';
+import LocalServices from '@/services/LocalServices';
+
+export const getCustomerData = async (caseId) => {
+  try {
+    const response = await api.get(`/loan-applications/${caseId}/customer`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+export const uploadFileToCaseId = async (caseid, formData, onUploadProgress) => {
+  try {
+    const response = await api.post(`/documents/${caseid}/upload-doc-case`, formData, {
+      headers: {
+        'Content-Type': 'multipart/formdata',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      },
+      onUploadProgress: (progressEvent) => {
+        const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+        if (onUploadProgress) {
+          onUploadProgress(percent);
+        }
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+export const getSlotCatogories = async (companyid) => {
+  try {
+    const response = await api.get(`/documents/slot-categories`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    // console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+export const getCustomerDucumentList = async (caseid) => {
+  try {
+    const response = await api.post(
+      `/documents/customer-slot-group`,
+      {
+        caseId: caseid
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+  
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error?.response?.data?.error?.code || 'Unknown error';
+ console.log('RESO', error);
+    // Optional: log it, or send to Sentry, etc.
+    // console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+export const getDocumentById = async (slotId, documentPages) => {
+  try {
+    const response = await api.post(
+      `/documents/customer-document-slot/${slotId}/pages`,
+      {
+        documentPageIds: documentPages
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+export const setCustomerSlotGroup = async (caseId, list) => {
+  try {
+    const response = await api.post(
+      `/documents/customer-slot-group/edit`,
+      {
+        caseId: caseId,
+        groupList: list
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// Document slot creation on drop
+export const createDocumentSlot = async (caseId, data) => {
+  try {
+    const response = await api.post(
+      `/documents/update-document-slot`,
+      {
+        caseId,
+        data
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+// Document slot updates
+export const editDocumentSlot = async (id, data) => {
+  try {
+    const response = await api.patch(
+      `/documents/document-slot/${id}/edit`,
+      {
+        ...data
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+// Document slot updates
+export const uploadActionFile = async (id, data, onUploadProgress) => {
+  try {
+    const response = await api.post(`/documents/document-slot/${id}/upload-sample`, data, {
+      headers: {
+        'Content-Type': 'multipart/formdata',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      },
+      onUploadProgress: (progressEvent) => {
+        const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+        if (onUploadProgress) {
+          onUploadProgress(percent);
+        }
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+// Document slot delete
+export const deleteSlotDocument = async (id) => {
+  try {
+    const response = await api.delete(`/documents/document-slot/${id}/delete`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// Document slot page delete
+export const deleteSlotDocumentPage = async (id) => {
+  try {
+    const response = await api.delete(`/documents/document-slot/page/${id}/delete`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// Document slot  atttachment delete
+export const deleteSlotDocumentAttachment = async (id) => {
+  try {
+    const response = await api.delete(`/documents/document-slot/${id}/delete-action-file`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+// Getting document pages which are not attached to documentSlots
+export const getDocumentWithoutSlot = async (caseid) => {
+  try {
+    const response = await api.get(`/documents/${caseid}/upload-doc-case`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// moving document  to documentSlots
+export const saveDropedDocument = async (caseid, data) => {
+  try {
+    const response = await api.post(`/documents/${caseid}/add-doc-slot`, data, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// moving document  to documentSlots
+export const rotateDocumentPage = async (documentPageId, data) => {
+  try {
+    const response = await api.post(`/documents/document-page/${documentPageId}/rotate`, data, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// doc pages sorting
+
+export const setSortingOfDocPages = async (caseId, data) => {
+  try {
+    const response = await api.post(
+      `/documents/customer-document-page/sorting`,
+      {
+        caseId: caseId,
+        data
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+// doc slots sorting
+
+export const setSortingOfDocSlots = async (caseId, data) => {
+  try {
+    const response = await api.post(
+      `/documents/customer-document-slots/sorting`,
+      {
+        caseId: caseId,
+        data
+      },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// Save rotated image
+export const uploadRotatedImage = async (id, data) => {
+  try {
+    const response = await api.post(`/documents/document-page/${id}/rotate-image-upload`, data, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// Upload file into Document slot
+export const uploadSlotDocumentApi = async (caseid, slotid, data) => {
+  try {
+    const response = await api.post(
+      `/documents/${caseid}/document-slot/${slotid}/upload-file`,
+      data,
+      {
+        headers: {
+          'Content-Type': 'multipart/formdata',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// download single page pdf
+export const downloadPageApi = async (pageid) => {
+  try {
+    const response = await api.get(`/documents/page/${pageid}/download-pdf`, {
+      responseType: 'blob', // This is crucial
+      headers: {
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      fileName: getFileNameFromDisposition(response.headers['Content-Disposition']),
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+function getFileNameFromDisposition(header) {
+  if (!header) return 'download.pdf';
+  const match = header.match(/filename="(.+)"/);
+
+  return match ? match[1] : 'download.pdf';
+}
+
+// download single document slot pdf
+export const downloadDocumentSlotApi = async (caseid, slotid) => {
+  try {
+    const response = await api.get(`/documents/${caseid}/document-slot/${slotid}/download-pdf`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      fileName: getFileNameFromDisposition(response.headers['Content-Disposition']),
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// download case documents
+export const downloadCaseDocumentApi = async (caseid) => {
+  try {
+    const response = await api.get(`/documents/${caseid}/download-pdf`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// SEND EMAIL TO CUSTOMER
+export const sendEmail = async (caseid) => {
+  try {
+    const response = await api.get(`/documents/${caseid}/sent-notification`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};

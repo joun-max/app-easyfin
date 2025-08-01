@@ -25,7 +25,7 @@ const FileUploader = ({
   const docs = ["doc", "docx"];
 
   useEffect(()=>{
-    console.log("uploaded",uploaded)
+    
     if(uploaded.length>0){
       setFiles(uploaded)
     }
@@ -59,7 +59,7 @@ const FileUploader = ({
 
 
   const getFileIcon = (file) => {
-  console.log("file",file)
+ 
     let type = file[0] ? file[0]?.name?.split(".")[1] : file?.name?.split(".")[1];
     let name = file[0] ? file[0].name : file?.name
 

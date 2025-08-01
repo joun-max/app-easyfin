@@ -18,7 +18,8 @@ import {
   Backdrop,
   CircularProgress,
   useMediaQuery,
-  useTheme
+  useTheme,
+  FormControl
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -28,6 +29,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import {
   partnerActiveApi,
+  partnerArchive,
   partnerChangeStatusApi,
   sendPartnerInviteApi,
   switchUser
@@ -38,6 +40,9 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import moment from '@/utils/momentWithLocale';
 import PartnerFilter from '@/views/components/PartnerFilter';
+import LocalServices from '@/services/LocalServices';
+import DialogAlert from '@/views/components/DialogAlert';
+import { UserProfileStatusEnum } from '@/utils/LoanAppEnums ';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -67,6 +72,11 @@ const AllPartners = () => {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedFax, setCopiedFax] = useState(false);
   const theme = useTheme();
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
+  };
 
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
@@ -121,7 +131,7 @@ const AllPartners = () => {
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
     getActiveList(0, q ? q : '', limit);
-  }, [router.query, filters]);
+  }, [router.query, filters, reload]);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -167,20 +177,34 @@ const AllPartners = () => {
       .catch(() => setLoading(false));
   };
 
+  const archivePartner = async (id) => {
+    try {
+      let res = await partnerArchive(id);
+      if (res && res.success) {
+        handleOpenDeleteConfirmation(false);
+        setReload((prev) => !prev);
+        toast.success('Partner successfully removed from active list.');
+      } else {
+        toast.error('Failed to archive the partner');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+
   const Schema = yup.object({
     partnerEmail: yup
       .string()
       .email('Invalid email')
       .required('Feild is required')
-      .typeError('Invalid email')
+      .typeError('Invalid email'),
+    partnerPhone: yup.number().typeError('Invalid phone')
   });
 
   const formik = useFormik({
-    initialValues: { partnerEmail: '' },
+    initialValues: { partnerEmail: '', partnerPhone: '' },
     validationSchema: Schema,
     onSubmit: (values) => {
-      console.log('valuesErors', values);
-
       sendInvite(values);
       // setApplicantData({
       //   ...applicantData,
@@ -194,10 +218,10 @@ const AllPartners = () => {
 
   const sendInvite = (data) => {
     const email = data.partnerEmail;
+    const phone = data.partnerPhone;
 
-    sendPartnerInviteApi({ email })
+    sendPartnerInviteApi({ email, phone })
       .then((res) => {
-        console.log('RESPON', res);
         if (res && res.success) {
           toast.success('Invite been sent successfully', {
             position: toast.POSITION.BOTTOM_LEFT
@@ -272,7 +296,6 @@ const AllPartners = () => {
   };
 
   const searchGlobal = (val) => {
-    // // debugger;
     if (searchQuery.length >= 3 || val.length >= 3) {
       const updatedQuery = { ...router.query, q: val || searchQuery }; // Keep existing queries and add/update `q`
 
@@ -356,7 +379,7 @@ const AllPartners = () => {
           as="span"
           color={'primary.main'}
           sx={{ position: 'relative', width: 'fit-content' }}>
-          <Link href={`/partner/${row.id}/show`}>
+          <Link href={`/partner/${row.id}/details`}>
             {row?.partnerId}
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -565,9 +588,10 @@ const AllPartners = () => {
       renderCell: ({ row }) => {
         return (
           <Tooltip title={formatAddress(row?.address)} placement="top">
-            <Typography as="span">
-              {row?.address?.zipCode}, {row?.address?.city},{' '}
-              {countries.find((item) => item.code3 === row?.address?.country)?.label}
+            <Typography as="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {formatAddress(row?.address)}
+              {/* {row?.address?.zipCode}, {row?.address?.city},{' '}
+              {countries.find((item) => item.code3 === row?.address?.country)?.label} */}
             </Typography>
           </Tooltip>
         );
@@ -576,14 +600,36 @@ const AllPartners = () => {
     {
       field: 'active',
       headerName: 'Status',
-      width: 130,
+      width: 180,
       disableColumnMenu: true,
       sortable: false,
       renderCell: ({ row }) => {
         return (
           <>
-            {row?.active ? (
+            {row?.active &&
+            !['PENDING_FOR_CLEARANCE', 'CLEARANCE_APPROVED', 'CLEARANCE_DECLINED'].includes(
+              row?.status
+            ) ? (
               <Chip label="Active" color="success" />
+            ) : ['PENDING_FOR_CLEARANCE', 'CLEARANCE_APPROVED', 'CLEARANCE_DECLINED'].includes(
+                row?.status
+              ) ? (
+              <Chip
+                label={
+                  row?.status === 'PENDING_FOR_CLEARANCE'
+                    ? 'Pending clearance'
+                    : row?.status === UserProfileStatusEnum.CLEARANCE_DECLINED
+                      ? 'Clearance declined'
+                      : 'Clearance approved'
+                }
+                color={
+                  row?.status === 'PENDING_FOR_CLEARANCE'
+                    ? 'warning'
+                    : row?.status === UserProfileStatusEnum.CLEARANCE_DECLINED
+                      ? 'error'
+                      : 'info'
+                }
+              />
             ) : (
               <Chip label="Non-active" color="primary" />
             )}
@@ -657,7 +703,7 @@ const AllPartners = () => {
               MenuListProps={{
                 'aria-labelledby': 'basic-button'
               }}>
-              <Link href={`/partner/${row.id}/show`} style={{ display: 'block' }}>
+              <Link href={`/partner/${row.id}/details`} style={{ display: 'block' }}>
                 <MenuItem
                   sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
                   onClick={(e) => {
@@ -799,6 +845,45 @@ const AllPartners = () => {
                   </Typography>
                 </MenuItem>
               </Link>
+              {!row?.archived && (
+                <MenuItem
+                  color="#f00"
+                  sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                  onClick={(e) => {
+                    setActiveRow(row);
+                    handleOpenDeleteConfirmation(true);
+                    handleActionClose(row.id, e);
+                  }}>
+                  <Icon
+                    icon="tabler:archive"
+                    width="22px"
+                    height="22px"
+                    color="#f00"
+                    style={{ marginRight: '8px' }}
+                  />{' '}
+                  <Typography as="span" color="#f00">
+                    {' '}
+                    Archive
+                  </Typography>
+                </MenuItem>
+              )}
+              {row?.archived && (
+                <MenuItem
+                  sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                  onClick={(e) => {
+                    setActiveRow(row);
+                    handleActionClose(row.id, e);
+                  }}>
+                  <Icon
+                    icon="tabler:archive"
+                    width="18px"
+                    height="18px"
+                    color="#f00"
+                    style={{ marginRight: '8px' }}
+                  />{' '}
+                  Restore
+                </MenuItem>
+              )}
             </Menu>
           </>
         );
@@ -824,11 +909,20 @@ const AllPartners = () => {
 
   return (
     <>
-      <Stack direction="row" justifyContent="space-between" mb={5}>
+      <Stack direction="row" mb={5} gap={4}>
         <Box>
           <Typography as="h3" variant="h5">
             Partners
           </Typography>
+        </Box>
+        <Box ml="auto">
+          {LocalServices.getServices('user')?.roleData?.role === 'OWNER' && (
+            <Link href="/partner/new">
+              <Button variant="contained" sx={{ textTransform: 'initial' }}>
+                Add new partner
+              </Button>
+            </Link>
+          )}
         </Box>
         <Box>
           <Button variant="contained" onClick={newPartner} sx={{ textTransform: 'initial' }}>
@@ -996,6 +1090,16 @@ const AllPartners = () => {
         </CardContent>
       </Card>
 
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => archivePartner(activeRow.id)}
+      />
       <Drawer
         anchor="right"
         open={filterSideBar}
@@ -1047,22 +1151,39 @@ const AllPartners = () => {
 
         <Box mt={'1.5rem'}>
           <form onSubmit={formik.handleSubmit}>
-            <Typography as="label" variant="label1" mb={3}>
-              Partner email
-            </Typography>
+            <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+              <Typography as="label" variant="label1" mb={1}>
+                Partner E-Mail
+              </Typography>
 
-            <TextField
-              name="partnerEmail"
-              type="email"
-              fullWidth
-              size="small"
-              onChange={formik.handleChange}
-              error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
-              helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
-            />
+              <TextField
+                name="partnerEmail"
+                type="email"
+                fullWidth
+                size="small"
+                onChange={formik.handleChange}
+                error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
+                helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
+              />
+            </FormControl>
+            <FormControl fullWidth sx={{ marginBottom: '2rem' }}>
+              <Typography as="label" variant="label1" mb={1}>
+                Partner <Translations text="COMMON.PHONE" />
+              </Typography>
+
+              <TextField
+                name="partnerPhone"
+                type="number"
+                fullWidth
+                size="small"
+                onChange={formik.handleChange}
+                error={formik.touched.partnerPhone && Boolean(formik.errors.partnerPhone)}
+                helperText={formik.touched.partnerPhone && formik.errors.partnerPhone}
+              />
+            </FormControl>
             <Box textAlign="right" mt={'2rem'}>
               <Button variant="contained" type="submit">
-                Send <Icon icon="carbon:send-alt" style={{ marginLeft: '10px' }} />
+                Senden <Icon icon="carbon:send-alt" style={{ marginLeft: '10px' }} />
               </Button>
             </Box>
           </form>
@@ -1234,7 +1355,6 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       filters[filter]
                     )
                   }>
-                  {console.log('filter', filter)}
                   <Typography
                     as="span"
                     fontSize="12px"

@@ -39,6 +39,7 @@ const BlankLayoutWithAppBarWrapper = styled(Box)(({ theme }) => ({
 
 const BlankLayoutWithAppBar = (props) => {
   const [anchorElSupport, setAnchorElSupport] = React.useState(null);
+  const auth = useAuth();
   const openSupport = Boolean(anchorElSupport);
   const { logout } = useAuth();
   const router = useRouter();
@@ -76,28 +77,31 @@ const BlankLayoutWithAppBar = (props) => {
                 alignItems: 'center',
                 gap: '15px'
               }}>
-              <Box
-                borderRight={'1px solid #bbb'}
-                sx={{ padding: { xs: '0 5px', sm: '0 10px', md: '0 15px' } }}>
-                <Link
-                  href="/dashboard"
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    cursor: 'pointer'
-                  }}>
-                  <Icon
-                    icon="ic:round-dashboard"
-                    color="#1C84CA"
-                    width={20}
-                    style={{ marginRight: '8px' }}
-                  />
-                  <Typography as="span" sx={{ display: { xs: 'none', sm: 'block' } }}>
-                    <Translations text="MENU.HOME" />
-                  </Typography>
-                </Link>
-              </Box>
+              {auth?.user?.roleId && (
+                <Box
+                  borderRight={'1px solid #bbb'}
+                  sx={{ padding: { xs: '0 5px', sm: '0 10px', md: '0 15px' } }}>
+                  <Link
+                    href="/dashboard"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      cursor: 'pointer'
+                    }}>
+                    <Icon
+                      icon="ic:round-dashboard"
+                      color="#1C84CA"
+                      width={20}
+                      style={{ marginRight: '8px' }}
+                    />
+                    <Typography as="span" sx={{ display: { xs: 'none', sm: 'block' } }}>
+                      <Translations text="MENU.HOME" />
+                    </Typography>
+                  </Link>
+                </Box>
+              )}
+
               <Box
                 borderRight={'1px solid #bbb'}
                 sx={{ padding: { xs: '0 5px', sm: '0 10px', md: '0 15px' } }}>
@@ -168,5 +172,8 @@ const BlankLayoutWithAppBar = (props) => {
     </BlankLayoutWithAppBarWrapper>
   );
 };
+
+BlankLayoutWithAppBar.authGuard = false;
+BlankLayoutWithAppBar.guestGuard = true;
 
 export default BlankLayoutWithAppBar;

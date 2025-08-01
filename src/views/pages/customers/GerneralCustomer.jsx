@@ -10,16 +10,20 @@ import {
   Select,
   MenuItem
 } from '@mui/material';
-import React from 'react';
-import { countries, generateOptions } from '@/utils/hepler';
+import React, { useState, useEffect } from 'react';
+import { buildTree, countries, generateOptions } from '@/utils/hepler';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { createNewCustomer } from '@/services/api/private/Customer';
 import { toast, ToastContainer } from 'react-toastify';
 import LocalServices from '@/services/LocalServices';
+import { partnerAllActiveApi } from '@/services/api/private';
+import { RelationshipEnum } from '@/utils/LoanAppEnums ';
 
-const GerneralCustomer = ({ partners, tree }) => {
+const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => {
   const [loading, setLoading] = React.useState(false);
+  const [partners, setPartners] = useState([]);
+  const [tree, setTree] = useState([]);
   const schema = yup.object().shape({
     gender: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     firstName: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
@@ -32,8 +36,33 @@ const GerneralCustomer = ({ partners, tree }) => {
     street: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     zip: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     city: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
-    country: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+    country: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    ...(getNewCustomer !== undefined && {
+      relationship: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+    })
   });
+  const getAllPartners = async () => {
+    setLoading(true);
+    try {
+      let res = await partnerAllActiveApi();
+      if (res && res.success) {
+        setPartners(res.data.partners);
+
+        setTree(buildTree(res.data.partners));
+      } else {
+        toast.error('Es konnten nicht alle Partner abgerufen werden');
+      }
+    } catch (error) {
+      toast.error(error);
+      console.log('CATCH ERROR ALL PARTNER', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getAllPartners();
+  }, []);
 
   const formik = useFormik({
     initialValues: {
@@ -49,11 +78,14 @@ const GerneralCustomer = ({ partners, tree }) => {
       city: '',
       country: '',
       dob: '',
-      mediator: ''
+      mediator: '',
+      relationship: ''
     },
     validationSchema: schema,
     onSubmit: (values) => {
       let sentData = {
+        profileId: profileId,
+        relationship: values?.relationship,
         email: values?.email,
         data: {
           '@type': values?.['@type'],
@@ -101,8 +133,16 @@ const GerneralCustomer = ({ partners, tree }) => {
       let res = await createNewCustomer(data);
       if (res && res.success) {
         formik.resetForm();
+        if (getNewCustomer !== undefined) {
+          getNewCustomer(res?.data?.customer);
+        }
         toast.success('Successfully created customer');
       } else {
+        if (getNewCustomer !== undefined) {
+          getNewCustomer({
+            error: res?.response?.data?.error?.message || 'Failed to create customer'
+          });
+        }
         if (res && !res.success && res.data.error) {
           toast.error(res?.data?.error?.message);
         } else {
@@ -126,10 +166,11 @@ const GerneralCustomer = ({ partners, tree }) => {
       return LocalServices.getServices('user').name;
     }
   };
+
   return (
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Typography as="label" variant="label2">
             Anrede
           </Typography>
@@ -168,7 +209,7 @@ const GerneralCustomer = ({ partners, tree }) => {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label2">
@@ -201,7 +242,7 @@ const GerneralCustomer = ({ partners, tree }) => {
           </Grid>
         </Grid>
 
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Grid container spacing={4}>
             <Grid item xs={12} sm={6}>
               <Typography as="label" variant="label2">
@@ -233,7 +274,7 @@ const GerneralCustomer = ({ partners, tree }) => {
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Typography as="label" variant="label2">
             <Translations text="HOUSEHOLD.DOB" />
           </Typography>
@@ -248,7 +289,7 @@ const GerneralCustomer = ({ partners, tree }) => {
             />
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Typography as="label" variant="label2">
             <Translations text="COMMON.ADDRESS.STREET" />
           </Typography>
@@ -263,7 +304,7 @@ const GerneralCustomer = ({ partners, tree }) => {
           </FormControl>
         </Grid>
 
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Grid container spacing={4}>
             <Grid item xs={12} sm={4}>
               <Typography as="label" variant="label2">
@@ -296,7 +337,7 @@ const GerneralCustomer = ({ partners, tree }) => {
           </Grid>
         </Grid>
 
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Typography as="label" variant="label2">
             <Translations text="COMMON.ADDRESS.NATIONALITY" />
           </Typography>
@@ -312,7 +353,7 @@ const GerneralCustomer = ({ partners, tree }) => {
               </option>
               {countries.map((country) => {
                 return (
-                  <option value={country.code} key={country.code}>
+                  <option value={country.code} key={country.code3}>
                     {country.label}
                   </option>
                 );
@@ -322,22 +363,66 @@ const GerneralCustomer = ({ partners, tree }) => {
           </FormControl>
         </Grid>
 
-        <Grid item xs={12} sm={6}>
+        <Grid item xs={12} sm={sm}>
           <Typography as="label" variant="label2">
             Vermittier
           </Typography>
           <FormControl fullWidth size="small">
-            <Select name="mediator" value={getAdvisorName()} onChange={formik.handleChange} native>
-              <option disabled selected>
-                <option disabled>Wähle bitte</option>
-              </option>
-              <option value={LocalServices.getServices('user').roleId}>
-                {LocalServices.getServices('user').name}
-              </option>
-              {generateOptions(tree)}
-            </Select>
+            {partners && tree ? (
+              <Select
+                name="mediator"
+                value={getAdvisorName()}
+                onChange={formik.handleChange}
+                native>
+                <option disabled selected>
+                  <option disabled>Wähle bitte</option>
+                </option>
+                <option value={LocalServices.getServices('user').roleId}>
+                  {LocalServices.getServices('user').name}
+                </option>
+                {generateOptions(tree)}
+              </Select>
+            ) : (
+              <CircularProgress />
+            )}
           </FormControl>
         </Grid>
+        {getNewCustomer !== undefined && (
+          <Grid item xs={12} sm={sm}>
+            <FormControl
+              fullWidth
+              size="large"
+              error={formik.touched?.relationship && Boolean(formik.errors?.relationship)}>
+              <Typography variant="label2" mb={1}>
+                Beziehung
+              </Typography>
+              <Select
+                size="small"
+                native
+                name="relationship"
+                value={formik.values?.relationship}
+                onChange={formik.handleChange}>
+                <option selected value="" style={{ display: 'none' }}></option>
+
+                {Object.keys(RelationshipEnum).map((r) => {
+                  if (r === 'SONSTIGES') return null;
+                  return (
+                    <option key={r} value={r}>
+                      {RelationshipEnum[r]}
+                    </option>
+                  );
+                })}
+              </Select>
+              <Typography variant="label2" mt={1}>
+                von Antragsteller 1
+              </Typography>
+              <FormHelperText error>
+                {formik.touched.relationship && formik.errors.relationship}
+              </FormHelperText>
+            </FormControl>
+          </Grid>
+        )}
+
         <Grid item xs={12} textAlign="right">
           <Button variant="contained" type="submit" disabled={loading}>
             <Translations text="COMMON.SAVE" />{' '}
@@ -353,6 +438,8 @@ const GerneralCustomer = ({ partners, tree }) => {
         closeOnClick={false}
         pauseOnFocusLoss
         pauseOnHover
+        style={{ zIndex: 9400 }} // higher than MUI Drawer (default 1200)
+        toastStyle={{ zIndex: 9400 }} // ensures individual toasts also have high z-index
       />
     </form>
   );

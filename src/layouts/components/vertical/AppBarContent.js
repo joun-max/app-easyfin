@@ -250,7 +250,11 @@ const AppBarContent = (props) => {
           {recentActivity &&
             ((recentActivity.older && Object.keys(recentActivity.older).length > 0) ||
               (recentActivity.yesterday && recentActivity.yesterday.length > 0) ||
-              (recentActivity.today && recentActivity.today.length > 0)) && (
+              (recentActivity.today && recentActivity.today.length > 0)) &&
+            Object.keys(recentActivity.older).length +
+              recentActivity.yesterday.length +
+              recentActivity.today.length ==
+              20 && (
               <Stack direction={'row'} justifyContent={'center'} alignItems={'center'} my={5}>
                 <Link href="/settings/activity">
                   <Button variant="outlined" size="small" onClick={() => setActivityEl(false)}>

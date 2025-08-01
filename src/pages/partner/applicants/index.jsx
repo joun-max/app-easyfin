@@ -12,11 +12,16 @@ const Applicants = () => {
   const [customers, setCustomers] = useState([]);
   const [partners, setPartners] = useState([]);
   const { addAllCustomer } = useAuth();
+  const [reFetchCustomer, setRefetchCustomer] = useState(false);
   useEffect(() => {
     setLoading(true);
-    getCustomers();
+
     getAllPartners();
   }, []);
+
+  useEffect(() => {
+    getCustomers();
+  }, [reFetchCustomer]);
 
   const getAllPartners = async () => {
     try {
@@ -59,7 +64,13 @@ const Applicants = () => {
     <>
       <ErrorBoundary>
         {/* <LoanApplications customers={customers} partners={partners} /> */}
-        {!loading && <NewApplicants customers={customers} partners={partners} />}
+        {!loading && (
+          <NewApplicants
+            customers={customers}
+            partners={partners}
+            setRefetchCustomer={setRefetchCustomer}
+          />
+        )}
       </ErrorBoundary>
     </>
   );

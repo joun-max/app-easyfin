@@ -237,9 +237,7 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
                   <MenuItem value="EINFAMILIENHAUS">
                     <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
                   </MenuItem>
-                  <MenuItem value="IMMOBILIE_OHNE_TYP">
-                    <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
-                  </MenuItem>
+
                   <MenuItem value="MEHRFAMILIENHAUS">
                     <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
                   </MenuItem>

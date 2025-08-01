@@ -33,8 +33,12 @@ function PersonalLoan({ close, editKey = undefined, amount, fmodule, provision }
     customerReferenceIdOfTheRiesterFundedPerson: '',
     provision: ''
   };
+
   React.useEffect(() => {
-    formik.setFieldValue('loanAmount', Math.abs(amount));
+    formik.setFieldValue(
+      'loanAmount',
+      formik?.values?.loanAmount ? formik?.values?.loanAmount : Math.abs(amount)
+    );
   }, [amount]);
   const formik = useFormik({
     initialValues:
@@ -105,9 +109,6 @@ function PersonalLoan({ close, editKey = undefined, amount, fmodule, provision }
                 label={<Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />}
                 serverData={formik.values?.loanAmount}
                 thirdPartyData={fmodule?.thirdPartyData?.loanAmount}>
-                <Typography as="label" variant="label1" mb={1}>
-                  <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.LOAN_AMOUNT" />
-                </Typography>
                 <CsTextField
                   fullWidth
                   type="number"

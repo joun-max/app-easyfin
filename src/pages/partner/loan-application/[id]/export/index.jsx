@@ -136,7 +136,6 @@ function LoanApplication({ id }) {
   // function to add child to sate from server
   const setChildren = (data, importD) => {
     console.log(caseid, integrationid);
-    // // debugger;
     if (caseid && integrationid && importD) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
@@ -168,7 +167,6 @@ function LoanApplication({ id }) {
   };
 
   const setChildValue = (e, i, key) => {
-    // // debugger;
     let val = e;
     setChildNumber((prevState) => ({
       ...prevState,

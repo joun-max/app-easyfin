@@ -5,13 +5,13 @@ const STORAGEENUM = {
 
 export default class LocalServices {
   static getServices(name) {
-    if (localStorage.getItem(STORAGEENUM[name])) {
-      return JSON.parse(localStorage.getItem(STORAGEENUM[name]));
+    if (window.localStorage.getItem(STORAGEENUM[name])) {
+      return JSON.parse(window.localStorage.getItem(STORAGEENUM[name]));
     } else {
       return '';
     }
   }
   static setService(name, data) {
-    return localStorage.setItem(STORAGEENUM[name], JSON.stringify(data));
+    return window.localStorage.setItem(STORAGEENUM[name], JSON.stringify(data));
   }
 }
