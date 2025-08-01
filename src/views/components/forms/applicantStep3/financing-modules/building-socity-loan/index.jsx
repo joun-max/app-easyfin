@@ -34,7 +34,7 @@ import {
   FinancingModulesEnum,
   RepaymentRequestEnum,
   SpecialPaymentsEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import * as yup from 'yup';
 
@@ -94,14 +94,13 @@ function BuildingSocityLoan({ close, editKey = undefined, amount, fmodule, provi
     specialPayments: [],
     useOfRiesterAllowance: ''
   };
- 
 
   React.useEffect(() => {
-      formik.setFieldValue(
-        'loanAmount',
-        formik?.values?.loanAmount ? formik?.values?.loanAmount : Math.abs(amount)
-      );
-    }, [amount]);
+    formik.setFieldValue(
+      'loanAmount',
+      formik?.values?.loanAmount ? formik?.values?.loanAmount : Math.abs(amount)
+    );
+  }, [amount]);
 
   useEffect(() => {
     if (editKey !== undefined) {

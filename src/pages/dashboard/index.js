@@ -28,7 +28,7 @@ import Image from 'next/image';
 import { EuropaceLogin, EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
-import { UserRoleEnum } from '@/utils/LoanAppEnums ';
+import { UserRoleEnum } from '@/utils/LoanAppEnums';
 import ManagementDashboard from './ManagementDashboard';
 import MaklerDashboard from './MaklerDashboard';
 

@@ -6,7 +6,7 @@ import LocalServices from '@/services/LocalServices';
 import UserLayout from '@/layouts/UserLayout';
 import ManagementUserLayout from '@/layouts/ManagementUserLayout';
 import { useAuth } from '@/hooks/useAuth';
-import { UserRoleEnum } from '@/utils/LoanAppEnums ';
+import { UserRoleEnum } from '@/utils/LoanAppEnums';
 
 const LayoutWrapper = ({ children, contentHeightFixed = false, loading = false }) => {
   const [isManagement, setIsManagement] = useState(false);

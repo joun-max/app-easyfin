@@ -19,18 +19,17 @@ import ForwardLoan from './financing-modules/forward-loan';
 import PersonalLoan from './financing-modules/personal-loan';
 import VariableLoan from './financing-modules/variable-loan';
 import { useAuth } from '@/hooks/useAuth';
-<<<<<<< HEAD
-import { FinancingModulesEnum, KfwProgramEnum, RepaymentRequestEnum } from '@/utils/LoanAppEnums';
-=======
 import {
   BridgeFinancingIntendedUseName,
   BuildingSocietyClosingFeeModeEnum,
   BuildingSocietyUseEnum,
   FinancingModulesEnum,
   KfwProgramEnum,
+  RepaymentRequestEnum,
+  FinancingModulesEnum,
+  KfwProgramEnum,
   RepaymentRequestEnum
-} from '@/utils/LoanAppEnums ';
->>>>>>> dev-master
+} from '@/utils/LoanAppEnums';
 import KfwHomeOwnership from './financing-modules/kfw-home-ownership';
 import KfwEnergy from './financing-modules/kfw-energy';
 import Kfw297 from './financing-modules/kfw-297';

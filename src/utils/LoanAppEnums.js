@@ -4392,6 +4392,7 @@ export const leadEnum = {
   HAUSKAUF: 'HAUSKAUF',
   NEUBAU: 'NEUBAU',
   UMSCHULDUNG: 'UMSCHULDUNG',
+  COMMERCIAL_LOAN:"COMMERCIAL_LOAN",
   MIXED: 'MIXED',
   UNKNOW: 'UNKNOW'
 };
@@ -4404,3 +4405,18 @@ export const MarriageStatusName = {
   GETRENNT_LEBEND: 'Getrennt lebend',
   LEBENSPARTNERSCHAFT: 'Eingetragene Lebenspartnerschaft'
 };
+
+
+
+// {
+//     "kreditbetrag": 10000,
+//     "bonitat": "high",
+//     "jahren": 1,
+//     "sollzins": 5.59,
+//     "monthlyRate": "858.78",
+//     "gender": "Herr",
+//     "firstName": "test",
+//     "lastName": "case",
+//     "phone": "9865474521",
+//     "email": "test@gmail.com"
+// }

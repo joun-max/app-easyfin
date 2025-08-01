@@ -24,7 +24,7 @@ import { toast } from 'react-toastify';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useRouter } from 'next/router';
-import { clearanceStatusEnum } from '@/utils/LoanAppEnums ';
+import { clearanceStatusEnum } from '@/utils/LoanAppEnums';
 
 const ClearanceAssign = () => {
   const [loading, setLoading] = useState(true);
