@@ -281,7 +281,7 @@ export const partnerRequestApi = (page, q, filters, limit = 10) => {
   return api
     .post(
       `${configs.api}/partners/requests?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
-      filters,
+      { filters },
       options
     )
     .then((res) => res.data)
@@ -404,7 +404,7 @@ export const loanApplicationApi = (page, q, filters, limit = 25) => {
   return api
     .post(
       `${configs.api}/loan-applications/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
-      filters,
+      { filters },
       options
     )
     .then((res) => res.data)
