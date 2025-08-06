@@ -15,7 +15,7 @@ import {
 import { CsTextFieldSM, CustomeToolTip } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
 import { useAuth } from '@/hooks/useAuth';
-import { ModernizationCaptureEnum, ModernizationCostRecordEnum } from '@/utils/LoanAppEnums ';
+import { ModernizationCaptureEnum, ModernizationCostRecordEnum } from '@/utils/LoanAppEnums';
 import { Icon } from '@iconify/react';
 import RateList from '../../RateList';
 import { FormatNumber } from '@/utils/Formator';

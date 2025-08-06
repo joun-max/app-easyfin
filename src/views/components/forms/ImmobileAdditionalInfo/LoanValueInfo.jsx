@@ -9,16 +9,16 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { newMerge, serverDateFormat } from '@/utils/hepler';
-import { BuildingFurnishingEnum, IdCardTypeEnum, industriesMHBEnum } from '@/utils/LoanAppEnums ';
+import { BuildingFurnishingEnum, IdCardTypeEnum, industriesMHBEnum } from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import Translations from '@/layouts/components/Translations';
 import Bank1 from '@/images/bank1.svg';
 import Bank2 from '@/images/bank2.svg';
 import Bank3 from '@/images/bank3.svg';
 import Bank4 from '@/images/bank4.svg';
-import Bank8 from "@/images/providers/bank8.svg"
-import Bank9 from "@/images/providers/bank9.svg"
-import Bank10 from "@/images/providers/bank10.svg"
+import Bank8 from '@/images/providers/bank8.svg';
+import Bank9 from '@/images/providers/bank9.svg';
+import Bank10 from '@/images/providers/bank10.svg';
 import Image from 'next/image';
 import { Icon } from '@iconify/react';
 

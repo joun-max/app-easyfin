@@ -13,7 +13,7 @@ import authConfig from 'src/configs/auth';
 import { validateToken } from '@/services/api/private';
 import LocalServices from '@/services/LocalServices';
 import configs from '@/configs/config';
-import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums ';
+import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
 
 // ** Defaults
 const defaultProvider = {

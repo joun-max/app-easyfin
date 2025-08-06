@@ -16,7 +16,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useFormik } from 'formik';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
-import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums ';
+import { LiquidableAddSecUseEnum } from '@/utils/LoanAppEnums';
 import { FormatNumber } from '@/utils/Formator';
 
 function AssetsUsedHousehold({ submitForms, setSubmitForms }) {

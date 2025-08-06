@@ -32,7 +32,7 @@ import { approveClearance } from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import Translations from '@/layouts/components/Translations';
-import { clearanceStatusEnum } from '@/utils/LoanAppEnums ';
+import { clearanceStatusEnum } from '@/utils/LoanAppEnums';
 
 const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [declineNote, setDecLineNote] = React.useState('');

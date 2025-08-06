@@ -1,7 +1,7 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import { FinancePurposeEnum, PersonalContributionEnum } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum, PersonalContributionEnum } from '@/utils/LoanAppEnums';
 import {
   Stack,
   Box,

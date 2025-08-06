@@ -72,7 +72,7 @@ import moment from '@/utils/momentWithLocale';
 import LoanListHeader from './LoanListHeader';
 import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
-import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 
 const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {

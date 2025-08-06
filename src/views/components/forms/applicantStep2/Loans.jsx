@@ -32,7 +32,7 @@ import {
   ExistRealEstateRecEnum,
   LenderEnum,
   ProductProvidersEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import { getLoanTypeName, mergeImmobileWithDifferences } from '@/utils/hepler';
 import Translations from '@/layouts/components/Translations';
 import { useRouter } from 'next/router';

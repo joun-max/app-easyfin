@@ -5,7 +5,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 
 import LandRegistration from '../forms/applicantStep2/LandRegistration';
-import { LandRegInfoRecordEnum, RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
+import { LandRegInfoRecordEnum, RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 import {
   externalLoansMerge,

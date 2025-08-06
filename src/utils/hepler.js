@@ -49,7 +49,7 @@ import {
   ExistingImmobilienUseEnum,
   FinancePurposeEnum,
   ImmobilientypEnum
-} from './LoanAppEnums ';
+} from './LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 
 export const getChangedValues = (obj1, obj2) => {

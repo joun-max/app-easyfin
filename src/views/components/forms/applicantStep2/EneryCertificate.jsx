@@ -10,7 +10,7 @@ import {
   EnergyEfficiencyCertificateIdTypeEnum,
   EnergyEfficiencyClassEnum,
   EnergyPrimaerEnergyCarriersEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import { mergeImmobileObjects, mergeImmobileWithDifferences } from '@/utils/hepler';
 
 const EneryCertificate = ({

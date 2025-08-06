@@ -110,8 +110,8 @@ const App = (props) => {
       }
     };
     // Hide loader when route change finishes
-    const handleRouteChangeComplete = () => setTimeout(() => setLoading(false), 100);
-    const handleRouteChangeError = () => setTimeout(() => setLoading(false), 100);
+    const handleRouteChangeComplete = () => setLoading(false);
+    const handleRouteChangeError = () => setLoading(false);
 
     // Add event listeners
     router.events.on('routeChangeStart', handleRouteChangeStart);

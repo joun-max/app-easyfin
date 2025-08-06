@@ -14,7 +14,7 @@ import {
 import LocalServices from '@/services/LocalServices';
 import Translations from '@/layouts/components/Translations';
 import { loanApplicationStageApi, reAssignAgent } from '@/services/api/private';
-import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 
 const StageChange = ({ application, close, reload }) => {
   const [loading, setLoading] = useState(false);

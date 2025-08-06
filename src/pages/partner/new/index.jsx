@@ -21,7 +21,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import * as yup from 'yup';
 import { countries, generateOptions } from '@/utils/hepler';
-import { PartnerProfileTypeEnum } from '@/utils/LoanAppEnums ';
+import { PartnerProfileTypeEnum } from '@/utils/LoanAppEnums';
 
 const NewPartner = () => {
   const router = useRouter();

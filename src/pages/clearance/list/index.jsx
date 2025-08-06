@@ -1,5 +1,5 @@
 import ErrorBoundary from '@/services/ErrorBoundary';
-import { UserRoleEnum } from '@/utils/LoanAppEnums ';
+import { UserRoleEnum } from '@/utils/LoanAppEnums';
 import ClearanceList from '@/views/pages/dashboard/management/ClearanceList';
 import React from 'react';
 

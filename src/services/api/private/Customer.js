@@ -84,7 +84,7 @@ export const EditAddress = (id, addressId, data) => {
     }
   };
   return api
-    .post(`${configs.api}/customers/${id}/address/edit/${addressId}`, data, options)
+    .post(`${configs.api}/customers/${id}/address/${addressId}/edit`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -98,7 +98,7 @@ export const DeleteAddress = (id, addressId) => {
     }
   };
   return api
-    .delete(`${configs.api}/customers/${id}/address/delete/${addressId}`, options)
+    .delete(`${configs.api}/customers/${id}/address/${addressId}/delete`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -145,7 +145,7 @@ export const EditContacts = (id, contactId, data) => {
     }
   };
   return api
-    .post(`${configs.api}/customers/${id}/contact/edit/${contactId}`, data, options)
+    .post(`${configs.api}/customers/${id}/contact/${contactId}/edit`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -160,7 +160,7 @@ export const DeleteContact = (id, contactId) => {
     }
   };
   return api
-    .delete(`${configs.api}/customers/${id}/contact/delete/${contactId}`, options)
+    .delete(`${configs.api}/customers/${id}/contact/${contactId}/delete`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -190,7 +190,7 @@ export const RemoveProject = (id, projectid) => {
     }
   };
   return api
-    .delete(`${configs.api}/customers/${id}/project/delete/${projectid}`, options)
+    .delete(`${configs.api}/customers/${id}/project/${projectid}/delete`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
@@ -245,7 +245,7 @@ export const RemoveRelationship = (id, relationId) => {
     }
   };
   return api
-    .delete(`${configs.api}/customers/${id}/relationship/delete/${relationId}`, options)
+    .delete(`${configs.api}/customers/${id}/relationship/${relationId}/delete`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

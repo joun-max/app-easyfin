@@ -10,7 +10,7 @@ import {
   Box
 } from '@mui/material';
 import { SmCheckbox } from '@/@core/components/styledComponents';
-import { BuildingSocietyRateListEnum } from '@/utils/LoanAppEnums ';
+import { BuildingSocietyRateListEnum } from '@/utils/LoanAppEnums';
 // import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 const data = [

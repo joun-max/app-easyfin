@@ -41,7 +41,7 @@ import { ImportFromEuropaceApi, saveImportDataApi } from '@/services/api/private
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
-import { RelationshipEnum, relationshipOptions } from '@/utils/LoanAppEnums ';
+import { RelationshipEnum, relationshipOptions } from '@/utils/LoanAppEnums';
 
 function EuropaseImport({ close, integrations, reload = false, setReload = undefined }) {
   const [loading, setLoading] = useState(false);

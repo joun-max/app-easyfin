@@ -39,7 +39,7 @@ import { useFormik, useFormikContext } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { FormInitialstate, applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
-import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums ';
+import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums';
 import ShortUniqueId from 'short-unique-id';
 
 import FieldWithTooltip from '../FieldWithTooltip';

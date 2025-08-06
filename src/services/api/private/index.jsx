@@ -426,7 +426,7 @@ export const loanApplicationKanbanViewApi = (page, q, filters, limit = 25) => {
   return api
     .post(
       `${configs.api}/loan-applications/kanban?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
-      filters,
+      { filters },
       options
     )
     .then((res) => res.data)
@@ -447,7 +447,11 @@ export const loanApplicationStageApi = (data) => {
     }
   };
   return api
-    .post(`${configs.api}/loan-applications/kanban/update-stage`, data, options)
+    .post(
+      `${configs.api}/loan-applications/${data?.id}/kanban/update-stage`,
+      { stage: data.stage },
+      options
+    )
     .then((res) => res.data)
     .catch((err) => err.response);
 };

@@ -42,7 +42,7 @@ import moment from '@/utils/momentWithLocale';
 import PartnerFilter from '@/views/components/PartnerFilter';
 import LocalServices from '@/services/LocalServices';
 import DialogAlert from '@/views/components/DialogAlert';
-import { UserProfileStatusEnum } from '@/utils/LoanAppEnums ';
+import { UserProfileStatusEnum } from '@/utils/LoanAppEnums';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);

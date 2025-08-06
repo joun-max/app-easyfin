@@ -45,7 +45,7 @@ import {
   IdCardTypeEnum,
   ImmobilientypEnum,
   industriesMHBEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import Translations from '@/layouts/components/Translations';
 import Bank1 from '@/images/bank1.svg';

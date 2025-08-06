@@ -33,7 +33,7 @@ import Fade from '@mui/material/Fade';
 // ** Icon Imports
 import Icon from 'src/@core/components/icon';
 import LocalServices from '@/services/LocalServices';
-import { LoanAppStagesEnum } from '@/utils/LoanAppEnums ';
+import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 const style1 = {
   position: 'absolute',
   top: '50%',

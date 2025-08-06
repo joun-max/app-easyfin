@@ -18,7 +18,7 @@ import {
   IdCardTypeEnum,
   industriesMHBEnum,
   OccupationEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import Translations from '@/layouts/components/Translations';
 

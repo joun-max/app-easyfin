@@ -39,7 +39,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import { CsFormLabel } from '@/@core/components/styledComponents';
-import { BusinessRelationshipEnum, RelationshipEnum } from '@/utils/LoanAppEnums ';
+import { BusinessRelationshipEnum, RelationshipEnum } from '@/utils/LoanAppEnums';
 import moment from '@/utils/momentWithLocale';
 import GerneralCustomer from '@/views/pages/customers/GerneralCustomer';
 import BusinesCustomer from '@/views/pages/customers/BusinesCustomer';

@@ -6,7 +6,7 @@ import {
 } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import { JobTitleEnum, NoOfSalariesPerYearEnum } from '@/utils/LoanAppEnums ';
+import { JobTitleEnum, NoOfSalariesPerYearEnum } from '@/utils/LoanAppEnums';
 import { applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
 import {
