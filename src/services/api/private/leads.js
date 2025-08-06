@@ -14,7 +14,7 @@ export const addLeads = (page, type) => {
     }
   };
   return axios
-    .get(`${configs.api}/lead/create?page=${page.page}`, options)
+    .get(`${configs.api}/leads/create?page=${page.page}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -34,7 +34,7 @@ export const getLeads = (page) => {
     }
   };
   return axios
-    .get(`${configs.api}/lead/list?page=${page}`, options)
+    .get(`${configs.api}/leads/list?page=${page}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -54,7 +54,7 @@ export const leadDetails = (id) => {
     }
   };
   return axios
-    .get(`${configs.api}/lead/${id}/details`, options)
+    .get(`${configs.api}/leads/${id}/details`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

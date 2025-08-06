@@ -295,7 +295,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
   async function changeOrder(lists) {
     try {
-      let res = await loanApplicationOrderApi({ applications: lists });
+      let res = await loanApplicationOrderApi({ applications: lists.map((item) => item?._id) });
       if (res && res.success) {
       } else {
         toast.error('Failed to save order');
@@ -328,7 +328,6 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
       console.log(activeIndex, overIndex);
       setTasks((tasks) => {
         if (tasks[activeIndex].stage != tasks[overIndex].stage) {
-       
           tasks[activeIndex].stage = tasks[overIndex].stage;
           changeOrder(arrayMove(tasks, activeIndex, overIndex - 1));
 
@@ -371,5 +370,3 @@ function generateId() {
 }
 
 export default KanbanBoard;
-
-
