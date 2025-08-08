@@ -1,0 +1,401 @@
+'use client';
+import { Button, Flex, Stack, Text } from '@mantine/core';
+import React, { useEffect, useState } from 'react';
+import Styles from '@/styles/pages/main.module.css';
+import { useDropzone } from 'react-dropzone';
+import FloatingAction from '@/views/components/atom/FloatingAction';
+import ScrollTo from 'react-scroll-into-view';
+// import Image from "next/image";
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  rectSortingStrategy
+} from '@dnd-kit/sortable';
+import SideList from './documetPreview/SideList';
+import GridList from './documetPreview/GridList';
+import { useDroppable } from '@dnd-kit/core';
+import {
+  deleteSlotDocumentPage,
+  rotateDocumentPage,
+  uploadRotatedImage,
+  uploadSlotDocumentApi
+} from '@/services/api';
+import { toast } from 'react-toastify';
+import { Backdrop, CircularProgress } from '@mui/material';
+import { useDispatch, useSelector } from 'react-redux';
+import { setFetchLoading, setPageDocuments, setUploadLoading } from '@/redux/slices/documentSlice';
+
+const DocumentPreview = ({
+  // documents,
+  activeDocument,
+  setActiveDocument,
+  activeCustomerSlotItem,
+  setCustomerDocumentList
+}) => {
+  const [loading, setLoading] = useState(false);
+  const [singleLoading, setSingleLoading] = useState(null);
+  const [isDocument, setIsDocument] = useState(false);
+  const [gridColumns, setGridColumns] = useState(6);
+  const [pageWidth, setPageWidth] = useState(100);
+  const [rotateAngle, setRotateAngle] = useState({});
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+  const [files, setFiles] = useState([]);
+  const { getRootProps, getInputProps, acceptedFiles } = useDropzone();
+  const [callRotation, setCallRotation] = useState(false);
+  const dispatch = useDispatch();
+  const documents = useSelector((state) => state.document.pageDocuments);
+  const uploadLoading = useSelector((state) => state.document.loading.upload);
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isFile = e.dataTransfer?.types?.includes && event.dataTransfer.types.includes('Files');
+
+    if (isFile) {
+      setIsDraggingFile(true);
+    }
+  };
+
+  useEffect(() => {
+    if (documents && Array.isArray(documents)) {
+      documents.map((document) => {
+        setRotateAngle((prev) => ({ ...prev, [document?.id]: document?.rotation }));
+      });
+    }
+  }, [documents]);
+
+  const removePage = async () => {
+    if (!activeDocument) return false;
+    try {
+      let res = await deleteSlotDocumentPage(activeDocument?._id);
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        dispatch(setFetchLoading(true));
+        toast.success('Deleted successfully');
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to upload attachment');
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    }
+  };
+
+  const handleDragEnter = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isFile = e.dataTransfer?.types?.includes && event.dataTransfer.types.includes('Files');
+
+    if (isFile) {
+      setIsDraggingFile(true);
+    }
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    setIsDraggingFile(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDraggingFile(false);
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setIsDraggingFile(true);
+    }
+    const files = Array.from(e.dataTransfer.files);
+
+    if (!['image/jpg', 'image/jpeg', 'image/png', 'application/pdf'].includes(files[0].type)) {
+      toast.error("Unsupported file (only accepts 'jpg','jpeg','png','pdf')");
+    }
+
+    if (activeCustomerSlotItem && files && files.length > 0) {
+      let formData = new FormData();
+      formData.append('documentCaseId', files[0]);
+      setIsDraggingFile(false);
+      uploadSlotDocument(formData);
+    }
+    setIsDraggingFile(false);
+    // process files
+  };
+
+  const handleUploadDocumentOnSlot = (e) => {
+    let files = e.target.files;
+    if (files && files.length > 0) {
+      if (!['image/jpg', 'image/jpeg', 'image/png', 'application/pdf'].includes(files[0].type)) {
+        toast.error("Unsupported file (only accepts 'jpg','jpeg','png','pdf')");
+      } else {
+        let formData = new FormData();
+        formData.append('documentCaseId', files[0]);
+        uploadSlotDocument(formData);
+      }
+    }
+    e.target.value = null; // Reset the input value to allow re-uploading the same
+  };
+
+  const uploadSlotDocument = async (formData) => {
+    dispatch(setUploadLoading(true));
+    try {
+      setLoading(true);
+      if (activeCustomerSlotItem) {
+        let res = await uploadSlotDocumentApi(
+          activeCustomerSlotItem?.documentSlot?.caseId,
+          activeCustomerSlotItem?.documentSlot?.id,
+          formData
+        ); // TODO: dynamic companyid from user logging details
+
+        if (res && res?.data?.success && !res?.data?.error) {
+          dispatch(setFetchLoading(true));
+          toast.success('Updated successfully');
+        } else {
+          toast.error(res?.data?.error?.message || 'Failed to upload attachment');
+        }
+      } else {
+        toast.info('Document not selected');
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    } finally {
+      setLoading(false);
+      setIsDraggingFile(false);
+      dispatch(setUploadLoading(false));
+    }
+  };
+
+  useEffect(() => {
+    if (documents && Array.isArray(documents) && documents.length > 0) {
+      setIsDocument(true);
+      // setLoading(true);
+
+      // setTimeout(() => {
+      //   setLoading(false);
+      // }, 3000);
+    }
+  }, [documents]);
+
+  const documentSeclectionHandler = (doc) => {
+    setActiveDocument(doc);
+  };
+
+  const handleIncreament = () => {
+    if (gridColumns !== 1) {
+      setGridColumns((prev) => prev - 1);
+    } else {
+      if (pageWidth <= 150) {
+        setPageWidth((prev) => prev + 10);
+      }
+    }
+  };
+  const handleDecrement = () => {
+    if (pageWidth !== 100) {
+      setPageWidth((prev) => prev - 10);
+    } else {
+      if (gridColumns !== 6) {
+        setGridColumns((prev) => prev + 1);
+      }
+    }
+  };
+
+  const handleRotateToRight = () => {
+    if (activeDocument) {
+      setSingleLoading(activeDocument?.id);
+      // setTimeout(() => {
+
+      setRotateAngle((prev) => {
+        if (prev[activeDocument?.id] === 270) {
+          return { ...prev, [activeDocument?.id]: 0 };
+          0;
+        } else {
+          return {
+            ...prev,
+            [activeDocument?.id]: (prev[activeDocument?.id] || 0) + 90
+          };
+        }
+      });
+      setCallRotation((prev) => !prev);
+      // }, [3000]);
+    }
+  };
+  const handleRotateToLeft = () => {
+    if (activeDocument) {
+      setSingleLoading(activeDocument?.id);
+
+      setRotateAngle((prev) => {
+        if (prev[activeDocument?.id] === 90) {
+          return { ...prev, [activeDocument?.id]: 360 };
+        } else {
+          return {
+            ...prev,
+            [activeDocument?.id]: (prev[activeDocument?.id] || 0) - 90
+          };
+        }
+      });
+      setCallRotation((prev) => !prev);
+    }
+  };
+
+  useEffect(() => {
+    let angle = rotateAngle[activeDocument?.id];
+
+    if (angle || angle === 0) {
+      let sentAngle;
+      if (angle < 0) {
+        sentAngle = angle + 360;
+      } else if (angle > 0 && angle < 360) {
+        sentAngle = angle;
+      } else if (angle === 360) {
+        sentAngle = 0;
+      } else {
+        sentAngle = 0;
+      }
+      const timeout = setTimeout(() => {
+        updateRotationHandler(sentAngle);
+      }, 50); // ← short delay avoids race conditions
+
+      return () => clearTimeout(timeout);
+    }
+  }, [callRotation]);
+
+  const updateRotationHandler = async (rotateAng) => {
+    setSingleLoading(activeDocument?.id);
+    try {
+      let res = await rotateDocumentPage(activeDocument?.id, {
+        rotation: rotateAng
+      });
+      if (res && res?.data?.success && !res?.data?.error) {
+        // setActiveDocument(null);
+        let newDoc = res?.data?.data;
+
+        // let newPages = documents.map((item) => (item._id === newDoc?._id ? newDoc : item));
+        let newPages = documents.map((item) => {
+          if (item._id === newDoc?._id) return { ...item, ...newDoc };
+          return item;
+        });
+
+        dispatch(setPageDocuments(newPages));
+        // dispatch(setFetchLoading(true));
+        // logic if any this needed
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
+      }
+    } catch (error) {
+      toast.error(error?.message || 'An error occurred while fetching catalog');
+    } finally {
+      setSingleLoading(null);
+    }
+  };
+
+  return (
+    <Flex
+      direction="column"
+      className={Styles.file_drop_zone}
+      onDrop={handleDrop}
+      onDragOver={handleDragOver}
+      onDragEnter={handleDragEnter}
+      onDragLeave={handleDragLeave}>
+      {isDraggingFile && activeCustomerSlotItem && (
+        <div className={Styles.overlay}>
+          <div className={Styles.drop_button}>
+            <Text c="#fff">Datei hochladen</Text>
+          </div>
+        </div>
+      )}
+      {!isDocument && activeCustomerSlotItem && (
+        <Stack style={{ justifyContent: 'center', height: '100%' }} align="center">
+          <label htmlFor="inputFileUpload">
+            <div className={Styles.drop_button_visible} style={{ cursor: 'pointer', zIndex: 1000 }}>
+              <Text c="#fff" size="sm">
+                Datei hochladen
+              </Text>
+            </div>
+            <input
+              type="file"
+              id="inputFileUpload"
+              style={{ display: 'none' }}
+              {...getInputProps()}
+              onChange={handleUploadDocumentOnSlot}
+            />
+          </label>
+        </Stack>
+      )}
+
+      {isDocument && (
+        <>
+          <Flex direction="row" className={Styles.document_preview_container}>
+            <div className={Styles.doc_pages_of_view}>
+              <SortableContext
+                items={documents && Array.isArray(documents) && documents.map((doc) => doc?.id)}
+                strategy={verticalListSortingStrategy}>
+                {isDocument &&
+                  documents &&
+                  Array.isArray(documents) &&
+                  documents.map((doc, index) => {
+                    return (
+                      <SideList
+                        key={doc?.id}
+                        doc={doc}
+                        loading={loading}
+                        isDocument={isDocument}
+                        index={index}
+                        totalDoc={documents.length}
+                      />
+                    );
+                  })}
+              </SortableContext>
+            </div>
+
+            <SortableContext
+              items={documents && Array.isArray(documents) && documents.map((doc) => doc.id)}
+              strategy={rectSortingStrategy}>
+              <div
+                className={Styles.doc_pages_view}
+                style={{
+                  gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
+                  gap: '1.5vw 0.5vw'
+                }}>
+                {isDocument &&
+                  documents &&
+                  Array.isArray(documents) &&
+                  documents.map((doc, index) => {
+                    console.log(doc?.mediaId?.id);
+                    return (
+                      <GridList
+                        key={doc?.mediaId?.id}
+                        doc={doc}
+                        loading={loading}
+                        singleLoading={singleLoading}
+                        activeDocument={activeDocument}
+                        rotateAngle={rotateAngle}
+                        pageWidth={pageWidth}
+                        gridColumns={gridColumns}
+                        isDocument={isDocument}
+                        index={index}
+                        documentSeclectionHandler={documentSeclectionHandler}
+                      />
+                    );
+                  })}
+              </div>
+            </SortableContext>
+          </Flex>
+          {isDocument && documents && Array.isArray(documents) && documents.length > 0 && (
+            <FloatingAction
+              handleIncreament={handleIncreament}
+              handleDecrement={handleDecrement}
+              handleRotateToLeft={handleRotateToLeft}
+              handleRotateToRight={handleRotateToRight}
+              activeDocument={activeDocument}
+              pageWidth={pageWidth}
+              gridColumns={gridColumns}
+              rotateAngle={rotateAngle}
+              deleteAction={removePage}
+            />
+          )}
+        </>
+      )}
+      {/* <Backdrop open={loading}>
+        <CircularProgress />
+      </Backdrop> */}
+    </Flex>
+  );
+};
+
+export default DocumentPreview;

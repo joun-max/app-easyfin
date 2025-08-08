@@ -277,6 +277,12 @@
     font-size: 2rem;
   }
 }
+.drop_button_visible {
+  background-color: var(--mantine-color-brand-5);
+  color: #fff;
+  border-radius: 18px;
+  padding: 10px 18px;
+}
 
 .overlay {
   min-width: 20rem;

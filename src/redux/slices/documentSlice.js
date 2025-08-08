@@ -7,7 +7,9 @@ const documentSlice = createSlice({
     uploadedDocument: [],
     pageDocuments: [],
     fileUploaded: false,
+    documentListLoading:false,
     loading: {
+
       upload: false,
       fetch: false
     },
@@ -35,6 +37,9 @@ const documentSlice = createSlice({
     },
     setAddNewSlot: (state, action) => {
       state.addNewSlot = action.payload;
+    },
+    setDocumentListLoading: (state, action) => {
+      state.documentListLoading = action.payload;
     }
   }
 });
@@ -46,6 +51,7 @@ export const {
   setFileUploaded,
   setPageDocuments,
   setEditSlot,
-  setAddNewSlot
+  setAddNewSlot,
+  setDocumentListLoading
 } = documentSlice.actions;
 export default documentSlice.reducer;

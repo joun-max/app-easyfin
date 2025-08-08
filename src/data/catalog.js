@@ -1,5 +1,27 @@
 export const categories = [
   {
+    type: 'antragsteller',
+    name: 'Antragsteller',
+    presets: [
+      {
+        id: 'Darlehensantrag',
+        name: 'Immobiliendarlehens-Antrag oder -Vertrag'
+      },
+      {
+        id: 'Bauspar_Jahreskontoauszug',
+        name: 'Jahreskontoauszug zum Bausparvertrag'
+      },
+      {
+        id: 'Kontoauszug',
+        name: 'Kontoauszug, Finanzstatus, Eigenkapital'
+      },
+      {
+        id: 'Krankenversicherungsnachweis',
+        name: 'Krankenversicherungsnachweis'
+      }
+    ]
+  },
+  {
     type: 'immobile',
     name: 'Immobilien',
     presets: [
@@ -98,28 +120,6 @@ export const categories = [
       {
         id: 'Kostenaufstellung',
         name: 'Kostenaufstellung'
-      }
-    ]
-  },
-  {
-    type: 'antragsteller',
-    name: 'Antragsteller',
-    presets: [
-      {
-        id: 'Darlehensantrag',
-        name: 'Immobiliendarlehens-Antrag oder -Vertrag'
-      },
-      {
-        id: 'Bauspar_Jahreskontoauszug',
-        name: 'Jahreskontoauszug zum Bausparvertrag'
-      },
-      {
-        id: 'Kontoauszug',
-        name: 'Kontoauszug, Finanzstatus, Eigenkapital'
-      },
-      {
-        id: 'Krankenversicherungsnachweis',
-        name: 'Krankenversicherungsnachweis'
       }
     ]
   },

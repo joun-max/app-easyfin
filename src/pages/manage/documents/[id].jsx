@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import { Backdrop, CircularProgress } from '@mui/material';
 import {
   downloadCaseDocumentApi,
+  downloadEp2CaseDocumentApi,
   getCustomerData,
   sendEmail,
   uploadFileToCaseId
@@ -16,6 +17,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setUploadLoading, setFetchLoading } from '@/redux/slices/documentSlice';
 import configs from '@/configs/config';
 import Link from 'next/link';
+import Ep2ManageDocument from '@/views/pages/customerDocuments/ep2Document/ep2ManageDocument';
 
 const DocumentManagement = () => {
   const router = useRouter();
@@ -32,7 +34,8 @@ const DocumentManagement = () => {
     setDownloadLoader(true);
     try {
       let res;
-      res = await downloadCaseDocumentApi(id);
+      // res = await downloadCaseDocumentApi(id);
+      res = await downloadEp2CaseDocumentApi(id);
 
       if (res?.data && res?.data?.success) {
         if (res?.data?.data?.url) {
@@ -304,7 +307,8 @@ const DocumentManagement = () => {
       </header>
       <Container fluid p={0}>
         <Flex className={Style.case_file_editor}>
-          <ManageDocument />
+          {/* <ManageDocument /> */}
+          <Ep2ManageDocument />
         </Flex>
       </Container>
       <ToastContainer position="botton-left" />

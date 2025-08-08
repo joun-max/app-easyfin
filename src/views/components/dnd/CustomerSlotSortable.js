@@ -20,7 +20,8 @@ const CustomerSlotSortable = ({
   activeDragItem,
   overId,
   contextMenu,
-  setContextMenu
+  setContextMenu,
+  type
 }) => {
   // Sortable behavior for the category
   const {
@@ -40,14 +41,10 @@ const CustomerSlotSortable = ({
     }
   });
 
-  const {
-    setNodeRef: setDropableRef,
-
-    isOver,
-    type
-  } = useDroppable({
+  const { setNodeRef: setDropableRef, isOver } = useDroppable({
     id: id,
     data: {
+      type: type,
       slotId: id,
       categoryId,
       accepts: ['slotGroup:presents:uploadedDocument'],
@@ -92,8 +89,7 @@ const CustomerSlotSortable = ({
           style={{
             opacity:
               overId === data.id &&
-              isOver &&
-              activeDragItem?.categoryId === data?.preset?.categoryId &&
+              activeDragItem?.categoryId === type &&
               activeDragItem?.type &&
               ['slotGroup:presents'].includes(activeDragItem?.type)
                 ? 1
@@ -112,6 +108,7 @@ const CustomerSlotSortable = ({
           categoryId={categoryId}
           presetId={id}
           status={data?.status}
+          pages={data?.documentPages}
           contextMenu={contextMenu}
           setContextMenu={setContextMenu}
           border={

@@ -10,22 +10,23 @@ const CustomerSlotBlock = ({
   active,
   removeSlotItem,
   activeDragItem,
-  overId
+  overId,type
 }) => {
   const [contextMenu, setContextMenu] = React.useState({
     visible: false,
     x: 0,
     y: 0,
     id: null,
-    categoryId:null
+    categoryId: null
   });
 
   let items =
     slot && Array.isArray(slot?.documentSlots) && slot?.documentSlots.map((slt) => slt.id);
 
   return (
-    <>
+    <>{}
       <SortableContext items={items || []}>
+       
         {slot &&
           Array.isArray(slot?.documentSlots) &&
           slot?.documentSlots.map((slotItem) => {
@@ -44,7 +45,7 @@ const CustomerSlotBlock = ({
                   overId={overId}
                   contextMenu={contextMenu}
                   setContextMenu={setContextMenu}
-                  
+                  type={type}
                 />
               </React.Fragment>
             );
