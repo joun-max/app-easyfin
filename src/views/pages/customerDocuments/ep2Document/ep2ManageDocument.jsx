@@ -216,7 +216,7 @@ const Ep2ManageDocument = () => {
       if (res && res.data?.success) {
         toast.success('Document Moved successfully');
 
-        fetchDocumentGroups();
+        fetchDocumentGroups(false);
         return true;
       } else {
         toast.error(res?.data?.error?.message || 'Failed to update document slot');
@@ -230,9 +230,11 @@ const Ep2ManageDocument = () => {
     return false;
   };
 
-  const fetchDocumentGroups = async () => {
+  const fetchDocumentGroups = async (isNeedLoading = true) => {
     try {
-      dispatch(setDocumentListLoading(true));
+      if (isNeedLoading) {
+        dispatch(setDocumentListLoading(true));
+      }
       let response = await getCustomerDucumentList(params?.id);
 
       if (response && response?.data?.success) {
@@ -281,10 +283,10 @@ const Ep2ManageDocument = () => {
     // fetchCatalog();
   }, []);
   React.useEffect(() => {
-   
+    if (!prevLoading) {
       fetchDocumentGroups();
-    
-  }, []);
+    }
+  }, [params, fetchLoading]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -396,7 +398,7 @@ const Ep2ManageDocument = () => {
             return item;
           });
           updateSortOrderOfDocumentSlots(categoryId, newOrderList);
-          fetchDocumentGroups();
+          // fetchDocumentGroups();
         }
       }
 

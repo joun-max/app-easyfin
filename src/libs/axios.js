@@ -4,7 +4,7 @@ import LocalServices from '@/services/LocalServices';
 
 const api = axios.create({
   baseURL: appConfig.api,
-  timeout: 10000
+  // timeout: 10000
 });
 
 // Flag to avoid infinite loops

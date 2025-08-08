@@ -35,7 +35,7 @@ const DocumentPreview = ({
   const [loading, setLoading] = useState(false);
   const [singleLoading, setSingleLoading] = useState(null);
   const [isDocument, setIsDocument] = useState(false);
-  const [gridColumns, setGridColumns] = useState(6);
+  const [gridColumns, setGridColumns] = useState(1);
   const [pageWidth, setPageWidth] = useState(100);
   const [rotateAngle, setRotateAngle] = useState({});
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -318,7 +318,7 @@ const DocumentPreview = ({
                 className={Styles.doc_pages_view}
                 style={{
                   gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
-                  gap: '1.5vw 0.5vw'
+                  gap: '1.5vw 0.5vw',
                 }}>
                 {isDocument &&
                   documents &&
