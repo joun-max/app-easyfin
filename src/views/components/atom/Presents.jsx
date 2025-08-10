@@ -183,16 +183,14 @@ const Presents = ({
             )}
           </Grid.Col>
           <Grid.Col span={1}>
-            {status === 'UPLOADED' &&
-              pages &&
-              pages.length >
-                0&&(
-                  <Flex direction={'row'} align={'center'} justify={'center'}>
-                    <div className={styles.dots}>
-                      <div className={styles.ping}></div>
-                    </div>
-                  </Flex>
-                )}
+            {console.log('pages', pages, status)}
+            {status === 'UPLOADED' && pages && pages.length > 0 && (
+              <Flex direction={'row'} align={'center'} justify={'center'}>
+                <div className={styles.dots}>
+                  <div className={styles.ping}></div>
+                </div>
+              </Flex>
+            )}
           </Grid.Col>
         </Grid>
       </Box>

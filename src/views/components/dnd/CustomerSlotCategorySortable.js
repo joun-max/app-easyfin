@@ -88,14 +88,18 @@ const CustomerSlotCategorySortable = ({
       // {...attributes}
       // {...listeners}
       className="Sortable">
-      <Stack key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef}>
+      <Stack
+        key={slt?.id}
+        className={`dropable ${styles.main_cat}`}
+        ref={setDropableRef}
+        style={{ maxWidth: '17vw' }}>
         <div className="header">
           <Flex direction="row" align={'cewnter'} justify={'space-between'}>
             <Box>
               {/* <Text fw={400} size="xs" style={{ textTransform: 'capitalize' }}>
                 {slt?.type}
               </Text> */}
-              <Text fw={500} size="sm">
+              <Text fw={500} size="sm" style={{ marginTop: '1rem' }}>
                 {slt?.type === 'immobile' ? `${slt?.role?.name}: ` : null}
                 {slt?.name}
               </Text>

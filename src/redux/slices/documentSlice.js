@@ -7,9 +7,8 @@ const documentSlice = createSlice({
     uploadedDocument: [],
     pageDocuments: [],
     fileUploaded: false,
-    documentListLoading:false,
+    documentListLoading: true,
     loading: {
-
       upload: false,
       fetch: false
     },

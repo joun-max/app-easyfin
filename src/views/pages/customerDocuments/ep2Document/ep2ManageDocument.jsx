@@ -284,7 +284,9 @@ const Ep2ManageDocument = () => {
   }, []);
   React.useEffect(() => {
     if (!prevLoading) {
-      fetchDocumentGroups();
+      setTimeout(() => {
+        fetchDocumentGroups();
+      }, 1000);
     }
   }, [params, fetchLoading]);
 
