@@ -1068,6 +1068,50 @@ function Basisangaben({
             </FieldWithTooltip>
           </Grid>
         )}
+
+        {!['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
+          <div style={{ marginTop: '1rem' }}>
+            <FieldWithTooltip
+              isDifference={formik.values?.immobilie?.isDifferent ?? false}
+              action={switchValueAction}
+              name="immobilie?.typ?.building?.monumnetProtection"
+              label={<Translations text="REAL_ESTATE.BASIC_INFO.MONUMENT_PROTECTED" />}
+              serverData={
+                formik.values?.immobilie?.server
+                  ? formik.values?.immobilie?.server?.typ?.building?.monumnetProtection
+                  : formik.values?.immobilie?.typ?.building?.monumnetProtection
+              }
+              thirdPartyData={
+                formik.values?.immobilie?.thirdParty?.typ?.building?.monumnetProtection
+              }>
+              <FormControl fullWidth>
+                <RadioGroup
+                  row
+                  aria-labelledby="demo-controlled-radio-buttons-group"
+                  name="immobilie.typ.building.monumnetProtection"
+                  value={
+                    formik.values?.immobilie?.server
+                      ? formik.values?.immobilie?.server?.typ?.building?.monumnetProtection
+                      : formik.values?.immobilie?.typ?.building?.monumnetProtection
+                  }
+                  onChange={formik.handleChange}>
+                  <CsFomControlLabel
+                    sx={{ fontSize: '12px !important' }}
+                    value={true}
+                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                    label={<Translations text="COMMON.YES" />}
+                  />
+                  <CsFomControlLabel
+                    sx={{ fontSize: '12px !important' }}
+                    value={false}
+                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                    label={<Translations text="COMMON.NO" />}
+                  />
+                </RadioGroup>
+              </FormControl>
+            </FieldWithTooltip>
+          </div>
+        )}
       </Grid>
     </form>
   );

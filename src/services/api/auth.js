@@ -8,7 +8,7 @@ export const login = (data) => {
     }
   };
   return axios
-    .post(`${configs.api}/auth/signin`, data, options)
+    .post(`${configs.api}/signin`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       console.log(err.response);

@@ -460,6 +460,7 @@
       "NO_OF_RESIDENTIAL_UNITS": "Number of residential units in the property",
       "NO_OF_COMMERCIAL_UNITS": "Number of commercial units in the object",
       "DESIGNATION_HOUSING_UNIT": "designation housing unit",
+      "MONUMENT_PROTECTED": "Monument protected",
       "LAND_TYPE": {
         "PROPERTY_TYPE": "Property type",
         "UNBUILD_RESIDENCIAL_PLOT": "Unbuilt Residential Plot",

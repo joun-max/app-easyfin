@@ -460,7 +460,7 @@
       "MID_TERRACE_HOUSE": "Mittelhaus",
       "NO_OF_RESIDENTIAL_UNITS": "Anzahl der Wohneinheiten in der Immobilie",
       "NO_OF_COMMERCIAL_UNITS": "Anzahl der Gewerbeeinheiten im Objekt",
-      "DESIGNATION_HOUSING_UNIT": "Bezeichnung der Wohneinheit",
+      "MONUMENT_PROTECTED": "Denkmalgeschütztes Objekt",
       "LAND_TYPE": {
         "PROPERTY_TYPE": "Immobilientyp",
         "UNBUILD_RESIDENCIAL_PLOT": "Unbebautes Wohngrundstück",

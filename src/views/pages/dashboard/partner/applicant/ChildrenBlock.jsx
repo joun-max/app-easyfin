@@ -165,7 +165,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                 )}
               </Box>
             </Stack>
-           
+
             {childs && childs.length > 0 && (
               <>
                 {childs.map((item, index) => {
@@ -231,7 +231,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                               item.ismaintenance !== 'false' ? (
                                 <Translations text="COMMON.YES" />
                               ) : (
-                                <Translations text="COMMON.NO" />
+                                <Translations text="COMMON.NO_S" />
                               )}
                             </Typography>
                           </Box>
@@ -251,7 +251,6 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
                               <Translations text="HOUSEHOLD.CHILD_ALLOWNACE" />
                             </Typography>
                             <Typography as="label" variant="label2" mb={1}>
-                          
                               {(item?.referenceId === 'false' || !item?.referenceId) && (
                                 <Translations text="COMMON.NO_S" />
                               )}

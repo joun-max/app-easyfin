@@ -113,7 +113,7 @@ function ChildrenForm({ formik }) {
               sx={{ fontSize: '14px' }}
               value={false}
               control={<Radio />}
-              label={<Translations text="COMMON.NO" />}
+              label={<Translations text="COMMON.NO_S" />}
             />
             <FormControlLabel
               sx={{ fontSize: '14px' }}
@@ -168,7 +168,7 @@ function ChildrenForm({ formik }) {
           </RadioGroup>
         </FormControl>
       </Box>
-  
+
       {(formik.values.ismaintenance === 'true' || formik.values?.maintenance) && (
         <Box mb={4}>
           <WithToolTip
