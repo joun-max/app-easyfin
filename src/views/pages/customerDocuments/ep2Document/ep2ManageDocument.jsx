@@ -7,6 +7,7 @@ import {
   createEp2DocumentSlot,
   downloadDocumentSlotApi,
   downloadPageApi,
+  fetchBankDocumentsList,
   getCustomerDucumentList,
   getSlotCatogories,
   saveDropedDocument,
@@ -35,7 +36,8 @@ import UploadedFile from '@/views/components/atom/UploadedFile';
 import DocumentPreview from './DocumentPreview';
 import Actions from './Actions';
 import { toast, ToastContainer } from 'react-toastify';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
+
 import { useDispatch, useSelector } from 'react-redux';
 import {
   setFetchLoading,
@@ -52,7 +54,9 @@ import { categories } from '@/data/catalog';
 
 const Ep2ManageDocument = () => {
   const params = useParams();
+  const searchParams = useSearchParams();
   const [loading, setLoading] = React.useState(false);
+  const [bankDocuments, setBankDocuments] = React.useState(null);
   const [downloadLoading, setDownloadLoading] = React.useState(false);
   const [actionLoading, setActionLoading] = React.useState(false);
   const [slotCategories, setSlotCategories] = React.useState(categories);
@@ -229,13 +233,47 @@ const Ep2ManageDocument = () => {
 
     return false;
   };
+  const getBankDocumentsList = async () => {
+    try {
+      setActionLoading(true);
+      let data = {
+        integrationId: searchParams.get('integrationId'),
+        caseId: searchParams.get('caseId'),
+        offerListId: searchParams.get('offerListId'),
+        offerNumber: searchParams.get('offerNumber'),
+        offerId: searchParams.get('offerId')
+      };
+      let res = await fetchBankDocumentsList(params?.id, data);
+      if (res && res.data?.success) {
+        setBankDocuments(res?.data?.data?.bankDocumentList);
+        // toast.success('Bank Documents successfully fetched');
+
+        return true;
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to get bank document list');
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error(error?.message || 'An error occurred while updating document slot ');
+    } finally {
+      setActionLoading(false);
+    }
+
+    return false;
+  };
 
   const fetchDocumentGroups = async (isNeedLoading = true) => {
     try {
       if (isNeedLoading) {
         dispatch(setDocumentListLoading(true));
       }
-      let response = await getCustomerDucumentList(params?.id);
+      let data = {
+        integrationId: searchParams.get('integrationId'),
+        caseId: searchParams.get('caseId'),
+        offerListId: searchParams.get('offerListId'),
+        offerNumber: searchParams.get('offerNumber')
+      };
+      let response = await getCustomerDucumentList(params?.id, data);
 
       if (response && response?.data?.success) {
         if (activeCustomerSlotItem) {
@@ -280,12 +318,12 @@ const Ep2ManageDocument = () => {
   // }, [reload]);
 
   React.useEffect(() => {
-    // fetchCatalog();
+    getBankDocumentsList();
   }, []);
   React.useEffect(() => {
     if (!prevLoading) {
       setTimeout(() => {
-        fetchDocumentGroups();
+        // fetchDocumentGroups();
       }, 1000);
     }
   }, [params, fetchLoading]);
@@ -614,6 +652,7 @@ const Ep2ManageDocument = () => {
               activeDragItem={activeDragItem}
               activeDragItemData={activeDragItemData}
               overCategoryId={overcategoryId}
+              bankDocuments={bankDocuments}
             />
           </div>
         </div>

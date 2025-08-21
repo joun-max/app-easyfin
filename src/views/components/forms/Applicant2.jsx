@@ -52,10 +52,11 @@ import { toast, ToastContainer } from 'react-toastify';
 import { getRelatedCustomer } from '@/services/api/private/Customer';
 import { allCustomerApi } from '@/services/api/private';
 
-function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId }) {
+function applicant2({ collectData, LoanCustmerId }) {
   // eslint
   const formikContext = useFormikContext();
-  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData, submitForms, setSubmitForms } =
+    useAuth();
   const secondApplicantNewData = importData?.households?.[0]?.applicants?.secondApplicant;
   const uid = new ShortUniqueId();
   const [cities, setCities] = useState([]);
@@ -302,7 +303,32 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
       } else {
         ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
       }
-      if (submitForms) collectData('secondApplicant', { ...values, referenceId: ranDomId });
+      if (submitForms) {
+        if (values?.personData?.person?.firstName) {
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              applicants: {
+                ...household.applicants,
+                secondApplicant: values
+              }
+            }))
+          }));
+        } else {
+          setApplicantData((prevState) => ({
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              applicants: {
+                ...household.applicants,
+                secondApplicant: null
+              }
+            }))
+          }));
+        }
+        // collectData('secondApplicant', { ...values, referenceId: ranDomId });
+      }
     }
   });
 
@@ -310,6 +336,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
     fetchRelatedCustomer();
   }, []);
   useEffect(() => {
+    console.log(!!formik.dirty);
     setFormDirty(!!formik.dirty);
     if (formik.dirty && !formik.values?.referenceId) {
       createRefrenceId();

@@ -16,7 +16,9 @@ import {
   Divider,
   Tooltip,
   IconButton,
-  Menu
+  Menu,
+  Button,
+  Checkbox
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
@@ -34,6 +36,8 @@ import {
   archiveLoanApp,
   deleteLoanApp,
   exportToEuropaceApi,
+  fetchOffers,
+  savedOffer,
   saveLoanApplicationApi,
   showLoanApplicationApi
 } from '@/services/api/private';
@@ -66,22 +70,36 @@ import { offerData } from '@/data/offer';
 import AdditionalInfoMHB from '@/views/pages/dashboard/partner/applicant/AdditionalInfoMHB';
 import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/AdditionalInfoING';
 import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalInfo';
+import SavedOffers from '@/views/components/forms/applicantStep3/SavedOffers';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
     household: true,
     banking: true,
-    offers: false
+    offers: true
   });
   const [saving, setSaving] = useState(false);
-  const [submitForms, setSubmitForms] = useState(false);
+  const [ep2Offers, setEp2Offers] = useState([]);
+  const [ep2FilteredOffers, setEp2FilteredOffers] = useState([]);
+  const [ep2SavedOffers, setEp2SavedOffers] = useState([]);
+  const [ep2SavedFilteredOffers, setEp2SavedFilteredOffers] = useState([]);
+  const [pools, setPools] = useState([]);
   const [goToTab, setGoToTab] = useState(undefined);
   const route = useRouter();
   const { caseid, integrationid } = route.query;
-  const { applicantData, setApplicantData, formDirty, setFormDirty, importData, setImportData } =
-    useAuth();
+  const {
+    applicantData,
+    setApplicantData,
+    formDirty,
+    setFormDirty,
+    importData,
+    setImportData,
+    submitForms,
+    setSubmitForms
+  } = useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
+  const [offerLoading, setOfferLoading] = useState(false);
   const [childNumber, setChildNumber] = useState({});
   const [tabValue, setTabValue] = React.useState(0);
   const [diffrenceData, setDiffrenceData] = useState(null);
@@ -95,6 +113,31 @@ function LoanApplication({ id }) {
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
+
+  const filterOffers = (e, value) => {
+    if (e.target.checked) {
+      if (ep2SavedOffers) {
+        let filetr = ep2SavedOffers.map((offers) => {
+          return offers.filter((offer) => offer.pool?.id === value);
+        });
+        setEp2SavedFilteredOffers((prev) => [...prev, ...filetr]);
+      } else {
+        let filetr = ep2Offers.filter((offers) => offers.pool.id === value);
+        setEp2FilteredOffers((prev) => [...prev, ...filetr]);
+      }
+    } else {
+      if (ep2SavedOffers) {
+        let filetr = ep2SavedFilteredOffers.map((offers) => {
+          return offers.filter((offer) => offer.pool?.id !== value);
+        });
+
+        setEp2SavedFilteredOffers(filetr);
+      } else {
+        let filetr = ep2FilteredOffers.filter((offers) => offers.pool.id !== value);
+        setEp2FilteredOffers(filetr);
+      }
+    }
+  };
 
   const handleActionClick = (event) => {
     setAnchorElAction(event.currentTarget);
@@ -112,6 +155,51 @@ function LoanApplication({ id }) {
       getDiffrence();
     }
   }, []);
+
+  const getOffers = async () => {
+    setEp2SavedFilteredOffers(null);
+    setEp2SavedOffers(null);
+    setOfferLoading(true);
+    try {
+      let offers = await fetchOffers(id);
+      if (offers && offers.success) {
+        // console.log(offers);
+        setEp2Offers(offers.data.offers);
+        setEp2FilteredOffers(offers.data.offers);
+        setPools(offers.data.pools);
+      } else {
+        if (offers && !offers.success && offers?.data.error.errorCode) {
+          toast.error(offers?.data.error.message);
+        }
+        toast.error('Failed to fetch offers');
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setOfferLoading(false);
+    }
+  };
+  const getSavedOffers = async () => {
+    // setOfferLoading(true);
+    try {
+      let offers = await savedOffer(id);
+      if (offers && offers.success) {
+        console.log(offers);
+        setEp2SavedOffers(offers.data.offers);
+        setEp2SavedFilteredOffers(offers.data.offers);
+        setPools(offers.data.pools);
+      } else {
+        if (offers && !offers.success && offers?.data.error.errorCode) {
+          toast.error(offers?.data.error.message);
+        }
+        toast.error('Failed to fetch offers');
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setOfferLoading(false);
+    }
+  };
 
   const getDiffrence = () => {
     getDiffrenceLoanAppApi(id, {
@@ -352,6 +440,10 @@ function LoanApplication({ id }) {
       }))
     }));
   };
+
+  useEffect(() => {
+    getSavedOffers();
+  }, []);
 
   useEffect(() => {
     if (submitForms) {
@@ -982,13 +1074,44 @@ function LoanApplication({ id }) {
                 </CustomTabPanel>
 
                 <ErrorBoundary>
-                  <FixedFooter
+                  {/* <FixedFooter
                     cancel={cancel}
                     save={handleSave}
                     saving={saving}
                     caseId={caseid}
                     integration={integrationid}
-                  />
+                  /> */}
+                  <Stack
+                    direction={'row'}
+                    alignItems={'center'}
+                    justifyContent={'flex-end'}
+                    my={'1.8rem'}>
+                    <Button variant="contained" onClick={getOffers}>
+                      {offerLoading ? (
+                        <CircularProgress
+                          size={18}
+                          style={{ marginRight: '10px' }}
+                          sx={{ color: '#fff' }}
+                        />
+                      ) : (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={18}
+                          height={18}
+                          viewBox="0 0 24 24"
+                          style={{ marginRight: '10px' }}>
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1.5}
+                            d="m15.167 1l.598 1.118c.404.755.606 1.133.472 1.295c-.133.162-.573.031-1.454-.23A9.8 9.8 0 0 0 12 2.78c-5.247 0-9.5 4.128-9.5 9.22a8.97 8.97 0 0 0 1.27 4.61M8.834 23l-.598-1.118c-.404-.756-.606-1.134-.472-1.295c.133-.162.573-.032 1.454.23c.88.261 1.815.402 2.783.402c5.247 0 9.5-4.128 9.5-9.22a8.97 8.97 0 0 0-1.27-4.609"></path>
+                        </svg>
+                      )}
+                      Aktualisieren
+                    </Button>
+                  </Stack>
                 </ErrorBoundary>
               </>
             ) : (
@@ -1032,35 +1155,82 @@ function LoanApplication({ id }) {
               </Tabs>
             </Box>
           </Box>
-          <Box mt={4}>
-            <Stack
-              direction="row"
-              gap={2}
-              mb={4}
-              alignItems="center"
-              color="#fff"
-              p={2}
-              borderRadius={0.5}
-              sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}
-              onClick={() =>
-                setAccordian((prevState) => ({
-                  ...prevState,
-                  offers: !prevState.offers
-                }))
-              }>
-              <Box>
-                <Icon
-                  icon="tabler:chevron-down"
-                  width={22}
-                  style={!accordian.offers ? { rotate: '360deg' } : { rotate: '180deg' }}
-                />
+          {((ep2Offers && Array.isArray(ep2Offers) && ep2Offers.length > 0) ||
+            (ep2SavedOffers && Array.isArray(ep2SavedOffers) && ep2SavedOffers.length > 0)) && (
+            <Box mt={4}>
+              <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
+                <Box ml={'auto'}>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    {pools.map((pool) => {
+                      return (
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              defaultChecked
+                              onChange={(e) => filterOffers(e, pool?._id)}
+                              value={pool?._id}
+                            />
+                          }
+                          label={
+                            <>
+                              <Typography as="p" variant="label2">
+                                {pool?.settings?.label} 
+                                <sub style={{ fontSize: '11px' }}>({pool?.caseId})</sub>
+                              </Typography>
+                            </>
+                          }
+                        />
+                      );
+                    })}
+                  </Stack>
+                </Box>
+              </Stack>
+              <Stack
+                direction="row"
+                gap={2}
+                mb={4}
+                alignItems="center"
+                color="#fff"
+                p={2}
+                borderRadius={0.5}
+                sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}>
+                <Box
+                  sx={{ display: 'flex', flexDirection: 'row', cursor: 'pointer', flex: '1' }}
+                  onClick={() =>
+                    setAccordian((prevState) => ({
+                      ...prevState,
+                      offers: !prevState.offers
+                    }))
+                  }>
+                  <Box>
+                    <Icon
+                      icon="tabler:chevron-down"
+                      width={22}
+                      style={!accordian.offers ? { rotate: '360deg' } : { rotate: '180deg' }}
+                    />
+                  </Box>
+                  <Box>Angebote</Box>
+                </Box>
+              </Stack>
+              <Box sx={accordian.offers ? { display: 'block' } : { display: 'none' }}>
+                {ep2SavedOffers ? (
+                  <SavedOffers
+                    offers={ep2SavedFilteredOffers}
+                    setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
+                    setEp2SavedOffers={setEp2SavedOffers}
+                    applicationId={id}
+                  />
+                ) : (
+                  <Offers
+                    offers={ep2FilteredOffers}
+                    setEp2FilteredOffers={setEp2FilteredOffers}
+                    setEp2Offers={setEp2Offers}
+                    applicationId={id}
+                  />
+                )}
               </Box>
-              <Box>Angebote</Box>
-            </Stack>
-            <Box sx={accordian.offers ? { display: 'block' } : { display: 'none' }}>
-              <Offers offers={offerData} />
             </Box>
-          </Box>
+          )}
         </Grid>
         <Grid
           item

@@ -10,10 +10,11 @@ import axios from 'axios';
 // ** Config
 import authConfig from 'src/configs/auth';
 //import mock from 'src/@fake-db/mock'
-import { validateToken } from '@/services/api/private';
+import { saveLoanApplicationApi, validateToken } from '@/services/api/private';
 import LocalServices from '@/services/LocalServices';
 import configs from '@/configs/config';
 import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
+import { toast } from 'react-toastify';
 
 // ** Defaults
 const defaultProvider = {
@@ -45,6 +46,7 @@ const AuthProvider = ({ children }) => {
     defaultProvider.serverApplicantData
   );
   const [provisionState, setProvisionState] = useState(false);
+  const [submitForms, setSubmitForms] = useState(false);
   const [formDirty, setFormDirty] = useState(defaultProvider.formDirty);
   const [applicantData, setApplicantData] = useState(defaultProvider.applicantData);
   const [importData, setImportData] = useState(defaultProvider.importData);
@@ -134,6 +136,48 @@ const AuthProvider = ({ children }) => {
       window.removeEventListener('message', handleAppMessage);
     };
   }, []);
+
+  useEffect(() => {
+    let intervalId;
+
+    if (formDirty) {
+      setSubmitForms(true);
+
+      intervalId = setInterval(() => {
+        setSubmitForms((prev) => !prev);
+      }, 5000);
+    }
+
+    return () => {
+      clearInterval(intervalId);
+    };
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      autoSave();
+    }, 30000);
+
+    return () => clearTimeout(timer); // cleanup
+  }, [applicantData]);
+
+  const autoSave = async () => {
+    try {
+      const { id } = router.query;
+
+      // toast.info('Saving...');
+      let saveResponse = await saveLoanApplicationApi(id, applicantData);
+
+      if (saveResponse && !saveResponse.success) {
+        // toast.info('Failed to save loan application data');
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setSubmitForms(false);
+      setFormDirty(false);
+    }
+  };
 
   const isOwner = () => {
     if (user) {
@@ -763,6 +807,8 @@ const AuthProvider = ({ children }) => {
     setServerApllicantData,
     formDirty,
     setFormDirty,
+    submitForms,
+    setSubmitForms,
     applicantData,
     setApplicantData,
     importData,

@@ -859,3 +859,66 @@ export const deleteCustomSlotDocument = (id, presetid) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * loan caseID fetch offer api
+ *
+ */
+export const fetchOffers = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/loan-applications/${id}/offers`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * loan caseID save offer api
+ *
+ */
+export const saveOffer = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(
+      `${configs.api}/loan-applications/${data.id}/offer/save`,
+      {
+        integrationId: data.integrationId,
+        resultId: data.resultId,
+        offerNumber: data.offerNumber,
+        importExportId: data?.importExportId
+      },
+      options
+    )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * GET:   caseId saved offer api
+ *
+ */
+export const savedOffer = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/loan-applications/${id}/offers/saved`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

@@ -89,14 +89,17 @@ export const getSlotCatogories = async (companyid) => {
     };
   }
 };
-export const getCustomerDucumentList = async (caseid) => {
+export const getCustomerDucumentList = async (caseid, data) => {
   try {
-    const response = await api.get(`/documents/${caseid}/customer-slot-group`, {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${LocalServices.getServices('token')}`
+    const response = await api.get(
+      `/documents/${caseid}/customer-slot-group?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data?.offerListId}&offerNumber=${data?.offerNumber}`,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
       }
-    });
+    );
 
     return {
       data: response.data,
@@ -756,6 +759,40 @@ export const downloadEp2CaseDocumentApi = async (caseid) => {
 export const sendEmail = async (caseid) => {
   try {
     const response = await api.get(`/documents/${caseid}/sent-notification`, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// Fetch bank document list of caseID
+export const fetchBankDocumentsList = async (caseid, data) => {
+  let url;
+  if (data?.offerId) {
+    url = `/documents/${caseid}/bank-required-documents?offerId=${data?.offerId}`;
+  } else {
+    url = `/documents/${caseid}/bank-required-documents?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerNumber=${data?.offerNumber}&offerListId=${data?.offerListId}`;
+  }
+  try {
+    const response = await api.get(url, {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${LocalServices.getServices('token')}`

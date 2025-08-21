@@ -37,8 +37,9 @@ import FieldWithTooltip from '../FieldWithTooltip';
 import Link from 'next/link';
 import ApplicantUser from '@/images/svgComp/ApplicantUser';
 
-function Applicant1({ submitForms, setSubmitForms, collectData, LoanCustmerId }) {
-  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+function Applicant1({ collectData, LoanCustmerId }) {
+  const { applicantData, setApplicantData, setFormDirty, importData, submitForms, setSubmitForms } =
+    useAuth();
   const firstApplicantNewData = importData?.households?.[0]?.applicants?.firstApplicant;
   const uid = new ShortUniqueId();
   const [cities, setCities] = useState([]);
@@ -70,7 +71,23 @@ function Applicant1({ submitForms, setSubmitForms, collectData, LoanCustmerId })
       } else {
         ranDomId = applicantData?.households?.[0]?.applicants?.firstApplicant?.referenceId;
       }
-      if (submitForms) collectData('firstApplicant', { ...values, referenceId: ranDomId });
+      console.log('APPLICANT FORM SUBMITTED', submitForms, values);
+      if (submitForms) {
+        console.log('INSIDE COLLECT DATA');
+        setApplicantData((prevState) => {
+          console.log('PREVSTATE', prevState);
+          return {
+            ...prevState,
+            households: prevState.households.map((household) => ({
+              ...household,
+              applicants: {
+                ...household.applicants,
+                firstApplicant: values
+              }
+            }))
+          };
+        });
+      }
     }
   });
 
@@ -103,11 +120,12 @@ function Applicant1({ submitForms, setSubmitForms, collectData, LoanCustmerId })
   }, [formik.values?.livingSituation?.previousAddress?.plz]);
 
   useEffect(() => {
-    setFormDirty(!!formik.dirty);
+    setFormDirty(true);
   }, [formik.dirty]);
 
   useEffect(() => {
     if (submitForms) {
+      console.log('SUBMIT FORM', submitForms);
       submit();
     }
     if (Object.keys(formik.errors).length > 0) {
@@ -116,7 +134,10 @@ function Applicant1({ submitForms, setSubmitForms, collectData, LoanCustmerId })
   }, [submitForms]);
 
   const submit = () => {
+    console.log('SUBMITTED FORM');
     formik.submitForm();
+    
+   
   };
 
   const switchValueAction = (name, value) => {
