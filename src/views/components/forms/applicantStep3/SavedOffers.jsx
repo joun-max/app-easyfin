@@ -7,8 +7,8 @@ import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
 import Image from 'next/image';
 import { FormatNumber } from '@/utils/Formator';
 import moment from 'moment';
-import { saveOffer } from '@/services/api/private';
-import { toast } from 'react-toastify';
+import { deleteSavedOffer, saveOffer } from '@/services/api/private';
+import { toast, ToastContainer } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
 
@@ -158,22 +158,44 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
       width: 100,
       renderCell: ({ row }) => {
         return (
-          <IconButton size="small">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={18}
-              height={18}
-              viewBox="0 0 32 32"
-              style={{ color: '#1A83CB' }}>
-              <path
-                fill="currentColor"
-                d="m16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
-            </svg>
-          </IconButton>
+          <Stack direction="row" gap={3} alignItems={'center'}>
+            <IconButton size="small" onClick={() => removeFavOffer(row)}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={18}
+                height={18}
+                viewBox="0 0 32 32"
+                style={{ color: '#1A83CB' }}>
+                <path
+                  fill="currentColor"
+                  d="m16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
+              </svg>
+            </IconButton>
+          </Stack>
         );
       }
     }
   ].filter(Boolean);
+
+  async function removeFavOffer(row) {
+    let offerId = row?.id;
+    try {
+      let res = await deleteSavedOffer(offerId);
+      if (res && res.success) {
+        rows = rows.filter((item) => item?.id !== offerId);
+      } else {
+        console.log(res);
+        if (res && !res?.success && res?.data?.error) {
+          toast.error(res?.data?.error?.message);
+          return;
+        }
+        toast.error('Failed to remove saved offers');
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error(error);
+    }
+  }
 
   return (
     <>
@@ -203,6 +225,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
           </>
         );
       })} */}
+      <ToastContainer position="bottom-left" />
     </>
   );
 };

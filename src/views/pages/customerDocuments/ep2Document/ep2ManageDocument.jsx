@@ -271,7 +271,8 @@ const Ep2ManageDocument = () => {
         integrationId: searchParams.get('integrationId'),
         caseId: searchParams.get('caseId'),
         offerListId: searchParams.get('offerListId'),
-        offerNumber: searchParams.get('offerNumber')
+        offerNumber: searchParams.get('offerNumber'),
+        offerId: searchParams.get('offerId')
       };
       let response = await getCustomerDucumentList(params?.id, data);
 
@@ -323,7 +324,7 @@ const Ep2ManageDocument = () => {
   React.useEffect(() => {
     if (!prevLoading) {
       setTimeout(() => {
-        // fetchDocumentGroups();
+        fetchDocumentGroups();
       }, 1000);
     }
   }, [params, fetchLoading]);

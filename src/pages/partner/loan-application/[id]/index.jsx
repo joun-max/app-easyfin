@@ -114,26 +114,36 @@ function LoanApplication({ id }) {
   const [stageChange, setStageChange] = useState(false);
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
 
-  const filterOffers = (e, value) => {
+  const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
       if (ep2SavedOffers) {
         let filetr = ep2SavedOffers.map((offers) => {
-          return offers.filter((offer) => offer.pool?.id === value);
+          return offers.filter(
+            (offer) => offer.pool?.id === value && offer.pool?.caseId === caseId
+          );
         });
         setEp2SavedFilteredOffers((prev) => [...prev, ...filetr]);
       } else {
-        let filetr = ep2Offers.filter((offers) => offers.pool.id === value);
+        let filetr = ep2Offers.filter(
+          (offers) => offers.pool.id === value && offer.pool?.caseId === caseId
+        );
         setEp2FilteredOffers((prev) => [...prev, ...filetr]);
       }
     } else {
       if (ep2SavedOffers) {
+        console.log(ep2SavedFilteredOffers);
         let filetr = ep2SavedFilteredOffers.map((offers) => {
-          return offers.filter((offer) => offer.pool?.id !== value);
+          console.log('OFE'.offer);
+          return offers.filter(
+            (offer) => offer.pool?.id !== value && offer.pool?.caseId === caseId
+          );
         });
 
         setEp2SavedFilteredOffers(filetr);
       } else {
-        let filetr = ep2FilteredOffers.filter((offers) => offers.pool.id !== value);
+        let filetr = ep2FilteredOffers.filter(
+          (offers) => offers.pool.id !== value && offer.pool?.caseId === caseId
+        );
         setEp2FilteredOffers(filetr);
       }
     }
@@ -157,12 +167,13 @@ function LoanApplication({ id }) {
   }, []);
 
   const getOffers = async () => {
-    setEp2SavedFilteredOffers(null);
-    setEp2SavedOffers(null);
+    
     setOfferLoading(true);
     try {
       let offers = await fetchOffers(id);
       if (offers && offers.success) {
+        setEp2SavedFilteredOffers(null);
+        setEp2SavedOffers(null);
         // console.log(offers);
         setEp2Offers(offers.data.offers);
         setEp2FilteredOffers(offers.data.offers);
@@ -1167,14 +1178,14 @@ function LoanApplication({ id }) {
                           control={
                             <Checkbox
                               defaultChecked
-                              onChange={(e) => filterOffers(e, pool?._id)}
+                              onChange={(e) => filterOffers(e, pool?._id, pool?.caseId)}
                               value={pool?._id}
                             />
                           }
                           label={
                             <>
                               <Typography as="p" variant="label2">
-                                {pool?.settings?.label} 
+                                {pool?.settings?.label}
                                 <sub style={{ fontSize: '11px' }}>({pool?.caseId})</sub>
                               </Typography>
                             </>

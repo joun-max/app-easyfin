@@ -15,11 +15,11 @@
     }
 
     &.style_large {
-      min-width: 21rem !important;
+      width: 21rem !important;
     }
 
     &.state_open {
-      min-width: 20rem;
+      width: 20rem;
     }
 
     &.state_open_documenEditor {

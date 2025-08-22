@@ -91,15 +91,19 @@ export const getSlotCatogories = async (companyid) => {
 };
 export const getCustomerDucumentList = async (caseid, data) => {
   try {
-    const response = await api.get(
-      `/documents/${caseid}/customer-slot-group?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data?.offerListId}&offerNumber=${data?.offerNumber}`,
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${LocalServices.getServices('token')}`
-        }
+    let url;
+    if (data?.offerId) {
+      url = `/documents/${caseid}/customer-slot-group?offerId=${data.offerId}`;
+    } else {
+      url = `/documents/${caseid}/customer-slot-group?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data?.offerListId}&offerNumber=${data?.offerNumber}`;
+    }
+
+    const response = await api.get(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
       }
-    );
+    });
 
     return {
       data: response.data,

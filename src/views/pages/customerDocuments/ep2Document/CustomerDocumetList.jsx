@@ -61,7 +61,6 @@ const CustomerDocumetList = ({
   };
 
   useEffect(() => {
-    console.log(activeCustomerSlotItem);
     if (
       activeCustomerSlotItem &&
       activeCustomerSlotItem?.id &&
@@ -171,7 +170,7 @@ const CustomerDocumetList = ({
       {Object.keys(grouped).map((group) => {
         return (
           <>
-            {grouped[group] && grouped[group].length > 0 && (
+            {grouped[group] && grouped[group].length > 0 && group !== 'unknown' && (
               <Text fw={400} size="xs" style={{ textTransform: 'capitalize' }}>
                 {group}
               </Text>

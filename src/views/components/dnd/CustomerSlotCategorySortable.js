@@ -30,7 +30,6 @@ const CustomerSlotCategorySortable = ({
   const saveNewSlot = () => {};
 
   const addNewSlotHandler = (categoryId) => {
-    console.log(categoryId);
     setAddnew(categoryId);
   };
   const slotEditTextChnageHandler = (e) => {
@@ -88,18 +87,18 @@ const CustomerSlotCategorySortable = ({
       // {...attributes}
       // {...listeners}
       className="Sortable">
-      <Stack
-        key={slt?.id}
-        className={`dropable ${styles.main_cat}`}
-        ref={setDropableRef}
-        style={{ maxWidth: '17vw' }}>
+      <Stack key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef}>
         <div className="header">
-          <Flex direction="row" align={'cewnter'} justify={'space-between'}>
+          <Flex
+            direction="row"
+            alignItems={'cewnter'}
+            justify={'space-between'}
+            style={{ alignItems: 'center', marginTop: '1rem' }}>
             <Box>
               {/* <Text fw={400} size="xs" style={{ textTransform: 'capitalize' }}>
                 {slt?.type}
               </Text> */}
-              <Text fw={500} size="sm" style={{ marginTop: '1rem' }}>
+              <Text fw={500} size="sm">
                 {slt?.type === 'immobile' ? `${slt?.role?.name}: ` : null}
                 {slt?.name}
               </Text>

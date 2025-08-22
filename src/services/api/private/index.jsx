@@ -922,3 +922,21 @@ export const savedOffer = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * DELETE:   caseId saved offer api
+ *
+ */
+export const deleteSavedOffer = (offerId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/loan-applications/offers/${offerId}/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
