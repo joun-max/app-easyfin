@@ -34,9 +34,14 @@ const DocumentManagement = () => {
   const downloadDocuments = async (e) => {
     setDownloadLoader(true);
     try {
+      let senData = {
+        offerId: router?.query?.offerId,
+        integrationId: router?.query?.integrationId,
+        caseId: router?.query.caseId
+      };
       let res;
       // res = await downloadCaseDocumentApi(id);
-      res = await downloadEp2CaseDocumentApi(id);
+      res = await downloadEp2CaseDocumentApi(id, senData);
 
       if (res?.data && res?.data?.success) {
         if (res?.data?.data?.url) {

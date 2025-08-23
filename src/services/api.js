@@ -731,9 +731,15 @@ export const downloadCaseDocumentApi = async (caseid) => {
     };
   }
 };
-export const downloadEp2CaseDocumentApi = async (caseid) => {
+export const downloadEp2CaseDocumentApi = async (id, data) => {
   try {
-    const response = await api.get(`/documents/${caseid}/ep2/download-pdf`, {
+    let url = `/documents/${id}/ep2/download-pdf`;
+    if (data?.offerId) {
+      url = `/documents/${id}/ep2/download-pdf?offerId=${data.offerId}`;
+    } else {
+      url = `/documents/${id}/ep2/download-pdf?integrationId=${data.integrationId}&caseId=${data?.caseId}`;
+    }
+    const response = await api.get(url, {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${LocalServices.getServices('token')}`
