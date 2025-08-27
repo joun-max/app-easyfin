@@ -65,12 +65,12 @@ import StageChange from '@/views/components/forms/StageChange';
 import configs from '@/configs/config';
 import AdditionInfoNoLiving from '@/views/pages/dashboard/partner/applicant/AdditionInfoNoLiving';
 import AdditionlInfoCar from '@/views/pages/dashboard/partner/applicant/AdditionlInfoCar';
-import Offers from '@/views/components/forms/applicantStep3/Offers';
+import Offers from '@/views/components/offer/Offers';
 import { offerData } from '@/data/offer';
 import AdditionalInfoMHB from '@/views/pages/dashboard/partner/applicant/AdditionalInfoMHB';
 import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/AdditionalInfoING';
 import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalInfo';
-import SavedOffers from '@/views/components/forms/applicantStep3/SavedOffers';
+import SavedOffers from '@/views/components/offer/SavedOffers';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -167,7 +167,6 @@ function LoanApplication({ id }) {
   }, []);
 
   const getOffers = async () => {
-    
     setOfferLoading(true);
     try {
       let offers = await fetchOffers(id);

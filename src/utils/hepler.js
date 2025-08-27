@@ -48,6 +48,7 @@ import {
   ExisitingLoanEnum,
   ExistingImmobilienUseEnum,
   FinancePurposeEnum,
+  FinancingModulesEnum,
   ImmobilientypEnum
 } from './LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
@@ -1849,3 +1850,84 @@ export const devLog = (...args) => {
 if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
   window.devLog = devLog;
 }
+
+export const getTitle = (type) => {
+  if (type === FinancingModulesEnum.ANNUITAETEN_DARLEHEN) {
+    return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />;
+  } else if (type === FinancingModulesEnum.FORWARD_DARLEHEN) {
+    return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.FORWARD_LOAN" />;
+  } else if (type === FinancingModulesEnum.PRIVAT_DARLEHEN) {
+    return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.PERSONAL_LOAN" />;
+  } else if (type === FinancingModulesEnum.VARIABLES_DARLEHEN) {
+    return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.VARIABLE_LOAN" />;
+  } else if (type === FinancingModulesEnum.BAUSPAR_DARLEHEN) {
+    return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.BUILDING_SOCITY_LOAN" />;
+  } else if (type === FinancingModulesEnum.ZWISCHENFINANZIERUNG) {
+    return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.BRIDGE_FINANCE" />;
+  } else if (type === FinancingModulesEnum.KFW_DARLEHEN) {
+    return 'Kfw Darlehen';
+    // if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_124) {
+    //   return (
+    //     <>
+    //       <Translations text="PLAN_OBJECT_DATA.KFW.CREATE_HOME_OWNERSHIP" />
+    //       <br />
+    //       <Typography as="p" variant="subtitle2">
+    //         <Translations text="PLAN_OBJECT_DATA.KFW.CREATE_HOME_PROGRAM" />
+    //       </Typography>
+    //     </>
+    //   );
+    // } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_261_SANIERUNG) {
+    //   return (
+    //     <>
+    //       <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT" />
+    //       <br />
+    //       <Typography as="p" variant="subtitle2">
+    //         <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_PROGRAM" />
+    //       </Typography>
+    //     </>
+    //   );
+    // } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_297) {
+    //   return (
+    //     <>
+    //       <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_CONSTRUCTION" />
+    //       <br />
+    //       <Typography as="p" variant="subtitle2">
+    //         <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_297" />
+    //       </Typography>
+    //     </>
+    //   );
+    // } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_298) {
+    //   return (
+    //     <>
+    //       <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_CONSTRUCTION" />
+    //       <br />
+    //       <Typography as="p" variant="subtitle2">
+    //         <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_298" />
+    //       </Typography>
+    //     </>
+    //   );
+    // } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_300) {
+    //   return (
+    //     <>
+    //       <Translations text="PLAN_OBJECT_DATA.KFW.ENERGY_EFFICIENT_CONSTRUCTION" />
+    //       <br />
+    //       <Typography as="p" variant="subtitle2">
+    //         <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_300" />
+    //       </Typography>
+    //     </>
+    //   );
+    // } else if (finModule?.program?.['@type'] === KfwProgramEnum.KFW_PROGRAMM_159) {
+    //   return (
+    //     <>
+    //       <Translations text="PLAN_OBJECT_DATA.KFW.MODERNIZE_YOUR_LIVING" />
+    //       <br />
+    //       <Typography as="p" variant="subtitle2">
+    //         <Translations text="PLAN_OBJECT_DATA.KFW.PROGRAM_159" />
+    //       </Typography>
+    //     </>
+    //   );
+    // }
+  } else {
+    return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />;
+  }
+};

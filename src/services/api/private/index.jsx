@@ -940,3 +940,57 @@ export const deleteSavedOffer = (offerId) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+/*
+ *
+ *
+ * Offers:  get calculation caseId offer api
+ *
+ */
+export const calculationOfferApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  let url;
+  if (data?.offerId) {
+    url = `${configs.api}/loan-applications/${id}/offers/calculation?offerId=${data?.offerId}`;
+  } else {
+    url = `${configs.api}/loan-applications/${id}/offers/calculation?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data.offerListId}`;
+  }
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Offers:  get repayment api caseId offer api
+ *
+ */
+export const repaymentOfferApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  let url;
+  if (data?.offerId) {
+    url = `${configs.api}/loan-applications/${id}/offers/repayments?offerId=${data?.offerId}`;
+  } else {
+    url = `${configs.api}/loan-applications/${id}/offers/repayments?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data.offerListId}`;
+  }
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
