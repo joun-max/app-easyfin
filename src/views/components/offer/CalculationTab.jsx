@@ -60,7 +60,7 @@ function CalculationTab({ calculations, loading }) {
               {calculations?.haushaltsrechnung &&
                 calculations?.haushaltsrechnung.map((item, index) => {
                   const decodedHtml = Buffer.from(item?.html, 'base64').toString('utf8');
-                //   const decodedHtml = atob(item?.html);
+                  //   const decodedHtml = atob(item?.html);
                   const blob = new Blob([decodedHtml], { type: 'text/html' });
                   const url = URL.createObjectURL(blob);
                   return <div dangerouslySetInnerHTML={{ __html: decodedHtml }} />;
@@ -75,7 +75,7 @@ function CalculationTab({ calculations, loading }) {
             <ErrorBoundary>
               {calculations?.lebensphasenplanung &&
                 calculations?.lebensphasenplanung.map((item, index) => {
-                   const decodedHtml = Buffer.from(item?.html, 'base64').toString('utf8');
+                  const decodedHtml = Buffer.from(item?.html, 'base64').toString('utf8');
                   return <div dangerouslySetInnerHTML={{ __html: decodedHtml }} />;
                 })}
             </ErrorBoundary>
@@ -88,7 +88,7 @@ function CalculationTab({ calculations, loading }) {
             <ErrorBoundary>
               {calculations?.kondition &&
                 calculations?.kondition.map((item, index) => {
-                   const decodedHtml = Buffer.from(item?.html, 'base64').toString('utf8');
+                  const decodedHtml = Buffer.from(item?.html, 'base64').toString('utf8');
                   return <div dangerouslySetInnerHTML={{ __html: decodedHtml }} />;
                 })}
             </ErrorBoundary>
@@ -101,7 +101,7 @@ function CalculationTab({ calculations, loading }) {
             <ErrorBoundary>
               {calculations?.beleihungsauslauf &&
                 calculations?.beleihungsauslauf.map((item, index) => {
-                   const decodedHtml = Buffer.from(item?.html, 'base64').toString('utf8');
+                  const decodedHtml = Buffer.from(item?.html, 'base64').toString('utf8');
                   return <div dangerouslySetInnerHTML={{ __html: decodedHtml }} />;
                 })}
             </ErrorBoundary>

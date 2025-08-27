@@ -108,10 +108,10 @@ function OfferDetails({ activeRow, applicationId }) {
         <CalculationTab calculations={calcuationResults} loading={loading} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <DocumentsTab offer={activeRow} applicationId={applicationId} />
+        <DocumentsTab activeOffer={activeRow} applicationId={applicationId} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        <RepaymentPlanTab repaymentPlan={repaymentPlan} loading={loading} />
+        <RepaymentPlanTab repaymentPlan={repaymentPlan} loading={loading} activeOffer={activeRow} />
       </CustomTabPanel>
     </Box>
   );

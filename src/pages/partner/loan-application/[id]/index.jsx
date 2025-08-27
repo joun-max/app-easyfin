@@ -117,33 +117,20 @@ function LoanApplication({ id }) {
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
       if (ep2SavedOffers) {
-        let filetr = ep2SavedOffers.map((offers) => {
-          return offers.filter(
-            (offer) => offer.pool?.id === value && offer.pool?.caseId === caseId
-          );
-        });
+        let filetr = ep2SavedOffers.filter((offer) => offer.pool?.caseId === caseId);
+
         setEp2SavedFilteredOffers((prev) => [...prev, ...filetr]);
       } else {
-        let filetr = ep2Offers.filter(
-          (offers) => offers.pool.id === value && offer.pool?.caseId === caseId
-        );
+        let filetr = ep2Offers.filter((offers) => offers.pool?.caseId === caseId);
         setEp2FilteredOffers((prev) => [...prev, ...filetr]);
       }
     } else {
       if (ep2SavedOffers) {
-        console.log(ep2SavedFilteredOffers);
-        let filetr = ep2SavedFilteredOffers.map((offers) => {
-          console.log('OFE'.offer);
-          return offers.filter(
-            (offer) => offer.pool?.id !== value && offer.pool?.caseId === caseId
-          );
-        });
+        let filetr = ep2SavedFilteredOffers.filter((offer) => offer.pool?.caseId !== caseId);
 
         setEp2SavedFilteredOffers(filetr);
       } else {
-        let filetr = ep2FilteredOffers.filter(
-          (offers) => offers.pool.id !== value && offer.pool?.caseId === caseId
-        );
+        let filetr = ep2FilteredOffers.filter((offers) => offers.pool?.caseId !== caseId);
         setEp2FilteredOffers(filetr);
       }
     }

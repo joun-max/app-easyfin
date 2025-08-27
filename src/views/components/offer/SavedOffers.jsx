@@ -302,7 +302,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
           <Box
             sx={{
               ...modalStyle,
-             
+
               width: { xs: '95%', sm: '80%', md: '75%', lg: '60%' }
             }}>
             <Stack direction="row" alignItems={'center'} justifyContent={'space-between'} mb={5}>
@@ -342,31 +342,6 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
   return (
     <>
       <TableRow hover tabIndex={-1} key={row.id} sx={{ '& > *': { borderBottom: 'unset' } }}>
-        <TableCell>
-          <IconButton onClick={() => setHideDetails((prev) => !prev)} size="small">
-            {!hideDetails ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="m5 15l7-7l7 7"></path>
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="m19 9l-7 7l-7-7"></path>
-              </svg>
-            )}
-          </IconButton>
-        </TableCell>
         <TableCell
           align="center"
           component="th"
@@ -374,7 +349,34 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
           scope="row"
           padding="none"
           width={'80px'}>
-          {index + 1}
+          <Stack direction={'row'} alignItems={'center'}>
+            <IconButton onClick={() => setHideDetails((prev) => !prev)} size="small">
+              {!hideDetails ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="m5 15l7-7l7 7"></path>
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="m19 9l-7 7l-7-7"></path>
+                </svg>
+              )}
+            </IconButton>
+            <Typography as="p" variant="label2">
+              {index + 1}
+            </Typography>
+          </Stack>
         </TableCell>
         <TableCell>
           <Stack direction={'column'}>

@@ -1931,3 +1931,49 @@ export const getTitle = (type) => {
     return <Translations text="PLAN_OBJECT_DATA.FINANCING_MODULE_OPTIONS.ANNUITY_LOAN" />;
   }
 };
+
+export function splitRepaymentPlan(data, currentDateStr) {
+  const currentDate = new Date(currentDateStr);
+  const twoYearsLater = new Date(currentDate);
+  twoYearsLater.setFullYear(twoYearsLater.getFullYear() + 2);
+
+  // find max year in dataset
+  const lastDate = new Date(data[data.length - 1].datum);
+  const lastYear = lastDate.getFullYear();
+
+  // Groups
+  const group1 = []; // current → 2 years (monthly)
+  const group2 = []; // yearly after 2 years until final year
+  const group3 = []; // final year (monthly)
+
+  data.forEach((item) => {
+    const date = new Date(item.datum);
+    const year = date.getFullYear();
+
+    if (date <= twoYearsLater) {
+      // group1 (monthly within 2 years)
+      group1.push(item);
+    } else if (year < lastYear) {
+      // group2 (only yearly at 31-Dec)
+      if (date.getMonth() === 11 && date.getDate() === 31) {
+        group2.push(item);
+      }
+    } else if (year === lastYear) {
+      // group3 (monthly in last year)
+      group3.push(item);
+    }
+  });
+
+  return { group1, group2, group3 };
+}
+
+export function calculateTotals(array) {
+  return array.reduce((totals, item) => {
+    Object.keys(item).forEach((key) => {
+      if (typeof item[key] === 'number') {
+        totals[key] = (totals[key] || 0) + item[key];
+      }
+    });
+    return totals;
+  }, {});
+}

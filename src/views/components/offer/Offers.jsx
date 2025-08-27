@@ -17,7 +17,10 @@ import {
   TableRow,
   Tooltip,
   Collapse,
-  Grid
+  Grid,
+  Modal,
+  Backdrop,
+  Fade
 } from '@mui/material';
 import Image from 'next/image';
 import { FormatNumber } from '@/utils/Formator';
@@ -28,6 +31,21 @@ import { useAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
 import EnhanchedTableHeader from '../table/EnhanchedTableHeader';
 import { getTitle } from '@/utils/hepler';
+import OfferDetails from '@/views/components/offer/OfferDetails';
+
+const modalStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  bgcolor: 'background.paper',
+  // border: '2px solid #000',
+  boxShadow: 24,
+  p: 4,
+
+  borderRadius: 2,
+  height: '80vh'
+};
 
 const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) => {
   const uid = new ShortUniqueId();
@@ -35,10 +53,17 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
 
   const [order, setOrder] = React.useState('asc');
   const [orderBy, setOrderBy] = React.useState('sollZins');
-  const [selected, setSelected] = React.useState([]);
-  const [page, setPage] = React.useState(0);
-  const [dense, setDense] = React.useState(false);
-  const [rowsPerPage, setRowsPerPage] = React.useState(5);
+  const [open, setOpen] = React.useState(false);
+  const [activeRow, setActiveRow] = React.useState(false);
+  const handleOpen = (row) => {
+    setActiveRow(row);
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setActiveRow(null);
+    setOpen(false);
+  };
 
   const combinedOffers = offers.map((offer) => {
     let newOffer = offer.ergebnisliste.map((item, index) => {
@@ -54,7 +79,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     Array.isArray(combinedOffers) &&
     combinedOffers
       .flat()
-      .map((item) => ({ ...item, id: uid.rnd() + item?.ergebnislisteId }))
+      .map((item) => ({ ...item, offerId: uid.rnd() + item?.ergebnislisteId }))
       .sort((a, b) => a.sollZins - b.sollZins);
 
   const selectOffer = async (row) => {
@@ -68,7 +93,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
       id: applicationId
     };
 
-    rows.map((item) => (item.id === row?.id ? (item['fav'] = true) : item));
+    rows.map((item) => (item.id === row?.offerId ? (item['fav'] = true) : item));
 
     let res = await saveOffer(sentData);
     if (res && res.success) {
@@ -268,12 +293,59 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
             />
             <TableBody>
               {rows.map((row, index) => (
-                <Row row={row} key={row.field} index={index} applicationId={applicationId} />
+                <Row
+                  row={row}
+                  key={row.field}
+                  index={index}
+                  applicationId={applicationId}
+                  handleOpen={handleOpen}
+                />
               ))}
             </TableBody>
           </Table>
         </TableContainer>
       </Paper>
+      <Modal
+        aria-labelledby="transition-modal-title"
+        aria-describedby="transition-modal-description"
+        open={open}
+        onClose={handleClose}
+        closeAfterTransition
+        slots={{ backdrop: Backdrop }}
+        slotProps={{
+          backdrop: {
+            timeout: 500
+          }
+        }}>
+        <Fade in={open}>
+          <Box
+            sx={{
+              ...modalStyle,
+
+              width: { xs: '95%', sm: '80%', md: '75%', lg: '60%' }
+            }}>
+            <Stack direction="row" alignItems={'center'} justifyContent={'space-between'} mb={5}>
+              <Typography as="h5" variant="h5">
+                Offer details
+              </Typography>
+              <IconButton size="small" onClick={handleClose}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M20.48 3.512a11.97 11.97 0 0 0-8.486-3.514C5.366-.002-.007 5.371-.007 11.999c0 3.314 1.344 6.315 3.516 8.487A11.97 11.97 0 0 0 11.995 24c6.628 0 12.001-5.373 12.001-12.001c0-3.314-1.344-6.315-3.516-8.487m-1.542 15.427a9.8 9.8 0 0 1-6.943 2.876c-5.423 0-9.819-4.396-9.819-9.819a9.8 9.8 0 0 1 2.876-6.943a9.8 9.8 0 0 1 6.942-2.876c5.422 0 9.818 4.396 9.818 9.818a9.8 9.8 0 0 1-2.876 6.942z"></path>
+                  <path
+                    fill="currentColor"
+                    d="m13.537 12l3.855-3.855a1.091 1.091 0 0 0-1.542-1.541l.001-.001l-3.855 3.855l-3.855-3.855A1.091 1.091 0 0 0 6.6 8.145l-.001-.001l3.855 3.855l-3.855 3.855a1.091 1.091 0 1 0 1.541 1.542l.001-.001l3.855-3.855l3.855 3.855a1.091 1.091 0 1 0 1.542-1.541l-.001-.001z"></path>
+                </svg>
+              </IconButton>
+            </Stack>
+
+            <Box>
+              <OfferDetails activeRow={activeRow} applicationId={applicationId} />
+            </Box>
+          </Box>
+        </Fade>
+      </Modal>
       {/* {offers?.map((offer, index) => {
         return (
           <>
@@ -295,7 +367,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
 
 export default Offers;
 
-const Row = ({ row, index, applicationId }) => {
+const Row = ({ row, index, applicationId, handleOpen }) => {
   const { provisionState } = useAuth();
   const [hideDetails, setHideDetails] = React.useState(true);
   let offer = row?._links?._self?.href.split('/');
@@ -303,39 +375,41 @@ const Row = ({ row, index, applicationId }) => {
   return (
     <>
       <TableRow hover tabIndex={-1} key={row.id} sx={{ '& > *': { borderBottom: 'unset' } }}>
-        <TableCell>
-          <IconButton onClick={() => setHideDetails((prev) => !prev)} size="small">
-            {!hideDetails ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="m5 15l7-7l7 7"></path>
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="m19 9l-7 7l-7-7"></path>
-              </svg>
-            )}
-          </IconButton>
-        </TableCell>
         <TableCell
           align="center"
           component="th"
-          id={row?.id}
+          id={row?.offerId}
           scope="row"
           padding="none"
           width={'80px'}>
-          {index + 1}
+          <Stack direction={'row'} alignItems={'center'}>
+            <IconButton onClick={() => setHideDetails((prev) => !prev)} size="small">
+              {!hideDetails ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="m5 15l7-7l7 7"></path>
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="m19 9l-7 7l-7-7"></path>
+                </svg>
+              )}
+            </IconButton>
+            <Typography as="p" variant="label2">
+              {index + 1}
+            </Typography>
+          </Stack>
         </TableCell>
         <TableCell>
           <Stack direction={'column'}>
@@ -348,42 +422,46 @@ const Row = ({ row, index, applicationId }) => {
           </Stack>
         </TableCell>
         <TableCell>
-          <Link
-            href={`/manage/documents/${applicationId}?integrationId=${row?.pool?.id}&caseId=${row?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${row?.ergebnislisteId}`}>
-            <Stack
-              direction={'row'}
-              alignItems={'center'}
-              gap={2}
-              data-productProviderId={row?.produktAnbieter?.produktAnbieterId}>
-              <Box flexShrink={0}>
-                <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
-                  <Image
-                    src={row?.produktAnbieter?._links?.logo?.href}
-                    width={20}
-                    height={20}
-                    //   sx={{ width: '100%', height: 'auto' }}
-                    alt={`${row?.produktAnbieter?.produktAnbieterId}`}
-                  />
-                </Box>
+          {/* <Link
+            href={`/manage/documents/${applicationId}?integrationId=${row?.pool?.id}&caseId=${row?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${row?.ergebnislisteId}`}> */}
+          <Stack
+            onClick={() => {
+              handleOpen(row);
+            }}
+            sx={{ cursor: 'pointer' }}
+            direction={'row'}
+            alignItems={'center'}
+            gap={2}
+            data-productProviderId={row?.produktAnbieter?.produktAnbieterId}>
+            <Box flexShrink={0}>
+              <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
+                <Image
+                  src={row?.produktAnbieter?._links?.logo?.href}
+                  width={20}
+                  height={20}
+                  //   sx={{ width: '100%', height: 'auto' }}
+                  alt={`${row?.produktAnbieter?.produktAnbieterId}`}
+                />
               </Box>
-              <Box>
-                <Tooltip placement="top" title={row?.produktAnbieter?.name}>
-                  <Typography
-                    as="p"
-                    variant="label2"
-                    color={'primary'}
-                    sx={{
-                      width: 200,
-                      overflow: 'hidden',
-                      whiteSpace: 'nowrap',
-                      textOverflow: 'ellipsis'
-                    }}>
-                    {row?.produktAnbieter?.name}
-                  </Typography>
-                </Tooltip>
-              </Box>
-            </Stack>
-          </Link>
+            </Box>
+            <Box>
+              <Tooltip placement="top" title={row?.produktAnbieter?.name}>
+                <Typography
+                  as="p"
+                  variant="label2"
+                  color={'primary'}
+                  sx={{
+                    width: 200,
+                    overflow: 'hidden',
+                    whiteSpace: 'nowrap',
+                    textOverflow: 'ellipsis'
+                  }}>
+                  {row?.produktAnbieter?.name}
+                </Typography>
+              </Tooltip>
+            </Box>
+          </Stack>
+          {/* </Link> */}
         </TableCell>
         <TableCell>
           <Typography variant="label1">

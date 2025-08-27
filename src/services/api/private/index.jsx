@@ -959,7 +959,7 @@ export const calculationOfferApi = (id, data) => {
   if (data?.offerId) {
     url = `${configs.api}/loan-applications/${id}/offers/calculation?offerId=${data?.offerId}`;
   } else {
-    url = `${configs.api}/loan-applications/${id}/offers/calculation?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data.offerListId}`;
+    url = `${configs.api}/loan-applications/${id}/offers/calculation?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data.offerListId}&offerNumber=${data?.offerNumber}`;
   }
 
   return api
@@ -986,7 +986,7 @@ export const repaymentOfferApi = (id, data) => {
   if (data?.offerId) {
     url = `${configs.api}/loan-applications/${id}/offers/repayments?offerId=${data?.offerId}`;
   } else {
-    url = `${configs.api}/loan-applications/${id}/offers/repayments?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data.offerListId}`;
+    url = `${configs.api}/loan-applications/${id}/offers/repayments?integrationId=${data?.integrationId}&caseId=${data?.caseId}&offerListId=${data.offerListId}&offerNumber=${data?.offerNumber}`;
   }
 
   return api

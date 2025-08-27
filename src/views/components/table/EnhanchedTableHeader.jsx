@@ -11,7 +11,6 @@ const EnhanchedTableHeader = (props) => {
   return (
     <TableHead>
       <TableRow>
-        <TableCell></TableCell>
         {headCells.map((headCell) => (
           <TableCell
             key={headCell.field}
