@@ -1071,13 +1071,13 @@ function LoanApplication({ id }) {
                 </CustomTabPanel>
 
                 <ErrorBoundary>
-                  {/* <FixedFooter
+                  <FixedFooter
                     cancel={cancel}
                     save={handleSave}
                     saving={saving}
                     caseId={caseid}
                     integration={integrationid}
-                  /> */}
+                  />
                   <Stack
                     direction={'row'}
                     alignItems={'center'}

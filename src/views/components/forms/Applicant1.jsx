@@ -71,23 +71,24 @@ function Applicant1({ collectData, LoanCustmerId }) {
       } else {
         ranDomId = applicantData?.households?.[0]?.applicants?.firstApplicant?.referenceId;
       }
+      if (submitForms) collectData('firstApplicant', { ...values, referenceId: ranDomId });
       console.log('APPLICANT FORM SUBMITTED', submitForms, values);
-      if (submitForms) {
-        console.log('INSIDE COLLECT DATA');
-        setApplicantData((prevState) => {
-          console.log('PREVSTATE', prevState);
-          return {
-            ...prevState,
-            households: prevState.households.map((household) => ({
-              ...household,
-              applicants: {
-                ...household.applicants,
-                firstApplicant: values
-              }
-            }))
-          };
-        });
-      }
+      // if (submitForms) {
+      //   console.log('INSIDE COLLECT DATA');
+      //   setApplicantData((prevState) => {
+      //     console.log('PREVSTATE', prevState);
+      //     return {
+      //       ...prevState,
+      //       households: prevState.households.map((household) => ({
+      //         ...household,
+      //         applicants: {
+      //           ...household.applicants,
+      //           firstApplicant: values
+      //         }
+      //       }))
+      //     };
+      //   });
+      // }
     }
   });
 

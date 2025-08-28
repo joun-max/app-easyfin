@@ -303,32 +303,33 @@ function applicant2({ collectData, LoanCustmerId }) {
       } else {
         ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
       }
-      if (submitForms) {
-        if (values?.personData?.person?.firstName) {
-          setApplicantData((prevState) => ({
-            ...prevState,
-            households: prevState.households.map((household) => ({
-              ...household,
-              applicants: {
-                ...household.applicants,
-                secondApplicant: values
-              }
-            }))
-          }));
-        } else {
-          setApplicantData((prevState) => ({
-            ...prevState,
-            households: prevState.households.map((household) => ({
-              ...household,
-              applicants: {
-                ...household.applicants,
-                secondApplicant: null
-              }
-            }))
-          }));
-        }
-        // collectData('secondApplicant', { ...values, referenceId: ranDomId });
-      }
+      if (submitForms) collectData('secondApplicant', { ...values, referenceId: ranDomId });
+      // if (submitForms) {
+      //   if (values?.personData?.person?.firstName) {
+      //     setApplicantData((prevState) => ({
+      //       ...prevState,
+      //       households: prevState.households.map((household) => ({
+      //         ...household,
+      //         applicants: {
+      //           ...household.applicants,
+      //           secondApplicant: values
+      //         }
+      //       }))
+      //     }));
+      //   } else {
+      //     setApplicantData((prevState) => ({
+      //       ...prevState,
+      //       households: prevState.households.map((household) => ({
+      //         ...household,
+      //         applicants: {
+      //           ...household.applicants,
+      //           secondApplicant: null
+      //         }
+      //       }))
+      //     }));
+      //   }
+      //   // collectData('secondApplicant', { ...values, referenceId: ranDomId });
+      // }
     }
   });
 

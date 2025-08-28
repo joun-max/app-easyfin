@@ -137,47 +137,47 @@ const AuthProvider = ({ children }) => {
     };
   }, []);
 
-  useEffect(() => {
-    let intervalId;
+  // useEffect(() => {
+  //   let intervalId;
 
-    if (formDirty) {
-      setSubmitForms(true);
+  //   if (formDirty) {
+  //     setSubmitForms(true);
 
-      intervalId = setInterval(() => {
-        setSubmitForms((prev) => !prev);
-      }, 5000);
-    }
+  //     intervalId = setInterval(() => {
+  //       setSubmitForms((prev) => !prev);
+  //     }, 5000);
+  //   }
 
-    return () => {
-      clearInterval(intervalId);
-    };
-  }, []);
+  //   return () => {
+  //     clearInterval(intervalId);
+  //   };
+  // }, []);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      autoSave();
-    }, 30000);
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     autoSave();
+  //   }, 30000);
 
-    return () => clearTimeout(timer); // cleanup
-  }, [applicantData]);
+  //   return () => clearTimeout(timer); // cleanup
+  // }, [applicantData]);
 
-  const autoSave = async () => {
-    try {
-      const { id } = router.query;
+  // const autoSave = async () => {
+  //   try {
+  //     const { id } = router.query;
 
-      // toast.info('Saving...');
-      let saveResponse = await saveLoanApplicationApi(id, applicantData);
+  //     // toast.info('Saving...');
+  //     let saveResponse = await saveLoanApplicationApi(id, applicantData);
 
-      if (saveResponse && !saveResponse.success) {
-        // toast.info('Failed to save loan application data');
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setSubmitForms(false);
-      setFormDirty(false);
-    }
-  };
+  //     if (saveResponse && !saveResponse.success) {
+  //       // toast.info('Failed to save loan application data');
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //   } finally {
+  //     setSubmitForms(false);
+  //     setFormDirty(false);
+  //   }
+  // };
 
   const isOwner = () => {
     if (user) {
