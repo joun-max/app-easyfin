@@ -274,21 +274,21 @@ const Ep2ManageDocument = () => {
         offerNumber: searchParams.get('offerNumber'),
         offerId: searchParams.get('offerId')
       };
+      console.log('SENTDATA', data);
       let response = await getCustomerDucumentList(params?.id, data);
 
       if (response && response?.data?.success) {
         if (activeCustomerSlotItem) {
           if (!prevLoading) {
-            debugger;
             let dat = {
               id: activeCustomerSlotItem?.id,
               categoryId: activeCustomerSlotItem?.categoryId
             };
-            console.log(response?.data?.data.documentList);
+
             let activeFreshdata = response?.data?.data.documentList
               .find((catId) => catId?.id === dat?.categoryId)
               ?.documentSlots.find((sid) => sid?.id === dat?.id);
-            console.log('activeFreshdata', activeFreshdata);
+
             setActiveCustomerSlotItem({
               categoryId: activeFreshdata?.preset?.categoryId,
               documentSlot: activeFreshdata,
