@@ -4,7 +4,7 @@ import AppBar from '@mui/material/AppBar';
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import MuiToolbar from '@mui/material/Toolbar';
-import EasyFinLogo from '@/images/easyfin_logo.png';
+import EasyFinLogo from '@/images/easyFin_logo.png';
 // ** Icon Imports
 import Icon from 'src/@core/components/icon';
 
@@ -117,7 +117,7 @@ const ManagementLayout = (props) => {
               borderBottom: (theme) => `1px solid ${theme.palette.divider}`
             }),
             ...userAppBarStyle,
-            zIndex: 8// Ensure it is above the navigation menu
+            zIndex: 8 // Ensure it is above the navigation menu
           }}
           {...userAppBarProps}>
           {/* Navbar / AppBar */}
