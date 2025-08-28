@@ -8,6 +8,7 @@ import { useRouter } from 'next/router';
 import { Backdrop, CircularProgress } from '@mui/material';
 import {
   downloadCaseDocumentApi,
+  downloadEp2CaseDocumentApi,
   getCustomerData,
   sendEmail,
   uploadFileToCaseId
@@ -16,11 +17,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setUploadLoading, setFetchLoading } from '@/redux/slices/documentSlice';
 import configs from '@/configs/config';
 import Link from 'next/link';
+import Ep2ManageDocument from '@/views/pages/customerDocuments/ep2Document/ep2ManageDocument';
 
 const DocumentManagement = () => {
   const router = useRouter();
   const dispatch = useDispatch();
   const { id } = router.query;
+
   const [actionLoading, setActionLoading] = useState(false);
   const [file, setFile] = useState(null);
   const fileRef = useRef(null);
@@ -31,8 +34,14 @@ const DocumentManagement = () => {
   const downloadDocuments = async (e) => {
     setDownloadLoader(true);
     try {
+      let senData = {
+        offerId: router?.query?.offerId,
+        integrationId: router?.query?.integrationId,
+        caseId: router?.query.caseId
+      };
       let res;
-      res = await downloadCaseDocumentApi(id);
+      // res = await downloadCaseDocumentApi(id);
+      res = await downloadEp2CaseDocumentApi(id, senData);
 
       if (res?.data && res?.data?.success) {
         if (res?.data?.data?.url) {
@@ -86,7 +95,7 @@ const DocumentManagement = () => {
       } else {
         toast.error(res?.data?.error?.message || 'Failed to upload files');
       }
-      dispatch(setUploadLoading(false));
+      // dispatch(setUploadLoading(false));
     } catch (error) {
       toast.error(error);
     } finally {
@@ -124,6 +133,13 @@ const DocumentManagement = () => {
       fetchCustomerDetails();
     }
   }, [router]);
+  let customerUrl;
+  if (router?.query?.offerId) {
+    customerUrl = `${configs.publicURL}/case-documents/${id}?offerId=${router?.query?.offerId}`;
+  } else {
+    customerUrl = `${configs.publicURL}/case-documents/${id}?integrationId=${router?.query?.integrationId}&caseId=${router?.query?.caseId}`;
+  }
+
   return (
     <>
       <header className={styles.case_file_header}>
@@ -199,7 +215,7 @@ const DocumentManagement = () => {
                 </Box>
                 {/* CUSTOMER LINK */}
                 <Box>
-                  <Link href={`${configs.publicURL}/case-documents/${id}`} target="_blank">
+                  <Link href={customerUrl} target="_blank">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={18}
@@ -304,7 +320,8 @@ const DocumentManagement = () => {
       </header>
       <Container fluid p={0}>
         <Flex className={Style.case_file_editor}>
-          <ManageDocument />
+          {/* <ManageDocument /> */}
+          <Ep2ManageDocument />
         </Flex>
       </Container>
       <ToastContainer position="botton-left" />

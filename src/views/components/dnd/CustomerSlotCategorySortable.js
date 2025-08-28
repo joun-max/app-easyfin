@@ -6,6 +6,7 @@ import { Box, Flex, Button, Text, Stack, Input } from '@mantine/core';
 import { useSortable } from '@dnd-kit/sortable';
 import CustomerSlotBlock from '@/views/pages/customerDocuments/CustomerSlotBlock';
 import { useState } from 'react';
+import { is } from 'date-fns/locale';
 
 const CustomerSlotCategorySortable = ({
   slt,
@@ -13,7 +14,8 @@ const CustomerSlotCategorySortable = ({
   active,
   activeDragItem,
   removeSlotItem,
-  overId
+  overId,
+  type
 }) => {
   // Sortable behavior for the category
   const [collapeGroup, setCollapseGroup] = useState({});
@@ -28,48 +30,49 @@ const CustomerSlotCategorySortable = ({
   const saveNewSlot = () => {};
 
   const addNewSlotHandler = (categoryId) => {
-    console.log(categoryId);
     setAddnew(categoryId);
   };
   const slotEditTextChnageHandler = (e) => {
     console.log(e);
   };
 
-  const {
-    attributes,
-    listeners,
-    setNodeRef: setSortableRef,
-    transform,
-    transition,
-    isDragging
-  } = useSortable({
-    id: slt.id,
-    data: {
-      type: 'slotCategorySorting',
-      categoryId: slt?.presets?.categoryId
-    }
-  });
+  // const {
+  //   attributes,
+  //   listeners,
+  //   setNodeRef: setSortableRef,
+  //   transform,
+  //   transition,
+  //   isDragging
+  // } = useSortable({
+  //   id: slt.id,
+  //   data: {
+  //     type: 'slotCategorySorting',
+  //     categoryId: slt?.presets?.categoryId
+  //   }
+  // });
 
   const { setNodeRef: setDropableRef, isOver } = useDroppable({
     id: slt.id,
     data: {
       id: slt.id,
       accepts: ['slotGroup:presents'],
-      slotCategory: slt
+      slotCategory: slt,
+      type: type
     }
   });
 
   const isAccepted =
+    isOver &&
     overId &&
-    slt?.categoryId === activeDragItem?.categoryId &&
+    type === activeDragItem?.categoryId &&
     activeDragItem?.type &&
     ['slotGroup:presents'].includes(activeDragItem?.type);
   // ["slotGroup:presents"].includes(activeDragItem?.type) && active?.documentSlots?.categoryId===slt?.categoryId;
 
   const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.5 : 1,
+    // transform: CSS.Transform.toString(transform),
+    // transition,
+    // opacity: isDragging ? 0.5 : 1,
     cursor: 'grab',
     borderRadius: '4px',
     border: isAccepted ? '1px solid var(--mantine-color-brand-5)' : '1px solid transparent'
@@ -77,22 +80,28 @@ const CustomerSlotCategorySortable = ({
 
   return (
     <div
-      ref={(el) => {
-        setSortableRef(el);
-      }}
+      // ref={(el) => {
+      //   setSortableRef(el);
+      // }}
       style={style}
-      {...attributes}
-      {...listeners}
+      // {...attributes}
+      // {...listeners}
       className="Sortable">
-      <Stack
-        gap={'sm'}
-        key={slt?.id}
-        className={`dropable ${styles.main_cat}`}
-        ref={setDropableRef}>
+      <Stack key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef}>
         <div className="header">
-          <Flex direction="row" align={'cewnter'} justify={'space-between'}>
+          <Flex
+            direction="row"
+            alignItems={'cewnter'}
+            justify={'space-between'}
+            style={{ alignItems: 'center', marginTop: '1rem' }}>
             <Box>
-              <Text fw={500}>{slt?.name}</Text>
+              {/* <Text fw={400} size="xs" style={{ textTransform: 'capitalize' }}>
+                {slt?.type}
+              </Text> */}
+              <Text fw={500} size="sm">
+                {slt?.type === 'immobile' ? `${slt?.role?.name}: ` : null}
+                {slt?.name}
+              </Text>
             </Box>
             <Box
               style={{ cursor: 'pointer' }}
@@ -115,7 +124,7 @@ const CustomerSlotCategorySortable = ({
             </Box>
           </Flex>
         </div>
-        <Stack gap={'sm'} style={collapeGroup[slt.id] ? { display: 'none' } : { display: 'flex' }}>
+        <Stack gap={'0px'} style={collapeGroup[slt.id] ? { display: 'none' } : { display: 'flex' }}>
           {slt && !Array.isArray(slt?.documentSlots) && (
             <Box
               style={{
@@ -136,9 +145,10 @@ const CustomerSlotCategorySortable = ({
             active={active}
             removeSlotItem={removeSlotItem}
             overId={overId}
+            type={type}
           />
 
-          <div className={styles.list_footer}>
+          {/* <div className={styles.list_footer}>
             {!addNew && (
               <Button
                 variant="transparent"
@@ -189,7 +199,7 @@ const CustomerSlotCategorySortable = ({
                 </div>
               </Flex>
             )}
-          </div>
+          </div> */}
         </Stack>
       </Stack>
     </div>

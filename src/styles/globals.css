@@ -126,3 +126,52 @@ label.required::after {
 .header-grid-menu:hover {
   background-color: #e3e3e3;
 }
+
+.uebersicht .uebersichtUeberschrift {
+  font-weight: bold;
+  border-bottom: 1px solid #ededed;
+  /* padding: 2px 26px 6px; */
+}
+
+.uebersicht .block {
+  padding: 5px 0;
+  overflow: hidden;
+}
+.uebersicht .titel {
+  overflow: hidden;
+  margin-top: 6px;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.zeile {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  font-size: 13px;
+  padding: 2px;
+}
+
+.uebersicht .zelle {
+  width: 230px;
+}
+.uebersicht .innerBlock.hervorgehoben .label,
+.uebersicht .innerBlock.hervorgehoben .euro {
+  font-weight: 700;
+}
+.uebersicht .zeile.hervorgehoben {
+  background-color: #ededed;
+  font-weight: 700;
+}
+.uebersicht .innerBlock.hervorgehoben {
+  background-color: #ededed;
+  padding: 2px;
+}
+
+#Lebensphasenplanung .uebersicht .zelle {
+  float: none !important;
+  width: auto !important;
+  display: table-cell !important;
+  padding-right: 40px;
+  padding-top: 1px;
+}

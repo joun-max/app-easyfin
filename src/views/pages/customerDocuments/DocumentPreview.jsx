@@ -23,7 +23,7 @@ import {
 import { toast } from 'react-toastify';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { setFetchLoading, setPageDocuments } from '@/redux/slices/documentSlice';
+import { setFetchLoading, setPageDocuments, setUploadLoading } from '@/redux/slices/documentSlice';
 
 const DocumentPreview = ({
   // documents,
@@ -35,7 +35,7 @@ const DocumentPreview = ({
   const [loading, setLoading] = useState(false);
   const [singleLoading, setSingleLoading] = useState(null);
   const [isDocument, setIsDocument] = useState(false);
-  const [gridColumns, setGridColumns] = useState(6);
+  const [gridColumns, setGridColumns] = useState(1);
   const [pageWidth, setPageWidth] = useState(100);
   const [rotateAngle, setRotateAngle] = useState({});
   const [isDraggingFile, setIsDraggingFile] = useState(false);
@@ -92,10 +92,7 @@ const DocumentPreview = ({
     e.preventDefault();
     e.stopPropagation();
 
-    // Avoid flicker when hovering child elements
-    if (!e.currentTarget.contains(e.relatedTarget)) {
-      setIsDraggingFile(false);
-    }
+    setIsDraggingFile(false);
   };
 
   const handleDrop = (e) => {
@@ -116,10 +113,12 @@ const DocumentPreview = ({
       setIsDraggingFile(false);
       uploadSlotDocument(formData);
     }
+    setIsDraggingFile(false);
     // process files
   };
 
   const uploadSlotDocument = async (formData) => {
+    dispatch(setUploadLoading(true));
     try {
       setLoading(true);
       if (activeCustomerSlotItem) {
@@ -143,6 +142,7 @@ const DocumentPreview = ({
     } finally {
       setLoading(false);
       setIsDraggingFile(false);
+      dispatch(setUploadLoading(false));
     }
   };
 
@@ -241,6 +241,7 @@ const DocumentPreview = ({
   }, [callRotation]);
 
   const updateRotationHandler = async (rotateAng) => {
+     setSingleLoading(activeDocument?.id);
     try {
       let res = await rotateDocumentPage(activeDocument?.id, {
         rotation: rotateAng
@@ -265,6 +266,7 @@ const DocumentPreview = ({
       toast.error(error?.message || 'An error occurred while fetching catalog');
     } finally {
       setSingleLoading(null);
+      
     }
   };
 
@@ -316,7 +318,7 @@ const DocumentPreview = ({
                 className={Styles.doc_pages_view}
                 style={{
                   gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
-                  gap: '1.5vw 0.5vw'
+                  gap: '1.5vw 0.5vw',
                 }}>
                 {isDocument &&
                   documents &&

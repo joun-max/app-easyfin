@@ -6,8 +6,9 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Translations from '@/layouts/components/Translations';
+import { CircularProgress } from '@mui/material';
 
-function AlertDialog({ open, close, save, title, content }) {
+function AlertDialog({ open, close, save, title, content, loading = false }) {
   return (
     <Dialog
       open={open}
@@ -22,8 +23,8 @@ function AlertDialog({ open, close, save, title, content }) {
         <Button onClick={close} color="error">
           <Translations text="COMMON.CANCEL" />
         </Button>
-        <Button onClick={save} autoFocus>
-          <Translations text="COMMON.SUBMIT" />
+        <Button onClick={save} autoFocus disabled={loading}>
+          <Translations text="COMMON.SUBMIT" /> {loading && <CircularProgress size={10} />}
         </Button>
       </DialogActions>
     </Dialog>

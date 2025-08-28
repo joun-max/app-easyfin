@@ -63,9 +63,7 @@ import { useEffect, useState } from 'react';
 import configs from '@/configs/config';
 import { reduxWrapper } from '@/redux/Store';
 import { Backdrop, CircularProgress } from '@mui/material';
-
-// ** Global css styles
-// import '../../styles/globals.css'
+import LayoutWrapper from '@/@core/layouts/components/LayoutWrapper';
 
 const clientSideEmotionCache = createEmotionCache();
 
@@ -112,8 +110,8 @@ const App = (props) => {
       }
     };
     // Hide loader when route change finishes
-    const handleRouteChangeComplete = () => setTimeout(() => setLoading(false), 100);
-    const handleRouteChangeError = () => setTimeout(() => setLoading(false), 100);
+    const handleRouteChangeComplete = () => setLoading(false);
+    const handleRouteChangeError = () => setLoading(false);
 
     // Add event listeners
     router.events.on('routeChangeStart', handleRouteChangeStart);
@@ -155,6 +153,23 @@ const App = (props) => {
   // Variables
   const contentHeightFixed = Component.contentHeightFixed ?? false;
 
+  // const ComponentWithLayout = ({ page }) => {
+  //   const contentHeightFixed = Component?.contentHeightFixed ?? false;
+  //   const loading = false; // use real loading if needed
+
+  //   const CustomLayout = Component.getLayout ?? null;
+
+  //   if (CustomLayout) {
+  //     return CustomLayout(page);
+  //   }
+
+  //   return (
+  //     <LayoutWrapper contentHeightFixed={contentHeightFixed} loading={loading}>
+  //       {page}
+  //     </LayoutWrapper>
+  //   );
+  // };
+
   const getLayout =
     Component.getLayout ??
     ((page) => {
@@ -167,7 +182,10 @@ const App = (props) => {
               <CircularProgress sx={{ color: '#1A83CB' }} />
             </Backdrop>
           )}
-          <UserLayout contentHeightFixed={contentHeightFixed}>{page}</UserLayout>
+
+          <LayoutWrapper contentHeightFixed={contentHeightFixed} loading={loading}>
+            {page}
+          </LayoutWrapper>
         </>
       );
     });

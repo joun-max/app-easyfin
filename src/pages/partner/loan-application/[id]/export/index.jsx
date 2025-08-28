@@ -319,13 +319,6 @@ function LoanApplication({ id }) {
     setIsDataCollected(true);
   };
 
-  useEffect(() => {
-    console.log(
-      "applicantData?.households?.['0']?.childCapture",
-      applicantData?.households?.['0']?.childCapture
-    );
-  }, [applicantData]);
-
   const changeExpReactEstate = (e) => {
     let val = e.target.value;
     setApplicantData((prevData) => ({

@@ -13,7 +13,7 @@ import {
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { LeaseHoldPropertyOwnerEnum, LeaseRegiEnum } from '@/utils/LoanAppEnums ';
+import { LeaseHoldPropertyOwnerEnum, LeaseRegiEnum } from '@/utils/LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import { mergeImmobileObjects, mergeImmobileWithDifferences } from '@/utils/hepler';
@@ -131,8 +131,6 @@ function LeaseHold({ type, destroy, editIndex, submitForms, setSubmitForms }) {
 
   return (
     <form>
-      
-
       <Grid
         container
         spacing={2}

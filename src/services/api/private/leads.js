@@ -1,0 +1,60 @@
+/*
+ *
+ *
+ * Leads
+ *
+ *
+ */
+
+export const addLeads = (page, type) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/leads/create?page=${page.page}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Leads list
+ *
+ *
+ */
+
+export const getLeads = (page) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/leads/list?page=${page}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Leads details
+ *
+ *
+ */
+
+export const leadDetails = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return axios
+    .get(`${configs.api}/leads/${id}/details`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

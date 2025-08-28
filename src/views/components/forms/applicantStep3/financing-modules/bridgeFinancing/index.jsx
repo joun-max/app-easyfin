@@ -15,7 +15,7 @@ import { Icon } from '@iconify/react';
 import { CsTextField } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { BridgeFinancingIntendedUseName, FinancingModulesEnum } from '@/utils/LoanAppEnums ';
+import { BridgeFinancingIntendedUseName, FinancingModulesEnum } from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 
 function BridgeFianacing({ close, editKey = undefined, amount, fmodule, provision }) {
@@ -180,7 +180,7 @@ function BridgeFianacing({ close, editKey = undefined, amount, fmodule, provisio
               </FieldWithTooltip>
             </FormControl>
           </Grid>
-         
+
           {provision && (
             <Grid item xs={12}>
               <FormControl sx={{ minWidth: '300px' }}>

@@ -5,7 +5,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { newMerge, serverDateFormat } from '@/utils/hepler';
-import { IdCardTypeEnum } from '@/utils/LoanAppEnums ';
+import { IdCardTypeEnum } from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '../../FieldWithTooltip';
 
 const AditionalInfoForm = ({ submitForms, setSubmitForms, name }) => {

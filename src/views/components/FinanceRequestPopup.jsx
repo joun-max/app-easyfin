@@ -1,6 +1,6 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import Translations from '@/layouts/components/Translations';
-import { RepaymentRequestEnum } from '@/utils/LoanAppEnums ';
+import { RepaymentRequestEnum } from '@/utils/LoanAppEnums';
 import { Icon } from '@iconify/react';
 import {
   Grid,

@@ -10,7 +10,7 @@ import {
   SpecialRepaymentPreferenceEnum,
   TermReferenceEnum,
   TimeframeReferenceEnum
-} from '@/utils/LoanAppEnums ';
+} from '@/utils/LoanAppEnums';
 import { Typography, Grid, Stack, Radio, RadioGroup, InputAdornment } from '@mui/material';
 import { useFormik } from 'formik';
 import React from 'react';

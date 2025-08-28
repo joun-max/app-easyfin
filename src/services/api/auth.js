@@ -1,5 +1,5 @@
 import configs from '@/configs/config';
-import axios from 'axios';
+import api from '@/libs/axios';
 
 export const login = (data) => {
   const options = {
@@ -7,8 +7,8 @@ export const login = (data) => {
       'Content-Type': 'application/json'
     }
   };
-  return axios
-    .post(`${configs.api}/signin`, data, options)
+  return api
+    .post(`${configs.api}/auth/signin`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       console.log(err.response);
@@ -26,7 +26,7 @@ export const forgotPassword = (data) => {
       'Content-Type': 'application/json'
     }
   };
-  return axios
+  return api
     .post(`${configs.api}/password/forgot`, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);

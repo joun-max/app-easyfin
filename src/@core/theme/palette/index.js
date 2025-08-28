@@ -59,7 +59,7 @@ const DefaultPalette = (mode, skin) => {
     },
     info: {
       light: '#00cfe84f',
-      main: '#5ae4f4',
+      main: '#00b3c7',
       dark: '#00e4ff',
       contrastText: whiteColor
     },

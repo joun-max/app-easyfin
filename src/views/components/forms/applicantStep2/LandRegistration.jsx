@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Grid, Stack, Typography, Box, IconButton, Button, InputAdornment } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { CsTextArea, CsTextFieldSM } from '@/@core/components/styledComponents';
-import { RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums ';
+import { RightsDepartment2RecordingEnum } from '@/utils/LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import { mergeImmobileWithDifferences, newMerge } from '@/utils/hepler';

@@ -66,7 +66,13 @@ const BlankLayoutWithAppBar = (props) => {
           <Toolbar disableGutters sx={{ gap: '15px' }}>
             <Box>
               <Link href="/dashboard">
-                <Image src={Logo} width={300} height={60} alt="logo" />
+                <Image
+                  src={Logo}
+                  width={300}
+                  height={60}
+                  alt="logo"
+                  style={{ width: '100%', height: '70px' }}
+                />
               </Link>
             </Box>
             <Box

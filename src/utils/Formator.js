@@ -23,7 +23,6 @@ if (numeral.locales['de'] === undefined) {
 numeral.locale('de');
 
 export const FormatNumber = (e) => {
-  //   return numeral(+e).format("0,0" + ["", ".0", ".00"][2]);
   return numeral(+e).format('0,0' + ['', '.0', '.00'][2]);
   // return (e = "" + e).replace(".", ",")
 };

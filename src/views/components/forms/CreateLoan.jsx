@@ -23,7 +23,7 @@ import { CreateLoanApplicationApi, partnerAllActiveApi } from '@/services/api/pr
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
-import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
+import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums';
 import { generateOptions } from '@/utils/hepler';
 
 function CreateLoan({ close, customers, reload, partners, tree }) {

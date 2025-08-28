@@ -18,7 +18,7 @@ import { createNewCustomer } from '@/services/api/private/Customer';
 import { toast, ToastContainer } from 'react-toastify';
 import LocalServices from '@/services/LocalServices';
 import { partnerAllActiveApi } from '@/services/api/private';
-import { RelationshipEnum } from '@/utils/LoanAppEnums ';
+import { RelationshipEnum } from '@/utils/LoanAppEnums';
 
 const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => {
   const [loading, setLoading] = React.useState(false);
@@ -353,7 +353,7 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
               </option>
               {countries.map((country) => {
                 return (
-                  <option value={country.code} key={country.code}>
+                  <option value={country.code} key={country.code3}>
                     {country.label}
                   </option>
                 );

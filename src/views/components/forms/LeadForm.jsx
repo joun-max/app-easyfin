@@ -26,7 +26,7 @@ import { CreateLoanApplicationApi, InviteCustomerApi } from '@/services/api/priv
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
-import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
+import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums';
 import { createNewCustomer, CustomerProfileApi } from '@/services/api/private/Customer';
 
 function LeadForm({ close, reload }) {

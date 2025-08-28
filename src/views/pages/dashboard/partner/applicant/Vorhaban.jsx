@@ -29,11 +29,11 @@ import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFin
 import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBlocks';
 import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
 import { FormatNumber } from '@/utils/Formator';
-import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum } from '@/utils/LoanAppEnums';
 import { newMerge } from '@/utils/hepler';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { useRouter } from 'next/router';
-import Offers from '@/views/components/forms/applicantStep3/Offers';
+import Offers from '@/views/components/offer/Offers';
 import OffersData from '@/data/offer';
 
 function Vorhaban({ submitForms, setSubmitForms }) {

@@ -3,6 +3,7 @@
 // Remove this if you're not using Fullcalendar features
 
 module.exports = {
+  allowedDevOrigins:['localhost:4000'],
   trailingSlash: false,
   reactStrictMode: false,
   env: {

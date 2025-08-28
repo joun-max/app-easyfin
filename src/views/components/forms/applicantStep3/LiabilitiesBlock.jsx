@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { FormatNumber } from '@/utils/Formator';
 import { externalLoansMerge, mergeArraysWithDiffrences, newMerge } from '@/utils/hepler';
-import { ExisitingLoanEnum } from '@/utils/LoanAppEnums ';
+import { ExisitingLoanEnum } from '@/utils/LoanAppEnums';
 import {
   Stack,
   Typography,

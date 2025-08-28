@@ -24,7 +24,7 @@ import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
 
 import Translations from '@/layouts/components/Translations';
-import { FinancePurposeEnum } from '@/utils/LoanAppEnums ';
+import { FinancePurposeEnum } from '@/utils/LoanAppEnums';
 import { Icon } from '@iconify/react';
 import { mergeImmobileObjects, mergeImmobileWithDifferences } from '@/utils/hepler';
 import FieldWithTooltip from '../../FieldWithTooltip';

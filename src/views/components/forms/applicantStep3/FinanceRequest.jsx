@@ -25,8 +25,8 @@ import {
   BuildingSocietyUseEnum,
   FinancingModulesEnum,
   KfwProgramEnum,
-  RepaymentRequestEnum
-} from '@/utils/LoanAppEnums ';
+  RepaymentRequestEnum,
+} from '@/utils/LoanAppEnums';
 import KfwHomeOwnership from './financing-modules/kfw-home-ownership';
 import KfwEnergy from './financing-modules/kfw-energy';
 import Kfw297 from './financing-modules/kfw-297';

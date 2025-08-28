@@ -18,7 +18,7 @@ import { Icon } from '@iconify/react';
 import { CsTextField } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { FinancingModulesEnum, KfwProgramEnum } from '@/utils/LoanAppEnums ';
+import { FinancingModulesEnum, KfwProgramEnum } from '@/utils/LoanAppEnums';
 import KfwFinanceRequestPopup from '@/views/components/KfwFinanceRequestPopup';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 
@@ -92,9 +92,9 @@ function Kfw300({ close, editKey = undefined, amount, fmodule }) {
       }
     }
   });
-const switchValueAction = (key, value) => {
-  formik.setFieldValue(key, value);
-};
+  const switchValueAction = (key, value) => {
+    formik.setFieldValue(key, value);
+  };
   return (
     <>
       <Stack direction="row" justifyContent="space-between" alignItems="center">

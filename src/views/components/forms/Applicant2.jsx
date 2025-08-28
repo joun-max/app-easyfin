@@ -21,7 +21,8 @@ import {
   IconButton,
   Autocomplete,
   TextField,
-  Alert
+  Alert,
+  FormHelperText
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
@@ -38,7 +39,7 @@ import { useFormik, useFormikContext } from 'formik';
 import React, { useEffect, useState } from 'react';
 import { FormInitialstate, applicantOneSchema } from '@/utils/Schemas';
 import { countries, euCountry, serverDateFormat } from '@/utils/hepler';
-import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums ';
+import { NoOfSalariesPerYearEnum, JobTitleEnum } from '@/utils/LoanAppEnums';
 import ShortUniqueId from 'short-unique-id';
 
 import FieldWithTooltip from '../FieldWithTooltip';
@@ -51,10 +52,11 @@ import { toast, ToastContainer } from 'react-toastify';
 import { getRelatedCustomer } from '@/services/api/private/Customer';
 import { allCustomerApi } from '@/services/api/private';
 
-function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId }) {
+function applicant2({ collectData, LoanCustmerId }) {
   // eslint
   const formikContext = useFormikContext();
-  const { applicantData, setApplicantData, setFormDirty, importData } = useAuth();
+  const { applicantData, setApplicantData, setFormDirty, importData, submitForms, setSubmitForms } =
+    useAuth();
   const secondApplicantNewData = importData?.households?.[0]?.applicants?.secondApplicant;
   const uid = new ShortUniqueId();
   const [cities, setCities] = useState([]);
@@ -70,6 +72,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
   const [relatedCustomer, setRelatedCustomer] = useState([]);
   const [allCustomer, setAllCustomer] = useState([]);
   const [selectedCustomer, setSelectedCustomer] = useState(null);
+  const [sameCustomerError, setSameCustomerError] = useState(null);
 
   const getNewCustomer = (data, existingCustomer = false) => {
     if (data?.error) {
@@ -229,7 +232,8 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
     let ap2Id = selectedCustomer?.profileId || selectedCustomer?._id;
     if (ap1Id && ap2Id) {
       if (ap1Id.toString() === ap2Id.toString()) {
-        toast.error('Kunde existiert als Antragsteller 1');
+        setSameCustomerError('Kunde existiert als Antragsteller 1');
+
         return false;
       }
     }
@@ -300,6 +304,32 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
         ranDomId = applicantData?.households?.[0]?.applicants?.secondApplicant?.referenceId;
       }
       if (submitForms) collectData('secondApplicant', { ...values, referenceId: ranDomId });
+      // if (submitForms) {
+      //   if (values?.personData?.person?.firstName) {
+      //     setApplicantData((prevState) => ({
+      //       ...prevState,
+      //       households: prevState.households.map((household) => ({
+      //         ...household,
+      //         applicants: {
+      //           ...household.applicants,
+      //           secondApplicant: values
+      //         }
+      //       }))
+      //     }));
+      //   } else {
+      //     setApplicantData((prevState) => ({
+      //       ...prevState,
+      //       households: prevState.households.map((household) => ({
+      //         ...household,
+      //         applicants: {
+      //           ...household.applicants,
+      //           secondApplicant: null
+      //         }
+      //       }))
+      //     }));
+      //   }
+      //   // collectData('secondApplicant', { ...values, referenceId: ranDomId });
+      // }
     }
   });
 
@@ -307,6 +337,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
     fetchRelatedCustomer();
   }, []);
   useEffect(() => {
+    console.log(!!formik.dirty);
     setFormDirty(!!formik.dirty);
     if (formik.dirty && !formik.values?.referenceId) {
       createRefrenceId();
@@ -391,7 +422,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
 
   const handle2ApplicantChange = (event, newValue) => {
     setSelectedCustomer(newValue);
-
+    setSameCustomerError(null);
     // if (newValue?.value === '_newCustomer') {
     //   setOpenGeneralCustomer(true);
     // }
@@ -2148,6 +2179,7 @@ function applicant2({ submitForms, setSubmitForms, collectData, LoanCustmerId })
                           renderInput={(params) => <TextField {...params} variant="outlined" />}
                           isOptionEqualToValue={(option, value) => option.value === value?.value}
                         />
+                        <FormHelperText error>{sameCustomerError}</FormHelperText>
                       </FormControl>
                     </Box>
                   )}

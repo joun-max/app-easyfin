@@ -11,7 +11,8 @@ import {
   TextField,
   Paper,
   FormControl,
-  Select
+  Select,
+  FormHelperText
 } from '@mui/material';
 import { useFormik } from 'formik';
 import Link from 'next/link';
@@ -20,6 +21,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import * as yup from 'yup';
 import { countries, generateOptions } from '@/utils/hepler';
+import { PartnerProfileTypeEnum } from '@/utils/LoanAppEnums';
 
 const NewPartner = () => {
   const router = useRouter();
@@ -32,7 +34,8 @@ const NewPartner = () => {
       .string()
       .email(<Translations text="ERRORS.INVALID_EMAIL" />)
       .required(<Translations text="ERRORS.FEILD_REQUIRED" />),
-    phone: yup.number().typeError(<Translations text="ERRORS.PHONE_ONLY_NUMBER" />)
+    phone: yup.number().typeError(<Translations text="ERRORS.PHONE_ONLY_NUMBER" />),
+    partnerType: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
   });
   const formik = useFormik({
     initialValues: {
@@ -43,7 +46,8 @@ const NewPartner = () => {
       street: '',
       zip: '',
       city: '',
-      country: ''
+      country: '',
+      partnerType: ''
     },
     validationSchema: Schema,
     onSubmit: (values) => {
@@ -59,6 +63,7 @@ const NewPartner = () => {
         lastName: values?.lastName,
         email: values?.email,
         phone: values?.phone,
+        partnerType: values?.partnerType,
         address: {
           street: values.street,
           city: values.city,
@@ -261,6 +266,37 @@ const NewPartner = () => {
                       );
                     })}
                   </Select>
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <Typography as="label" variant="label2">
+                  Partner type
+                </Typography>
+                <FormControl
+                  size="small"
+                  fullWidth
+                  error={formik.touched.partnerType && Boolean(formik.errors.partnerType)}>
+                  <Select
+                    size="small"
+                    className="border_0 c_input"
+                    name="partnerType"
+                    native
+                    value={formik.values?.partnerType}
+                    onChange={formik.handleChange}>
+                    <option value="" disabled>
+                      <Translations text="COMMON.SELECT" />
+                    </option>
+                    {Object.keys(PartnerProfileTypeEnum).map((type) => {
+                      return (
+                        <option value={type} key={type}>
+                          {PartnerProfileTypeEnum[type]}
+                        </option>
+                      );
+                    })}
+                  </Select>
+                  <FormHelperText error>
+                    {formik.touched.partnerType && formik.errors.partnerType}
+                  </FormHelperText>
                 </FormControl>
               </Grid>
 

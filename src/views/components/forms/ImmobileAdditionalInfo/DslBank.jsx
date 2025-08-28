@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useAuth } from '@/hooks/useAuth';
 import { newMerge, serverDateFormat } from '@/utils/hepler';
-import { BuildingFurnishingEnum, IdCardTypeEnum, industriesMHBEnum } from '@/utils/LoanAppEnums ';
+import { BuildingFurnishingEnum, IdCardTypeEnum, industriesMHBEnum } from '@/utils/LoanAppEnums';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import Translations from '@/layouts/components/Translations';
 import Bank1 from '@/images/bank1.svg';

@@ -23,7 +23,7 @@ import { CreateLoanApplicationApi } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
-import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums ';
+import { CapTobeRaisedRecEnum } from '@/utils/LoanAppEnums';
 
 function ProjectForm({ next, id }) {
   const { user } = useAuth();

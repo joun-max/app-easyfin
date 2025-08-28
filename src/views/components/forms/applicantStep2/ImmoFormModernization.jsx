@@ -1,7 +1,7 @@
 import { CsSelectSM, CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
-import { BuildingModernizationGradeEnum, ModernizationCaptureEnum } from '@/utils/LoanAppEnums ';
+import { BuildingModernizationGradeEnum, ModernizationCaptureEnum } from '@/utils/LoanAppEnums';
 import {
   Box,
   MenuItem,

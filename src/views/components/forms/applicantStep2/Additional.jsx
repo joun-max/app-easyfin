@@ -3,7 +3,7 @@ import { Grid, Typography, FormControl, MenuItem } from '@mui/material';
 import { CsSelectSM } from '@/@core/components/styledComponents';
 import { useFormik } from 'formik';
 import { useAuth } from '@/hooks/useAuth';
-import { BuildingConditionEnum, BuildingFurnishingEnum } from '@/utils/LoanAppEnums ';
+import { BuildingConditionEnum, BuildingFurnishingEnum } from '@/utils/LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 import { mergeImmobileObjects, mergeImmobileWithDifferences } from '@/utils/hepler';
 import FieldWithTooltip from '../../FieldWithTooltip';

@@ -185,6 +185,12 @@ const navigation = () => {
       path: '/settings',
       icon: 'ant-design:setting-filled',
       view: 'ALL'
+    },
+    {
+      title: 'MENU.LEADS',
+      path: '/leads',
+      icon: 'mdi:leads-outline',
+      view: 'ALL'
     }
   ];
 };

@@ -2,6 +2,14 @@
 
 import Translations from '@/layouts/components/Translations';
 
+export const UserRoleEnum = {
+  OWNER: 'OWNER',
+  ADMIN: 'ADMIN',
+  MANAGEMENT: 'MANAGEMENT',
+  PARTNER: 'PARTNER',
+  CUSTOMER: 'CUSTOMER'
+};
+
 /**
  * Common Enums
  */
@@ -16,6 +24,11 @@ export const Ep2Mode = {
 export const GenderEnum = {
   HERR: 'HERR',
   FRAU: 'FRAU'
+};
+
+export const PartnerProfileTypeEnum = {
+  MAKLER: 'Makler',
+  MANAGEMENT: 'Management'
 };
 
 /**
@@ -1666,11 +1679,14 @@ export const TimeframeReferenceEnum = {
   KEINE_ZEITLICHER_RAHMEN_PRAEFERENZ: 'KEINE_ZEITLICHER_RAHMEN_PRAEFERENZ'
 };
 export const FinancingModulesEnum = {
+  ANNUITAETEN_DARLEHEN: 'ANNUITAETEN_DARLEHEN',
   ANNUITAETENDARLEHEN: 'ANNUITAETENDARLEHEN',
+  FORWARD_DARLEHEN: 'FORWARD_DARLEHEN',
   FORWARDDARLEHEN: 'FORWARDDARLEHEN',
   PRIVATDARLEHEN: 'PRIVATDARLEHEN',
   ZWISCHENFINANZIERUNG: 'ZWISCHENFINANZIERUNG',
   VARIABLES_DARLEHEN: 'VARIABLES_DARLEHEN',
+  BAUSPAR_DARLEHEN: 'BAUSPAR_DARLEHEN',
   BAUSPARDARLEHEN: 'BAUSPARDARLEHEN',
   KFW_DARLEHEN: 'KFW_DARLEHEN'
 };
@@ -4361,3 +4377,47 @@ export const floorOptionsENUM = {
   UNBEKANNT: 'Unbekannt'
 };
 
+export const clearanceStatusEnum = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED'
+};
+
+export const UserProfileStatusEnum = {
+  ONBOARDING: 'ONBOARDING',
+  ONBOARDING_APPROVED: 'ONBOARDING_APPROVED',
+  PENDING_FOR_CLEARANCE: 'PENDING_FOR_CLEARANCE',
+  CLEARANCE_APPROVED: 'CLEARANCE_APPROVED',
+  CLEARANCE_DECLINED: 'CLEARANCE_DECLINED'
+};
+
+export const leadEnum = {
+  HAUSKAUF: 'HAUSKAUF',
+  NEUBAU: 'NEUBAU',
+  UMSCHULDUNG: 'UMSCHULDUNG',
+  COMMERCIAL_LOAN: 'COMMERCIAL_LOAN',
+  MIXED: 'MIXED',
+  UNKNOW: 'UNKNOW'
+};
+
+export const MarriageStatusName = {
+  LEDIG: 'Ledig',
+  VERHEIRATET: 'Verheiratet',
+  VERWITWET: 'Verwitwet',
+  GESCHIEDEN: 'Geschieden',
+  GETRENNT_LEBEND: 'Getrennt lebend',
+  LEBENSPARTNERSCHAFT: 'Eingetragene Lebenspartnerschaft'
+};
+
+// {
+//     "kreditbetrag": 10000,
+//     "bonitat": "high",
+//     "jahren": 1,
+//     "sollzins": 5.59,
+//     "monthlyRate": "858.78",
+//     "gender": "Herr",
+//     "firstName": "test",
+//     "lastName": "case",
+//     "phone": "9865474521",
+//     "email": "test@gmail.com"
+// }

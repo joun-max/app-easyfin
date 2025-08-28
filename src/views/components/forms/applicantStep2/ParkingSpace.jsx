@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
-import { ParkingSpaceRentalRecordEnum } from '@/utils/LoanAppEnums ';
+import { ParkingSpaceRentalRecordEnum } from '@/utils/LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 import FieldWithTooltip from '../../FieldWithTooltip';
 

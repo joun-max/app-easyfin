@@ -185,7 +185,7 @@ function Index() {
           </Box>
           <Box sx={{ display: 'flex', flexDirection: 'row', gap: 5 }}>
             <IconButton onClick={(e) => handleActionClick(id, e)}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
+              <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24" style={{transform: 'rotate(90deg)'}}>
                 <g fill="currentColor">
                   <path d="M7 14a2 2 0 1 0 0-4a2 2 0 0 0 0 4m7-2a2 2 0 1 1-4 0a2 2 0 0 1 4 0m3 2a2 2 0 1 0 0-4a2 2 0 0 0 0 4"></path>
                   <path
@@ -334,10 +334,10 @@ function Index() {
                 </MenuItem>
               </Link>
             </Menu>
-            <Button variant="contained" onClick={handleDownloadPdf}>
+            {/* <Button variant="contained" onClick={handleDownloadPdf}>
               <Icon icon="tabler:download" fontSize={18} style={{ marginRight: '5px' }} />
               Exportieren
-            </Button>
+            </Button> */}
           </Box>
         </Stack>
 
