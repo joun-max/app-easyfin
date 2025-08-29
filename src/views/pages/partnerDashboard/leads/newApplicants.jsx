@@ -1104,26 +1104,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     Neue Selbstauskunft
                                   </MenuItem>
                                 </Link>
-                                <Link
-                                  href={`/manage/documents/${row?.id}`}
-                                  target="_blank"
-                                  style={{ display: 'block' }}>
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      setActiveRow(row);
 
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <Icon
-                                      icon="teenyicons:pdf-outline"
-                                      width="18px"
-                                      height="18px"
-                                      style={{ marginRight: '8px' }}
-                                    />
-                                    Unterlagenliste
-                                  </MenuItem>
-                                </Link>
                                 <MenuItem
                                   sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
