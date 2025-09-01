@@ -251,7 +251,7 @@ const AppBarContent = (props) => {
             ((recentActivity.older && Object.keys(recentActivity.older).length > 0) ||
               (recentActivity.yesterday && recentActivity.yesterday.length > 0) ||
               (recentActivity.today && recentActivity.today.length > 0)) &&
-            Object.keys(recentActivity.older).length +
+            Object.values(recentActivity.older).flat().length +
               recentActivity.yesterday.length +
               recentActivity.today.length ==
               20 && (
