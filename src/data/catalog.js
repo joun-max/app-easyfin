@@ -3,6 +3,9 @@ export const categories = [
     type: 'antragsteller',
     name: 'Antragsteller',
     presets: [
+      { id: 'Anmeldebestaetigung', name: 'Anmeldebestätigung Meldeamt' },
+      { id: 'Unterlage_Arbeitgeber', name: 'Arbeitgeber Unterlagen' },
+      { id: 'Ausweis', name: 'Ausweisdokument, Reisepass' },
       {
         id: 'Darlehensantrag',
         name: 'Immobiliendarlehens-Antrag oder -Vertrag'
@@ -11,6 +14,16 @@ export const categories = [
         id: 'Bauspar_Jahreskontoauszug',
         name: 'Jahreskontoauszug zum Bausparvertrag'
       },
+
+      { id: 'BWA', name: 'BWA, Bilanz, GuV' },
+      { id: 'Ehevertrag', name: 'Ehevertrag' },
+      { id: 'Einkommensteuer', name: 'Einkommensteuer' },
+      { id: 'Einkommensteuerbescheid', name: 'Einkommensteuerbescheid' },
+      { id: 'Elterngeldbescheid', name: 'Elterngeldbescheid' },
+      { id: 'Eroeffnung_Girokonto', name: 'Eröffnung Girokonto' },
+      { id: 'Foerderdarlehen', name: 'Förderdarlehen, -Antrag, -Zusage' },
+      { id: 'Anschriftenaenderung', name: 'Formular Anschriftenänderung' },
+      { id: 'Legitimationspruefung', name: 'Formular Legitimationsprüfung' },
       {
         id: 'Kontoauszug',
         name: 'Kontoauszug, Finanzstatus, Eigenkapital'
@@ -18,7 +31,38 @@ export const categories = [
       {
         id: 'Krankenversicherungsnachweis',
         name: 'Krankenversicherungsnachweis'
-      }
+      },
+      { id: 'Inkasso', name: 'Kündigung, Forderung' },
+      {
+        id: 'Gehaltsabrechnung',
+        name: 'Lohn/Gehaltsabrechnung'
+      },
+      { id: 'Grunderwerbsteuer', name: 'Grunderwerbsteuer, Grundsteuer' },
+      {
+        id: 'Lohnsteuerbescheinigung',
+        name: 'Lohnsteuerbescheinigung'
+      },
+      { id: 'Mietvertrag', name: 'Mietvertrag' },
+      {
+        id: 'Bausparantrag',
+        name: 'Neuer Bausparantrag'
+      },
+      { id: 'Nachrangdarlehen', name: 'Privatdarlehen, -Antrag, -Zusage' },
+      { id: 'Altersvorsorge', name: 'Private oder betriebliche Altersvorsorge' },
+      { id: 'Ratenschutzversicherung', name: 'Ratenschutz-, Restschuldversicherung' },
+      {
+        id: 'Rentenbescheid',
+        name: 'Rentenbescheid'
+      },
+      { id: 'Renteninformation', name: 'Renteninformation' },
+      { id: 'Scheidungsbeschluss', name: 'Scheidungsbeschluss' },
+      { id: 'Scheidungsfolgevereinbarung', name: 'Scheidungsfolgevereinbarung' },
+      { id: 'Selbstauskunft', name: 'Selbstauskunft, Schufa' },
+      { id: 'SEPA_Mandat', name: 'SEPA Lastschriftmandat' },
+      { id: 'Sonstige_Einnahmen', name: 'Sonstige Einnahmen' },
+      { id: 'Unterhaltsnachweis', name: 'Unterhaltsnachweis' },
+      { id: 'Vermoegensuebersicht', name: 'Vermögensübersicht' },
+      { id: 'Zustimmungserklaerung', name: 'Zustimmungserklärung' }
     ]
   },
   {
@@ -120,14 +164,47 @@ export const categories = [
       {
         id: 'Kostenaufstellung',
         name: 'Kostenaufstellung'
-      }
+      },
+      { id: 'Mietvertrag', name: 'Mietvertrag' },
+      { id: 'Kaufvertrag', name: 'Notarieller Immobilien-Kaufvertrag' },
+      { id: 'Teilungserklaerung', name: 'Notarielle Teilungserklärung' },
+      { id: 'Objektfotos', name: 'Objektfotos' },
+      { id: 'Nachrangdarlehen', name: 'Privatdarlehen, -Antrag, -Zusage' },
+      { id: 'Privatkreditvertrag', name: 'Ratenkreditvertrag' },
+      { id: 'Sicherungsvereinbarung', name: 'Sicherungsvereinbarung für Grundschuld' },
+      { id: 'Werkvertrag', name: 'Werkvertrag, Bauvertrag' },
+      { id: 'Wertgutachten', name: 'Wertgutachten' },
+      { id: 'Wertindikation', name: 'Wertindikation' },
+      { id: 'Zahlungsabruf', name: 'Zahlungsabruf und Baufortschritt' },
+      { id: 'Zustimmungserklaerung', name: 'Zustimmungserklärung' }
     ]
   },
   {
     type: 'vorhaben',
     name: 'Vorhaben',
     presets: [
+      { id: 'Saldenmitteilung', name: 'Ablöseschreiben, Saldenmitteilung' },
+      { id: 'Abloesevollmacht', name: 'Ablösevollmacht' },
+      { id: 'Abtretung', name: 'Abtretungen' },
+      {
+        id: 'Finanzierungsvorschlag_Antwort',
+        name: 'Antwortschreiben zum Finanzierungsvorschlag'
+      },
+      { id: 'Begleitschreiben', name: 'Begleitschreiben, Schriftverkehr' },
+      { id: 'Beratungsdokument', name: 'Beratungsdokumente für Vertrieb' },
+      { id: 'Beratungsprotokoll', name: 'Beratungsprotokoll, Ratenschutz' },
+      { id: 'Bausparvertrag', name: 'Bestehender Bausparvertrag' },
+      { id: 'DVV_VVI', name: 'DVV / VVI' },
       { id: 'Darlehensantrag', name: 'Immobiliendarlehens-Antrag oder -Vertrag' },
+      { id: 'Einkommensteuer', name: 'Einkommensteuer' },
+      { id: 'Empfangsbestaetigung', name: 'Empfangsbestätigung' },
+      { id: 'Erlaeuterungsprotokoll', name: 'Erläuterungsprotokoll' },
+      { id: 'ESM', name: 'Europäisches Standardisiertes Merkblatt' },
+      { id: 'Expose', name: 'Exposé' },
+      { id: 'Faelligkeitsmitteilung', name: 'Fälligkeitsmitteilung Notar' },
+      { id: 'Finanzierungsvorschlag', name: 'Finanzierungsvorschlag' },
+      { id: 'Finanzierungszusage', name: 'Finanzierungszusage' },
+      { id: 'Gebaeudeversicherung', name: 'Gebäudeversicherung' },
       { id: 'KfW_Antrag', name: 'KfW Antrag' },
       {
         id: 'KfW_Durchfuehrungsbestaetigung',
@@ -138,7 +215,19 @@ export const categories = [
         name: 'KfW Bestätigung zum Antrag (online)'
       },
       { id: 'Kontoauszug', name: 'Kontoauszug, Finanzstatus, Eigenkapital' },
-      { id: 'Kostenaufstellung', name: 'Kostenaufstellung' }
+      { id: 'Kostenaufstellung', name: 'Kostenaufstellung' },
+      { id: 'Inkasso', name: 'Kündigung, Forderung' },
+      { id: 'Bausparantrag', name: 'Neuer Bausparantrag' },
+      { id: 'Kaufvertrag', name: 'Notarieller Immobilien-Kaufvertrag' },
+      { id: 'Ratenschutzversicherung', name: 'Ratenschutz-, Restschuldversicherung' },
+      { id: 'Selbstauskunft', name: 'Selbstauskunft, Schufa' },
+      { id: 'Sonstiges', name: 'Sonstiges' },
+      { id: 'Uebergabeprotokoll', name: 'Übergabeprotokoll' },
+      { id: 'Ueberweisungsbeleg', name: 'Überweisungsbeleg' },
+      { id: 'Vermittlerabfrage', name: 'Vermittlerabfrage' },
+      { id: 'Zahlungsabruf', name: 'Zahlungsabruf und Baufortschritt' },
+      { id: 'Zahlungsplan', name: 'Zahlungsplan' },
+      { id: 'Zustellungsvollmacht', name: 'Zustellungsvollmacht' }
     ]
   }
 ];

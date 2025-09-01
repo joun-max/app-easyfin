@@ -169,9 +169,15 @@ const CustomerDocumetList = ({
         strategy={verticalListSortingStrategy}> */}
       {Object.keys(grouped).map((group) => {
         return (
-          <>
+          <Box
+            style={{
+              border: '1px solid #222',
+              marginBottom: '10px',
+              padding: '8px',
+              borderRadius: '5px'
+            }}>
             {grouped[group] && grouped[group].length > 0 && group !== 'unknown' && (
-              <Text fw={400} size="xs" style={{ textTransform: 'capitalize' }}>
+              <Text fw={400} size="sm" style={{ textTransform: 'capitalize' }}>
                 {group}
               </Text>
             )}
@@ -191,7 +197,7 @@ const CustomerDocumetList = ({
                 </>
               );
             })}
-          </>
+          </Box>
         );
       })}
       {/* </SortableContext> */}

@@ -613,7 +613,8 @@ const Ep2ManageDocument = () => {
         <div
           className={`${styles.section_container} ${
             sectionsState.catalog === 'open' ? styles.state_open : styles.state_closed
-          }`}>
+          }`}
+          style={{ border: '1px solid var(--mantine-color-grey-3)' }}>
           <div className={styles.head} onClick={() => toggleSection('catalog')}>
             <div
               className={`${styles.header_inner} ${

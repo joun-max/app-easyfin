@@ -60,11 +60,11 @@ const Catalog = ({
   const categoryIcon = (type) => {
     switch (type) {
       case 'immobile':
-        return <Icon icon="carbon:user" />;
+        return <Icon icon="carbon:user" width={20} />;
       case 'antragsteller':
-        return <Icon icon="carbon:home" />;
+        return <Icon icon="carbon:home" width={20} />;
       case 'vorhaben':
-        return <Icon icon="mdi:home-clock-outline" />;
+        return <Icon icon="mdi:home-clock-outline" width={20} />;
 
       default:
         break;
@@ -111,14 +111,16 @@ const Catalog = ({
                     className={styles.slot_drop_down_mwnu}>
                     <Flex align={'center'}>{categoryIcon(currentSlot?.type)}</Flex>
                     <Box>
-                      <Text c={'#fff'}>{currentSlot?.name}</Text>
+                      <Text c={'#fff'} fontSize={'15px'}>
+                        {currentSlot?.name}
+                      </Text>
                     </Box>
                     <Flex align={'center'} ml="auto">
                       {opened ? (
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width={14.4}
-                          height={18}
+                          height={16}
                           viewBox="0 0 1024 1280"
                           style={{
                             transform: 'rotate(180deg)',
@@ -134,7 +136,7 @@ const Catalog = ({
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width={14.4}
-                          height={18}
+                          height={16}
                           viewBox="0 0 1024 1280"
                           style={{ transition: '.2s ease-in-out' }}>
                           <path
