@@ -261,7 +261,7 @@ export const partnerActiveApi = (page, q, filters, limit = 10) => {
   return api
     .post(
       `${configs.api}/partners/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
-      filters,
+      { filters },
       options
     )
     .then((res) => res.data)
@@ -738,6 +738,96 @@ export const partnerChangeStatusApi = (id, data) => {
   };
   return api
     .post(`${configs.api}/partners/${id}/status-change`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Create clearance
+ *
+ */
+export const createClearance = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/partners/${id}/assign-clearance`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Get clearance list
+ *
+ */
+export const listClearance = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/partners/${id}/clearance-list`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * Approve partner clearance
+ *
+ */
+export const approveClearance = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/partners/${id}/clearance-approve`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ *  partner clearance
+ *
+ */
+export const getClearance = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/partners/${id}/clearance`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ *  partner clearance
+ *
+ */
+export const removeClearanceApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/partners/${id}/clearance-revoke`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
