@@ -661,7 +661,8 @@ const Ep2ManageDocument = () => {
         <div
           className={`${styles.section_container} ${
             sectionsState.documentList === 'open' ? styles.state_open : styles.state_closed
-          }`}>
+          }`}
+          style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
           <div className={styles.head} onClick={() => toggleSection('documentList')}>
             <div
               className={`${styles.header_inner} ${
@@ -726,7 +727,8 @@ const Ep2ManageDocument = () => {
             sectionsState.documentEdit === 'open'
               ? `${styles.state_open} ${styles.state_open_documenEditor}`
               : styles.state_closed
-          }`}>
+          }`}
+          style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
           <div className={styles.head} onClick={() => toggleSection('documentEdit')}>
             <div
               className={`${styles.header_inner} ${
@@ -807,7 +809,8 @@ const Ep2ManageDocument = () => {
             sectionsState.actions === 'open'
               ? `${styles.state_open} ${styles.style_large}`
               : styles.state_closed
-          }`}>
+          }`}
+          style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
           <div className={styles.head} onClick={() => toggleSection('actions')}>
             <div
               className={`${styles.header_inner} ${

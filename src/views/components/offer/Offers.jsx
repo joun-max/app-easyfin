@@ -1,5 +1,5 @@
 import OfferBlock from '@/views/pages/dashboard/partner/OfferBlock';
-import React from 'react';
+import React, { useState } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import Paper from '@mui/material/Paper';
 import ShortUniqueId from 'short-unique-id';
@@ -20,12 +20,13 @@ import {
   Grid,
   Modal,
   Backdrop,
-  Fade
+  Fade,
+  CircularProgress
 } from '@mui/material';
 import Image from 'next/image';
 import { FormatNumber } from '@/utils/Formator';
 import moment from 'moment';
-import { saveOffer } from '@/services/api/private';
+import { savedOffer, saveOffer } from '@/services/api/private';
 import { toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
@@ -50,10 +51,11 @@ const modalStyle = {
 const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) => {
   const uid = new ShortUniqueId();
   const { provisionState } = useAuth();
-
+  const [offerSaved, setOfferSaved] = React.useState({});
   const [order, setOrder] = React.useState('asc');
   const [orderBy, setOrderBy] = React.useState('sollZins');
   const [open, setOpen] = React.useState(false);
+  const [loading, setLoading] = React.useState({});
   const [activeRow, setActiveRow] = React.useState(false);
   const handleOpen = (row) => {
     setActiveRow(row);
@@ -82,7 +84,8 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
       .map((item) => ({ ...item, offerId: uid.rnd() + item?.ergebnislisteId }))
       .sort((a, b) => a.sollZins - b.sollZins);
 
-  const selectOffer = async (row) => {
+  const selectOffer = async (row, index) => {
+    setLoading((prev) => ({ ...prev, [index]: true }));
     let offerLinkArray = row?._links?._self?.href.split('/');
     let offerNo = offerLinkArray[offerLinkArray.length - 1];
     let sentData = {
@@ -97,10 +100,12 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
 
     let res = await saveOffer(sentData);
     if (res && res.success) {
-      toast.success('offer selected');
+      setOfferSaved((prev) => ({ ...prev, [index]: true }));
+      toast.success('offer Saved');
     } else {
       toast.error('Failed to save selected offer');
     }
+    setLoading((prev) => ({ ...prev, [index]: false }));
   };
 
   let columns = [
@@ -292,15 +297,22 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
               rowCount={rows.length}
             />
             <TableBody>
-              {rows.map((row, index) => (
-                <Row
-                  row={row}
-                  key={row.field}
-                  index={index}
-                  applicationId={applicationId}
-                  handleOpen={handleOpen}
-                />
-              ))}
+              {console.log(offerSaved)}
+              {rows.map((row, index) => {
+                console.log(offerSaved[index]);
+                return (
+                  <Row
+                    row={row}
+                    key={index}
+                    index={index}
+                    applicationId={applicationId}
+                    handleOpen={handleOpen}
+                    selectOffer={selectOffer}
+                    fav={offerSaved[index]}
+                    loading={loading[index]}
+                  />
+                );
+              })}
             </TableBody>
           </Table>
         </TableContainer>
@@ -367,7 +379,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
 
 export default Offers;
 
-const Row = ({ row, index, applicationId, handleOpen }) => {
+const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading }) => {
   const { provisionState } = useAuth();
   const [hideDetails, setHideDetails] = React.useState(true);
   let offer = row?._links?._self?.href.split('/');
@@ -491,27 +503,37 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
         </TableCell>
         <TableCell>
           <Stack direction="row" gap={3} alignItems={'center'}>
-            {row?.fav || row?.gemerktesAngebot ? (
-              <IconButton size="small" onClick={() => removeFavOffer(row)}>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width={18}
-                  height={18}
-                  viewBox="0 0 32 32"
-                  style={{ color: '#1A83CB' }}>
-                  <path
-                    fill="currentColor"
-                    d="m16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
-                </svg>
-              </IconButton>
+            {loading ? (
+              <CircularProgress size={18} />
             ) : (
-              <IconButton size="small" onClick={() => selectOffer(row)}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 32 32">
-                  <path
-                    fill="currentColor"
-                    d="m16 6.52l2.76 5.58l.46 1l1 .15l6.16.89l-4.38 4.3l-.75.73l.18 1l1.05 6.13l-5.51-2.89L16 23l-.93.49l-5.51 2.85l1-6.13l.18-1l-.74-.77l-4.42-4.35l6.16-.89l1-.15l.46-1zM16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
-                </svg>
-              </IconButton>
+              <>
+                {fav || row?.gemerktesAngebot ? (
+                  <IconButton size="small" onClick={() => removeFavOffer(row)}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={18}
+                      height={18}
+                      viewBox="0 0 32 32"
+                      style={{ color: '#1A83CB' }}>
+                      <path
+                        fill="currentColor"
+                        d="m16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
+                    </svg>
+                  </IconButton>
+                ) : (
+                  <IconButton size="small" onClick={() => selectOffer(row, index)}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={18}
+                      height={18}
+                      viewBox="0 0 32 32">
+                      <path
+                        fill="currentColor"
+                        d="m16 6.52l2.76 5.58l.46 1l1 .15l6.16.89l-4.38 4.3l-.75.73l.18 1l1.05 6.13l-5.51-2.89L16 23l-.93.49l-5.51 2.85l1-6.13l.18-1l-.74-.77l-4.42-4.35l6.16-.89l1-.15l.46-1zM16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
+                    </svg>
+                  </IconButton>
+                )}
+              </>
             )}
           </Stack>
         </TableCell>

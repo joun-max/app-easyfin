@@ -17,6 +17,7 @@ import { useDroppable } from '@dnd-kit/core';
 import {
   deleteSlotDocumentPage,
   rotateDocumentPage,
+  uploadFileToCaseId,
   uploadRotatedImage,
   uploadSlotDocumentApi
 } from '@/services/api';
@@ -24,6 +25,7 @@ import { toast } from 'react-toastify';
 import { Backdrop, CircularProgress } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFetchLoading, setPageDocuments, setUploadLoading } from '@/redux/slices/documentSlice';
+import { useRouter } from 'next/router';
 
 const DocumentPreview = ({
   // documents,
@@ -32,7 +34,10 @@ const DocumentPreview = ({
   activeCustomerSlotItem,
   setCustomerDocumentList
 }) => {
+  const router = useRouter();
+  const { id } = router.query;
   const [loading, setLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
   const [singleLoading, setSingleLoading] = useState(null);
   const [isDocument, setIsDocument] = useState(false);
   const [gridColumns, setGridColumns] = useState(1);
@@ -114,6 +119,12 @@ const DocumentPreview = ({
       setIsDraggingFile(false);
       uploadSlotDocument(formData);
     }
+    if (!activeCustomerSlotItem && files && files.length > 0) {
+      let formData = new FormData();
+      formData.append('documentCaseId', files[0]);
+      setIsDraggingFile(false);
+      uploadToCase(formData);
+    }
     setIsDraggingFile(false);
     // process files
   };
@@ -158,6 +169,26 @@ const DocumentPreview = ({
       setLoading(false);
       setIsDraggingFile(false);
       dispatch(setUploadLoading(false));
+    }
+  };
+
+  const uploadToCase = async (formData) => {
+    setLoading(true);
+    try {
+      let res = await uploadFileToCaseId(id, formData, (percent) => {
+        setUploadProgress(percent);
+      });
+      if (res && res?.data?.success && !res?.data?.error) {
+        dispatch(setFetchLoading(true));
+        toast.success('Successfully Uploaded');
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to upload files');
+      }
+      // dispatch(setUploadLoading(false));
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -292,7 +323,7 @@ const DocumentPreview = ({
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}>
-      {isDraggingFile && activeCustomerSlotItem && (
+      {isDraggingFile && (
         <div className={Styles.overlay}>
           <div className={Styles.drop_button}>
             <Text c="#fff">Datei hochladen</Text>
