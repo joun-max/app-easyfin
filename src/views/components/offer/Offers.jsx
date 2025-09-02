@@ -77,12 +77,27 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     return newOffer;
   });
 
-  let rows =
-    Array.isArray(combinedOffers) &&
-    combinedOffers
+  let rows = React.useMemo(() => {
+    if (!Array.isArray(combinedOffers)) return [];
+
+    const flat = combinedOffers
       .flat()
-      .map((item) => ({ ...item, offerId: uid.rnd() + item?.ergebnislisteId }))
-      .sort((a, b) => a.sollZins - b.sollZins);
+      .map((item) => ({ ...item, offerId: uid.rnd() + item?.ergebnislisteId }));
+
+    return flat.sort((a, b) => {
+      const valA = a[orderBy];
+      const valB = b[orderBy];
+
+      // handle numbers and strings safely
+      if (typeof valA === 'number' && typeof valB === 'number') {
+        return order === 'asc' ? valA - valB : valB - valA;
+      }
+
+      return order === 'asc'
+        ? String(valA).localeCompare(String(valB))
+        : String(valB).localeCompare(String(valA));
+    });
+  }, [combinedOffers, order, orderBy]);
 
   const selectOffer = async (row, index) => {
     setLoading((prev) => ({ ...prev, [index]: true }));
@@ -120,6 +135,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     {
       field: 'pool',
       headerName: 'Pool',
+      sortable: false,
       width: 100,
       renderCell: ({ row }) => {
         return (
@@ -136,6 +152,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     },
     {
       field: 'produktAnbieter',
+      sortable: false,
       headerName: 'Produktanbieter',
       width: 270,
       renderCell: ({ row }) => {
@@ -183,6 +200,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     },
     {
       field: 'sollZins',
+      sortable: true,
       headerName: 'Soll / Effektiv',
       width: 125,
       renderCell: ({ row }) => {
@@ -196,6 +214,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
 
     {
       field: 'rateMonatlich',
+      sortable: true,
       headerName: 'rateMonatlich',
       width: 150,
       renderCell: ({ row }) => {
@@ -204,6 +223,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     },
     provisionState && {
       field: 'provisionKundenbetreuerRelativ',
+      sortable: true,
       headerName: 'Provision',
       width: 150,
       renderCell: ({ row }) => {
@@ -216,6 +236,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     },
     {
       field: 'beleihung',
+      sortable: true,
       headerName: 'Beleihungs-auslauf',
       width: 150,
       renderCell: ({ row }) => {
@@ -226,6 +247,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     },
     {
       field: 'darlehensSumme',
+      sortable: true,
       headerName: 'Darlehens-summe',
       width: 150,
       renderCell: ({ row }) => {
@@ -234,6 +256,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
     },
     {
       field: 'annahmeFrist',
+      sortable: false,
       headerName: 'Annahmefrist',
       width: 150,
       renderCell: ({ row }) => {
@@ -245,6 +268,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
 
     {
       field: 'action',
+      sortable: false,
       headerName: 'Action',
       width: 100,
       renderCell: ({ row }) => {

@@ -18,17 +18,21 @@ const EnhanchedTableHeader = (props) => {
             padding={'normal'}
             sx={{ width: `${headCell.width}px` }}
             sortDirection={orderBy === headCell.field ? order : false}>
-            <TableSortLabel
-              active={orderBy === headCell.field}
-              direction={orderBy === headCell.field ? order : 'asc'}
-              onClick={createSortHandler(headCell.field)}>
-              {headCell.headerName}
-              {orderBy === headCell.field ? (
-                <Box component="span" sx={visuallyHidden}>
-                  {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
-                </Box>
-              ) : null}
-            </TableSortLabel>
+            {headCell.sortable ? (
+              <TableSortLabel
+                active={orderBy === headCell.field}
+                direction={orderBy === headCell.field ? order : 'asc'}
+                onClick={createSortHandler(headCell.field)}>
+                {headCell.headerName}
+                {orderBy === headCell.field ? (
+                  <Box component="span" sx={visuallyHidden}>
+                    {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
+                  </Box>
+                ) : null}
+              </TableSortLabel>
+            ) : (
+              <> {headCell.headerName}</>
+            )}
           </TableCell>
         ))}
       </TableRow>
