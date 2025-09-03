@@ -6,15 +6,69 @@ import Translations from '@/layouts/components/Translations';
 import Page from '@/views/pages/activity/Page';
 import DocumentSettings from '@/views/pages/settings/DocumentSettings';
 import { useRouter } from 'next/router';
+import {
+  EurospaceIntigrationLists,
+  PC24IntigrationLists
+} from '@/services/api/private/Intigrations';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
-
+  const [loading, setLoading] = React.useState({ europace: true, pc24: true });
+  const [integrations, setIntegration] = React.useState({
+    europace: 0,
+    pr24: 0
+  });
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  const getEuropaceAccountList = () => {
+    setTimeout(() => {
+      EurospaceIntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoading((prev) => ({ ...prev, europace: false }));
+            let list = res.data?.integrations;
+            setIntegration((prev) => ({
+              ...prev,
+              europace: list && Array.isArray(list) && list.length
+            }));
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoading((prev) => ({ ...prev, europace: false }));
+        });
+    }, 500);
+  };
+
+  const getPC24AccountList = () => {
+    setTimeout(() => {
+      PC24IntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoading((prev) => ({ ...prev, pc24: false }));
+
+            let list = res.data?.integrations;
+            setIntegration((prev) => ({
+              ...prev,
+              pc24: list && Array.isArray(list) && list.length
+            }));
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoading((prev) => ({ ...prev, pc24: false }));
+        });
+    }, 500);
+  };
+
+  React.useEffect(() => {
+    getEuropaceAccountList();
+    getPC24AccountList();
+  }, []);
 
   return (
     <>
@@ -63,25 +117,12 @@ function Settings(props) {
                   }
             }
           />
-          <Tab
-            label={<Translations text="DOCUMENT_SETTINGS" />}
-            component={Link}
-            href="/settings/documents"
-            {...a11yProps(2)}
-            sx={{
-              alignItems: 'start',
-              textTransform: 'initial'
-            }}
-          />
         </Tabs>
         <TabPanel value={value} index={0}>
-          <Intigrations />
+          <Intigrations loading={loading} integrations={integrations} />
         </TabPanel>
         <TabPanel value={value} index={1}>
           <Page refresh={true} />
-        </TabPanel>
-        <TabPanel value={value} index={2}>
-          <DocumentSettings />
         </TabPanel>
       </Box>
     </>

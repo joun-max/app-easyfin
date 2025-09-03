@@ -10,6 +10,7 @@ import CatalaogSlotDragable from '@/views/components/dnd/CatalogSlotDragable';
 import { Icon } from '@iconify/react';
 import { Tab, Tabs, Typography } from '@mui/material';
 import Linkify from 'linkify-react';
+import { categories } from '@/data/catalog';
 
 const options = {
   attributes: {
@@ -34,6 +35,7 @@ const Catalog = ({
   const [opened, setOpened] = React.useState(false);
   const [value, setValue] = React.useState(0);
   const [bankAccordian, setBankAccordian] = useState({});
+  const [searchedCatalog, setSearchCatelog] = useState(null);
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -71,12 +73,44 @@ const Catalog = ({
     }
   };
 
+  function filterPresets(search) {
+    const lowerSearch = search.toLowerCase();
+
+    return categories
+      .map((category) => {
+        const filteredPresets = category.presets.filter(
+          (preset) =>
+            preset.id.toLowerCase().includes(lowerSearch) ||
+            preset.name.toLowerCase().includes(lowerSearch)
+        );
+
+        return filteredPresets.length > 0 ? { ...category, presets: filteredPresets } : null;
+      })
+      .filter(Boolean);
+  }
+
+  const handleSerach = (searchString) => {
+    if (searchString.length >=2 ) {
+      let result = filterPresets(searchString);
+      if (result && Array.isArray(result) && result.length > 0) {
+        setSearchCatelog(result);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (searchValue) {
+      handleSerach(searchValue);
+    }
+  }, [searchValue]);
+
   if (loading) {
     return <Loading />;
   }
 
   return (
     <>
+ 
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Katalog" {...a11yProps(0)} sx={{ textTransform: 'initial' }} />
@@ -102,13 +136,20 @@ const Catalog = ({
               />
             </Box>
             <Box style={{ position: 'relative' }}>
-              <Menu width={'target'} offset={0} opened={opened} onChange={setOpened}>
+              <Menu
+                width={'target'}
+                offset={0}
+                opened={opened}
+                onChange={setOpened}
+                disabled={searchValue}>
                 <Menu.Target>
                   <Flex
                     direction={'row'}
                     gap={'md'}
                     align="center"
-                    className={styles.slot_drop_down_mwnu}>
+                    className={
+                      searchValue ? styles.slot_drop_down_mwnu_disabled : styles.slot_drop_down_mwnu
+                    }>
                     <Flex align={'center'}>{categoryIcon(currentSlot?.type)}</Flex>
                     <Box>
                       <Text c={'#fff'} fontSize={'15px'}>
@@ -116,7 +157,7 @@ const Catalog = ({
                       </Text>
                     </Box>
                     <Flex align={'center'} ml="auto">
-                      {opened ? (
+                      {opened && !searchValue ? (
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
                           width={14.4}
@@ -151,29 +192,30 @@ const Catalog = ({
                 </Menu.Target>
 
                 <Menu.Dropdown>
-                  {slotCategories.map((slot) => {
-                    return (
-                      <Menu.Item
-                        onClick={() => slotChangeHandler(slot?.type)}
-                        leftSection={categoryIcon(slot?.type)}
-                        rightSection={
-                          slot?.type === currentSlot?.type ? (
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width={18}
-                              height={18}
-                              viewBox="0 0 24 24">
-                              <path
-                                fill="currentColor"
-                                d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47"></path>
-                            </svg>
-                          ) : null
-                        }
-                        key={slot?.type}>
-                        {slot?.name}
-                      </Menu.Item>
-                    );
-                  })}
+                  {!searchValue &&
+                    slotCategories.map((slot) => {
+                      return (
+                        <Menu.Item
+                          onClick={() => slotChangeHandler(slot?.type)}
+                          leftSection={categoryIcon(slot?.type)}
+                          rightSection={
+                            slot?.type === currentSlot?.type ? (
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width={18}
+                                height={18}
+                                viewBox="0 0 24 24">
+                                <path
+                                  fill="currentColor"
+                                  d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47"></path>
+                              </svg>
+                            ) : null
+                          }
+                          key={slot?.type}>
+                          {slot?.name}
+                        </Menu.Item>
+                      );
+                    })}
                 </Menu.Dropdown>
               </Menu>
             </Box>
@@ -198,6 +240,37 @@ const Catalog = ({
             </Stack>
           </Box>
         )}
+        {searchValue &&
+          searchedCatalog &&
+          Array.isArray(searchedCatalog) &&
+          searchedCatalog.length > 0 && (
+            <>
+              {searchedCatalog.map((item) => {
+                return (
+                  <Box style={{ marginTop: '1.5rem', padding: '0 12px' }}>
+                    <Text size="sm" fw={600} mb={4}>
+                      {item?.name}
+                    </Text>
+                    <Stack gap={'sm'} mn={3}>
+                      {item?.presets.map((preset) => {
+                        return (
+                          <CatalaogSlotDragable
+                            categoryId={item?.type}
+                            data={preset}
+                            name={preset?.name}
+                            key={preset?.id}
+                            id={preset?.id}
+                            overCategoryId={overCategoryId}
+                            activeDragItem={activeDragItem}
+                          />
+                        );
+                      })}
+                    </Stack>
+                  </Box>
+                );
+              })}
+            </>
+          )}
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
         <Typography as="h5" variant="h5" my={'1.5rem'}>

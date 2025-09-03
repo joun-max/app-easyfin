@@ -77,6 +77,20 @@ export const EurospaceAccountDelete = (id) => {
       return err;
     });
 };
+export const proCheck24AccountDelete = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/integrations/${id}/procheck24/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const EurospaceExportCheck = (id, data) => {
   const options = {

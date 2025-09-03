@@ -407,7 +407,7 @@ function FinanceRequest({ finAmount }) {
                           <Grid item xs={11}>
                             <Stack
                               direction="row"
-                              gap={4}
+                              gap={8}
                               flexWrap={'wrap'}
                               className={financingModule?.isNew ? 'diffrence' : ''}>
                               {financingModule?.['@type'] !==

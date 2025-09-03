@@ -1,9 +1,10 @@
-import { Box, Button, Chip, Divider, Stack, Typography } from '@mui/material';
+import { Box, Button, Chip, CircularProgress, Divider, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
 
 const IntigrationBox = ({
+  loading = false,
   intigrationImage,
   active,
   intigrationTitle,
@@ -53,19 +54,41 @@ const IntigrationBox = ({
           <Box>
             <Link href={link ? link : '#'}>
               <Button variant="outlined" size="small">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width={19}
-                  height={19}
-                  style={{ marginRight: '8px' }}
-                  viewBox="0 0 24 24">
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    d="M10 21c-2.5 2.5-5 2-7 0s-2.5-4.5 0-7l3-3l7 7zm4-18c2.5-2.5 5-2 7.001 0s2.499 4.5 0 7l-3 3L11 6zm-3 7l-2.5 2.5zm3 3l-2.5 2.5z"></path>
-                </svg>
-                Connect
+                {loading ? (
+                  <>
+                    <CircularProgress size={18} />
+                  </>
+                ) : (
+                  <>
+                    {active ? (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={19}
+                        height={19}
+                        style={{ marginRight: '8px' }}
+                        viewBox="0 0 2048 2048">
+                        <path
+                          fill="currentColor"
+                          d="M1792 256v1792H256V256h512q0-53 20-99t55-82t81-55t100-20q53 0 99 20t82 55t55 81t20 100zM640 512h768V384h-256V256q0-27-10-50t-27-40t-41-28t-50-10q-27 0-50 10t-40 27t-28 41t-10 50v128H640zm1024-128h-128v256H512V384H384v1536h1280zM768 896h768v128H768zm0 384h768v128H768zm0 384h768v128H768zM512 896h128v128H512zm0 384h128v128H512zm0 384h128v128H512z"></path>
+                      </svg>
+                    ) : (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={19}
+                        height={19}
+                        style={{ marginRight: '8px' }}
+                        viewBox="0 0 24 24">
+                        <path
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                          d="M10 21c-2.5 2.5-5 2-7 0s-2.5-4.5 0-7l3-3l7 7zm4-18c2.5-2.5 5-2 7.001 0s2.499 4.5 0 7l-3 3L11 6zm-3 7l-2.5 2.5zm3 3l-2.5 2.5z"></path>
+                      </svg>
+                    )}
+
+                    {active ? 'Ansicht' : 'Connect'}
+                  </>
+                )}
               </Button>
             </Link>
           </Box>

@@ -38,13 +38,15 @@ import {
   EurospaceIntigrationLists,
   PC24AccountAdd,
   PC24IntigrationLists,
-  PC24SilentSignin
+  PC24SilentSignin,
+  proCheck24AccountDelete
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import Translations from '@/layouts/components/Translations';
 import EuropaseImport from '@/views/components/Intigrations/europace/import';
 import Pc24Image from '@/images/pc24.png';
+import AlertDialog from '@/views/components/AlertDialog';
 
 const style = {
   position: 'absolute',
@@ -76,8 +78,10 @@ const ProCheck24 = () => {
   const [bloading, setBLoading] = useState(false);
   const [reload, setReload] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [deleteAlert, setDeleteAlert] = useState(false);
   const router = useRouter();
   const [envState, setEnvState] = useState({});
+  const [toRemove, setToRemove] = useState(null);
   const schema = yup.object({
     name: yup.string().required('Feild is required'),
     ssoType: yup.string().required('Feild is required'),
@@ -92,6 +96,15 @@ const ProCheck24 = () => {
       addPC24Account(values);
     }
   });
+
+  const openDeleteAlert = (integration) => {
+    setToRemove(integration);
+    setDeleteAlert(true);
+  };
+  const closeDeleteAlert = (contact) => {
+    setToRemove(null);
+    setDeleteAlert(false);
+  };
 
   const addPC24Account = (value) => {
     setBLoading(true);
@@ -133,7 +146,7 @@ const ProCheck24 = () => {
       });
   };
 
-  const getEuropaceAccountList = () => {
+  const getPC24AccountList = () => {
     setLoading(true);
     setTimeout(() => {
       PC24IntigrationLists()
@@ -151,7 +164,7 @@ const ProCheck24 = () => {
   };
 
   useEffect(() => {
-    getEuropaceAccountList();
+    getPC24AccountList();
   }, [reload]);
 
   const handleOpen = () => {
@@ -168,13 +181,14 @@ const ProCheck24 = () => {
     setImportOpen(false);
   };
 
-  const removeintigrationAccounts = (id) => {
+  const removeintigrationAccounts = () => {
     setBLoading(true);
-    EurospaceAccountDelete(id)
+    proCheck24AccountDelete(toRemove?._id)
       .then((res) => {
         if (res && res.success) {
           setBLoading(false);
-          const flt = intigrationAccounts.filter((item) => item._id !== id);
+          closeDeleteAlert();
+          const flt = intigrationAccounts.filter((item) => item._id !== toRemove?._id);
           setIntigrationAccounts([...flt]);
         } else {
           setBLoading(false);
@@ -184,7 +198,8 @@ const ProCheck24 = () => {
           });
         }
       })
-      .catch(() => {
+      .catch((error) => {
+        console.log(error);
         toast.error('Somthing went wrong', {
           position: toast.POSITION.BOTTOM_LEFT
         });
@@ -199,7 +214,7 @@ const ProCheck24 = () => {
       let res = await EurospaceAccountEnvMode(value, { mode: checked });
       if (res && res.success) {
         setBLoading(false);
-        getEuropaceAccountList();
+        getPC24AccountList();
       } else {
         setBLoading(false);
         toast.error('Aktualisierung des Umgebungsmodus fehlgeschlagen');
@@ -382,14 +397,14 @@ const ProCheck24 = () => {
                                 </Button>
                               </Tooltip>
                             </Box>
-                            {/* <Button
+                            <Button
                               size="small"
                               variant="outlined"
                               color="error"
-                              onClick={() => removeintigrationAccounts(item._id)}>
+                              onClick={() => openDeleteAlert(item)}>
                               <Icon icon="tabler:trash" style={{ marginRight: '8px' }} />
                               Löschen
-                            </Button> */}
+                            </Button>
                           </Stack>
                         </Grid>
                       </Grid>
@@ -446,7 +461,6 @@ const ProCheck24 = () => {
                   value={formik.values.ssoType}
                   onChange={formik.handleChange}
                   renderValue={(selected) => {
-                  
                     if (!selected) {
                       return (
                         <Typography as="span" color="#aaa">
@@ -495,6 +509,14 @@ const ProCheck24 = () => {
       <Backdrop sx={{ zIndex: '99999' }} open={bloading}>
         <CircularProgress />
       </Backdrop>
+
+      <AlertDialog
+        save={removeintigrationAccounts}
+        open={deleteAlert}
+        close={closeDeleteAlert}
+        title="Sind Sie sicher, dass Sie löschen wollen?"
+        content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+      />
       <ToastContainer
         position="bottom-left"
         autoClose={5000}

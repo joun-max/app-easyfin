@@ -74,28 +74,6 @@ function SettingsSlug() {
                     }
               }
             />
-            <Tab
-              label={<Translations text="DOCUMENT_SETTINGS" />}
-              component={Link}
-              href="/settings/documents"
-              {...a11yProps(2)}
-              sx={
-                downMd
-                  ? {
-                      borderBottom: tab === 2 ? '2px solid #1976d2' : 'none',
-                      alignItems: 'start',
-                      textTransform: 'initial'
-                    }
-                  : {
-                      borderRight: tab === 2 ? '2px solid #1976d2' : 'none',
-                      alignItems: 'start',
-                      textTransform: 'initial'
-                    }
-              }
-            />
-            {/* <Link href="/settings/imports">
-              <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
-            </Link> */}
           </Tabs>
 
           <Box sx={{ flexGrow: 1, width: '100%' }}>
@@ -105,9 +83,6 @@ function SettingsSlug() {
 
             <TabPanel value={tab} index={1}>
               <Page refresh={true} />
-            </TabPanel>
-            <TabPanel value={tab} index={2}>
-              <DocumentSettings />
             </TabPanel>
           </Box>
         </Box>

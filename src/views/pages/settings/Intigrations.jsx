@@ -7,7 +7,7 @@ import TelesonIntigrations from '@/views/components/Intigrations/teleson';
 import { Grid, Typography } from '@mui/material';
 import React from 'react';
 
-function Intigrations() {
+function Intigrations({ loading, integrations }) {
   return (
     <Grid container spacing={5} flexWrap="wrap" mb={5}>
       <Grid item xs={12}>
@@ -16,13 +16,13 @@ function Intigrations() {
         </Typography>
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
-        <EuropaceIntigrations />
+        <EuropaceIntigrations loading={loading?.europace} integrations={integrations} />
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
         <BlauDirectIntigrations />
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
-        <ProcheckIntigrations />
+        <ProcheckIntigrations loading={loading?.pc24} integrations={integrations} />
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
         <FincompareIntigrations />

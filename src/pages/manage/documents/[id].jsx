@@ -5,7 +5,7 @@ import Style from '@/styles/pages/main.module.css';
 import styles from '@/styles/components/caseHeader.module.css';
 import { toast, ToastContainer } from 'react-toastify';
 import { useRouter } from 'next/router';
-import { Backdrop, CircularProgress } from '@mui/material';
+import { Backdrop, CircularProgress, Typography } from '@mui/material';
 import {
   downloadCaseDocumentApi,
   downloadEp2CaseDocumentApi,
@@ -18,11 +18,13 @@ import { setUploadLoading, setFetchLoading } from '@/redux/slices/documentSlice'
 import configs from '@/configs/config';
 import Link from 'next/link';
 import Ep2ManageDocument from '@/views/pages/customerDocuments/ep2Document/ep2ManageDocument';
+import SavedOffers from '@/views/components/offer/SavedOffers';
+import { savedOffer } from '@/services/api/private';
 
 const DocumentManagement = () => {
   const router = useRouter();
   const dispatch = useDispatch();
-  const { id } = router.query;
+  const { id, offerId, integrationId, caseId, offerNumber, offerListId } = router.query;
 
   const [actionLoading, setActionLoading] = useState(false);
   const [file, setFile] = useState(null);
@@ -136,7 +138,7 @@ const DocumentManagement = () => {
   let customerUrl;
   if (router?.query?.offerId) {
     customerUrl = `${configs.publicURL}/case-documents/${id}?offerId=${router?.query?.offerId}`;
-  } else {
+  } else if (integrationId && caseId) {
     customerUrl = `${configs.publicURL}/case-documents/${id}?integrationId=${router?.query?.integrationId}&caseId=${router?.query?.caseId}`;
   }
 
@@ -171,6 +173,9 @@ const DocumentManagement = () => {
                     {customerDetails?.profileId?.data?.firstName || ''}{' '}
                     {customerDetails?.profileId?.data?.lastName || ''}
                   </Text>
+                </div>
+                <div style={{ margin: '0 0 0 24px' }}>
+                  <Button variant="outline">Select offer</Button>
                 </div>
               </Flex>
             </Box>
@@ -215,7 +220,7 @@ const DocumentManagement = () => {
                 </Box>
                 {/* CUSTOMER LINK */}
                 <Box>
-                  <Link href={customerUrl} target="_blank">
+                  <Link href={customerUrl ?? '#'} target="_blank">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={18}
@@ -318,10 +323,14 @@ const DocumentManagement = () => {
           </Flex>
         </Container>
       </header>
-      <Container fluid p={0}>
+      <Container fluid p={0} style={{ position: 'relative' }}>
         <Flex className={Style.case_file_editor}>
           {/* <ManageDocument /> */}
-          <Ep2ManageDocument />
+          {offerId || (integrationId && caseId && offerNumber && offerListId) ? (
+            <Ep2ManageDocument />
+          ) : (
+            <NoOfferUI id={id} />
+          )}
         </Flex>
       </Container>
       <ToastContainer position="botton-left" />
@@ -333,3 +342,47 @@ const DocumentManagement = () => {
 };
 
 export default DocumentManagement;
+
+const NoOfferUI = ({ id }) => {
+  const [loading, setLoading] = useState(true);
+  const [savedOffers, setSavedOffers] = useState(null);
+
+  const getSavedOffers = async () => {
+    // setOfferLoading(true);
+    try {
+      let offers = await savedOffer(id);
+      if (offers && offers.success) {
+        console.log(offers);
+        setSavedOffers(offers.data.offers);
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getSavedOffers();
+  }, []);
+
+  return (
+    <Box className={Style.CenterBox}>
+      {!savedOffers && !loading && (
+        <Text size="lg" fw={500} style={{ textAlign: 'center' }}>
+          Für diesen Fall wurden keine Angebote erstellt/gespeichert. Um die Dokumentenliste
+          anzuzeigen, erstellen Sie bitte ein Angebot für den Fall.
+        </Text>
+      )}
+      {savedOffers && !loading && (
+        <>
+          <Text size="xl" fw={600} style={{ textAlign: 'center' }}>
+            Um die Dokumentliste anzuzeigen, müssen Sie ein Angebot auswählen{' '}
+          </Text>
+
+          <SavedOffers offers={savedOffers} applicationId={id} />
+        </>
+      )}
+    </Box>
+  );
+};

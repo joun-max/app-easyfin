@@ -107,6 +107,13 @@
   color: #fff;
   cursor: pointer;
 }
+.slot_drop_down_mwnu_disabled {
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: var(--mantine-color-gray-5);
+  color: #fff;
+  cursor: pointer;
+}
 
 .uploaded_files {
   display: flex;
@@ -299,6 +306,26 @@
   justify-content: center;
   z-index: 999;
   pointer-events: none;
+}
+
+.CenterBox {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -70%);
+  box-shadow: 0 0 22px 1px #ccc;
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* justify-content: center;
+  align-items: center; */
+  min-height: 300px;
+  max-height: 500px;
+  min-width: 600px;
+  max-width: 100%;
+  overflow-y: auto;
 }
 
 @media screen and (min-width: 768px) {
