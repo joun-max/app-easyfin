@@ -326,6 +326,15 @@
   min-width: 600px;
   max-width: 100%;
   overflow-y: auto;
+  justify-content: center;
+}
+
+.poperOverBox {
+  min-width: 400px;
+  max-width: 400px;
+  min-height: 300px;
+  max-height: 500px;
+  overflow: auto;
 }
 
 @media screen and (min-width: 768px) {

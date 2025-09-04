@@ -1,5 +1,15 @@
 import ManageDocument from '@/views/pages/customerDocuments/ManageDocument';
-import { Box, Button, Container, Flex, Text } from '@mantine/core';
+import {
+  Box,
+  Button,
+  Container,
+  Flex,
+  Text,
+  Popover,
+  TextInput,
+  Center,
+  Skeleton
+} from '@mantine/core';
 import React, { useEffect, useState, useRef } from 'react';
 import Style from '@/styles/pages/main.module.css';
 import styles from '@/styles/components/caseHeader.module.css';
@@ -20,12 +30,14 @@ import Link from 'next/link';
 import Ep2ManageDocument from '@/views/pages/customerDocuments/ep2Document/ep2ManageDocument';
 import SavedOffers from '@/views/components/offer/SavedOffers';
 import { savedOffer } from '@/services/api/private';
+import SavedOfferPopover from '@/views/components/offer/SavedOfferPopover';
 
 const DocumentManagement = () => {
   const router = useRouter();
   const dispatch = useDispatch();
   const { id, offerId, integrationId, caseId, offerNumber, offerListId } = router.query;
-
+  const [activeOffer, setActiveOffer] = useState(offerId || null);
+  const [openOfferPoper, setOpenOfferPopper] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [file, setFile] = useState(null);
   const fileRef = useRef(null);
@@ -175,93 +187,131 @@ const DocumentManagement = () => {
                   </Text>
                 </div>
                 <div style={{ margin: '0 0 0 24px' }}>
-                  <Button variant="outline">Select offer</Button>
+                  {offerId && (
+                    <Popover
+                      opened={openOfferPoper}
+                      onChange={setOpenOfferPopper}
+                      // withOverlay
+                      // overlayProps={{ zIndex: 10000, blur: '0px' }}
+                      // zIndex={10001}
+                      trapFocus
+                      withArrow
+                      shadow="md"
+                      clickOutsideEvents={['mouseup', 'touchend']}
+                      position="bottom-start">
+                      <Popover.Target>
+                        <Button variant="outline" onClick={() => setOpenOfferPopper((o) => !o)}>
+                          Angebot auswählen{' '}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={16}
+                            height={16}
+                            viewBox="0 0 20 20"
+                            style={{ marginLeft: '8px' }}>
+                            <g fill="currentColor">
+                              <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
+                              <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
+                            </g>
+                          </svg>
+                        </Button>
+                      </Popover.Target>
+                      <Popover.Dropdown>
+                        <NoOfferUI
+                          id={id}
+                          popup={true}
+                          activeOffer={activeOffer}
+                          close={setOpenOfferPopper}
+                        />
+                      </Popover.Dropdown>
+                    </Popover>
+                  )}
                 </div>
               </Flex>
             </Box>
             <Box className="ml-auto">
-              <Flex direction="row" align="center" gap="16px">
-                <Box>
-                  <Button variant="transparent" size="xs" p={0} style={{ cursor: 'not-allowed' }}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={18}
-                      height={18}
-                      viewBox="0 0 1664 1664"
-                      style={{ color: 'var(--mantine-color-grey-4)' }}>
-                      <path
-                        fill="currentColor"
-                        d="m1190 581l293-293l-107-107l-293 293zm447-293q0 27-18 45L333 1619q-18 18-45 18t-45-18L45 1421q-18-18-18-45t18-45L1331 45q18-18 45-18t45 18l198 198q18 18 18 45M286 98l98 30l-98 30l-30 98l-30-98l-98-30l98-30l30-98zm350 162l196 60l-196 60l-60 196l-60-196l-196-60l196-60l60-196zm930 478l98 30l-98 30l-30 98l-30-98l-98-30l98-30l30-98zM926 98l98 30l-98 30l-30 98l-30-98l-98-30l98-30l30-98z"
-                        strokeWidth={41.5}
-                        stroke="currentColor"></path>
-                    </svg>
-                  </Button>
-                </Box>
-                <Box>
-                  <Button
-                    variant="transparent"
-                    size="xs"
-                    p={0}
-                    style={{ cursor: 'pointer' }}
-                    onClick={sendLinkToCustomer}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={18}
-                      height={18}
-                      viewBox="0 0 1792 1792"
-                      style={{ color: 'var(--mantine-color-grey-4)' }}>
-                      <path
-                        fill="currentColor"
-                        d="M1764 11q33 24 27 64l-256 1536q-5 29-32 45q-14 8-31 8q-11 0-24-5l-453-185l-242 295q-18 23-49 23q-13 0-22-4q-19-7-30.5-23.5T640 1728v-349l864-1059l-1069 925l-395-162q-37-14-40-55q-2-40 32-59L1696 9q15-9 32-9q20 0 36 11"
-                        strokeWidth={45}
-                        stroke="currentColor"></path>
-                    </svg>
-                  </Button>
-                </Box>
-                {/* CUSTOMER LINK */}
-                <Box>
-                  <Link href={customerUrl ?? '#'} target="_blank">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={18}
-                      height={18}
-                      viewBox="0 0 512 512"
-                      style={{ color: 'var(--mantine-color-grey-4)' }}>
-                      <path
-                        fill="currentColor"
-                        d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113c-9.3-9.4-9.3-24.6 0-34s24.6-9.4 33.9 0L63 101.1l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L63 261.2l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m-64 160c0-17.7 14.3-32 32-32h288c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-17.7 0-32-14.3-32-32M48 368a48 48 0 1 1 0 96a48 48 0 1 1 0-96"
-                        strokeWidth={13}
-                        stroke="currentColor"></path>
-                    </svg>
-                  </Link>
-                </Box>
-                <Box>
-                  {/* NOTIFICATION */}
-                  <Button
-                    variant="transparent"
-                    size="xs"
-                    style={{
-                      cursor: 'not-allowed',
-                      borderLeft: '1px solid var(--mantine-color-grey-4)',
-                      borderRight: '1px solid var(--mantine-color-grey-4)'
-                    }}>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={16.25}
-                      height={18}
-                      viewBox="0 0 448 512"
-                      style={{ color: 'var(--mantine-color-grey-4)' }}>
-                      <path
-                        fill="currentColor"
-                        d="M224 512c35.32 0 63.97-28.65 63.97-64H160.03c0 35.35 28.65 64 63.97 64m215.39-149.71c-19.32-20.76-55.47-51.99-55.47-154.29c0-77.7-54.48-139.9-127.94-155.16V32c0-17.67-14.32-32-31.98-32s-31.98 14.33-31.98 32v20.84C118.56 68.1 64.08 130.3 64.08 208c0 102.3-36.15 133.53-55.47 154.29c-6 6.45-8.66 14.16-8.61 21.71c.11 16.4 12.98 32 32.1 32h383.8c19.12 0 32-15.6 32.1-32c.05-7.55-2.61-15.27-8.61-21.71"
-                        strokeWidth={13}
-                        stroke="currentColor"></path>
-                    </svg>
-                  </Button>
-                </Box>
-                <Box>
-                  {/* Upload to case */}
-                  {/* <Button variant="transparent" size="xs" p={0} onClick={uploadToCase}>
+              {(offerId || (integrationId && caseId && offerNumber && offerListId)) && (
+                <Flex direction="row" align="center" gap="16px">
+                  <Box>
+                    <Button variant="transparent" size="xs" p={0} style={{ cursor: 'not-allowed' }}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={18}
+                        height={18}
+                        viewBox="0 0 1664 1664"
+                        style={{ color: 'var(--mantine-color-grey-4)' }}>
+                        <path
+                          fill="currentColor"
+                          d="m1190 581l293-293l-107-107l-293 293zm447-293q0 27-18 45L333 1619q-18 18-45 18t-45-18L45 1421q-18-18-18-45t18-45L1331 45q18-18 45-18t45 18l198 198q18 18 18 45M286 98l98 30l-98 30l-30 98l-30-98l-98-30l98-30l30-98zm350 162l196 60l-196 60l-60 196l-60-196l-196-60l196-60l60-196zm930 478l98 30l-98 30l-30 98l-30-98l-98-30l98-30l30-98zM926 98l98 30l-98 30l-30 98l-30-98l-98-30l98-30l30-98z"
+                          strokeWidth={41.5}
+                          stroke="currentColor"></path>
+                      </svg>
+                    </Button>
+                  </Box>
+                  <Box>
+                    <Button
+                      variant="transparent"
+                      size="xs"
+                      p={0}
+                      style={{ cursor: 'pointer' }}
+                      onClick={sendLinkToCustomer}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={18}
+                        height={18}
+                        viewBox="0 0 1792 1792"
+                        style={{ color: 'var(--mantine-color-grey-4)' }}>
+                        <path
+                          fill="currentColor"
+                          d="M1764 11q33 24 27 64l-256 1536q-5 29-32 45q-14 8-31 8q-11 0-24-5l-453-185l-242 295q-18 23-49 23q-13 0-22-4q-19-7-30.5-23.5T640 1728v-349l864-1059l-1069 925l-395-162q-37-14-40-55q-2-40 32-59L1696 9q15-9 32-9q20 0 36 11"
+                          strokeWidth={45}
+                          stroke="currentColor"></path>
+                      </svg>
+                    </Button>
+                  </Box>
+                  {/* CUSTOMER LINK */}
+                  <Box>
+                    <Link href={customerUrl ?? '#'} target="_blank">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={18}
+                        height={18}
+                        viewBox="0 0 512 512"
+                        style={{ color: 'var(--mantine-color-grey-4)' }}>
+                        <path
+                          fill="currentColor"
+                          d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113c-9.3-9.4-9.3-24.6 0-34s24.6-9.4 33.9 0L63 101.1l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L63 261.2l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m-64 160c0-17.7 14.3-32 32-32h288c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-17.7 0-32-14.3-32-32M48 368a48 48 0 1 1 0 96a48 48 0 1 1 0-96"
+                          strokeWidth={13}
+                          stroke="currentColor"></path>
+                      </svg>
+                    </Link>
+                  </Box>
+                  <Box>
+                    {/* NOTIFICATION */}
+                    <Button
+                      variant="transparent"
+                      size="xs"
+                      style={{
+                        cursor: 'not-allowed',
+                        borderLeft: '1px solid var(--mantine-color-grey-4)',
+                        borderRight: '1px solid var(--mantine-color-grey-4)'
+                      }}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={16.25}
+                        height={18}
+                        viewBox="0 0 448 512"
+                        style={{ color: 'var(--mantine-color-grey-4)' }}>
+                        <path
+                          fill="currentColor"
+                          d="M224 512c35.32 0 63.97-28.65 63.97-64H160.03c0 35.35 28.65 64 63.97 64m215.39-149.71c-19.32-20.76-55.47-51.99-55.47-154.29c0-77.7-54.48-139.9-127.94-155.16V32c0-17.67-14.32-32-31.98-32s-31.98 14.33-31.98 32v20.84C118.56 68.1 64.08 130.3 64.08 208c0 102.3-36.15 133.53-55.47 154.29c-6 6.45-8.66 14.16-8.61 21.71c.11 16.4 12.98 32 32.1 32h383.8c19.12 0 32-15.6 32.1-32c.05-7.55-2.61-15.27-8.61-21.71"
+                          strokeWidth={13}
+                          stroke="currentColor"></path>
+                      </svg>
+                    </Button>
+                  </Box>
+                  <Box>
+                    {/* Upload to case */}
+                    {/* <Button variant="transparent" size="xs" p={0} onClick={uploadToCase}>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={22}
@@ -273,52 +323,53 @@ const DocumentManagement = () => {
                         d="M74.34 77.66a8 8 0 0 1 0-11.32l48-48a8 8 0 0 1 11.32 0l48 48a8 8 0 0 1-11.32 11.32L136 43.31V128a8 8 0 0 1-16 0V43.31L85.66 77.66a8 8 0 0 1-11.32 0M240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h68a4 4 0 0 1 4 4v3.46c0 13.45 11 24.79 24.46 24.54A24 24 0 0 0 152 128v-4a4 4 0 0 1 4-4h68a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
                     </svg>
                   </Button> */}
-                  <label htmlFor="side_upload-file" style={{ cursor: 'pointer' }}>
-                    <div>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width={22}
-                        height={22}
-                        viewBox="0 0 256 256"
-                        style={{ color: 'var(--mantine-color-grey-4)' }}>
-                        <path
-                          fill="currentColor"
-                          d="M74.34 77.66a8 8 0 0 1 0-11.32l48-48a8 8 0 0 1 11.32 0l48 48a8 8 0 0 1-11.32 11.32L136 43.31V128a8 8 0 0 1-16 0V43.31L85.66 77.66a8 8 0 0 1-11.32 0M240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h68a4 4 0 0 1 4 4v3.46c0 13.45 11 24.79 24.46 24.54A24 24 0 0 0 152 128v-4a4 4 0 0 1 4-4h68a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
-                      </svg>
-                    </div>
-                    <input
-                      type="file"
-                      id="side_upload-file"
-                      style={{ display: 'none' }}
-                      ref={fileRef}
-                      onClick={(e) => {
-                        e.currentTarget.value = '';
-                      }}
-                      onChange={fileChangeHandler}
-                    />
-                  </label>
-                </Box>
+                    <label htmlFor="side_upload-file" style={{ cursor: 'pointer' }}>
+                      <div>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={22}
+                          height={22}
+                          viewBox="0 0 256 256"
+                          style={{ color: 'var(--mantine-color-grey-4)' }}>
+                          <path
+                            fill="currentColor"
+                            d="M74.34 77.66a8 8 0 0 1 0-11.32l48-48a8 8 0 0 1 11.32 0l48 48a8 8 0 0 1-11.32 11.32L136 43.31V128a8 8 0 0 1-16 0V43.31L85.66 77.66a8 8 0 0 1-11.32 0M240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h68a4 4 0 0 1 4 4v3.46c0 13.45 11 24.79 24.46 24.54A24 24 0 0 0 152 128v-4a4 4 0 0 1 4-4h68a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
+                        </svg>
+                      </div>
+                      <input
+                        type="file"
+                        id="side_upload-file"
+                        style={{ display: 'none' }}
+                        ref={fileRef}
+                        onClick={(e) => {
+                          e.currentTarget.value = '';
+                        }}
+                        onChange={fileChangeHandler}
+                      />
+                    </label>
+                  </Box>
 
-                <Box>
-                  {/* All document download */}
-                  {!downloadLoader ? (
-                    <Button variant="transparent" size="xs" p={0} onClick={downloadDocuments}>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width={22}
-                        height={22}
-                        viewBox="0 0 256 256"
-                        style={{ color: 'var(--mantine-color-grey-4)' }}>
-                        <path
-                          fill="currentColor"
-                          d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
-                      </svg>
-                    </Button>
-                  ) : (
-                    <CircularProgress size={12} />
-                  )}
-                </Box>
-              </Flex>
+                  <Box>
+                    {/* All document download */}
+                    {!downloadLoader ? (
+                      <Button variant="transparent" size="xs" p={0} onClick={downloadDocuments}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={22}
+                          height={22}
+                          viewBox="0 0 256 256"
+                          style={{ color: 'var(--mantine-color-grey-4)' }}>
+                          <path
+                            fill="currentColor"
+                            d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
+                        </svg>
+                      </Button>
+                    ) : (
+                      <CircularProgress size={12} />
+                    )}
+                  </Box>
+                </Flex>
+              )}
             </Box>
           </Flex>
         </Container>
@@ -343,7 +394,7 @@ const DocumentManagement = () => {
 
 export default DocumentManagement;
 
-const NoOfferUI = ({ id }) => {
+const NoOfferUI = ({ id, popup = false, activeOffer, close }) => {
   const [loading, setLoading] = useState(true);
   const [savedOffers, setSavedOffers] = useState(null);
 
@@ -367,7 +418,20 @@ const NoOfferUI = ({ id }) => {
   }, []);
 
   return (
-    <Box className={Style.CenterBox}>
+    <Box className={!popup && !loading ? Style.CenterBox : Style.poperOverBox}>
+      {loading && popup && (
+        <Flex
+          direction={'column'}
+          justify={'center'}
+          align="center"
+          gap={'16'}
+          style={{ height: '100%' }}>
+          <Skeleton height={90} width="100%" radius="sm" animate />
+          <Skeleton height={90} width="100%" radius="sm" animate />
+          <Skeleton height={90} width="100%" radius="sm" animate />
+          <Skeleton height={90} width="100%" radius="sm" animate />
+        </Flex>
+      )}
       {!savedOffers && !loading && (
         <Text size="lg" fw={500} style={{ textAlign: 'center' }}>
           Für diesen Fall wurden keine Angebote erstellt/gespeichert. Um die Dokumentenliste
@@ -376,11 +440,19 @@ const NoOfferUI = ({ id }) => {
       )}
       {savedOffers && !loading && (
         <>
-          <Text size="xl" fw={600} style={{ textAlign: 'center' }}>
-            Um die Dokumentliste anzuzeigen, müssen Sie ein Angebot auswählen{' '}
-          </Text>
-
-          <SavedOffers offers={savedOffers} applicationId={id} />
+          {!popup && (
+            <Text size="xl" fw={600} style={{ textAlign: 'center' }}>
+              Um die Dokumentliste anzuzeigen, müssen Sie ein Angebot auswählen{' '}
+            </Text>
+          )}
+          {popup && (
+            <SavedOfferPopover
+              offers={savedOffers}
+              applicationId={id}
+              activeOffer={activeOffer}
+              close={close}
+            />
+          )}
         </>
       )}
     </Box>

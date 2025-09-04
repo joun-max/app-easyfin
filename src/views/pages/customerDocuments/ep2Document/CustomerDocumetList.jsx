@@ -171,13 +171,13 @@ const CustomerDocumetList = ({
         return (
           <Box
             style={{
-              border: '1px solid #222',
+              border: '1px solid #b7b7b7',
               marginBottom: '10px',
               padding: '8px',
               borderRadius: '5px'
             }}>
             {grouped[group] && grouped[group].length > 0 && group !== 'unknown' && (
-              <Text fw={400} size="sm" style={{ textTransform: 'capitalize' }}>
+              <Text fw={600} size="md" style={{ textTransform: 'capitalize',marginBottom:'8px' }} >
                 {group}
               </Text>
             )}

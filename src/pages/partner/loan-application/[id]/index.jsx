@@ -727,13 +727,32 @@ function LoanApplication({ id }) {
                     <Icon icon="icon-park-outline:switch" style={{ marginRight: '8px' }} />
                     Stage change
                   </MenuItem>
-                  <Link href={`${configs.api}/customers/${id}/generate-pdf`} target="_blank">
+                  <Link
+                    style={{ display: 'block' }}
+                    href={`${configs.api}/customers/${id}/generate-pdf`}
+                    target="_blank">
                     <MenuItem
                       onClick={(e) => {
                         handleActionClose(id, e);
                       }}>
                       <Icon icon="teenyicons:pdf-outline" style={{ marginRight: '8px' }} />
                       Neue Selbstauskunft
+                    </MenuItem>
+                  </Link>
+                  <Link
+                    href={`/manage/documents/${id}`}
+                    target="_blank"
+                    style={{ display: 'block' }}>
+                    <MenuItem
+                      onClick={(e) => {
+                        handleActionClose(id, e);
+                      }}>
+                      <Icon
+                        icon="fluent-mdl2:clipboard-list"
+                        
+                        style={{ marginRight: '8px' }}
+                      />{' '}
+                      Unterlagenliste
                     </MenuItem>
                   </Link>
                   <MenuItem
