@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { act, useEffect, useRef, useState } from 'react';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { RichTextEditor as MantineRichTextEditor } from '@mantine/tiptap';
 import Styles from '@/styles/pages/main.module.css';
+import { useDisclosure } from '@mantine/hooks';
 import {
   Box,
   Button,
@@ -13,17 +14,28 @@ import {
   Text,
   Textarea,
   TextInput,
-  Title
+  Title,
+  Modal,
+  Grid
 } from '@mantine/core';
-import { deleteSlotDocumentAttachment, editDocumentSlot, uploadActionFile } from '@/services/api';
+import {
+  deleteSlotDocumentAttachment,
+  editDocumentSlot,
+  moveDocument,
+  uploadActionFile
+} from '@/services/api';
 import { toast } from 'react-toastify';
 import { useDispatch } from 'react-redux';
 import { setFetchLoading } from '@/redux/slices/documentSlice';
-import { CircularProgress } from '@mui/material';
-const Actions = ({ activeDocumetSlot }) => {
+import { CircularProgress, Typography } from '@mui/material';
+import Slot from '@/views/components/atom/Slot';
+import { useRouter } from 'next/router';
+import Image from 'next/image';
+const Actions = ({ activeDocumetSlot, slotCategories, activeDocument, moveSinglePageBtnRef }) => {
   const [actionLoading, setActionLoading] = useState(false);
   const [additionInfo, setAdditionalInfo] = useState(false);
   const [additionInfoCount, setAdditionalInfoCount] = useState(0);
+  const [opened, { open, close }] = useDisclosure(false);
   const [additionInfoValue, setAdditionalInfoValue] = useState(
     activeDocumetSlot?.documentSlot?.remark || ''
   );
@@ -99,155 +111,216 @@ const Actions = ({ activeDocumetSlot }) => {
   if (!activeDocumetSlot) return null;
 
   return (
-    <div className={Styles.metaData_section}>
-      <div className={Styles.document_information}>
-        <Title order={5}>{activeDocumetSlot?.documentSlot?.name}</Title>
-        {!additionInfo ? (
-          <Flex direction="row" align="center" gap={'md'}>
-            <Text size="xs">{additionInfoValue || 'Zusatzbezeichnung'}</Text>
-            <div>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width={12}
-                height={12}
-                viewBox="0 0 24 24"
-                style={{ cursor: 'pointer' }}
-                onClick={additionalInfoEditHandler}>
-                <path
-                  fill="currentColor"
-                  fillRule="evenodd"
-                  d="M14.757 2.621a4.682 4.682 0 0 1 6.622 6.622l-9.486 9.486c-.542.542-.86.86-1.216 1.137q-.628.492-1.35.835c-.406.193-.834.336-1.56.578l-3.332 1.11l-.802.268a1.81 1.81 0 0 1-2.29-2.29l1.378-4.133c.242-.727.385-1.155.578-1.562q.344-.72.835-1.35c.276-.354.595-.673 1.137-1.215zM4.4 20.821l2.841-.948c.791-.264 1.127-.377 1.44-.526q.572-.274 1.073-.663c.273-.214.525-.463 1.115-1.053l7.57-7.57a7.36 7.36 0 0 1-2.757-1.744A7.36 7.36 0 0 1 13.94 5.56l-7.57 7.57c-.59.589-.84.84-1.053 1.114q-.39.5-.663 1.073c-.149.313-.262.649-.526 1.44L3.18 19.6zM15.155 4.343c.035.175.092.413.189.69a5.86 5.86 0 0 0 1.4 2.222a5.86 5.86 0 0 0 2.221 1.4c.278.097.516.154.691.189l.662-.662a3.182 3.182 0 0 0-4.5-4.5z"
-                  clipRule="evenodd"></path>
-              </svg>
-            </div>
-          </Flex>
-        ) : (
-          <Flex direction={'row'} align={'center'} gap={5}>
-            <Flex direction={'column'} align={'end'}>
+    <>
+      <div className={Styles.metaData_section}>
+        <div className={Styles.document_information}>
+          <Title order={5}>{activeDocumetSlot?.documentSlot?.name}</Title>
+          {!additionInfo ? (
+            <Flex direction="row" align="center" gap={'md'}>
+              <Text size="xs">{additionInfoValue || 'Zusatzbezeichnung'}</Text>
               <div>
-                <TextInput
-                  placeholder="Zusatzbezeichnung"
-                  value={additionInfoValue}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    const charCount = value.length;
-
-                    if (charCount <= 50) {
-                      setAdditionalInfoValue(value);
-                      setAdditionalInfoCount(charCount);
-                    }
-                  }}
-                  styles={{
-                    borderTop: 'unset !important',
-                    borderLeft: 'unset !important',
-                    borderRight: 'unset !important',
-                    borderRadius: 'unset !important'
-                  }}
-                />
-              </div>
-              <div>
-                <Text size="xs">{additionInfoCount}/50</Text>
-              </div>
-            </Flex>
-            <Flex direction={'row'} align={'center'}>
-              <Button variant="transparent" p={0} onClick={additionalInfoEditHandlerClose}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={22} height={22} viewBox="0 0 24 24">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={12}
+                  height={12}
+                  viewBox="0 0 24 24"
+                  style={{ cursor: 'pointer' }}
+                  onClick={additionalInfoEditHandler}>
                   <path
-                    fill="#fe5f55"
+                    fill="currentColor"
                     fillRule="evenodd"
-                    d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
+                    d="M14.757 2.621a4.682 4.682 0 0 1 6.622 6.622l-9.486 9.486c-.542.542-.86.86-1.216 1.137q-.628.492-1.35.835c-.406.193-.834.336-1.56.578l-3.332 1.11l-.802.268a1.81 1.81 0 0 1-2.29-2.29l1.378-4.133c.242-.727.385-1.155.578-1.562q.344-.72.835-1.35c.276-.354.595-.673 1.137-1.215zM4.4 20.821l2.841-.948c.791-.264 1.127-.377 1.44-.526q.572-.274 1.073-.663c.273-.214.525-.463 1.115-1.053l7.57-7.57a7.36 7.36 0 0 1-2.757-1.744A7.36 7.36 0 0 1 13.94 5.56l-7.57 7.57c-.59.589-.84.84-1.053 1.114q-.39.5-.663 1.073c-.149.313-.262.649-.526 1.44L3.18 19.6zM15.155 4.343c.035.175.092.413.189.69a5.86 5.86 0 0 0 1.4 2.222a5.86 5.86 0 0 0 2.221 1.4c.278.097.516.154.691.189l.662-.662a3.182 3.182 0 0 0-4.5-4.5z"
                     clipRule="evenodd"></path>
                 </svg>
-              </Button>
-              <Button variant="transparent" p={0} onClick={additionalInfoEditHandlerDone}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-                  <path
-                    fill="#06d6a0"
-                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
-                </svg>
-              </Button>
+              </div>
+            </Flex>
+          ) : (
+            <Flex direction={'row'} align={'center'} gap={5}>
+              <Flex direction={'column'} align={'end'}>
+                <div>
+                  <TextInput
+                    placeholder="Zusatzbezeichnung"
+                    value={additionInfoValue}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      const charCount = value.length;
+
+                      if (charCount <= 50) {
+                        setAdditionalInfoValue(value);
+                        setAdditionalInfoCount(charCount);
+                      }
+                    }}
+                    styles={{
+                      borderTop: 'unset !important',
+                      borderLeft: 'unset !important',
+                      borderRight: 'unset !important',
+                      borderRadius: 'unset !important'
+                    }}
+                  />
+                </div>
+                <div>
+                  <Text size="xs">{additionInfoCount}/50</Text>
+                </div>
+              </Flex>
+              <Flex direction={'row'} align={'center'}>
+                <Button variant="transparent" p={0} onClick={additionalInfoEditHandlerClose}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={22}
+                    height={22}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="#fe5f55"
+                      fillRule="evenodd"
+                      d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
+                      clipRule="evenodd"></path>
+                  </svg>
+                </Button>
+                <Button variant="transparent" p={0} onClick={additionalInfoEditHandlerDone}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={20}
+                    height={20}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="#06d6a0"
+                      d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
+                  </svg>
+                </Button>
+              </Flex>
+            </Flex>
+          )}
+        </div>
+        <div style={{ marginTop: '1rem' }}>
+          <Title order={6}>Aktionen</Title>
+
+          <Flex direction={'column'}>
+            <Flex
+              direction={'row'}
+              gap="5px"
+              align="center"
+              style={
+                activeDocumetSlot?.documentSlot?.documentPages &&
+                Array.isArray(activeDocumetSlot?.documentSlot?.documentPages) &&
+                activeDocumetSlot?.documentSlot?.documentPages.length > 0
+                  ? { cursor: 'pointer' }
+                  : { cursor: 'not-allowed' }
+              }
+              onClick={() => documentSlotStatusHandler('APPROVED')}>
+              <div>
+                <Button variant="transparent" p={0}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={18}
+                    height={18}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="#06d6a0"
+                      d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
+                  </svg>
+                </Button>
+              </div>
+              <div>
+                <Text size="sm">Als erledigt markieren</Text>
+              </div>
+            </Flex>
+            <Flex
+              direction={'row'}
+              gap="5px"
+              align="center"
+              style={{ cursor: 'pointer' }}
+              onClick={actionHanlder}>
+              <div>
+                <Button variant="transparent" p={0}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={20}
+                    height={20}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="#fe5f55"
+                      fillRule="evenodd"
+                      d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
+                      clipRule="evenodd"></path>
+                  </svg>
+                </Button>
+              </div>
+              <div>
+                <Text size="sm">Als fehlerhaft markieren</Text>
+              </div>
             </Flex>
           </Flex>
-        )}
-      </div>
-      <div style={{ marginTop: '1rem' }}>
-        <Title order={6}>Aktionen</Title>
 
-        <Flex direction={'column'}>
-          <Flex
-            direction={'row'}
-            gap="5px"
-            align="center"
-            style={
+          {action || actionValue ? (
+            <div>
+              <Textarea
+                resize="vertical"
+                size="xs"
+                minRows={5}
+                value={rejectionRemark}
+                onChange={(e) => setRejectionRemark(e.target.value)}
+                placeholder="Nachricht für den Kunden"></Textarea>
+              <Button
+                disabled={actionLoading}
+                fullWidth
+                size="xs"
+                mt="sm"
+                onClick={() => documentSlotStatusHandler('REJECTED')}>
+                Senden {actionLoading && <CircularProgress size={18} sx={{ marginLeft: '18px' }} />}
+              </Button>
+            </div>
+          ) : null}
+        </div>
+        <Box my={4}>
+          <Flex direction="row" align="center" gap={6}>
+            {activeDocumetSlot &&
               activeDocumetSlot?.documentSlot?.documentPages &&
               Array.isArray(activeDocumetSlot?.documentSlot?.documentPages) &&
-              activeDocumetSlot?.documentSlot?.documentPages.length > 0
-                ? { cursor: 'pointer' }
-                : { cursor: 'not-allowed' }
-            }
-            onClick={() => documentSlotStatusHandler('APPROVED')}>
-            <div>
-              <Button variant="transparent" p={0}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 24 24">
-                  <path
-                    fill="#06d6a0"
-                    d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
-                </svg>
+              activeDocumetSlot?.documentSlot?.documentPages.length > 0 && (
+                <Button variant="outline" onClick={open}>
+                  Alle verschieben
+                </Button>
+              )}
+            {activeDocument && (
+              <Button variant="outline" onClick={open} ref={moveSinglePageBtnRef}>
+                Seite verschieben
               </Button>
-            </div>
-            <div>
-              <Text size="sm">Als erledigt markieren</Text>
-            </div>
+            )}
           </Flex>
-          <Flex
-            direction={'row'}
-            gap="5px"
-            align="center"
-            style={{ cursor: 'pointer' }}
-            onClick={actionHanlder}>
-            <div>
-              <Button variant="transparent" p={0}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-                  <path
-                    fill="#fe5f55"
-                    fillRule="evenodd"
-                    d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
-                    clipRule="evenodd"></path>
-                </svg>
-              </Button>
-            </div>
-            <div>
-              <Text size="sm">Als fehlerhaft markieren</Text>
-            </div>
-          </Flex>
-        </Flex>
+        </Box>
+        <div>
+          <ActionInformation activeDocumetSlot={activeDocumetSlot} />
+        </div>
+      </div>
 
-        {action || actionValue ? (
-          <div>
-            <Textarea
-              resize="vertical"
-              size="xs"
-              minRows={5}
-              value={rejectionRemark}
-              onChange={(e) => setRejectionRemark(e.target.value)}
-              placeholder="Nachricht für den Kunden"></Textarea>
-            <Button
-              disabled={actionLoading}
-              fullWidth
-              size="xs"
-              mt="sm"
-              onClick={() => documentSlotStatusHandler('REJECTED')}>
-              Senden {actionLoading && <CircularProgress size={18} sx={{ marginLeft: '18px' }} />}
-            </Button>
-          </div>
-        ) : null}
-      </div>
-      <div>
-        <ActionInformation activeDocumetSlot={activeDocumetSlot} />
-      </div>
-      <div></div>
-      <div></div>
-    </div>
+      <Modal opened={opened} onClose={close} withCloseButton={false} centered size={'xl'}>
+        <Flex direction="row" justify="space-between" align="center" mb="md">
+          <Title order={4}>Dokument verschieben</Title>
+          <Button variant="transparent" p={0} onClick={close}>
+            <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="m12 13.4l-4.9 4.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7l4.9-4.9l-4.9-4.9q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.9 4.9l4.9-4.9q.275-.275.7-.275t.7.275t.275.7t-.275.7L13.4 12l4.9 4.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275z"></path>
+            </svg>
+          </Button>
+        </Flex>
+        {activeDocument ? (
+          <MoveSingleDocument
+            slotCategories={slotCategories}
+            activeDocumetSlot={activeDocumetSlot}
+            activeDocumentPage={activeDocument}
+            close={close}
+          />
+        ) : (
+          <MoveAllDocument
+            slotCategories={slotCategories}
+            activeDocumetSlot={activeDocumetSlot}
+            activeDocumentPage={activeDocument}
+            close={close}
+          />
+        )}
+      </Modal>
+    </>
   );
 };
 
@@ -686,5 +759,235 @@ const Attachment = ({ activeDocumetSlot }) => {
         </div>
       </Flex>
     </div>
+  );
+};
+
+const MoveAllDocument = ({ slotCategories, activeDocumetSlot, activeDocumentPage, close }) => {
+  const [moveInto, setMoveInto] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const { id } = router.query;
+  const dispatch = useDispatch();
+  const moveSlotDocument = async () => {
+    if (!moveInto) {
+      toast.error('Please select a document slot to move into');
+      return;
+    }
+    try {
+      console.log('move into', moveInto);
+      // API call
+      setLoading(true);
+
+      let res = await moveDocument('slot', {
+        loanAppId: id,
+        slotMoveFromId: activeDocumetSlot?.documentSlot?.id,
+        slotToMoveId: moveInto
+      });
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        dispatch(setFetchLoading(true));
+        toast.success('Document moved successfully');
+        close();
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to move document');
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }}>
+        {console.log(activeDocumetSlot)}
+        <Grid.Col span={6}>
+          <Text fs={'sm'} fw={500}>
+            Selected document
+          </Text>
+          <hr />
+          <Box
+            mt={'md'}
+            mb={'lg'}
+            style={{
+              border: '2px solid var(--mantine-color-success-5)',
+              borderRadius: '8px'
+            }}>
+            <Slot name={activeDocumetSlot?.documentSlot?.name} />
+          </Box>
+        </Grid.Col>
+        <Grid.Col span={6}>
+          <Text fs={'sm'} fw={500}>
+            Document list
+          </Text>
+          <hr />
+          <Box mt={'md'} mb={'lg'} style={{ maxHeight: '600px', overflowY: 'auto' }}>
+            {slotCategories &&
+              slotCategories.length > 0 &&
+              slotCategories.map((slot) => (
+                <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
+                  <Text fs={'sm'} fw={500}>
+                    {slot?.name}
+                  </Text>
+                  {slot?.documentSlots &&
+                    slot?.documentSlots.length > 0 &&
+                    slot?.documentSlots.map((doc) => (
+                      <Box
+                        key={doc?.id}
+                        mt={'sm'}
+                        style={{
+                          cursor: 'pointer',
+                          border:
+                            moveInto === doc?.id
+                              ? '2px solid var(--mantine-color-brand-5) '
+                              : 'none',
+                          borderRadius: '8px'
+                        }}
+                        onClick={() => setMoveInto(doc?.id)}>
+                        <Slot name={doc?.name} />
+                      </Box>
+                    ))}
+                  {(!slot?.documentSlots || slot?.documentSlots.length === 0) && (
+                    <Typography
+                      variant="body2"
+                      color="textSecondary"
+                      border={'1px dotted grey'}
+                      p={3}>
+                      No document slots available
+                    </Typography>
+                  )}
+                </Box>
+              ))}
+          </Box>
+        </Grid.Col>
+      </Grid>
+      <hr />
+      <Flex direction="row" justify="end" align="center" mt={'md'} gap={10}>
+        <Button variant="outline" onClick={close}>
+          Abbrechen
+        </Button>
+        <Button onClick={moveSlotDocument} disabled={!moveInto || loading}>
+          Verschieben {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
+        </Button>
+      </Flex>
+    </>
+  );
+};
+
+const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentPage, close }) => {
+  const [moveInto, setMoveInto] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const { id } = router.query;
+  const dispatch = useDispatch();
+  const moveSlotDocument = async () => {
+    if (!moveInto) {
+      toast.error('Please select a document slot to move into');
+      return;
+    }
+    try {
+      // API call
+      setLoading(true);
+
+      let res = await moveDocument('page', {
+        loanAppId: id,
+        pageId: activeDocumentPage?.id,
+        slotToMoveId: moveInto
+      });
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        dispatch(setFetchLoading(true));
+        toast.success('Document moved successfully');
+        close();
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to move document page');
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  return (
+    <>
+      <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }}>
+        <Grid.Col span={6}>
+          <Text fs={'sm'} fw={500}>
+            Selected document page
+          </Text>
+          <hr />
+          <Box
+            mt={'md'}
+            mb={'lg'}
+            style={{
+              border: '2px solid var(--mantine-color-success-5)',
+              borderRadius: '8px'
+            }}>
+            <Slot name={activeDocumetSlot?.documentSlot?.name} />
+            <Image
+              src={activeDocumentPage?.mediaId?.url}
+              width={150}
+              height={150}
+              alt="page"
+              style={{ width: '100%', height: 'auto' }}
+            />
+          </Box>
+        </Grid.Col>
+        <Grid.Col span={6}>
+          <Text fs={'sm'} fw={500}>
+            Document list
+          </Text>
+          <hr />
+          <Box mt={'md'} mb={'lg'} style={{ maxHeight: '600px', overflowY: 'auto' }}>
+            {slotCategories &&
+              slotCategories.length > 0 &&
+              slotCategories.map((slot) => (
+                <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
+                  <Text fs={'sm'} fw={500}>
+                    {slot?.name}
+                  </Text>
+                  {slot?.documentSlots &&
+                    slot?.documentSlots.length > 0 &&
+                    slot?.documentSlots.map((doc) => (
+                      <Box
+                        key={doc?.id}
+                        mt={'sm'}
+                        style={{
+                          cursor: 'pointer',
+                          border:
+                            moveInto === doc?.id
+                              ? '2px solid var(--mantine-color-brand-5) '
+                              : 'none',
+                          borderRadius: '8px'
+                        }}
+                        onClick={() => setMoveInto(doc?.id)}>
+                        <Slot name={doc?.name} />
+                      </Box>
+                    ))}
+                  {(!slot?.documentSlots || slot?.documentSlots.length === 0) && (
+                    <Typography
+                      variant="body2"
+                      color="textSecondary"
+                      border={'1px dotted grey'}
+                      p={3}>
+                      No document slots available
+                    </Typography>
+                  )}
+                </Box>
+              ))}
+          </Box>
+        </Grid.Col>
+      </Grid>
+      <hr />
+      <Flex direction="row" justify="end" align="center" mt={'md'} gap={10}>
+        <Button variant="outline" onClick={close}>
+          Abbrechen
+        </Button>
+        <Button onClick={moveSlotDocument} disabled={!moveInto || loading}>
+          Verschieben {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
+        </Button>
+      </Flex>
+    </>
   );
 };

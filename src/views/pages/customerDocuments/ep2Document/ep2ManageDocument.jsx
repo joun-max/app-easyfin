@@ -73,7 +73,11 @@ const Ep2ManageDocument = () => {
   });
   const [activeDragItem, setActiveDragItem] = React.useState(null);
   const [activeDragItemData, setActiveDragItemData] = React.useState(null);
+
+  // Selected document slot or preset from customer document list
   const [activeCustomerSlotItem, setActiveCustomerSlotItem] = React.useState(null);
+
+  // Selected document single page from document preview
   const [activeDocument, setActiveDocument] = React.useState(null);
   const [reload, setReload] = React.useState(false);
   const dispatch = useDispatch();
@@ -81,7 +85,8 @@ const Ep2ManageDocument = () => {
   const pageDocument = useSelector((state) => state.document.pageDocuments);
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
   const uploadLoading = useSelector((state) => state.document.loading.upload);
-  const outClickRef = useClickOutside(() => clickAwayHandler());
+  const moveSinglePageBtnRef = React.useRef(null);
+  const outClickRef = useClickOutside(() => clickAwayHandler(), [moveSinglePageBtnRef]);
   const customerDocumentListRef = React.useRef([]);
   useEffect(() => {
     customerDocumentListRef.current = customerDocumentList;
@@ -839,7 +844,12 @@ const Ep2ManageDocument = () => {
             className={`${styles.body}  ${
               sectionsState.actions === 'open' ? styles.body_open : styles.body_closed
             }`}>
-            <Actions activeDocumetSlot={activeCustomerSlotItem} />
+            <Actions
+              activeDocumetSlot={activeCustomerSlotItem}
+              slotCategories={customerDocumentList}
+              activeDocument={activeDocument}
+              moveSinglePageBtnRef={moveSinglePageBtnRef}
+            />
           </div>
         </div>
         {/* <LoadingOverlay

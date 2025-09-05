@@ -229,12 +229,38 @@ const DocumentManagement = () => {
                       position="bottom-start">
                       <Popover.Target>
                         <Button
+                          justify="space-between"
                           variant="outline"
                           onClick={() => setOpenOfferPopper((o) => !o)}
-                          size="lg">
+                          size="lg"
+                          rightSection={
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={25}
+                              height={25}
+                              viewBox="0 0 20 20"
+                              style={{
+                                marginLeft: '8px',
+                                transform: openOfferPoper ? 'rotate(180deg)' : '',
+                                transition: 'all 0.3s ease-in-out'
+                              }}>
+                              <g fill="currentColor">
+                                <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
+                                <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
+                              </g>
+                            </svg>
+                          }>
                           {activeOfferDetails ? (
-                            <Flex direction={'row'} alignItems={'center'} gap={8}>
-                              <Box>
+                            <Flex
+                              direction={'row'}
+                              alignItems={'center'}
+                              gap={8}
+                              style={{
+                                paddingRight: '10px',
+                                borderRight: '1px solid var(--mantine-color-brand-5)',
+                                alignSelf: 'stretch'
+                              }}>
+                              <Box style={{ alignSelf: 'center' }}>
                                 <Flex
                                   direction={'row'}
                                   alignItems={'center'}
@@ -282,7 +308,7 @@ const DocumentManagement = () => {
                                   </Box>
                                 </Flex>
                               </Box>
-                              <Box>
+                              <Box style={{ alignSelf: 'center' }}>
                                 <Text
                                   fw={400}
                                   size={'11px'}
@@ -300,18 +326,7 @@ const DocumentManagement = () => {
                             </Flex>
                           ) : (
                             <Loader size="xs" />
-                          )}{' '}
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width={16}
-                            height={16}
-                            viewBox="0 0 20 20"
-                            style={{ marginLeft: '8px' }}>
-                            <g fill="currentColor">
-                              <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
-                              <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
-                            </g>
-                          </svg>
+                          )}
                         </Button>
                       </Popover.Target>
                       <Popover.Dropdown>
@@ -520,9 +535,13 @@ const NoOfferUI = ({
     return null;
   }
 
-
   return (
-    <Box className={!popup && !loading && savedOffers && Array.isArray(savedOffers) && savedOffers.length===0 ? Style.CenterBox : Style.poperOverBox}>
+    <Box
+      className={
+        !popup && !loading && savedOffers && Array.isArray(savedOffers) && savedOffers.length === 0
+          ? Style.CenterBox
+          : Style.poperOverBox
+      }>
       {loading && popup && (
         <Flex
           direction={'column'}
