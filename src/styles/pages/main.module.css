@@ -330,8 +330,8 @@
 }
 
 .poperOverBox {
-  min-width: 400px;
-  max-width: 400px;
+  min-width: 410px;
+  max-width: 410px;
   min-height: 300px;
   max-height: 500px;
   overflow: auto;

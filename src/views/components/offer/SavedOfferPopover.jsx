@@ -17,7 +17,8 @@ const SavedOfferPopover = ({
   setEp2FilteredOffers,
   setEp2Offers,
   activeOffer,
-  close
+  close,
+  setActiveOfferDetails
 }) => {
   const combinedOffers = offers;
 
@@ -49,6 +50,7 @@ const SavedOfferPopover = ({
           applicationId={applicationId}
           activeOffer={row?.id === activeOffer}
           close={close}
+          setActiveOfferDetails={setActiveOfferDetails}
         />
       ))}
     </>
@@ -57,11 +59,12 @@ const SavedOfferPopover = ({
 
 export default SavedOfferPopover;
 
-const Row = ({ row, index, applicationId, activeOffer, close }) => {
+const Row = ({ row, index, applicationId, activeOffer, close, setActiveOfferDetails }) => {
   const route = useRouter();
 
   const changeOffer = () => {
     close(false);
+    setActiveOfferDetails(row);
     route.push(`/manage/documents/${applicationId}?offerId=${row?.id}`);
   };
 

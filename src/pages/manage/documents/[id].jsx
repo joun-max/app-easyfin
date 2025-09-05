@@ -8,8 +8,14 @@ import {
   Popover,
   TextInput,
   Center,
-  Skeleton
+  Skeleton,
+  Tooltip,
+  Loader
 } from '@mantine/core';
+import { FormatNumber } from '@/utils/Formator';
+
+import Image from 'next/image';
+import moment from 'moment';
 import React, { useEffect, useState, useRef } from 'react';
 import Style from '@/styles/pages/main.module.css';
 import styles from '@/styles/components/caseHeader.module.css';
@@ -37,6 +43,7 @@ const DocumentManagement = () => {
   const dispatch = useDispatch();
   const { id, offerId, integrationId, caseId, offerNumber, offerListId } = router.query;
   const [activeOffer, setActiveOffer] = useState(offerId || null);
+  const [activeOfferDetails, setActiveOfferDetails] = useState(null);
   const [openOfferPoper, setOpenOfferPopper] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [file, setFile] = useState(null);
@@ -44,6 +51,26 @@ const DocumentManagement = () => {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [customerDetails, setCustomerDetails] = useState(null);
   const [downloadLoader, setDownloadLoader] = useState(false);
+  const [savedOffers, setSavedOffers] = useState(null);
+
+  const getSavedOffers = async () => {
+    // setOfferLoading(true);
+    try {
+      let offers = await savedOffer(id);
+      if (offers && offers.success) {
+        if (offerId) {
+          const activeOfferData = offers.data.offers.find((offer) => offer.id === offerId);
+          setActiveOfferDetails(activeOfferData);
+        } else {
+          setActiveOfferDetails(offers.data.offers[0]);
+        }
+        setActiveOffer(offerId || (offers.data.offers[0] && offers.data.offers[0]?.id));
+        setSavedOffers(offers.data.offers);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const downloadDocuments = async (e) => {
     setDownloadLoader(true);
@@ -145,6 +172,7 @@ const DocumentManagement = () => {
   useEffect(() => {
     if (id) {
       fetchCustomerDetails();
+      getSavedOffers();
     }
   }, [router]);
   let customerUrl;
@@ -200,8 +228,79 @@ const DocumentManagement = () => {
                       clickOutsideEvents={['mouseup', 'touchend']}
                       position="bottom-start">
                       <Popover.Target>
-                        <Button variant="outline" onClick={() => setOpenOfferPopper((o) => !o)}>
-                          Angebot auswählen{' '}
+                        <Button
+                          variant="outline"
+                          onClick={() => setOpenOfferPopper((o) => !o)}
+                          size="lg">
+                          {activeOfferDetails ? (
+                            <Flex direction={'row'} alignItems={'center'} gap={8}>
+                              <Box>
+                                <Flex
+                                  direction={'row'}
+                                  alignItems={'center'}
+                                  gap={3}
+                                  data-productProviderId={
+                                    activeOfferDetails?.produktAnbieter?.produktAnbieterId
+                                  }>
+                                  <Box flexShrink={0}>
+                                    <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
+                                      <Image
+                                        src={
+                                          activeOfferDetails?.produktAnbieter?._links?.logo?.href
+                                        }
+                                        width={20}
+                                        height={20}
+                                        //   sx={{ width: '100%', height: 'auto' }}
+                                        alt={`${activeOfferDetails?.produktAnbieter?.produktAnbieterId}`}
+                                      />
+                                    </Box>
+                                  </Box>
+                                  <Box>
+                                    <Tooltip label={activeOfferDetails?.produktAnbieter?.name}>
+                                      <Typography
+                                        as="p"
+                                        variant="label4"
+                                        color={'primary'}
+                                        sx={{
+                                          textAlign: 'left',
+                                          width: 200,
+                                          overflow: 'hidden',
+                                          whiteSpace: 'nowrap',
+                                          textOverflow: 'ellipsis'
+                                        }}>
+                                        {activeOfferDetails?.produktAnbieter?.name}
+                                      </Typography>
+                                    </Tooltip>
+                                    <Flex direction={'row'} alignItems={'center'} gap={4}>
+                                      <Typography variant="label1" as="p">
+                                        {activeOfferDetails?.pool?.label}
+                                      </Typography>
+                                      <Typography variant="label4" as="p" sx={{ fontSize: '12px' }}>
+                                        ({activeOfferDetails?.pool?.caseId})
+                                      </Typography>
+                                    </Flex>
+                                  </Box>
+                                </Flex>
+                              </Box>
+                              <Box>
+                                <Text
+                                  fw={400}
+                                  size={'11px'}
+                                  mb={2}
+                                  style={{
+                                    color: 'var(--mantine-color-grey-3)'
+                                  }}>
+                                  Soll / Effektiv
+                                </Text>
+                                <Text fw={500} size={'14px'}>
+                                  {FormatNumber(activeOfferDetails?.sollZins)} % /{' '}
+                                  {FormatNumber(activeOfferDetails?.effektivZins)} %
+                                </Text>
+                              </Box>
+                            </Flex>
+                          ) : (
+                            <Loader size="xs" />
+                          )}{' '}
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width={16}
@@ -221,6 +320,8 @@ const DocumentManagement = () => {
                           popup={true}
                           activeOffer={activeOffer}
                           close={setOpenOfferPopper}
+                          setActiveOfferDetails={setActiveOfferDetails}
+                          savedOffers={savedOffers}
                         />
                       </Popover.Dropdown>
                     </Popover>
@@ -380,7 +481,11 @@ const DocumentManagement = () => {
           {offerId || (integrationId && caseId && offerNumber && offerListId) ? (
             <Ep2ManageDocument />
           ) : (
-            <NoOfferUI id={id} />
+            <NoOfferUI
+              id={id}
+              setActiveOfferDetails={setActiveOfferDetails}
+              savedOffers={savedOffers}
+            />
           )}
         </Flex>
       </Container>
@@ -394,31 +499,30 @@ const DocumentManagement = () => {
 
 export default DocumentManagement;
 
-const NoOfferUI = ({ id, popup = false, activeOffer, close }) => {
-  const [loading, setLoading] = useState(true);
-  const [savedOffers, setSavedOffers] = useState(null);
+const NoOfferUI = ({
+  savedOffers = null,
+  id,
+  popup = false,
+  activeOffer,
+  close,
+  setActiveOfferDetails
+}) => {
+  const [loading, setLoading] = useState(false);
 
-  const getSavedOffers = async () => {
-    // setOfferLoading(true);
-    try {
-      let offers = await savedOffer(id);
-      if (offers && offers.success) {
-        console.log(offers);
-        setSavedOffers(offers.data.offers);
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const route = useRouter();
 
-  useEffect(() => {
-    getSavedOffers();
-  }, []);
+  if (!activeOffer && savedOffers && Array.isArray(savedOffers) && savedOffers.length && !popup) {
+    setActiveOfferDetails(savedOffers[0]);
+    route.push(`/manage/documents/${id}?offerId=${savedOffers[0]?.id}`);
+  }
+
+  if (!savedOffers && !Array.isArray(savedOffers) && !popup) {
+    return null;
+  }
+
 
   return (
-    <Box className={!popup && !loading ? Style.CenterBox : Style.poperOverBox}>
+    <Box className={!popup && !loading && savedOffers && Array.isArray(savedOffers) && savedOffers.length===0 ? Style.CenterBox : Style.poperOverBox}>
       {loading && popup && (
         <Flex
           direction={'column'}
@@ -432,25 +536,33 @@ const NoOfferUI = ({ id, popup = false, activeOffer, close }) => {
           <Skeleton height={90} width="100%" radius="sm" animate />
         </Flex>
       )}
-      {!savedOffers && !loading && (
-        <Text size="lg" fw={500} style={{ textAlign: 'center' }}>
-          Für diesen Fall wurden keine Angebote erstellt/gespeichert. Um die Dokumentenliste
-          anzuzeigen, erstellen Sie bitte ein Angebot für den Fall.
-        </Text>
-      )}
-      {savedOffers && !loading && (
+
+      {Array.isArray(savedOffers) && savedOffers.length === 0 && !loading && (
         <>
-          {!popup && (
+          <Text size="lg" fw={500} style={{ textAlign: 'center' }}>
+            Für diesen Fall wurden keine Angebote erstellt/gespeichert. Um die Dokumentenliste
+            anzuzeigen, erstellen Sie bitte ein Angebot für den Fall.
+          </Text>
+          <Link href={`/partner/loan-application/${id}`} style={{ textAlign: 'center' }}>
+            <Button mt={16}>Zum Fall zurückkehren</Button>
+          </Link>
+        </>
+      )}
+
+      {savedOffers && Array.isArray(savedOffers) && savedOffers.length > 0 && !loading && (
+        <>
+          {/* {!popup && (
             <Text size="xl" fw={600} style={{ textAlign: 'center' }}>
               Um die Dokumentliste anzuzeigen, müssen Sie ein Angebot auswählen{' '}
             </Text>
-          )}
+          )} */}
           {popup && (
             <SavedOfferPopover
               offers={savedOffers}
               applicationId={id}
               activeOffer={activeOffer}
               close={close}
+              setActiveOfferDetails={setActiveOfferDetails}
             />
           )}
         </>

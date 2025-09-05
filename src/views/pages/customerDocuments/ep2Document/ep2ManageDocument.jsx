@@ -109,7 +109,7 @@ const Ep2ManageDocument = () => {
   const fetchCatalog = async () => {
     try {
       let res = await getSlotCatogories(params?.id); // TODO: dynamic companyid from user logging details
-     
+
       if (res && res?.data?.success && !res?.data?.error) {
         setSlotCategories(res?.data?.data?.slotCategories || []);
         let copy = res?.data?.data?.slotCategories;
@@ -274,7 +274,7 @@ const Ep2ManageDocument = () => {
         offerNumber: searchParams.get('offerNumber'),
         offerId: searchParams.get('offerId')
       };
-      console.log('SENTDATA', data);
+
       let response = await getCustomerDucumentList(params?.id, data);
 
       if (response && response?.data?.success) {
@@ -306,7 +306,6 @@ const Ep2ManageDocument = () => {
         }
       }
     } catch (error) {
-      console.log('aaaaaaaaa', error);
       toast.error(error?.message || error);
     } finally {
       dispatch(setDocumentListLoading(false));
@@ -375,7 +374,6 @@ const Ep2ManageDocument = () => {
     if (!owner) {
       owner = customerDocumentList.find((t) => t.id.toString() === overId.toString());
     }
-    console.log('owner', owner);
 
     // Drag n drop of slot on customer slot groups
     if (active?.data?.current?.type === 'slotGroup:presents:uploadedDocument') {
