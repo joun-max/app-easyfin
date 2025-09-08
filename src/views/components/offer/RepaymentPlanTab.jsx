@@ -71,12 +71,16 @@ function RepaymentPlanTab({ repaymentPlan, loading, activeOffer }) {
           {repaymentPlan?.zahlungsplaene.map((item, index) => {
             let total = calculateTotals(item?.zahlungen);
             let activeLoan =
-              activeOffer && activeOffer?.darlehen.find((loan) => loan.id === item?.identifier);
+              activeOffer && activeOffer?.darlehen.find((loan) => loan.id === item?.identifier)
+                ? activeOffer?.darlehen.find((loan) => loan.id === item?.identifier)
+                : activeOffer && activeOffer?.bausparAngebote
+                  ? activeOffer?.bausparAngebote.find((bausp) => bausp?.id === item?.identifier)
+                  : undefined;
             let { group1, group2, group3 } = splitRepaymentPlan(
               item?.zahlungen,
               item?.zahlungen[0]?.datum
             );
-
+            console.log(activeLoan);
             return (
               <AccordianComp
                 by={'boolean'}
@@ -94,7 +98,10 @@ function RepaymentPlanTab({ repaymentPlan, loading, activeOffer }) {
                       <Box flexShrink={0}>
                         <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
                           <Image
-                            src={activeLoan?.produktAnbieter?._links?.logo?.href}
+                            src={
+                              activeLoan?.produktAnbieter?._links?.logo?.href ??
+                              activeLoan?.bausparkasse?._links?.logo?.href
+                            }
                             width={20}
                             height={20}
                             //   sx={{ width: '100%', height: 'auto' }}
@@ -113,7 +120,7 @@ function RepaymentPlanTab({ repaymentPlan, loading, activeOffer }) {
                             whiteSpace: 'nowrap',
                             textOverflow: 'ellipsis'
                           }}>
-                          {activeLoan?.produktAnbieter?.name}
+                          {activeLoan?.produktAnbieter?.name ?? activeLoan?.bausparkasse?.name}
                         </Typography>
                       </Box>
                     </Stack>

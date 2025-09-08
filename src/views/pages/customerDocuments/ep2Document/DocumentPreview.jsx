@@ -155,6 +155,7 @@ const DocumentPreview = ({
         ); // TODO: dynamic companyid from user logging details
 
         if (res && res?.data?.success && !res?.data?.error) {
+          setIsDocument(false);
           dispatch(setFetchLoading(true));
           toast.success('Updated successfully');
         } else {
@@ -200,6 +201,8 @@ const DocumentPreview = ({
       // setTimeout(() => {
       //   setLoading(false);
       // }, 3000);
+    } else {
+      setIsDocument(false);
     }
   }, [documents]);
 
@@ -326,16 +329,20 @@ const DocumentPreview = ({
       {isDraggingFile && (
         <div className={Styles.overlay}>
           <div className={Styles.drop_button}>
-            <Text c="#fff">Datei hochladen</Text>
+            <Text c="#fff">Datei hochladen </Text>
           </div>
         </div>
       )}
+
       {!isDocument && activeCustomerSlotItem && (
         <Stack style={{ justifyContent: 'center', height: '100%' }} align="center">
           <label htmlFor="inputFileUpload">
             <div className={Styles.drop_button_visible} style={{ cursor: 'pointer', zIndex: 1000 }}>
               <Text c="#fff" size="sm">
-                Datei hochladen
+                Datei hochladen{' '}
+                {uploadLoading && (
+                  <CircularProgress size={17} sx={{ color: '#fff', marginLeft: '10px' }} />
+                )}
               </Text>
             </div>
             <input

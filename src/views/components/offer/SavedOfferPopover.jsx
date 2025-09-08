@@ -74,7 +74,7 @@ const Row = ({ row, index, applicationId, activeOffer, close, setActiveOfferDeta
         className={activeOffer ? 'offer-popover-box active' : 'offer-popover-box'}
         onClick={() => changeOffer(row)}>
         <Flex direction={'column'} gap={16}>
-          <Flex direction={'row'}>
+          <Flex direction={'row'} justify={'space-between'}>
             <Box>
               <Flex
                 direction={'row'}
@@ -131,6 +131,23 @@ const Row = ({ row, index, applicationId, activeOffer, close, setActiveOfferDeta
               <Text fw={500} size={'14px'}>
                 {FormatNumber(row?.sollZins)} % / {FormatNumber(row?.effektivZins)} %
               </Text>
+            </Box>
+            <Box>
+              {activeOffer ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
+                  <path
+                    fill="var(--mantine-color-brand-5)"
+                    fillRule="evenodd"
+                    d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18m-.232-5.36l5-6l-1.536-1.28l-4.3 5.159l-2.225-2.226l-1.414 1.414l3 3l.774.774z"
+                    clipRule="evenodd"></path>
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10m0-2a8 8 0 1 0 0-16a8 8 0 0 0 0 16"></path>
+                </svg>
+              )}
             </Box>
           </Flex>
           <Flex direction={'row'} alignItems={'center'} gap={24}>

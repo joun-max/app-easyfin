@@ -79,6 +79,7 @@ function LoanApplication({ id }) {
     offers: true
   });
   const [saving, setSaving] = useState(false);
+  const [isOfferSaved, setisOfferSaved] = useState(false);
   const [ep2Offers, setEp2Offers] = useState([]);
   const [ep2FilteredOffers, setEp2FilteredOffers] = useState([]);
   const [ep2SavedOffers, setEp2SavedOffers] = useState([]);
@@ -168,7 +169,7 @@ function LoanApplication({ id }) {
         if (offers && !offers.success && offers?.data.error.errorCode) {
           toast.error(offers?.data.error.message);
         }
-        toast.error('Failed to fetch offers');
+        toast.error('Angebote konnten nicht abgerufen werden');
       }
     } catch (error) {
       console.error(error);
@@ -181,7 +182,6 @@ function LoanApplication({ id }) {
     try {
       let offers = await savedOffer(id);
       if (offers && offers.success) {
-        console.log(offers);
         setEp2SavedOffers(offers.data.offers);
         setEp2SavedFilteredOffers(offers.data.offers);
         setPools(offers.data.pools);
@@ -189,7 +189,7 @@ function LoanApplication({ id }) {
         if (offers && !offers.success && offers?.data.error.errorCode) {
           toast.error(offers?.data.error.message);
         }
-        toast.error('Failed to fetch offers');
+        toast.error('Das Abrufen gespeicherter Angebote ist fehlgeschlagen');
       }
     } catch (error) {
       console.error(error);
@@ -222,6 +222,7 @@ function LoanApplication({ id }) {
           // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
           setLoanCustomerId(res?.data?.customerId);
           setApplicantData(res.data.application);
+          setisOfferSaved(res?.data?.isOfferSaved ?? false);
           setChildren(res.data.application);
           setTimeout(() => {
             setLoading(false);
@@ -439,8 +440,10 @@ function LoanApplication({ id }) {
   };
 
   useEffect(() => {
-    getSavedOffers();
-  }, []);
+    if (isOfferSaved) {
+      getSavedOffers();
+    }
+  }, [isOfferSaved]);
 
   useEffect(() => {
     if (submitForms) {
@@ -747,11 +750,7 @@ function LoanApplication({ id }) {
                       onClick={(e) => {
                         handleActionClose(id, e);
                       }}>
-                      <Icon
-                        icon="fluent-mdl2:clipboard-list"
-                        
-                        style={{ marginRight: '8px' }}
-                      />{' '}
+                      <Icon icon="fluent-mdl2:clipboard-list" style={{ marginRight: '8px' }} />{' '}
                       Unterlagenliste
                     </MenuItem>
                   </Link>

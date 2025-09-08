@@ -85,8 +85,17 @@ const Ep2ManageDocument = () => {
   const pageDocument = useSelector((state) => state.document.pageDocuments);
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
   const uploadLoading = useSelector((state) => state.document.loading.upload);
+  const modalRef = React.useRef(null);
   const moveSinglePageBtnRef = React.useRef(null);
-  const outClickRef = useClickOutside(() => clickAwayHandler(), [moveSinglePageBtnRef]);
+  const outClickRef = React.useRef(null);
+  useClickOutside(
+    () => {
+      console.log('Clicked outside BOTH sections');
+      clickAwayHandler();
+    },
+    ['mousedown', 'touchstart'],
+    [moveSinglePageBtnRef.current, outClickRef.current, modalRef.current]
+  );
   const customerDocumentListRef = React.useRef([]);
   useEffect(() => {
     customerDocumentListRef.current = customerDocumentList;
@@ -99,9 +108,10 @@ const Ep2ManageDocument = () => {
     return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
   };
 
-  const clickAwayHandler = () => {
+  const clickAwayHandler = React.useCallback(() => {
+    // close stuff here
     setActiveDocument(null);
-  };
+  }, []);
 
   const prevLoading = usePrevious(fetchLoading);
   const toggleSection = (section) => {
@@ -808,6 +818,7 @@ const Ep2ManageDocument = () => {
           </div>
         </div>
         <div
+          ref={moveSinglePageBtnRef}
           className={`${styles.section_container} ${
             sectionsState.actions === 'open'
               ? `${styles.state_open} ${styles.style_large}`
@@ -848,7 +859,8 @@ const Ep2ManageDocument = () => {
               activeDocumetSlot={activeCustomerSlotItem}
               slotCategories={customerDocumentList}
               activeDocument={activeDocument}
-              moveSinglePageBtnRef={moveSinglePageBtnRef}
+              moveSinglePageBtnRef={modalRef}
+              documents={documentById}
             />
           </div>
         </div>

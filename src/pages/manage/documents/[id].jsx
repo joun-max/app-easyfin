@@ -233,6 +233,7 @@ const DocumentManagement = () => {
                           variant="outline"
                           onClick={() => setOpenOfferPopper((o) => !o)}
                           size="lg"
+                          p={'0 12px'}
                           rightSection={
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -240,7 +241,7 @@ const DocumentManagement = () => {
                               height={25}
                               viewBox="0 0 20 20"
                               style={{
-                                marginLeft: '8px',
+                                // marginLeft: '8px',
                                 transform: openOfferPoper ? 'rotate(180deg)' : '',
                                 transition: 'all 0.3s ease-in-out'
                               }}>
