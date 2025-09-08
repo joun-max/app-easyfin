@@ -1153,7 +1153,12 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
               width={150}
               height={150}
               alt="page"
-              style={{ width: '100%', height: 'auto' }}
+              style={{
+                width: '100%',
+                height: 'auto',
+                borderBottomLeftRadius: '6px',
+                borderBottomRightRadius: '6px'
+              }}
             />
           </Box>
         </Grid.Col>
