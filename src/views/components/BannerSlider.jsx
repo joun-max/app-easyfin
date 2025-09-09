@@ -21,11 +21,11 @@ export default function BannerSlider() {
     <Grid item xs={12} md={6} sx={{ display: { xs: 'none', md: 'block' } }}>
       <Swiper
         modules={[Autoplay, EffectFade]}
-        autoplay={{ delay: 5000, disableOnInteraction: false }}
+        autoplay={{ delay: 7000, disableOnInteraction: false }}
         loop
         slidesPerView={1}
-        effect="slide"
-        speed={2000}
+        effect="fade"
+        speed={800}
         style={{ borderRadius: '8px', height: '600px' }}>
         {images.map((img, index) => (
           <SwiperSlide key={index}>

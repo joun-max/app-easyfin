@@ -177,7 +177,7 @@ const CustomerDocumetList = ({
               borderRadius: '5px'
             }}>
             {grouped[group] && grouped[group].length > 0 && group !== 'unknown' && (
-              <Text fw={600} size="md" style={{ textTransform: 'capitalize',marginBottom:'8px' }} >
+              <Text fw={600} size="md" style={{ textTransform: 'capitalize', marginBottom: '8px' }}>
                 {group}
               </Text>
             )}
@@ -200,6 +200,9 @@ const CustomerDocumetList = ({
           </Box>
         );
       })}
+      <div style={{position:"sticky"}}>
+        <Slot name="Archiev" />
+      </div>
       {/* </SortableContext> */}
       <ToastContainer position="bottom-left" />
     </>

@@ -335,7 +335,7 @@ const LoginNew = () => {
                               error={!!errors.email}
                               helperText={errors.email?.message}
                               fullWidth
-                              autoComplete="new-email"
+                              autoComplete="email webauthn"
                             />
                           )}
                         />
@@ -352,7 +352,7 @@ const LoginNew = () => {
                               id="password"
                               label={<Translations text="AUTH.PASSWORD" />}
                               variant="outlined"
-                              autoComplete="new-password"
+                              autoComplete="new-password webauthn"
                               InputLabelProps={{
                                 sx: {
                                   // Reduce the notch padding

@@ -814,7 +814,6 @@ const MoveAllDocument = ({
       return;
     }
     try {
-      c;
       // API call
       setLoading(true);
 
