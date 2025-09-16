@@ -235,7 +235,7 @@ const ProCheck24 = () => {
         window.open(url, 'blank');
         setBLoading(false);
       } else {
-        toast.error('Europace login service is unavailable. Please try again');
+        toast.error('Procheck24 login service is unavailable. Please try again');
       }
     } catch (error) {
       toast.error(error.message);
