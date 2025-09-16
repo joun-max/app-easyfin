@@ -96,7 +96,6 @@ const MaklerDashboard = () => {
           }
         })
         .catch(() => {
-          console.log('CATCH ERRORS');
           setLoading(false);
         });
     }, 500);
@@ -140,7 +139,6 @@ const MaklerDashboard = () => {
   };
 
   const handleCollapse = (e) => {
-    console.log(e);
     setCollaped((prev) => ({ ...prev, [e]: !prev[e] }));
   };
 
@@ -203,7 +201,6 @@ const MaklerDashboard = () => {
                     overflowX: 'hidden',
                     overflowY: 'scroll'
                   }}>
-                  {console.log('integrations', integrations)}
                   {integrations && Object.keys(integrations).length > 0 && (
                     <>
                       {Object.keys(integrations).map((item, key) => {
