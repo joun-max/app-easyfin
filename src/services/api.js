@@ -112,7 +112,7 @@ export const getCustomerDucumentList = async (caseid, data) => {
   } catch (error) {
     const message =
       error?.response?.data?.message || error?.response?.data?.error?.code || 'Unknown error';
-    console.log('RESO', error);
+
     // Optional: log it, or send to Sentry, etc.
     // console.error('getAllModules failed:', message);
 
@@ -838,6 +838,106 @@ export const moveDocument = async (type, data) => {
   }
   try {
     const response = await api.get(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// get archives
+export const getArchiveDocuments = async (loanAppId) => {
+  let url;
+
+  url = `/documents/${loanAppId}/archive`;
+
+  try {
+    const response = await api.get(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// restore archives
+export const restoreDocuments = async (loanAppId, restorePages) => {
+  let url;
+
+  url = `/documents/${loanAppId}/restore`;
+
+  try {
+    const response = await api.post(
+      url,
+      { restorePages },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
+// delete all archives
+export const removeArchives = async (loanAppId) => {
+  let url;
+
+  url = `/documents/${loanAppId}/archive/delete`;
+
+  try {
+    const response = await api.delete(url, {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${LocalServices.getServices('token')}`

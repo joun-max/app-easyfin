@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styles from '@/styles/pages/main.module.css';
-import { Box, Button, Flex, LoadingOverlay } from '@mantine/core';
+import { Box, Button, Flex, LoadingOverlay, Text } from '@mantine/core';
 import {
   createDocumentSlot,
   createEp2DocumentSlot,
@@ -10,6 +10,7 @@ import {
   fetchBankDocumentsList,
   getCustomerDucumentList,
   getSlotCatogories,
+  removeArchives,
   saveDropedDocument,
   setCustomerSlotGroup,
   setSortingOfDocPages,
@@ -44,13 +45,15 @@ import {
   setUploadedDocument,
   setFileUploaded,
   setPageDocuments,
-  setDocumentListLoading
+  setDocumentListLoading,
+  setArchievDocuments
 } from '@/redux/slices/documentSlice';
 import { CircularProgress } from '@mui/material';
 import Presents from '@/views/components/atom/Presents';
 import { usePrevious } from '@/hooks/usePrevious';
 import { useClickOutside } from '@mantine/hooks';
 import { categories } from '@/data/catalog';
+import Archive from './Archive';
 
 const Ep2ManageDocument = () => {
   const params = useParams();
@@ -65,11 +68,13 @@ const Ep2ManageDocument = () => {
   const [currentSlot, setCurrentSlot] = React.useState(categories[0]);
   const [overId, setOverId] = useState(null);
   const [overcategoryId, setOverCategoryId] = useState(null);
+  const [isArchiveActive, setIsArchiveActive] = useState(false);
   const [sectionsState, setSectionState] = React.useState({
     catalog: 'open',
     documentList: 'open',
     documentEdit: 'open',
-    actions: 'open'
+    actions: 'open',
+    trash: 'closed'
   });
   const [activeDragItem, setActiveDragItem] = React.useState(null);
   const [activeDragItemData, setActiveDragItemData] = React.useState(null);
@@ -85,12 +90,12 @@ const Ep2ManageDocument = () => {
   const pageDocument = useSelector((state) => state.document.pageDocuments);
   const fetchLoading = useSelector((state) => state.document.loading.fetch);
   const uploadLoading = useSelector((state) => state.document.loading.upload);
+  const archiveDocuments = useSelector((state) => state.document.archiveDocuments);
   const modalRef = React.useRef(null);
   const moveSinglePageBtnRef = React.useRef(null);
   const outClickRef = React.useRef(null);
   useClickOutside(
     () => {
-      console.log('Clicked outside BOTH sections');
       clickAwayHandler();
     },
     ['mousedown', 'touchstart'],
@@ -119,6 +124,32 @@ const Ep2ManageDocument = () => {
       ...prevState,
       [section]: prevState[section] === 'open' ? 'closed' : 'open'
     }));
+  };
+
+  const toggleTrash = () => {
+    setActiveCustomerSlotItem(null);
+    setSectionState((prev) => ({
+      ...prev,
+      documentEdit: prev['trash'],
+      action: prev['trash'],
+      trash: prev['trash'] === 'closed' ? 'open' : 'closed'
+    }));
+    setIsArchiveActive((prev) => !prev);
+  };
+
+  const emptyArchive = async (e) => {
+    e.stopPropagation();
+    try {
+      dispatch(setUploadedDocument(true));
+      let res = await removeArchives(params?.id);
+      if (res && res?.data?.success) {
+        dispatch(setArchievDocuments([]));
+      } else {
+        toast.error('Failed to empty trash');
+      }
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const fetchCatalog = async () => {
@@ -721,9 +752,21 @@ const Ep2ManageDocument = () => {
                 activeDragItem={activeDragItemData}
                 setCustomerDocumentList={setCustomerDocumentList}
                 overId={overId}
+                toggleTrash={toggleTrash}
+                sectionsState={sectionsState}
               />
             </div>
-            <div className={styles.trash_can}></div>
+            <div className={`${styles.trash_can}`} onClick={toggleTrash}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 32 32">
+                <path fill="#f73535" d="M12 12h2v12h-2zm6 0h2v12h-2z"></path>
+                <path
+                  fill="#f73535"
+                  d="M4 6v2h2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8h2V6zm4 22V8h16v20zm4-26h8v2h-8z"></path>
+              </svg>
+              <Text size="sm" fw={500}>
+                Archiv
+              </Text>
+            </div>
           </div>
         </div>
         {Object.values(sectionsState).every((state) => state === 'closed') && (
@@ -734,136 +777,209 @@ const Ep2ManageDocument = () => {
             }}></div>
         )}
 
-        <div
-          ref={outClickRef}
-          className={`${styles.section_container} ${
-            sectionsState.documentEdit === 'open'
-              ? `${styles.state_open} ${styles.state_open_documenEditor}`
-              : styles.state_closed
-          }`}
-          style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
-          <div className={styles.head} onClick={() => toggleSection('documentEdit')}>
+        {!isArchiveActive && (
+          <>
             <div
-              className={`${styles.header_inner} ${
+              ref={outClickRef}
+              className={`${styles.section_container} ${
                 sectionsState.documentEdit === 'open'
-                  ? styles.header_inner_open
-                  : styles.header_closed
-              }`}>
-              <Flex gap="xs" align="center">
-                <div className={`${styles.title}`}>Dokumenteneditor</div>
-              </Flex>
+                  ? `${styles.state_open} ${styles.state_open_documenEditor}`
+                  : styles.state_closed
+              }`}
+              style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
+              <div className={styles.head} onClick={() => toggleSection('documentEdit')}>
+                <div
+                  className={`${styles.header_inner} ${
+                    sectionsState.documentEdit === 'open'
+                      ? styles.header_inner_open
+                      : styles.header_closed
+                  }`}>
+                  <Flex gap="xs" align="center">
+                    <div className={`${styles.title}`}>Dokumenteneditor</div>
+                  </Flex>
 
-              <Flex gap="xs" align="center" direction="row">
-                {uploadLoading && <CircularProgress size={17} />}
-                {!downloadLoading ? (
-                  <Button
-                    variant="transparent"
-                    size="xs"
-                    p={0}
-                    onClick={downloadDocuments}
-                    style={
-                      sectionsState.documentEdit === 'open' &&
-                      (activeDocument || activeCustomerSlotItem) &&
-                      pageDocument &&
-                      pageDocument.length > 0
-                        ? //   activeCustomerSlotItem?.documentSlot?.documentPages &&
-                          //   Array.isArray(activeCustomerSlotItem?.documentSlot?.documentPages) &&
-                          //   activeCustomerSlotItem?.documentSlot?.documentPages.length > 0
-                          { display: 'block' }
-                        : { display: 'none' }
-                    }>
+                  <Flex gap="xs" align="center" direction="row">
+                    {uploadLoading && <CircularProgress size={17} />}
+                    {!downloadLoading ? (
+                      <Button
+                        variant="transparent"
+                        size="xs"
+                        p={0}
+                        onClick={downloadDocuments}
+                        style={
+                          sectionsState.documentEdit === 'open' &&
+                          (activeDocument || activeCustomerSlotItem) &&
+                          pageDocument &&
+                          pageDocument.length > 0
+                            ? //   activeCustomerSlotItem?.documentSlot?.documentPages &&
+                              //   Array.isArray(activeCustomerSlotItem?.documentSlot?.documentPages) &&
+                              //   activeCustomerSlotItem?.documentSlot?.documentPages.length > 0
+                              { display: 'block' }
+                            : { display: 'none' }
+                        }>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={22}
+                          height={22}
+                          viewBox="0 0 256 256"
+                          style={{ color: 'var(--mantine-color-grey-4)' }}>
+                          <path
+                            fill="currentColor"
+                            d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
+                        </svg>
+                      </Button>
+                    ) : (
+                      <CircularProgress size={17} />
+                    )}
+
                     <svg
+                      className={styles.handler_svg}
                       xmlns="http://www.w3.org/2000/svg"
-                      width={22}
-                      height={22}
-                      viewBox="0 0 256 256"
-                      style={{ color: 'var(--mantine-color-grey-4)' }}>
+                      width={18}
+                      height={18}
+                      viewBox="0 0 24 24">
                       <path
-                        fill="currentColor"
-                        d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1}
+                        d="m9 18l6-6l-6-6"></path>
                     </svg>
-                  </Button>
-                ) : (
-                  <CircularProgress size={17} />
-                )}
-
-                <svg
-                  className={styles.handler_svg}
-                  xmlns="http://www.w3.org/2000/svg"
-                  width={18}
-                  height={18}
-                  viewBox="0 0 24 24">
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1}
-                    d="m9 18l6-6l-6-6"></path>
-                </svg>
-              </Flex>
+                  </Flex>
+                </div>
+              </div>
+              <div
+                className={`${styles.body}  ${
+                  sectionsState.documentEdit === 'open'
+                    ? `${styles.body_open} `
+                    : styles.body_closed
+                }`}>
+                <DocumentPreview
+                  documents={documentById}
+                  activeDocument={activeDocument}
+                  setActiveDocument={setActiveDocument}
+                  activeCustomerSlotItem={activeCustomerSlotItem}
+                  setCustomerDocumentList={setCustomerDocumentList}
+                />
+              </div>
             </div>
-          </div>
-          <div
-            className={`${styles.body}  ${
-              sectionsState.documentEdit === 'open' ? `${styles.body_open} ` : styles.body_closed
-            }`}>
-            <DocumentPreview
-              documents={documentById}
-              activeDocument={activeDocument}
-              setActiveDocument={setActiveDocument}
-              activeCustomerSlotItem={activeCustomerSlotItem}
-              setCustomerDocumentList={setCustomerDocumentList}
-            />
-          </div>
-        </div>
-        <div
-          ref={moveSinglePageBtnRef}
-          className={`${styles.section_container} ${
-            sectionsState.actions === 'open'
-              ? `${styles.state_open} ${styles.style_large}`
-              : styles.state_closed
-          }`}
-          style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
-          <div className={styles.head} onClick={() => toggleSection('actions')}>
             <div
-              className={`${styles.header_inner} ${
-                sectionsState.actions === 'open' ? styles.header_inner_open : styles.header_closed
+              ref={moveSinglePageBtnRef}
+              className={`${styles.section_container} ${
+                sectionsState.actions === 'open'
+                  ? `${styles.state_open} ${styles.style_large}`
+                  : styles.state_closed
+              }`}
+              style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
+              <div className={styles.head} onClick={() => toggleSection('actions')}>
+                <div
+                  className={`${styles.header_inner} ${
+                    sectionsState.actions === 'open'
+                      ? styles.header_inner_open
+                      : styles.header_closed
+                  }`}>
+                  <Flex gap="xs" align="center">
+                    <div className={`${styles.title}`}>Aktionen</div>
+                  </Flex>
+                  <Flex gap="xs" align="center">
+                    <svg
+                      className={styles.handler_svg}
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={18}
+                      height={18}
+                      viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1}
+                        d="m9 18l6-6l-6-6"></path>
+                    </svg>
+                  </Flex>
+                </div>
+              </div>
+              <div
+                className={`${styles.body}  ${
+                  sectionsState.actions === 'open' ? styles.body_open : styles.body_closed
+                }`}>
+                <Actions
+                  activeDocumetSlot={activeCustomerSlotItem}
+                  slotCategories={customerDocumentList}
+                  activeDocument={activeDocument}
+                  moveSinglePageBtnRef={modalRef}
+                  documents={documentById}
+                />
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* Trash section */}
+        {isArchiveActive && (
+          <div
+            className={`${styles.section_container} ${
+              sectionsState.trash === 'open'
+                ? `${styles.state_open} ${styles.state_open_documenEditor}`
+                : styles.state_closed
+            }`}
+            style={{ borderBottom: '1px solid var(--mantine-color-grey-3)' }}>
+            <div className={styles.head} onClick={() => toggleSection('trash')}>
+              <div
+                className={`${styles.header_inner} ${
+                  sectionsState.trash === 'open' ? styles.header_inner_open : styles.header_closed
+                }`}>
+                <Flex gap="xs" align="center">
+                  <div className={`${styles.title}`}>Archiv</div>
+                </Flex>
+
+                <Flex gap="xs" align="center" direction="row">
+                  {/* {uploadLoading && <CircularProgress size={17} />} */}
+
+                  <Button
+                    variant="outline"
+                    color="red"
+                    onClick={emptyArchive}
+                    disabled={
+                      archiveDocuments &&
+                      Array.isArray(archiveDocuments) &&
+                      archiveDocuments.length === 0
+                    }>
+                    Leeres Archiv {uploadLoading && <CircularProgress size={17} />}
+                  </Button>
+
+                  <svg
+                    className={styles.handler_svg}
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={18}
+                    height={18}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1}
+                      d="m9 18l6-6l-6-6"></path>
+                  </svg>
+                </Flex>
+              </div>
+            </div>
+            <div
+              className={`${styles.body}  ${
+                sectionsState.trash === 'open' ? `${styles.body_open} ` : styles.body_closed
               }`}>
-              <Flex gap="xs" align="center">
-                <div className={`${styles.title}`}>Aktionen</div>
-              </Flex>
-              <Flex gap="xs" align="center">
-                <svg
-                  className={styles.handler_svg}
-                  xmlns="http://www.w3.org/2000/svg"
-                  width={18}
-                  height={18}
-                  viewBox="0 0 24 24">
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1}
-                    d="m9 18l6-6l-6-6"></path>
-                </svg>
-              </Flex>
+              <Archive
+                activeDocument={activeDocument}
+                setActiveDocument={setActiveDocument}
+                activeCustomerSlotItem={activeCustomerSlotItem}
+                setCustomerDocumentList={setCustomerDocumentList}
+              />
             </div>
           </div>
-          <div
-            className={`${styles.body}  ${
-              sectionsState.actions === 'open' ? styles.body_open : styles.body_closed
-            }`}>
-            <Actions
-              activeDocumetSlot={activeCustomerSlotItem}
-              slotCategories={customerDocumentList}
-              activeDocument={activeDocument}
-              moveSinglePageBtnRef={modalRef}
-              documents={documentById}
-            />
-          </div>
-        </div>
+        )}
+
         {/* <LoadingOverlay
           visible={actionLoading}
           zIndex={1000}

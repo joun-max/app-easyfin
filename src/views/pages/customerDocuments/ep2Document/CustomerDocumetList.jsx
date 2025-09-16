@@ -33,7 +33,9 @@ const CustomerDocumetList = ({
   setActiveCustomerSlotItem,
   activeDragItem,
   setCustomerDocumentList,
-  overId
+  overId,
+  toggleTrash,
+  sectionsState
 }) => {
   const [loading, setLoading] = useState(false);
   const route = useParams();
@@ -80,6 +82,7 @@ const CustomerDocumetList = ({
       categoryId: catId,
       documentSlot: data
     });
+    if (sectionsState['trash'] === 'open') toggleTrash();
     if (activeCustomerSlotItem?.id != id) {
       fetchDocument({
         id: id,
@@ -200,9 +203,7 @@ const CustomerDocumetList = ({
           </Box>
         );
       })}
-      <div style={{position:"sticky"}}>
-        <Slot name="Archiev" />
-      </div>
+
       {/* </SortableContext> */}
       <ToastContainer position="bottom-left" />
     </>
