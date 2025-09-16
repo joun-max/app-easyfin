@@ -374,7 +374,7 @@ const Ep2ManageDocument = () => {
 
   React.useEffect(() => {
     getBankDocumentsList();
-  }, []);
+  }, [params, fetchLoading]);
   React.useEffect(() => {
     if (!prevLoading) {
       setTimeout(() => {

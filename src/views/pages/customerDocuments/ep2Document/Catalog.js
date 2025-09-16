@@ -90,7 +90,7 @@ const Catalog = ({
   }
 
   const handleSerach = (searchString) => {
-    if (searchString.length >=2 ) {
+    if (searchString.length >= 2) {
       let result = filterPresets(searchString);
       if (result && Array.isArray(result) && result.length > 0) {
         setSearchCatelog(result);
@@ -110,7 +110,6 @@ const Catalog = ({
 
   return (
     <>
- 
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
           <Tab label="Katalog" {...a11yProps(0)} sx={{ textTransform: 'initial' }} />
@@ -273,9 +272,10 @@ const Catalog = ({
           )}
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <Typography as="h5" variant="h5" my={'1.5rem'}>
+        {/* <Typography as="h5" variant="h5" my={'1.5rem'} px={3}>
           Benötigte Unterlagen
-        </Typography>
+        </Typography> */}
+        <Box sx={{ height: '20px' }}>&nbsp;</Box>
         {bankDocuments &&
           Object.keys(bankDocuments) &&
           Object.keys(bankDocuments).length > 0 &&
