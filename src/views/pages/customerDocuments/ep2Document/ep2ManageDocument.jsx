@@ -126,15 +126,24 @@ const Ep2ManageDocument = () => {
     }));
   };
 
-  const toggleTrash = () => {
-    setActiveCustomerSlotItem(null);
-    setSectionState((prev) => ({
-      ...prev,
-      documentEdit: prev['trash'],
-      action: prev['trash'],
-      trash: prev['trash'] === 'closed' ? 'open' : 'closed'
-    }));
-    setIsArchiveActive((prev) => !prev);
+  const toggleTrash = (e = false) => {
+    if (e === true) {
+      setIsArchiveActive(false);
+      setSectionState((prev) => ({
+        ...prev,
+        documentEdit: 'open',
+        action: 'open',
+        trash: 'closed'
+      }));
+    } else {
+      setIsArchiveActive((prev) => !prev);
+      setSectionState((prev) => ({
+        ...prev,
+        documentEdit: prev['trash'],
+        action: prev['trash'],
+        trash: prev['trash'] === 'closed' ? 'open' : 'closed'
+      }));
+    }
   };
 
   const emptyArchive = async (e) => {
@@ -756,7 +765,7 @@ const Ep2ManageDocument = () => {
                 sectionsState={sectionsState}
               />
             </div>
-            <div className={`${styles.trash_can}`} onClick={toggleTrash}>
+            <div className={`${styles.trash_can}`} onClick={() => toggleTrash(false)}>
               <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 32 32">
                 <path fill="#f73535" d="M12 12h2v12h-2zm6 0h2v12h-2z"></path>
                 <path

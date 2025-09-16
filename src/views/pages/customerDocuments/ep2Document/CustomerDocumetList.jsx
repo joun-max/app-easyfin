@@ -82,7 +82,7 @@ const CustomerDocumetList = ({
       categoryId: catId,
       documentSlot: data
     });
-    if (sectionsState['trash'] === 'open') toggleTrash();
+    toggleTrash(true);
     if (activeCustomerSlotItem?.id != id) {
       fetchDocument({
         id: id,
