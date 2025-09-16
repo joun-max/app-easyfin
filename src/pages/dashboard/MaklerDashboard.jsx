@@ -2,6 +2,7 @@ import CardStatsHorizontal from '@/views/components/Cards/CardStatsHorizontal';
 import AnalyticCard from '@/views/components/AnalyticCard';
 import KanbanBoard from '@/views/pages/kanban/KanbanBoard';
 import Europace from '@/images/europace.png';
+import Pc24 from '@/images/pc24.png';
 import {
   Grid,
   Button,
@@ -16,20 +17,30 @@ import {
   CardContent,
   Backdrop,
   CircularProgress,
-  Tooltip
+  Tooltip,
+  Collapse
 } from '@mui/material';
 import { CsTextField } from '@/@core/components/styledComponents';
 import LeadForm from '@/views/components/forms/LeadForm';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Translations from '@/layouts/components/Translations';
 import { Icon } from '@iconify/react';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import Image from 'next/image';
-import { EuropaceLogin, EurospaceIntigrationLists } from '@/services/api/private/Intigrations';
+import {
+  EuropaceLogin,
+  EurospaceIntigrationLists,
+  PC24IntigrationLists,
+  PC24SilentSignin
+} from '@/services/api/private/Intigrations';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 
 const MaklerDashboard = () => {
+  const [collaped, setCollaped] = useState({
+    ep2: false,
+    pc24: false
+  });
   const [integrations, seIntegrations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
@@ -65,7 +76,7 @@ const MaklerDashboard = () => {
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
-            seIntegrations(res.data?.integrations);
+            seIntegrations((prev) => ({ ...prev, ep2: res.data?.integrations }));
           }
         })
         .catch(() => {
@@ -74,29 +85,69 @@ const MaklerDashboard = () => {
     }, 500);
   };
 
+  const getPC24AccountList = () => {
+    setLoading(true);
+    setTimeout(() => {
+      PC24IntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoading(false);
+            seIntegrations((prev) => ({ ...prev, pc24: res.data?.integrations }));
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoading(false);
+        });
+    }, 500);
+  };
+
   useEffect(() => {
     getEuropaceAccountList();
+    setTimeout(() => {
+      getPC24AccountList();
+    }, 10);
   }, []);
 
-  const loginToEuropace = async (data) => {
-    try {
-      setBLoading(true);
-      let res = await EuropaceLogin(data._id);
-      if (res && res.success) {
-        let otp = res.data.opt;
-        if (otp) {
-          let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
-          window.open(url, 'blank');
-        }
-      } else {
-        toast.error('Europace login service is unavailable. Please try again');
-      }
-    } catch (error) {
-      toast.error(error.message);
-    } finally {
-      setBLoading(false);
+  const getintegrationName = (key) => {
+    let name;
+    switch (key) {
+      case 'ep2':
+        name = 'Europace';
+        break;
+      case 'pc24':
+        name = 'Procheck24';
+        break;
+
+      default:
+        name = '';
+        break;
+    }
+
+    return name;
+  };
+
+  const quickLinkVomponent = (key, data) => {
+    switch (key) {
+      case 'ep2':
+        return <EuropaceQuickLink integration={data} setBLoading={setBLoading} />;
+      case 'pc24':
+        return <ProCheck24QuickLink integration={data} setBLoading={setBLoading} />;
+
+      default:
+        return null;
     }
   };
+
+  const handleCollapse = (e) => {
+    console.log(e);
+    setCollaped((prev) => ({ ...prev, [e]: !prev[e] }));
+  };
+
+  const MemoKanban = React.useMemo(
+    () => <KanbanBoard q="" filters={[]} rowsPerPage={25} />,
+    [] // empty deps -> only created once
+  );
 
   return (
     <>
@@ -136,7 +187,7 @@ const MaklerDashboard = () => {
                 as="h4"
                 textAlign="left"
                 sx={{
-                  padding: '1.5rem',
+                  padding: '1.5rem 10px',
                   paddingBottom: '0',
                   fontSize: '0.95rem',
                   fontWeight: '600'
@@ -150,155 +201,105 @@ const MaklerDashboard = () => {
                     minHeight: '100%',
                     maxHeight: '300px',
                     overflowX: 'hidden',
-                    overflowY: 'auto'
+                    overflowY: 'scroll'
                   }}>
-                  {/* <Stack
-                    direction={'row'}
-                    alignItems={'center'}
-                    justifyContent={'space-between'}
-                    sx={{ gap: '1.5rem', borderBottom: '1px solid #bbb', padding: '10px 5px' }}>
-                    <Box
-                      sx={{
-                        flex: '0 0 30%',
-                        display: 'flex',
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        gap: 2
-                      }}>
-                      <Typography as="p" variant="label3">
-                        Name
-                      </Typography>
-                    </Box>
-                    <Box>
-                      <Typography as="p" variant="label3">
-                        Partner ID
-                      </Typography>
-                    </Box>
-                    <Box>
-                      <Typography as="p" variant="label3">
-                        Action
-                      </Typography>
-                    </Box>
-                  </Stack> */}
-                  {integrations &&
-                    integrations.map((item, index) => {
-                      return (
-                        <Grid
-                          container
-                          justifyContent={'space-between'}
-                          sx={{
-                            borderBottom: integrations.length > 1 ? '1px solid #bbb' : 'unset',
-                            padding: '10px 1rem'
-                          }}>
-                          <Grid
-                            item
-                            xs={7}
-                            sx={{
-                              width: '40%',
-                              display: 'flex',
-                              flexDirection: 'row',
-                              alignItems: 'center', //
-                              gap: 3
-                            }}>
-                            <Image
-                              src={Europace}
-                              width={40}
-                              height={40}
-                              alt="icon"
-                              style={{
-                                border: '1px solid #ccc',
-                                borderRadius: '4px',
-                                padding: '3px'
-                              }}
-                            />
+                  {console.log('integrations', integrations)}
+                  {integrations && Object.keys(integrations).length > 0 && (
+                    <>
+                      {Object.keys(integrations).map((item, key) => {
+                        return (
+                          <>
                             <Box
+                              key={item}
                               sx={{
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: 1,
-                                flexWrap: 'wrap'
+                                margin: 2,
+                                marginBottom: '1rem',
+                                borderRadius: 1,
+                                background: '#f6f6f6'
                               }}>
-                              <Typography
-                                as="p"
-                                variant="label3"
-                                sx={{ textTransform: 'capitalize' }}>
-                                {item?.settings?.label}
-                              </Typography>
-                              <Box
+                              <Stack
+                                direction={'row'}
+                                justifyContent={'space-between'}
                                 sx={{
-                                  display: 'flex',
-                                  flexDirection: 'row',
-                                  flexWrap: 'wrap',
-                                  alignItems: 'center',
-                                  gap: 2
-                                }}>
-                                <Typography
-                                  as="p"
-                                  sx={{
-                                    width: 'fit-content',
-                                    background: '#b11f301c',
-                                    color: '#b11f30',
-                                    borderRadius: '4px',
-                                    padding: '1px 8px',
-                                    fontSize: '12px',
-                                    whiteSpace: 'nowrap'
-                                  }}>
-                                  BaufiSmart
-                                </Typography>
-                                <Typography as="p" variant="label4">
-                                  {item?.settings?.partnerId}
-                                </Typography>
-                              </Box>
+                                  cursor: 'pointer',
+                                  padding: '8px 12px',
+                                  background: collaped?.[item] ? '#edfbed' : 'transparent',
+                                  position: collaped?.[item] ? 'sticky' : 'relative',
+                                  top: collaped?.[item] ? '0' : '0',
+                                  zIndex: 10,
+                                  boxShadow: collaped?.[item]
+                                    ? '0px 5px 5px 0px #bdbbbb'
+                                    : '0px 5px 7px 0px transparent'
+                                }}
+                                onClick={() => handleCollapse(item)}>
+                                <Box>
+                                  <Typography as="h6" variant="h6">
+                                    {getintegrationName(item)}
+                                  </Typography>
+                                </Box>
+                                <Box>
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width={20}
+                                    height={20}
+                                    viewBox="0 0 20 20"
+                                    style={
+                                      collaped?.[item]
+                                        ? {
+                                            transform: 'rotate(180deg)',
+                                            transition: '0.2s ease-in-out'
+                                          }
+                                        : { transition: '0.2s ease-in-out' }
+                                    }>
+                                    <g fill="currentColor">
+                                      <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
+                                      <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
+                                    </g>
+                                  </svg>
+                                </Box>
+                              </Stack>
+
+                              <Collapse in={collaped?.[item]}>
+                                {quickLinkVomponent(item, integrations?.[item])}
+                              </Collapse>
                             </Box>
-                          </Grid>
-
-                          <Grid item xs={5} textAlign={'right'}>
-                            <Tooltip
-                              title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
-                              placement="top">
-                              <Button
-                                size="small"
-                                variant="outlined"
-                                onClick={() => loginToEuropace(item)}>
-                                <Icon
-                                  icon="uil:external-link-alt"
-                                  width="18"
-                                  height="18"
-                                  style={{ marginRight: '5px', marginTop: '-2px' }}
-                                />
-                                Anmeldung
-                              </Button>
-                            </Tooltip>
-                          </Grid>
-                        </Grid>
-                      );
-                    })}
-
-                  {integrations && integrations.length === 0 && (
-                    <Box
-                      sx={{
-                        position: 'absolute',
-                        top: '50%',
-                        left: '50%',
-                        transform: 'translate(-50%,-50%)'
-                      }}>
-                      <Link href="/settings">
-                        <Button variant="contained">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width={20}
-                            height={20}
-                            viewBox="0 0 16 16"
-                            style={{ marginRight: '8px' }}>
-                            <path
-                              fill="currentColor"
-                              d="M9 3a1 1 0 0 0-2 0v4H3a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0V9h4a1 1 0 0 0 0-2H9z"></path>
-                          </svg>
-                          Add integrations
-                        </Button>
-                      </Link>
-                    </Box>
+                          </>
+                        );
+                      })}
+                    </>
                   )}
+
+                  {/* {integrations &&
+                    integrations?.ep2 &&
+                    Array.isArray(integrations?.ep2) &&
+                    integrations?.ep2.length === 0 &&
+                    integrations?.pc24 &&
+                    Array.isArray(integrations?.pc24) &&
+                    integrations?.pc24.length === 0 && (
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          top: '50%',
+                          left: '50%',
+                          transform: 'translate(-50%,-50%)'
+                        }}>
+                        <Link href="/settings">
+                          <Button variant="contained">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={20}
+                              height={20}
+                              viewBox="0 0 16 16"
+                              style={{ marginRight: '8px' }}>
+                              <path
+                                fill="currentColor"
+                                d="M9 3a1 1 0 0 0-2 0v4H3a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0V9h4a1 1 0 0 0 0-2H9z"></path>
+                            </svg>
+                            Add integrations
+                          </Button>
+                        </Link>
+                      </Box>
+                    )} */}
                 </Box>
               )}
 
@@ -318,11 +319,289 @@ const MaklerDashboard = () => {
       <Backdrop open={bLoading}>
         <CircularProgress />
       </Backdrop>
-      <ErrorBoundary>
-        {!loading && <KanbanBoard q="" filters={[]} rowsPerPage={25} />}
-      </ErrorBoundary>
+      <ErrorBoundary>{!loading && MemoKanban}</ErrorBoundary>
     </>
   );
 };
 
 export default MaklerDashboard;
+
+const EuropaceQuickLink = ({ integration, setBLoading }) => {
+  const loginToEuropace = async (data) => {
+    try {
+      setBLoading(true);
+      let res = await EuropaceLogin(data._id);
+      if (res && res.success) {
+        let otp = res.data.opt;
+        if (otp) {
+          let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
+          window.open(url, 'blank');
+        }
+      } else {
+        toast.error('Europace login service is unavailable. Please try again');
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBLoading(false);
+    }
+  };
+  if (integration && Array.isArray(integration) && integration.length === 0) {
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '4',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: '1.5rem'
+        }}>
+        <Typography as="p" fontWeight={500} mb={5}>
+          Kein Schnellzugriff
+        </Typography>
+        <Link href="/settings">
+          <Button variant="contained">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={20}
+              height={20}
+              viewBox="0 0 16 16"
+              style={{ marginRight: '8px' }}>
+              <path
+                fill="currentColor"
+                d="M9 3a1 1 0 0 0-2 0v4H3a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0V9h4a1 1 0 0 0 0-2H9z"></path>
+            </svg>
+            Add integrations
+          </Button>
+        </Link>
+      </Box>
+    );
+  }
+  return (
+    <>
+      {integration &&
+        Array.isArray(integration) &&
+        integration.length > 0 &&
+        integration.map((item, index) => {
+          return (
+            <Grid
+              key={`${index}_item`}
+              container
+              justifyContent={'space-between'}
+              sx={{
+                borderBottom: integration.length > 1 ? '1px solid #bbb' : 'unset',
+                padding: '10px 1rem'
+              }}>
+              <Grid
+                item
+                xs={7}
+                sx={{
+                  width: '40%',
+                  display: 'flex',
+                  flexDirection: 'row',
+                  alignItems: 'center', //
+                  gap: 3
+                }}>
+                <Image
+                  src={Europace}
+                  width={40}
+                  height={40}
+                  alt="icon"
+                  style={{
+                    border: '1px solid #ccc',
+                    borderRadius: '4px',
+                    padding: '3px'
+                  }}
+                />
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 1,
+                    flexWrap: 'wrap'
+                  }}>
+                  <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                    {item?.settings?.label}
+                  </Typography>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      gap: 2
+                    }}>
+                    <Typography
+                      as="p"
+                      sx={{
+                        width: 'fit-content',
+                        background: '#b11f301c',
+                        color: '#b11f30',
+                        borderRadius: '4px',
+                        padding: '1px 8px',
+                        fontSize: '12px',
+                        whiteSpace: 'nowrap'
+                      }}>
+                      BaufiSmart
+                    </Typography>
+                    <Typography as="p" variant="label4">
+                      {item?.settings?.partnerId}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Grid>
+
+              <Grid item xs={5} textAlign={'right'}>
+                <Tooltip
+                  title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
+                  placement="top">
+                  <Button size="small" variant="outlined" onClick={() => loginToEuropace(item)}>
+                    <Icon
+                      icon="uil:external-link-alt"
+                      width="18"
+                      height="18"
+                      style={{ marginRight: '5px', marginTop: '-2px' }}
+                    />
+                    Anmeldung
+                  </Button>
+                </Tooltip>
+              </Grid>
+            </Grid>
+          );
+        })}
+    </>
+  );
+};
+const ProCheck24QuickLink = ({ integration, setBLoading }) => {
+  const loginToPC24 = async (data) => {
+    try {
+      setBLoading(true);
+      let res = await PC24SilentSignin(data._id);
+      if (res && res.success) {
+        let url = res.data.url;
+        window.open(url, 'blank');
+        setBLoading(false);
+      } else {
+        toast.error('Procheck login service is unavailable. Please try again');
+      }
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBLoading(false);
+    }
+  };
+
+  if (integration && Array.isArray(integration) && integration.length === 0) {
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '4',
+          justifyContent: 'center',
+          alignItems: 'center',
+          padding: '1.5rem'
+        }}>
+        <Typography as="p" fontWeight={500} mb={5}>
+          Kein Schnellzugriff
+        </Typography>
+        <Link href="/settings">
+          <Button variant="contained">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={20}
+              height={20}
+              viewBox="0 0 16 16"
+              style={{ marginRight: '8px' }}>
+              <path
+                fill="currentColor"
+                d="M9 3a1 1 0 0 0-2 0v4H3a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0V9h4a1 1 0 0 0 0-2H9z"></path>
+            </svg>
+            Add integrations
+          </Button>
+        </Link>
+      </Box>
+    );
+  }
+
+  return (
+    <>
+      {integration &&
+        Array.isArray(integration) &&
+        integration.length > 0 &&
+        integration.map((item, index) => {
+          return (
+            <Grid
+              key={`${index}_item`}
+              container
+              justifyContent={'space-between'}
+              sx={{
+                borderBottom: integration.length > 1 ? '1px solid #bbb' : 'unset',
+                padding: '10px 1rem'
+              }}>
+              <Grid
+                item
+                xs={7}
+                sx={{
+                  width: '40%',
+                  display: 'flex',
+                  flexDirection: 'row',
+                  alignItems: 'center', //
+                  gap: 3
+                }}>
+                <Image
+                  src={Pc24}
+                  width={40}
+                  height={40}
+                  alt="icon"
+                  style={{
+                    border: '1px solid #ccc',
+                    borderRadius: '4px',
+                    padding: '3px'
+                  }}
+                />
+                <Box
+                  sx={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 1,
+                    flexWrap: 'wrap'
+                  }}>
+                  <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                    {item?.name}
+                  </Typography>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      flexDirection: 'row',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      gap: 2
+                    }}>
+                    <Typography as="p" variant="label4">
+                      {item?.value}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Grid>
+
+              <Grid item xs={5} textAlign={'right'}>
+                <Tooltip title={`Weiter zur Anmeldung mit ${item?.value}`} placement="top">
+                  <Button size="small" variant="outlined" onClick={() => loginToPC24(item)}>
+                    <Icon
+                      icon="uil:external-link-alt"
+                      width="18"
+                      height="18"
+                      style={{ marginRight: '5px', marginTop: '-2px' }}
+                    />
+                    Anmeldung
+                  </Button>
+                </Tooltip>
+              </Grid>
+            </Grid>
+          );
+        })}
+    </>
+  );
+};
