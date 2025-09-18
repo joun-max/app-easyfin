@@ -858,7 +858,7 @@ const MoveAllDocument = ({
             }}>
             <Slot name={activeDocumetSlot?.documentSlot?.name} />
           </Box>
-          <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }}>
+          <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} m={'sm'}>
             {documents &&
               Array.isArray(documents) &&
               documents.map((document, index) => {
@@ -870,7 +870,7 @@ const MoveAllDocument = ({
                         radius="sm"
                         style={{
                           width: '100%',
-                          height: '116px',
+                          height: '6vw',
                           boxShadow: '0 0 22px 0 #bbb',
                           borderRadius: '4px',
                           display: 'flex',
@@ -881,8 +881,8 @@ const MoveAllDocument = ({
                         <Flex direction={'row'} align={'center'}>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
-                            width={20}
-                            height={20}
+                            width={15}
+                            height={15}
                             viewBox="0 0 24 24"
                             style={{ color: 'var(--mantine-color-brand-5)' }}>
                             <path
@@ -893,7 +893,7 @@ const MoveAllDocument = ({
                               strokeWidth={2}
                               d="M5 12h7m7 0h-7m0 0V5m0 7v7"></path>
                           </svg>{' '}
-                          <Text size="md" c={'var(--mantine-color-brand-5)'}>
+                          <Text size="sm" c={'var(--mantine-color-brand-5)'}>
                             More
                           </Text>
                         </Flex>
@@ -910,7 +910,7 @@ const MoveAllDocument = ({
                       width={150}
                       height={150}
                       alt="page"
-                      style={{ width: '100%', height: '116px', boxShadow: '0 0 22px 0 #bbb' }}
+                      style={{ width: '100%', height: '6vw', boxShadow: '0 0 22px 0 #bbb' }}
                     />
                   </Grid.Col>
                 );
@@ -948,7 +948,7 @@ const MoveAllDocument = ({
           </Flex>
           <hr />
           {/* First div */}
-          <div style={{ position: 'relative', height: '600px' }}>
+          <div style={{ position: 'relative', height: '45dvh' }}>
             <Transition mounted={showFirst} transition="scale" duration={400} timingFunction="ease">
               {(styles) => (
                 <Box
@@ -956,7 +956,7 @@ const MoveAllDocument = ({
                   mb={'lg'}
                   style={{
                     ...styles,
-                    height: '600px',
+                    height: '45dvh',
                     overflowY: 'auto',
                     position: 'absolute',
                     top: 0,
@@ -965,47 +965,53 @@ const MoveAllDocument = ({
                     height: '100%'
                   }}>
                   {slotCategories &&
-                    slotCategories.length > 0 &&
-                    slotCategories
-                      .filter(
-                        (slot) =>
-                          slot?.documentSlots &&
-                          Array.isArray(slot?.documentSlots) &&
-                          slot?.documentSlots.length > 0
-                      )
-                      .map((slot) => (
+                    slotCategories.map((slot) => {
+                      // filter out activeDocumetSlot
+                      const filteredDocs = (slot?.documentSlots || []).filter(
+                        (doc) => doc?.id !== activeDocumetSlot?.id
+                      );
+
+                      // if no docs left, skip rendering this slot
+                      if (filteredDocs.length === 0) return null;
+                      return (
                         <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
-                          <Text fs={'sm'} fw={500}>
-                            {slot?.name}
-                          </Text>
+                          {slot?.documentSlots && slot?.documentSlots.length > 0 && (
+                            <Text fs={'sm'} fw={500}>
+                              {slot?.name}
+                            </Text>
+                          )}
                           {slot?.documentSlots &&
                             slot?.documentSlots.length > 0 &&
-                            slot?.documentSlots.map((doc) => (
-                              <Box
-                                key={doc?.id}
-                                mt={'sm'}
-                                style={{
-                                  cursor: 'pointer',
-                                  border:
-                                    moveInto === doc?.id
-                                      ? '2px solid var(--mantine-color-brand-5) '
-                                      : 'none',
-                                  borderRadius: '8px',
-                                  cursor: 'pointer'
-                                }}
-                                onClick={() => {
-                                  setMoveInto(doc?.id);
-                                  setMoveToDetails({
-                                    categoryName: slot?.name,
-                                    slotName: doc?.name
-                                  });
-                                  setShowFirst(false);
-                                }}>
-                                <Slot name={doc?.name} cursor={'pointer'} />
-                              </Box>
-                            ))}
+                            slot?.documentSlots.map((doc, index) => {
+                              if (activeDocumetSlot?.id === doc?.id) return null;
+                              return (
+                                <Box
+                                  key={doc?.id}
+                                  mt={'sm'}
+                                  style={{
+                                    cursor: 'pointer',
+                                    border:
+                                      moveInto === doc?.id
+                                        ? '2px solid var(--mantine-color-brand-5) '
+                                        : 'none',
+                                    borderRadius: '8px',
+                                    cursor: 'pointer'
+                                  }}
+                                  onClick={() => {
+                                    setMoveInto(doc?.id);
+                                    setMoveToDetails({
+                                      categoryName: slot?.name,
+                                      slotName: doc?.name
+                                    });
+                                    setShowFirst(false);
+                                  }}>
+                                  <Slot name={doc?.name} cursor={'pointer'} />
+                                </Box>
+                              );
+                            })}
                         </Box>
-                      ))}
+                      );
+                    })}
                 </Box>
               )}
             </Transition>
@@ -1192,7 +1198,7 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
           </Flex>
           <hr />
           {/* First div */}
-          <div style={{ position: 'relative', height: '600px' }}>
+          <div style={{ position: 'relative', height: '45dvh' }}>
             <Transition mounted={showFirst} transition="scale" duration={400} timingFunction="ease">
               {(styles) => (
                 <Box
@@ -1200,7 +1206,7 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
                   mb={'lg'}
                   style={{
                     ...styles,
-                    height: '600px',
+                    height: '45dvh',
                     overflowY: 'auto',
                     position: 'absolute',
                     top: 0,
@@ -1217,39 +1223,44 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
                           Array.isArray(slot?.documentSlots) &&
                           slot?.documentSlots.length > 0
                       )
-                      .map((slot) => (
-                        <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
-                          <Text fs={'sm'} fw={500}>
-                            {slot?.name}
-                          </Text>
-                          {slot?.documentSlots &&
-                            slot?.documentSlots.length > 0 &&
-                            slot?.documentSlots.map((doc) => (
-                              <Box
-                                key={doc?.id}
-                                mt={'sm'}
-                                style={{
-                                  cursor: 'pointer',
-                                  border:
-                                    moveInto === doc?.id
-                                      ? '2px solid var(--mantine-color-brand-5) '
-                                      : 'none',
-                                  borderRadius: '8px',
-                                  cursor: 'pointer'
-                                }}
-                                onClick={() => {
-                                  setMoveInto(doc?.id);
-                                  setMoveToDetails({
-                                    categoryName: slot?.name,
-                                    slotName: doc?.name
-                                  });
-                                  setShowFirst(false);
-                                }}>
-                                <Slot name={doc?.name} cursor={'pointer'} />
-                              </Box>
-                            ))}
-                        </Box>
-                      ))}
+                      .map((slot) => {
+                        return (
+                          <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
+                            <Text fs={'sm'} fw={500}>
+                              {slot?.name}
+                            </Text>
+                            {slot?.documentSlots &&
+                              slot?.documentSlots.length > 0 &&
+                              slot?.documentSlots.map((doc) => {
+                                if (activeDocumetSlot?.id === doc?.id) return null;
+                                return (
+                                  <Box
+                                    key={doc?.id}
+                                    mt={'sm'}
+                                    style={{
+                                      cursor: 'pointer',
+                                      border:
+                                        moveInto === doc?.id
+                                          ? '2px solid var(--mantine-color-brand-5) '
+                                          : 'none',
+                                      borderRadius: '8px',
+                                      cursor: 'pointer'
+                                    }}
+                                    onClick={() => {
+                                      setMoveInto(doc?.id);
+                                      setMoveToDetails({
+                                        categoryName: slot?.name,
+                                        slotName: doc?.name
+                                      });
+                                      setShowFirst(false);
+                                    }}>
+                                    <Slot name={doc?.name} cursor={'pointer'} />
+                                  </Box>
+                                );
+                              })}
+                          </Box>
+                        );
+                      })}
                 </Box>
               )}
             </Transition>

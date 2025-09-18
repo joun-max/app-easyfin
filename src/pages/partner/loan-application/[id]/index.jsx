@@ -39,6 +39,7 @@ import {
   fetchOffers,
   savedOffer,
   saveLoanApplicationApi,
+  saveOffer,
   showLoanApplicationApi
 } from '@/services/api/private';
 import { ToastContainer, toast } from 'react-toastify';
@@ -153,6 +154,19 @@ function LoanApplication({ id }) {
       getDiffrence();
     }
   }, []);
+  const selectOffer = async (row) => {
+    let offerLinkArray = row?._links?._self?.href.split('/');
+    let offerNo = offerLinkArray[offerLinkArray.length - 1];
+    let sentData = {
+      resultId: row?.ergebnislisteId,
+      offerNumber: offerNo,
+      integrationId: row?.pool?.id,
+      importExportId: row?.pool?.importExportId,
+      id: applicationId
+    };
+
+    await saveOffer(sentData);
+  };
 
   const getOffers = async () => {
     setOfferLoading(true);
@@ -161,7 +175,8 @@ function LoanApplication({ id }) {
       if (offers && offers.success) {
         setEp2SavedFilteredOffers(null);
         setEp2SavedOffers(null);
-        // console.log(offers);
+        // console.log(offers);gemerktesAngebot
+        console.log(offers.data.offers);
         setEp2Offers(offers.data.offers);
         setEp2FilteredOffers(offers.data.offers);
         setPools(offers.data.pools);
@@ -1241,6 +1256,7 @@ function LoanApplication({ id }) {
                     setEp2FilteredOffers={setEp2FilteredOffers}
                     setEp2Offers={setEp2Offers}
                     applicationId={id}
+                    isOfferSaved={isOfferSaved}
                   />
                 )}
               </Box>

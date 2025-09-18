@@ -1,5 +1,5 @@
 import OfferBlock from '@/views/pages/dashboard/partner/OfferBlock';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import Paper from '@mui/material/Paper';
 import ShortUniqueId from 'short-unique-id';
@@ -48,7 +48,7 @@ const modalStyle = {
   height: '80vh'
 };
 
-const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) => {
+const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers, isOfferSaved }) => {
   const uid = new ShortUniqueId();
   const { provisionState } = useAuth();
   const [offerSaved, setOfferSaved] = React.useState({});
@@ -98,6 +98,33 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
         : String(valB).localeCompare(String(valA));
     });
   }, [combinedOffers, order, orderBy]);
+
+  const savedStartedOfferOfEp2 = async () => {
+    if (!isOfferSaved) {
+      let allRes = rows.map((row) => {
+        if (row?.gemerktesAngebot) {
+          let offerLinkArray = row?._links?._self?.href.split('/');
+          let offerNo = offerLinkArray[offerLinkArray.length - 1];
+          let sentData = {
+            resultId: row?.ergebnislisteId,
+            offerNumber: offerNo,
+            integrationId: row?.pool?.id,
+            importExportId: row?.pool?.importExportId,
+            id: applicationId
+          };
+
+          return saveOffer(sentData);
+        }
+      });
+
+      let res = await Promise.allSettled(allRes);
+      console.log(res);
+    }
+  };
+
+  useEffect(() => {
+    savedStartedOfferOfEp2();
+  }, []);
 
   const selectOffer = async (row, index) => {
     setLoading((prev) => ({ ...prev, [index]: true }));
@@ -321,7 +348,6 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) =
               rowCount={rows.length}
             />
             <TableBody>
-              {console.log(offerSaved)}
               {rows.map((row, index) => {
                 console.log(offerSaved[index]);
                 return (

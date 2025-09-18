@@ -79,7 +79,7 @@ const Row = ({ row, index, applicationId, activeOffer, close, setActiveOfferDeta
               <Flex
                 direction={'row'}
                 alignItems={'center'}
-                gap={3}
+                gap={'sm'}
                 data-productProviderId={row?.produktAnbieter?.produktAnbieterId}>
                 <Box flexShrink={0}>
                   <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
@@ -150,7 +150,7 @@ const Row = ({ row, index, applicationId, activeOffer, close, setActiveOfferDeta
               )}
             </Box>
           </Flex>
-          <Flex direction={'row'} alignItems={'center'} gap={24}>
+          <Flex direction={'row'} alignItems={'center'} justify="space-between" gap={'sm'}>
             <Box>
               <Text
                 fw={400}
@@ -162,7 +162,6 @@ const Row = ({ row, index, applicationId, activeOffer, close, setActiveOfferDeta
                 Rate monatlich
               </Text>
               <Text fw={500} size={'14px'}>
-                {FormatNumber(row?.sollZins)} % / {FormatNumber(row?.effektivZins)} %
                 {FormatNumber(row?.rateMonatlich)} €
               </Text>
             </Box>

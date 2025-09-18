@@ -1,6 +1,5 @@
 import ErrorBoundary from '@/services/ErrorBoundary';
 import BlankLayout from '@/@core/layouts/BlankLayout';
-import Login from '@/views/pages/Login';
 import React from 'react';
 import LoginNew from '@/views/pages/LoginNew';
 import { Box } from '@mui/material';

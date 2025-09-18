@@ -265,7 +265,7 @@ const DocumentManagement = () => {
                                 <Flex
                                   direction={'row'}
                                   alignItems={'center'}
-                                  gap={3}
+                                  gap={"sm"}
                                   data-productProviderId={
                                     activeOfferDetails?.produktAnbieter?.produktAnbieterId
                                   }>
