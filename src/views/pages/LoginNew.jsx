@@ -57,8 +57,13 @@ const LoginNew = () => {
   const openLanguage = Boolean(anchorElLanguage);
 
   useEffect(() => {
+    let localStorageLng = JSON.parse(localStorage.getItem('easyFinLang'));
     if (i18n.language) {
       setLanguage(i18n.language.toUpperCase());
+    }
+    if (localStorageLng) {
+      i18n.changeLanguage(localStorageLng.toLowerCase());
+      setLanguage(localStorageLng.toUpperCase());
     }
   }, [i18n.language]);
 
@@ -72,6 +77,7 @@ const LoginNew = () => {
   const changeLang = (lang) => {
     i18n.changeLanguage(lang.toLowerCase());
     setLanguage(lang.toUpperCase());
+    localStorage.setItem('easyFinLang', JSON.stringify(lang.toLowerCase()));
     handleLanguageClose();
   };
 

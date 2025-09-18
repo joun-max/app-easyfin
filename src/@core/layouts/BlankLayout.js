@@ -29,7 +29,7 @@ const BlankLayout = ({ children }) => {
     <BlankLayoutWrapper className="layout-wrapper">
       {/* <BlankHeader /> */}
       <Box
-        pb={8}
+        // pb={8}
         className="app-content"
         sx={{ overflow: 'hidden', minHeight: '100vh', position: 'relative' }}>
         {children}

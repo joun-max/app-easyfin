@@ -313,7 +313,7 @@ const MaklerDashboard = () => {
           </Card>
         </Grid>
       </Grid>
-      <Backdrop open={bLoading}>
+      <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
       <ErrorBoundary>{!loading && MemoKanban}</ErrorBoundary>
