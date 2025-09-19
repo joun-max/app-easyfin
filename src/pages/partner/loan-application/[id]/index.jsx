@@ -175,8 +175,7 @@ function LoanApplication({ id }) {
       if (offers && offers.success) {
         setEp2SavedFilteredOffers(null);
         setEp2SavedOffers(null);
-        // console.log(offers);gemerktesAngebot
-        console.log(offers.data.offers);
+        //gemerktesAngebot
         setEp2Offers(offers.data.offers);
         setEp2FilteredOffers(offers.data.offers);
         setPools(offers.data.pools);
@@ -455,9 +454,9 @@ function LoanApplication({ id }) {
   };
 
   useEffect(() => {
-    if (isOfferSaved) {
+    // if (isOfferSaved) {
       getSavedOffers();
-    }
+    // }
   }, [isOfferSaved]);
 
   useEffect(() => {
