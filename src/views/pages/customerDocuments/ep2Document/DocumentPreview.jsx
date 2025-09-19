@@ -394,7 +394,7 @@ const DocumentPreview = ({
                   documents &&
                   Array.isArray(documents) &&
                   documents.map((doc, index) => {
-                    console.log(doc?.mediaId?.id);
+                    // console.log(doc?.mediaId?.id);
                     return (
                       <GridList
                         key={doc?.mediaId?.id}
