@@ -56,7 +56,9 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers, isO
   const [orderBy, setOrderBy] = React.useState('sollZins');
   const [open, setOpen] = React.useState(false);
   const [loading, setLoading] = React.useState({});
+  const [uiLoading, setUiLoading] = useState(true);
   const [activeRow, setActiveRow] = React.useState(false);
+  const [savedOffers, setSavedOffers] = React.useState([]);
   const handleOpen = (row) => {
     setActiveRow(row);
     setOpen(true);
@@ -99,32 +101,62 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers, isO
     });
   }, [combinedOffers, order, orderBy]);
 
-  const savedStartedOfferOfEp2 = async () => {
-    if (!isOfferSaved) {
-      let allRes = rows.map((row) => {
-        if (row?.gemerktesAngebot) {
-          let offerLinkArray = row?._links?._self?.href.split('/');
-          let offerNo = offerLinkArray[offerLinkArray.length - 1];
-          let sentData = {
-            resultId: row?.ergebnislisteId,
-            offerNumber: offerNo,
-            integrationId: row?.pool?.id,
-            importExportId: row?.pool?.importExportId,
-            id: applicationId
-          };
+  const savedStartedOfferOfEp2 = async (savedOf) => {
+ 
+    // Collect only the promises we really want to run
+    setUiLoading(true);
+    const allRes = rows
+      .filter(
+        (row) =>
+          row?.gemerktesAngebot &&
+          !savedOf.find(
+            (item) => Number(item?.offerNumber) === row?.gemerktesAngebot?.laufendeNummer
+          )
+      )
+      .map((row) => {
+        const offerLinkArray = row?._links?._self?.href.split('/');
+        const offerNo = offerLinkArray[offerLinkArray.length - 1];
 
-          return saveOffer(sentData);
-        }
+        const sentData = {
+          resultId: row?.ergebnislisteId,
+          offerNumber: offerNo,
+          integrationId: row?.pool?.id,
+          importExportId: row?.pool?.importExportId,
+          id: applicationId
+        };
+
+        return saveOffer(sentData);
       });
 
+    if (allRes.length > 0) {
       let res = await Promise.allSettled(allRes);
-      console.log(res);
+      if (res) {
+        res.map((item) => {
+          if (item.status === 'fulfilled') {
+            setSavedOffers((prev) => [...prev, item.value.data]);
+          }
+        });
+      }
     }
+    setUiLoading(false);
   };
 
   useEffect(() => {
-    savedStartedOfferOfEp2();
-  }, []);
+    getSavedOffers();
+  }, [offers]);
+
+  const getSavedOffers = async () => {
+    // setOfferLoading(true);
+    try {
+      let offers = await savedOffer(applicationId);
+      if (offers && offers.success) {
+        setSavedOffers(offers.data.offers.flat());
+        savedStartedOfferOfEp2(offers.data.offers.flat());
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const selectOffer = async (row, index) => {
     setLoading((prev) => ({ ...prev, [index]: true }));
@@ -348,21 +380,33 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers, isO
               rowCount={rows.length}
             />
             <TableBody>
-              {rows.map((row, index) => {
-                console.log(offerSaved[index]);
-                return (
-                  <Row
-                    row={row}
-                    key={index}
-                    index={index}
-                    applicationId={applicationId}
-                    handleOpen={handleOpen}
-                    selectOffer={selectOffer}
-                    fav={offerSaved[index]}
-                    loading={loading[index]}
-                  />
-                );
-              })}
+              {!uiLoading &&
+                rows.map((row, index) => {
+                  return (
+                    <Row
+                      row={row}
+                      key={index}
+                      index={index}
+                      applicationId={applicationId}
+                      handleOpen={handleOpen}
+                      selectOffer={selectOffer}
+                      fav={offerSaved[index]}
+                      loading={loading[index]}
+                      saved={savedOffers.find(
+                        (item) => item?.offerNumber === row?.gemerktesAngebot?.laufendeNummer
+                      )}
+                    />
+                  );
+                })}
+              {uiLoading && (
+                <TableRow>
+                  <TableCell colSpan={10} rowSpan={5} style={{ height: '350px' }}>
+                    <Stack direction={'column'} justifyContent={'center'} alignItems={'center'}>
+                      <CircularProgress />
+                    </Stack>
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </TableContainer>
@@ -403,7 +447,7 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers, isO
             </Stack>
 
             <Box>
-              <OfferDetails activeRow={activeRow} applicationId={applicationId} />
+              <OfferDetails activeRow={activeRow} applicationId={applicationId} savedOffers={savedOffers}/>
             </Box>
           </Box>
         </Fade>
@@ -429,13 +473,14 @@ const Offers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers, isO
 
 export default Offers;
 
-const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading }) => {
+const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading, saved }) => {
   const { provisionState } = useAuth();
   const [hideDetails, setHideDetails] = React.useState(true);
   let offer = row?._links?._self?.href.split('/');
   let offerNumber = offer[offer.length - 1];
   return (
     <>
+      {console.log('SAVEDF>>>>>>', saved)}
       <TableRow hover tabIndex={-1} key={row.id} sx={{ '& > *': { borderBottom: 'unset' } }}>
         <TableCell
           align="center"

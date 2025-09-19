@@ -9,7 +9,7 @@ import RepaymentPlanTab from './RepaymentPlanTab';
 import { calculationOfferApi, repaymentOfferApi } from '@/services/api/private';
 import { toast } from 'react-toastify';
 
-function OfferDetails({ activeRow, applicationId }) {
+function OfferDetails({ activeRow, applicationId, savedOffers }) {
   const [value, setValue] = React.useState(0);
   const [calcuationResults, setCalculationResults] = React.useState(null);
   const [repaymentPlan, setRepaymentPlan] = React.useState(null);
@@ -108,7 +108,7 @@ function OfferDetails({ activeRow, applicationId }) {
         <CalculationTab calculations={calcuationResults} loading={loading} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <DocumentsTab activeOffer={activeRow} applicationId={applicationId} />
+        <DocumentsTab activeOffer={activeRow} applicationId={applicationId} savedOffers={savedOffers}/>
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
         <RepaymentPlanTab repaymentPlan={repaymentPlan} loading={loading} activeOffer={activeRow} />

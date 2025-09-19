@@ -8,13 +8,44 @@ import React from 'react';
   /* <Link href={`/manage/documents/${applicationId}?offerId=${row?.id}`}> */
 }
 
-function DocumentsTab({ activeOffer, applicationId }) {
+function DocumentsTab({ activeOffer, applicationId, savedOffers }) {
+  console.log(
+    activeOffer,
+    savedOffers.find(
+      (item) =>
+        activeOffer?.gemerktesAngebot?.laufendeNummer == item?.offerNumber ||
+        activeOffer?.gemerktesAngebot?.laufendeNummer == item?.offerNumber?.laufendeNummerAmVorgang
+    )
+  );
+
   let url;
-  console.log(activeOffer);
+
   if (activeOffer?._links) {
     let arr = activeOffer?._links?._self?.href.split('/');
     let offerNumber = arr[arr.length - 1];
-    url = `/manage/documents/${applicationId}?integrationId=${activeOffer?.pool?.id}&caseId=${activeOffer?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${activeOffer?.ergebnislisteId}`;
+    if (!savedOffers) {
+      url = `/manage/documents/${applicationId}?integrationId=${activeOffer?.pool?.id}&caseId=${activeOffer?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${activeOffer?.ergebnislisteId}`;
+    } else {
+      if (
+        activeOffer?.gemerktesAngebot &&
+        savedOffers.find(
+          (item) =>
+            activeOffer?.gemerktesAngebot?.laufendeNummer == item?.offerNumber ||
+            activeOffer?.gemerktesAngebot?.laufendeNummer ==
+              item?.offerNumber?.laufendeNummerAmVorgang
+        )
+      ) {
+        let id = savedOffers.find(
+          (item) =>
+            activeOffer?.gemerktesAngebot?.laufendeNummer == item?.offerNumber ||
+            activeOffer?.gemerktesAngebot?.laufendeNummer ==
+              item?.offerNumber?.laufendeNummerAmVorgang
+        )?.id;
+        url = `/manage/documents/${applicationId}?offerId=${id}`;
+      } else {
+        url = `/manage/documents/${applicationId}?integrationId=${activeOffer?.pool?.id}&caseId=${activeOffer?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${activeOffer?.ergebnislisteId}`;
+      }
+    }
   } else {
     url = `/manage/documents/${applicationId}?offerId=${activeOffer?.id}`;
   }
