@@ -1,9 +1,12 @@
-import React, { act, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { RichTextEditor as MantineRichTextEditor } from '@mantine/tiptap';
 import Styles from '@/styles/pages/main.module.css';
 import { useDisclosure } from '@mantine/hooks';
+import { categories } from '@/data/catalog';
+import styles from '@/styles/pages/main.module.css';
+import classes from '@/styles/components/manTineTab.module.css';
 import {
   Box,
   Button,
@@ -18,9 +21,15 @@ import {
   Modal,
   Grid,
   Image,
-  Transition
+  Transition,
+  Switch,
+  CloseButton,
+  Menu,
+  Radio,
+  Tabs
 } from '@mantine/core';
 import {
+  createEp2DocumentSlot,
   deleteSlotDocumentAttachment,
   editDocumentSlot,
   moveDocument,
@@ -33,6 +42,7 @@ import { CircularProgress, Typography } from '@mui/material';
 import Slot from '@/views/components/atom/Slot';
 import { useRouter } from 'next/router';
 import ArrowTransfer from '@/views/components/atom/ArrowTransfer';
+import { Icon } from '@iconify/react';
 // import Image from 'next/image';
 const Actions = ({ activeDocumetSlot, slotCategories, activeDocument, moveSinglePageBtnRef }) => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -801,6 +811,10 @@ const MoveAllDocument = ({
   close,
   documents
 }) => {
+  const [checked, setChecked] = useState(false);
+  const [selectedDoc, setSelectedDoc] = React.useState(null);
+  const [choosenDoc, setChoosenDoc] = React.useState(null);
+
   const [moveInto, setMoveInto] = useState(null);
   const [moveToDetails, setMoveToDetails] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -808,6 +822,7 @@ const MoveAllDocument = ({
   const { id } = router.query;
   const dispatch = useDispatch();
   const [showFirst, setShowFirst] = useState(true);
+  const [documentToDrop, setDocumentToDrop] = useState({});
   const moveSlotDocument = async () => {
     if (!moveInto) {
       toast.error('Please select a document slot to move into');
@@ -839,6 +854,55 @@ const MoveAllDocument = ({
         setLoading(false);
       }, 3000);
     }
+  };
+
+  const handleCtaegorySelect = (e) => {
+    let value = JSON.parse(e.target.value);
+
+    let sentData = {
+      categoryId: value?.type,
+      customerSlotGroupId: value?.id,
+      preset: {
+        id: selectedDoc?.id,
+        name: selectedDoc?.name
+      }
+    };
+
+    setDocumentToDrop(sentData);
+  };
+
+  const createNmoveSlotDocument = async () => {
+    debugger;
+    try {
+      setLoading(true);
+
+      let res = await createEp2DocumentSlot(id, documentToDrop);
+
+      if (res && res.data.success) {
+        let resp = await moveDocument('slot', {
+          loanAppId: id,
+          slotMoveFromId: activeDocumetSlot?.documentSlot?.id,
+          slotToMoveId: res.data?.data?.id
+        });
+        5;
+
+        if (resp && resp?.data?.success && !res?.data?.error) {
+          setTimeout(() => {
+            dispatch(setFetchLoading(true));
+            toast.success('Document moved successfully');
+            close();
+          }, 3000);
+        } else {
+          toast.error(res?.data?.error?.message || 'Failed to move document');
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleTabChange = (e) => {
+    setChecked(e === 'true');
   };
 
   return (
@@ -929,9 +993,18 @@ const MoveAllDocument = ({
         </Grid.Col>
         <Grid.Col span={5}>
           <Flex direction={'row'} justify={'space-between'} align={'center'}>
-            <Text fs={'sm'} fw={500}>
-              Dokumentenliste
-            </Text>
+            <Box>
+              <Tabs
+                variant="unstyled"
+                value={checked.toString()}
+                classNames={classes}
+                onChange={handleTabChange}>
+                <Tabs.List grow>
+                  <Tabs.Tab value={'false'}>Dokumentenliste</Tabs.Tab>
+                  <Tabs.Tab value={'true'}>Katalog</Tabs.Tab>
+                </Tabs.List>
+              </Tabs>
+            </Box>
             <div>
               {moveInto && (
                 <Button
@@ -949,154 +1022,238 @@ const MoveAllDocument = ({
           <hr />
           {/* First div */}
           <div style={{ position: 'relative', height: '45dvh' }}>
-            <Transition mounted={showFirst} transition="scale" duration={400} timingFunction="ease">
-              {(styles) => (
-                <Box
-                  mt={'md'}
-                  mb={'lg'}
-                  style={{
-                    ...styles,
-                    height: '45dvh',
-                    overflowY: 'auto',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%'
-                  }}>
-                  {slotCategories &&
-                    slotCategories.map((slot) => {
-                      // filter out activeDocumetSlot
-                      const filteredDocs = (slot?.documentSlots || []).filter(
-                        (doc) => doc?.id !== activeDocumetSlot?.id
-                      );
+            {checked ? (
+              <>
+                {selectedDoc ? (
+                  <>
+                    <Flex direction={'row'} justify={'space-between'} align={'center'}>
+                      <Slot name={selectedDoc?.name} cursor={'default'} />
 
-                      // if no docs left, skip rendering this slot
-                      if (filteredDocs.length === 0) return null;
-                      return (
-                        <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
-                          {slot?.documentSlots && slot?.documentSlots.length > 0 && (
-                            <Text fs={'sm'} fw={500}>
-                              {slot?.name}
-                            </Text>
-                          )}
-                          {slot?.documentSlots &&
-                            slot?.documentSlots.length > 0 &&
-                            slot?.documentSlots.map((doc, index) => {
-                              if (activeDocumetSlot?.id === doc?.id) return null;
-                              return (
-                                <Box
-                                  key={doc?.id}
-                                  mt={'sm'}
-                                  style={{
-                                    cursor: 'pointer',
-                                    border:
-                                      moveInto === doc?.id
-                                        ? '2px solid var(--mantine-color-brand-5) '
-                                        : 'none',
-                                    borderRadius: '8px',
-                                    cursor: 'pointer'
-                                  }}
-                                  onClick={() => {
-                                    setMoveInto(doc?.id);
-                                    setMoveToDetails({
-                                      categoryName: slot?.name,
-                                      slotName: doc?.name
-                                    });
-                                    setShowFirst(false);
-                                  }}>
-                                  <Slot name={doc?.name} cursor={'pointer'} />
-                                </Box>
-                              );
-                            })}
-                        </Box>
-                      );
-                    })}
-                </Box>
-              )}
-            </Transition>
-            {/* Second div */}
-            <Transition
-              mounted={!showFirst}
-              transition="scale"
-              duration={400}
-              timingFunction="ease">
-              {(styles) => (
-                <div
-                  style={{
-                    ...styles,
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    width: '100%',
-                    height: 600,
-
-                    marginTop: 20
-                  }}>
-                  {moveToDetails && (
-                    <>
-                      <Text size="md" fw={500}>
-                        {moveToDetails?.categoryName}
-                      </Text>
-
-                      <Box
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          gap: '1rem',
-                          height: '285px',
-                          marginTop: '15px',
-                          padding: '2rem',
-                          borderRadius: '8px',
-                          boxShadow: '0 0 22px 0 #ccc'
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        onClick={() => {
+                          setSelectedDoc(null);
+                          setDocumentToDrop({});
                         }}>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          width={32}
-                          height={32}
-                          viewBox="0 0 16 16">
+                          width={16}
+                          height={16}
+                          viewBox="0 0 24 24">
                           <path
                             fill="currentColor"
-                            d="M10.8 0c.274 0 .537.113.726.312l3.2 3.428c.176.186.274.433.274.689V15a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zM14 5h-3.5a.5.5 0 0 1-.5-.5V1H2v14h12zm-8.5 7a.5.5 0 1 1 0-1h5a.5.5 0 1 1 0 1zm0-3a.5.5 0 0 1 0-1h5a.5.5 0 1 1 0 1z"></path>
+                            d="M19 11H7.14l3.63-4.36a1 1 0 1 0-1.54-1.28l-5 6a1 1 0 0 0-.09.15c0 .05 0 .08-.07.13A1 1 0 0 0 4 12a1 1 0 0 0 .07.36c0 .05 0 .08.07.13a1 1 0 0 0 .09.15l5 6A1 1 0 0 0 10 19a1 1 0 0 0 .64-.23a1 1 0 0 0 .13-1.41L7.14 13H19a1 1 0 0 0 0-2"></path>
                         </svg>
-                        <Text
-                          size="xl"
-                          fw={500}
-                          style={{
-                            width: '250px',
-                            hyphens: 'auto',
-                            wordBreak: 'break-all',
-                            textAlign: 'center'
-                          }}>
-                          {moveToDetails?.slotName}
-                        </Text>
-                      </Box>
-                    </>
+                      </Button>
+                    </Flex>
+                    <Box style={{ marginBlock: '1rem' }}>
+                      <Stack>
+                        {slotCategories &&
+                          slotCategories.map((cat, index) => {
+                            let match = cat?.type === selectedDoc?.type;
+
+                            if (!match) return null;
+                            return (
+                              <Radio
+                                name="acr"
+                                value={JSON.stringify(cat)}
+                                label={cat?.name}
+                                key={cat?.name}
+                                onChange={handleCtaegorySelect}
+                              />
+                            );
+                          })}
+                      </Stack>
+                    </Box>
+                  </>
+                ) : (
+                  <Katalog
+                    categories={categories}
+                    setSelectedDoc={setSelectedDoc}
+                    choosenDoc={choosenDoc}
+                    setChoosenDoc={setChoosenDoc}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <Transition
+                  mounted={showFirst}
+                  transition="scale"
+                  duration={400}
+                  timingFunction="ease">
+                  {(styles) => (
+                    <Box
+                      mt={'md'}
+                      mb={'lg'}
+                      style={{
+                        ...styles,
+                        height: '45dvh',
+                        overflowY: 'auto',
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%'
+                      }}>
+                      {slotCategories &&
+                        slotCategories.map((slot) => {
+                          // filter out activeDocumetSlot
+                          const filteredDocs = (slot?.documentSlots || []).filter(
+                            (doc) => doc?.id !== activeDocumetSlot?.id
+                          );
+
+                          // if no docs left, skip rendering this slot
+                          if (filteredDocs.length === 0) return null;
+                          return (
+                            <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
+                              {slot?.documentSlots && slot?.documentSlots.length > 0 && (
+                                <Text fs={'sm'} fw={500}>
+                                  {slot?.name}
+                                </Text>
+                              )}
+                              {slot?.documentSlots &&
+                                slot?.documentSlots.length > 0 &&
+                                slot?.documentSlots.map((doc, index) => {
+                                  if (activeDocumetSlot?.id === doc?.id) return null;
+                                  return (
+                                    <Box
+                                      key={doc?.id}
+                                      mt={'sm'}
+                                      style={{
+                                        cursor: 'pointer',
+                                        border:
+                                          moveInto === doc?.id
+                                            ? '2px solid var(--mantine-color-brand-5) '
+                                            : 'none',
+                                        borderRadius: '8px',
+                                        cursor: 'pointer'
+                                      }}
+                                      onClick={() => {
+                                        setMoveInto(doc?.id);
+                                        setMoveToDetails({
+                                          categoryName: slot?.name,
+                                          slotName: doc?.name
+                                        });
+                                        setShowFirst(false);
+                                      }}>
+                                      <Slot name={doc?.name} cursor={'pointer'} />
+                                    </Box>
+                                  );
+                                })}
+                            </Box>
+                          );
+                        })}
+                    </Box>
                   )}
-                </div>
-              )}
-            </Transition>
+                </Transition>
+                {/* Second div */}
+                <Transition
+                  mounted={!showFirst}
+                  transition="scale"
+                  duration={400}
+                  timingFunction="ease">
+                  {(styles) => (
+                    <div
+                      style={{
+                        ...styles,
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        width: '100%',
+                        height: 600,
+
+                        marginTop: 20
+                      }}>
+                      {moveToDetails && (
+                        <>
+                          <Text size="md" fw={500}>
+                            {moveToDetails?.categoryName}
+                          </Text>
+
+                          <Box
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'center',
+                              alignItems: 'center',
+                              gap: '1rem',
+                              height: '285px',
+                              marginTop: '15px',
+                              padding: '2rem',
+                              borderRadius: '8px',
+                              boxShadow: '0 0 22px 0 #ccc'
+                            }}>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={32}
+                              height={32}
+                              viewBox="0 0 16 16">
+                              <path
+                                fill="currentColor"
+                                d="M10.8 0c.274 0 .537.113.726.312l3.2 3.428c.176.186.274.433.274.689V15a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zM14 5h-3.5a.5.5 0 0 1-.5-.5V1H2v14h12zm-8.5 7a.5.5 0 1 1 0-1h5a.5.5 0 1 1 0 1zm0-3a.5.5 0 0 1 0-1h5a.5.5 0 1 1 0 1z"></path>
+                            </svg>
+                            <Text
+                              size="xl"
+                              fw={500}
+                              style={{
+                                width: '250px',
+                                hyphens: 'auto',
+                                wordBreak: 'break-all',
+                                textAlign: 'center'
+                              }}>
+                              {moveToDetails?.slotName}
+                            </Text>
+                          </Box>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </Transition>
+              </>
+            )}
           </div>
         </Grid.Col>
       </Grid>
       <hr />
-      <Flex direction="row" justify="end" align="center" mt={'md'} gap={10}>
+      <Flex
+        direction="row"
+        justify="end"
+        align="center"
+        mt={'md'}
+        gap={10}
+        style={{ position: 'sticky', bottom: 0 }}>
         <Button variant="outline" onClick={close}>
           Abbrechen
         </Button>
-        <Button onClick={moveSlotDocument} disabled={!moveInto || loading}>
-          Verschieben {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
-        </Button>
+        {checked ? (
+          <Button onClick={createNmoveSlotDocument} disabled={loading}>
+            Erstellen & Verschieben{' '}
+            {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
+          </Button>
+        ) : (
+          <Button onClick={moveSlotDocument} disabled={!moveInto || loading}>
+            Verschieben {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
+          </Button>
+        )}
       </Flex>
     </>
   );
 };
 
-const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentPage, close }) => {
+const MoveSingleDocument = ({
+  slotCategories,
+  activeDocumetSlot,
+  activeDocumentPage,
+  close,
+  documents
+}) => {
+  const [checked, setChecked] = useState(false);
+  const [selectedDoc, setSelectedDoc] = React.useState(null);
+  const [choosenDoc, setChoosenDoc] = React.useState(null);
   const [moveInto, setMoveInto] = useState(null);
   const [moveToDetails, setMoveToDetails] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -1104,6 +1261,7 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
   const { id } = router.query;
   const dispatch = useDispatch();
   const [showFirst, setShowFirst] = useState(true);
+  const [documentToDrop, setDocumentToDrop] = useState({});
 
   const moveSlotDocument = async () => {
     if (!moveInto) {
@@ -1137,6 +1295,56 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
       }, 3000);
     }
   };
+
+  const handleCtaegorySelect = (e) => {
+    let value = JSON.parse(e.target.value);
+
+    let sentData = {
+      categoryId: value?.type,
+      customerSlotGroupId: value?.id,
+      preset: {
+        id: selectedDoc?.id,
+        name: selectedDoc?.name
+      }
+    };
+
+    setDocumentToDrop(sentData);
+  };
+
+  const createNmoveSlotDocument = async () => {
+    debugger;
+    try {
+      setLoading(true);
+
+      let res = await createEp2DocumentSlot(id, documentToDrop);
+
+      if (res && res.data.success) {
+        let resp = await moveDocument('page', {
+          loanAppId: id,
+          pageId: activeDocumentPage?.id,
+          slotToMoveId: res.data?.data?.id
+        });
+        5;
+
+        if (resp && resp?.data?.success && !res?.data?.error) {
+          setTimeout(() => {
+            dispatch(setFetchLoading(true));
+            toast.success('Document moved successfully');
+            close();
+          }, 3000);
+        } else {
+          toast.error(res?.data?.error?.message || 'Failed to move document');
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleTabChange = (e) => {
+    setChecked(e === 'true');
+  };
+
   return (
     <>
       <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} style={{ overflow: 'hidden' }}>
@@ -1160,7 +1368,7 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
               alt="page"
               style={{
                 width: '100%',
-                height: 'auto',
+                maxHeight: '33vh',
                 borderBottomLeftRadius: '6px',
                 borderBottomRightRadius: '6px'
               }}
@@ -1179,9 +1387,18 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
         </Grid.Col>
         <Grid.Col span={5}>
           <Flex direction={'row'} justify={'space-between'} align={'center'}>
-            <Text fs={'sm'} fw={500}>
-              Dokumentenliste
-            </Text>
+            <Box>
+              <Tabs
+                variant="unstyled"
+                value={checked.toString()}
+                classNames={classes}
+                onChange={handleTabChange}>
+                <Tabs.List grow>
+                  <Tabs.Tab value={'false'}>Dokumentenliste</Tabs.Tab>
+                  <Tabs.Tab value={'true'}>Katalog</Tabs.Tab>
+                </Tabs.List>
+              </Tabs>
+            </Box>
             <div>
               {moveInto && (
                 <Button
@@ -1199,148 +1416,466 @@ const MoveSingleDocument = ({ slotCategories, activeDocumetSlot, activeDocumentP
           <hr />
           {/* First div */}
           <div style={{ position: 'relative', height: '45dvh' }}>
-            <Transition mounted={showFirst} transition="scale" duration={400} timingFunction="ease">
-              {(styles) => (
-                <Box
-                  mt={'md'}
-                  mb={'lg'}
-                  style={{
-                    ...styles,
-                    height: '45dvh',
-                    overflowY: 'auto',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%'
-                  }}>
-                  {slotCategories &&
-                    slotCategories.length > 0 &&
-                    slotCategories
-                      .filter(
-                        (slot) =>
-                          slot?.documentSlots &&
-                          Array.isArray(slot?.documentSlots) &&
-                          slot?.documentSlots.length > 0
-                      )
-                      .map((slot) => {
-                        return (
-                          <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
-                            <Text fs={'sm'} fw={500}>
-                              {slot?.name}
-                            </Text>
-                            {slot?.documentSlots &&
-                              slot?.documentSlots.length > 0 &&
-                              slot?.documentSlots.map((doc) => {
-                                if (activeDocumetSlot?.id === doc?.id) return null;
-                                return (
-                                  <Box
-                                    key={doc?.id}
-                                    mt={'sm'}
-                                    style={{
-                                      cursor: 'pointer',
-                                      border:
-                                        moveInto === doc?.id
-                                          ? '2px solid var(--mantine-color-brand-5) '
-                                          : 'none',
-                                      borderRadius: '8px',
-                                      cursor: 'pointer'
-                                    }}
-                                    onClick={() => {
-                                      setMoveInto(doc?.id);
-                                      setMoveToDetails({
-                                        categoryName: slot?.name,
-                                        slotName: doc?.name
-                                      });
-                                      setShowFirst(false);
-                                    }}>
-                                    <Slot name={doc?.name} cursor={'pointer'} />
-                                  </Box>
-                                );
-                              })}
-                          </Box>
-                        );
-                      })}
-                </Box>
-              )}
-            </Transition>
-            {/* Second div */}
-            <Transition
-              mounted={!showFirst}
-              transition="scale"
-              duration={400}
-              timingFunction="ease">
-              {(styles) => (
-                <div
-                  style={{
-                    ...styles,
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    width: '100%',
-                    height: 600,
+            {checked ? (
+              <>
+                {selectedDoc ? (
+                  <>
+                    <Flex direction={'row'} justify={'space-between'} align={'center'}>
+                      <Slot name={selectedDoc?.name} cursor={'default'} />
 
-                    marginTop: 20
-                  }}>
-                  {moveToDetails && (
-                    <>
-                      <Text size="md" fw={500}>
-                        {moveToDetails?.categoryName}
-                      </Text>
-
-                      <Box
-                        style={{
-                          display: 'flex',
-                          flexDirection: 'column',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          gap: '1rem',
-                          height: '285px',
-                          marginTop: '15px',
-                          padding: '2rem',
-                          borderRadius: '8px',
-                          boxShadow: '0 0 22px 0 #ccc'
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        onClick={() => {
+                          setSelectedDoc(null);
+                          setDocumentToDrop({});
                         }}>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          width={32}
-                          height={32}
-                          viewBox="0 0 16 16">
+                          width={16}
+                          height={16}
+                          viewBox="0 0 24 24">
                           <path
                             fill="currentColor"
-                            d="M10.8 0c.274 0 .537.113.726.312l3.2 3.428c.176.186.274.433.274.689V15a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zM14 5h-3.5a.5.5 0 0 1-.5-.5V1H2v14h12zm-8.5 7a.5.5 0 1 1 0-1h5a.5.5 0 1 1 0 1zm0-3a.5.5 0 0 1 0-1h5a.5.5 0 1 1 0 1z"></path>
+                            d="M19 11H7.14l3.63-4.36a1 1 0 1 0-1.54-1.28l-5 6a1 1 0 0 0-.09.15c0 .05 0 .08-.07.13A1 1 0 0 0 4 12a1 1 0 0 0 .07.36c0 .05 0 .08.07.13a1 1 0 0 0 .09.15l5 6A1 1 0 0 0 10 19a1 1 0 0 0 .64-.23a1 1 0 0 0 .13-1.41L7.14 13H19a1 1 0 0 0 0-2"></path>
                         </svg>
-                        <Text
-                          size="xl"
-                          fw={500}
-                          style={{
-                            width: '250px',
-                            hyphens: 'auto',
-                            wordBreak: 'break-all',
-                            textAlign: 'center'
-                          }}>
-                          {moveToDetails?.slotName}
-                        </Text>
-                      </Box>
-                    </>
+                      </Button>
+                    </Flex>
+                    <Box style={{ marginBlock: '1rem' }}>
+                      <Stack>
+                        {slotCategories &&
+                          slotCategories.map((cat, index) => {
+                            let match = cat?.type === selectedDoc?.type;
+
+                            if (!match) return null;
+                            return (
+                              <Radio
+                                name="acr"
+                                value={JSON.stringify(cat)}
+                                label={cat?.name}
+                                key={cat?.name}
+                                onChange={handleCtaegorySelect}
+                              />
+                            );
+                          })}
+                      </Stack>
+                    </Box>
+                  </>
+                ) : (
+                  <Katalog
+                    categories={categories}
+                    setSelectedDoc={setSelectedDoc}
+                    choosenDoc={choosenDoc}
+                    setChoosenDoc={setChoosenDoc}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <Transition
+                  mounted={showFirst}
+                  transition="scale"
+                  duration={400}
+                  timingFunction="ease">
+                  {(styles) => (
+                    <Box
+                      mt={'md'}
+                      mb={'lg'}
+                      style={{
+                        ...styles,
+                        height: '45dvh',
+                        overflowY: 'auto',
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%'
+                      }}>
+                      {slotCategories &&
+                        slotCategories.map((slot) => {
+                          // filter out activeDocumetSlot
+                          const filteredDocs = (slot?.documentSlots || []).filter(
+                            (doc) => doc?.id !== activeDocumetSlot?.id
+                          );
+
+                          // if no docs left, skip rendering this slot
+                          if (filteredDocs.length === 0) return null;
+                          return (
+                            <Box key={slot?.id} mb={'sm'} style={{ marginRight: '10px' }}>
+                              {slot?.documentSlots && slot?.documentSlots.length > 0 && (
+                                <Text fs={'sm'} fw={500}>
+                                  {slot?.name}
+                                </Text>
+                              )}
+                              {slot?.documentSlots &&
+                                slot?.documentSlots.length > 0 &&
+                                slot?.documentSlots.map((doc, index) => {
+                                  if (activeDocumetSlot?.id === doc?.id) return null;
+                                  return (
+                                    <Box
+                                      key={doc?.id}
+                                      mt={'sm'}
+                                      style={{
+                                        cursor: 'pointer',
+                                        border:
+                                          moveInto === doc?.id
+                                            ? '2px solid var(--mantine-color-brand-5) '
+                                            : 'none',
+                                        borderRadius: '8px',
+                                        cursor: 'pointer'
+                                      }}
+                                      onClick={() => {
+                                        setMoveInto(doc?.id);
+                                        setMoveToDetails({
+                                          categoryName: slot?.name,
+                                          slotName: doc?.name
+                                        });
+                                        setShowFirst(false);
+                                      }}>
+                                      <Slot name={doc?.name} cursor={'pointer'} />
+                                    </Box>
+                                  );
+                                })}
+                            </Box>
+                          );
+                        })}
+                    </Box>
                   )}
-                </div>
-              )}
-            </Transition>
+                </Transition>
+                {/* Second div */}
+                <Transition
+                  mounted={!showFirst}
+                  transition="scale"
+                  duration={400}
+                  timingFunction="ease">
+                  {(styles) => (
+                    <div
+                      style={{
+                        ...styles,
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        width: '100%',
+                        height: 600,
+
+                        marginTop: 20
+                      }}>
+                      {moveToDetails && (
+                        <>
+                          <Text size="md" fw={500}>
+                            {moveToDetails?.categoryName}
+                          </Text>
+
+                          <Box
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'center',
+                              alignItems: 'center',
+                              gap: '1rem',
+                              height: '285px',
+                              marginTop: '15px',
+                              padding: '2rem',
+                              borderRadius: '8px',
+                              boxShadow: '0 0 22px 0 #ccc'
+                            }}>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={32}
+                              height={32}
+                              viewBox="0 0 16 16">
+                              <path
+                                fill="currentColor"
+                                d="M10.8 0c.274 0 .537.113.726.312l3.2 3.428c.176.186.274.433.274.689V15a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zM14 5h-3.5a.5.5 0 0 1-.5-.5V1H2v14h12zm-8.5 7a.5.5 0 1 1 0-1h5a.5.5 0 1 1 0 1zm0-3a.5.5 0 0 1 0-1h5a.5.5 0 1 1 0 1z"></path>
+                            </svg>
+                            <Text
+                              size="xl"
+                              fw={500}
+                              style={{
+                                width: '250px',
+                                hyphens: 'auto',
+                                wordBreak: 'break-all',
+                                textAlign: 'center'
+                              }}>
+                              {moveToDetails?.slotName}
+                            </Text>
+                          </Box>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </Transition>
+              </>
+            )}
           </div>
         </Grid.Col>
       </Grid>
       <hr />
-      <Flex direction="row" justify="end" align="center" mt={'md'} gap={10}>
+      <Flex
+        direction="row"
+        justify="end"
+        align="center"
+        mt={'md'}
+        gap={10}
+        style={{ position: 'sticky', bottom: 0 }}>
         <Button variant="outline" onClick={close}>
           Abbrechen
         </Button>
-        <Button onClick={moveSlotDocument} disabled={!moveInto || loading}>
-          Verschieben {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
-        </Button>
+        {checked ? (
+          <Button
+            onClick={createNmoveSlotDocument}
+            disabled={loading || Object.keys(documentToDrop).length === 0}>
+            Erstellen & Verschieben{' '}
+            {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
+          </Button>
+        ) : (
+          <Button onClick={moveSlotDocument} disabled={!moveInto || loading}>
+            Verschieben {loading && <CircularProgress size={16} sx={{ marginLeft: '18px' }} />}
+          </Button>
+        )}
       </Flex>
+    </>
+  );
+};
+
+const Katalog = ({ categories, setSelectedDoc, choosenDoc, setChoosenDoc }) => {
+  const [currentSlot, setCurrentSlot] = React.useState(categories[0]);
+  const [searchValue, setSearchValue] = React.useState('');
+
+  const [opened, setOpened] = React.useState(false);
+  const [value, setValue] = React.useState(0);
+
+  const docSelectHandler = (doc) => {
+    setSelectedDoc({ ...doc, type: currentSlot?.type });
+    setChoosenDoc({ ...doc, type: currentSlot?.type });
+  };
+
+  const [searchedCatalog, setSearchCatelog] = useState(null);
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+
+  const slotChangeHandler = (type) => {
+    setCurrentSlot(categories.find((slot) => slot?.type === type) || '');
+  };
+  const categoryIcon = (type) => {
+    switch (type) {
+      case 'immobile':
+        return <Icon icon="carbon:user" width={20} />;
+      case 'antragsteller':
+        return <Icon icon="carbon:home" width={20} />;
+      case 'vorhaben':
+        return <Icon icon="mdi:home-clock-outline" width={20} />;
+
+      default:
+        break;
+    }
+  };
+
+  function filterPresets(search) {
+    const lowerSearch = search.toLowerCase();
+
+    return categories
+      .map((category) => {
+        const filteredPresets = category.presets.filter(
+          (preset) =>
+            preset.id.toLowerCase().includes(lowerSearch) ||
+            preset.name.toLowerCase().includes(lowerSearch)
+        );
+
+        return filteredPresets.length > 0 ? { ...category, presets: filteredPresets } : null;
+      })
+      .filter(Boolean);
+  }
+
+  const handleSerach = (searchString) => {
+    if (searchString.length >= 2) {
+      let result = filterPresets(searchString);
+
+      if (result && Array.isArray(result) && result.length > 0) {
+        setSearchCatelog(result);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (searchValue) {
+      handleSerach(searchValue);
+    }
+  }, [searchValue]);
+  return (
+    <>
+      <div>
+        <Stack gap={'sm'} mx={'md'} mt={'md'}>
+          <Box>
+            <Input
+              placeholder="Suchen"
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+              rightSectionPointerEvents="all"
+              rightSection={
+                <CloseButton
+                  aria-label="Clear input"
+                  onClick={() => setSearchValue('')}
+                  style={{ display: searchValue ? undefined : 'none' }}
+                />
+              }
+            />
+          </Box>
+          <Box style={{ position: 'relative' }}>
+            <Menu
+              width={'target'}
+              offset={0}
+              opened={opened}
+              onChange={setOpened}
+              disabled={searchValue}>
+              <Menu.Target>
+                <Flex
+                  direction={'row'}
+                  gap={'md'}
+                  align="center"
+                  className={
+                    searchValue ? styles.slot_drop_down_mwnu_disabled : styles.slot_drop_down_mwnu
+                  }>
+                  <Flex align={'center'}>{categoryIcon(currentSlot?.type)}</Flex>
+                  <Box>
+                    <Text c={'#fff'} fontSize={'15px'}>
+                      {currentSlot?.name}
+                    </Text>
+                  </Box>
+                  <Flex align={'center'} ml="auto">
+                    {opened && !searchValue ? (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={14.4}
+                        height={16}
+                        viewBox="0 0 1024 1280"
+                        style={{
+                          transform: 'rotate(180deg)',
+                          transition: '.2s ease-in-out'
+                        }}>
+                        <path
+                          fill="currentColor"
+                          d="M1011 480q0 13-10 23L535 969q-10 10-23 10t-23-10L23 503q-10-10-10-23t10-23l50-50q10-10 23-10t23 10l393 393l393-393q10-10 23-10t23 10l50 50q10 10 10 23"
+                          strokeWidth={32}
+                          stroke="currentColor"></path>
+                      </svg>
+                    ) : (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={14.4}
+                        height={16}
+                        viewBox="0 0 1024 1280"
+                        style={{ transition: '.2s ease-in-out' }}>
+                        <path
+                          fill="currentColor"
+                          d="M1011 480q0 13-10 23L535 969q-10 10-23 10t-23-10L23 503q-10-10-10-23t10-23l50-50q10-10 23-10t23 10l393 393l393-393q10-10 23-10t23 10l50 50q10 10 10 23"
+                          strokeWidth={32}
+                          stroke="currentColor"></path>
+                      </svg>
+                    )}
+                  </Flex>
+                </Flex>
+              </Menu.Target>
+
+              <Menu.Dropdown style={{ zIndex: 99999 }}>
+                {!searchValue &&
+                  categories.map((slot) => {
+                    return (
+                      <Menu.Item
+                        onClick={() => slotChangeHandler(slot?.type)}
+                        leftSection={categoryIcon(slot?.type)}
+                        rightSection={
+                          slot?.type === currentSlot?.type ? (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={18}
+                              height={18}
+                              viewBox="0 0 24 24">
+                              <path
+                                fill="currentColor"
+                                d="M18.71 7.21a1 1 0 0 0-1.42 0l-7.45 7.46l-3.13-3.14A1 1 0 1 0 5.29 13l3.84 3.84a1 1 0 0 0 1.42 0l8.16-8.16a1 1 0 0 0 0-1.47"></path>
+                            </svg>
+                          ) : null
+                        }
+                        key={slot?.type}>
+                        {slot?.name}
+                      </Menu.Item>
+                    );
+                  })}
+              </Menu.Dropdown>
+            </Menu>
+          </Box>
+        </Stack>
+      </div>
+      {!searchValue && currentSlot && (
+        <Box mx={'md'} my={'md'}>
+          <Stack gap={'sm'} style={{ height: '33dvh', overflowY: 'scroll', padding: '3px' }}>
+            {currentSlot?.presets.map((item) => {
+              return (
+                <div
+                  key={item?.name}
+                  onClick={() => {
+                    docSelectHandler(item);
+                  }}
+                  style={{
+                    cursor: 'pointer',
+                    borderRadius: '8px',
+                    boxShadow:
+                      choosenDoc?.id === item?.id
+                        ? ' 0 0 0px 2px var(--mantine-color-brand-5)'
+                        : 'unset'
+                  }}>
+                  <Slot name={item?.name} cursor={'pointer'} />
+                </div>
+              );
+            })}
+          </Stack>
+        </Box>
+      )}
+      {searchValue &&
+        searchedCatalog &&
+        Array.isArray(searchedCatalog) &&
+        searchedCatalog.length > 0 && (
+          <Box style={{ height: '33dvh', overflowY: 'scroll' }}>
+            {searchedCatalog.map((item) => {
+              return (
+                <Box
+                  style={{
+                    marginTop: '1.5rem',
+                    padding: '0 12px',
+                    overflowY: 'scroll'
+                  }}>
+                  <Text size="sm" fw={600} mb={4}>
+                    {item?.name}
+                  </Text>
+                  <Stack gap={'sm'} mn={3} p={'3px'}>
+                    {item?.presets.map((preset) => {
+                      return (
+                        <div
+                          key={preset?.name}
+                          style={{
+                            cursor: 'pointer',
+                            boxShadow:
+                              choosenDoc?.id === item?.id
+                                ? ' 0 0 0px 2px var(--mantine-color-brand-5)'
+                                : 'unset'
+                          }}
+                          onClick={() => {
+                            docSelectHandler(preset);
+                          }}>
+                          <Slot name={preset?.name} cursor={'pointer'} />
+                        </div>
+                      );
+                    })}
+                  </Stack>
+                </Box>
+              );
+            })}
+          </Box>
+        )}
     </>
   );
 };

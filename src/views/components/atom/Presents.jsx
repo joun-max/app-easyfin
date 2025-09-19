@@ -89,7 +89,7 @@ const Presents = ({
   return (
     <div className={styles.fixed_slot} style={{ border: border }}>
       <Box px={'sm'} py={'sm'} onContextMenu={handleContextMenu}>
-        <Grid align={'center'}>
+        <Grid align={'center'} grow gutter={{ base: 5, xs: 5, md: 5, xl: 5 }}>
           <Grid.Col span={1}>
             <Flex align={'center'}>
               <svg
@@ -158,8 +158,8 @@ const Presents = ({
               </Flex>
             )}
           </Grid.Col>
-          <Grid.Col span={1}>
-            {!editSlot && (
+          {!editSlot && (
+            <Grid.Col span={1}>
               <>
                 <div className={styles.presents_edit}>
                   <Button
@@ -180,10 +180,9 @@ const Presents = ({
                   </Button>
                 </div>
               </>
-            )}
-          </Grid.Col>
+            </Grid.Col>
+          )}
           <Grid.Col span={1}>
-            {console.log('pages', pages, status)}
             {status === 'UPLOADED' && pages && pages.length > 0 && (
               <Flex direction={'row'} align={'center'} justify={'center'}>
                 <div className={styles.dots}>

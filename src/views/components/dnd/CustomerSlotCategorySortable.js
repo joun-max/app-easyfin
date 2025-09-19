@@ -87,13 +87,19 @@ const CustomerSlotCategorySortable = ({
       // {...attributes}
       // {...listeners}
       className="Sortable">
-      <Stack key={slt?.id} className={`dropable ${styles.main_cat}`} ref={setDropableRef} gap={"sm"} mb="md">
+      <Stack
+        key={slt?.id}
+        className={`dropable ${styles.main_cat}`}
+        ref={setDropableRef}
+        gap={'sm'}
+        mb="md">
         <div className="header">
           <Flex
             direction="row"
             alignItems={'cewnter'}
             justify={'space-between'}
-            style={{ alignItems: 'center' }}>
+            style={{ alignItems: 'center' }}
+            onClick={() => setCollapseGroup((prev) => ({ ...prev, [slt?.id]: !prev[slt.id] }))}>
             <Box>
               {/* <Text fw={400} size="xs" style={{ textTransform: 'capitalize' }}>
                 {slt?.type}
@@ -103,9 +109,7 @@ const CustomerSlotCategorySortable = ({
                 {slt?.name}
               </Text>
             </Box>
-            <Box
-              style={{ cursor: 'pointer' }}
-              onClick={() => setCollapseGroup((prev) => ({ ...prev, [slt?.id]: !prev[slt.id] }))}>
+            <Box style={{ cursor: 'pointer', alignSelf: 'flex-start' }}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width={18}
@@ -113,8 +117,8 @@ const CustomerSlotCategorySortable = ({
                 viewBox="0 0 20 20"
                 style={
                   collapeGroup[slt.id]
-                    ? { transform: 'rotate(180deg)' }
-                    : { transform: 'rotate(0deg)' }
+                    ? { transform: 'rotate(180deg)', marginTop: '-11px' }
+                    : { transform: 'rotate(0deg)', marginTop: '-11px' }
                 }>
                 <g fill="currentColor">
                   <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
