@@ -30,6 +30,7 @@ const List = () => {
   const [sideDrawer, setSideDrawer] = useState(false);
   const [page, setPage] = useState(0);
   const [lastpage, setLastPage] = useState(0);
+  const [rowsPerPage, setRowsPerPage] = useState(10);
 
   // useEffect(() => {
   //   console.log(page, lastpage);
@@ -153,11 +154,11 @@ const List = () => {
   };
 
   const handlePageChange = (params) => {
-    console.log(params);
+   
     setPage(params);
 
     if (params > lastpage) {
-      console.log('paramsaaaaaaaas', params + 1);
+   
       setLastPage(params);
       fetchCustomers(params + 1);
     }

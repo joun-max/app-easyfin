@@ -130,7 +130,7 @@ const AllPartners = () => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
-    getActiveList(0, q ? q : '', limit);
+    getActiveList(0, q ? q : '', rowsPerPage);
   }, [router.query, filters, reload]);
 
   const handleActionClose = (id) => {
@@ -907,6 +907,18 @@ const AllPartners = () => {
     // }
   };
 
+  const handleRowChange = (e) => {
+    if (e) {
+      setRowsPerPage(e);
+      setPage(0);
+      let path = router.pathname;
+      let query = router.query;
+      router.push(path, { query: { ...query, limit: parseInt(e) } });
+    } else {
+      setRowsPerPage(10);
+    }
+  };
+
   return (
     <>
       <Stack direction="row" mb={5} gap={4}>
@@ -1079,6 +1091,7 @@ const AllPartners = () => {
             disableSelectionOnClick
             loading={loading}
             rowsPerPageOptions={[10, 25, 50]}
+            onPageSizeChange={handleRowChange}
             localeText={{
               MuiTablePagination: {
                 labelDisplayedRows: ({ from, to, count }) =>

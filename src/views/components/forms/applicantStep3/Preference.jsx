@@ -47,7 +47,7 @@ function Preference({ submitForms, setSubmitForms }) {
       ? applicantData?.financeRequirement?.preferences
       : initialState,
     onSubmit: (values) => {
-      console.log('values', values);
+    
       if (submitForms) {
         setApplicantData((prevState) => ({
           ...prevState,

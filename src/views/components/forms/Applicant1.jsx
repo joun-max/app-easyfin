@@ -72,7 +72,7 @@ function Applicant1({ collectData, LoanCustmerId }) {
         ranDomId = applicantData?.households?.[0]?.applicants?.firstApplicant?.referenceId;
       }
       if (submitForms) collectData('firstApplicant', { ...values, referenceId: ranDomId });
-      console.log('APPLICANT FORM SUBMITTED', submitForms, values);
+    
       // if (submitForms) {
       //   console.log('INSIDE COLLECT DATA');
       //   setApplicantData((prevState) => {
@@ -126,7 +126,7 @@ function Applicant1({ collectData, LoanCustmerId }) {
 
   useEffect(() => {
     if (submitForms) {
-      console.log('SUBMIT FORM', submitForms);
+     
       submit();
     }
     if (Object.keys(formik.errors).length > 0) {
@@ -135,7 +135,7 @@ function Applicant1({ collectData, LoanCustmerId }) {
   }, [submitForms]);
 
   const submit = () => {
-    console.log('SUBMITTED FORM');
+  
     formik.submitForm();
     
    

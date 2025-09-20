@@ -9,15 +9,6 @@ import React from 'react';
 }
 
 function DocumentsTab({ activeOffer, applicationId, savedOffers }) {
-  console.log(
-    activeOffer,
-    savedOffers.find(
-      (item) =>
-        activeOffer?.gemerktesAngebot?.laufendeNummer == item?.offerNumber ||
-        activeOffer?.gemerktesAngebot?.laufendeNummer == item?.offerNumber?.laufendeNummerAmVorgang
-    )
-  );
-
   let url;
 
   if (activeOffer?._links) {

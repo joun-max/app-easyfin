@@ -141,7 +141,7 @@ const List = () => {
 
   const getRequestList = (p, q, limit) => {
     setLoading(false);
-    partnerRequestApi(p + 1, q, filters, limit)
+    partnerRequestApi(p + 1, q, filters, limit ?? rowsPerPage)
       .then((res) => {
         if (res && res.success) {
           setRows(res.data.partnerRequests.docs);
@@ -158,7 +158,7 @@ const List = () => {
   };
   const fetchRequestList = (p, q, limit) => {
     setLoading(false);
-    partnerRequestApi(p + 1, q, filters, limit)
+    partnerRequestApi(p + 1, q, filters, limit ?? rowsPerPage)
       .then((res) => {
         if (res && res.success) {
           setRows(res.data.partnerRequests.docs);
@@ -172,6 +172,18 @@ const List = () => {
         }
       })
       .catch(() => setLoading(false));
+  };
+
+  const handleRowChange = (e) => {
+    if (e) {
+      setRowsPerPage(e);
+      setPage(0);
+      let path = router.pathname;
+      let query = router.query;
+      router.push(path, { query: { ...query, limit: parseInt(e) } });
+    } else {
+      setRowsPerPage(10);
+    }
   };
 
   const columns = [
@@ -248,7 +260,6 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <>
-           
             {row.revision === true ? (
               <Chip label="Revision" color="warning" />
             ) : row.request === true ? (
@@ -462,7 +473,8 @@ const List = () => {
             pageSize={parseInt(rowsPerPage)}
             disableSelectionOnClick
             loading={loading}
-            rowsPerPageOptions={[10, 20, 30, 40, 50]}
+            rowsPerPageOptions={[10, 25, 50]}
+            onPageSizeChange={handleRowChange}
             localeText={{
               MuiTablePagination: {
                 labelDisplayedRows: ({ from, to, count }) =>

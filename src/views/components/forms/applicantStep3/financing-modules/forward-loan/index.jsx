@@ -182,7 +182,7 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
     } else if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE
     ) {
-      console.log('PLOIUYT');
+      
       return formik.values?.annuityDetails?.repaymentRequest?.rate;
     } else {
       return formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent;
@@ -190,7 +190,7 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
   };
 
   const poperUnitShow = () => {
-    console.log(formik.values?.annuityDetails?.repaymentRequest?.['@type']);
+  
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {

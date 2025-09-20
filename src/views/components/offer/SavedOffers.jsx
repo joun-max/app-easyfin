@@ -256,7 +256,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
       if (res && res.success) {
         rows = rows.filter((item) => item?.id !== offerId);
       } else {
-        // console.log(res);
+      
         if (res && !res?.success && res?.data?.error) {
           toast.error(res?.data?.error?.message);
           return;
@@ -264,7 +264,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
         toast.error('Failed to remove saved offers');
       }
     } catch (error) {
-      // console.log(error);
+   
       toast.error(error);
     }
   }

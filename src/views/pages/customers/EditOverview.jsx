@@ -102,7 +102,7 @@ const EditOverview = ({ type, data, address, id, close }) => {
       }
     } catch (error) {
       toast.error(error);
-      console.log('CATCH ERROR ALL PARTNER', error);
+      
     }
   };
 

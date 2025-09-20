@@ -293,7 +293,7 @@ export const accountName = () => {
 };
 
 export const formatDate = (val) => {
-  // console.log('valaaa0',val,moment(val).format("DD.MM.YYYY"))
+
   return moment(val).format('DD.MM.YYYY');
 };
 
@@ -544,10 +544,7 @@ export const mergeArrayObjects = (arr1 = [], arr2 = []) => {
 };
 
 export const compareObjects = (obj1 = {}, obj2 = {}, a) => {
-  if (a) {
-    console.log(4444, 'obj1', obj1);
-    console.log(4444, 'obj2', obj2);
-  }
+
   // Step 1: Check if both inputs are valid objects
   if (typeof obj1 !== 'object' || obj1 === null || typeof obj2 !== 'object' || obj2 === null) {
     return true; // If either is not a valid object, consider them different
@@ -733,10 +730,7 @@ export const compareArrayOfObjects = (arr1 = [], arr2 = [], a = false) => {
 };
 
 export const compareArraysOfObject2 = (arr1 = [], arr2 = [], aaa) => {
-  if (aaa) {
-    console.log(33333333, 'arr1', arr1);
-    console.log(33333333, 'arr', arr2);
-  }
+
   if (!arr1 || !Array.isArray(arr1)) return true;
   if (!arr2 || !Array.isArray(arr2)) return true;
   if (arr1.length !== arr2.length) return true; // If lengths are different, there's a difference

@@ -337,7 +337,7 @@ function applicant2({ collectData, LoanCustmerId }) {
     fetchRelatedCustomer();
   }, []);
   useEffect(() => {
-    console.log(!!formik.dirty);
+
     setFormDirty(!!formik.dirty);
     if (formik.dirty && !formik.values?.referenceId) {
       createRefrenceId();

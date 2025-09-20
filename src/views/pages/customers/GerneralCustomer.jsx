@@ -54,7 +54,7 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
       }
     } catch (error) {
       toast.error(error);
-      console.log('CATCH ERROR ALL PARTNER', error);
+      
     } finally {
       setLoading(false);
     }

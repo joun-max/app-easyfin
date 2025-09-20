@@ -142,7 +142,7 @@ const List = () => {
 
   const getInvitesListList = (p) => {
     setLoading(true);
-    partnerInvitesApi(p + 1, q, rowsPerPage)
+    partnerInvitesApi(p + 1, q, limit ?? rowsPerPage)
       .then((res) => {
         if (res && res.success) {
           setTotalRow(res?.data?.invitedPartners?.totalDocs);
@@ -158,7 +158,7 @@ const List = () => {
   };
   const fetchInvitesListList = (p) => {
     setLoading(true);
-    partnerInvitesApi(p, q, rowsPerPage)
+    partnerInvitesApi(p, q, limit ?? rowsPerPage)
       .then((res) => {
         if (res && res.success) {
           setTotalRow(res?.data?.invitedPartners?.totalDocs);
@@ -521,6 +521,18 @@ const List = () => {
     }
   };
 
+  const handleRowChange = (e) => {
+    if (e) {
+      setRowsPerPage(e);
+      setPage(0);
+      let path = route.pathname;
+      let query = route.query;
+      route.push(path, { query: { ...query, limit: parseInt(e) } });
+    } else {
+      setRowsPerPage(10);
+    }
+  };
+
   return (
     <>
       <Stack direction="row" justifyContent="space-between" mb={5}>
@@ -597,7 +609,8 @@ const List = () => {
             pageSize={rowsPerPage}
             disableSelectionOnClick
             loading={loading}
-            rowsPerPageOptions={[]}
+            rowsPerPageOptions={[10, 25, 50]}
+            onPageSizeChange={handleRowChange}
             localeText={{
               MuiTablePagination: {
                 labelDisplayedRows: ({ from, to, count }) =>

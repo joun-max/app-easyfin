@@ -37,7 +37,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
       userData: localStorage.getItem('userData'),
       accessToken: localStorage.getItem('accessToken')
     };
-    console.log('refFramce', refFramce, message);
+   
     // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
     refFramce.current.contentWindow.postMessage(message, `${configs.publicURL}`);
     window.open(`${configs.publicURL}/partner/onboarding/${id}/intro`, '_blank');

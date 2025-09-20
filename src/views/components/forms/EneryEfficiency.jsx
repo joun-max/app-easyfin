@@ -13,7 +13,7 @@ function EneryEfficiency() {
     initialValues: initialState,
     //   validationSchema: Schema,
     onSubmit: (values) => {
-      console.log('values', values);
+      
     }
   });
 

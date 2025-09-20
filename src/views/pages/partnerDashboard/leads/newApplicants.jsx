@@ -201,7 +201,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       const sentFilters =
         Object.keys(filters).length > 0
           ? Object.entries(filters).reduce((acc, [key, value]) => {
-              console.log(key, value);
+              
               if (key === 'advisor' && value?.includes?.('All')) {
                 acc[key] = [];
               } else {
@@ -211,8 +211,8 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
             }, {})
           : {};
 
-      console.log(sentFilters);
-      loanApplicationApi(p + 1, q, sentFilters, rowsPerPage)
+    
+      loanApplicationApi(p + 1, q, sentFilters, limit ?? rowsPerPage)
         .then((res) => {
           if (res && res.success) {
             setViewLoading(false);
@@ -361,7 +361,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   }, [reload]);
 
   useEffect(() => {
-    console.log('EFFECT 2', q, memoizedFilters, limit, route.query, alignment);
+    
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
       debouncedGetApplications(page);
@@ -373,7 +373,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   }, [q, memoizedFilters, limit, route.query, alignment, reload]);
 
   useEffect(() => {
-    console.log('effect3', route);
     if (view === 'list') {
       setAlignment('listView');
     } else if (view === 'board') {

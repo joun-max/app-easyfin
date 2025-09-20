@@ -108,7 +108,6 @@ const Ep2ManageDocument = () => {
 
   // Utility: Find target by nested slot id
   const findTargetBySlotId = (slotId) => {
-    // return customerDocumentList.find((t) => console.log(t));
 
     return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
   };
@@ -308,7 +307,7 @@ const Ep2ManageDocument = () => {
         toast.error(res?.data?.error?.message || 'Failed to get bank document list');
       }
     } catch (error) {
-      console.log(error);
+    
       toast.error(error?.message || 'An error occurred while updating document slot ');
     } finally {
       setActionLoading(false);
@@ -566,35 +565,7 @@ const Ep2ManageDocument = () => {
           updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
         }
       }
-      // const catId = active?.data?.current?.categoryId;
-      // const currentList = customerDocumentListRef.current;
-      // console.log(currentList);
-      // const slotIndex = currentList.findIndex((item) => item?.id === catId);
-      // if (slotIndex === -1) return;
 
-      // const sortArray = currentList[slotIndex]?.documentSlots ?? [];
-
-      // if (Array.isArray(sortArray)) {
-      //   const oldIndex = sortArray.findIndex((item) => item.id === active.id);
-      //   const newIndex = sortArray.findIndex((item) => item.id === over.id);
-
-      //   if (oldIndex === -1 || newIndex === -1) return;
-
-      //   const newSortedArray = arrayMove(sortArray, oldIndex, newIndex);
-
-      //   const updatedList = [...currentList];
-      //   updatedList[slotIndex] = {
-      //     ...updatedList[slotIndex],
-      //     documentSlots: newSortedArray //  update the actual rendered field
-      //   };
-      //   setCustomerDocumentList(updatedList);
-      //   const newOrderList = newSortedArray.map((item, index) => {
-      //     item.sortOrder = 100 + index * 100;
-      //     return item;
-      //   });
-
-      //   updateSortOrderOfDocumentSlots(catId, newOrderList);
-      // }
     }
 
     setActiveDragItem(null);

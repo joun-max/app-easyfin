@@ -480,7 +480,7 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
   let offerNumber = offer[offer.length - 1];
   return (
     <>
-      {console.log('SAVEDF>>>>>>', saved)}
+     
       <TableRow hover tabIndex={-1} key={row.id} sx={{ '& > *': { borderBottom: 'unset' } }}>
         <TableCell
           align="center"

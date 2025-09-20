@@ -82,7 +82,7 @@ const ManageDocument = () => {
 
   // Utility: Find target by nested slot id
   const findTargetBySlotId = (slotId) => {
-    // return customerDocumentList.find((t) => console.log(t));
+   
 
     return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
   };
@@ -102,7 +102,7 @@ const ManageDocument = () => {
   const fetchCatalog = async () => {
     try {
       let res = await getSlotCatogories(params?.id); // TODO: dynamic companyid from user logging details
-      console.log('slotGroup', res);
+      
       if (res && res?.data?.success && !res?.data?.error) {
         setSlotCategories(res?.data?.data?.slotCategories || []);
         let copy = res?.data?.data?.slotCategories;
@@ -252,16 +252,16 @@ const ManageDocument = () => {
             // setReload((prev) => !prev);
           }
         }
-        console.log(99999999999999, response?.data?.data);
+      
         setCustomerDocumentList(response?.data?.data);
       } else {
-        console.log('sssssssssss', response);
+    
         if (response?.error?.message !== 'ALREADY_PROCESSING') {
           toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
         }
       }
     } catch (error) {
-      console.log('aaaaaaaaa', error);
+      
       toast.error(error?.message || error);
     } finally {
       dispatch(setFetchLoading(false));
@@ -327,7 +327,7 @@ const ManageDocument = () => {
     if (!owner) {
       owner = customerDocumentList.find((t) => t.id.toString() === overId.toString());
     }
-    console.log(owner);
+    
 
     // Drag n drop of slot on customer slot groups
     if (active?.data?.current?.type === 'slotGroup:presents:uploadedDocument') {
@@ -464,35 +464,7 @@ const ManageDocument = () => {
           updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
         }
       }
-      // const catId = active?.data?.current?.categoryId;
-      // const currentList = customerDocumentListRef.current;
-      // console.log(currentList);
-      // const slotIndex = currentList.findIndex((item) => item?.id === catId);
-      // if (slotIndex === -1) return;
-
-      // const sortArray = currentList[slotIndex]?.documentSlots ?? [];
-
-      // if (Array.isArray(sortArray)) {
-      //   const oldIndex = sortArray.findIndex((item) => item.id === active.id);
-      //   const newIndex = sortArray.findIndex((item) => item.id === over.id);
-
-      //   if (oldIndex === -1 || newIndex === -1) return;
-
-      //   const newSortedArray = arrayMove(sortArray, oldIndex, newIndex);
-
-      //   const updatedList = [...currentList];
-      //   updatedList[slotIndex] = {
-      //     ...updatedList[slotIndex],
-      //     documentSlots: newSortedArray //  update the actual rendered field
-      //   };
-      //   setCustomerDocumentList(updatedList);
-      //   const newOrderList = newSortedArray.map((item, index) => {
-      //     item.sortOrder = 100 + index * 100;
-      //     return item;
-      //   });
-
-      //   updateSortOrderOfDocumentSlots(catId, newOrderList);
-      // }
+   
     }
 
     setActiveDragItem(null);

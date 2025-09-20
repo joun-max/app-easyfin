@@ -27,7 +27,7 @@ function RepaymentPlanTab({ repaymentPlan, loading, activeOffer }) {
   };
   return (
     <>
-      {console.log(repaymentPlan)}
+    
       {!repaymentPlan && loading && (
         <Stack direction="column" gap={5}>
           <Box>
@@ -80,7 +80,7 @@ function RepaymentPlanTab({ repaymentPlan, loading, activeOffer }) {
               item?.zahlungen,
               item?.zahlungen[0]?.datum
             );
-            console.log(activeLoan);
+       
             return (
               <AccordianComp
                 by={'boolean'}

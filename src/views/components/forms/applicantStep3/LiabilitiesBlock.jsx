@@ -399,7 +399,7 @@ function LiabilitiesBlock() {
                           <Typography as="label" variant="label4" mb={1}>
                             Ablösen?
                           </Typography>
-                          {/* {console.log(Boolean(detach['personalLoan']?.[index]) === true)} */}
+                        
                           <RadioGroup
                             size="small"
                             row

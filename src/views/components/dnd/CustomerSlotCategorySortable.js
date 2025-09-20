@@ -32,9 +32,7 @@ const CustomerSlotCategorySortable = ({
   const addNewSlotHandler = (categoryId) => {
     setAddnew(categoryId);
   };
-  const slotEditTextChnageHandler = (e) => {
-    console.log(e);
-  };
+
 
   // const {
   //   attributes,

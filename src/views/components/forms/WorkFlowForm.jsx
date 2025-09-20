@@ -112,7 +112,7 @@ function WorkFlowForm({
                 oldIndex,
                 newIndex
             );
-            console.log(oldIndex, newIndex, moved);
+            
             formik.setFieldValue('workflowItems', moved);
         },
         [formik.values.workflowItems]
@@ -130,7 +130,7 @@ function WorkFlowForm({
                 oldIndex,
                 newIndex
             );
-            console.log(oldIndex, newIndex, moved);
+           
             formik.setFieldValue('workflowItems', moved);
         }
     }

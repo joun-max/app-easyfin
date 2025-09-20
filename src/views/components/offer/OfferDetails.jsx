@@ -100,7 +100,7 @@ function OfferDetails({ activeRow, applicationId, savedOffers }) {
           <Tab label="Tilgungspläne" {...a11yProps(3)} sx={{ textTransform: 'initial' }} />
         </Tabs>
       </Box>
-      {console.log('VALUE', value)}
+  
       <CustomTabPanel value={value} index={0}>
         <FinanceDetailsTab offer={activeRow} />
       </CustomTabPanel>

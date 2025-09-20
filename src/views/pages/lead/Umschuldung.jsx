@@ -27,7 +27,7 @@ const Umschuldung = ({ details, convertCustomer }) => {
   const [customerId, setCustomerId] = useState(null);
 
   const createCustomer = async (res) => {
-    console.log('asssssssssssssss');
+   
     try {
       setLoading(true);
       let sentData = {

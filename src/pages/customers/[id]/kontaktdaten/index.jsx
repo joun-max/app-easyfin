@@ -54,7 +54,7 @@ function Kontaktdaten(props) {
     try {
       let profile = await CustomerGetContacts(props.id);
       if (profile && profile.success) {
-        console.log(profile);
+      
         // dispatch(setSingleCustomer(profile.data.profile));
         setContacts(profile.data.contacts);
       }
@@ -177,7 +177,7 @@ function Kontaktdaten(props) {
 
   const removeContact = async () => {
     setLoading(true);
-    console.log(contactToDelete);
+   
     try {
       let res = await DeleteContact(props.id, contactToDelete._id);
       if (res && res.success) {

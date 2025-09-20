@@ -42,7 +42,7 @@ function AddNewProject({ id, setReload, close }) {
     initialValues: initialValue,
     validationSchema: validation,
     onSubmit: (values) => {
-      console.log('dddd');
+
       submitProject(values);
     }
   });

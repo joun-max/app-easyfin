@@ -229,7 +229,6 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   function onDragStart(event) {
-    console.log('drah start', event);
     if (event.active.data.current?.type === 'Column') {
       setActiveColumn(event.active.data.current.column);
       return;
@@ -270,19 +269,11 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
         console.error(error);
         toast.error('Somthing went wrong on stage change');
       }
-
-      // setTasks((tasks) => {
-      //   tasks[activeIndex].stage = overId;
-      //   console.log('DROPPING TASK OVER COLUMN', { activeIndex });
-      //   return arrayMove(tasks, activeIndex, activeIndex);
-      // });
     }
 
     const isActiveAColumn = active.data.current?.type === 'Column';
 
     if (!isActiveAColumn) return;
-
-    console.log('DRAG END');
 
     setColumns((columns) => {
       const activeColumnIndex = columns.findIndex((col) => col.id === activeId);
@@ -307,25 +298,23 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
   }
 
   async function onDragOver(event) {
-    console.log('drafg over');
     const { active, over } = event;
-    if (!over) return;
-    console.log(event);
+
     const activeId = active.id;
     const overId = over.id;
-    console.log(activeId, overId);
+
     if (activeId === overId) return;
 
     const isActiveATask = active.data.current?.type === 'Task';
     const isOverATask = over.data.current?.type === 'Task';
 
     if (!isActiveATask) return;
-    console.log(tasks);
+
     // Im dropping a Task over another Task
     if (isActiveATask && isOverATask) {
       const activeIndex = tasks.findIndex((t) => t._id === activeId);
       const overIndex = tasks.findIndex((t) => t._id === overId);
-      console.log(activeIndex, overIndex);
+
       setTasks((tasks) => {
         if (tasks[activeIndex].stage != tasks[overIndex].stage) {
           tasks[activeIndex].stage = tasks[overIndex].stage;
@@ -333,7 +322,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
           return arrayMove(tasks, activeIndex, overIndex - 1);
         }
-        console.log('return', arrayMove(tasks, activeIndex, overIndex));
+       
         changeOrder(arrayMove(tasks, activeIndex, overIndex));
         return arrayMove(tasks, activeIndex, overIndex);
       });
@@ -358,7 +347,7 @@ function KanbanBoard({ q = '', filters = [], rowsPerPage = 25 }) {
 
       setTasks((tasks) => {
         tasks[activeIndex].stage = overId;
-        console.log('DROPPING TASK OVER COLUMN', { activeIndex });
+        
         return arrayMove(tasks, activeIndex, activeIndex);
       });
     }

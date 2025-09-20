@@ -86,7 +86,7 @@ function Companies() {
       userData: localStorage.getItem('userData'),
       accessToken: localStorage.getItem('accessToken')
     };
-    console.log('refFramce', refFramce, message);
+    
     // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
     refFramce.current.contentWindow.postMessage(message, `${configs.publicURL}`);
     window.location.href = `${configs.publicURL}/partner/onboarding/${item.profileId}/intro`;

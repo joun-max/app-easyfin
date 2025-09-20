@@ -82,7 +82,7 @@ function LeadForm({ close, reload }) {
             reload((prev) => !prev);
           }, 1200);
         } else {
-          console.log(res.data.error.code);
+      
           if (res.data.error.code === 'ALREADY_INVITED') {
             toast.error(res.data.error.message, {
               position: toast.POSITION.BOTTOM_LEFT

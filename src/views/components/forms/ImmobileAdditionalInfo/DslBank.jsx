@@ -59,13 +59,11 @@ const DslBank = ({ submitForms, setSubmitForms }) => {
       handleSubmit(values);
     }
   });
-  useEffect(() => {
-    console.log('applicantData on load', applicantData);
-  }, []);
+
   const handleSubmit = (values) => {
-    console.log('Before updating:', applicantData);
+   
     setApplicantData((prevState) => {
-      console.log('OPRVSTE0', prevState);
+     
       const existingProviders =
         prevState.financeObject?.immobilie?.additionalInformation
           ?.additionalInformationProProductProvider || [];

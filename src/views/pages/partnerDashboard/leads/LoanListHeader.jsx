@@ -583,7 +583,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             </FormHelperText>
           </FormControl>
         </FormControl>
-        {console.log('filters', filters)}
+     
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             Stage

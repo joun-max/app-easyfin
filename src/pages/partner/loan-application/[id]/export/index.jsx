@@ -135,13 +135,13 @@ function LoanApplication({ id }) {
 
   // function to add child to sate from server
   const setChildren = (data, importD) => {
-    console.log(caseid, integrationid);
+   
     if (caseid && integrationid && importD) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
 
       let mergeData = mergeArraysWithDiffrences(serverData, thirdPartyData);
-      console.log('mergeDat', mergeData);
+     
       mergeData.map((child, index) => {
         setIsChild(true);
         const childs = {
@@ -331,7 +331,7 @@ function LoanApplication({ id }) {
   };
 
   useEffect(() => {
-    // console.log('TRUE', , submitForms, applicantData);
+   
     if (submitForms) {
       setSaving(true);
       setSubmitForms(false);

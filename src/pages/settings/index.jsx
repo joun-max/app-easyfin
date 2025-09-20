@@ -38,7 +38,7 @@ function Settings(props) {
           }
         })
         .catch(() => {
-          console.log('CATCH ERRORS');
+          
           setLoading((prev) => ({ ...prev, europace: false }));
         });
     }, 500);

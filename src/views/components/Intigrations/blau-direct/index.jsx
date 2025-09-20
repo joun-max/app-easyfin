@@ -17,17 +17,12 @@ import {
 } from '@mui/material';
 import { styled } from '@mui/system';
 import { Switch, switchClasses } from '@mui/base/Switch';
-import Image from 'next/image';
+
 import React, { useEffect, useState } from 'react';
 import BlauDirect from '@/images/blauDirekt.svg';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
-import { Icon } from '@iconify/react';
-import {
-  EurospaceAccountAdd,
-  EurospaceAccountDelete,
-  EurospaceIntigrationLists
-} from '@/services/api/private/Intigrations';
+
 import { ToastContainer, toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import IntigrationBox from '../IntigrationBox';
@@ -70,47 +65,6 @@ function BlauDirectIntigrations() {
       //   addEuropaceAccount(values);
     }
   });
-
-  //   const addEuropaceAccount = (value) => {
-  //     setLoading(true);
-  //     EurospaceAccountAdd(value)
-  //       .then((res) => {
-  //         if (res && res.success) {
-  //           setIntigrationAccounts((prev) => [...prev, value]);
-  //           setAccountModal(false);
-  //           formik.resetForm();
-  //           let link = res.data.redirectUrl;
-  //           window.location.href = link;
-  //         } else {
-  //           toast.error('Somthing went wrong', {
-  //             position: toast.POSITION.BOTTOM_LEFT
-  //           });
-  //         }
-  //       })
-  //       .catch(() => console.log('CATCH ERROR'));
-  //   };
-
-  //   const getEuropaceAccountList = () => {
-  //     setLoading(true);
-  //     setTimeout(() => {
-  //       EurospaceIntigrationLists()
-  //         .then((res) => {
-  //           if (res && res.success) {
-  //             setLoading(false);
-  //             setIntigrationAccounts(res.data?.integrations);
-  //             console.log('EURPPASE ACCOUNTS LISTS');
-  //           }
-  //         })
-  //         .catch(() => {
-  //           console.log('CATCH ERRORS');
-  //           setLoading(false);
-  //         });
-  //     }, 500);
-  //   };
-
-  //   useEffect(() => {
-  //     getEuropaceAccountList();
-  //   }, [reload]);
 
   const handleOpen = () => {
     setAccountModal(true);

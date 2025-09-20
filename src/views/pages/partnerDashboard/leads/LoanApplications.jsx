@@ -671,7 +671,7 @@ const LoanApplications = ({ customers, partners }) => {
         sx={{
           '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 2rem' }
         }}>
-        {console.log(activeRow)}
+        
         <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
       </Drawer>
 

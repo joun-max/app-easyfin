@@ -61,7 +61,7 @@ function FinanceForm() {
   };
 
   const submit = (data) => {
-    console.log(data);
+    
     const sendLead = {
       leadType:"finanzierungszertifikat",
       source:"kh24",
@@ -76,7 +76,7 @@ function FinanceForm() {
           headers: { "Content-Type": "application/json" },
         })
         .then((res) => {
-          console.log(res);
+          
           setSuccess(true);
           reset();
         })

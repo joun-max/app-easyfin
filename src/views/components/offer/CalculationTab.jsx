@@ -10,7 +10,7 @@ function CalculationTab({ calculations, loading }) {
   };
   return (
     <>
-      {console.log(calculations)}
+  
       {!calculations && loading && (
         <Stack direction="column" gap={5}>
           <Box>

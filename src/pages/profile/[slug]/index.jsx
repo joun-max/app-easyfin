@@ -39,7 +39,7 @@ function Profile() {
   const [expanded, setExpanded] = React.useState('panel1');
 
   const handleAccordianChange = (panel) => (event, newExpanded) => {
-    console.log(panel, newExpanded);
+
     setExpanded(newExpanded ? panel : false);
   };
 

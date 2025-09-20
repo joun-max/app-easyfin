@@ -101,7 +101,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
           applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
             ?.existingImmobilien;
         let index = property.findIndex((item) => item._id === editIndex);
-        console.log('index', index);
+        
         if (index >= 0) {
           property[index] = { ...property?.[index], ...values };
 
@@ -176,17 +176,7 @@ function PropertyForm({ closeSideBar, mode, editIndex }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {/* {console.log(
-        'mode',
-        mergeImmobileWithDifferences(
-          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien,
-          importData?.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien
-        ).find((item) => item._id === editIndex) ??
-          applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
-            ?.existingImmobilien[editIndex]
-      )} */}
+     
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
           <FieldWithTooltip

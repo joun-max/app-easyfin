@@ -30,7 +30,7 @@ function ChildrenBlock({ collectData, submitForms, setSubmitForms }) {
   const [loading, setLoading] = useState(false);
 
   const removeKeys = (arr, keysToRemove) => {
-    console.log(arr);
+    
     return arr.map((obj) =>
       Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)))
     );

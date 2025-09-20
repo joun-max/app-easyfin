@@ -102,7 +102,7 @@ const DocumentPreview = ({
       setIsDraggingFile(true);
     }
     const files = Array.from(e.dataTransfer.files);
-    console.log(files[0]);
+ 
     if (!['image/jpg', 'image/jpeg', 'image/png', 'application/pdf'].includes(files[0].type)) {
       toast.error("Unsupported file (only accepts 'jpg','jpeg','png','pdf')");
     }
@@ -324,7 +324,7 @@ const DocumentPreview = ({
                   documents &&
                   Array.isArray(documents) &&
                   documents.map((doc, index) => {
-                    console.log(doc?.mediaId?.id);
+                    
                     return (
                       <GridList
                         key={doc?.mediaId?.id}

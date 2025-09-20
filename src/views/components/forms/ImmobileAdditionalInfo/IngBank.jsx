@@ -112,7 +112,7 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
   };
 
   const handleSubmit = (values) => {
-    console.log(values);
+   
     setApplicantData((prevState) => {
       const existingProviders =
         prevState.financeObject?.immobilie?.additionalInformation
@@ -157,7 +157,7 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
 
   return (
     <>
-      {console.log('AddInfo', AddInfo)}
+      
       <Accordion expanded={expanded === 'panel1'} onChange={handleChange('panel1')}>
         <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
           <Box

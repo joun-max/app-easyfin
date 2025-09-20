@@ -187,7 +187,7 @@ function PropertyBlock({ submitForms, collectData }) {
     setEditIndex(i);
   };
   const handleNoLoans = (i) => {
-    console.log('HAVE NO LOAN');
+  
     setLoanCapture((prev) => ({ ...prev, [i]: !prev[i] }));
     setEditIndex(null);
   };
