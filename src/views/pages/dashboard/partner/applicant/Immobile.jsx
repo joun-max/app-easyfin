@@ -16,8 +16,10 @@ import ImmoFormModernization from '@/views/components/forms/applicantStep2/ImmoF
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import EneryCertificate from '@/views/components/forms/applicantStep2/EneryCertificate';
+import CustomModal from '@/views/components/Cards/CustomModal';
 
 function Immobile({ submitForms, setSubmitForms, collectData }) {
+  const [openCustomModal, setOpenCustomModal] = useState(false);
   const { applicantData, importData } = useAuth();
   const [destroyUse, setDestroyUse] = React.useState(false);
   const [haveLoans, setHaveLoans] = useState(false);
@@ -69,8 +71,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
   const formik = useFormik({
     initialValues: initialState,
     //   validationSchema: Schema,
-    onSubmit: (values) => {
-    }
+    onSubmit: (values) => {}
   });
 
   const handleCaptureLoan = () => setHaveLoans(true);
@@ -201,12 +202,15 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
             </Typography>
           </Box>
           <Box className="bg_main" mt={2} p={3}>
-            <CsTextFieldSM
+            {/* <CsTextFieldSM
               sx={{ minWidth: '300px' }}
               InputProps={{
                 endAdornment: <InputAdornment position="end">€</InputAdornment>
               }}
-            />
+            /> */}
+            <Button variant="contained" onClick={() => setOpenCustomModal(true)}>
+              Objektunterlagen bestellen{' '}
+            </Button>
           </Box>
         </Grid>
 
@@ -295,6 +299,8 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
           </ErrorBoundary>
         </Grid>
       </Grid>
+      {/* Example CustomModal */}
+      <CustomModal open={openCustomModal} onClose={() => setOpenCustomModal(false)} />
     </>
   );
 }

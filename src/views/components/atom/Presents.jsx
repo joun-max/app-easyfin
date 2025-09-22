@@ -89,7 +89,12 @@ const Presents = ({
   return (
     <div className={styles.fixed_slot} style={{ border: border }}>
       <Box px={'sm'} py={'sm'} onContextMenu={handleContextMenu}>
-        <Grid align={'center'} grow gutter={{ base: 5, xs: 5, md: 5, xl: 5 }}>
+        <Grid
+          className={styles.Custome_grid}
+          align={'center'}
+          grow
+          gutter={{ base: 5, xs: 5, md: 5, xl: 5 }}
+          style={{ flexWrap: 'nowrap !important' }}>
           <Grid.Col span={1}>
             <Flex align={'center'}>
               <svg

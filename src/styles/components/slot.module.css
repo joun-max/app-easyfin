@@ -5,6 +5,10 @@
   cursor: grab;
   user-select: none;
 }
+.Custome_grid > div {
+  flex-wrap: nowrap;
+  padding-right: 5px;
+}
 
 .fixed_slot:hover .presents_edit {
   opacity: 1;
