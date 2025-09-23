@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Icon } from '@iconify/react';
+import PC24Icon from '@/images/pc24.png';
+import BDIcon from '@/images/BD.png';
 import {
   Box,
   IconButton,
@@ -24,8 +26,19 @@ import {
   Drawer,
   TextField,
   InputLabel,
-  InputAdornment
+  InputAdornment,
+  Popper,
+  ButtonGroup,
+  ClickAwayListener,
+  MenuList,
+  Grow,
+  Modal,
+  FormControl,
+  Select,
+  FormHelperText
 } from '@mui/material';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+
 import LeadForm from '@/views/components/forms/LeadForm';
 import Translations from '@/layouts/components/Translations';
 import { customersListApi } from '@/services/api/private';
@@ -33,6 +46,7 @@ import { useRouter } from 'next/router';
 import { toast, ToastContainer } from 'react-toastify';
 import { Tab } from 'react-bootstrap';
 import moment from '@/utils/momentWithLocale';
+import RefImage from '@/images/refNumber.png';
 import {
   countries,
   dateFormat,
@@ -42,6 +56,39 @@ import {
 } from '@/utils/hepler';
 import DialogAlert from '@/views/components/DialogAlert';
 import { deleteHard, deletesoft } from '@/services/api/private/Customer';
+import {
+  BDImportCustomer,
+  PC24ImportCustomer,
+  PC24IntigrationLists
+} from '@/services/api/private/Intigrations';
+import Image from 'next/image';
+
+const options = [
+  {
+    modalTitle: 'Procheck24 Kunde import',
+    id: 'PC24',
+    menuTitle: 'Procheck24 import',
+    icon: PC24Icon
+  },
+  {
+    modalTitle: 'Blaudirekt Kunde import',
+    id: 'BD',
+    menuTitle: 'Blaudirekt import',
+    icon: BDIcon
+  }
+];
+const modalStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  background: '#fff',
+  boxShadow: '0 0 11px 0 #bbb',
+  borderRadius: '4px',
+  width: { sm: '80%', md: '40vw' },
+  zIndex: 999
+};
 
 const CustomerList = () => {
   const theme = useTheme();
@@ -51,19 +98,18 @@ const CustomerList = () => {
   const [selected, setSelected] = React.useState([]);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActinLoading] = useState(false);
+  const [formLoading, setFormLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
-  const [lastpage, setLastPage] = useState(0);
   const [page, setPage] = React.useState(0);
   const route = useRouter();
-  const { q, limit, view } = route.query;
+  const { q, limit } = route.query;
   const [rowsPerPage, setRowsPerPage] = React.useState(limit || 10);
   const [reload, setReload] = useState(false);
   const [activeRow, setActiveRow] = useState(null);
   const [sideDrawer, setSideDrawer] = useState(false);
-  const [anchorEl, setAnchorEl] = React.useState({});
   const [anchorElMenu, setAnchorElMenu] = React.useState({});
   const [anchorElContact, setAnchorElContact] = React.useState({});
-
+  const [pc24Modal, setPc24Modal] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedTelephone, setCopiedTelephone] = useState(false);
@@ -72,14 +118,47 @@ const CustomerList = () => {
   const [filters, setFilters] = useState({});
   const tableRef = useRef(null);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
+  const [open, setOpen] = React.useState(false);
+  const anchorRef = React.useRef(null);
+
+  const [selectedIntegration, setSelectedIntegration] = React.useState('');
+  const [integrations, seIntegrations] = useState([]);
+  const [integrationLoading, setIntegrationLoading] = useState(true);
+  const [selectedType, setSelectedType] = React.useState({});
+  const [integrationInputValue, setIntegrationInputValue] = React.useState('');
+  const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const handleToggle = () => {
+    setOpen((prevOpen) => !prevOpen);
+  };
+
+  const handleClose = (event) => {
+    if (anchorRef.current && anchorRef.current.contains(event.target)) {
+      return;
+    }
+
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    if (integrations.length === 0) {
+      getPC24AccountList();
+    }
+  }, []);
+
+  const handlePc24Open = (e, opt) => {
+    setPc24Modal(true);
+    setSelectedType(opt);
+    handleToggle();
+  };
+  const handlePc24Close = () => {
+    setPc24Modal(false);
+  };
 
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
   };
-  const handleActionClick = (id, event) => {
-    setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
-  };
+
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
   };
@@ -106,6 +185,62 @@ const CustomerList = () => {
     }
     setSelected([]);
   };
+
+  const getPC24AccountList = () => {
+    setIntegrationLoading(true);
+    setTimeout(() => {
+      PC24IntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setIntegrationLoading(false);
+            seIntegrations(res.data?.integrations);
+          }
+        })
+        .catch(() => {
+          setIntegrationLoading(false);
+        });
+    }, 2000);
+  };
+
+  const importPc24Customer = async () => {
+    setIsSubmitted(true);
+    setFormLoading(true);
+    if (!Boolean(selectedIntegration) || !Boolean(integrationInputValue)) {
+      setFormLoading(false);
+      return;
+    }
+    let actionId = integrationInputValue.split('-')[1];
+    let res = await PC24ImportCustomer(selectedIntegration, { actionId });
+    if (res && res.success) {
+      handlePc24Close();
+      toast.success('Customer imported successfully');
+      setReload((prev) => !prev);
+    } else {
+      toast.error('Failed to import customer');
+    }
+    setIsSubmitted(false);
+    setFormLoading(false);
+  };
+  const importBDCustomer = async () => {
+    setIsSubmitted(true);
+    setFormLoading(true);
+    if (!Boolean(integrationInputValue)) {
+      setFormLoading(false);
+      return;
+    }
+    let customerId = integrationInputValue;
+    let res = await BDImportCustomer(selectedIntegration, customerId);
+    if (res && res.success) {
+      handlePc24Close();
+      toast.success('Customer imported successfully');
+      setReload((prev) => !prev);
+    } else {
+      toast.error('Failed to import customer');
+    }
+    setIsSubmitted(false);
+    setFormLoading(false);
+  };
+
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
     if (cachedPages[newPage]) {
@@ -309,10 +444,92 @@ const CustomerList = () => {
           </Typography>
         </Box>
         <Box ml="auto">
-          <Button variant="contained" onClick={newApplicantForm} sx={{ textTransform: 'initial' }}>
-            <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
-            <Translations text="COMMON.ADD_NEW" />
-          </Button>
+          <ButtonGroup
+            variant="contained"
+            ref={anchorRef}
+            aria-label="Button group with a nested menu">
+            <Button
+              variant="contained"
+              onClick={newApplicantForm}
+              sx={{ textTransform: 'initial' }}>
+              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
+              <Translations text="COMMON.ADD_NEW" />
+            </Button>
+            {true && (
+              <Button
+                size="small"
+                aria-controls={open ? 'split-button-menu' : undefined}
+                aria-expanded={open ? 'true' : undefined}
+                aria-label="select merge strategy"
+                aria-haspopup="menu"
+                onClick={handleToggle}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="m19 9l-7 7l-7-7"></path>
+                </svg>
+              </Button>
+            )}
+          </ButtonGroup>
+          <Popper
+            sx={{ zIndex: 99, minWidth: '280px' }}
+            open={open}
+            anchorEl={anchorRef.current}
+            role={undefined}
+            transition
+            disablePortal
+            placement="bottom-end">
+            {({ TransitionProps, placement }) => (
+              <Grow {...TransitionProps}>
+                <Paper>
+                  <ClickAwayListener onClickAway={handleClose}>
+                    <MenuList id="split-button-menu" autoFocusItem>
+                      {options.map((option, index) => {
+                        if (
+                          integrations &&
+                          Array.isArray(integrations) &&
+                          integrations.length === 0 &&
+                          option?.id == 'PC24'
+                        )
+                          return null;
+                        return (
+                          <MenuItem
+                            key={option?.id}
+                            onClick={(event) => handlePc24Open(event, option)}>
+                            <Stack direction={'row'} gap={2} alignItems={'center'}>
+                              <Box
+                                sx={{
+                                  padding: '5px',
+                                  boxShadow: '0 0 11px 0 #ccc',
+                                  borderRadius: '6px'
+                                }}>
+                                <Image
+                                  src={option?.icon}
+                                  width={30}
+                                  height={30}
+                                  alt={`${option?.id_icon}`}
+                                  style={{ width: '30px' }}
+                                />
+                              </Box>
+                              <Box>
+                                <Typography as="p" variant="label1">
+                                  {option?.menuTitle}
+                                </Typography>
+                              </Box>
+                            </Stack>
+                          </MenuItem>
+                        );
+                      })}
+                    </MenuList>
+                  </ClickAwayListener>
+                </Paper>
+              </Grow>
+            )}
+          </Popper>
         </Box>
       </Stack>
 
@@ -992,6 +1209,172 @@ const CustomerList = () => {
         primaryBtnText={'WEITER'}
         action={() => deleteCustomer(activeRow?._id)}
       />
+
+      <Modal open={pc24Modal} onClose={handlePc24Close} size="large">
+        <Box sx={modalStyle}>
+          <Stack
+            direction={'row'}
+            alignItems={'center'}
+            justifyContent={'space-between'}
+            px={3}
+            pl={'2rem'}
+            py={4}
+            mb={'2.5rem'}
+            // borderBottom={'1px solid #ccc'}
+            boxShadow={'0px 2px 5px 0px #f2f2f2'}>
+            <Typography variant="h6">{selectedType?.modalTitle}</Typography>
+            <IconButton size="small" onClick={handlePc24Close}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 20 20">
+                <path
+                  fill="currentColor"
+                  d="M2.93 17.07A10 10 0 1 1 17.07 2.93A10 10 0 0 1 2.93 17.07m1.41-1.41A8 8 0 1 0 15.66 4.34A8 8 0 0 0 4.34 15.66m9.9-8.49L11.41 10l2.83 2.83l-1.41 1.41L10 11.41l-2.83 2.83l-1.41-1.41L8.59 10L5.76 7.17l1.41-1.41L10 8.59l2.83-2.83z"></path>
+              </svg>
+            </IconButton>
+          </Stack>
+          {selectedType?.id === 'PC24' && (
+            <Box mt={5} px={'2rem'} pb={'2rem'}>
+              <FormControl
+                variant="standard"
+                fullWidth
+                sx={{ marginBottom: '1.5rem' }}
+                error={isSubmitted && !Boolean(selectedIntegration)}>
+                <Typography as="p" variant="label1" mb={2}>
+                  Integration auswählen
+                </Typography>
+
+                <Select
+                  // variant="standared"
+                  value={selectedIntegration}
+                  onChange={(e) => setSelectedIntegration(e.target.value)}
+                  sx={{
+                    '& .MuiSelect-select:focus': {
+                      background: 'unset'
+                    }
+                  }}>
+                  {integrationLoading && (
+                    <MenuItem>
+                      <Stack direction={'row'} alignItems={'center'} justifyContent={'center'}>
+                        <CircularProgress />
+                      </Stack>
+                    </MenuItem>
+                  )}
+                  {!integrationLoading &&
+                    integrations.map((option, index) => (
+                      <MenuItem value={option?._id} key={option?._id}>
+                        {option?.name}
+                        <span style={{ fontSize: '12px', marginLeft: '8px' }}>
+                          ({option?.value})
+                        </span>
+                      </MenuItem>
+                    ))}
+                </Select>
+                {isSubmitted && !Boolean(selectedIntegration) && (
+                  <FormHelperText error>
+                    <Translations text="ERRORS.FEILD_REQUIRED" />
+                  </FormHelperText>
+                )}
+              </FormControl>
+              <FormControl fullWidth mt={4} error={!Boolean(integrationInputValue)}>
+                <Stack direction={'row'} alignItems={'center'} gap={2} mb={2}>
+                  <Typography as="p" variant="label1">
+                    Action Ref Id
+                  </Typography>
+                  <Box>
+                    <Tooltip
+                      placement="top"
+                      title={
+                        <Image
+                          src={RefImage}
+                          width={250}
+                          height={200}
+                          style={{ width: '100%' }}
+                          alt="exaple arf number "
+                          priority
+                        />
+                      }>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={16}
+                        height={16}
+                        viewBox="0 0 24 24">
+                        <g
+                          fill="none"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}>
+                          <circle cx={12} cy={12} r={10}></circle>
+                          <path d="M12 16v-4m0-4h.01"></path>
+                        </g>
+                      </svg>
+                    </Tooltip>
+                  </Box>
+                </Stack>
+                <TextField
+                  variant="standard"
+                  placeholder="RK-6573826"
+                  value={integrationInputValue}
+                  onChange={(e) => setIntegrationInputValue(e.target.value)}
+                  error={isSubmitted && !Boolean(integrationInputValue)}
+                  helperText={
+                    isSubmitted &&
+                    !Boolean(integrationInputValue) && <Translations text="ERRORS.FEILD_REQUIRED" />
+                  }
+                />
+              </FormControl>
+              <Box mt={'3.5rem'}>
+                <Stack direction={'row'} justifyContent={'flex-end'} gap={4}>
+                  <Button variant="outlined" error onClick={handlePc24Close}>
+                    <Translations text="COMMON.CANCEL" />
+                  </Button>
+                  <Button variant="contained" onClick={importPc24Customer}>
+                    Importieren
+                    {formLoading && (
+                      <CircularProgress size={18} sx={{ color: '#fff', marginLeft: '10px' }} />
+                    )}
+                  </Button>
+                </Stack>
+              </Box>
+            </Box>
+          )}
+          {selectedType?.id === 'BD' && (
+            <Box mt={5} px={'2rem'} pb={'2rem'}>
+              <FormControl fullWidth mt={4} error={!Boolean(integrationInputValue)}>
+                <Stack direction={'row'} alignItems={'center'} gap={2} mb={2}>
+                  <Typography as="p" variant="label1" className="required">
+                    Kunden-Id
+                  </Typography>
+                  <Box></Box>
+                </Stack>
+                <TextField
+                  variant="standard"
+                  placeholder="5001859386"
+                  value={integrationInputValue}
+                  onChange={(e) => setIntegrationInputValue(e.target.value)}
+                  error={isSubmitted && !Boolean(integrationInputValue)}
+                  helperText={
+                    isSubmitted &&
+                    !Boolean(integrationInputValue) && <Translations text="ERRORS.FEILD_REQUIRED" />
+                  }
+                />
+              </FormControl>
+              <Box mt={'3.5rem'}>
+                <Stack direction={'row'} justifyContent={'flex-end'} gap={4}>
+                  <Button variant="outlined" error onClick={handlePc24Close}>
+                    <Translations text="COMMON.CANCEL" />
+                  </Button>
+                  <Button variant="contained" onClick={importBDCustomer}>
+                    Importieren
+                    {formLoading && (
+                      <CircularProgress size={18} sx={{ color: '#fff', marginLeft: '10px' }} />
+                    )}
+                  </Button>
+                </Stack>
+              </Box>
+            </Box>
+          )}
+        </Box>
+      </Modal>
     </>
   );
 };

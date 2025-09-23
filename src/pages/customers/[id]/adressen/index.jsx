@@ -109,16 +109,7 @@ function Adressen(props) {
             <Icon icon="ic:round-plus" width={25} /> Adresse hinzufügen
           </Button>
         </Stack>
-        <Box p={4} mt={6} sx={(theme) => ({ border: '1px solid #ccc', borderRadius: '4px' })}>
-          <Typography>Adressdatenänderungen an Gesellschaften melden</Typography>
-          <FormGroup mt={5}>
-            <FormControlLabel
-              sx={{ fontSize: '14px' }}
-              control={<Checkbox />}
-              label=" Verträge wählen"
-            />
-          </FormGroup>
-        </Box>
+
         <Box mt={6} sx={(theme) => ({ border: '1px solid #ccc', borderRadius: '4px' })}>
           <Box p={4}>
             <Stack direction="row" alignItems="center" gap={3}>

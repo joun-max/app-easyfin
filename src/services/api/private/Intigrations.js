@@ -243,3 +243,31 @@ export const PC24SilentSignin = (id) => {
       return err;
     });
 };
+export const PC24ImportCustomer = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/${id}/procheck24/export`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const BDImportCustomer = (id, customerId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/blaudirekt/${customerId}/import`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
