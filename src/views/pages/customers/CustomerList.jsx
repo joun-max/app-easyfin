@@ -152,6 +152,8 @@ const CustomerList = () => {
   };
   const handlePc24Close = () => {
     setPc24Modal(false);
+    setSelectedIntegration('');
+    setIntegrationInputValue('');
   };
 
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages

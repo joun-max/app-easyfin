@@ -35,6 +35,7 @@ import {
 } from '@/services/api/private/Intigrations';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
+import { statsDashboard } from '@/services/api/private';
 
 const MaklerDashboard = () => {
   const [collaped, setCollaped] = useState({
@@ -54,21 +55,51 @@ const MaklerDashboard = () => {
     {
       stats: '15',
       icon: 'icon-park-outline:customer',
+      type: 'CUSTOMER',
       title: <Translations text="MENU.CUSTOMERS" />
     },
     {
       stats: '5',
       icon: 'carbon:user',
+      type: 'PARTNER',
       title: <Translations text="MENU.PARTNER" />,
       avatarColor: 'success'
     },
     {
       stats: '12',
       avatarColor: 'error',
+      type: 'LOAN_APPLICATION',
       title: <Translations text="MENU.LOAN_APPLICATION" />,
       icon: 'tabler:clipboard-list'
     }
   ];
+  const [stats, setStats] = useState(statsHorizontal);
+
+  const getStats = async () => {
+    debugger;
+    try {
+      let res = await statsDashboard();
+      if (res && res.success) {
+        let statsResult = statsHorizontal.map((item) => {
+          if (item?.type === 'CUSTOMER') {
+            item.stats = res?.data?.customer;
+          }
+          if (item?.type === 'PARTNER') {
+            item.stats = res?.data?.partner;
+          }
+          if (item?.type === 'LOAN_APPLICATION') {
+            item.stats = res?.data?.loanAplication;
+          }
+
+          return item;
+        });
+
+        setStats(statsResult);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   const getEuropaceAccountList = () => {
     setTimeout(() => {
@@ -103,6 +134,7 @@ const MaklerDashboard = () => {
 
   useEffect(() => {
     getEuropaceAccountList();
+    getStats();
     setTimeout(() => {
       getPC24AccountList();
     }, 10);
@@ -167,7 +199,7 @@ const MaklerDashboard = () => {
                 <AnalyticCard title="Ranking" percentage="90" />
               </ErrorBoundary>
             </Grid>
-            {statsHorizontal.map((item) => {
+            {stats.map((item) => {
               return (
                 <Grid item xs={12} sm={12} md={4}>
                   <ErrorBoundary>

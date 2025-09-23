@@ -64,6 +64,20 @@ export const validateToken = () => {
       return err;
     });
 };
+export const statsDashboard = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/stats`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const forceValidateToken = (token) => {
   const options = {
     headers: {
