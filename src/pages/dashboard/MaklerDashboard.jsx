@@ -76,7 +76,6 @@ const MaklerDashboard = () => {
   const [stats, setStats] = useState(statsHorizontal);
 
   const getStats = async () => {
-    debugger;
     try {
       let res = await statsDashboard();
       if (res && res.success) {
