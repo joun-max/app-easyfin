@@ -15,7 +15,7 @@ function SavingBalanceForm({ closeSideBar, importData }) {
   };
   const Schema = yup.object({
     creditBalance: yup.number().required('Field is required'),
-    intIncomeYearly: yup.number().required('Field is required')
+    // intIncomeYearly: yup.number().required('Field is required')
   });
   const formik = useFormik({
     initialValues: applicantData.households?.['0']?.financialSituation?.assets
