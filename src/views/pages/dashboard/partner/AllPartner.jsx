@@ -587,14 +587,34 @@ const AllPartners = () => {
       sortable: false,
       renderCell: ({ row }) => {
         return (
-          <Tooltip title={formatAddress(row?.address)} placement="top">
-            <Typography as="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {formatAddress(row?.address)}
-              {/* {row?.address?.zipCode}, {row?.address?.city},{' '}
+          <>
+            {row?.address ? (
+              <Tooltip title={formatAddress(row?.address)} placement="top">
+                <Typography as="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {row?.address ? formatAddress(row?.address) : '-'}
+                  {/* {row?.address?.zipCode}, {row?.address?.city},{' '}
               {countries.find((item) => item.code3 === row?.address?.country)?.label} */}
-            </Typography>
-          </Tooltip>
+                </Typography>
+              </Tooltip>
+            ) : (
+              '-'
+            )}
+          </>
         );
+      }
+    },
+    {
+      field: '@type',
+      headerName: 'Role',
+      width: 180,
+      disableColumnMenu: true,
+      sortable: false,
+      renderCell: ({ row }) => {
+        if (row?.role === 'MANAGEMENT') {
+          return <Typography>Management</Typography>;
+        } else {
+          return <Typography>Makler</Typography>;
+        }
       }
     },
     {

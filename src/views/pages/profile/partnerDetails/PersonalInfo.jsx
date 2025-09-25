@@ -27,7 +27,8 @@ const PersonalInfo = ({ user, loading }) => {
               width: 95,
               height: 95,
               flexShrink: 0,
-              border: '1px solid #cfcfcf'
+              border: '1px solid #cfcfcf',
+              position: 'relative'
             }}>
             {loading ? (
               <Skeleton variant="circular" width={95} height={95} animation="wave" />
@@ -42,9 +43,8 @@ const PersonalInfo = ({ user, loading }) => {
                     : DefaultProfile
                 }
                 alt="Description"
-                width={95}
-                height={95}
-                style={{ borderRadius: '50%', objectFit: 'contain' }}
+                fill={1}
+                style={{ objectFit: 'cover' }}
                 loading="lazy"
               />
             )}
