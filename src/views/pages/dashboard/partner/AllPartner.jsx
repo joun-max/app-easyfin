@@ -43,6 +43,7 @@ import PartnerFilter from '@/views/components/PartnerFilter';
 import LocalServices from '@/services/LocalServices';
 import DialogAlert from '@/views/components/DialogAlert';
 import { UserProfileStatusEnum } from '@/utils/LoanAppEnums';
+import InvitePartner from '@/views/components/forms/InvitePartner';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -190,57 +191,6 @@ const AllPartners = () => {
     } catch (error) {
       toast.error(error);
     }
-  };
-
-  const Schema = yup.object({
-    partnerEmail: yup
-      .string()
-      .email('Invalid email')
-      .required('Feild is required')
-      .typeError('Invalid email'),
-    partnerPhone: yup.number().typeError('Invalid phone')
-  });
-
-  const formik = useFormik({
-    initialValues: { partnerEmail: '', partnerPhone: '' },
-    validationSchema: Schema,
-    onSubmit: (values) => {
-      sendInvite(values);
-      // setApplicantData({
-      //   ...applicantData,
-      //   houseHold: {
-      //     ...applicantData.houseHold,
-      //     ["applicant1"]: { ...values },
-      //   },
-      // });
-    }
-  });
-
-  const sendInvite = (data) => {
-    const email = data.partnerEmail;
-    const phone = data.partnerPhone;
-
-    sendPartnerInviteApi({ email, phone })
-      .then((res) => {
-        if (res && res.success) {
-          toast.success('Invite been sent successfully', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
-        } else if (res && res?.data?.error?.code === 'ALREADY_INVITED') {
-          toast.error(res?.data?.error?.message, {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
-        } else {
-          toast.error('Send invite failed! Try again', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
-        }
-      })
-      .catch(() => {
-        toast.error('Send invite failed! Try again', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      });
   };
 
   const switchAccount = async (roleId, userId) => {
@@ -912,10 +862,6 @@ const AllPartners = () => {
   ];
 
   const newPartner = (event) => {
-    if (event.type === 'keydown' && (event.key === 'Tab' || event.key === 'Shift')) {
-      return;
-    }
-
     setSideDrawer((prevState) => !prevState);
   };
 
@@ -1173,54 +1119,7 @@ const AllPartners = () => {
         sx={{
           '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
         }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
-          <Typography as="h6" variant="h6">
-            Invite partner
-          </Typography>
-          <IconButton onClick={newPartner}>
-            <Icon icon="carbon:close" width="24" />
-          </IconButton>
-        </Stack>
-
-        <Box mt={'1.5rem'}>
-          <form onSubmit={formik.handleSubmit}>
-            <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                Partner E-Mail
-              </Typography>
-
-              <TextField
-                name="partnerEmail"
-                type="email"
-                fullWidth
-                size="small"
-                onChange={formik.handleChange}
-                error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
-                helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
-              />
-            </FormControl>
-            <FormControl fullWidth sx={{ marginBottom: '2rem' }}>
-              <Typography as="label" variant="label1" mb={1}>
-                Partner <Translations text="COMMON.PHONE" />
-              </Typography>
-
-              <TextField
-                name="partnerPhone"
-                type="number"
-                fullWidth
-                size="small"
-                onChange={formik.handleChange}
-                error={formik.touched.partnerPhone && Boolean(formik.errors.partnerPhone)}
-                helperText={formik.touched.partnerPhone && formik.errors.partnerPhone}
-              />
-            </FormControl>
-            <Box textAlign="right" mt={'2rem'}>
-              <Button variant="contained" type="submit">
-                Senden <Icon icon="carbon:send-alt" style={{ marginLeft: '10px' }} />
-              </Button>
-            </Box>
-          </form>
-        </Box>
+        <InvitePartner close={newPartner} />
       </Drawer>
       <Backdrop open={actionLoading}>
         <CircularProgress />

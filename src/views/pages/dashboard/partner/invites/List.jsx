@@ -30,13 +30,14 @@ import {
   sendPartnerInviteApi
 } from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
-import Swal from 'sweetalert2';
+
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useRouter } from 'next/router';
 import configs from '@/configs/config';
 import Translations from '@/layouts/components/Translations';
 import { formatPhoneNumber } from '@/utils/hepler';
+import InvitePartner from '@/views/components/forms/InvitePartner';
 
 const List = () => {
   const theme = useTheme();
@@ -80,6 +81,7 @@ const List = () => {
 
       return !prevState;
     });
+    // setReload((prev) => !prev);
   };
   useEffect(() => {
     if (invite === 'partner') setSideDrawer(true);
@@ -627,57 +629,7 @@ const List = () => {
         sx={{
           '& .MuiDrawer-paper': { width: { xs: 350, sm: 450 }, padding: '1rem 1rem 2rem 1rem' }
         }}>
-        <Stack direction="row" justifyContent="space-between" alignItems="center">
-          <Typography as="h6" variant="h6">
-            Invite partner
-          </Typography>
-          <IconButton onClick={newPartner}>
-            <Icon icon="carbon:close" width="24" />
-          </IconButton>
-        </Stack>
-
-        <Box mt={'1.5rem'}>
-          <form onSubmit={formik.handleSubmit}>
-            <FormControl sx={{ marginBottom: '1rem' }} fullWidth>
-              <Typography as="label" variant="label1" mb={1}>
-                Partner E-mail
-              </Typography>
-
-              <TextField
-                name="partnerEmail"
-                type="email"
-                fullWidth
-                size="small"
-                onChange={formik.handleChange}
-                error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
-                helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
-              />
-            </FormControl>
-            <FormControl sx={{ marginBottom: '1rem' }} fullWidth>
-              <Typography as="label" variant="label1" mb={1}>
-                Partner Rufnummer
-              </Typography>
-
-              <TextField
-                name="partnerPhoneNumber"
-                type="number"
-                fullWidth
-                size="small"
-                onChange={formik.handleChange}
-                error={
-                  formik.touched.partnerPhoneNumber && Boolean(formik.errors.partnerPhoneNumber)
-                }
-                helperText={formik.touched.partnerPhoneNumber && formik.errors.partnerPhoneNumber}
-              />
-            </FormControl>
-            <Box textAlign="right" mt={'2rem'}>
-              <Button variant="contained" type="submit">
-                <Icon icon="carbon:send-alt" style={{ marginRight: '10px' }} />
-                Senden
-              </Button>
-            </Box>
-          </form>
-        </Box>
+        <InvitePartner close={newPartner} reload={setReload} />
       </Drawer>
       <Backdrop open={bloading}>
         <CircularProgress />
