@@ -176,7 +176,6 @@ const TableList = ({ list, loading, setActiveRow }) => {
 
   return (
     <>
-      {window.devLog('rows', rows)}
       <DataGrid
         getRowId={(row) => row._id}
         sx={{ height: 640 }}
