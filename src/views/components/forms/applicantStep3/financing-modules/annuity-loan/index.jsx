@@ -719,8 +719,12 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   value={formik.values?.annuityDetails?.fixedInterestInyears}
                   onChange={formik.handleChange}
                   error={
-                    formik.touched['annuityDetails.fixedInterestInyears'] &&
-                    Boolean(formik.errors['annuityDetails.fixedInterestInyears'])
+                    formik.touched['annuityDetails']?.['fixedInterestInyears'] &&
+                    Boolean(formik.errors['annuityDetails']?.['fixedInterestInyears'])
+                  }
+                  helperText={
+                    formik.touched['annuityDetails']?.['fixedInterestInyears'] &&
+                    formik.errors['annuityDetails']?.['fixedInterestInyears']
                   }
                 />
               </FieldWithTooltip>

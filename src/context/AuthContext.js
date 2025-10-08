@@ -534,12 +534,13 @@ const AuthProvider = ({ children }) => {
             total1 +
             (property?.maxAmountToBePaidOnSale
               ? property?.maxAmountToBePaidOnSale
-              : property.marketValue) -
-            getTotalMortgae(
-              property?.loanListCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_DARLEHEN'
-                ? property?.loanListCapture?.loanList
-                : []
-            );
+              : property.marketValue);
+          //   -
+          // getTotalMortgae(
+          //   property?.loanListCapture?.['@type'] === 'VORHANDENE_BESTEHENDE_DARLEHEN'
+          //     ? property?.loanListCapture?.loanList
+          //     : []
+          // );
         } else if (property.use === ExistingImmobilienUseEnum.ALS_ZUSATZSICHERHEIT) {
           total2 = total2 + property.marketValue;
         }

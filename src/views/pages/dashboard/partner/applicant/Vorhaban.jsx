@@ -209,7 +209,13 @@ function Vorhaban({ submitForms, setSubmitForms }) {
       }, 0);
     // setCaculationResults((prev) => ({ ...prev, loanAmount: sum }));aa
     let finA = getFianance();
-    setFinAmount(finA - sum);
+
+    const fin = parseFloat(finA);
+    const total = parseFloat(sum);
+
+    const diff = fin - total;
+
+    setFinAmount(isNaN(diff) ? 0 : diff.toFixed(2));
   }, [calculationResults]);
 
   const loanTypeHandler = (e) => {
@@ -548,6 +554,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               <Translations text="PLAN_OBJECT_DATA.FINANCING_REQUEST" />
             </Box>
             <Box marginLeft="auto">
+              
               {finAmount > 0 ? (
                 <>
                   <Typography color="error.main">
