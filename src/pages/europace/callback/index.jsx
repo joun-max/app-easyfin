@@ -83,6 +83,8 @@ function Callback(props) {
   return <FallbackSpinner />;
 }
 
+Callback.guestGuard = true;
+Callback.authGuard = false;
 Callback.getLayout = (page) => <BlankLayout>{page}</BlankLayout>;
 
 export default Callback;

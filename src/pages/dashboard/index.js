@@ -31,6 +31,7 @@ import { toast } from 'react-toastify';
 import { UserRoleEnum } from '@/utils/LoanAppEnums';
 import ManagementDashboard from './ManagementDashboard';
 import MaklerDashboard from './MaklerDashboard';
+import { AclSubjectEnum } from '@/configs/acl';
 
 const Dashboard = ({ role }) => {
   if (!role) {
@@ -57,3 +58,5 @@ const Dashboard = ({ role }) => {
 };
 
 export default Dashboard;
+
+Dashboard.acl = { action: 'manage', subject: AclSubjectEnum.DASHBOARD };

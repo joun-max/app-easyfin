@@ -79,7 +79,7 @@ const AppBarContent = (props) => {
         setUser({
           ...res.data.user,
           accessToken: res.data.accessToken,
-          role: 'admin'
+          role: res?.data?.user?.roleData?.role || 'CUSTOMER'
         });
         router.push('/dashboard');
         setTimeout(() => {

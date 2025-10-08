@@ -1,9 +1,10 @@
+import { AclSubjectEnum } from '@/configs/acl';
 import CustomerList from '@/views/pages/customers/CustomerList';
 import List from '@/views/pages/customers/List';
 import NewCustomer from '@/views/pages/customers/NewCustomer';
 import React from 'react';
 
-function index() {
+function Customers() {
   return (
     <>
       {/* <List /> */}
@@ -12,4 +13,6 @@ function index() {
   );
 }
 
-export default index;
+export default Customers;
+
+Customers.acl = { action: 'manage', subject: AclSubjectEnum.CUSTOMERS };

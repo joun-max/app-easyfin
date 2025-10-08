@@ -1,16 +1,23 @@
+import { AclSubjectEnum } from '@/configs/acl';
+import { subject } from '@casl/ability';
+import { sub } from 'date-fns';
+
 const navigation = () => {
   return [
     {
       title: 'MENU.HOME',
       path: '/dashboard',
       icon: 'ic:round-dashboard',
+      // action: 'read',
+      subject: AclSubjectEnum.DASHBOARD,
       view: 'ALL'
     },
     {
       title: 'MENU.LOAN_APPLICATION',
       path: '/partner/applicants',
       icon: 'ep:list',
-      view: 'ALL'
+      view: 'ALL',
+      subject: AclSubjectEnum.LOAN_APPLICATIONS
     },
     {
       title: 'MENU.PARTNER',
@@ -21,15 +28,18 @@ const navigation = () => {
       children: [
         {
           title: 'MENU.INVITES',
-          path: '/partner/invites'
+          path: '/partner/invites',
+          subject: AclSubjectEnum.PARTNER_INVITE
         },
         {
           title: 'MENU.ACTIVE_LIST',
-          path: '/partner/list'
+          path: '/partner/list',
+          subject: AclSubjectEnum.PARTNER_LIST
         },
         {
           title: 'MENU.REQUEST_LIST',
-          path: '/partner/request'
+          path: '/partner/request',
+          subject: AclSubjectEnum.PARTNER_REQUEST
         }
       ]
     },
@@ -37,7 +47,8 @@ const navigation = () => {
       title: 'MENU.CUSTOMERS',
       path: '/customers',
       icon: 'fa6-solid:users',
-      view: 'ALL'
+      view: 'ALL',
+      subject: AclSubjectEnum.CUSTOMERS
     },
 
     {
@@ -45,6 +56,7 @@ const navigation = () => {
       path: '/intermediaries',
       icon: 'heroicons:building-office-2-solid',
       view: 'ALL',
+      subject: AclSubjectEnum.BANKS,
       children: [
         {
           title: 'MENU.BANKS_MENU.BANKS',
@@ -184,7 +196,8 @@ const navigation = () => {
       title: 'MENU.SETTINGS',
       path: '/settings',
       icon: 'ant-design:setting-filled',
-      view: 'ALL'
+      view: 'ALL',
+      subject: AclSubjectEnum.SETTINGS
     }
     // {
     //   title: 'MENU.LEADS',
