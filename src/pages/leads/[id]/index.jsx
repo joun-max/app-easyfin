@@ -1,3 +1,4 @@
+import { AclSubjectEnum } from '@/configs/acl';
 import Translations from '@/layouts/components/Translations';
 import { CreateLoanApplicationApi, leadDetails } from '@/services/api/private';
 import { createNewCustomer } from '@/services/api/private/Customer';
@@ -138,5 +139,7 @@ const LeadDetails = () => {
     </>
   );
 };
+
+LeadDetails.acl = { action: 'manage', subject: AclSubjectEnum.LEADS };
 
 export default LeadDetails;

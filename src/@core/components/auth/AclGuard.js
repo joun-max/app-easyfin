@@ -25,7 +25,7 @@ const AclGuard = (props) => {
   // ** Hooks
   const auth = useAuth();
   const router = useRouter();
-  debugger;
+
   // If guestGuard is true and user is not logged in or its an error page, render the page without checking access
   if (guestGuard || router.route === '/404' || router.route === '/500' || router.route === '/') {
     return <>{children}</>;

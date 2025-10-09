@@ -29,6 +29,7 @@ import { Icon } from '@iconify/react';
 import Link from 'next/link';
 import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
+import { AclSubjectEnum } from '@/configs/acl';
 
 function Index() {
   const { setUser, setImpersonated } = useAuth();
@@ -368,6 +369,8 @@ function Index() {
     );
   }
 }
+
+Index.acl = { action: 'manage', subject: AclSubjectEnum.PARTNER_SHOW };
 
 export default Index;
 

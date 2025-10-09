@@ -29,6 +29,7 @@ import { Icon } from '@iconify/react';
 import Link from 'next/link';
 import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
+import { AclSubjectEnum } from '@/configs/acl';
 
 function Index() {
   const { setUser, setImpersonated } = useAuth();
@@ -185,7 +186,12 @@ function Index() {
           </Box>
           <Box sx={{ display: 'flex', flexDirection: 'row', gap: 5 }}>
             <IconButton onClick={(e) => handleActionClick(id, e)}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24" style={{transform: 'rotate(90deg)'}}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={28}
+                height={28}
+                viewBox="0 0 24 24"
+                style={{ transform: 'rotate(90deg)' }}>
                 <g fill="currentColor">
                   <path d="M7 14a2 2 0 1 0 0-4a2 2 0 0 0 0 4m7-2a2 2 0 1 1-4 0a2 2 0 0 1 4 0m3 2a2 2 0 1 0 0-4a2 2 0 0 0 0 4"></path>
                   <path
@@ -364,6 +370,8 @@ function Index() {
     );
   }
 }
+
+Index.acl = { action: 'manage', subject: AclSubjectEnum.PARTNER_SHOW };
 
 export default Index;
 

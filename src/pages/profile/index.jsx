@@ -119,6 +119,9 @@ function Profile() {
   );
 }
 
+Profile.acl = { action: 'manage', subject: 'all' };
+
+
 export default Profile;
 
 function CustomTabPanel(props) {

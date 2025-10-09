@@ -72,6 +72,7 @@ import AdditionalInfoMHB from '@/views/pages/dashboard/partner/applicant/Additio
 import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/AdditionalInfoING';
 import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalInfo';
 import SavedOffers from '@/views/components/offer/SavedOffers';
+import { AclSubjectEnum } from '@/configs/acl';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -1399,6 +1400,8 @@ function LoanApplication({ id }) {
     </>
   );
 }
+
+LoanApplication.acl = { action: 'manage', subject: AclSubjectEnum.LOAN_APPLICATIONS };
 
 export default LoanApplication;
 

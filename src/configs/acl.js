@@ -20,6 +20,9 @@ const defineRulesFor = (role, subject) => {
     can('manage', AclSubjectEnum.PARTNER_LIST);
     can('manage', AclSubjectEnum.PARTNER_REQUEST);
     can('manage', AclSubjectEnum.SETTINGS);
+    can('manage', AclSubjectEnum.PARTNER_SHOW);
+    can('manage', AclSubjectEnum.KANBAN);
+    can('manage', AclSubjectEnum.LEAD);
     cannot('manage', AclSubjectEnum.BANKS);
   } else if (role === UserRoleEnum.CUSTOMER) {
     can(['read'], AclSubjectEnum.DASHBOARD);
@@ -51,7 +54,10 @@ export const AclSubjectEnum = {
   PARTNER_REQUEST: 'partnerRequest',
   CUSTOMERS: 'Customers',
   BANKS: 'Banks',
-  SETTINGS: 'Settings'
+  SETTINGS: 'Settings',
+  PARTNER_SHOW: 'Partner_show',
+  KANBAN: 'Kanban',
+  LEADS: 'Lead'
 };
 
 export default defineRulesFor;
