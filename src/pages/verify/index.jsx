@@ -29,7 +29,7 @@ const Verify = ({ token }) => {
           setUser({
             ...res.data.user,
             accessToken: token,
-            role: 'admin'
+            role: res?.data?.user?.roleData?.role || 'CUSTOMER'
           });
           if (!res.data.user?.roleId) router.push('/companies');
           router.push('/dashboard');

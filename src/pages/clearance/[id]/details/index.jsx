@@ -139,7 +139,7 @@ function Index({ role }) {
         setUser({
           ...res.data.user,
           accessToken: res.data.accessToken,
-          role: 'admin'
+          role: res?.data?.user?.roleData?.role || 'CUSTOMER'
         });
 
         window.location.replace('/');

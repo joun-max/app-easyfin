@@ -91,10 +91,16 @@ const AuthProvider = ({ children }) => {
             if (res.success) {
               if (res.data.user.accountType === 'PARTNER') {
                 setLoading(false);
-                setUser({ ...res.data.user, role: 'admin' });
+                setUser({
+                  ...res.data.user,
+                  role: res?.data?.user?.roleData?.role || 'PARTNER'
+                });
                 localStorage.setItem(
                   'userData',
-                  JSON.stringify({ ...res.data.user, role: 'admin' })
+                  JSON.stringify({
+                    ...res.data.user,
+                    role: res?.data?.user?.roleData?.role || 'PARTNER'
+                  })
                 );
               } else {
                 setLoading(false);
@@ -761,9 +767,15 @@ const AuthProvider = ({ children }) => {
           ? localStorage.setItem(authConfig.storageTokenKeyName, response.data.accessToken)
           : null;
 
-        setUser({ ...response.data.data, role: 'admin' });
+        setUser({ ...response.data.data, role: res?.data?.user?.roleData?.roleName || 'CUSTOMER' });
 
-        localStorage.setItem('userData', JSON.stringify({ ...response.data.data, role: 'admin' }));
+        localStorage.setItem(
+          'userData',
+          JSON.stringify({
+            ...response.data.data,
+            role: res?.data?.user?.roleData?.roleName || 'CUSTOMER'
+          })
+        );
         localStorage.setItem('accessToken', response.data.accessToken);
 
         router.push('/partner');

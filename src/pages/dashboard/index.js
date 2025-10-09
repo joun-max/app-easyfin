@@ -32,6 +32,7 @@ import { UserRoleEnum } from '@/utils/LoanAppEnums';
 import ManagementDashboard from './ManagementDashboard';
 import MaklerDashboard from './MaklerDashboard';
 import CompanyDashboard from '@/views/pages/dashboard/company/CompanyDashboard';
+import { AclSubjectEnum } from '@/configs/acl';
 
 const Dashboard = ({ role }) => {
   if (!role) {
@@ -65,3 +66,5 @@ const Dashboard = ({ role }) => {
 };
 
 export default Dashboard;
+
+Dashboard.acl = { action: 'manage', subject: AclSubjectEnum.DASHBOARD };

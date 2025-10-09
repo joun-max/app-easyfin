@@ -19,6 +19,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
+import { AclSubjectEnum } from '@/configs/acl';
+
 
 const ExportList = ({ id }) => {
   const [loading, setLoading] = useState(true);
@@ -149,6 +151,8 @@ const ExportList = ({ id }) => {
     </>
   );
 };
+
+ExportList.acl = { action: 'manage', subject: AclSubjectEnum.LOAN_APPLICATIONS };
 
 export default ExportList;
 

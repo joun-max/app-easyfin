@@ -1,3 +1,4 @@
+import { AclSubjectEnum } from '@/configs/acl';
 import { useAuth } from '@/hooks/useAuth';
 import { allCustomerApi, partnerAllActiveApi } from '@/services/api/private';
 import ErrorBoundary from '@/services/ErrorBoundary';
@@ -76,4 +77,5 @@ const Applicants = () => {
   );
 };
 
+Applicants.acl = { action: 'manage', subject: AclSubjectEnum.LOAN_APPLICATIONS };
 export default Applicants;

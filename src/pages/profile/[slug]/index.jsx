@@ -39,7 +39,6 @@ function Profile() {
   const [expanded, setExpanded] = React.useState('panel1');
 
   const handleAccordianChange = (panel) => (event, newExpanded) => {
-
     setExpanded(newExpanded ? panel : false);
   };
 
@@ -156,6 +155,8 @@ function Profile() {
     </Container>
   );
 }
+
+Profile.acl = { action: 'manage', subject: 'all' };
 
 export default Profile;
 

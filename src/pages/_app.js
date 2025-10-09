@@ -199,6 +199,7 @@ const App = (props) => {
     <>
       {/* {path.includes('/dashboard') ? ( */}
       <CacheProvider value={emotionCache}>
+       
         <Head>
           <title>EasyFin: Das All-in-One-Baufi-Tool</title>
 

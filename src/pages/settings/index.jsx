@@ -10,6 +10,7 @@ import {
   EurospaceIntigrationLists,
   PC24IntigrationLists
 } from '@/services/api/private/Intigrations';
+import { AclSubjectEnum } from '@/configs/acl';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
@@ -38,7 +39,6 @@ function Settings(props) {
           }
         })
         .catch(() => {
-          
           setLoading((prev) => ({ ...prev, europace: false }));
         });
     }, 500);
@@ -128,6 +128,7 @@ function Settings(props) {
     </>
   );
 }
+Settings.acl = { action: 'manage', subject: AclSubjectEnum.SETTINGS };
 
 export default Settings;
 
