@@ -31,6 +31,7 @@ import { toast } from 'react-toastify';
 import { UserRoleEnum } from '@/utils/LoanAppEnums';
 import ManagementDashboard from './ManagementDashboard';
 import MaklerDashboard from './MaklerDashboard';
+import CompanyDashboard from '@/views/pages/dashboard/company/CompanyDashboard';
 
 const Dashboard = ({ role }) => {
   if (!role) {
@@ -41,6 +42,13 @@ const Dashboard = ({ role }) => {
     );
   }
 
+  if (role === UserRoleEnum.OWNER) {
+    return (
+      <ErrorBoundary>
+        <CompanyDashboard />
+      </ErrorBoundary>
+    );
+  }
   if (role === UserRoleEnum.MANAGEMENT) {
     return (
       <ErrorBoundary>
