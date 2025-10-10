@@ -43,6 +43,7 @@ import Translations from '@/layouts/components/Translations';
 
 import { useTranslation } from 'react-i18next';
 import BannerSlider from '@/views/components/BannerSlider';
+import { AccountType, UserRoleEnum } from '@/utils/userRoleEnum';
 
 const LoginNew = () => {
   const router = useRouter();
@@ -115,7 +116,10 @@ const LoginNew = () => {
       .then((res) => {
         if (res && res.success) {
           setLoging(false);
-          if (res.data.user.accountType === 'PARTNER') {
+          if (
+            res.data.user.accountType === AccountType.PARTNER ||
+            res.data.user.accountType === AccountType.COMPANY_OWNER
+          ) {
             localStorage.setItem('userData', JSON.stringify(res.data.user));
             localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
 

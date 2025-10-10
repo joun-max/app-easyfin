@@ -1,3 +1,8 @@
+export const AccountType = {
+  COMPANY_OWNER: 'COMPANY_OWNER',
+  PARTNER: 'PARTNER'
+};
+
 export const UserRoleEnum = {
   OWNER: 'OWNER',
   ADMIN: 'ADMIN',
@@ -7,5 +12,3 @@ export const UserRoleEnum = {
   TIPGIVER: 'TIPGIVER',
   MAKLER: 'MAKLER'
 };
-
-

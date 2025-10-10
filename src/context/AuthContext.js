@@ -15,6 +15,7 @@ import LocalServices from '@/services/LocalServices';
 import configs from '@/configs/config';
 import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
 import { toast } from 'react-toastify';
+import { AccountType } from '@/utils/userRoleEnum';
 
 // ** Defaults
 const defaultProvider = {
@@ -89,7 +90,10 @@ const AuthProvider = ({ children }) => {
         validateToken(storedToken)
           .then((res) => {
             if (res.success) {
-              if (res.data.user.accountType === 'PARTNER') {
+              if (
+                res.data.user.accountType === AccountType.PARTNER ||
+                res.data.user.accountType === AccountType.COMPANY_OWNER
+              ) {
                 setLoading(false);
                 setUser({
                   ...res.data.user,

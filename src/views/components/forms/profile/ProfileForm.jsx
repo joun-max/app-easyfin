@@ -677,7 +677,7 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
           </Grid>
         </Grid>
         {!disabled && (
-          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'end' }}>
+          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'start' }}>
             {!loading && (
               <Button variant="contained" type="submit" size="medium">
                 <Translations text="COMMON.SUBMIT" />

@@ -23,6 +23,7 @@ import { accountName } from '@/utils/hepler';
 import Link from 'next/link';
 import LocalServices from '@/services/LocalServices';
 import Image from 'next/image';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 // ** Styled Components
 const BadgeContentSpan = styled('span')(({ theme }) => ({
@@ -190,19 +191,21 @@ const UserDropdown = (props) => {
             </Box>
           </MenuItemStyled>
         </Link>
-        {/* <Link href="/partner/organisation-setting" style={{ display: 'block' }}>
-          <MenuItemStyled
-            sx={{ p: 0 }}
-            onClick={() => {
-              router.push('/partner/organisation-setting');
-              handleDropdownClose();
-            }}>
-            <Box sx={styles}>
-              <Icon icon="ion:business-outline" />
-              Organisation setting
-            </Box>
-          </MenuItemStyled>
-        </Link> */}
+        {user?.role === UserRoleEnum.OWNER && (
+          <Link href="/profile/company-details" style={{ display: 'block' }}>
+            <MenuItemStyled
+              sx={{ p: 0 }}
+              onClick={() => {
+                router.push('/profile/company-details');
+                handleDropdownClose();
+              }}>
+              <Box sx={styles}>
+                <Icon icon="ion:business-outline" />
+                Unternehmen
+              </Box>
+            </MenuItemStyled>
+          </Link>
+        )}
         <Link href="/partner/workflow" style={{ display: 'block' }}>
           <MenuItemStyled
             sx={{ p: 0 }}

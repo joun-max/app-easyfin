@@ -28,8 +28,10 @@ import Translations from '@/layouts/components/Translations';
 import PersonalData from '@/views/pages/profile/PersonalData';
 import AccordianComp from '@/views/components/AccordianComp';
 import Logo from '@/views/pages/profile/Logo';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
+import CompanyDetails from '@/views/pages/profile/CompanyDetails';
 
-function Profile() {
+function Profile({ role }) {
   const [loading, setLoading] = useState(false);
   const [value, setValue] = React.useState(0);
   const tabs = ['personendaten', 'vorlagen', 'provision', 'rechte', 'handel', 'informationen'];
@@ -56,6 +58,10 @@ function Profile() {
     setValue(index);
     setLoading(false);
   };
+
+  if (role === UserRoleEnum.OWNER) {
+    return <CompanyDetails />;
+  }
 
   return (
     <Container>
