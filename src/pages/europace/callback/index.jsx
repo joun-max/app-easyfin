@@ -84,7 +84,8 @@ function Callback(props) {
 }
 
 Callback.getLayout = (page) => <BlankLayout>{page}</BlankLayout>;
-
+Callback.guestGuard = true;
+Callback.authGuard = false;
 export default Callback;
 
 export async function getServerSideProps(context) {
