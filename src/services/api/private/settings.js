@@ -1,0 +1,71 @@
+import configs from '@/configs/config';
+import LocalServices from '@/services/LocalServices';
+import api from '@/libs/axios';
+import { handleError } from '../Errors';
+// Common options for axios requests
+const getAxiosOptions = () => ({
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${LocalServices.getServices('token')}`
+  },
+  timeout: 10000 // Set a timeout of 10 seconds
+});
+
+export const getCompanySettings = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .get(`${configs.api}/company/settings`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+export const updateCompanySettings = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/company/settings/update`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+
+export const updatePartnerSettings = (roleId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partner/${roleId}/settings/update`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};

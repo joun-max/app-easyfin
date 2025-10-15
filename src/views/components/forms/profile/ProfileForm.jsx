@@ -678,17 +678,19 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
         </Grid>
         {!disabled && (
           <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'start' }}>
-            {!loading && (
-              <Button variant="contained" type="submit" size="medium">
-                <Translations text="COMMON.SUBMIT" />
-              </Button>
-            )}
-            {loading && (
-              <Button variant="outlined" size="medium">
-                <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
-                <Translations text="COMMON.SUBMIT" />
-              </Button>
-            )}
+            <Box mt={5}>
+              {!loading && (
+                <Button variant="contained" type="submit" size="medium">
+                  <Translations text="COMMON.SUBMIT" />
+                </Button>
+              )}
+              {loading && (
+                <Button variant="outlined" size="medium">
+                  <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
+                  <Translations text="COMMON.SUBMIT" />
+                </Button>
+              )}
+            </Box>
           </Grid>
         )}
       </Grid>

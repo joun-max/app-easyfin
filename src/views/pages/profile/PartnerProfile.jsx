@@ -31,7 +31,7 @@ import Qualification from '@/views/pages/profile/Qualification';
 import Logo from '@/views/pages/profile/Logo';
 import { AclSubjectEnum } from '@/configs/acl';
 
-function PartnerProfile() {
+function PartnerProfile({ role }) {
   const [loading, setLoading] = useState(false);
   const [value, setValue] = React.useState(0);
   const tabs = ['personendaten', 'vorlagen', 'provision', 'rechte', 'handel', 'informationen'];
@@ -81,7 +81,7 @@ function PartnerProfile() {
                 </Tabs>
               </Box>
               <CustomTabPanel value={value} index={0}>
-                <PersonalData />
+                <PersonalData role={role} />
               </CustomTabPanel>
               <CustomTabPanel value={value} index={1}>
                 <AccordianComp id="panel2" header="Vorlagen">

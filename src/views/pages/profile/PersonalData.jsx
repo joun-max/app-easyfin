@@ -14,10 +14,11 @@ import Provision from './Provision';
 import Organization from './Organization';
 import { useRouter } from 'next/router';
 
-function PersonalData() {
+function PersonalData({ role }) {
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState(null);
   const [profileId, setProfileId] = useState(null);
+  const [permissions, setPermission] = useState({});
   const { user } = useAuth();
   const router = useRouter();
   const { q, slug } = router.query;
@@ -55,7 +56,7 @@ function PersonalData() {
       if (res && res.success) {
         setUserData(res.data.partner);
         setProfileId(res.data.profileId);
-
+        setPermission(res?.data?.permissions);
         setLoading(false);
       } else {
         toast.error('Failed to fetch profile data');
@@ -72,6 +73,7 @@ function PersonalData() {
 
   return (
     <>
+      {console.log('Role', role)}
       <AccordianComp
         expanded={expanded}
         handleChange={handleChange}
@@ -115,13 +117,16 @@ function PersonalData() {
         header="Provision">
         <Provision profileData={userData} user={user} profileId={profileId} />
       </AccordianComp>
-      <AccordianComp
-        expanded={expanded}
-        handleChange={handleChange}
-        id="unternehmen"
-        header="Unternehmen">
-        <Organization profileData={userData} user={user} profileId={profileId} />
-      </AccordianComp>
+      {!loading && permissions?.enableCompany && (
+        <AccordianComp
+          expanded={expanded}
+          handleChange={handleChange}
+          id="unternehmen"
+          header="Unternehmen">
+          <Organization profileData={userData} user={user} profileId={profileId} />
+        </AccordianComp>
+      )}
+
       <ToastContainer
         position="bottom-left"
         autoClose={5000}

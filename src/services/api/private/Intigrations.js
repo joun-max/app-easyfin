@@ -271,3 +271,19 @@ export const BDImportCustomer = (id, customerId) => {
       return err;
     });
 };
+
+// Validate procheck24 api key
+export const validatePr24Key = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/procheck24/validate`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};

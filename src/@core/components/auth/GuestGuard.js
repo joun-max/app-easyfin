@@ -11,13 +11,14 @@ const GuestGuard = (props) => {
   const { children, fallback } = props;
   const auth = useAuth();
   const router = useRouter();
+
   useEffect(() => {
     if (!router.isReady) {
       return;
     }
     if (
       window.localStorage.getItem('userData') &&
-      JSON.parse(window.localStorage.getItem('userData'))?.roleId && 
+      JSON.parse(window.localStorage.getItem('userData'))?.roleId &&
       !['/companies', '/companies/onboarding', '/companies/invites', '/companies/pools'].includes(
         router.pathname
       )
@@ -28,7 +29,7 @@ const GuestGuard = (props) => {
 
   if (
     window.localStorage.getItem('userData') &&
-    JSON.parse(window.localStorage.getItem('userData'))?.roleId && 
+    JSON.parse(window.localStorage.getItem('userData'))?.roleId &&
     !['/companies', '/companies/onboarding', '/companies/invites', '/companies/pools'].includes(
       router.pathname
     )

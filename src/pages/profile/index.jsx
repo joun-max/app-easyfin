@@ -42,7 +42,7 @@ function Profile({ role }) {
   if (role === UserRoleEnum.MAKLER || role === UserRoleEnum.PARTNER) {
     return (
       <>
-        <PartnerProfile />
+        <PartnerProfile role={role} />
       </>
     );
   }

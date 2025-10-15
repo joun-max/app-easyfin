@@ -128,6 +128,7 @@
     "INVITE": "Invite",
     "NEW": "new",
     "SEARCH": "Search",
+    "COMPANY": "Company",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",
@@ -168,6 +169,7 @@
     "SAVE": "Save",
     "CANCEL": "Cancel",
     "BACK": "Back",
+    "RESET":"Reset",
     "ADD_NEW": "Add new",
     "SUBMIT": "Submit",
     "CREATE_LOAN_APPLICATION": "Create loan application",
@@ -789,5 +791,8 @@
     "WILLINGNESS_QUESTION": "Some lenders offer interest rate advantages if a checking account is set up when the financing is completed.",
     "QUESTION": "Would the customer transfer his checking account to the lender? Exact conditions can be found here",
     "OTHER_PREFENCE": "Other preferences"
+  },
+  "PARTNER": {
+    "COMPANY_PERMISSIONS": "Permission for partner to register their company"
   }
 }

@@ -765,7 +765,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
 
         <Grid item xs={12} textAlign="left">
           {!disabled && (
-            <Box textAlign="left">
+            <Box textAlign="left" mt={5}>
               <Button
                 variant="contained"
                 type="submit"

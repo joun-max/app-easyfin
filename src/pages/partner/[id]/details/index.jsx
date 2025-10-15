@@ -31,7 +31,7 @@ import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
 import { AclSubjectEnum } from '@/configs/acl';
 
-function Index() {
+function Index({ role }) {
   const { setUser, setImpersonated } = useAuth();
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
@@ -347,7 +347,7 @@ function Index() {
         </Stack>
 
         <ErrorBoundary>
-          <NewDetails user={userData} loading={loading} />
+          <NewDetails user={userData} loading={loading} role={userRoleDetails} />
         </ErrorBoundary>
         <Backdrop open={bLoading}>
           <CircularProgress />

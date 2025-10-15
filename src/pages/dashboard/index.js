@@ -46,7 +46,7 @@ const Dashboard = ({ role }) => {
   if (role === UserRoleEnum.OWNER) {
     return (
       <ErrorBoundary>
-        <CompanyDashboard />
+        <MaklerDashboard role={role} />
       </ErrorBoundary>
     );
   }

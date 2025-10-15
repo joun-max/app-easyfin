@@ -36,8 +36,9 @@ import {
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { statsDashboard } from '@/services/api/private';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
-const MaklerDashboard = () => {
+const MaklerDashboard = ({ role }) => {
   const [collaped, setCollaped] = useState({
     ep2: false,
     pc24: false
@@ -347,7 +348,7 @@ const MaklerDashboard = () => {
       <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
-      <ErrorBoundary>{!loading && MemoKanban}</ErrorBoundary>
+      {role !== UserRoleEnum.OWNER && <ErrorBoundary>{!loading && MemoKanban}</ErrorBoundary>}
     </>
   );
 };
@@ -388,7 +389,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
         <Typography as="p" fontWeight={500} mb={5}>
           Kein Schnellzugriff
         </Typography>
-        <Link href="/settings">
+        <Link href="/settings/integrations/europace">
           <Button variant="contained">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -534,7 +535,7 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
         <Typography as="p" fontWeight={500} mb={5}>
           Kein Schnellzugriff
         </Typography>
-        <Link href="/settings">
+        <Link href="/settings/integrations/procheck24">
           <Button variant="contained">
             <svg
               xmlns="http://www.w3.org/2000/svg"

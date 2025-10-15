@@ -33,6 +33,9 @@ import { toast, ToastContainer } from 'react-toastify';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import Translations from '@/layouts/components/Translations';
 import { clearanceStatusEnum } from '@/utils/LoanAppEnums';
+import { useAuth } from '@/hooks/useAuth';
+import PartnerSettings from './PartnerSettings';
+import Roles from './partnerDetails/Roles';
 
 const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [declineNote, setDecLineNote] = React.useState('');
@@ -42,11 +45,14 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [confiremationAlert, setConfirmationAlert] = React.useState(false);
   const [declineState, setDeclineState] = React.useState(false);
   const router = useRouter();
+  const { user: userAuth } = useAuth();
   const tabs = [
     { id: 'overview', label: 'Overview', permission: 'ALL' },
     { id: 'document', label: 'Dokumente', permission: 'MAKLER' },
     { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
-    { id: 'clearance', label: 'Clearance', permission: 'MAKLER' }
+    { id: 'clearance', label: 'Clearance', permission: 'MAKLER' },
+    { id: 'permissions', label: 'Permissions', permission: 'ALL' },
+    { id: 'role', label: 'Roles', permission: 'ALL' }
   ];
 
   const handleConfirmationOpen = () => {
@@ -141,6 +147,13 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
         <Box sx={{ flex: '0 0 150px', position: 'sticky', top: '20px' }}>
           <Box as="ul" m={0} p={0}>
             {tabs.map((tab) => {
+              if (
+                tab.id === 'company' &&
+                !role?.permission?.enableCompany &&
+                userAuth.role !== 'OWNER'
+              )
+                return null;
+              if (tab.id === 'permissions' && userAuth.role !== 'OWNER') return null;
               if (clearance && tab.id === 'clearance') return null;
               if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
                 return (
@@ -175,14 +188,26 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 <Documents user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            {currentTab === 'company' && user?.['@type'] === 'MAKLER' && (
-              <ErrorBoundary>
-                <Company user={user} loading={loading} />
-              </ErrorBoundary>
-            )}
+            {currentTab === 'company' &&
+              (role?.permission?.enableCompany || userAuth.role === 'OWNER') && (
+                <ErrorBoundary>
+                  <Company user={user} loading={loading} />
+                </ErrorBoundary>
+              )}
             {currentTab === 'clearance' && user?.['@type'] === 'MAKLER' && (
               <ErrorBoundary>
                 <ClearanceAssign user={user} loading={loading} />
+              </ErrorBoundary>
+            )}
+
+            {currentTab === 'permissions' && userAuth?.role === 'OWNER' && (
+              <ErrorBoundary>
+                <PartnerSettings permissions={role?.permission} />
+              </ErrorBoundary>
+            )}
+            {currentTab === 'role' && (
+              <ErrorBoundary>
+                <Roles permissions={role?.permission} />
               </ErrorBoundary>
             )}
 
