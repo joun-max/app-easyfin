@@ -474,9 +474,11 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                       }}>
                       BaufiSmart
                     </Typography>
-                    <Typography as="p" variant="label4">
-                      {item?.settings?.partnerId}
-                    </Typography>
+                    {!item?.shared && (
+                      <Typography as="p" variant="label4">
+                        {item?.settings?.partnerId}
+                      </Typography>
+                    )}
                   </Box>
                 </Box>
               </Grid>
@@ -485,7 +487,11 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                 <Tooltip
                   title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
                   placement="top">
-                  <Button size="small" variant="outlined" onClick={() => loginToEuropace(item)}>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() => loginToEuropace(item)}
+                    disabled={item?.shared || false}>
                     <Icon
                       icon="uil:external-link-alt"
                       width="18"
@@ -617,7 +623,11 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
 
               <Grid item xs={5} textAlign={'right'}>
                 <Tooltip title={`Weiter zur Anmeldung mit ${item?.value}`} placement="top">
-                  <Button size="small" variant="outlined" onClick={() => loginToPC24(item)}>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() => loginToPC24(item)}
+                    disabled={item?.shared || false}>
                     <Icon
                       icon="uil:external-link-alt"
                       width="18"

@@ -25,6 +25,9 @@ function PartnerSettings({ permissions }) {
   const [addCompanyPermission, setAddCompanyPermission] = React.useState(
     permissions?.enableCompany || false
   );
+  const [sendInvitePermission, setSendInvitePermission] = React.useState(
+    permissions?.enableInvitePartner || false
+  );
   const [ep2List, setEp2List] = React.useState([]);
   const [pc24List, setPc24List] = React.useState([]);
   const [integrationPermission, setIntegrationPermission] = React.useState({
@@ -35,6 +38,7 @@ function PartnerSettings({ permissions }) {
 
   React.useEffect(() => {
     setAddCompanyPermission(permissions?.enableCompany || false);
+    setSendInvitePermission(permissions?.enableInvitePartner || false);
     setIntegrationPermission({
       ep2: permissions?.ep2Integration || [],
       pc24: permissions?.pc24Integration || [],
@@ -45,6 +49,9 @@ function PartnerSettings({ permissions }) {
   const router = useRouter();
   const handleAlignment = (event, newAlignment) => {
     setAddCompanyPermission(newAlignment);
+  };
+  const handleSendInvitePermission = (event, newAlignment) => {
+    setSendInvitePermission(newAlignment);
   };
 
   const getEuropaceAccountList = () => {
@@ -123,6 +130,7 @@ function PartnerSettings({ permissions }) {
       setSaveLoading(true);
       let sentData = {
         enableCompany: addCompanyPermission,
+        enableInvitePartner: sendInvitePermission,
         ep2: integrationPermission?.ep2,
         pc24: integrationPermission?.pc24
       };
@@ -141,7 +149,6 @@ function PartnerSettings({ permissions }) {
 
   return (
     <Box position={'relative'}>
-      {/* {console.log(integrationPermission)} */}
       <Stack direction={'row'} justifyContent={'space-between'} mb={8}>
         <Typography as="h4" variant="h4" mb={5}>
           Permissions
@@ -198,6 +205,71 @@ function PartnerSettings({ permissions }) {
                 aria-label="centered"
                 sx={
                   !addCompanyPermission
+                    ? {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        background: '#1A83CB !important',
+                        color: '#fff !important',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                    : {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                }
+                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+              >
+                <Translations text="COMMON.NO" />
+              </ToggleButton>
+            </ToggleButtonGroup>
+          </Box>
+        </Stack>
+      </Box>
+      <Divider my={4} />
+      <Box py={4}>
+        <Stack direction={'column'} alignItems={'start'} justifyContent={'flex-start'} gap={3}>
+          <Typography as="p" variant="label2">
+            <Translations text="PARTNER.PARTNER_INVITE_PERMISSION" />
+          </Typography>
+          <Box>
+            <ToggleButtonGroup
+              size="small"
+              value={sendInvitePermission}
+              exclusive
+              onChange={handleSendInvitePermission}
+              aria-label="text sendInvitePermission">
+              <ToggleButton
+                value={true}
+                aria-label="left aligned"
+                sx={
+                  sendInvitePermission
+                    ? {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        background: '#1A83CB !important',
+                        color: '#fff !important',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                    : {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                }
+                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+              >
+                <Translations text="COMMON.YES" />
+              </ToggleButton>
+              <ToggleButton
+                value={false}
+                aria-label="centered"
+                sx={
+                  !sendInvitePermission
                     ? {
                         padding: '3px 10px',
                         textTransform: 'initial',

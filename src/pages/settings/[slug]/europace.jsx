@@ -267,116 +267,126 @@ const Europace = () => {
                 {intigrationAccounts.map((item, index) => {
                   return (
                     <Grid item xs={12} sm={3} md={4}>
-                      <Grid
-                        container
-                        alignItems="center"
-                        direction="row"
-                        key={index}
-                        sx={{
-                          boxShadow: 5,
-                          '&:hover': {
-                            boxShadow: 12
-                          }
-                        }}>
-                        <Grid item xs={12}>
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            gap={'2px'}
-                            sx={{
-                              padding: '1.5rem 1.5rem 1rem 1.5rem'
-                            }}>
-                            <Box>
-                              <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
-                                {item?.settings?.label}
+                      <Box position={'relative'}>
+                        {item?.shared && <Box className="ribbon">Company</Box>}
+                        <Grid
+                          container
+                          alignItems="center"
+                          direction="row"
+                          key={index}
+                          sx={{
+                            boxShadow: 5,
+                            '&:hover': {
+                              boxShadow: 12
+                            }
+                          }}>
+                          <Grid item xs={12}>
+                            <Stack
+                              direction="row"
+                              alignItems="center"
+                              gap={'2px'}
+                              sx={{
+                                padding: '1.5rem 1.5rem 1rem 1.5rem'
+                              }}>
+                              <Box>
+                                <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
+                                  {item?.settings?.label}
+                                </Typography>
+                              </Box>
+                              <Box ml="auto">
+                                {!item?.shared && (
+                                  <Typography
+                                    as="p"
+                                    variant="subtitle1"
+                                    sx={{ width: 'fit-content', textAlign: 'right' }}>
+                                    {item?.settings?.partnerId}
+                                  </Typography>
+                                )}
+                              </Box>
+                            </Stack>
+                          </Grid>
+
+                          <Grid item xs={12}>
+                            <Stack
+                              direction="row"
+                              alignItems="center"
+                              gap={1}
+                              sx={{
+                                padding: '.5rem 1.5rem 1rem 1.5rem'
+                              }}>
+                              <Typography as="p" variant="label2">
+                                Environment
                               </Typography>
-                            </Box>
-                            <Box ml="auto">
                               <Typography
                                 as="p"
-                                variant="subtitle1"
-                                sx={{ width: 'fit-content', textAlign: 'right' }}>
-                                {item?.settings?.partnerId}
+                                variant="label4"
+                                ml="auto"
+                                color={item?.settings?.mode === true ? 'secondary' : 'success'}>
+                                Test
                               </Typography>
-                            </Box>
-                          </Stack>
+                              <Switch
+                                disabled={item?.shared || false}
+                                checked={item?.settings?.mode}
+                                onChange={(e) => handleModeChange(e, item?._id)}
+                                slots={{
+                                  root: Root
+                                }}
+                                {...label}
+                              />
+                              <Typography
+                                as="p"
+                                variant="label4"
+                                color={
+                                  item?.settings?.mode === false || !item?.settings?.mode
+                                    ? 'secondary'
+                                    : 'success.main'
+                                }>
+                                Live
+                              </Typography>
+                            </Stack>
+                          </Grid>
+                          <Grid item xs={12}>
+                            <Stack
+                              direction="row"
+                              alignItems="center"
+                              justifyContent={'space-between'}
+                              gap={2}
+                              sx={{
+                                padding: '1.2rem',
+                                borderTop: '1px solid #dddddd'
+                              }}>
+                              <Box>
+                                <Tooltip
+                                  title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
+                                  placement="top">
+                                  <Button
+                                    size="small"
+                                    variant="outlined"
+                                    disabled={item?.shared || false}
+                                    onClick={() => loginToEuropace(item)}>
+                                    <Icon
+                                      icon="uil:external-link-alt"
+                                      width="18"
+                                      height="18"
+                                      style={{ marginRight: '5px', marginTop: '-2px' }}
+                                    />
+                                    Anmeldung
+                                  </Button>
+                                </Tooltip>
+                              </Box>
+                              <Button
+                                size="small"
+                                variant="outlined"
+                                color="error"
+                                disabled={item?.shared || false}
+                                onClick={() => removeintigrationAccounts(item._id)}>
+                                <Icon icon="tabler:trash" style={{ marginRight: '8px' }} />
+                                Löschen
+                              </Button>
+                            </Stack>
+                          </Grid>
                         </Grid>
-
-                        <Grid item xs={12}>
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            sx={{
-                              padding: '.5rem 1.5rem 1rem 1.5rem'
-                            }}>
-                            <Typography as="p" variant="label2">
-                              Environment
-                            </Typography>
-                            <Typography
-                              as="p"
-                              variant="label4"
-                              ml="auto"
-                              color={item?.settings?.mode === true ? 'secondary' : 'success'}>
-                              Test
-                            </Typography>
-                            <Switch
-                              checked={item?.settings?.mode}
-                              onChange={(e) => handleModeChange(e, item?._id)}
-                              slots={{
-                                root: Root
-                              }}
-                              {...label}
-                            />
-                            <Typography
-                              as="p"
-                              variant="label4"
-                              color={
-                                item?.settings?.mode === false || !item?.settings?.mode
-                                  ? 'secondary'
-                                  : 'success.main'
-                              }>
-                              Live
-                            </Typography>
-                          </Stack>
-                        </Grid>
-                        <Grid item xs={12}>
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            justifyContent={'space-between'}
-                            sx={{
-                              padding: '1.2rem',
-                              borderTop: '1px solid #dddddd'
-                            }}>
-                            <Box>
-                              <Tooltip
-                                title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
-                                placement="top">
-                                <Button
-                                  size="small"
-                                  variant="outlined"
-                                  onClick={() => loginToEuropace(item)}>
-                                  <Icon
-                                    icon="uil:external-link-alt"
-                                    width="18"
-                                    height="18"
-                                    style={{ marginRight: '5px', marginTop: '-2px' }}
-                                  />
-                                  Anmeldung
-                                </Button>
-                              </Tooltip>
-                            </Box>
-                            <Button
-                              size="small"
-                              variant="outlined"
-                              color="error"
-                              onClick={() => removeintigrationAccounts(item._id)}>
-                              <Icon icon="tabler:trash" style={{ marginRight: '8px' }} />
-                              Löschen
-                            </Button>
-                          </Stack>
-                        </Grid>
-                      </Grid>
+                      </Box>
                     </Grid>
                   );
                 })}

@@ -807,7 +807,8 @@
     "QUESTION": "Würde der Kunde sein Girokonto zum Darlehensgeber übertragen? Genaue Bedingungen gibt es hier.",
     "OTHER_PREFENCE": "Weitere Präferenzen"
   },
-  "PARTNER":{
-    "COMPANY_PERMISSIONS":"Erlaubnis für Partner, ihr Unternehmen zu registrieren"
+  "PARTNER": {
+    "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
+    "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen"
   }
 }

@@ -63,6 +63,11 @@ function InvitePartner({ close, reload }) {
             toast.error(res?.data?.error?.message, {
               position: toast.POSITION.BOTTOM_LEFT
             });
+          } else if (res && !res.success && res?.status === 403) {
+            setLoading(false);
+            toast.error('Keine Berechtigung zum Einladen von Partnern', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
           } else {
             setLoading(false);
             if (res && !res.success && res?.data?.error) {
@@ -70,7 +75,7 @@ function InvitePartner({ close, reload }) {
                 position: toast.POSITION.BOTTOM_LEFT
               });
             } else {
-              toast.error('Send invite failed! Try again', {
+              toast.error('Einladung senden fehlgeschlagen! Versuchen Sie es erneut.', {
                 position: toast.POSITION.BOTTOM_LEFT
               });
             }
@@ -84,7 +89,7 @@ function InvitePartner({ close, reload }) {
         });
     } catch (error) {
       setLoading(false);
-      console.log('ERRRRRRRRRRRRR', error);
+      console.error(error);
     }
   };
   return (

@@ -257,3 +257,37 @@ export const uploadInsuranceDoc = (id, data) => {
       return handleError(err);
     });
 };
+
+export const uploadProof34iDoc = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/uploadProof34iDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+
+export const uploadBusinessRegistrationDoc = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/uploadBusinessRegistrationDoc`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};

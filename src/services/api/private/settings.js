@@ -69,3 +69,23 @@ export const updatePartnerSettings = (roleId, data) => {
       }
     });
 };
+
+export const getCompanyDetails = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .get(`${configs.api}/get-company-details`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};

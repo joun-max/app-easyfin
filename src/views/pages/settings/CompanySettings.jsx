@@ -42,9 +42,9 @@ function CompanySettings() {
         <Typography as="h6" variant="h6">
           <Translations text="COMMON.COMPANY" /> <Translations text="MENU.SETTINGS" />
         </Typography>
-        {/* <Box mt={6} component={Paper} p={4}>
+        <Box mt={6} component={Paper} p={4}>
           <BrandingSettings />
-        </Box> */}
+        </Box>
         <Box mt={6} component={Paper} p={4}>
           {fetchLoading ? (
             <Stack direction={'column'} gap={4}>

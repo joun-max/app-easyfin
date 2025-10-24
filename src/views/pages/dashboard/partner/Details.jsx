@@ -1479,6 +1479,86 @@ function Details({ id }) {
                         keyItem="insuranceDoc"
                       />
                     </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <VerifyContent
+                        section="document"
+                        keyItem="proof34iDoc"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Eintragungsnachweis 34i
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.proof34iDoc?.id && (
+                          <Tooltip title={data.proof34iDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link href={data.proof34iDoc?.downloadUrl ?? '/'} target="_blank">
+                                {data.proof34iDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="document"
+                        keyItem="proof34iDoc"
+                      />
+                    </Stack>
+                    <Stack direction="row" alignItems={'center'} gap={4}>
+                      <VerifyContent
+                        section="document"
+                        keyItem="businessRegistrationDoc"
+                        statusState={statusState}
+                        saveStatus={saveStatus}
+                      />
+                      <Typography as="p" fontWeight={600} flexBasis={'60%'}>
+                        Gewerbeanmeldung
+                      </Typography>
+                      <Typography as="p" fontWeight={600}>
+                        :
+                      </Typography>
+                      <Box>
+                        {data.businessRegistrationDoc?.id && (
+                          <Tooltip title={data.businessRegistrationDoc?.name}>
+                            <Typography
+                              as="span"
+                              sx={{
+                                maxWidth: '150px',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              <Link
+                                href={data.businessRegistrationDoc?.downloadUrl ?? '/'}
+                                target="_blank">
+                                {data.businessRegistrationDoc?.name}
+                                <Icon icon="tabler:download" />
+                              </Link>
+                            </Typography>
+                          </Tooltip>
+                        )}
+                      </Box>
+                      <CommentBox
+                        statusState={statusState}
+                        handleCommentAdd={handleCommentAdd}
+                        section="document"
+                        keyItem="businessRegistrationDoc"
+                      />
+                    </Stack>
                   </Stack>
                 </Grid>
               </Grid>

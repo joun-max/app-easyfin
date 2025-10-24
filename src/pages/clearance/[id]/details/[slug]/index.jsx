@@ -8,6 +8,8 @@ import { toast, ToastContainer } from 'react-toastify';
 import { getPartnerApprovedProfile, getPartnerProfile } from '@/services/api/private/profile';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import NotFound from '@/images/NoRecord.jpg';
+import { AclSubjectEnum } from '@/configs/acl';
+
 import {
   CircularProgress,
   Stack,
@@ -227,6 +229,8 @@ function Index() {
     );
   }
 }
+
+Index.acl = { action: 'manage', subject: AclSubjectEnum.CLEARANCE };
 
 export default Index;
 

@@ -59,6 +59,26 @@ const Documents = ({ user, loading }) => {
           link={user?.insuranceDoc?.downloadUrl}
         />
       </Box>
+      <Box mb={8}>
+        <DocumentCard
+          loading={loading}
+          name="proof34iDoc"
+          fileName={user?.proof34iDoc?.name}
+          fileSize={user?.proof34iDoc?.fileSize}
+          fileType={user?.proof34iDoc?.fileType}
+          link={user?.proof34iDoc?.downloadUrl}
+        />
+      </Box>
+      <Box mb={8}>
+        <DocumentCard
+          loading={loading}
+          name="businessRegistrationDoc"
+          fileName={user?.businessRegistrationDoc?.name}
+          fileSize={user?.businessRegistrationDoc?.fileSize}
+          fileType={user?.businessRegistrationDoc?.fileType}
+          link={user?.businessRegistrationDoc?.downloadUrl}
+        />
+      </Box>
     </>
   );
 };

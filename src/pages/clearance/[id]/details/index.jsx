@@ -19,6 +19,8 @@ import {
   MenuItem,
   Backdrop
 } from '@mui/material';
+import { AclSubjectEnum } from '@/configs/acl';
+
 
 import { useRouter } from 'next/router';
 import ProfileDetails from '@/views/pages/profile/profileDetails';
@@ -226,6 +228,8 @@ function Index({ role }) {
     );
   }
 }
+
+Index.acl = { action: 'manage', subject: AclSubjectEnum.CLEARANCE };
 
 export default Index;
 

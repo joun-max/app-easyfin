@@ -1,3 +1,4 @@
+import { AclSubjectEnum } from '@/configs/acl';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import { UserRoleEnum } from '@/utils/LoanAppEnums';
 import ClearanceList from '@/views/pages/dashboard/management/ClearanceList';
@@ -18,5 +19,7 @@ const List = ({ role }) => {
     </>
   );
 };
+
+List.acl = { action: 'manage', subject: AclSubjectEnum.CLEARANCE };
 
 export default List;

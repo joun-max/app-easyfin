@@ -169,7 +169,7 @@
     "SAVE": "Save",
     "CANCEL": "Cancel",
     "BACK": "Back",
-    "RESET":"Reset",
+    "RESET": "Reset",
     "ADD_NEW": "Add new",
     "SUBMIT": "Submit",
     "CREATE_LOAN_APPLICATION": "Create loan application",
@@ -793,6 +793,7 @@
     "OTHER_PREFENCE": "Other preferences"
   },
   "PARTNER": {
-    "COMPANY_PERMISSIONS": "Permission for partner to register their company"
+    "COMPANY_PERMISSIONS": "Permission for partner to register their company",
+    "PARTNER_INVITE_PERMISSION": "Permission for partner to invite it's own partners"
   }
 }
