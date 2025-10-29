@@ -1,5 +1,5 @@
 // ** React Imports
-import { useState, Fragment } from 'react';
+import { useState, Fragment, useEffect } from 'react';
 
 // ** Next Import
 import { useRouter } from 'next/router';
@@ -24,6 +24,12 @@ import Link from 'next/link';
 import LocalServices from '@/services/LocalServices';
 import Image from 'next/image';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import { FormControl, Select, Stack } from '@mui/material';
+import CloseBtn from '@/views/components/atom/CloseBtn';
+import { approveCompany, getCompanies } from '@/services/api/private';
+import ApproveCompany from '@/views/pages/ApproveCompany';
+import { ToastContainer } from 'react-toastify';
 
 // ** Styled Components
 const BadgeContentSpan = styled('span')(({ theme }) => ({
@@ -46,7 +52,10 @@ const UserDropdown = (props) => {
   // ** Props
   const { settings, isFullscreen, toggleFullscreen } = props;
   const [isImageError, setIsImageError] = useState(false); // Track image error
-
+  const [openAP, setOpenAP] = useState(false);
+  const [companySelected, setCompanySelected] = useState(null);
+  const handleOpen = () => setOpenAP(true);
+  const handleClose = () => setOpenAP(false);
   // ** States
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -56,6 +65,17 @@ const UserDropdown = (props) => {
 
   // ** Vars
   const { direction } = settings;
+
+  const sendApprovalCompany = async () => {
+    if (!setCompanySelected) return false;
+
+    let res = await approveCompany({ userId: companySelected });
+    if (res && res.success) {
+      toast.success('CompanyApproved');
+    } else {
+      toast.error('Failed to approve compnay');
+    }
+  };
 
   const handleDropdownOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -275,6 +295,23 @@ const UserDropdown = (props) => {
             </Box>
           </MenuItemStyled>
         </Link>
+        {router.query.ap && (
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              handleOpen();
+              handleDropdownClose();
+            }}>
+            <Box sx={styles}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20">
+                <path
+                  fill="currentColor"
+                  d="M3.25 6a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5M7 4.75A.75.75 0 0 1 7.75 4h9.5a.75.75 0 0 1 0 1.5h-9.5A.75.75 0 0 1 7 4.75M7.75 9a.75.75 0 0 0 0 1.5h9.5a.75.75 0 0 0 0-1.5zm4 5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5zM4.5 9.75a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0M7.25 16a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5"></path>
+              </svg>
+              ApproveCompany
+            </Box>
+          </MenuItemStyled>
+        )}
         <MenuItemStyled
           sx={{ p: 0 }}
           onClick={() => {
@@ -326,6 +363,22 @@ const UserDropdown = (props) => {
           Logout
         </MenuItemStyled>
       </Menu>
+      <MuiDrawer open={openAP} onClose={handleClose}>
+        <Stack direction="row" alignItems={'center'} justifyContent={'space-between'}>
+          <Box>
+            <Typography as="p" variant="label1">
+              Approve Company
+            </Typography>
+          </Box>
+          <Box>
+            <CloseBtn close={handleClose} />
+          </Box>
+        </Stack>
+
+        <Box my={5}>
+          <ApproveCompany close={handleClose} />
+        </Box>
+      </MuiDrawer>
     </Fragment>
   );
 };

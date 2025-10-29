@@ -88,12 +88,48 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       orgChCommerce: '',
       orgComNumber: '',
       policylink: '',
-      tnclink: ''
+      tnclink: '',
+      orgType: ''
     },
     onSubmit: (values) => {
       submit(values);
     }
   });
+  const companyTypeOptions = [
+    { value: 'Einzelunternehmen', label: 'Einzelunternehmen' },
+    {
+      value: 'Gesellschaft bürgerlichen Rechts (GbR)',
+      label: 'Gesellschaft bürgerlichen Rechts (GbR)'
+    },
+    {
+      value: 'Eingetragener Kaufmann (e.K.)',
+      label: 'Eingetragener Kaufmann (e.K.)'
+    },
+    {
+      value: 'Offene Handelsgesellschaft (OHG)',
+      label: 'Offene Handelsgesellschaft (OHG)'
+    },
+    {
+      value: 'Kommanditgesellschaft (KG)',
+      label: 'Kommanditgesellschaft (KG)'
+    },
+    {
+      value: 'GmbH',
+      label: 'GmbH'
+    },
+    {
+      value: 'UG',
+      label: 'UG'
+    },
+    {
+      value: 'Aktiengesellschaft (AG)',
+      label: 'Aktiengesellschaft (AG)'
+    },
+    {
+      value: 'GmbH & Co KG',
+      label: 'GmbH & Co KG'
+    }
+  ];
 
   useEffect(() => {
     if (profileData) {
@@ -111,6 +147,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       formik.setFieldValue('orgComNumber', profileData?.organization?.orgComNumber);
       formik.setFieldValue('policylink', profileData?.organization?.policylink);
       formik.setFieldValue('tnclink', profileData?.organization?.tnclink);
+      formik.setFieldValue('orgType', profileData?.organization?.orgType);
       setLogo(
         profileData?.organization?.companyLogo?.viewUrl
           ? profileData?.organization?.companyLogo
@@ -132,6 +169,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
         haveCompany: data.haveCompany,
         impressumLink: data.impressumLink,
         impressum: data.impressum,
+        orgType: data?.orgType,
         org: {
           orgName: data.orgName,
           orgWebsite: data.orgWebsite,
@@ -565,6 +603,27 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                 value={formik.values?.impressumLink}
                 onChange={formik.handleChange}
               />
+            </FormGroup>
+          </Grid>
+          <Grid item xs={12} sm={12} md={6}>
+            <FormGroup>
+              <Typography as="p" mb={1}>
+                Art des Unternehmens
+              </Typography>
+              <Select
+                native
+                size="small"
+                value={formik.values?.orgType}
+                onChange={formik.handleChange}
+                name="orgType">
+                {companyTypeOptions.map((item) => {
+                  return (
+                    <option value={item.value} selected={item?.value === formik.values?.orgType}>
+                      {item.label}
+                    </option>
+                  );
+                })}
+              </Select>
             </FormGroup>
           </Grid>
           <Grid item xs={12}>

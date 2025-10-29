@@ -121,7 +121,7 @@ const Pools = () => {
           roles.length > 0 &&
           roles.map((role, i) => (
             <Grid item xs={12} sm={4} md={4} key={`role-${i}`}>
-              <RolesCard reload={setReload} role={role} active={user.roleId} />
+              <RolesCard reload={setReload} role={role} active={user?.roleId} />
             </Grid>
           ))}
         {roles.find((role) => role.role !== 'OWNER') && (

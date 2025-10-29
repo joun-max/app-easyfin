@@ -73,7 +73,7 @@ function PersonalData({ role }) {
 
   return (
     <>
-      {console.log('Role', role)}
+   
       <AccordianComp
         expanded={expanded}
         handleChange={handleChange}

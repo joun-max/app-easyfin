@@ -1098,3 +1098,47 @@ export const repaymentOfferApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+/*
+ *
+ *
+ * Offers:  get repayment api caseId offer api
+ *
+ */
+export const getCompanies = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/get-companies`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * Offers:  get repayment api caseId offer api
+ *
+ */
+export const approveCompany = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/company-approval`;
+
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
