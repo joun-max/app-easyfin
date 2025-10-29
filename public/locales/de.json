@@ -671,7 +671,7 @@
     "FINANCI0NG_MODULE": "Finanzierungsbaustein hinzufügen",
     "FINANCING_MODULE_OPTIONS": {
       "BUILDING_LOAN": "Baudarlehen",
-      "ANNUITY_0LOAN": "Annuitätendarlehen",
+      "ANNUITY_LOAN": "Annuitätendarlehen",
       "KWF": "KfW",
       "FORWARD_LOAN": "Forwarddarlehen",
       "PERSONAL_LOAN": "Privatdarlehen",
