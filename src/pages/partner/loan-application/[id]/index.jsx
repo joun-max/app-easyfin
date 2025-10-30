@@ -456,7 +456,7 @@ function LoanApplication({ id }) {
 
   useEffect(() => {
     // if (isOfferSaved) {
-      getSavedOffers();
+    getSavedOffers();
     // }
   }, [isOfferSaved]);
 
@@ -1194,6 +1194,7 @@ function LoanApplication({ id }) {
                     {pools.map((pool) => {
                       return (
                         <FormControlLabel
+                          key={pool?._id}
                           control={
                             <Checkbox
                               defaultChecked

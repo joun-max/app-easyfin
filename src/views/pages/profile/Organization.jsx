@@ -510,7 +510,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
+                <Typography as="p">
                   Website-URL
                 </Typography>
 
@@ -618,7 +618,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                 name="orgType">
                 {companyTypeOptions.map((item) => {
                   return (
-                    <option value={item.value} selected={item?.value === formik.values?.orgType}>
+                    <option value={item.value} >
                       {item.label}
                     </option>
                   );
@@ -829,8 +829,8 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                 variant="contained"
                 type="submit"
                 disabled={loading || fileUplading.logo || fileUplading.building}>
-                {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
                 <Translations text="COMMON.SUBMIT" />
+                {loading && <CircularProgress size={20} sx={{ marginLeft: '5px' }} />}
               </Button>
             </Box>
           )}

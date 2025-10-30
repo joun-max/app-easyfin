@@ -199,9 +199,9 @@ const MaklerDashboard = ({ role }) => {
                 <AnalyticCard title="Ranking" percentage="90" />
               </ErrorBoundary>
             </Grid>
-            {stats.map((item) => {
+            {stats.map((item, index) => {
               return (
-                <Grid item xs={12} sm={12} md={4}>
+                <Grid item xs={12} sm={12} md={4} key={`${index}_cards`}>
                   <ErrorBoundary>
                     <CardStatsHorizontal data={item} />
                   </ErrorBoundary>

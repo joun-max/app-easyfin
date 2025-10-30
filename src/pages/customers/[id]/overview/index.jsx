@@ -225,12 +225,12 @@ function Overview(props) {
                               if (contact['@type'] === 'TELEPHONE') {
                                 return (
                                   <Box as="li" padding="5px 8px">
-                                    <Link href={`tel:${contact.value}`}>
+                                    <Link href={`tel:${contact?.value}`}>
                                       <Typography
                                         as="span"
                                         variant="label1"
                                         sx={{ display: 'flex', alignItems: 'center' }}>
-                                        {formatPhoneNumber(contact.value)}
+                                        {formatPhoneNumber(contact?.value)}
                                         {contact?.stared && (
                                           <Icon icon="material-symbols-light:star" width={25} />
                                         )}
@@ -259,13 +259,16 @@ function Overview(props) {
                           {overview?.data?.contacts.map((contact, index) => {
                             if (contact['@type'] === 'MOBILE') {
                               return (
-                                <Box as="li" padding="5px 8px">
-                                  <Link href={`tel:${contact.value}`}>
+                                <Box
+                                  as="li"
+                                  padding="5px 8px"
+                                  key={`${contact?.value}_${index}_contact`}>
+                                  <Link href={`tel:${contact?.value}`}>
                                     <Typography
                                       as="span"
                                       variant="label1"
                                       sx={{ display: 'flex', alignItems: 'center' }}>
-                                      {formatPhoneNumber(contact.value)}
+                                      {formatPhoneNumber(contact?.value)}
                                       {contact?.stared && (
                                         <Icon icon="material-symbols-light:star" width={25} />
                                       )}
@@ -292,13 +295,16 @@ function Overview(props) {
                           {overview?.data?.contacts.map((contact, index) => {
                             if (contact['@type'] === 'EMAIL') {
                               return (
-                                <Box as="li" padding="5px 8px">
-                                  <Link href={`mailto:${contact.value}`}>
+                                <Box
+                                  as="li"
+                                  padding="5px 8px"
+                                  key={`${contact?.value}_index_${index}`}>
+                                  <Link href={`mailto:${contact?.value}`}>
                                     <Typography
                                       as="span"
                                       variant="label1"
                                       sx={{ display: 'flex', alignItems: 'center' }}>
-                                      {contact.value}
+                                      {contact?.value}
                                       {contact?.stared && (
                                         <Icon icon="material-symbols-light:star" width={25} />
                                       )}
@@ -325,13 +331,13 @@ function Overview(props) {
                           overview?.data?.contacts.map((contact, index) => {
                             if (contact['@type'] === 'MOBILE') {
                               return (
-                                <Box as="li" padding="5px 8px">
-                                  <Link href={`tel:${contact.value}`}>
+                                <Box as="li" padding="5px 8px" key={`${contact?.value}_mobile_${index}`}>
+                                  <Link href={`tel:${contact?.value}`}>
                                     <Typography
                                       as="span"
                                       variant="label1"
                                       sx={{ display: 'flex', alignItems: 'center' }}>
-                                      {formatPhoneNumber(contact.value)}
+                                      {formatPhoneNumber(contact?.value)}
                                       {contact?.stared && (
                                         <Icon icon="material-symbols-light:star" width={25} />
                                       )}
@@ -357,13 +363,16 @@ function Overview(props) {
                           overview?.data?.contacts.map((contact, index) => {
                             if (contact['@type'] === 'MOBILE') {
                               return (
-                                <Box as="li" padding="5px 8px">
-                                  <Link href={`tel:${contact.value}`}>
+                                <Box
+                                  as="li"
+                                  padding="5px 8px"
+                                  key={`${contact?.value}_phone_${index}`}>
+                                  <Link href={`tel:${contact?.value}`}>
                                     <Typography
                                       as="span"
                                       variant="label1"
                                       sx={{ display: 'flex', alignItems: 'center' }}>
-                                      {formatPhoneNumber(contact.value)}
+                                      {formatPhoneNumber(contact?.value)}
                                       {contact?.stared && (
                                         <Icon icon="material-symbols-light:star" width={25} />
                                       )}
@@ -389,12 +398,15 @@ function Overview(props) {
                           overview?.data?.contacts.map((contact, index) => {
                             if (contact['@type'] === 'FAX') {
                               return (
-                                <Box as="li" padding="5px 8px">
+                                <Box
+                                  as="li"
+                                  padding="5px 8px"
+                                  key={`${contact?.value}_fax_${index}`}>
                                   <Typography
                                     as="span"
                                     variant="label1"
                                     sx={{ display: 'flex', alignItems: 'center' }}>
-                                    {formatPhoneNumber(contact.value)}
+                                    {formatPhoneNumber(contact?.value)}
                                     {contact?.stared && (
                                       <Icon icon="material-symbols-light:star" width={25} />
                                     )}
@@ -419,12 +431,15 @@ function Overview(props) {
                           overview?.data?.contacts.map((contact, index) => {
                             if (contact['@type'] === 'WEBSITE') {
                               return (
-                                <Box as="li" padding="5px 8px">
+                                <Box
+                                  as="li"
+                                  padding="5px 8px"
+                                  key={`${contact?.value}_website_${index}`}>
                                   <Typography
                                     as="span"
                                     variant="label1"
                                     sx={{ display: 'flex', alignItems: 'center' }}>
-                                    {contact.value}
+                                    {contact?.value}
                                     {contact?.stared && (
                                       <Icon icon="material-symbols-light:star" width={25} />
                                     )}
@@ -674,6 +689,7 @@ function Overview(props) {
                       direction="row"
                       justifyContent={'space-between'}
                       alignItems="center"
+                      key={`${relation?.relatedCustomerId}_${index}`}
                       sx={{
                         padding: '5px 10px',
                         mb: 1,
@@ -683,14 +699,14 @@ function Overview(props) {
                             : '1px solid #ccc'
                       }}>
                       <Box sx={{ flexBasis: '30%' }}>
-                        <Link href={`/customers/${relation.relatedCustomerId}/overview`}>
+                        <Link href={`/customers/${relation?.relatedCustomerId}/overview`}>
                           <Typography
                             as="p"
                             color={'primary'}
                             sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
                             {
                               customers.find(
-                                (customer) => customer.profileId === relation.relatedCustomerId
+                                (customer) => customer.profileId === relation?.relatedCustomerId
                               )?.name
                             }
                           </Typography>
