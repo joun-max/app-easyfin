@@ -174,7 +174,6 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
     if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER) {
       return <Translations text="PLAN_OBJECT_DATA.FINANCE_REQUEST.FULL_PAYMENT" />;
     } else if (formik.values?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE) {
-      
       return formik.values?.repaymentRequest?.rate;
     } else {
       return formik.values?.repaymentRequest?.RepaymentRateInPercent;
@@ -524,7 +523,9 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
           name={props.name}>
           <option value="0">Automatischer Vorschlag</option>
           {BuildingSavingOption.map((option) => (
-            <option value={option.value}>{option.label}</option>
+            <option value={option.value} key={option?.value}>
+              {option.label}
+            </option>
           ))}
         </Select>
       </FormControl>
@@ -856,7 +857,9 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
                     }>
                     <option value="0">Automatischer Vorschlag</option>
                     {availableOptions.map((option) => (
-                      <option value={option.value}>{option.label}</option>
+                      <option value={option.value} key={`${option?.value}_vairiable`}>
+                        {option.label}
+                      </option>
                     ))}
                   </Select>
                 </FormControl>
@@ -946,6 +949,7 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
                   (specialPayment, index) => {
                     return (
                       <Accordion
+                        key={`specialPayments_variable_${index}`}
                         expanded={expanded === `specialPayments${index}`}
                         onChange={handleAccordianChange(`specialPayments${index}`)}>
                         <AccordionSummary
@@ -1323,6 +1327,7 @@ function VariableLoan({ close, editKey = undefined, amount, fmodule, provision }
                 extraBuildingSaving?.specialPayments.map((specialPayment, index) => {
                   return (
                     <Accordion
+                      key={`specialPayments_variable_extra_${index}`}
                       expanded={expanded === `specialPayments${index}`}
                       onChange={handleAccordianChange(`specialPayments${index}`)}>
                       <AccordionSummary

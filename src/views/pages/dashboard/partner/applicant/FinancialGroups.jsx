@@ -726,8 +726,8 @@ function FinancialGroups() {
                 '0'
               ]?.financialSituation?.assets?.buildingSavingContracts.map((item, index) => {
                 return (
-                  <Grid item xs={12} sm={6}>
-                    <Box className="finance_grid_bg" key={index}>
+                  <Grid item xs={12} sm={6} key={index}>
+                    <Box className="finance_grid_bg">
                       <Typography as="p" mb={2}>
                         <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
                       </Typography>
@@ -776,8 +776,8 @@ function FinancialGroups() {
                 '0'
               ]?.financialSituation?.assets?.lifeOrPensionInsurance?.map((insurance, index) => {
                 return (
-                  <Grid item xs={12} sm={6}>
-                    <Box className="finance_grid_bg" key={index}>
+                  <Grid item xs={12} sm={6} key={index}>
+                    <Box className="finance_grid_bg">
                       <Typography as="p" mb={2}>
                         <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
                       </Typography>
@@ -907,8 +907,8 @@ function FinancialGroups() {
                 '0'
               ]?.financialSituation?.incomes?.incomeFromSidelineActivities.map((item, index) => {
                 return (
-                  <Grid item xs={12} sm={6}>
-                    <Box className="finance_grid_bg" key={index}>
+                  <Grid item xs={12} sm={6} key={index}>
+                    <Box className="finance_grid_bg">
                       <Typography as="p" mb={2}>
                         <Translations text="HOUSEHOLD.INCOME.INCOME_FROM_SECONDARY_EMPLOYMENT" />
                       </Typography>
@@ -1144,8 +1144,8 @@ function FinancialGroups() {
                 '0'
               ]?.financialSituation?.expenses?.maintenanceObligationsMonthly.map((item, index) => {
                 return (
-                  <Grid item xs={12} sm={6}>
-                    <Box className="finance_grid_bg" key={index}>
+                  <Grid item xs={12} sm={6} key={index}>
+                    <Box className="finance_grid_bg">
                       <Typography as="p" mb={2}>
                         <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" />
                       </Typography>
@@ -1292,8 +1292,8 @@ function FinancialGroups() {
                 '0'
               ]?.financialSituation?.liabilities?.installmentLoans.map((item, index) => {
                 return (
-                  <Grid item xs={12} sm={6}>
-                    <Box className="finance_grid_bg" key={index}>
+                  <Grid item xs={12} sm={6} key={index}>
+                    <Box className="finance_grid_bg">
                       <Typography as="p" mb={2}>
                         <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />
                       </Typography>
@@ -1358,8 +1358,8 @@ function FinancialGroups() {
               {applicantData.households?.['0']?.financialSituation?.liabilities?.personalLoan.map(
                 (item, index) => {
                   return (
-                    <Grid item xs={12} sm={6}>
-                      <Box className="finance_grid_bg" key={index}>
+                    <Grid item xs={12} sm={6} key={index}>
+                      <Box className="finance_grid_bg">
                         <Typography as="p" mb={2}>
                           <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
                         </Typography>

@@ -385,6 +385,7 @@ const DocumentPreview = ({
               items={documents && Array.isArray(documents) && documents.map((doc) => doc.id)}
               strategy={rectSortingStrategy}>
               <div
+              
                 className={Styles.doc_pages_view}
                 style={{
                   gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,

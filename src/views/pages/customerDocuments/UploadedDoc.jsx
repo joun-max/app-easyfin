@@ -28,10 +28,10 @@ const UploadedDoc = () => {
         } else {
           toast.error(res?.data?.error?.message || 'Failed to fetch documents');
         }
-      } 
+      }
     } catch (error) {
       toast.error(error?.message || error);
-    } 
+    }
   };
 
   useEffect(() => {
@@ -54,6 +54,7 @@ const UploadedDoc = () => {
           documents.map((doc) => {
             return (
               <UploadedFile
+                key={doc?._id}
                 type={doc?.mediaId?.fileType}
                 documentName={doc?.mediaId?.name}
                 id={doc?._id}

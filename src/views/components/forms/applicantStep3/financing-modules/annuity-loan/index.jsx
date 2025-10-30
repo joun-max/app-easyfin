@@ -545,7 +545,9 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
           name={props.name}>
           <option value="0">Automatischer Vorschlag</option>
           {BuildingSavingOption.map((option) => (
-            <option value={option.value}>{option.label}</option>
+            <option value={option.value} key={option?.value}>
+              {option.label}
+            </option>
           ))}
         </Select>
       </FormControl>
@@ -1055,7 +1057,9 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                     }>
                     <option value="0">Automatischer Vorschlag</option>
                     {availableOptions.map((option) => (
-                      <option value={option.value}>{option.label}</option>
+                      <option value={option.value} key={`${option.value}_Vorschlag`}>
+                        {option.label}
+                      </option>
                     ))}
                   </Select>
                 </FormControl>
@@ -1148,6 +1152,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                   (specialPayment, index) => {
                     return (
                       <Accordion
+                        key={`specialPayments_${index}`}
                         expanded={expanded === `specialPayments${index}`}
                         onChange={handleAccordianChange(`specialPayments${index}`)}>
                         <AccordionSummary
@@ -1526,6 +1531,7 @@ function AnnuityLoan({ close, editKey = undefined, amount, fmodule, provision })
                 extraBuildingSaving?.specialPayments.map((specialPayment, index) => {
                   return (
                     <Accordion
+                      key={`specialPayments_k_${index}`}
                       expanded={expanded === `specialPayments${index}`}
                       onChange={handleAccordianChange(`specialPayments${index}`)}>
                       <AccordionSummary

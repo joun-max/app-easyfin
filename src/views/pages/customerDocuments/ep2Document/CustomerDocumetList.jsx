@@ -173,6 +173,7 @@ const CustomerDocumetList = ({
       {Object.keys(grouped).map((group) => {
         return (
           <Box
+            key={`group_${slt?.id}`}
             style={{
               border: '1px solid #b7b7b7',
               marginBottom: '10px',

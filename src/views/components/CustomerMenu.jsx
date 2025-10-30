@@ -104,7 +104,7 @@ function CustomerMenu({ id }) {
       pb={3}
       sx={{ backgroundColor: 'primary.dark', borderRadius: '4px' }}>
       {menu.map((item) => (
-        <Link href={item.link}>
+        <Link href={item.link} key={`menu_${item?.name}`}>
           <Stack
             direction="row"
             gap={2}

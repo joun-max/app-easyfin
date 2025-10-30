@@ -52,7 +52,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
     { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
     { id: 'clearance', label: 'Clearance', permission: 'MAKLER' },
     { id: 'permissions', label: 'Permissions', permission: 'ALL' },
-    { id: 'role', label: 'Roles', permission: 'ALL' }
+    // { id: 'role', label: 'Roles', permission: 'ALL' }
   ];
 
   const handleConfirmationOpen = () => {

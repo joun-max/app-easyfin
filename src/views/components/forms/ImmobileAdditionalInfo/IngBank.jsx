@@ -272,7 +272,7 @@ const IngBank = ({ submitForms, setSubmitForms }) => {
                           value={formik.values?.collateralObject?.floor}
                           onChange={formik.handleChange}>
                           {Object.keys(floorOptionsENUM).map((item) => {
-                            return <MenuItem value={item}>{floorOptionsENUM[item]}</MenuItem>;
+                            return <MenuItem value={item} key={item}>{floorOptionsENUM[item]}</MenuItem>;
                           })}
                         </CsSelectSM>
                       </FormControl>

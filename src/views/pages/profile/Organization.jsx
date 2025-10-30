@@ -510,9 +510,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p">
-                  Website-URL
-                </Typography>
+                <Typography as="p">Website-URL</Typography>
 
                 <CsTextField
                   disabled={disabled}
@@ -618,7 +616,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                 name="orgType">
                 {companyTypeOptions.map((item) => {
                   return (
-                    <option value={item.value} >
+                    <option value={item.value} key={item?.value}>
                       {item.label}
                     </option>
                   );

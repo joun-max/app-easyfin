@@ -182,7 +182,6 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
     } else if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.RATE
     ) {
-      
       return formik.values?.annuityDetails?.repaymentRequest?.rate;
     } else {
       return formik.values?.annuityDetails?.repaymentRequest?.RepaymentRateInPercent;
@@ -190,7 +189,6 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
   };
 
   const poperUnitShow = () => {
-  
     if (
       formik.values?.annuityDetails?.repaymentRequest?.['@type'] === RepaymentRequestEnum.VOLLTILGER
     ) {
@@ -532,7 +530,9 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
           name={props.name}>
           <option value="0">Automatischer Vorschlag</option>
           {BuildingSavingOption.map((option) => (
-            <option value={option.value}>{option.label}</option>
+            <option value={option.value} key={option?.value}>
+              {option.label}
+            </option>
           ))}
         </Select>
       </FormControl>
@@ -946,7 +946,7 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
                     }>
                     <option value="0">Automatischer Vorschlag</option>
                     {availableOptions.map((option) => (
-                      <option value={option.value}>{option.label}</option>
+                      <option value={option.value} key={`${option?.value}_hm`}>{option.label}</option>
                     ))}
                   </Select>
                 </FormControl>
@@ -1039,6 +1039,7 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
                   (specialPayment, index) => {
                     return (
                       <Accordion
+                        key={`specialPayments_forwar_${index}`}
                         expanded={expanded === `specialPayments${index}`}
                         onChange={handleAccordianChange(`specialPayments${index}`)}>
                         <AccordionSummary
@@ -1416,6 +1417,7 @@ function ForwardLoan({ close, editKey = undefined, amount, fmodule, provision })
                 extraBuildingSaving?.specialPayments.map((specialPayment, index) => {
                   return (
                     <Accordion
+                      key={`specialPayments_forward_extra_${index}`}
                       expanded={expanded === `specialPayments${index}`}
                       onChange={handleAccordianChange(`specialPayments${index}`)}>
                       <AccordionSummary

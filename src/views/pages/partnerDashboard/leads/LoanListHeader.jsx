@@ -596,7 +596,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             <Select name="stage" value={formik.values.stage} onChange={formik.handleChange}>
               {LoanAppStagesEnum &&
                 Object.keys(LoanAppStagesEnum).map((st) => {
-                  return <MenuItem value={st}>{LoanAppStagesEnum[st]}</MenuItem>;
+                  return <MenuItem value={st} key={st}>{LoanAppStagesEnum[st]}</MenuItem>;
                 })}
             </Select>
             <FormHelperText className="form_error_absolute">

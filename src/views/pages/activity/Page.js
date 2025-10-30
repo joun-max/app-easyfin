@@ -142,7 +142,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                   <>
                     {activities?.today.map((activity, index) => {
                       return (
-                        <TimelineItem>
+                        <TimelineItem key={`activity_${index}`}>
                           <TimelineSeparator>
                             {activity?.userRoleId?.userId?.avatar?.url &&
                             ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
@@ -262,7 +262,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                   <>
                     {activities?.yesterday.map((activity, index) => {
                       return (
-                        <TimelineItem>
+                        <TimelineItem key={`activity_yesterday_${index}`}>
                           <TimelineSeparator>
                             {activity?.userRoleId?.userId?.avatar?.url &&
                             ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
@@ -381,7 +381,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
                         <>
                           {activities?.older[oldActivity].map((activity, index) => {
                             return (
-                              <TimelineItem>
+                              <TimelineItem key={`activity_oler_${index}`}>
                                 <TimelineSeparator>
                                   {activity?.userRoleId?.userId?.avatar?.url &&
                                   ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(

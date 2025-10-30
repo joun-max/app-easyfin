@@ -294,7 +294,7 @@ const ProCheck24 = () => {
               <Grid container spacing={5}>
                 {intigrationAccounts.map((item, index) => {
                   return (
-                    <Grid item xs={12} sm={3} md={4}>
+                    <Grid item xs={12} sm={3} md={4} key={`integration_pc24_${index}`}>
                       <Box position={'relative'}>
                         {item?.shared && <Box className="ribbon">Company</Box>}
                         <Grid

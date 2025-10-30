@@ -71,7 +71,7 @@ function ApproveCompany({ close }) {
           onChange={(e) => setCompanySelected(e.target.value)}>
           {companies.map((company) => {
             return (
-              <option value={company?.userId?._id}>
+              <option value={company?.userId?._id} key={company?.userId?._id}>
                 {company?.userId?.firstName} {company?.userId?.lastName}
                 <Typography as="span" fontSize={'12px'}>
                   ({company?.userId?.email})

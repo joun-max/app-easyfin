@@ -7,14 +7,13 @@ function RateList() {
     <Stack as="ul" direction="column" gap={0}>
       {cities.map((city, index) => {
         return (
-          <Box as="li">
+          <Box as="li" key={`${city?.name}_${city?.rate}_cities`}>
             <Typography as="p" fontSize="13px">
               {city.name}, {city.rate}%
             </Typography>
           </Box>
         );
       })}
-     
     </Stack>
   );
 }
