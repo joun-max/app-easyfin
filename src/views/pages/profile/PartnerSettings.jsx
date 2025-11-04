@@ -28,6 +28,9 @@ function PartnerSettings({ permissions }) {
   const [sendInvitePermission, setSendInvitePermission] = React.useState(
     permissions?.enableInvitePartner || false
   );
+  const [widgetPermission, setWidgetPermission] = React.useState(
+    permissions?.enableInvitePartner || false
+  );
   const [ep2List, setEp2List] = React.useState([]);
   const [pc24List, setPc24List] = React.useState([]);
   const [integrationPermission, setIntegrationPermission] = React.useState({
@@ -39,6 +42,7 @@ function PartnerSettings({ permissions }) {
   React.useEffect(() => {
     setAddCompanyPermission(permissions?.enableCompany || false);
     setSendInvitePermission(permissions?.enableInvitePartner || false);
+    setWidgetPermission(permissions?.enableWidget || false);
     setIntegrationPermission({
       ep2: permissions?.ep2Integration || [],
       pc24: permissions?.pc24Integration || [],
@@ -52,6 +56,9 @@ function PartnerSettings({ permissions }) {
   };
   const handleSendInvitePermission = (event, newAlignment) => {
     setSendInvitePermission(newAlignment);
+  };
+  const handleWidgetPermission = (event, newAlignment) => {
+    setWidgetPermission(newAlignment);
   };
 
   const getEuropaceAccountList = () => {
@@ -131,6 +138,7 @@ function PartnerSettings({ permissions }) {
       let sentData = {
         enableCompany: addCompanyPermission,
         enableInvitePartner: sendInvitePermission,
+        enableWidget: widgetPermission,
         ep2: integrationPermission?.ep2,
         pc24: integrationPermission?.pc24
       };
@@ -293,6 +301,72 @@ function PartnerSettings({ permissions }) {
           </Box>
         </Stack>
       </Box>
+      <Divider my={4} />
+      {/* Widget permission */}
+      {/* <Box py={4}>
+        <Stack direction={'column'} alignItems={'start'} justifyContent={'flex-start'} gap={3}>
+          <Typography as="p" variant="label2">
+            <Translations text="PARTNER.WIDGET_PERMISSION" />
+          </Typography>
+          <Box>
+            <ToggleButtonGroup
+              size="small"
+              value={widgetPermission}
+              exclusive
+              onChange={handleWidgetPermission}
+              aria-label="text widgetPermission">
+              <ToggleButton
+                value={true}
+                aria-label="left aligned"
+                sx={
+                  widgetPermission
+                    ? {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        background: '#1A83CB !important',
+                        color: '#fff !important',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                    : {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                }
+                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+              >
+                <Translations text="COMMON.YES" />
+              </ToggleButton>
+              <ToggleButton
+                value={false}
+                aria-label="centered"
+                sx={
+                  !widgetPermission
+                    ? {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        background: '#1A83CB !important',
+                        color: '#fff !important',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                    : {
+                        padding: '3px 10px',
+                        textTransform: 'initial',
+                        border: '1px solid rgb(34 34 34 / 37%)',
+                        minWidth: '75px'
+                      }
+                }
+                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+              >
+                <Translations text="COMMON.NO" />
+              </ToggleButton>
+            </ToggleButtonGroup>
+          </Box>
+        </Stack>
+      </Box> */}
 
       <Box py={4}>
         <Typography as="h6" variant="h6">
