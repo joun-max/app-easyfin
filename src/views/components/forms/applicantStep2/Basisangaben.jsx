@@ -1070,7 +1070,8 @@ function Basisangaben({
         )}
 
         {!['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
-          <div style={{ marginTop: '1rem' }}>
+          <Grid item xs={12} sm={6}>
+          <div style={{ marginTop: '.3rem' }}>
             <FieldWithTooltip
               isDifference={formik.values?.immobilie?.isDifferent ?? false}
               action={switchValueAction}
@@ -1111,6 +1112,7 @@ function Basisangaben({
               </FormControl>
             </FieldWithTooltip>
           </div>
+          </Grid>
         )}
       </Grid>
     </form>

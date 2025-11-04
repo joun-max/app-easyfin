@@ -66,11 +66,10 @@ export const getChangedValues = (obj1, obj2) => {
 };
 
 export const formatAddress = (address = {}) => {
-  const { address1, street, city, zipCode, country } = address;
+  const { address1 = '', street = '', city = '', zipCode = '', country = '' } = address;
   const houseNo = address?.building;
   const parts = [
-    address1 && address1.trim(),
-    `${street && street.trim()} ${houseNo}`,
+    `${street && street.trim()} ${address1 ? address1 : ''}`,
     city && city.trim(),
     country && countries.find((item) => item.code3 === country.trim())?.label,
     zipCode && zipCode.toString()
@@ -83,7 +82,7 @@ export const formatAddress = (address = {}) => {
   return filteredParts.length > 0 ? filteredParts.join(', ') : '';
 };
 export const formatAddress2 = (address = {}) => {
-  const { address1, street, city, zipCode, country } = address;
+  const { address1 = '', street = '', city = '', zipCode = '', country = '' } = address;
 
   const parts = [
     address1 && address1.trim(),
