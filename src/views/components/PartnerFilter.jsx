@@ -82,7 +82,8 @@ const PartnerFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
                       textTransform: 'initial',
                       border: '1px solid rgb(34 34 34 / 37%)'
                     }
-              }>
+              }
+              >
               Active
             </ToggleButton>
             <ToggleButton
@@ -102,7 +103,8 @@ const PartnerFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
                       textTransform: 'initial',
                       border: '1px solid rgb(34 34 34 / 37%)'
                     }
-              }>
+              }
+              >
               Non-Active
             </ToggleButton>
           </ToggleButtonGroup>

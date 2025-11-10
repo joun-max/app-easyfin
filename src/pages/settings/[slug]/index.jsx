@@ -7,13 +7,14 @@ import Imports from '@/views/pages/settings/Imports';
 import Translations from '@/layouts/components/Translations';
 import Page from '@/views/pages/activity/Page';
 import DocumentSettings from '@/views/pages/settings/DocumentSettings';
+import CompanySettings from '@/views/pages/settings/CompanySettings';
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity', 'documents'];
+  const tabs = ['integrations', 'activity', 'company'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
@@ -74,6 +75,25 @@ function SettingsSlug() {
                     }
               }
             />
+            <Tab
+              label={<Translations text="COMMON.COMPANY" />}
+              component={Link}
+              href="/settings/company"
+              {...a11yProps(2)}
+              sx={
+                downMd
+                  ? {
+                      borderBottom: tab === 2 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderRight: tab === 2 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
           </Tabs>
 
           <Box sx={{ flexGrow: 1, width: '100%' }}>
@@ -83,6 +103,9 @@ function SettingsSlug() {
 
             <TabPanel value={tab} index={1}>
               <Page refresh={true} />
+            </TabPanel>
+            <TabPanel value={tab} index={2}>
+              <CompanySettings />
             </TabPanel>
           </Box>
         </Box>

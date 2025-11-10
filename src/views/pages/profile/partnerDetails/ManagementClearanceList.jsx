@@ -143,6 +143,26 @@ const TableList = ({ list, loading, setActiveRow }) => {
       }
     },
     {
+      field: 'message',
+      headerName: 'Nachricht',
+      disableColumnMenu: true,
+      sortable: false,
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <>
+            {row.message?.length > 15 ? (
+              <Tooltip title={row.message} placement="top">
+                <Typography as="span">{row.message.slice(0, 15)}...</Typography>
+              </Tooltip>
+            ) : (
+              <Typography as="span">{row.message}</Typography>
+            )}
+          </>
+        );
+      }
+    },
+    {
       field: 'crdeatedAt',
       headerName: <Translations text="COMMON.CREATED_AT" />,
       disableColumnMenu: true,

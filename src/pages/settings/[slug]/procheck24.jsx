@@ -294,46 +294,48 @@ const ProCheck24 = () => {
               <Grid container spacing={5}>
                 {intigrationAccounts.map((item, index) => {
                   return (
-                    <Grid item xs={12} sm={3} md={4}>
-                      <Grid
-                        container
-                        alignItems="center"
-                        direction="row"
-                        key={index}
-                        sx={{
-                          boxShadow: 5,
-                          '&:hover': {
-                            boxShadow: 12
-                          }
-                        }}>
-                        <Grid item xs={12}>
-                          <Stack
-                            direction="column"
-                            alignItems="start"
-                            gap={'2px'}
-                            sx={{
-                              padding: '1.5rem 1.5rem 1rem 1.5rem'
-                            }}>
-                            <Box>
-                              <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
-                                {item?.name}
-                              </Typography>
-                            </Box>
-                            <Box mt={3}>
-                              <Typography
-                                as="p"
-                                variant="body1"
-                                sx={{ width: 'fit-content', fontWeight: 500 }}>
-                                {item?.type === 'EMAIL' ? 'E-mail' : 'Username'}
-                              </Typography>
-                              <Typography as="p" variant="body1" sx={{ width: 'fit-content' }}>
-                                {item?.value}
-                              </Typography>
-                            </Box>
-                          </Stack>
-                        </Grid>
+                    <Grid item xs={12} sm={3} md={4} key={`integration_pc24_${index}`}>
+                      <Box position={'relative'}>
+                        {item?.shared && <Box className="ribbon">Company</Box>}
+                        <Grid
+                          container
+                          alignItems="center"
+                          direction="row"
+                          key={index}
+                          sx={{
+                            boxShadow: 5,
+                            '&:hover': {
+                              boxShadow: 12
+                            }
+                          }}>
+                          <Grid item xs={12}>
+                            <Stack
+                              direction="column"
+                              alignItems="start"
+                              gap={'2px'}
+                              sx={{
+                                padding: '1.5rem 1.5rem 1rem 1.5rem'
+                              }}>
+                              <Box>
+                                <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
+                                  {item?.name}
+                                </Typography>
+                              </Box>
+                              <Box mt={3}>
+                                <Typography
+                                  as="p"
+                                  variant="body1"
+                                  sx={{ width: 'fit-content', fontWeight: 500 }}>
+                                  {item?.type === 'EMAIL' ? 'E-mail' : 'Username'}
+                                </Typography>
+                                <Typography as="p" variant="body1" sx={{ width: 'fit-content' }}>
+                                  {item?.value}
+                                </Typography>
+                              </Box>
+                            </Stack>
+                          </Grid>
 
-                        {/* <Grid item xs={12}>
+                          {/* <Grid item xs={12}>
                           <Stack
                             direction="row"
                             alignItems="center"
@@ -370,44 +372,48 @@ const ProCheck24 = () => {
                             </Typography>
                           </Stack>
                         </Grid> */}
-                        <Grid item xs={12}>
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            justifyContent={'space-between'}
-                            sx={{
-                              padding: '1.2rem',
-                              borderTop: '1px solid #dddddd'
-                            }}>
-                            <Box>
-                              <Tooltip
-                                title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
-                                placement="top">
-                                <Button
-                                  size="small"
-                                  variant="outlined"
-                                  onClick={() => loginToPC24(item)}>
-                                  <Icon
-                                    icon="uil:external-link-alt"
-                                    width="18"
-                                    height="18"
-                                    style={{ marginRight: '5px', marginTop: '-2px' }}
-                                  />
-                                  Anmeldung
-                                </Button>
-                              </Tooltip>
-                            </Box>
-                            <Button
-                              size="small"
-                              variant="outlined"
-                              color="error"
-                              onClick={() => openDeleteAlert(item)}>
-                              <Icon icon="tabler:trash" style={{ marginRight: '8px' }} />
-                              Löschen
-                            </Button>
-                          </Stack>
+                          <Grid item xs={12}>
+                            <Stack
+                              direction="row"
+                              alignItems="center"
+                              justifyContent={'space-between'}
+                              gap={2}
+                              sx={{
+                                padding: '1.2rem',
+                                borderTop: '1px solid #dddddd'
+                              }}>
+                              <Box>
+                                <Tooltip
+                                  title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
+                                  placement="top">
+                                  <Button
+                                    size="small"
+                                    variant="outlined"
+                                    disabled={item?.shared || false}
+                                    onClick={() => loginToPC24(item)}>
+                                    <Icon
+                                      icon="uil:external-link-alt"
+                                      width="18"
+                                      height="18"
+                                      style={{ marginRight: '5px', marginTop: '-2px' }}
+                                    />
+                                    Anmeldung
+                                  </Button>
+                                </Tooltip>
+                              </Box>
+                              <Button
+                                size="small"
+                                variant="outlined"
+                                color="error"
+                                disabled={item?.shared || false}
+                                onClick={() => openDeleteAlert(item)}>
+                                <Icon icon="tabler:trash" style={{ marginRight: '8px' }} />
+                                Löschen
+                              </Button>
+                            </Stack>
+                          </Grid>
                         </Grid>
-                      </Grid>
+                      </Box>
                     </Grid>
                   );
                 })}

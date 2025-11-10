@@ -102,7 +102,6 @@ const EditOverview = ({ type, data, address, id, close }) => {
       }
     } catch (error) {
       toast.error(error);
-      
     }
   };
 
@@ -316,7 +315,11 @@ const EditOverview = ({ type, data, address, id, close }) => {
               </option>
               {partners &&
                 partners.map((partner) => {
-                  return <option value={partner.id}>{partner.name}</option>;
+                  return (
+                    <option value={partner.id} key={partner.id}>
+                      {partner.name}
+                    </option>
+                  );
                 })}
             </Select>
           </FormControl>

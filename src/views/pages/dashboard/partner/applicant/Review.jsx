@@ -106,7 +106,7 @@ const renderObject = (obj, level = 0) => {
       );
     } else if (Array.isArray(value)) {
       return value.map((item, index) => (
-        <React.Fragment>
+        <React.Fragment key={index}>
           {/* <Typography  as="code">
             {JSON.stringify(value)}
           </Typography> */}

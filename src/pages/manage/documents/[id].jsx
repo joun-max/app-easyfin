@@ -37,6 +37,8 @@ import Ep2ManageDocument from '@/views/pages/customerDocuments/ep2Document/ep2Ma
 import SavedOffers from '@/views/components/offer/SavedOffers';
 import { savedOffer } from '@/services/api/private';
 import SavedOfferPopover from '@/views/components/offer/SavedOfferPopover';
+import { sub } from 'date-fns';
+import { AclSubjectEnum } from '@/configs/acl';
 
 const DocumentManagement = () => {
   const router = useRouter();
@@ -265,7 +267,7 @@ const DocumentManagement = () => {
                                 <Flex
                                   direction={'row'}
                                   alignItems={'center'}
-                                  gap={"sm"}
+                                  gap={'sm'}
                                   data-productProviderId={
                                     activeOfferDetails?.produktAnbieter?.produktAnbieterId
                                   }>
@@ -512,6 +514,8 @@ const DocumentManagement = () => {
     </>
   );
 };
+
+DocumentManagement.acl = { action: 'manage', subject: AclSubjectEnum.LOAN_APPLICATIONS };
 
 export default DocumentManagement;
 

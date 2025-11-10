@@ -54,7 +54,6 @@ function Kontaktdaten(props) {
     try {
       let profile = await CustomerGetContacts(props.id);
       if (profile && profile.success) {
-      
         // dispatch(setSingleCustomer(profile.data.profile));
         setContacts(profile.data.contacts);
       }
@@ -177,7 +176,7 @@ function Kontaktdaten(props) {
 
   const removeContact = async () => {
     setLoading(true);
-   
+
     try {
       let res = await DeleteContact(props.id, contactToDelete._id);
       if (res && res.success) {
@@ -291,7 +290,7 @@ function Kontaktdaten(props) {
         <>
           {contacts.map((contact, index) => {
             return (
-              <Box sx={{ borderTop: '1px solid #ccc' }} mt={3}>
+              <Box sx={{ borderTop: '1px solid #ccc' }} mt={3} key={`${contact?.value}_${index}`}>
                 <Grid container spacing={4} alignItems="center" p={2}>
                   <Grid item xs={12} sm={6}>
                     <Stack direction="row" alignItems="center" gap={3}>

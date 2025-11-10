@@ -3,6 +3,7 @@
 import Translations from '@/layouts/components/Translations';
 
 export const UserRoleEnum = {
+  COMPANY_OWNER: 'COmPANY_OWNER',
   OWNER: 'OWNER',
   ADMIN: 'ADMIN',
   MANAGEMENT: 'MANAGEMENT',

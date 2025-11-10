@@ -161,7 +161,7 @@ function Adressen(props) {
           {addresses &&
             addresses.length > 0 &&
             addresses.map((address, index) => (
-              <Box p={4} borderTop="1px solid #ccc">
+              <Box p={4} borderTop="1px solid #ccc" key={`${address['type']?.charAt(0)}_${index}`}>
                 <Stack direction="row" alignItems="center" gap={4}>
                   <Box>
                     <Typography

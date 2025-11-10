@@ -190,7 +190,7 @@ const DocumentSettings = () => {
                       <>
                         {slotCategories?.[value]?.presets.map((preset, index) => {
                           return (
-                            <TableRow>
+                            <TableRow key={`slot_pre_${index}`}>
                               <TableCell>{preset?.name}</TableCell>
                               <TableCell>{preset?.ep2Name || '-'}</TableCell>
                               <TableCell>

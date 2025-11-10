@@ -29,8 +29,9 @@ import { Icon } from '@iconify/react';
 import Link from 'next/link';
 import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
+import { AclSubjectEnum } from '@/configs/acl';
 
-function Index() {
+function Index({ role }) {
   const { setUser, setImpersonated } = useAuth();
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
@@ -137,7 +138,7 @@ function Index() {
         setUser({
           ...res.data.user,
           accessToken: res.data.accessToken,
-          role: 'admin'
+          role: res?.data?.user?.roleData?.role || 'CUSTOMER'
         });
 
         window.location.replace('/');
@@ -346,7 +347,7 @@ function Index() {
         </Stack>
 
         <ErrorBoundary>
-          <NewDetails user={userData} loading={loading} />
+          <NewDetails user={userData} loading={loading} role={userRoleDetails} />
         </ErrorBoundary>
         <Backdrop open={bLoading}>
           <CircularProgress />
@@ -368,6 +369,8 @@ function Index() {
     );
   }
 }
+
+Index.acl = { action: 'manage', subject: AclSubjectEnum.PARTNER_SHOW };
 
 export default Index;
 

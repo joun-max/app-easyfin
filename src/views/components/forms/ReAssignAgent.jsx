@@ -78,7 +78,11 @@ const ReAssignAgent = ({ application, close, reload, partners }) => {
           </MenuItem>
           {partners &&
             partners.map((partner) => {
-              return <MenuItem value={partner.id}>{partner.name}</MenuItem>;
+              return (
+                <MenuItem value={partner.id} key={partner?.id}>
+                  {partner.name}
+                </MenuItem>
+              );
             })}
         </Select>
         <FormHelperText error>

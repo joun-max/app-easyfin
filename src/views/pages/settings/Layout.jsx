@@ -11,7 +11,7 @@ function Layout({ children }) {
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'imports'];
+  const tabs = ['integrations', 'activity', 'company'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
@@ -32,20 +32,70 @@ function Layout({ children }) {
   return (
     <>
       {!loading ? (
-        <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex', minHeight: '80vh' }}>
+        <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
           <Tabs
             orientation={downMd ? 'horizontal' : 'vertical'}
             variant="scrollable"
             value={tab}
             onChange={handleChange}
             aria-label={downMd ? 'Horizontal tabs example' : 'Vertical tabs example'}
-            sx={downMd ? { borderRight: 1, borderColor: 'divider', textAlign: 'left' } : {}}>
-            <Link href="/settings/integrations">
-              <Tab label={<Translations text="INTEGRATIONS" />} {...a11yProps(0)} />
-            </Link>
-            {/* <Link href="/settings/imports">
-              <Tab label="Import" {...a11yProps(1)} sx={{ alignItems: 'start' }} />
-            </Link> */}
+            sx={
+              downMd
+                ? {
+                    borderRight: 1,
+                    borderColor: 'divider',
+                    textAlign: 'left',
+                    minWidth: '250px',
+                    alignItems: 'left',
+                    textAlign: 'left'
+                  }
+                : { minWidth: '250px', alignItems: 'left', textAlign: 'left' }
+            }>
+            <Tab
+              label={<Translations text="INTEGRATIONS" />}
+              component={Link}
+              href="/settings/integrations"
+              {...a11yProps(0)}
+              sx={{ alignItems: 'start', textTransform: 'initial' }}
+            />
+            <Tab
+              label={<Translations text="COMMON.ACTIVITY" />}
+              component={Link}
+              href="/settings/activity"
+              {...a11yProps(1)}
+              sx={
+                downMd
+                  ? {
+                      borderRight: tab === 1 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderBottom: tab === 1 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
+            <Tab
+              label={<Translations text="COMMON.COMPANY" />}
+              component={Link}
+              href="/settings/company"
+              {...a11yProps(2)}
+              sx={
+                downMd
+                  ? {
+                      borderRight: tab === 2 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderBottom: tab === 2 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
           </Tabs>
           <TabPanel value={tab} index={0} style={{ width: '100%' }}>
             {children}

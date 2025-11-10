@@ -48,6 +48,14 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
       loading: false,
       file: null
     },
+    proof34iDoc: {
+      loading: false,
+      file: null
+    },
+    businessRegistrationDoc: {
+      loading: false,
+      file: null
+    },
     centralBusiness: {
       loading: false,
       file: null
@@ -335,6 +343,97 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
       setUploading((prev) => ({
         ...prev,
         insurance: { ...prev?.insurance, loading: false, file: '' }
+      }));
+    }
+  };
+  const saveProof34i = async (e, name) => {
+    // let file = partnerOnboarding[name];
+
+    let file = e.target.files[0];
+
+    try {
+      if (file && file.name) {
+        if (file.size > maxSizeInBytes) {
+          toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+          return;
+        }
+        if (!allowedTypes.includes(file.type)) {
+          toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+          return;
+        }
+        setUploading((prev) => ({
+          ...prev,
+          proof34iDoc: { ...prev?.proof34iDoc, loading: true, file: file }
+        }));
+        let formData = new FormData();
+        formData.append('proof34iDoc', file);
+        let res = await uploadInsuranceDoc(profileId, formData);
+
+        if (res && res.success) {
+          setReload((prev) => !prev);
+          toast.success('Eintragungsnachweis 34i Hochgeladen');
+        } else {
+          if (res && !res.success && res?.data?.error) {
+            toast.error(res?.data?.error?.message);
+          } else {
+            toast.error('Eintragungsnachweis 34i kann nicht hochgeladen werden');
+          }
+        }
+      } else {
+        toast.error('Bitte wählen Sie eine Datei');
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setUploading((prev) => ({
+        ...prev,
+        proof34iDoc: { ...prev?.proof34iDoc, loading: false, file: '' }
+      }));
+    }
+  };
+
+  const saveBusinessRegistration = async (e, name) => {
+    // let file = partnerOnboarding[name];
+
+    let file = e.target.files[0];
+
+    try {
+      if (file && file.name) {
+        if (file.size > maxSizeInBytes) {
+          toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+          return;
+        }
+        if (!allowedTypes.includes(file.type)) {
+          toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+          return;
+        }
+        setUploading((prev) => ({
+          ...prev,
+          businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: true, file: file }
+        }));
+        let formData = new FormData();
+        formData.append('businessRegistrationDoc', file);
+        let res = await uploadInsuranceDoc(profileId, formData);
+
+        if (res && res.success) {
+          setReload((prev) => !prev);
+          toast.success('Eintragungsnachweis 34i Hochgeladen');
+        } else {
+          if (res && !res.success && res?.data?.error) {
+            toast.error(res?.data?.error?.message);
+          } else {
+            toast.error('Eintragungsnachweis 34i kann nicht hochgeladen werden');
+          }
+        }
+      } else {
+        toast.error('Bitte wählen Sie eine Datei');
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setUploading((prev) => ({
+        ...prev,
+        businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: false, file: '' }
       }));
     }
   };
@@ -852,6 +951,160 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                 </Stack>
               </Box>
               {showNamesFile(profileData?.insuranceDoc)}
+            </Stack>
+          </Grid>
+          <Grid item xs={6} mb={3}>
+            <Typography as="p" mb={2}>
+              Eintragungsnachweis 34i
+            </Typography>
+            <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
+              {profileData?.proof34iDoc?.downloadUrl ? (
+                <Link target="_blank" href={profileData?.proof34iDoc?.downloadUrl}>
+                  <Button variant="outlined">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1.5em"
+                      height="1.5em"
+                      style={{ marginRight: '5px' }}
+                      viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.1}
+                        d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
+                    </svg>
+                    Datei anzeigen
+                  </Button>
+                </Link>
+              ) : (
+                ''
+              )}
+              <Box>
+                <Stack direction="row" alignItems={'center'} gap={4}>
+                  <Box>
+                    <label htmlFor="insurance-upload">
+                      <Button
+                        variant="outlined"
+                        component="span"
+                        onClick={handleClick}
+                        disabled={uploading?.proof34iDoc?.loading}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1.5em"
+                          height="1.5em"
+                          style={{ marginRight: '5px' }}
+                          viewBox="0 0 32 32">
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 22c-9 1-8-10 0-9C6 2 23 2 22 10c10-3 10 13 1 12m-12-4l5-4l5 4m-5-4v15"></path>
+                        </svg>
+                        Hochladen{' '}
+                        {uploading?.proof34iDoc?.loading && (
+                          <CircularProgress size={20} sx={{ marginLeft: '10px' }} />
+                        )}
+                      </Button>
+                    </label>
+                    <input
+                      disabled={uploading?.proof34iDoc?.loading}
+                      type="file"
+                      accept="image/jpg,image/png,image/jpeg,image/webp,application/pdf"
+                      onChange={saveInsurance}
+                      id="insurance-upload"
+                      style={{ display: 'none' }}
+                      ref={inputRef}
+                    />
+                  </Box>
+                  <Typography as="p">
+                    {uploading?.proof34iDoc?.loading &&
+                      uploading?.proof34iDoc?.file &&
+                      uploading?.proof34iDoc?.file.name}
+                  </Typography>
+                </Stack>
+              </Box>
+              {showNamesFile(profileData?.proof34iDoc)}
+            </Stack>
+          </Grid>
+          <Grid item xs={6} mb={3}>
+            <Typography as="p" mb={2}>
+              Gewerbeanmeldung
+            </Typography>
+            <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
+              {profileData?.businessRegistrationDoc?.downloadUrl ? (
+                <Link target="_blank" href={profileData?.businessRegistrationDoc?.downloadUrl}>
+                  <Button variant="outlined">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="1.5em"
+                      height="1.5em"
+                      style={{ marginRight: '5px' }}
+                      viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.1}
+                        d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
+                    </svg>
+                    Datei anzeigen
+                  </Button>
+                </Link>
+              ) : (
+                ''
+              )}
+              <Box>
+                <Stack direction="row" alignItems={'center'} gap={4}>
+                  <Box>
+                    <label htmlFor="insurance-upload">
+                      <Button
+                        variant="outlined"
+                        component="span"
+                        onClick={handleClick}
+                        disabled={uploading?.businessRegistrationDoc?.loading}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1.5em"
+                          height="1.5em"
+                          style={{ marginRight: '5px' }}
+                          viewBox="0 0 32 32">
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 22c-9 1-8-10 0-9C6 2 23 2 22 10c10-3 10 13 1 12m-12-4l5-4l5 4m-5-4v15"></path>
+                        </svg>
+                        Hochladen{' '}
+                        {uploading?.businessRegistrationDoc?.loading && (
+                          <CircularProgress size={20} sx={{ marginLeft: '10px' }} />
+                        )}
+                      </Button>
+                    </label>
+                    <input
+                      disabled={uploading?.businessRegistrationDoc?.loading}
+                      type="file"
+                      accept="image/jpg,image/png,image/jpeg,image/webp,application/pdf"
+                      onChange={saveInsurance}
+                      id="insurance-upload"
+                      style={{ display: 'none' }}
+                      ref={inputRef}
+                    />
+                  </Box>
+                  <Typography as="p">
+                    {uploading?.businessRegistrationDoc?.loading &&
+                      uploading?.businessRegistrationDoc?.file &&
+                      uploading?.businessRegistrationDoc?.file.name}
+                  </Typography>
+                </Stack>
+              </Box>
+              {showNamesFile(profileData?.businessRegistrationDoc)}
             </Stack>
           </Grid>
           {!disabled && (

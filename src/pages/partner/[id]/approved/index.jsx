@@ -7,6 +7,7 @@ import { CircularProgress, Stack, Box, Typography } from '@mui/material';
 import { useRouter } from 'next/router';
 import ProfileDetails from '@/views/pages/profile/profileDetails';
 import { useAuth } from '@/hooks/useAuth';
+import { AclSubjectEnum } from '@/configs/acl';
 
 function ApprovedProfile() {
   const [loading, setLoading] = useState(true);
@@ -57,5 +58,7 @@ function ApprovedProfile() {
     </>
   );
 }
+
+ApprovedProfile.acl = { action: 'manage', subject: AclSubjectEnum.PARTNER_SHOW };
 
 export default ApprovedProfile;

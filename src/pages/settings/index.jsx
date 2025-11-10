@@ -10,6 +10,8 @@ import {
   EurospaceIntigrationLists,
   PC24IntigrationLists
 } from '@/services/api/private/Intigrations';
+import { AclSubjectEnum } from '@/configs/acl';
+import CompanySettings from '@/views/pages/settings/CompanySettings';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
@@ -38,7 +40,6 @@ function Settings(props) {
           }
         })
         .catch(() => {
-          
           setLoading((prev) => ({ ...prev, europace: false }));
         });
     }, 500);
@@ -117,6 +118,25 @@ function Settings(props) {
                   }
             }
           />
+          <Tab
+            label={<Translations text="COMMON.COMPANY" />}
+            component={Link}
+            href="/settings/company"
+            {...a11yProps(2)}
+            sx={
+              downMd
+                ? {
+                    borderRight: value === 2 ? '2px solid #1976d2' : 'none',
+                    alignItems: 'start',
+                    textTransform: 'initial'
+                  }
+                : {
+                    borderBottom: value === 2 ? '2px solid #1976d2' : 'none',
+                    alignItems: 'start',
+                    textTransform: 'initial'
+                  }
+            }
+          />
         </Tabs>
         <TabPanel value={value} index={0}>
           <Intigrations loading={loading} integrations={integrations} />
@@ -124,10 +144,14 @@ function Settings(props) {
         <TabPanel value={value} index={1}>
           <Page refresh={true} />
         </TabPanel>
+        <TabPanel value={value} index={2}>
+          <CompanySettings />
+        </TabPanel>
       </Box>
     </>
   );
 }
+Settings.acl = { action: 'manage', subject: AclSubjectEnum.SETTINGS };
 
 export default Settings;
 

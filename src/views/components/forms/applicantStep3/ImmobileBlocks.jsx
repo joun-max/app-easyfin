@@ -100,6 +100,7 @@ function ImmobileBlocks() {
                   {applicantData?.financeObject?.loanListCapture?.loanList.map((item, index) => {
                     return (
                       <Stack
+                        key={`Darlehensart_${index}`}
                         direction="row"
                         justifyContent="space-between"
                         alignItems="center"

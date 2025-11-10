@@ -28,7 +28,7 @@ export default function BannerSlider() {
         speed={800}
         style={{ borderRadius: '8px', height: '600px' }}>
         {images.map((img, index) => (
-          <SwiperSlide key={index}>
+          <SwiperSlide key={`${index}_slider`}>
             <Image
               src={img}
               alt={`banner-${index}`}

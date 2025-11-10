@@ -264,6 +264,7 @@ function Loans({
               <>
                 {index === 0 && <Divider sx={{ my: 2, borderColor: '#000', borderWidth: '1px' }} />}
                 <Accordion
+                  key={`immobilen-loan${index}`}
                   expanded={expanded === `immobilen-loan${index}`}
                   onChange={handleChange(`immobilen-loan${index}`)}>
                   <AccordionSummary

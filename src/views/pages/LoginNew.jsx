@@ -43,6 +43,7 @@ import Translations from '@/layouts/components/Translations';
 
 import { useTranslation } from 'react-i18next';
 import BannerSlider from '@/views/components/BannerSlider';
+import { AccountType, UserRoleEnum } from '@/utils/userRoleEnum';
 
 const LoginNew = () => {
   const router = useRouter();
@@ -115,14 +116,17 @@ const LoginNew = () => {
       .then((res) => {
         if (res && res.success) {
           setLoging(false);
-          if (res.data.user.accountType === 'PARTNER') {
+          if (
+            res.data.user.accountType === AccountType.PARTNER ||
+            res.data.user.accountType === AccountType.COMPANY_OWNER
+          ) {
             localStorage.setItem('userData', JSON.stringify(res.data.user));
             localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
 
             setUser({
               ...res.data.user,
               accessToken: res.data.accessToken,
-              role: 'admin'
+              role: res?.data?.user?.roleData?.role || 'CUSTOMER'
             });
             if (!res.data.user.roleId) {
               router.push(`/companies`);
@@ -306,33 +310,17 @@ const LoginNew = () => {
                   <Grid container spacing={3}>
                     <Grid item xs={12}>
                       <FormControl fullWidth className="input-group-meta mb-25">
+                        <Typography as="p" variant="label2" mb={1}>
+                          E-Mail
+                        </Typography>
                         <Controller
                           name="email"
                           control={control}
                           render={({ field: { value, onChange, onBlur } }) => (
                             <TextField
                               id="email"
-                              label={<Translations text="AUTH.EMAIL" />}
+                              placeholder={'E-Mail'}
                               variant="outlined"
-                              InputLabelProps={{
-                                sx: {
-                                  // Reduce the notch padding
-                                  '&.MuiInputLabel-outlined': {
-                                    transform: 'translate(11px, 32px) scale(1)'
-                                  },
-                                  '&.MuiInputLabel-shrink': {
-                                    transform: 'translate(11px, 16px) scale(0.75)'
-                                  }
-                                }
-                              }}
-                              InputProps={{
-                                sx: {
-                                  '& .MuiOutlinedInput-notchedOutline legend span': {
-                                    paddingRight: 0,
-                                    paddingLeft: 0 // remove extra padding on the span inside legend
-                                  }
-                                }
-                              }}
                               size="small"
                               type="email"
                               value={value}

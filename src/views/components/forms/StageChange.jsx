@@ -71,7 +71,7 @@ const StageChange = ({ application, close, reload }) => {
           {LoanAppStagesEnum &&
             Object.keys(LoanAppStagesEnum).map((st) => {
               return (
-                <MenuItem value={st} sx={{ textTransform: 'capitalize' }}>
+                <MenuItem value={st} key={st} sx={{ textTransform: 'capitalize' }}>
                   {LoanAppStagesEnum[st]}
                 </MenuItem>
               );

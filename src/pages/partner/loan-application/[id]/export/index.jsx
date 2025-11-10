@@ -47,6 +47,8 @@ import {
 import AdditionalInformation from '@/views/pages/dashboard/partner/applicant/AdditionalInformation';
 import { hasValue, mergeAndShowDifferences, mergeArraysWithDiffrences } from '@/utils/hepler';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import { AclSubjectEnum } from '@/configs/acl';
+
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -820,6 +822,7 @@ function LoanApplication({ id }) {
     </>
   );
 }
+LoanApplication.acl = { action: 'manage', subject: AclSubjectEnum.LOAN_APPLICATIONS };
 
 export default LoanApplication;
 

@@ -128,6 +128,7 @@
     "INVITE": "Einladen",
     "NEW": "einladen",
     "SEARCH": "Suchen",
+    "COMPANY": "Unternehmen",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -167,6 +168,7 @@
     "SAVE": "Speichern",
     "CANCEL": "Abbrechen",
     "BACK": "Zurück",
+    "RESET": "Zurücksetzen",
     "ADD_NEW": "Neu hinzufügen",
     "SUBMIT": "Einreichen",
     "CREATE_LOAN_APPLICATION": "Kreditantrag erstellen",
@@ -805,5 +807,9 @@
     "WILLINGNESS_QUESTION": "Einige Darlehensgeber geben Zinsvorteile, wenn mit Abschluss der Finanzierung auch ein Girokonto eingerichtet wird.",
     "QUESTION": "Würde der Kunde sein Girokonto zum Darlehensgeber übertragen? Genaue Bedingungen gibt es hier.",
     "OTHER_PREFENCE": "Weitere Präferenzen"
+  },
+  "PARTNER": {
+    "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
+    "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen"
   }
 }

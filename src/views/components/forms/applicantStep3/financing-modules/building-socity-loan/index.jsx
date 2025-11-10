@@ -457,7 +457,9 @@ function BuildingSocityLoan({ close, editKey = undefined, amount, fmodule, provi
           name={props.name}>
           <option value="0">Automatischer Vorschlag</option>
           {BuildingSavingOption.map((option) => (
-            <option value={option.value}>{option.label}</option>
+            <option value={option.value} key={option?.value}>
+              {option.label}
+            </option>
           ))}
         </Select>
       </FormControl>
@@ -559,7 +561,9 @@ function BuildingSocityLoan({ close, editKey = undefined, amount, fmodule, provi
                 }>
                 <option value="0">Automatischer Vorschlag</option>
                 {availableOptions.map((option) => (
-                  <option value={option.value}>{option.label}</option>
+                  <option value={option.value} key={option?.value}>
+                    {option.label}
+                  </option>
                 ))}
               </Select>
             </FormControl>
@@ -639,6 +643,7 @@ function BuildingSocityLoan({ close, editKey = undefined, amount, fmodule, provi
             formik.values?.specialPayments.map((specialPayment, index) => {
               return (
                 <Accordion
+                  key={`specialPayments_hint_${index}`}
                   expanded={expanded === `specialPayments${index}`}
                   onChange={handleAccordianChange(`specialPayments${index}`)}>
                   <AccordionSummary

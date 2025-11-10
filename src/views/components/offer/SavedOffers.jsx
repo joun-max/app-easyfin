@@ -256,7 +256,6 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
       if (res && res.success) {
         rows = rows.filter((item) => item?.id !== offerId);
       } else {
-      
         if (res && !res?.success && res?.data?.error) {
           toast.error(res?.data?.error?.message);
           return;
@@ -264,7 +263,6 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
         toast.error('Failed to remove saved offers');
       }
     } catch (error) {
-   
       toast.error(error);
     }
   }
@@ -507,6 +505,7 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
                 return (
                   <Grid
                     container
+                    key={`loan_${index}`}
                     sx={{
                       marginBottom: index === row?.darlehen.length - 1 ? 'unset' : '1.5rem',
                       padding: '10px 20px',

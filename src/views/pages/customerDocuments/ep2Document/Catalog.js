@@ -246,7 +246,9 @@ const Catalog = ({
             <>
               {searchedCatalog.map((item) => {
                 return (
-                  <Box style={{ marginTop: '1.5rem', padding: '0 12px' }}>
+                  <Box
+                    style={{ marginTop: '1.5rem', padding: '0 12px' }}
+                    key={`searchCat_${item?.name}`}>
                     <Text size="sm" fw={600} mb={4}>
                       {item?.name}
                     </Text>

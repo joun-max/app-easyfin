@@ -36,8 +36,9 @@ import {
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { statsDashboard } from '@/services/api/private';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
-const MaklerDashboard = () => {
+const MaklerDashboard = ({ role }) => {
   const [collaped, setCollaped] = useState({
     ep2: false,
     pc24: false
@@ -198,9 +199,9 @@ const MaklerDashboard = () => {
                 <AnalyticCard title="Ranking" percentage="90" />
               </ErrorBoundary>
             </Grid>
-            {stats.map((item) => {
+            {stats.map((item, index) => {
               return (
-                <Grid item xs={12} sm={12} md={4}>
+                <Grid item xs={12} sm={12} md={4} key={`${index}_cards`}>
                   <ErrorBoundary>
                     <CardStatsHorizontal data={item} />
                   </ErrorBoundary>
@@ -347,7 +348,7 @@ const MaklerDashboard = () => {
       <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
-      <ErrorBoundary>{!loading && MemoKanban}</ErrorBoundary>
+      {role !== UserRoleEnum.OWNER && <ErrorBoundary>{!loading && MemoKanban}</ErrorBoundary>}
     </>
   );
 };
@@ -388,7 +389,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
         <Typography as="p" fontWeight={500} mb={5}>
           Kein Schnellzugriff
         </Typography>
-        <Link href="/settings">
+        <Link href="/settings/integrations/europace">
           <Button variant="contained">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -473,9 +474,11 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                       }}>
                       BaufiSmart
                     </Typography>
-                    <Typography as="p" variant="label4">
-                      {item?.settings?.partnerId}
-                    </Typography>
+                    {!item?.shared && (
+                      <Typography as="p" variant="label4">
+                        {item?.settings?.partnerId}
+                      </Typography>
+                    )}
                   </Box>
                 </Box>
               </Grid>
@@ -484,7 +487,11 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                 <Tooltip
                   title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
                   placement="top">
-                  <Button size="small" variant="outlined" onClick={() => loginToEuropace(item)}>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() => loginToEuropace(item)}
+                    disabled={item?.shared || false}>
                     <Icon
                       icon="uil:external-link-alt"
                       width="18"
@@ -534,7 +541,7 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
         <Typography as="p" fontWeight={500} mb={5}>
           Kein Schnellzugriff
         </Typography>
-        <Link href="/settings">
+        <Link href="/settings/integrations/procheck24">
           <Button variant="contained">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -616,7 +623,11 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
 
               <Grid item xs={5} textAlign={'right'}>
                 <Tooltip title={`Weiter zur Anmeldung mit ${item?.value}`} placement="top">
-                  <Button size="small" variant="outlined" onClick={() => loginToPC24(item)}>
+                  <Button
+                    size="small"
+                    variant="outlined"
+                    onClick={() => loginToPC24(item)}
+                    disabled={item?.shared || false}>
                     <Icon
                       icon="uil:external-link-alt"
                       width="18"

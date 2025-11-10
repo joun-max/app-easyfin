@@ -22,6 +22,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import * as yup from 'yup';
 import { countries, generateOptions } from '@/utils/hepler';
 import { PartnerProfileTypeEnum } from '@/utils/LoanAppEnums';
+import { AclSubjectEnum } from '@/configs/acl';
 
 const NewPartner = () => {
   const router = useRouter();
@@ -324,5 +325,7 @@ const NewPartner = () => {
     );
   }
 };
+
+NewPartner.acl = { action: 'manage', subject: AclSubjectEnum.PARTNER_SHOW };
 
 export default NewPartner;

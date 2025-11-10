@@ -1843,6 +1843,7 @@ const Katalog = ({ categories, setSelectedDoc, choosenDoc, setChoosenDoc }) => {
             {searchedCatalog.map((item) => {
               return (
                 <Box
+                  key={`sear_${item?.name}`}
                   style={{
                     marginTop: '1.5rem',
                     padding: '0 12px',

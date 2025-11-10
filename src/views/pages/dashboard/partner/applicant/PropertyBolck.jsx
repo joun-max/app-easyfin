@@ -261,6 +261,7 @@ function PropertyBlock({ submitForms, collectData }) {
             (item, index) => {
               return (
                 <Accordion
+                  key={`immobilen_finSitua_${index}`}
                   expanded={expanded === `immobilen${index}`}
                   onChange={handleChange(`immobilen${index}`)}>
                   <AccordionSummary

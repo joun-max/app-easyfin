@@ -17,6 +17,8 @@ import {
   FormHelperText,
   Select,
   Stack,
+  TextareaAutosize,
+  TextField,
   Typography
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
@@ -85,6 +87,7 @@ const ClearanceAssign = () => {
   const formik = useFormik({
     initialValues: {
       assignTo: '',
+      message: '',
       sectionAssigned: [],
       roleIdAssigned: id
     },
@@ -98,6 +101,7 @@ const ClearanceAssign = () => {
     setLoading(true);
     try {
       let sentData = {
+        message: values?.message,
         managementPartnerId: values?.assignTo,
         sectionForApproval: values?.sectionAssigned
       };
@@ -236,16 +240,6 @@ const ClearanceAssign = () => {
                 What need to be send for clearance?
               </Typography>
 
-              {/* <FormControlLabel
-            control={
-              <Checkbox
-                name="sectionAssigned"
-                onChange={() => handleCheckboxChange('OVERVIEW')}
-                value="OVERVIEW"
-              />
-            }
-            label="Overview"
-          /> */}
               <FormControlLabel
                 control={
                   <Checkbox
@@ -270,6 +264,21 @@ const ClearanceAssign = () => {
               <FormHelperText error>
                 {formik.touched.sectionAssigned && formik.errors.sectionAssigned}
               </FormHelperText>
+            </FormControl>
+          </Box>
+          <Box mb={5}>
+            <FormControl fullWidth>
+              <Typography as="p" variant="label1" fontWeight={500} mb={1}>
+                Hinweis für den geschäftsführenden Gesellschafter
+              </Typography>
+              <TextField
+                name="message"
+                value={formik.values?.message}
+                onChange={formik.handleChange}
+                multiline
+                rows={5}
+                placeholder="Nachricht"
+              />
             </FormControl>
           </Box>
           <Box>
