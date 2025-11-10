@@ -14,7 +14,7 @@ function SettingsSlug() {
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity', 'company'];
+  const tabs = ['integrations', 'activity', 'company', 'widgets'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {

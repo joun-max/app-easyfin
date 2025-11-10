@@ -809,6 +809,7 @@
   },
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
-    "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen"
+    "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen",
+    "WIDGET_PERMISSION": "Widget-Generierung für Partner aktivieren"
   }
 }

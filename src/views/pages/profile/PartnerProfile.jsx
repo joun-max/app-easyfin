@@ -30,11 +30,20 @@ import AccordianComp from '@/views/components/AccordianComp';
 import Qualification from '@/views/pages/profile/Qualification';
 import Logo from '@/views/pages/profile/Logo';
 import { AclSubjectEnum } from '@/configs/acl';
+import Widget from './Widget';
 
 function PartnerProfile({ role }) {
   const [loading, setLoading] = useState(false);
   const [value, setValue] = React.useState(0);
-  const tabs = ['personendaten', 'vorlagen', 'provision', 'rechte', 'handel', 'informationen'];
+  const tabs = [
+    'personendaten',
+    'vorlagen',
+    'provision',
+    'rechte',
+    'handel',
+    'informationen',
+    'widgets'
+  ];
   const router = useRouter();
   const { slug } = router.query;
   const handleChange = (event, newValue) => {
@@ -63,6 +72,7 @@ function PartnerProfile({ role }) {
                   <Link href="/profile/personendaten">
                     <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
                   </Link>
+
                   <Link href="/profile/vorlagen">
                     <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
                   </Link>
@@ -78,11 +88,15 @@ function PartnerProfile({ role }) {
                   <Link href="/profile/informationen">
                     <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
                   </Link>
+                  <Link href="/profile/widgets">
+                    <Tab sx={{ height: '60px' }} label="Widgets" {...a11yProps(6)} />
+                  </Link>
                 </Tabs>
               </Box>
               <CustomTabPanel value={value} index={0}>
                 <PersonalData role={role} />
               </CustomTabPanel>
+
               <CustomTabPanel value={value} index={1}>
                 <AccordianComp id="panel2" header="Vorlagen">
                   <Logo />
@@ -107,6 +121,9 @@ function PartnerProfile({ role }) {
                 <AccordianComp id="panel4" header="Informationen">
                   <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={6}>
+                <Widget role={role} />
               </CustomTabPanel>
             </Box>
           </Card>
