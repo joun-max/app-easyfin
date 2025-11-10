@@ -200,7 +200,39 @@ const List = () => {
       headerName: 'Partner name',
       width: 200,
       disableColumnMenu: true,
-      sortable: false
+      sortable: false,
+      renderCell: ({ row }) => (
+        <Tooltip placement="top" title={row?.name}>
+          <Typography
+            as="span"
+            color={'primary.main'}
+            sx={{
+              position: 'relative'
+            }}>
+            <Link
+              href={`/partner/${row.id}/request`}
+              style={{
+                maxWidth: '150px',
+                width: 'fit-content',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis'
+              }}>
+              {row?.name}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
+                <path
+                  fill="currentColor"
+                  d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
+                />
+              </svg>
+            </Link>
+          </Typography>
+        </Tooltip>
+      )
     },
     {
       field: 'email',

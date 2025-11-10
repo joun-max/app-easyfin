@@ -111,6 +111,13 @@ const UserDropdown = (props) => {
     setIsImageError(true); // Set error state to true when image fails
   };
 
+  const accountType = (u) => {
+    if (u?.roleData?.role === UserRoleEnum.PARTNER) {
+      return 'Finanzmakler';
+    }
+    return u?.roleData?.role.toLowerCase() || 'N/A';
+  };
+
   return (
     <Fragment>
       <Badge
@@ -193,7 +200,9 @@ const UserDropdown = (props) => {
             <Box
               sx={{ display: 'flex', ml: 2.5, alignItems: 'flex-start', flexDirection: 'column' }}>
               <Typography sx={{ fontWeight: 500 }}>{user?.name}</Typography>
-              <Typography variant="body2">Owner</Typography>
+              <Typography variant="body2" textTransform={'capitalize'}>
+                {accountType(user)}
+              </Typography>
             </Box>
           </Box>
         </Box>

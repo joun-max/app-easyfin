@@ -232,7 +232,18 @@ const ProCheck24 = () => {
       let res = await PC24SilentSignin(data._id);
       if (res && res.success) {
         let url = res.data.url;
-        window.open(url, 'blank');
+
+        const ua = navigator.userAgent;
+        const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
+
+        if (isSafari) {
+          // Safari → open same tab (popup blockers are strict)
+          window.location.replace(url);
+        } else {
+          // Others → open in new tab
+          window.open(url, '_blank');
+        }
+        // window.open(url, 'blank');
         setBLoading(false);
       } else {
         toast.error('Procheck24 login service is unavailable. Please try again');

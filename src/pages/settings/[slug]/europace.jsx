@@ -203,7 +203,17 @@ const Europace = () => {
         let otp = res.data.opt;
         if (otp) {
           let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
-          window.open(url, 'blank');
+
+          const ua = navigator.userAgent;
+          const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
+
+          if (isSafari) {
+            // Safari → open same tab (popup blockers are strict)
+            window.location.replace(url);
+          } else {
+            // Others → open in new tab
+            window.open(url, '_blank');
+          }
         }
         setBLoading(false);
       } else {

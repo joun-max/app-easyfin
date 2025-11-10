@@ -1,3 +1,4 @@
+'use client';
 import CardStatsHorizontal from '@/views/components/Cards/CardStatsHorizontal';
 import AnalyticCard from '@/views/components/AnalyticCard';
 import KanbanBoard from '@/views/pages/kanban/KanbanBoard';
@@ -364,7 +365,17 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
         let otp = res.data.opt;
         if (otp) {
           let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
-          window.open(url, 'blank');
+
+          const ua = navigator.userAgent;
+          const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
+
+          if (isSafari) {
+            // Safari → open same tab (popup blockers are strict)
+            window.location.replace(url);
+          } else {
+            // Others → open in new tab
+            window.open(url, '_blank');
+          }
         }
       } else {
         toast.error('Europace login service is unavailable. Please try again');
@@ -515,7 +526,18 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
       let res = await PC24SilentSignin(data._id);
       if (res && res.success) {
         let url = res.data.url;
-        window.open(url, 'blank');
+
+        const ua = navigator.userAgent;
+        const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
+
+        if (isSafari) {
+          // Safari → open same tab (popup blockers are strict)
+          window.location.replace(url);
+        } else {
+          // Others → open in new tab
+          window.open(url, '_blank');
+        }
+
         setBLoading(false);
       } else {
         toast.error('Procheck login service is unavailable. Please try again');

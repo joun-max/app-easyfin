@@ -140,8 +140,9 @@ function InvitePartner({ close, reload }) {
             </Typography>
 
             <Select name="role" fullWidth size="small" onChange={formik.handleChange}>
-              <MenuItem value="MAKLER">Makler</MenuItem>
-              <MenuItem value="MANAGEMENT">Management</MenuItem>
+              <MenuItem value="MAKLER">Finanzmakler</MenuItem>
+              {/* <MenuItem value="MANAGEMENT">Management</MenuItem> */}
+              {/* <MenuItem value="IMMOMAKLER">Immobilienmakler</MenuItem> */}
               <MenuItem value="TIPGIVER">Tippgeber</MenuItem>
             </Select>
           </FormControl>
