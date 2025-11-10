@@ -794,6 +794,7 @@
   },
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Permission for partner to register their company",
-    "PARTNER_INVITE_PERMISSION": "Permission for partner to invite it's own partners"
+    "PARTNER_INVITE_PERMISSION": "Permission for partner to invite it's own partners",
+    "WIDGET_PERMISSION": "Enable widget generation for partner"
   }
 }

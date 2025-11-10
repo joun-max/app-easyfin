@@ -36,6 +36,8 @@ import { clearanceStatusEnum } from '@/utils/LoanAppEnums';
 import { useAuth } from '@/hooks/useAuth';
 import PartnerSettings from './PartnerSettings';
 import Roles from './partnerDetails/Roles';
+import Widget from './Widget';
+import WidgetSettings from './WidgetSettings';
 
 const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [declineNote, setDecLineNote] = React.useState('');
@@ -52,6 +54,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
     { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
     { id: 'clearance', label: 'Clearance', permission: 'MAKLER' },
     { id: 'permissions', label: 'Permissions', permission: 'ALL' },
+    { id: 'widget', label: 'Widgets', permission: 'ALL' }
     // { id: 'role', label: 'Roles', permission: 'ALL' }
   ];
 
@@ -153,7 +156,8 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 userAuth.role !== 'OWNER'
               )
                 return null;
-              if (tab.id === 'permissions' && userAuth.role !== 'OWNER') return null;
+              if ((tab.id === 'permissions' || tab.id === 'widget') && userAuth.role !== 'OWNER')
+                return null;
               if (clearance && tab.id === 'clearance') return null;
               if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
                 return (
@@ -203,6 +207,11 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
             {currentTab === 'permissions' && userAuth?.role === 'OWNER' && (
               <ErrorBoundary>
                 <PartnerSettings permissions={role?.permission} />
+              </ErrorBoundary>
+            )}
+            {currentTab === 'widget' && userAuth?.role === 'OWNER' && (
+              <ErrorBoundary>
+                <WidgetSettings permissions={role?.permission} />
               </ErrorBoundary>
             )}
             {currentTab === 'role' && (
