@@ -319,7 +319,7 @@ const LoginNew = () => {
                           render={({ field: { value, onChange, onBlur } }) => (
                             <TextField
                               id="email"
-                              placeholder={'E-Mail'}
+                              // placeholder={'E-Mail'}
                               variant="outlined"
                               size="small"
                               type="email"
@@ -338,13 +338,15 @@ const LoginNew = () => {
 
                     <Grid item xs={12}>
                       <FormControl fullWidth className="input-group-meta mb-25">
+                        <Typography as="p" variant="label2" mb={1}>
+                          <Translations text="AUTH.PASSWORD" />
+                        </Typography>
                         <Controller
                           name="password"
                           control={control}
                           render={({ field: { value, onChange, onBlur } }) => (
                             <TextField
                               id="password"
-                              label={<Translations text="AUTH.PASSWORD" />}
                               variant="outlined"
                               autoComplete="new-password webauthn"
                               InputLabelProps={{
