@@ -352,7 +352,7 @@ function PartnerSettings({ permissions }) {
 
                 return (
                   <Stack
-                    key={`ep2_${ep2?._id}`}
+                    key={`pc24${pc24?._id}`}
                     component={Paper}
                     padding="12px 18px"
                     direction={'row'}
