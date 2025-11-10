@@ -14,7 +14,7 @@ function Callback(props) {
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState(null);
   const router = useRouter();
-  console.log('99999999999999999999');
+
   const getCallBack = () => {
     setLoading(true);
     setTimeout(() => {
