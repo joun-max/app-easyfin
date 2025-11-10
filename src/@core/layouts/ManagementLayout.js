@@ -22,6 +22,7 @@ import { hexToRGBA } from '../utils/hex-to-rgba';
 import { Link, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
 import AppBarContent from '@/layouts/components/horizontal/AppBarContent';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 const HorizontalLayoutWrapper = styled('div')({
   height: '100%',
@@ -156,7 +157,9 @@ const ManagementLayout = (props) => {
                   </LinkStyled>
                 </Box>
                 <Box ml="auto">
-                  <AppBarContent settings={props.settings} />
+                  <ErrorBoundary>
+                    <AppBarContent settings={props.settings} />
+                  </ErrorBoundary>
                 </Box>
               </Stack>
             </Toolbar>

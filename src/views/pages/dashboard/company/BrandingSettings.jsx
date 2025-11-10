@@ -74,9 +74,7 @@ function BrandingSettings() {
           </Grid>
           <Grid item xs={12} sm={12}>
             <Typography variant="body1" fontWeight={600}>
-              {companyDetails?.cId
-                ? `${configs.publicURL}/company/${companyDetails?.cId}/signin`
-                : `N/A`}
+              {companyDetails?.cId ? `${configs.publicURL}/signin?c=${companyDetails?.cId}` : `N/A`}
             </Typography>
           </Grid>
           <Grid item xs={12} sm={12} md={4}></Grid>
