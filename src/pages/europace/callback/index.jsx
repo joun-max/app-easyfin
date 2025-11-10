@@ -83,9 +83,10 @@ function Callback(props) {
   return <FallbackSpinner />;
 }
 
+Callback.guestGuard = false;
+Callback.authGuard = true;
 Callback.getLayout = (page) => <BlankLayout>{page}</BlankLayout>;
-Callback.guestGuard = true;
-Callback.authGuard = false;
+Callback.acl = { action: 'manage', subject: 'all' };
 export default Callback;
 
 export async function getServerSideProps(context) {
