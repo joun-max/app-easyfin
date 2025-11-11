@@ -32,6 +32,7 @@ import Translations from '@/layouts/components/Translations';
 import {
   saveBasicInfo,
   uploadBuildingPicture,
+  uploadCompanyIcon,
   uploadCompanyLogo
 } from '@/services/api/private/profile';
 import AccordianComp from '@/views/components/AccordianComp';
@@ -48,9 +49,11 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
   const [haveCompany, setHaveCompany] = useState(false);
   const [fileUplading, setFileUploading] = useState({
     logo: false,
+    icon: false,
     building: false
   });
   const [logo, setLogo] = useState(null);
+  const [icon, setIcon] = useState(null);
   const [buildingImage, setBuildingImage] = useState(null);
   const schema = yup.object().shape({
     isCompany: yup.boolean(),
@@ -153,6 +156,11 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
           ? profileData?.organization?.companyLogo
           : null
       );
+      setIcon(
+        profileData?.organization?.companyIcon?.viewUrl
+          ? profileData?.organization?.companyIcon
+          : null
+      );
       setBuildingImage(
         profileData?.organization?.buildingImage?.viewUrl
           ? profileData?.organization?.buildingImage
@@ -207,6 +215,89 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       });
   };
 
+  const handleCompanyIcon = async (e) => {
+    e.preventDefault();
+    const file = e.target.files[0];
+
+    if (!file) {
+      toast.error('Bitte wählen Sie eine Datei');
+      return;
+    }
+
+    // Check file type (mime type)
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+
+    if (!allowedTypes.includes(file.type)) {
+      toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+      return;
+    }
+
+    // Check file size (max 2MB for example)
+    const maxSizeInMB = 25;
+    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+    if (file.size > maxSizeInBytes) {
+      toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+      return;
+    }
+    try {
+      setFileUploading((prev) => ({ ...prev, icon: true }));
+      let formData = new FormData();
+      formData.append('companyIcon', file);
+      let res = await uploadCompanyIcon(profileId, formData);
+
+      if (res && res.success) {
+        // Success feedback to user
+        setIcon(res.data.file);
+        toast.success('Erfolgreich hochgeladen ', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+        setFileUploading((prev) => ({ ...prev, icon: false }));
+      } else if (res.code === 400) {
+        // Bad request handling
+        toast.error('Ungültige Daten übermittelt', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (res.code === 401) {
+        // Unauthorized error
+        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Handle other status codes
+        toast.error('Profilaktualisierung fehlgeschlagen', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+      setFileUploading((prev) => ({ ...prev, icon: false }));
+    } catch (err) {
+      setFileUploading((prev) => ({ ...prev, icon: false }));
+      if (err.response && err.response.status === 500) {
+        // Server error
+        toast.error('Server error occurred', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.message === 'Network Error') {
+        // Network error handling
+        toast.error('Netzwerkfehler, bitte überprüfen Sie Ihre Verbindung', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else if (err.code === 'ECONNABORTED') {
+        // Timeout error
+        toast.error('Zeitüberschreitung der Anfrage', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      } else {
+        // Generic error
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+
+      // Log error details for debugging
+      console.error('Error details:', err);
+    }
+    e.target.value = '';
+  };
   const handleCompanyLogo = async (e) => {
     e.preventDefault();
     const file = e.target.files[0];
@@ -410,7 +501,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
 
         {formik.values?.haveCompany && (
           <>
-            <Grid item xs={12} sm={12}>
+            <Grid item xs={12} sm={6}>
               <Typography className="required">Firmenlogo</Typography>
               <Box
                 style={{
@@ -470,6 +561,90 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
                             id="companyLogo"
                             onChange={(e) => {
                               handleCompanyLogo(e);
+                            }}
+                          />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1.2em"
+                            height="1.2em"
+                            viewBox="0 0 24 24">
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.1}>
+                              <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                              <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                            </g>
+                          </svg>
+                        </label>
+                      </Box>
+                    )}
+                  </>
+                )}
+              </Box>
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <Typography className="required">Firme Icon</Typography>
+              <Box
+                style={{
+                  position: 'relative',
+                  maxWidth: 300,
+                  maxHeight: 150,
+                  border: '1px solid rgba(34, 34, 34,.4)',
+                  borderRadius: '6px'
+                }}>
+                {fileUplading.icon ? (
+                  <Stack
+                    direction="column"
+                    justifyContent="center"
+                    alignItems="center"
+                    height="150px">
+                    <CircularProgress />
+                  </Stack>
+                ) : (
+                  <>
+                    <Image
+                      src={
+                        icon?.viewUrl &&
+                        ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
+                          icon?.fileType
+                        )
+                          ? icon.viewUrl
+                          : DefaultLogo
+                      }
+                      width={300}
+                      height={150}
+                      alt="Logo Icon"
+                      style={{
+                        width: '100%',
+                        maxWidth: '300px',
+                        height: 'auto',
+                        maxHeight: '150px',
+                        objectFit: 'contain',
+                        padding: '6px'
+                      }}
+                    />
+                    {!disabled && (
+                      <Box
+                        sx={{
+                          position: 'absolute',
+                          bottom: '2px',
+                          right: '2px',
+                          background: '#eee',
+                          borderRadius: '50%',
+                          zIndex: 1,
+                          padding: '6px'
+                        }}>
+                        <label htmlFor="companyIcon" style={{ cursor: 'pointer' }}>
+                          <input
+                            accept="image/*"
+                            type="file"
+                            style={{ display: 'none' }}
+                            id="companyIcon"
+                            onChange={(e) => {
+                              handleCompanyIcon(e);
                             }}
                           />
                           <svg

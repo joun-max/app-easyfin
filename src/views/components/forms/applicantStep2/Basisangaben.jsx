@@ -170,6 +170,20 @@ function Basisangaben({
     formik.setFieldValue(key, value);
   };
 
+  const marketValurHandler = (e) => {
+    let val = e.target.value;
+    setApplicantData((prev) => ({
+      ...prev,
+      financeRequirement: {
+        ...prev.financeRequirement,
+        finPurpose: {
+          ...prev?.financeRequirement?.finPurpose,
+          marketValueFinancingObject: val
+        }
+      }
+    }));
+  };
+
   return (
     <form>
       <Grid
@@ -1071,48 +1085,71 @@ function Basisangaben({
 
         {!['BAUGRUNDSTUECK'].includes(formik.values?.immobilie?.typ?.['@type']) && (
           <Grid item xs={12} sm={6}>
-          <div style={{ marginTop: '.3rem' }}>
-            <FieldWithTooltip
-              isDifference={formik.values?.immobilie?.isDifferent ?? false}
-              action={switchValueAction}
-              name="immobilie?.typ?.building?.monumnetProtection"
-              label={<Translations text="REAL_ESTATE.BASIC_INFO.MONUMENT_PROTECTED" />}
-              serverData={
-                formik.values?.immobilie?.server
-                  ? formik.values?.immobilie?.server?.typ?.building?.monumnetProtection
-                  : formik.values?.immobilie?.typ?.building?.monumnetProtection
-              }
-              thirdPartyData={
-                formik.values?.immobilie?.thirdParty?.typ?.building?.monumnetProtection
-              }>
-              <FormControl fullWidth>
-                <RadioGroup
-                  row
-                  aria-labelledby="demo-controlled-radio-buttons-group"
-                  name="immobilie.typ.building.monumnetProtection"
-                  value={
-                    formik.values?.immobilie?.server
-                      ? formik.values?.immobilie?.server?.typ?.building?.monumnetProtection
-                      : formik.values?.immobilie?.typ?.building?.monumnetProtection
-                  }
-                  onChange={formik.handleChange}>
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value={true}
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="COMMON.YES" />}
-                  />
-                  <CsFomControlLabel
-                    sx={{ fontSize: '12px !important' }}
-                    value={false}
-                    control={<Radio sx={{ padding: '0 5px' }} size="small" />}
-                    label={<Translations text="COMMON.NO" />}
-                  />
-                </RadioGroup>
-              </FormControl>
-            </FieldWithTooltip>
-          </div>
+            <div style={{ marginTop: '.3rem' }}>
+              <FieldWithTooltip
+                isDifference={formik.values?.immobilie?.isDifferent ?? false}
+                action={switchValueAction}
+                name="immobilie?.typ?.building?.monumnetProtection"
+                label={<Translations text="REAL_ESTATE.BASIC_INFO.MONUMENT_PROTECTED" />}
+                serverData={
+                  formik.values?.immobilie?.server
+                    ? formik.values?.immobilie?.server?.typ?.building?.monumnetProtection
+                    : formik.values?.immobilie?.typ?.building?.monumnetProtection
+                }
+                thirdPartyData={
+                  formik.values?.immobilie?.thirdParty?.typ?.building?.monumnetProtection
+                }>
+                <FormControl fullWidth>
+                  <RadioGroup
+                    row
+                    aria-labelledby="demo-controlled-radio-buttons-group"
+                    name="immobilie.typ.building.monumnetProtection"
+                    value={
+                      formik.values?.immobilie?.server
+                        ? formik.values?.immobilie?.server?.typ?.building?.monumnetProtection
+                        : formik.values?.immobilie?.typ?.building?.monumnetProtection
+                    }
+                    onChange={formik.handleChange}>
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value={true}
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="COMMON.YES" />}
+                    />
+                    <CsFomControlLabel
+                      sx={{ fontSize: '12px !important' }}
+                      value={false}
+                      control={<Radio sx={{ padding: '0 5px' }} size="small" />}
+                      label={<Translations text="COMMON.NO" />}
+                    />
+                  </RadioGroup>
+                </FormControl>
+              </FieldWithTooltip>
+            </div>
           </Grid>
+        )}
+        {['MODERNISIERUNG_UMBAU_ANBAU', 'ANSCHLUSSFINANZIERUNG', 'KAPITALBESCHAFFUNG'].includes(
+          applicantData?.financeRequirement?.finPurpose?.['@type']
+        ) && (
+          <>
+            <Grid item xs={12}>
+              <Divider sx={{ borderColor: '#222', borderWidth: '1px' }} />
+            </Grid>
+            <Grid item xs={4}>
+              <Typography as="label" variant="label4" mb={1}>
+                Marktwert
+              </Typography>
+
+              <CsTextFieldSM
+                fullWidth
+                type="number"
+                className="w_100 c_input border_0"
+                name="marketValueFinancingObject"
+                value={applicantData?.financeRequirement?.finPurpose?.marketValueFinancingObject}
+                onChange={marketValurHandler}
+              />
+            </Grid>
+          </>
         )}
       </Grid>
     </form>

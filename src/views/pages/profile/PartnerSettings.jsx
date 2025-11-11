@@ -369,91 +369,99 @@ function PartnerSettings({ permissions }) {
       </Box> */}
 
       <Box py={4}>
-        <Typography as="h6" variant="h6">
-          Integrations permission
-        </Typography>
-
-        <Box my={5} component={Paper} p={6}>
-          <Typography as="p" variant="label2">
-            Europace integrations
+        {(pc24List && Array.isArray(pc24List) && pc24List.length > 0) ||
+        (ep2List && Array.isArray(ep2List) && ep2List.len > 0) ? (
+          <Typography as="h6" variant="h6">
+            Integrations permission
           </Typography>
-          <Box my={4}>
-            {ep2List &&
-              Array.isArray(ep2List) &&
-              ep2List.map((ep2) => {
-                let value = integrationPermission?.ep2.includes(ep2?._id)
-                  ? `${ep2?._id}:true`
-                  : `${ep2?._id}:false`;
+        ) : null}
 
-                return (
-                  <Stack
-                    key={`ep2_${ep2?._id}`}
-                    component={Paper}
-                    padding="12px 18px"
-                    direction={'row'}
-                    gap={1}
-                    my={4}
-                    justifyContent={'space-between'}
-                    alignItems={'center'}>
-                    <Box>
-                      <Typography as="p" variant="h6" fontWeight={400}>
-                        {ep2?.settings?.label}
-                      </Typography>
-                    </Box>
-                    <Box>
-                      <ConditionButton
-                        value={value}
-                        onChange={addEp2PermissionChange}
-                        id={ep2?._id}
-                      />
-                    </Box>
-                  </Stack>
-                );
-              })}
-          </Box>
-        </Box>
-        <Box my={5} component={Paper} p={6}>
-          <Typography as="p" variant="label2">
-            Procheck24 integrations
-          </Typography>
-          <Box my={4}>
-            {pc24List &&
-              Array.isArray(pc24List) &&
-              pc24List.map((pc24) => {
-                let value = integrationPermission?.pc24.includes(pc24?._id)
-                  ? `${pc24?._id}:true`
-                  : `${pc24?._id}:false`;
+        {ep2List && Array.isArray(ep2List) && ep2List.len > 0 && (
+          <Box my={5} component={Paper} p={6}>
+            <Typography as="p" variant="label2">
+              Europace integrations
+            </Typography>
+            <Box my={4}>
+              {ep2List &&
+                Array.isArray(ep2List) &&
+                ep2List.map((ep2) => {
+                  let value = integrationPermission?.ep2.includes(ep2?._id)
+                    ? `${ep2?._id}:true`
+                    : `${ep2?._id}:false`;
 
-                return (
-                  <Stack
-                    key={`pc24${pc24?._id}`}
-                    component={Paper}
-                    padding="12px 18px"
-                    direction={'row'}
-                    gap={1}
-                    my={4}
-                    justifyContent={'space-between'}
-                    alignItems={'center'}>
-                    <Box>
-                      <Typography as="p" variant="h6" fontWeight={400}>
-                        {pc24?.name}{' '}
-                        <Typography as="span" variant="label4">
-                          ({pc24?.value})
+                  return (
+                    <Stack
+                      key={`ep2_${ep2?._id}`}
+                      component={Paper}
+                      padding="12px 18px"
+                      direction={'row'}
+                      gap={1}
+                      my={4}
+                      justifyContent={'space-between'}
+                      alignItems={'center'}>
+                      <Box>
+                        <Typography as="p" variant="h6" fontWeight={400}>
+                          {ep2?.settings?.label}
                         </Typography>
-                      </Typography>
-                    </Box>
-                    <Box>
-                      <ConditionButton
-                        value={value}
-                        onChange={addPc24PermissionChange}
-                        id={pc24?._id}
-                      />
-                    </Box>
-                  </Stack>
-                );
-              })}
+                      </Box>
+                      <Box>
+                        <ConditionButton
+                          value={value}
+                          onChange={addEp2PermissionChange}
+                          id={ep2?._id}
+                        />
+                      </Box>
+                    </Stack>
+                  );
+                })}
+            </Box>
           </Box>
-        </Box>
+        )}
+
+        {pc24List && Array.isArray(pc24List) && pc24List.length > 0 && (
+          <Box my={5} component={Paper} p={6}>
+            <Typography as="p" variant="label2">
+              Procheck24 integrations
+            </Typography>
+            <Box my={4}>
+              {pc24List &&
+                Array.isArray(pc24List) &&
+                pc24List.map((pc24) => {
+                  let value = integrationPermission?.pc24.includes(pc24?._id)
+                    ? `${pc24?._id}:true`
+                    : `${pc24?._id}:false`;
+
+                  return (
+                    <Stack
+                      key={`pc24${pc24?._id}`}
+                      component={Paper}
+                      padding="12px 18px"
+                      direction={'row'}
+                      gap={1}
+                      my={4}
+                      justifyContent={'space-between'}
+                      alignItems={'center'}>
+                      <Box>
+                        <Typography as="p" variant="h6" fontWeight={400}>
+                          {pc24?.name}{' '}
+                          <Typography as="span" variant="label4">
+                            ({pc24?.value})
+                          </Typography>
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <ConditionButton
+                          value={value}
+                          onChange={addPc24PermissionChange}
+                          id={pc24?._id}
+                        />
+                      </Box>
+                    </Stack>
+                  );
+                })}
+            </Box>
+          </Box>
+        )}
       </Box>
 
       <Box sx={{}}>

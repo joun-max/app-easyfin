@@ -25,6 +25,7 @@
   "DESCRIPTION": "Beschreibung",
   "ADDITIONAL_INFORMATION": "Zusatzangaben",
   "DOCUMENT_SETTINGS": "Unterlageneinstellungen",
+  "MORE_INFO":" Weitere Informationen",
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",

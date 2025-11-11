@@ -160,6 +160,22 @@ export const uploadCompanyLogo = (id, data) => {
       return handleError(err);
     });
 };
+export const uploadCompanyIcon = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'multipart/form-data',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    },
+    timeout: 10000 // Set a timeout of 10 seconds
+  };
+
+  return api
+    .post(`${configs.api}/partners/${id}/uploadCompanyIcon`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
 export const uploadBuildingPicture = (id, data) => {
   const options = {
     headers: {

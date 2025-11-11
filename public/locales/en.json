@@ -25,6 +25,7 @@
   "DESCRIPTION": "Description",
   "ADDITIONAL_INFORMATION": "Additional information",
   "DOCUMENT_SETTINGS": "Document settings",
+  "MORE_INFO": "More information",
   "AUTH": {
     "LOGIN": "Login",
     "RESET_LINK": "Reset link sent",

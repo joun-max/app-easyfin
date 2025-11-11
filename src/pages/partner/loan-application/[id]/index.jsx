@@ -73,6 +73,7 @@ import AdditionalInfoING from '@/views/pages/dashboard/partner/applicant/Additio
 import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalInfo';
 import SavedOffers from '@/views/components/offer/SavedOffers';
 import { AclSubjectEnum } from '@/configs/acl';
+import LoanAppMoreInfo from '@/views/pages/dashboard/partner/applicant/LoanAppMoreInfo';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -116,6 +117,7 @@ function LoanApplication({ id }) {
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
+  const [loanBasicInfo, setLoanBasicInfo] = useState({});
 
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
@@ -237,6 +239,7 @@ function LoanApplication({ id }) {
           // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
           setLoanCustomerId(res?.data?.customerId);
           setApplicantData(res.data.application);
+          setLoanBasicInfo(res.data.basicInfo);
           setisOfferSaved(res?.data?.isOfferSaved ?? false);
           setChildren(res.data.application);
           setTimeout(() => {
@@ -1272,6 +1275,10 @@ function LoanApplication({ id }) {
           justifySelf={'end'}
           margin="0 auto"
           sx={{ display: { xs: 'none', sm: 'none', md: 'none', lg: 'block' } }}>
+          <Typography as="h4" variant="h6">
+            <Translations text="MORE_INFO" />
+          </Typography>
+          <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} />
           {/* {hasValue(diffrenceData) && diffrenceData && caseId && (
             <Box
               as={Card}
