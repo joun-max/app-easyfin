@@ -576,7 +576,7 @@ function LoanApplication({ id }) {
   return (
     <>
       <Grid container spacing={4}>
-        <Grid item xs={12} sm={12} md={12} lg={10} xl={10}>
+        <Grid item xs={12} sm={12} md={12} lg={9} xl={9}>
           <Box sx={{ width: '100%', marginBottom: '1.5rem' }}>
             <Box
               sx={{
@@ -1270,8 +1270,8 @@ function LoanApplication({ id }) {
         <Grid
           item
           xs={12}
-          lg={2}
-          xl={2}
+          lg={3}
+          xl={3}
           justifySelf={'end'}
           margin="0 auto"
           sx={{ display: { xs: 'none', sm: 'none', md: 'none', lg: 'block' } }}>
@@ -1351,7 +1351,24 @@ function LoanApplication({ id }) {
           )} */}
         </Grid>
       </Grid>
-
+      {/* <Box
+        sx={{
+          position: { xs: 'fixed', sm: 'fixed', md: 'none' },
+          top: '150px',
+          right: 0,
+          width: '38px'
+        }}>
+        <Button
+          variant="contained"
+          sx={{
+            padding: '5px 0',
+            minWidth: '40px',
+            writingMode: 'sideways-rl',
+            textOrientation: 'upright'
+          }}>
+          <Translations text="MORE_INFO" />
+        </Button>
+      </Box> */}
       <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>
         <ExportToEuropace
           application={{

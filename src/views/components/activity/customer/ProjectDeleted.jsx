@@ -19,7 +19,7 @@ const ProjectDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, 
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          have deleted a project of customer{' '}
+          <Translations text="ACTIVITY.PROJECT_DELETED" />{' '}
           <Link href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>

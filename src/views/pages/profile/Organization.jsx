@@ -20,7 +20,8 @@ import {
   CircularProgress,
   Divider,
   TextField,
-  IconButton
+  IconButton,
+  Skeleton
 } from '@mui/material';
 import { useAuth } from '@/hooks/useAuth';
 import * as yup from 'yup';
@@ -465,6 +466,37 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
     }
     e.target.value = '';
   };
+
+  if (!profileData) {
+    return (
+      <>
+        <Grid container spacing={3}>
+          <Grid item xs={12}>
+            <UiSkeleton />
+          </Grid>
+          <Grid item xs={12} sm={12} md={6}>
+            <UiSkeleton />
+          </Grid>
+          <Grid item xs={12} sm={12} md={6}>
+            <UiSkeleton />
+          </Grid>
+          <Grid item xs={12}>
+            <Skeleton animation width={'50%'} height={20} />
+            <Skeleton
+              animation
+              width={'100%'}
+              height={400}
+              sx={{ transformOrigin: '0 7%', transform: 'scale(1, 0.9)' }}
+            />
+          </Grid>
+          <Grid item xs={12} textAlign="left">
+            <Skeleton animation width={200} height={50} />
+          </Grid>
+        </Grid>
+      </>
+    );
+  }
+
   return (
     <form onSubmit={formik.handleSubmit} style={{ padding: '1rem' }}>
       <Grid container spacing={3}>
@@ -1014,3 +1046,12 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
 };
 
 export default Organization;
+
+const UiSkeleton = () => {
+  return (
+    <>
+      <Skeleton animation width={'50%'} height={20} />
+      <Skeleton animation width={'100%'} height={70} />
+    </>
+  );
+};

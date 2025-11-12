@@ -19,7 +19,7 @@ const AddressEdited = ({ partnerLink, customerLink, name, createdAt, metaData, t
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          have updated an address of customer{' '}
+          <Translations text="ACTIVITY.EDITED_CUSTOMER" />{' '}
           <Link href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>

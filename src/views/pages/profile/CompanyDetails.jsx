@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import Organization from './Organization';
 import { toast } from 'react-toastify';
+import Translations from '@/layouts/components/Translations';
 
 function CompanyDetails() {
   const [loading, setLoading] = useState(true);
@@ -45,7 +46,9 @@ function CompanyDetails() {
         title="Unternehmen"
         action={
           <Link href={'/profile'}>
-            <Button variant="outlined">Personal details</Button>
+            <Button variant="outlined">
+              <Translations text="PERSONAL_DETAILS" />
+            </Button>
           </Link>
         }
       />

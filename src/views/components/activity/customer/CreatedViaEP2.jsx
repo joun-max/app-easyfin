@@ -19,7 +19,7 @@ const CreatedViaEP2 = ({ partnerLink, customerLink, name, createdAt, metaData, t
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          have imported customer from europace2{' '}
+          <Translations text="ACTIVITY.NEW_CUSTOMER_EP2" />{' '}
           <Link href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>

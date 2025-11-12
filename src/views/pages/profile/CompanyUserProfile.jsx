@@ -1,4 +1,5 @@
 import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 import { getPartnerProfile } from '@/services/api/private/profile';
 import ProfileForm from '@/views/components/forms/profile/ProfileForm';
 import { Typography, Box, Card, CardHeader, CardContent, Button } from '@mui/material';
@@ -45,7 +46,9 @@ function CompanyUserProfile() {
           title="Personen- und Kontaktdaten"
           action={
             <Link href={'/profile/compnay-details'}>
-              <Button variant="outlined">Compnay details</Button>
+              <Button variant="outlined">
+                <Translations text="COMPANY_DETAILS" />
+              </Button>
             </Link>
           }
         />

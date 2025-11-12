@@ -20,6 +20,7 @@ import FailedEP2 from '@/views/components/activity/integration/FailedEP2';
 import CreatedEP2 from '@/views/components/activity/integration/CreatedEP2';
 import CreatedCP24 from '@/views/components/activity/integration/CreatedCP24';
 import FailedCP24 from '@/views/components/activity/integration/FailedCP24';
+import Translations from '@/layouts/components/Translations';
 
 const ActivityTemplate = ({
   loggedInUser,
@@ -50,7 +51,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              created loan application{' '}
+              <Translations text="ACTIVITY.CREATED_LOAN_APPLICATION" />{' '}
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
@@ -76,7 +77,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              updated loan application{' '}
+              <Translations text="ACTIVITY.UPDATED_LOAN_APPLICATION" />{' '}
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
@@ -102,7 +103,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              deleted loan application{' '}
+              <Translations text="ACTIVITY.DELETE_LOAN_APPLICATION" />
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
@@ -131,7 +132,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              imported loan application from europace2{' '}
+              <Translations text="ACTIVITY.IMPORTED_EP2" />{' '}
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
@@ -157,7 +158,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              archived loan application{' '}
+              <Translations text="ACTIVITY.ARCHIVE_APPLICATION" />{' '}
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
@@ -184,9 +185,10 @@ const ActivityTemplate = ({
                 variant="label2"
                 fontWeight={400}
                 sx={{ display: 'inline !important' }}>
-                changed loan application status of{' '}
-                <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link> from{' '}
-                {LoanAppStagesEnum[metaData?.oldStage]} {' -> '}
+                <Translations text="ACTIVITY.STATUS_CHANGE" />{' '}
+                <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>{' '}
+                <Translations text="ACTIVITY.FROM" /> {LoanAppStagesEnum[metaData?.oldStage]}{' '}
+                {' -> '}
                 {LoanAppStagesEnum[metaData?.newStage]}
               </Typography>
             ) : (
@@ -195,7 +197,7 @@ const ActivityTemplate = ({
                 variant="label2"
                 fontWeight={400}
                 sx={{ display: 'inline !important' }}>
-                changed loan application status of{' '}
+                <Translations text="ACTIVITY.STATUS_CHANGE" />{' '}
                 <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
               </Typography>
             )}
@@ -222,7 +224,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              exported loan application{' '}
+              <Translations text="ACTIVITY.EXPORTED_LOAN_APP" />{' '}
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>,
               caseId {metaData?.caseId}
             </Typography>
@@ -249,9 +251,9 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              passed loan application{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link> to
-              other advisor
+              <Translations text="ACTIVITY.PASSED" />{' '}
+              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>{' '}
+              <Translations text="ACTIVITY.TO" /> <Translations text="ACTIVITY.OTHER_ADVISOR" />
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -279,7 +281,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              exported loan application from europace2{' '}
+              <Translations text="ACTIVITY.EXPORTED_LOAN_APP_EP2" />{' '}
               <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
@@ -332,7 +334,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              deleted invite of partner(
+              <Translations text="ACTIVITY.PARTNER_INVITE_DELTED" />(
               <Typography as="span" color={'primary'}>
                 {metaData?.invitedUser}
               </Typography>
@@ -361,7 +363,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              sended invite to add partner(
+              <Translations text="ACTIVITY.SEND_INVITE" />(
               <Typography as="span" color={'primary'}>
                 {metaData?.invitedUser}
               </Typography>
@@ -390,7 +392,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              re-sended invite to add partner(
+              <Translations text="ACTIVITY.RE_SEND" />(
               <Typography as="span" color={'primary'}>
                 {metaData?.invitedUser}
               </Typography>
@@ -425,7 +427,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              approved partner{' '}
+              <Translations text="ACTIVITY.APPROVED_PARTNER" />{' '}
               {metaData?.name && (
                 <Link href={`/partner/${moduleId}/details`}>
                   <Typography as="span" color={'primary'}>
@@ -457,7 +459,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              sends partner{' '}
+              <Translations text="ACTIVITY.SENDS_PARTNER" />{' '}
               {metaData?.name && (
                 <Link href={`/partner/${moduleId}/details`}>
                   <Typography as="span" color={'primary'}>
@@ -465,7 +467,7 @@ const ActivityTemplate = ({
                   </Typography>
                 </Link>
               )}{' '}
-              for revision on its onboarding.
+              <Translations text="ACTIVITY.FOR_REVISION" />
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -490,7 +492,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              declined partner{' '}
+              <Translations text="ACTIVITY.DECLINED_PARTNER" />{' '}
               {metaData?.name && (
                 <Link href={`/partner/${moduleId}/details`}>
                   <Typography as="span" color={'primary'}>
@@ -522,7 +524,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              archived partner{' '}
+              <Translations text="ACTIVITY.ARCHIVED_PARTNER" />{' '}
               {metaData?.name && (
                 <Typography as="span" color={'primary'}>
                   {metaData?.name}
@@ -552,7 +554,7 @@ const ActivityTemplate = ({
               variant="label2"
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
-              sended recommended invite to add partner(
+              <Translations text="ACTIVITY.RECOMMENDED_INVITE" />(
               <Typography as="span" color={'primary'}>
                 {metaData?.invitedPartner}
               </Typography>

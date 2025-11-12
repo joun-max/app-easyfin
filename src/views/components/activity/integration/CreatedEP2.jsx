@@ -1,3 +1,4 @@
+import Translations from '@/layouts/components/Translations';
 import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
@@ -13,7 +14,7 @@ const CreatedEP2 = ({ partnerLink, name, integrationName, createdAt, toolTipDate
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          added europace2 integration named {integrationName}.
+          <Translations text="ACTIVITY.CREATED_EP2" /> {integrationName}.
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

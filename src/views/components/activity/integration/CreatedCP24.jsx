@@ -1,3 +1,4 @@
+import Translations from '@/layouts/components/Translations';
 import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
@@ -13,7 +14,7 @@ const CreatedCP24 = ({ partnerLink, name, integrationName, createdAt, toolTipDat
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          added procheck24 integration named {integrationName}.
+          <Translations text="ACTIVITY.PC24_CREATED" /> {integrationName}.
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

@@ -19,7 +19,7 @@ const AddressDeleted = ({ partnerLink, customerLink, name, createdAt, metaData, 
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          have deleted an address of customer{' '}
+          <Translations text="ACTIVITY.DELETED_ADDRESS" />{' '}
           <Link href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>

@@ -14,7 +14,8 @@ import {
   RadioGroup,
   Radio,
   FormControlLabel,
-  Stack
+  Stack,
+  Skeleton
 } from '@mui/material';
 import dayjs from 'dayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -44,7 +45,7 @@ import {
 } from '@/services/api/private/profile';
 import { LoadingButton } from '@mui/lab';
 
-function ProfileForm({ profileData, user, profileId, disabled }) {
+function ProfileForm({ profileData=null, user, profileId, disabled }) {
   const [loading, setLoading] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const schema = yup.object().shape({
@@ -282,6 +283,81 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
       console.error('Error details:', err);
     }
   };
+
+  if (!profileData) {
+    return (
+      <Grid container spacing={3}>
+        <Grid item xs={12} sm={6}>
+          <Grid container spacing={4}>
+            <Grid item xs={12}>
+              <Skeleton animation width={180} height={180} />
+            </Grid>
+            <Grid item xs={12}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+          </Grid>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <Grid container spacing={4}>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <UiSkeleton />
+            </Grid>
+          </Grid>
+        </Grid>
+        {!disabled && (
+          <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'start' }}>
+            <Box mt={5}>
+              {!loading && (
+                <Button variant="contained" type="submit" size="medium">
+                  <Translations text="COMMON.SUBMIT" />
+                </Button>
+              )}
+              {loading && (
+                <Button variant="outlined" size="medium">
+                  <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
+                  <Translations text="COMMON.SUBMIT" />
+                </Button>
+              )}
+            </Box>
+          </Grid>
+        )}
+      </Grid>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit(submit)}>
@@ -652,6 +728,7 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
                   control={control}
                   render={({ field: { value, onChange, onBlur } }) => (
                     <CsSelect
+                      native
                       disabled={disabled}
                       className={disabled ? 'j-disabled' : ''}
                       labelId="demo-simple-select-label"
@@ -660,12 +737,12 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
                       onChange={onChange}>
                       {countryList.map((item) => {
                         return (
-                          <MenuItem
+                          <option
                             value={item.code3}
                             key={item.code3}
                             selected={value === item.code3}>
                             {item.name}
-                          </MenuItem>
+                          </option>
                         );
                       })}
                     </CsSelect>
@@ -699,3 +776,12 @@ function ProfileForm({ profileData, user, profileId, disabled }) {
 }
 
 export default ProfileForm;
+
+const UiSkeleton = () => {
+  return (
+    <>
+      <Skeleton animation width={'50%'} height={20} />
+      <Skeleton animation width={'100%'} height={40} />
+    </>
+  );
+};

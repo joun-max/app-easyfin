@@ -1,6 +1,6 @@
 import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
-
+import Translations from '@/layouts/components/Translations';
 const InitiatedEP2 = ({ partnerLink, name, integrationName, createdAt, toolTipDate }) => {
   return (
     <>
@@ -13,7 +13,7 @@ const InitiatedEP2 = ({ partnerLink, name, integrationName, createdAt, toolTipDa
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          initiated europace2 integration named {integrationName}
+          <Translations text="ACTIVITY.INTEGRATION_ADD" /> {integrationName}
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

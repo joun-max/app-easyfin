@@ -1,3 +1,4 @@
+import Translations from '@/layouts/components/Translations';
 import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
@@ -13,7 +14,7 @@ const Login = ({ partnerLink, name, createdAt, toolTipDate }) => {
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          logged into the easfin.
+          <Translations text="ACTIVITY.LOGGED_IN" />.
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

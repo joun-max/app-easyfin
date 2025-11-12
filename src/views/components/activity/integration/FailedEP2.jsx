@@ -1,5 +1,6 @@
 import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
+import Translations from '@/layouts/components/Translations';
 
 const FailedEP2 = ({ partnerLink, name, integrationName, createdAt, toolTipDate }) => {
   return (
@@ -13,7 +14,8 @@ const FailedEP2 = ({ partnerLink, name, integrationName, createdAt, toolTipDate 
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          tried europace2 integration named {integrationName} failed.
+          <Translations text="ACTIVITY.FAILED_EP2" /> {integrationName}{' '}
+          <Translations text="ACTIVITY.FAILED" />.
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

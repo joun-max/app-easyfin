@@ -19,7 +19,7 @@ const ProjectAdded = ({ partnerLink, customerLink, name, createdAt, metaData, to
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          have added a project of customer{' '}
+          <Translations text="ACTIVITY.PROJECT_ADDED" />{' '}
           <Link href={customerLink}>
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>

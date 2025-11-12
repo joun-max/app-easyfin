@@ -1,3 +1,4 @@
+import Translations from '@/layouts/components/Translations';
 import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
@@ -13,7 +14,7 @@ const AcceptInvite = ({ partnerLink, name, createdAt, invitedBy, toolTipDate }) 
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
           {' '}
-          has accepted the invite sent by {invitedBy}
+          <Translations text="ACTIVITY.ACCEPTED_INVITE" /> {invitedBy}
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

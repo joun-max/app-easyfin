@@ -22,18 +22,20 @@ const OnBoarding = ({ partnerLink, name, createdAt, metaData, toolTipDate }) => 
           {metaData?.onBoardingStep === 7 ? (
             <>
               {' '}
-              have successfully{' '}
-              <span style={{ textDecoration: 'underline', fontWeight: 500 }}>completed</span>{' '}
+              <Translations text="ACTIVITY.HAS_SUCCFULLY" />{' '}
+              <span style={{ textDecoration: 'underline', fontWeight: 500 }}>
+                <Translations text="ACTIVITY.COMPLETED" />
+              </span>{' '}
               partner onboarding.
             </>
           ) : (
             <>
               {' '}
-              have completed{' '}
+              <Translations text="ACTIVITY.HAS_COMPLETED" />{' '}
               <span style={{ textDecoration: 'underline', fontWeight: 500 }}>
                 <Translations text={`${metaData.stepName}`} />
               </span>{' '}
-              step in partner onboarding.
+              <Translations text="ACTIVITY.STEP" /> in partner onboarding.
             </>
           )}
         </Typography>
