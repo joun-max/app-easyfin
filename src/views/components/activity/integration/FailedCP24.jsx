@@ -1,3 +1,4 @@
+import Translations from '@/layouts/components/Translations';
 import { Link, Tooltip, Typography } from '@mui/material';
 import React from 'react';
 
@@ -13,7 +14,8 @@ const FailedCP24 = ({ partnerLink, name, integrationName, createdAt, toolTipDate
           variant="label2"
           fontWeight={400}
           sx={{ display: 'inline !important' }}>
-          tried procheck24 integration named {integrationName} failed.
+          <Translations text="ACTIVITY.PC24_FAILED" /> {integrationName}{' '}
+          <Translations text="ACTIVITY.FAILED" />.
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

@@ -859,7 +859,7 @@
     "CREATED_EP2":"Europace2-Integration hinzugefügt mit dem Namen",
     "FAILED_EP2":"Versuchte Europace2-Integration namens",
     "FAILED":"gescheitert",
-    "PC24_CREATED":"Hinzufügung der Procheck24-Integration mit dem Namen"
-    
+    "PC24_CREATED":"Hinzufügung der Procheck24-Integration mit dem Namen",
+    "PC24_FAILED":"Versuchte Procheck24-Integration namens"
   }
 }

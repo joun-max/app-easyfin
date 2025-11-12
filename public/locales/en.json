@@ -843,6 +843,7 @@
     "CREATED_EP2":"added europace2 integration named",
     "FAILED_EP2":"tried europace2 integration named",
     "FAILED":"failed",
-    "PC24_CREATED":"added procheck24 integration named"
+    "PC24_CREATED":"added procheck24 integration named",
+    "PC24_FAILED":"tried procheck24 integration named"
   }
 }
