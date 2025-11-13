@@ -7,6 +7,7 @@ import Box from '@mui/material/Box';
 import { styled, useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import Beaber from '@/images/icon.png';
+import Logo from '@/images/logo.svg';
 import Image from 'next/image';
 // ** Custom Icon Import
 import Icon from 'src/@core/components/icon';
@@ -88,7 +89,9 @@ const VerticalNavHeader = (props) => {
   const MenuLockedIcon = () =>
     userMenuLockedIcon || <Icon icon="line-md:arrow-close-left" width="1.2rem" height="1.2rem" />;
   const MenuUnlockedIcon = () =>
-    userMenuUnlockedIcon || <Icon icon="line-md:arrow-close-right" width="1.2rem" height="1.2rem" />;
+    userMenuUnlockedIcon || (
+      <Icon icon="line-md:arrow-close-right" width="1.2rem" height="1.2rem" />
+    );
 
   return (
     <MenuHeaderWrapper
@@ -98,12 +101,18 @@ const VerticalNavHeader = (props) => {
         userNavMenuBranding(props)
       ) : (
         <LinkStyled href="/">
-          <Image src={Beaber} width={50} height={50} alt="logo" />
-          <HeaderTitle
+          <Image
+            src={Logo}
+            width={50}
+            height={50}
+            alt="logo"
+            style={{ width: '150px', height: '60px',marginTop:"5px" }}
+          />
+          {/* <HeaderTitle
             variant="h6"
             sx={{ ...menuCollapsedStyles, ...(navCollapsed && !navHover ? {} : { ml: 2.5 }) }}>
             {themeConfig.templateName}
-          </HeaderTitle>
+          </HeaderTitle> */}
         </LinkStyled>
       )}
 
