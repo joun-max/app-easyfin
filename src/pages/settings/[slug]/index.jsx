@@ -96,18 +96,18 @@ function SettingsSlug() {
             />
           </Tabs>
 
-          <Box sx={{ flexGrow: 1, width: '100%' }}>
-            <TabPanel value={tab} index={0}>
-              <Intigrations />
-            </TabPanel>
+          {/* <Box sx={{ flexGrow: 1, width: '100%' }}> */}
+          <TabPanel value={tab} index={0}>
+            <Intigrations />
+          </TabPanel>
 
-            <TabPanel value={tab} index={1}>
-              <Page refresh={true} />
-            </TabPanel>
-            <TabPanel value={tab} index={2}>
-              <CompanySettings />
-            </TabPanel>
-          </Box>
+          <TabPanel value={tab} index={1}>
+            <Page refresh={true} />
+          </TabPanel>
+          <TabPanel value={tab} index={2}>
+            <CompanySettings />
+          </TabPanel>
+          {/* </Box> */}
         </Box>
       ) : (
         <Stack sx={{ minHeight: '80vh' }} justifyContent="center" alignItems="center">

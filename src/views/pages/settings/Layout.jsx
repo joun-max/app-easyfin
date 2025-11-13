@@ -32,7 +32,13 @@ function Layout({ children }) {
   return (
     <>
       {!loading ? (
-        <Box sx={{ flexGrow: 1, bgcolor: 'background.paper', display: 'flex' }}>
+        <Box
+          sx={{
+            flexGrow: 1,
+            bgcolor: 'background.paper',
+            display: 'flex',
+            flexDirection: downMd ? 'column' : 'row'
+          }}>
           <Tabs
             orientation={downMd ? 'horizontal' : 'vertical'}
             variant="scrollable"
