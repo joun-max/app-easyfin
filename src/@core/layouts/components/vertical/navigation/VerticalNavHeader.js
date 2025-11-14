@@ -14,6 +14,9 @@ import Icon from 'src/@core/components/icon';
 
 // ** Configs
 import themeConfig from 'src/configs/themeConfig';
+import { useAuth } from '@/hooks/useAuth';
+import { useState } from 'react';
+import { Skeleton } from '@mui/material';
 
 // ** Styled Components
 const MenuHeaderWrapper = styled(Box)(({ theme }) => ({
@@ -58,7 +61,8 @@ const VerticalNavHeader = (props) => {
   const theme = useTheme();
   const { mode, navCollapsed } = settings;
   const menuCollapsedStyles = navCollapsed && !navHover ? { opacity: 0 } : { opacity: 1 };
-
+  const { user } = useAuth();
+  const [loading, setLoading] = useState(true);
   const menuHeaderPaddingLeft = () => {
     if (navCollapsed && !navHover) {
       if (userNavMenuBranding) {
@@ -100,20 +104,56 @@ const VerticalNavHeader = (props) => {
       {userNavMenuBranding ? (
         userNavMenuBranding(props)
       ) : (
-        <LinkStyled href="/">
-          <Image
-            src={Logo}
-            width={50}
-            height={50}
-            alt="logo"
-            style={{ width: '150px', height: '60px',marginTop:"5px" }}
-          />
-          {/* <HeaderTitle
+        <div style={{ position: 'relative', marginTop: '5px' }}>
+          <LinkStyled href="/">
+            {loading && (
+              <Skeleton
+                animation
+                variant="rectangular"
+                width={150}
+                height={60}
+                sx={{ position: 'absolute', top: 0, left: 0 }}
+              />
+            )}
+            {navCollapsed && !navHover ? (
+              <Image
+                src={user?.companyDetails?.Icon?.url ? user?.companyDetails?.Icon?.url : Beaber}
+                width={50}
+                height={50}
+                alt="logo"
+                onLoadingComplete={() => setLoading(false)}
+                style={{
+                  objectFit: 'contain',
+                  opacity: loading ? 0 : 1,
+                  transition: 'opacity 0.3s ease-in-out',
+                  width: '150px',
+                  height: '60px'
+                }}
+              />
+            ) : (
+              <Image
+                src={user?.companyDetails?.logo?.url ? user?.companyDetails?.logo?.url : Logo}
+                width={50}
+                height={50}
+                alt="logo"
+                onLoadingComplete={() => setLoading(false)}
+                style={{
+                  objectFit: 'contain',
+                  opacity: loading ? 0 : 1,
+                  transition: 'opacity 0.3s ease-in-out',
+                  width: '150px',
+                  height: '60px'
+                }}
+              />
+            )}
+
+            {/* <HeaderTitle
             variant="h6"
             sx={{ ...menuCollapsedStyles, ...(navCollapsed && !navHover ? {} : { ml: 2.5 }) }}>
             {themeConfig.templateName}
           </HeaderTitle> */}
-        </LinkStyled>
+          </LinkStyled>
+        </div>
       )}
 
       {hidden ? (
@@ -143,6 +183,7 @@ const VerticalNavHeader = (props) => {
             '& svg': {
               fontSize: '1.25rem',
               ...menuCollapsedStyles,
+              ...(navCollapsed && !navHover ? { display: 'none' } : { display: 'blocks' }),
               transition: 'opacity .25s ease-in-out'
             }
           }}>

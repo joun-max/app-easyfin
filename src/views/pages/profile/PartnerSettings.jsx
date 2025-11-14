@@ -13,7 +13,8 @@ import {
   Paper,
   Button,
   Divider,
-  CircularProgress
+  CircularProgress,
+  Skeleton
 } from '@mui/material';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
@@ -178,61 +179,65 @@ function PartnerSettings({ permissions }) {
             <Translations text="PARTNER.COMPANY_PERMISSIONS" />
           </Typography>
           <Box>
-            <ToggleButtonGroup
-              size="small"
-              value={addCompanyPermission}
-              exclusive
-              onChange={handleAlignment}
-              aria-label="text addCompanyPermission">
-              <ToggleButton
-                value={true}
-                aria-label="left aligned"
-                sx={
-                  addCompanyPermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.YES" />
-              </ToggleButton>
-              <ToggleButton
-                value={false}
-                aria-label="centered"
-                sx={
-                  !addCompanyPermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.NO" />
-              </ToggleButton>
-            </ToggleButtonGroup>
+            {permissions ? (
+              <ToggleButtonGroup
+                size="small"
+                value={addCompanyPermission}
+                exclusive
+                onChange={handleAlignment}
+                aria-label="text addCompanyPermission">
+                <ToggleButton
+                  value={true}
+                  aria-label="left aligned"
+                  sx={
+                    addCompanyPermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.YES" />
+                </ToggleButton>
+                <ToggleButton
+                  value={false}
+                  aria-label="centered"
+                  sx={
+                    !addCompanyPermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.NO" />
+                </ToggleButton>
+              </ToggleButtonGroup>
+            ) : (
+              <Skeleton animation width={150} height={60} />
+            )}
           </Box>
         </Stack>
       </Box>
@@ -243,130 +248,69 @@ function PartnerSettings({ permissions }) {
             <Translations text="PARTNER.PARTNER_INVITE_PERMISSION" />
           </Typography>
           <Box>
-            <ToggleButtonGroup
-              size="small"
-              value={sendInvitePermission}
-              exclusive
-              onChange={handleSendInvitePermission}
-              aria-label="text sendInvitePermission">
-              <ToggleButton
-                value={true}
-                aria-label="left aligned"
-                sx={
-                  sendInvitePermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.YES" />
-              </ToggleButton>
-              <ToggleButton
-                value={false}
-                aria-label="centered"
-                sx={
-                  !sendInvitePermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.NO" />
-              </ToggleButton>
-            </ToggleButtonGroup>
+            {permissions ? (
+              <ToggleButtonGroup
+                size="small"
+                value={sendInvitePermission}
+                exclusive
+                onChange={handleSendInvitePermission}
+                aria-label="text sendInvitePermission">
+                <ToggleButton
+                  value={true}
+                  aria-label="left aligned"
+                  sx={
+                    sendInvitePermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.YES" />
+                </ToggleButton>
+                <ToggleButton
+                  value={false}
+                  aria-label="centered"
+                  sx={
+                    !sendInvitePermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.NO" />
+                </ToggleButton>
+              </ToggleButtonGroup>
+            ) : (
+              <Skeleton animation width={150} height={60} />
+            )}
           </Box>
         </Stack>
       </Box>
       <Divider my={4} />
-      {/* Widget permission */}
-      {/* <Box py={4}>
-        <Stack direction={'column'} alignItems={'start'} justifyContent={'flex-start'} gap={3}>
-          <Typography as="p" variant="label2">
-            <Translations text="PARTNER.WIDGET_PERMISSION" />
-          </Typography>
-          <Box>
-            <ToggleButtonGroup
-              size="small"
-              value={widgetPermission}
-              exclusive
-              onChange={handleWidgetPermission}
-              aria-label="text widgetPermission">
-              <ToggleButton
-                value={true}
-                aria-label="left aligned"
-                sx={
-                  widgetPermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.YES" />
-              </ToggleButton>
-              <ToggleButton
-                value={false}
-                aria-label="centered"
-                sx={
-                  !widgetPermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.NO" />
-              </ToggleButton>
-            </ToggleButtonGroup>
-          </Box>
-        </Stack>
-      </Box> */}
 
       <Box py={4}>
         {(pc24List && Array.isArray(pc24List) && pc24List.length > 0) ||
@@ -376,7 +320,7 @@ function PartnerSettings({ permissions }) {
           </Typography>
         ) : null}
 
-        {ep2List && Array.isArray(ep2List) && ep2List.len > 0 && (
+        {ep2List && Array.isArray(ep2List) && ep2List.length > 0 && (
           <Box my={5} component={Paper} p={6}>
             <Typography as="p" variant="label2">
               Europace integrations

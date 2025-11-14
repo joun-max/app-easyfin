@@ -1,3 +1,4 @@
+import { useAuth } from '@/hooks/useAuth';
 import {
   changeStatus,
   getWidget,
@@ -41,72 +42,73 @@ function Widget() {
   const [saveLoading, setSaveLoading] = useState({});
   const [statusLoading, setStatusLoading] = useState({});
   const [script, setScript] = useState({});
+  const { user } = useAuth();
   useEffect(() => {
     widgets.map((item) => setSaveLoading((prev) => ({ ...prev, [item.name]: false })));
   }, []);
 
-  const generateWidget = async (item) => {
-    try {
-      setSaveLoading((prev) => ({ ...prev, [item.name]: true }));
-      let res = await getWidgetScript({ name: item?.name });
-      if (res && res?.success) {
-        let k = item.name;
-        setScript((prev) => ({ ...prev, [k]: res?.data }));
-      } else {
-        toast.error('Failed to generate widget');
-      }
-    } catch (error) {
-      if (error.code === 'ERR_NETWORK') {
-        alert('Network issue. Please check your connection.');
-      } else {
-        console.error(error);
-      }
-    } finally {
-      setSaveLoading((prev) => ({ ...prev, [item.name]: false }));
-    }
-  };
-  const reGenerateWidget = async (item) => {
-    try {
-      setSaveLoading((prev) => ({ ...prev, [item.name]: true }));
-      let res = await getWidgetScript({ name: item?.name, wid: item?.wid });
-      if (res && res?.success) {
-        let k = item.name;
-        setScript((prev) => ({ ...prev, [k]: res?.data }));
-      } else {
-        toast.error('Failed to generate widget');
-      }
-    } catch (error) {
-      if (error.code === 'ERR_NETWORK') {
-        alert('Network issue. Please check your connection.');
-      } else {
-        console.error(error);
-      }
-    } finally {
-      setSaveLoading((prev) => ({ ...prev, [item.name]: false }));
-    }
-  };
+  // const generateWidget = async (item) => {
+  //   try {
+  //     setSaveLoading((prev) => ({ ...prev, [item.name]: true }));
+  //     let res = await getWidgetScript({ name: item?.name });
+  //     if (res && res?.success) {
+  //       let k = item.name;
+  //       setScript((prev) => ({ ...prev, [k]: res?.data }));
+  //     } else {
+  //       toast.error('Failed to generate widget');
+  //     }
+  //   } catch (error) {
+  //     if (error.code === 'ERR_NETWORK') {
+  //       alert('Network issue. Please check your connection.');
+  //     } else {
+  //       console.error(error);
+  //     }
+  //   } finally {
+  //     setSaveLoading((prev) => ({ ...prev, [item.name]: false }));
+  //   }
+  // };
+  // const reGenerateWidget = async (item) => {
+  //   try {
+  //     setSaveLoading((prev) => ({ ...prev, [item.name]: true }));
+  //     let res = await getWidgetScript({ name: item?.name, wid: item?.wid });
+  //     if (res && res?.success) {
+  //       let k = item.name;
+  //       setScript((prev) => ({ ...prev, [k]: res?.data }));
+  //     } else {
+  //       toast.error('Failed to generate widget');
+  //     }
+  //   } catch (error) {
+  //     if (error.code === 'ERR_NETWORK') {
+  //       alert('Network issue. Please check your connection.');
+  //     } else {
+  //       console.error(error);
+  //     }
+  //   } finally {
+  //     setSaveLoading((prev) => ({ ...prev, [item.name]: false }));
+  //   }
+  // };
 
-  const changeWidgetStatus = async (item, status) => {
-    try {
-      setStatusLoading((prev) => ({ ...prev, [item.name]: true }));
-      let res = await updateWidgetStatus(item?.wid);
-      if (res && res.success) {
-        setScript((prev) => ({ ...prev, [item.name]: { ...prev[item.name], status: status } }));
-      } else {
-        toast.error('Failed to update');
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
+  // const changeWidgetStatus = async (item, status) => {
+  //   try {
+  //     setStatusLoading((prev) => ({ ...prev, [item.name]: true }));
+  //     let res = await updateWidgetStatus(item?.wid);
+  //     if (res && res.success) {
+  //       setScript((prev) => ({ ...prev, [item.name]: { ...prev[item.name], status: status } }));
+  //     } else {
+  //       toast.error('Failed to update');
+  //     }
+  //   } catch (error) {
+  //     console.log(error);
+  //   }
+  // };
 
   const fetchWidgets = async () => {
     try {
-      let res = await getWidget();
+      let res = await getWidget(user?.roleId);
       if (res && res.success) {
         setScript(res?.data?.widget);
       } else {
-        toast.error('Failed to fetch widgets');
+        // toast.error('Failed to fetch widgets');
       }
     } catch (error) {
       console.log(error);
@@ -138,7 +140,7 @@ function Widget() {
                 <Typography as="p" variant="label1">
                   {item?.name}
                 </Typography>
-                {script[item.name] && script[item.name]?.status ? (
+                {/* {script[item.name] && script[item.name]?.status ? (
                   <Stack direction="row" gap={4}>
                     <Button
                       variant="outlined"
@@ -169,7 +171,7 @@ function Widget() {
                     disabled={saveLoading[index]}>
                     Generate widget {saveLoading[index + 1] && <CircularProgress size={15} />}
                   </Button>
-                )}
+                )} */}
               </Stack>
               {script[item.name] && (
                 <>

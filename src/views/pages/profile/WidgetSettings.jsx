@@ -15,6 +15,7 @@ import { useRouter } from 'next/router';
 import React, { useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
+import WidgetGeneration from './WidgetGeneration';
 
 function WidgetSettings({ permissions }) {
   const [widgetPermission, setWidgetPermission] = React.useState(
@@ -58,13 +59,13 @@ function WidgetSettings({ permissions }) {
 
       let res = await updateWidgetStatus(item?._id);
       if (res && res.success) {
-        let wid = widgts.map(widget =>{
-            if(widget?._id===item?._id){
-                widget.active = status
-            }
-            return widget
-        } )
-        setWidgets(wid)
+        let wid = widgts.map((widget) => {
+          if (widget?._id === item?._id) {
+            widget.active = status;
+          }
+          return widget;
+        });
+        setWidgets(wid);
         toast.success('Status changed');
       } else {
         toast.error('Failed to update');
@@ -155,44 +156,7 @@ function WidgetSettings({ permissions }) {
           </Box>
         </Stack>
       </Box>
-      <Box py={4}>
-        {widgts &&
-          Array.isArray(widgts) &&
-          widgts.map((widget) => {
-            return (
-              <Box mb={5} component={Paper} p={4}>
-                <Stack direction={'row'} alignItems={'center'}>
-                  <Box>
-                    <Typography as="p" variant="body1">
-                      {widget?.name}
-                    </Typography>
-                  </Box>
-                  <Box ml="auto">
-                    {widget?.active ? (
-                      <Button
-                        size="small"
-                        variant="contained"
-                        color="error"
-                        disabled={loading}
-                        onClick={() => changeWidgetStatus(widget, false)}>
-                        Deactivate
-                      </Button>
-                    ) : (
-                      <Button
-                        size="small"
-                        variant="contained"
-                        color="success"
-                        disabled={loading}
-                        onClick={() => changeWidgetStatus(widget, true)}>
-                        Activate
-                      </Button>
-                    )}
-                  </Box>
-                </Stack>
-              </Box>
-            );
-          })}
-      </Box>
+      <Box py={4}>{<WidgetGeneration />}</Box>
       <Backdrop open={loading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>

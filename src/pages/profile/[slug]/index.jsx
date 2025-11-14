@@ -37,11 +37,11 @@ function Profile({ role }) {
   const [value, setValue] = React.useState(0);
   const tabs = [
     'personendaten',
-    'vorlagen',
-    'provision',
-    'rechte',
-    'handel',
-    'informationen',
+    // 'vorlagen',
+    // 'provision',
+    // 'rechte',
+    // 'handel',
+    // 'informationen',
     'widgets'
   ];
   const router = useRouter();
@@ -95,7 +95,7 @@ function Profile({ role }) {
                     <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
                   </Link>
 
-                  <Link href="/profile/vorlagen">
+                  {/* <Link href="/profile/vorlagen">
                     <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
                   </Link>
                   <Link href="/profile/provision">
@@ -109,9 +109,9 @@ function Profile({ role }) {
                   </Link>
                   <Link href="/profile/informationen">
                     <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
-                  </Link>
+                  </Link> */}
                   <Link href="/profile/widgets">
-                    <Tab sx={{ height: '60px' }} label="Widgets" {...a11yProps(6)} />
+                    <Tab sx={{ height: '60px' }} label="Widgets" {...a11yProps(1)} />
                   </Link>
                 </Tabs>
               </Box>
@@ -119,7 +119,7 @@ function Profile({ role }) {
                 <PersonalData />
               </CustomTabPanel>
 
-              <CustomTabPanel value={value} index={1}>
+              {/* <CustomTabPanel value={value} index={1}>
                 <AccordianComp
                   id="panel2"
                   header="Logo und Farbgebung"
@@ -163,9 +163,10 @@ function Profile({ role }) {
                   handleChange={handleAccordianChange}>
                   <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
-              </CustomTabPanel>
-              <CustomTabPanel value={value} index={6}>
+              </CustomTabPanel> */}
+              <CustomTabPanel value={value} index={1}>
                 <Widget />
+                {console.log('1111111111', role)}
               </CustomTabPanel>
             </Box>
           </Card>
