@@ -55,20 +55,20 @@ const MaklerDashboard = ({ role }) => {
 
   const statsHorizontal = [
     {
-      stats: '15',
+      stats: '0',
       icon: 'icon-park-outline:customer',
       type: 'CUSTOMER',
       title: <Translations text="MENU.CUSTOMERS" />
     },
     {
-      stats: '5',
+      stats: '0',
       icon: 'carbon:user',
       type: 'PARTNER',
       title: <Translations text="MENU.PARTNER" />,
       avatarColor: 'success'
     },
     {
-      stats: '12',
+      stats: '0',
       avatarColor: 'error',
       type: 'LOAN_APPLICATION',
       title: <Translations text="MENU.LOAN_APPLICATION" />,

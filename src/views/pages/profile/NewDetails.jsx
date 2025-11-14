@@ -156,8 +156,11 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 userAuth.role !== 'OWNER'
               )
                 return null;
-              if ((tab.id === 'permissions' || tab.id === 'widget') && userAuth.role !== 'OWNER')
+              if ((tab.id === 'permissions' || tab.id === 'widget') && userAuth?.role !== 'OWNER')
                 return null;
+              if ((tab.id === 'permissions' || tab.id === 'widget') && role?.role !== 'PARTNER') {
+                return null;
+              }
               if (clearance && tab.id === 'clearance') return null;
               if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
                 return (

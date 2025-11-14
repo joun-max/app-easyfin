@@ -90,7 +90,7 @@ export const getCompanyDetails = () => {
     });
 };
 
-export const getWidgetScript = (data) => {
+export const getWidgetScript = (roleId, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -99,7 +99,7 @@ export const getWidgetScript = (data) => {
   };
 
   return api
-    .post(`${configs.api}/generate-widget`, data, options)
+    .post(`${configs.api}/${roleId}/generate-widget`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {
@@ -129,7 +129,7 @@ export const updateWidgetStatus = (id) => {
     });
 };
 
-export const getWidget = () => {
+export const getWidget = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -138,7 +138,7 @@ export const getWidget = () => {
   };
 
   return api
-    .get(`${configs.api}/get-widget`, options)
+    .get(`${configs.api}/${id}/get-widget`, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {
