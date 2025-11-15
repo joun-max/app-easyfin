@@ -126,7 +126,6 @@ function CustomerImported({ reload }) {
           onChange={slectTypeHandler}
           size="small"
           renderValue={(selected) => {
-            console.log('selected', selected);
             if (!selected) {
               return (
                 <Typography as="span" fontSize={'14'}>
