@@ -1,4 +1,4 @@
-import { Box, Grid, Skeleton, Stack, Typography } from '@mui/material';
+import { Box, Chip, Grid, Skeleton, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
 import React from 'react';
 import DefaultProfile from '@/images/default/defaultProfile.png';
@@ -8,12 +8,29 @@ import { formatAddress, formatPhoneNumber } from '@/utils/hepler';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import Qualification from './Qualification';
 import SteuerInformation from './SteuerInformation';
+import Translations from '@/layouts/components/Translations';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
-const PersonalInfo = ({ user, loading }) => {
+const PersonalInfo = ({ user, role, loading }) => {
+  const getRole = () => {
+    switch (role?.role) {
+      case UserRoleEnum.PARTNER:
+        return 'Finanzmakler';
+      case UserRoleEnum.MANAGEMENT:
+        return 'Management';
+      case UserRoleEnum.OWNER:
+        return 'Owner';
+      case UserRoleEnum.TIPGIVER:
+        return 'TipGiver';
+      default:
+        return 'Finanzmakler';
+    }
+  };
+
   return (
     <>
       <Typography as="h4" variant="h4" mb={5}>
-        Overview
+        <Translations text="OVERVIEW" />
       </Typography>
       <Box sx={{ border: '1px solid #cfcfcf', borderRadius: '4px', marginBottom: '1.5rem' }}>
         <Stack direction="row" alignItems={'center'} padding={8} flexWrap="wrap" gap={5}>
@@ -55,10 +72,15 @@ const PersonalInfo = ({ user, loading }) => {
                 <Skeleton variant="text" animation="wave" width={'150px'} />
               </>
             ) : (
-              <Typography as="p" variant="h5" textTransform="capitalize">
-                {user?.gender ? (user?.gender === 'FRAU' ? 'Frau ' : 'Herr ') : ''}
-                {user?.firstName} {user?.lastName}
-              </Typography>
+              <Stack direction={'row'} gap={3}>
+                <Typography as="p" variant="h5" textTransform="capitalize">
+                  {user?.gender ? (user?.gender === 'FRAU' ? 'Frau ' : 'Herr ') : ''}
+                  {user?.firstName} {user?.lastName}
+                </Typography>
+                <Box>
+                  <Chip label={getRole()} size="small" color="info" />
+                </Box>
+              </Stack>
             )}
 
             <Stack direction="row" gap={2} alignItems={'start'} justifyContent="start" mt={3}>

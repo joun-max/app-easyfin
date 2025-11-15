@@ -53,34 +53,12 @@ function WidgetSettings({ permissions }) {
       setSaveLoading(false);
     }
   };
-  const changeWidgetStatus = async (item, status) => {
-    try {
-      setLoading(true);
 
-      let res = await updateWidgetStatus(item?._id);
-      if (res && res.success) {
-        let wid = widgts.map((widget) => {
-          if (widget?._id === item?._id) {
-            widget.active = status;
-          }
-          return widget;
-        });
-        setWidgets(wid);
-        toast.success('Status changed');
-      } else {
-        toast.error('Failed to update');
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'} mb={8}>
         <Typography as="h4" variant="h4" mb={5}>
-          Permissions
+          Widgets
         </Typography>
         <Box>
           <Button

@@ -38,6 +38,7 @@ import PartnerSettings from './PartnerSettings';
 import Roles from './partnerDetails/Roles';
 import Widget from './Widget';
 import WidgetSettings from './WidgetSettings';
+import Advanced from './Advanced';
 
 const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [declineNote, setDecLineNote] = React.useState('');
@@ -49,12 +50,13 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const router = useRouter();
   const { user: userAuth } = useAuth();
   const tabs = [
-    { id: 'overview', label: 'Overview', permission: 'ALL' },
+    { id: 'overview', label: <Translations text="OVERVIEW" />, permission: 'ALL' },
     { id: 'document', label: 'Dokumente', permission: 'MAKLER' },
     { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
-    { id: 'clearance', label: 'Clearance', permission: 'MAKLER' },
-    { id: 'permissions', label: 'Permissions', permission: 'ALL' },
-    { id: 'widget', label: 'Widgets', permission: 'ALL' }
+    { id: 'clearance', label: <Translations text="CLEARANCE" />, permission: 'MAKLER' },
+    { id: 'permissions', label: <Translations text="PERMISSIONS" />, permission: 'ALL' },
+    { id: 'widget', label: 'Widgets', permission: 'ALL' },
+    { id: 'advanced', label: <Translations text="ADVANCED" />, permission: 'MAKLER' }
     // { id: 'role', label: 'Roles', permission: 'ALL' }
   ];
 
@@ -186,7 +188,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
             }}>
             {currentTab === 'overview' && (
               <ErrorBoundary>
-                <PersonalInfo user={user} loading={loading} />
+                <PersonalInfo user={user} role={role} loading={loading} />
               </ErrorBoundary>
             )}
 
@@ -217,6 +219,11 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 <WidgetSettings permissions={role?.permission} />
               </ErrorBoundary>
             )}
+
+            <ErrorBoundary>
+              <Advanced permissions={role?.permission} role={role} />
+            </ErrorBoundary>
+
             {currentTab === 'role' && (
               <ErrorBoundary>
                 <Roles permissions={role?.permission} />
