@@ -272,6 +272,21 @@ export const BDImportCustomer = (id, customerId) => {
     });
 };
 
+export const BdSearchCustomer = (text) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/blaudirekt/customer/search?text=${text}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
 // Validate procheck24 api key
 export const validatePr24Key = (data) => {
   const options = {

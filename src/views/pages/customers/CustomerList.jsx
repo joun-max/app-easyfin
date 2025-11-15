@@ -62,6 +62,9 @@ import {
   PC24IntigrationLists
 } from '@/services/api/private/Intigrations';
 import Image from 'next/image';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import CloseBtn from '@/views/components/atom/CloseBtn';
+import CustomerImported from './CustomerImported';
 
 const options = [
   {
@@ -120,7 +123,7 @@ const CustomerList = () => {
   const [deleteConfermation, setDeleteConfermation] = useState(false);
   const [open, setOpen] = React.useState(false);
   const anchorRef = React.useRef(null);
-
+  const [opendSideBar, setOpenSideBar] = React.useState(false);
   const [selectedIntegration, setSelectedIntegration] = React.useState('');
   const [integrations, seIntegrations] = useState([]);
   const [integrationLoading, setIntegrationLoading] = useState(true);
@@ -129,6 +132,13 @@ const CustomerList = () => {
   const [isSubmitted, setIsSubmitted] = React.useState(false);
   const handleToggle = () => {
     setOpen((prevOpen) => !prevOpen);
+  };
+
+  const handleopendSideBar = () => {
+    setOpenSideBar(true);
+  };
+  const handleClosedSideBar = () => {
+    setOpenSideBar(false);
   };
 
   const handleClose = (event) => {
@@ -445,8 +455,29 @@ const CustomerList = () => {
             <Translations text="MENU.CUSTOMERS" />
           </Typography>
         </Box>
+
         <Box ml="auto">
-          <ButtonGroup
+          <Button variant="contained" onClick={newApplicantForm} sx={{ textTransform: 'initial' }}>
+            <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
+            <Translations text="COMMON.ADD_NEW" />
+          </Button>
+
+          <MuiDrawer open={opendSideBar} onClose={handleClosedSideBar}>
+            <Stack direction={'row'} alignItems={'center'}>
+              <Box>
+                <Typography as="p" variant="h6">
+                  <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
+                </Typography>
+              </Box>
+              <Box ml="auto">
+                <CloseBtn close={handleClosedSideBar} />
+              </Box>
+            </Stack>
+            <Box mt={10}>
+              <CustomerImported reload={setReload} />
+            </Box>
+          </MuiDrawer>
+          {/* <ButtonGroup
             variant="contained"
             ref={anchorRef}
             aria-label="Button group with a nested menu">
@@ -531,7 +562,7 @@ const CustomerList = () => {
                 </Paper>
               </Grow>
             )}
-          </Popper>
+          </Popper> */}
         </Box>
       </Stack>
 
@@ -581,6 +612,24 @@ const CustomerList = () => {
               )
             }}
           />
+        </Box>
+        <Box ml="auto">
+          <Button variant="outlined" onClick={handleopendSideBar}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={20}
+              height={20}
+              viewBox="0 0 16 16"
+              style={{ marginRight: '5px' }}>
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeLinejoin="round"
+                d="M13 11H7.5M9 9l-2 2l2 2m.5 1.5h-6v-13H9m0 0V5h3.5M9 1.5L12.5 5m0 0v2.5"
+                strokeWidth={1}></path>
+            </svg>
+            <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
+          </Button>
         </Box>
       </Stack>
 
