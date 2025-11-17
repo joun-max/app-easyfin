@@ -198,8 +198,9 @@ const AppBarContent = (props) => {
               )}
             </IconButton>
           </Tooltip>
-
-          <ShortCuts settings={settings} />
+          <Box sx={{ display: { xs: 'none', sm: 'flex' } }}>
+            <ShortCuts settings={settings} />
+          </Box>
           <Tooltip title="Activity" placement="top">
             <IconButton onClick={handleClick}>
               <svg xmlns="http://www.w3.org/2000/svg" width={28} height={28} viewBox="0 0 24 24">
