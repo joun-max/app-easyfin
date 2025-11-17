@@ -6,6 +6,7 @@ import {
   Container,
   FormControl,
   Grid,
+  IconButton,
   Stack,
   TextField,
   Typography
@@ -39,6 +40,7 @@ import Roles from './partnerDetails/Roles';
 import Widget from './Widget';
 import WidgetSettings from './WidgetSettings';
 import Advanced from './Advanced';
+import CloseBtn from '@/views/components/atom/CloseBtn';
 
 const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [declineNote, setDecLineNote] = React.useState('');
@@ -49,6 +51,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [declineState, setDeclineState] = React.useState(false);
   const router = useRouter();
   const { user: userAuth } = useAuth();
+  const [openMenu, setOpenMenu] = useState(false);
   const tabs = [
     { id: 'overview', label: <Translations text="OVERVIEW" />, permission: 'ALL' },
     { id: 'document', label: 'Dokumente', permission: 'MAKLER' },
@@ -69,6 +72,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   };
 
   const handleTabChange = (tabId) => {
+    handleCloseMenu();
     setCurrentTab(tabId);
     if (clearance) {
       router.push(
@@ -146,11 +150,23 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
     }
   }
 
+  const handleCloseMenu = () => {
+    setOpenMenu(false);
+  };
+
   return (
     <>
       <Stack gap={3} alignItems={'start'} sx={{ flexDirection: { xs: 'column', sm: 'row' } }}>
-        <Box sx={{ flex: '0 0 150px', position: 'sticky', top: '20px' }}>
-          <Box as="ul" m={0} p={0}>
+        <Box
+          sx={{
+            flex: { xs: '0 0 30px', sm: '0 0 150px' },
+            position: 'sticky',
+            top: { xs: '0', sm: '20px' },
+            width: { xs: '100%', sm: 'initial' },
+            background: '#fff',
+            zIndex: 1
+          }}>
+          <Box as="ul" m={0} p={0} sx={{ display: { xs: 'none', sm: 'block' } }}>
             {tabs.map((tab) => {
               if (
                 tab.id === 'company' &&
@@ -178,6 +194,57 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 );
               }
             })}
+          </Box>
+          <Box sx={{ display: { xs: 'block', sm: 'none' } }}>
+            <IconButton onClick={() => setOpenMenu(true)}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="M4 18q-.425 0-.712-.288T3 17t.288-.712T4 16h16q.425 0 .713.288T21 17t-.288.713T20 18zm0-5q-.425 0-.712-.288T3 12t.288-.712T4 11h16q.425 0 .713.288T21 12t-.288.713T20 13zm0-5q-.425 0-.712-.288T3 7t.288-.712T4 6h16q.425 0 .713.288T21 7t-.288.713T20 8z"></path>
+              </svg>
+            </IconButton>
+            <MuiDrawer open={openMenu} onClose={() => setOpenMenu(false)}>
+              <Stack direction={'row'} justifyContent={'flex-end'}>
+                <Box>
+                  <CloseBtn close={handleCloseMenu} />
+                </Box>
+              </Stack>
+              <Box mt={3}>
+                {tabs.map((tab) => {
+                  if (
+                    tab.id === 'company' &&
+                    !role?.permission?.enableCompany &&
+                    userAuth.role !== 'OWNER'
+                  )
+                    return null;
+                  if (
+                    (tab.id === 'permissions' || tab.id === 'widget') &&
+                    userAuth?.role !== 'OWNER'
+                  )
+                    return null;
+                  if (
+                    (tab.id === 'permissions' || tab.id === 'widget') &&
+                    role?.role !== 'PARTNER'
+                  ) {
+                    return null;
+                  }
+                  if (clearance && tab.id === 'clearance') return null;
+                  if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
+                    return (
+                      <Box
+                        as="li"
+                        key={tab.id}
+                        className={`profile-active-li ${currentTab === tab.id ? 'active' : ''}`}
+                        onClick={() => handleTabChange(tab.id)}>
+                        <Typography as="p" variant="body1">
+                          {tab.label}
+                        </Typography>
+                      </Box>
+                    );
+                  }
+                })}
+              </Box>
+            </MuiDrawer>
           </Box>
         </Box>
         <Box sx={{ flex: 1 }}>
@@ -219,10 +286,11 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 <WidgetSettings permissions={role?.permission} />
               </ErrorBoundary>
             )}
-
-            <ErrorBoundary>
-              <Advanced permissions={role?.permission} role={role} />
-            </ErrorBoundary>
+            {currentTab === 'advanced' && (
+              <ErrorBoundary>
+                <Advanced permissions={role?.permission} role={role} />
+              </ErrorBoundary>
+            )}
 
             {currentTab === 'role' && (
               <ErrorBoundary>
