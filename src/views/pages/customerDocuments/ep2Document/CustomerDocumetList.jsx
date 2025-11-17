@@ -170,10 +170,10 @@ const CustomerDocumetList = ({
       {/* <SortableContext
         items={slotCategories.map((slt) => slt.id)}
         strategy={verticalListSortingStrategy}> */}
-      {Object.keys(grouped).map((group) => {
+      {Object.keys(grouped).map((group, i) => {
         return (
           <Box
-            key={`group_${slt?.id}`}
+            key={`group_${i}`}
             style={{
               border: '1px solid #b7b7b7',
               marginBottom: '10px',
