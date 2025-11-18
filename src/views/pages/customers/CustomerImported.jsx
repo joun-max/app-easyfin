@@ -133,6 +133,8 @@ function CustomerImported({ reload }) {
                 </Typography>
               );
             }
+            if (selected === 'pc24') return 'Procheck24';
+            if (selected === 'bd') return 'Blaudirekt';
 
             return selected;
           }}>
