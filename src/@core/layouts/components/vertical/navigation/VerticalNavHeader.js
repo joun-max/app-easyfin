@@ -132,6 +132,7 @@ const VerticalNavHeader = (props) => {
               />
             ) : (
               <Image
+                unoptimized
                 src={user?.companyDetails?.logo?.url ? user?.companyDetails?.logo?.url : Logo}
                 width={50}
                 height={50}
