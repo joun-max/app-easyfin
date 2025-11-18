@@ -36,6 +36,7 @@
   "CUSTOMER_IMPORTED_FROM": "Customer imported from",
   "TYPE_ATLEAT_3_LEATER": "Type at least 3 letters",
   "ENTER_CUSTOMER_ID": "Enter customer id",
+  "NO_OPTIONS": "No options",
   "AUTH": {
     "LOGIN": "Login",
     "RESET_LINK": "Reset link sent",

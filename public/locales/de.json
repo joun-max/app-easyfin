@@ -36,6 +36,7 @@
   "CUSTOMER_IMPORTED_FROM": "Kunde importiert aus",
   "TYPE_ATLEAT_3_LEATER": "Geben Sie mindestens 3 Buchstaben ein",
   "ENTER_CUSTOMER_ID":"Kunden-ID eingeben",
+  "NO_OPTIONS":"Keine Optionen",
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",

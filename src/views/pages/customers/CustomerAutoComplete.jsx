@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Autocomplete, TextField, CircularProgress } from '@mui/material';
+import { Autocomplete, TextField, CircularProgress, Typography } from '@mui/material';
 import debounce from 'lodash.debounce';
 import { BdSearchCustomer } from '@/services/api/private/Intigrations';
 import { useTranslation } from 'react-i18next';
@@ -58,11 +58,22 @@ export default function CustomerAutoComplete({
     <Autocomplete
       size="small"
       options={options}
+      noOptionsText={t('NO_OPTIONS')}
       open={open}
       onOpen={() => setOpen(true)}
       onClose={() => setOpen(false)}
       loading={loading}
-      getOptionLabel={(option) => option.Text || ''}
+      getOptionLabel={(option) => option?.Text?.split(' - ')?.reverse()?.[0] || ''}
+      renderOption={(props, option) => (
+        <li {...props}>
+          <Typography variant="body2">
+            {option.Text.split(' - ').reverse()[0]}{' '}
+            <Typography as="sub" fontSize={'13px'}>
+              ({option.Text.split(' - ').reverse()[1]})
+            </Typography>
+          </Typography>
+        </li>
+      )}
       onInputChange={(e, val) => setInputValue(val)}
       onChange={handleSelect}
       renderInput={(params) => (
