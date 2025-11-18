@@ -108,11 +108,11 @@ const VerticalNavHeader = (props) => {
           <LinkStyled href="/">
             {loading && (
               <Skeleton
-                animation
-                variant="rectangular"
+                animation="wave"
+                variant="rounded"
                 width={150}
                 height={60}
-                sx={{ position: 'absolute', top: 0, left: 0 }}
+                sx={{ position: '', top: 0, left: 0 }}
               />
             )}
             {navCollapsed && !navHover ? (
@@ -126,8 +126,9 @@ const VerticalNavHeader = (props) => {
                   objectFit: 'contain',
                   opacity: loading ? 0 : 1,
                   transition: 'opacity 0.3s ease-in-out',
-                  width: '150px',
-                  height: '60px'
+                  width: '90%',
+                  height: 'auto',
+                  maxHeight: '100px'
                 }}
               />
             ) : (
@@ -142,8 +143,9 @@ const VerticalNavHeader = (props) => {
                   objectFit: 'contain',
                   opacity: loading ? 0 : 1,
                   transition: 'opacity 0.3s ease-in-out',
-                  width: '150px',
-                  height: '60px'
+                  width: '90%',
+                  height: 'auto',
+                  maxHeight: '100px'
                 }}
               />
             )}

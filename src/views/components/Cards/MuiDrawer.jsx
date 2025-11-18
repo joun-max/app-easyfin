@@ -8,7 +8,7 @@ const MuiDrawer = ({ children, open, onClose }) => {
       open={open}
       onClose={onClose}
       sx={{
-        '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 2rem' }
+        '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem' }
       }}>
       {children}
     </Drawer>
