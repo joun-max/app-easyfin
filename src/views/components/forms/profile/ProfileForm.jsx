@@ -45,7 +45,7 @@ import {
 } from '@/services/api/private/profile';
 import { LoadingButton } from '@mui/lab';
 
-function ProfileForm({ profileData=null, user, profileId, disabled }) {
+function ProfileForm({ profileData = null, user, profileId, disabled }) {
   const [loading, setLoading] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const schema = yup.object().shape({
@@ -722,7 +722,9 @@ function ProfileForm({ profileData=null, user, profileId, disabled }) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormControl fullWidth>
-                <CsFormLabel className="required">Country</CsFormLabel>
+                <CsFormLabel className="required">
+                  <Translations text="COMMON.ADDRESS.NATIONALITY" />
+                </CsFormLabel>
                 <Controller
                   name="country"
                   control={control}
