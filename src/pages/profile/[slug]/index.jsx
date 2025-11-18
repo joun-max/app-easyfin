@@ -166,7 +166,6 @@ function Profile({ role }) {
               </CustomTabPanel> */}
               <CustomTabPanel value={value} index={1}>
                 <Widget />
-                {console.log('1111111111', role)}
               </CustomTabPanel>
             </Box>
           </Card>

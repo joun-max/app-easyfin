@@ -40,7 +40,7 @@ import AccordianComp from '@/views/components/AccordianComp';
 import Image from 'next/image';
 import DefaultLogo from '@/images/default/defaultLogo.svg';
 import DefaultImage from '@/images/default/buildingimage.svg';
-import { CsTextField } from '@/@core/components/styledComponents';
+import { CsFormLabel, CsTextField } from '@/@core/components/styledComponents';
 
 // import { setLocale } from 'yup';
 
@@ -502,9 +502,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       <Grid container spacing={3}>
         <Grid item xs={12}>
           <FormControl>
-            <Typography as="p" mb={1}>
-              Hast du eine eigene Marke?
-            </Typography>
+            <CsFormLabel> Hast du eine eigene Marke?</CsFormLabel>
 
             <RadioGroup
               row
@@ -534,7 +532,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
         {formik.values?.haveCompany && (
           <>
             <Grid item xs={12} sm={6}>
-              <Typography className="required">Firmenlogo</Typography>
+              <CsFormLabel className="required">Firmenlogo</CsFormLabel>
               <Box
                 style={{
                   position: 'relative',
@@ -618,7 +616,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
               </Box>
             </Grid>
             <Grid item xs={12} sm={6}>
-              <Typography className="required">Firme Icon</Typography>
+              <CsFormLabel className="required">Firme Icon</CsFormLabel>
               <Box
                 style={{
                   position: 'relative',
@@ -703,7 +701,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography className="required">Name des Unternehmens</Typography>
+                <CsFormLabel className="required">Name des Unternehmens</CsFormLabel>
 
                 <CsTextField
                   disabled={disabled}
@@ -717,7 +715,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p">Website-URL</Typography>
+                <CsFormLabel>Website-URL</CsFormLabel>
 
                 <CsTextField
                   disabled={disabled}
@@ -731,9 +729,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Rufnummer
-                </Typography>
+                <CsFormLabel>Rufnummer</CsFormLabel>
 
                 <CsTextField
                   disabled={disabled}
@@ -747,9 +743,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  E-Mail des Unternehmens
-                </Typography>
+                <CsFormLabel>E-Mail des Unternehmens</CsFormLabel>
 
                 <CsTextField
                   disabled={disabled}
@@ -763,9 +757,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Adresse des Unternehmens
-                </Typography>
+                <CsFormLabel>Adresse des Unternehmens</CsFormLabel>
 
                 <CsTextField
                   disabled={disabled}
@@ -779,9 +771,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Kammernummer der Organisation
-                </Typography>
+                <CsFormLabel>Kammernummer der Organisation</CsFormLabel>
                 <CsTextField
                   disabled={disabled}
                   name="orgComNumber"
@@ -797,9 +787,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
         <>
           <Grid item xs={12} sm={12} md={6}>
             <FormGroup>
-              <Typography as="p" mb={1}>
-                Impressum Link
-              </Typography>
+              <CsFormLabel>Impressum Link</CsFormLabel>
 
               <CsTextField
                 disabled={disabled}
@@ -812,9 +800,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
           </Grid>
           <Grid item xs={12} sm={12} md={6}>
             <FormGroup>
-              <Typography as="p" mb={1}>
-                Art des Unternehmens
-              </Typography>
+              <CsFormLabel>Art des Unternehmens</CsFormLabel>
               <Select
                 native
                 size="small"
@@ -833,9 +819,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
           </Grid>
           <Grid item xs={12}>
             <FormGroup>
-              <Typography as="p" mb={1}>
-                Impressum
-              </Typography>
+              <CsFormLabel>Impressum</CsFormLabel>
               <TextField
                 disabled={disabled}
                 size="small"
@@ -854,13 +838,11 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
               <Divider />
             </Grid>
             <Grid item xs={12}>
-              <Typography as="p">Rechtliche Einzelheiten</Typography>
+              <CsFormLabel>Rechtliche Einzelheiten</CsFormLabel>
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Geschäftsführender Direktor
-                </Typography>
+                <CsFormLabel>Geschäftsführender Direktor</CsFormLabel>
                 <CsTextField
                   disabled={disabled}
                   name="manDirector"
@@ -879,9 +861,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Registrierungsnummer des Maklers
-                </Typography>
+                <CsFormLabel>Registrierungsnummer des Maklers</CsFormLabel>
                 <CsTextField
                   disabled={disabled}
                   name="brokerRegNumber"
@@ -894,9 +874,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Organisation Industrie- und Handelskammer
-                </Typography>
+                <CsFormLabel>Organisation Industrie- und Handelskammer</CsFormLabel>
                 <CsTextField
                   disabled={disabled}
                   name="orgChCommerce"
@@ -909,9 +887,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Link zur Datenschutzrichtlinie
-                </Typography>
+                <CsFormLabel>Link zur Datenschutzrichtlinie</CsFormLabel>
                 <CsTextField
                   disabled={disabled}
                   name="policylink"
@@ -924,9 +900,7 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
             </Grid>
             <Grid item xs={12} sm={12} md={6}>
               <FormGroup>
-                <Typography as="p" mb={1}>
-                  Link zu den Allgemeinen Geschäftsbedingungen
-                </Typography>
+                <CsFormLabel>Link zu den Allgemeinen Geschäftsbedingungen</CsFormLabel>
                 <CsTextField
                   disabled={disabled}
                   name="tnclink"
@@ -938,10 +912,10 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
               </FormGroup>
             </Grid>
             <Grid item xs={12}>
-              <Typography as="p" mb={1}>
+              <CsFormLabel>
                 üroaußenaufnahme - (Falls du ein eigenes Büro hast, lade uns bitte ein Außenbild
                 deines Büro hoch.)
-              </Typography>
+              </CsFormLabel>
               <Box
                 style={{
                   position: 'relative',
