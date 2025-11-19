@@ -211,8 +211,8 @@ const UserDropdown = (props) => {
           <MenuItemStyled
             sx={{ p: 0 }}
             onClick={() => {
-              router.push('/profile');
               handleDropdownClose();
+              router.push('/profile');
             }}>
             <Box sx={styles}>
               <Icon icon="tabler:user-check" />
@@ -225,8 +225,8 @@ const UserDropdown = (props) => {
             <MenuItemStyled
               sx={{ p: 0 }}
               onClick={() => {
-                router.push('/profile/company-details');
                 handleDropdownClose();
+                router.push('/profile/company-details');
               }}>
               <Box sx={styles}>
                 <Icon icon="ion:business-outline" />

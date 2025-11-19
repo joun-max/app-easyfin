@@ -635,7 +635,7 @@ const CustomerList = () => {
 
       <Paper sx={{ width: '100%', mb: 2, height: '60.5vh' }}>
         {/* <EnhancedTableToolbar numSelected={selected.length} /> */}
-        <TableContainer ref={tableRef} sx={{ height: '60.5vh', overflowY: 'scroll' }}>
+        <TableContainer ref={tableRef} sx={{ height: '61vh', overflowY: 'scroll' }}>
           <Table stickyHeader sx={{ minWidth: 750 }} aria-labelledby="tableTitle" size="small">
             <EnhancedTableHead
               numSelected={selected.length}
@@ -707,9 +707,9 @@ const CustomerList = () => {
                                   sx={{
                                     background: '#f7f7f7',
                                     borderRadius: '50%',
-                                    padding: '12px',
-                                    width: '40px',
-                                    height: '40px',
+                                    padding: '9px',
+                                    width: '30px',
+                                    height: '30px',
                                     display: 'flex',
                                     justifyContent: 'center',
                                     alignItems: 'center'
@@ -1140,7 +1140,7 @@ const CustomerList = () => {
                             <Stack
                               direction="row"
                               alignItems="center"
-                              sx={{ padding: '8px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
+                              sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
                               <Link href={`/customers/${row?.userProfileId}/overview`}>
                                 <IconButton>
                                   <Icon icon="tabler:edit" />
