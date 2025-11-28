@@ -13,7 +13,7 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§34d Versicherungsvermittlung"
+              title="§ 34d Abs. 1 GewO: Makler / Vertreter / § 34d Abs. 2 GewO: Berater:"
               description="Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner
             Registrierungsnummer"
             />
@@ -41,7 +41,7 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§34i Immobiliendarlehensvermittlung"
+              title="§ 34i GewO: Immobiliardarlehensvermittler"
               description="  Bitte bestätige deine Gewerbeerlaubnis nach §34i Gewerbeordnung mit deiner
               Registrierungsnummer"
             />
@@ -69,7 +69,7 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§34f Immobiliendarlehensvermittlung"
+              title="§ 34f GewO: Finanzanlagenvermittler / § 34h GewO: Honorar-Finanzanlagenberater"
               description=" Bitte bestätige deine Gewerbeerlaubnis nach §34f Gewerbeordnung mit deiner
               Registrierungsnummer"
             />
@@ -97,7 +97,7 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§34c Immobiliendarlehensvermittlung"
+              title="§ 34c GewO: Darlehensvermittler"
               description=" Bitte bestätige deine Gewerbeerlaubnis nach §34c Gewerbeordnung mit deiner
               Registrierungsnummer"
             />

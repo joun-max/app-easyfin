@@ -104,7 +104,7 @@ function Qualification({ profileData, user, disabled }) {
     <form onSubmit={formik.handleSubmit}>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          §34d Versicherungsvermittlung
+          § 34d Abs. 1 GewO: Makler / Vertreter / § 34d Abs. 2 GewO: Berater:
         </Typography>
         <Typography>
           Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner
@@ -162,7 +162,7 @@ function Qualification({ profileData, user, disabled }) {
       </Box>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          §34i Immobiliendarlehensvermittlung
+          § 34i GewO: Immobiliardarlehensvermittler
         </Typography>
         <Typography>
           Bitte bestätige deine Gewerbeerlaubnis nach §34i Gewerbeordnung mit deiner
@@ -199,7 +199,7 @@ function Qualification({ profileData, user, disabled }) {
       </Box>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          §34c Immobiliendarlehensvermittlung
+          § 34c GewO: Darlehensvermittler
         </Typography>
         <Typography>
           Bitte bestätige deine Gewerbeerlaubnis nach §34c Gewerbeordnung mit deiner
@@ -258,7 +258,7 @@ function Qualification({ profileData, user, disabled }) {
       </Box>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          §34f Immobiliendarlehensvermittlung
+          § 34f GewO: Finanzanlagenvermittler / § 34h GewO: Honorar-Finanzanlagenberater
         </Typography>
         <Typography>
           Bitte bestätige deine Gewerbeerlaubnis nach §34f Gewerbeordnung mit deiner
