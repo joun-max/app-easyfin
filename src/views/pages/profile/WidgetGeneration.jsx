@@ -34,6 +34,11 @@ const widgets = [
     id: 3,
     name: 'Umschuldung',
     type: 'LEAD'
+  },
+  {
+    id: 4,
+    name: 'BaufiSmart',
+    type: 'LEAD'
   }
 ];
 

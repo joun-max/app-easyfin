@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { toast } from 'react-toastify';
-import { getLeads } from '@/services/api/private';
+import { getLeads } from '@/services/api/private/leads';
 import { dateFormat } from '@/utils/hepler';
 import moment from '@/utils/momentWithLocale';
 import { useRouter } from 'next/router';
@@ -83,6 +83,7 @@ const List = () => {
   }, []);
 
   const fetchLeads = async () => {
+    debugger;
     try {
       let res = await getLeads(page + 1);
       if (res && res.success) {

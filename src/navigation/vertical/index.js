@@ -198,13 +198,13 @@ const navigation = () => {
       icon: 'ant-design:setting-filled',
       view: 'ALL',
       subject: AclSubjectEnum.SETTINGS
+    },
+    {
+      title: 'MENU.LEADS',
+      path: '/leads',
+      icon: 'mdi:leads-outline',
+      view: 'ALL'
     }
-    // {
-    //   title: 'MENU.LEADS',
-    //   path: '/leads',
-    //   icon: 'mdi:leads-outline',
-    //   view: 'ALL'
-    // }
   ];
 };
 
