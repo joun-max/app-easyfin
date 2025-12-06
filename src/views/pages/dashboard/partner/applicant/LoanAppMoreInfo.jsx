@@ -100,6 +100,7 @@ function LoanAppMoreInfo({ loanAppId, data }) {
                       <Link
                         href={`/profile`}
                         target="_blank"
+                        rel="noopener noreferrer"
                         sx={{ '&:hover': { textDecoration: 'underline' } }}>
                         <Typography as="p" variant="label2" color="primary">
                           {data?.advisor || <Skeleton animation height={15} width={90} />}
@@ -109,6 +110,7 @@ function LoanAppMoreInfo({ loanAppId, data }) {
                       <Link
                         href={`/partner/${data?.advisorId?._id}/details`}
                         target="_blank"
+                        rel="noopener noreferrer"
                         sx={{ '&:hover': { textDecoration: 'underline' } }}>
                         <Typography as="p" variant="label2" color="primary">
                           {data?.advisor || <Skeleton animation height={15} width={90} />}

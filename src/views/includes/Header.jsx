@@ -85,7 +85,8 @@ export default function Header() {
                           <Link
                             href="https://login.simplr.de/#/start"
                             className="nav-link m-0"
-                            target="_blank">
+                            target="_blank"
+                            rel="noopener noreferrer">
                             Anmelden
                           </Link>
                         </NavDropdown.Item>
@@ -93,7 +94,8 @@ export default function Header() {
                           <Link
                             href="https://www.maklerinfo.biz/simplr/register/2815DC/"
                             className="nav-link m-0"
-                            target="_blank">
+                            target="_blank"
+                            rel="noopener noreferrer">
                             Registrieren
                           </Link>
                         </NavDropdown.Item>

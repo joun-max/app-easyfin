@@ -201,7 +201,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       const sentFilters =
         Object.keys(filters).length > 0
           ? Object.entries(filters).reduce((acc, [key, value]) => {
-              
               if (key === 'advisor' && value?.includes?.('All')) {
                 acc[key] = [];
               } else {
@@ -211,7 +210,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
             }, {})
           : {};
 
-    
       loanApplicationApi(p + 1, q, sentFilters, limit ?? rowsPerPage)
         .then((res) => {
           if (res && res.success) {
@@ -361,7 +359,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   }, [reload]);
 
   useEffect(() => {
-    
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
       debouncedGetApplications(page);
@@ -777,7 +774,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                       </TableCell>
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         {row?.advId === LocalServices.getServices('user').id ? (
-                          <Link href="/profile" target="_blank">
+                          <Link href="/profile" target="_blank" rel="noopener noreferrer">
                             <Typography
                               as="p"
                               variant="label2"
@@ -791,6 +788,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                           <Link
                             href={`/partner/${row?.roleId}/details`}
                             target="_blank"
+                            rel="noopener noreferrer"
                             sx={{ '&:hover': { textDecoration: 'underline' } }}>
                             <Typography as="p" variant="label2" color="primary">
                               {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
@@ -1086,6 +1084,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                 <Link
                                   href={`${configs.api}/customers/${row?.id}/generate-pdf`}
                                   target="_blank"
+                                  rel="noopener noreferrer"
                                   style={{ display: 'block' }}>
                                   <MenuItem
                                     sx={{ paddingLeft: '0.6rem' }}
@@ -1106,6 +1105,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                 <Link
                                   href={`/manage/documents/${row?.id}`}
                                   target="_blank"
+                                  rel="noopener noreferrer"
                                   style={{ display: 'block' }}>
                                   <MenuItem
                                     sx={{ paddingLeft: '0.6rem' }}

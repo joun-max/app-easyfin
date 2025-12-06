@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
-import axios from "axios";
-import { useAuth } from "@/hooks/useAuth";
+import axios from 'axios';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Footer() {
   const [partner, setPartner] = useState([]);
@@ -34,7 +34,10 @@ export default function Footer() {
                   <Link href="/">Home</Link>
                 </li>
                 <li>
-                  <Link href="https://login.simplr.de/#/start" target="_blank">
+                  <Link
+                    href="https://login.simplr.de/#/start"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     Anmelden
                   </Link>
                 </li>
@@ -42,7 +45,7 @@ export default function Footer() {
                   <Link
                     href="https://www.maklerinfo.biz/simplr/register/2815DC/"
                     target="_blank"
-                  >
+                    rel="noopener noreferrer">
                     Registrieren
                   </Link>
                 </li>
@@ -57,9 +60,7 @@ export default function Footer() {
                   <Link href="/bausparen">Bausparen</Link>
                 </li>
                 <li>
-                  <Link href="/partner/martin-petter/bewertungen">
-                    bewertungen
-                  </Link>
+                  <Link href="/partner/martin-petter/bewertungen">bewertungen</Link>
                 </li>
                 <li>
                   <Link href="#" onClick={handleLogout}>
@@ -90,12 +91,12 @@ export default function Footer() {
               <h3 className="footer-title ">Products</h3>
               <ul className="footer-nav-link style-none">
                 <li>
-                  <Link href="https://www.easy34.de/" target="_blank">
+                  <Link href="https://www.easy34.de/" target="_blank" rel="noopener noreferrer">
                     Easy34
                   </Link>
                 </li>
                 <li>
-                  <Link href="https://www.baufibu.com/" target="_blank">
+                  <Link href="https://www.baufibu.com/" target="_blank" rel="noopener noreferrer">
                     BaufiBu
                   </Link>
                 </li>
@@ -119,10 +120,7 @@ export default function Footer() {
                 Ulmenstraße 32 <br />
                 63165 Mülheim am Main
               </p>
-              <Link
-                href="mailto:martin.petter@kredithaus24.com"
-                className="email"
-              >
+              <Link href="mailto:martin.petter@kredithaus24.com" className="email">
                 martin.petter@kredithaus24.com
               </Link>
               <br />

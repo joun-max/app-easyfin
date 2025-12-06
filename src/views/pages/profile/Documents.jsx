@@ -569,7 +569,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6} mb={2}>
               {profileData?.creditScoreDoc?.downloadUrl && (
                 <Box>
-                  <Link target="_blank" href={profileData?.creditScoreDoc?.downloadUrl}>
+                  <Link
+                    target="_blank"
+                    href={profileData?.creditScoreDoc?.downloadUrl}
+                    rel="noopener noreferrer">
                     <Button variant="outlined">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -646,7 +649,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
               {profileData?.criminalRecordDoc?.downloadUrl ? (
-                <Link target="_blank" href={profileData?.criminalRecordDoc?.downloadUrl}>
+                <Link
+                  target="_blank"
+                  href={profileData?.criminalRecordDoc?.downloadUrl}
+                  rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -724,7 +730,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
               {profileData?.tradeRegisterDoc?.downloadUrl ? (
-                <Link target="_blank" href={profileData?.tradeRegisterDoc?.downloadUrl}>
+                <Link
+                  target="_blank"
+                  href={profileData?.tradeRegisterDoc?.downloadUrl}
+                  rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -803,7 +812,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
               {profileData?.photoIdDoc?.downloadUrl ? (
-                <Link target="_blank" href={profileData?.photoIdDoc?.downloadUrl}>
+                <Link
+                  target="_blank"
+                  href={profileData?.photoIdDoc?.downloadUrl}
+                  rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -882,7 +894,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
               {profileData?.insuranceDoc?.downloadUrl ? (
-                <Link target="_blank" href={profileData?.insuranceDoc?.downloadUrl}>
+                <Link
+                  target="_blank"
+                  href={profileData?.insuranceDoc?.downloadUrl}
+                  rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -959,7 +974,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
               {profileData?.proof34iDoc?.downloadUrl ? (
-                <Link target="_blank" href={profileData?.proof34iDoc?.downloadUrl}>
+                <Link
+                  target="_blank"
+                  href={profileData?.proof34iDoc?.downloadUrl}
+                  rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -1036,7 +1054,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
               {profileData?.businessRegistrationDoc?.downloadUrl ? (
-                <Link target="_blank" href={profileData?.businessRegistrationDoc?.downloadUrl}>
+                <Link
+                  target="_blank"
+                  href={profileData?.businessRegistrationDoc?.downloadUrl}
+                  rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"

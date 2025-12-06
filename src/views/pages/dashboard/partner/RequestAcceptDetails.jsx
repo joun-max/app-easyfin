@@ -760,7 +760,10 @@ function RequestAcceptDetails({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.creditScoreDoc?.downloadUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.creditScoreDoc?.downloadUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.creditScoreDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -790,7 +793,8 @@ function RequestAcceptDetails({ id }) {
                               }}>
                               <Link
                                 href={data.criminalRecordDoc?.downloadUrl ?? '/'}
-                                target="_blank">
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.criminalRecordDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1045,7 +1049,8 @@ function RequestAcceptDetails({ id }) {
                                 }}>
                                 <Link
                                   href={data.forumStatusProof?.downloadUrl ?? '/'}
-                                  target="_blank">
+                                  target="_blank"
+                                  rel="noopener noreferrer">
                                   {data.forumStatusProof?.name}
                                   <Icon icon="tabler:download" />
                                 </Link>
@@ -1116,7 +1121,10 @@ function RequestAcceptDetails({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.partnerPicture?.viewUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.partnerPicture?.viewUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.partnerPicture?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1268,7 +1276,8 @@ function RequestAcceptDetails({ id }) {
                                   }}>
                                   <Link
                                     href={data.buildingImage?.downloadUrl ?? '/'}
-                                    target="_blank">
+                                    target="_blank"
+                                    rel="noopener noreferrer">
                                     {data.buildingImage?.name}
                                     <Icon icon="tabler:download" />
                                   </Link>

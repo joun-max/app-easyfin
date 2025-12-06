@@ -702,7 +702,8 @@ function ExportToEuropace({ application, close }) {
 
                       <Link
                         href={`/partner/loan-application/${application?.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}
-                        target="_blank">
+                        target="_blank"
+                        rel="noopener noreferrer">
                         <Button
                           variant="contained"
                           disabled={!checkboxStates[index]}

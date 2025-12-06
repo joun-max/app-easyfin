@@ -996,6 +996,7 @@ const CustomerList = () => {
                                     <Link
                                       href={`${checkContactType(row?.profileId?.data?.contacts, 'WEBSITE')?.value}`}
                                       target="_blank"
+                                      rel="noopener noreferrer"
                                       style={{ display: 'block' }}>
                                       <Icon
                                         icon="solar:link-outline"

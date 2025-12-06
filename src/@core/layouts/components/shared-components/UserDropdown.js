@@ -82,10 +82,14 @@ const UserDropdown = (props) => {
   };
 
   const handleDropdownClose = (url) => {
+    setAnchorEl(null); // close menu first
+
     if (url) {
-      router.push(url);
+      // Wait for closing animation (~100ms)
+      setTimeout(() => {
+        router.push(url);
+      }, 150);
     }
-    setAnchorEl(null);
   };
 
   const styles = {
@@ -207,103 +211,90 @@ const UserDropdown = (props) => {
           </Box>
         </Box>
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
-        <Link href="/profile" style={{ display: 'block' }}>
-          <MenuItemStyled
-            sx={{ p: 0 }}
-            onClick={() => {
-              handleDropdownClose();
-              router.push('/profile');
-            }}>
-            <Box sx={styles}>
-              <Icon icon="tabler:user-check" />
-              My Profile
-            </Box>
-          </MenuItemStyled>
-        </Link>
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            handleDropdownClose('/profile');
+          }}>
+          <Box sx={styles}>
+            <Icon icon="tabler:user-check" />
+            My Profile
+          </Box>
+        </MenuItemStyled>
         {user?.role === UserRoleEnum.OWNER && (
-          <Link href="/profile/company-details" style={{ display: 'block' }}>
-            <MenuItemStyled
-              sx={{ p: 0 }}
-              onClick={() => {
-                handleDropdownClose();
-                router.push('/profile/company-details');
-              }}>
-              <Box sx={styles}>
-                <Icon icon="ion:business-outline" />
-                Unternehmen
-              </Box>
-            </MenuItemStyled>
-          </Link>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              handleDropdownClose('/profile/company-details');
+            }}>
+            <Box sx={styles}>
+              <Icon icon="ion:business-outline" />
+              Unternehmen
+            </Box>
+          </MenuItemStyled>
         )}
-        <Link href="/partner/workflow" style={{ display: 'block' }}>
-          <MenuItemStyled
-            sx={{ p: 0 }}
-            onClick={() => {
-              router.push('/partner/workflow');
-              handleDropdownClose();
-            }}>
-            <Box sx={styles}>
-              <Icon icon="carbon:network-3" />
-              Workflow
-            </Box>
-          </MenuItemStyled>
-        </Link>
-        <Link href="/companies" style={{ display: 'block' }}>
-          <MenuItemStyled
-            sx={{ p: 0 }}
-            onClick={() => {
-              router.push('/companies');
-              handleDropdownClose();
-            }}>
-            <Box sx={styles}>
-              <Icon icon="codicon:organization" />
-              Companies
-            </Box>
-          </MenuItemStyled>
-        </Link>
+
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            handleDropdownClose('/partner/workflow');
+          }}>
+          <Box sx={styles}>
+            <Icon icon="carbon:network-3" />
+            Workflow
+          </Box>
+        </MenuItemStyled>
+
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            handleDropdownClose('/companies');
+          }}>
+          <Box sx={styles}>
+            <Icon icon="codicon:organization" />
+            Companies
+          </Box>
+        </MenuItemStyled>
+
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />
-        <Link href="/settings" style={{ display: 'block' }}>
-          <MenuItemStyled
-            sx={{ p: 0 }}
-            onClick={() => {
-              router.push('/settings');
-              handleDropdownClose();
-            }}>
-            <Box sx={styles}>
-              <Icon icon="tabler:settings" />
-              Settings
-            </Box>
-          </MenuItemStyled>
-        </Link>
-        <Link href="/recommendation" style={{ display: 'block' }}>
-          <MenuItemStyled
-            sx={{ p: 0 }}
-            onClick={() => {
-              router.push('/recommendation');
-              handleDropdownClose();
-            }}>
-            <Box sx={styles}>
-              <Icon icon="carbon:recommend" />
-              Recommend Easyfin to others
-            </Box>
-          </MenuItemStyled>
-        </Link>
-        <Link href="/settings/activity" style={{ display: 'block' }}>
-          <MenuItemStyled
-            sx={{ p: 0 }}
-            onClick={() => {
-              handleDropdownClose();
-            }}>
-            <Box sx={styles}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20">
-                <path
-                  fill="currentColor"
-                  d="M3.25 6a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5M7 4.75A.75.75 0 0 1 7.75 4h9.5a.75.75 0 0 1 0 1.5h-9.5A.75.75 0 0 1 7 4.75M7.75 9a.75.75 0 0 0 0 1.5h9.5a.75.75 0 0 0 0-1.5zm4 5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5zM4.5 9.75a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0M7.25 16a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5"></path>
-              </svg>
-              Activities
-            </Box>
-          </MenuItemStyled>
-        </Link>
+
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            handleDropdownClose('/settings');
+          }}>
+          <Box sx={styles}>
+            <Icon icon="tabler:settings" />
+            Settings
+          </Box>
+        </MenuItemStyled>
+
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            handleDropdownClose('/recommendation');
+          }}>
+          <Box sx={styles}>
+            <Icon icon="carbon:recommend" />
+            Recommend Easyfin to others
+          </Box>
+        </MenuItemStyled>
+
+        <MenuItemStyled
+          sx={{ p: 0 }}
+          onClick={() => {
+            handleDropdownClose('/settings/activity');
+          }}>
+          <Box sx={styles}>
+            <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 20 20">
+              <path
+                fill="currentColor"
+                d="M3.25 6a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5M7 4.75A.75.75 0 0 1 7.75 4h9.5a.75.75 0 0 1 0 1.5h-9.5A.75.75 0 0 1 7 4.75M7.75 9a.75.75 0 0 0 0 1.5h9.5a.75.75 0 0 0 0-1.5zm4 5a.75.75 0 0 0 0 1.5h5.5a.75.75 0 0 0 0-1.5zM4.5 9.75a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0M7.25 16a1.25 1.25 0 1 0 0-2.5a1.25 1.25 0 0 0 0 2.5"></path>
+            </svg>
+            Activities
+          </Box>
+        </MenuItemStyled>
+
         {router.query.ap && (
           <MenuItemStyled
             sx={{ p: 0 }}
@@ -345,22 +336,20 @@ const UserDropdown = (props) => {
           </Box>
         </MenuItemStyled>
         {LocalServices.getServices('user')?.roleData?.role === 'OWNER' && (
-          <Link href="/partner/new" style={{ display: 'block' }}>
-            <MenuItemStyled
-              sx={{ p: 0 }}
-              onClick={() => {
-                handleDropdownClose();
-              }}>
-              <Box sx={styles}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
-                  <path
-                    fill="currentColor"
-                    d="M21.71 8.71c1.25-1.25.68-2.71 0-3.42l-3-3c-1.26-1.25-2.71-.68-3.42 0L13.59 4H11C9.1 4 8 5 7.44 6.15L3 10.59v4l-.71.7c-1.25 1.26-.68 2.71 0 3.42l3 3c.54.54 1.12.74 1.67.74c.71 0 1.36-.35 1.75-.74l2.7-2.71H15c1.7 0 2.56-1.06 2.87-2.1c1.13-.3 1.75-1.16 2-2C21.42 14.5 22 13.03 22 12V9h-.59zM20 12c0 .45-.19 1-1 1h-1v1c0 .45-.19 1-1 1h-1v1c0 .45-.19 1-1 1h-4.41l-3.28 3.28c-.31.29-.49.12-.6.01l-2.99-2.98c-.29-.31-.12-.49-.01-.6L5 15.41v-4l2-2V11c0 1.21.8 3 3 3s3-1.79 3-3h7zm.29-4.71L18.59 9H11v2c0 .45-.19 1-1 1s-1-.55-1-1V8c0-.46.17-2 2-2h3.41l2.28-2.28c.31-.29.49-.12.6-.01l2.99 2.98c.29.31.12.49.01.6"></path>
-                </svg>
-                Add partner
-              </Box>
-            </MenuItemStyled>
-          </Link>
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              handleDropdownClose('/partner/new');
+            }}>
+            <Box sx={styles}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="M21.71 8.71c1.25-1.25.68-2.71 0-3.42l-3-3c-1.26-1.25-2.71-.68-3.42 0L13.59 4H11C9.1 4 8 5 7.44 6.15L3 10.59v4l-.71.7c-1.25 1.26-.68 2.71 0 3.42l3 3c.54.54 1.12.74 1.67.74c.71 0 1.36-.35 1.75-.74l2.7-2.71H15c1.7 0 2.56-1.06 2.87-2.1c1.13-.3 1.75-1.16 2-2C21.42 14.5 22 13.03 22 12V9h-.59zM20 12c0 .45-.19 1-1 1h-1v1c0 .45-.19 1-1 1h-1v1c0 .45-.19 1-1 1h-4.41l-3.28 3.28c-.31.29-.49.12-.6.01l-2.99-2.98c-.29-.31-.12-.49-.01-.6L5 15.41v-4l2-2V11c0 1.21.8 3 3 3s3-1.79 3-3h7zm.29-4.71L18.59 9H11v2c0 .45-.19 1-1 1s-1-.55-1-1V8c0-.46.17-2 2-2h3.41l2.28-2.28c.31-.29.49-.12.6-.01l2.99 2.98c.29.31.12.49.01.6"></path>
+              </svg>
+              Add partner
+            </Box>
+          </MenuItemStyled>
         )}
 
         <Divider sx={{ my: (theme) => `${theme.spacing(2)} !important` }} />

@@ -54,6 +54,7 @@ import { usePrevious } from '@/hooks/usePrevious';
 import { useClickOutside } from '@mantine/hooks';
 import { categories } from '@/data/catalog';
 import Archive from './Archive';
+import { navigator } from '@/utils/hepler';
 
 const Ep2ManageDocument = () => {
   const params = useParams();
@@ -108,7 +109,6 @@ const Ep2ManageDocument = () => {
 
   // Utility: Find target by nested slot id
   const findTargetBySlotId = (slotId) => {
-
     return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
   };
 
@@ -307,7 +307,6 @@ const Ep2ManageDocument = () => {
         toast.error(res?.data?.error?.message || 'Failed to get bank document list');
       }
     } catch (error) {
-    
       toast.error(error?.message || 'An error occurred while updating document slot ');
     } finally {
       setActionLoading(false);
@@ -565,7 +564,6 @@ const Ep2ManageDocument = () => {
           updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
         }
       }
-
     }
 
     setActiveDragItem(null);
@@ -605,7 +603,7 @@ const Ep2ManageDocument = () => {
 
         if (res?.data) {
           if (res?.data?.data?.url) {
-            window.open(res?.data?.data?.url, '_blank');
+            navigator(res?.data?.data?.url);
           } else {
             toast.error('Download url missing');
           }

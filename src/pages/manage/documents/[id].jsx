@@ -39,6 +39,7 @@ import { savedOffer } from '@/services/api/private';
 import SavedOfferPopover from '@/views/components/offer/SavedOfferPopover';
 import { sub } from 'date-fns';
 import { AclSubjectEnum } from '@/configs/acl';
+import { navigator } from '@/utils/hepler';
 
 const DocumentManagement = () => {
   const router = useRouter();
@@ -88,7 +89,7 @@ const DocumentManagement = () => {
 
       if (res?.data && res?.data?.success) {
         if (res?.data?.data?.url) {
-          window.open(res?.data?.data?.url, '_blank');
+          navigator(res?.data?.data?.url);
         } else {
           toast.error('Download url missing');
         }
@@ -389,7 +390,7 @@ const DocumentManagement = () => {
                   </Box>
                   {/* CUSTOMER LINK */}
                   <Box>
-                    <Link href={customerUrl ?? '#'} target="_blank">
+                    <Link href={customerUrl ?? '#'} target="_blank" rel="noopener noreferrer">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width={18}

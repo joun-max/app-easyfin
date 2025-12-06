@@ -1300,7 +1300,10 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.creditScoreDoc?.downloadUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.creditScoreDoc?.downloadUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.creditScoreDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1342,7 +1345,8 @@ function Details({ id }) {
                               }}>
                               <Link
                                 href={data.criminalRecordDoc?.downloadUrl ?? '/'}
-                                target="_blank">
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.criminalRecordDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1384,7 +1388,8 @@ function Details({ id }) {
                               }}>
                               <Link
                                 href={data.tradeRegisterDoc?.downloadUrl ?? '/'}
-                                target="_blank">
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.tradeRegisterDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1424,7 +1429,10 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.photoIdDoc?.downloadUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.photoIdDoc?.downloadUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.photoIdDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1464,7 +1472,10 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.insuranceDoc?.downloadUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.insuranceDoc?.downloadUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.insuranceDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1503,7 +1514,10 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.proof34iDoc?.downloadUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.proof34iDoc?.downloadUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.proof34iDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1544,7 +1558,8 @@ function Details({ id }) {
                               }}>
                               <Link
                                 href={data.businessRegistrationDoc?.downloadUrl ?? '/'}
-                                target="_blank">
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.businessRegistrationDoc?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1679,7 +1694,8 @@ function Details({ id }) {
                                   <Typography as="p">
                                     <Link
                                       href={item?.currentProvisionProof?.viewUrl ?? '#'}
-                                      target="_blank">
+                                      target="_blank"
+                                      rel="noopener noreferrer">
                                       <Icon icon="tabler:download" width={25} />
                                     </Link>
                                   </Typography>
@@ -1743,7 +1759,10 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.baufinexStatusProof?.viewUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.baufinexStatusProof?.viewUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.baufinexStatusProof?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1805,7 +1824,10 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.forumStatusProof?.viewUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.forumStatusProof?.viewUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.forumStatusProof?.name}
                                 <Icon icon="tabler:download" />
                               </Link>
@@ -1948,7 +1970,10 @@ function Details({ id }) {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              <Link href={data.partnerPicture?.downloadUrl ?? '/'} target="_blank">
+                              <Link
+                                href={data.partnerPicture?.downloadUrl ?? '/'}
+                                target="_blank"
+                                rel="noopener noreferrer">
                                 {data.partnerPicture?.name}
                                 <Icon icon="tabler:download" />
                               </Link>

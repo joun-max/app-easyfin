@@ -47,6 +47,7 @@ import Translations from '@/layouts/components/Translations';
 import EuropaseImport from '@/views/components/Intigrations/europace/import';
 import Pc24Image from '@/images/pc24.png';
 import AlertDialog from '@/views/components/AlertDialog';
+import { navigator } from '@/utils/hepler';
 
 const style = {
   position: 'absolute',
@@ -233,20 +234,19 @@ const ProCheck24 = () => {
       if (res && res.success) {
         let url = res.data.url;
 
-        const ua = navigator.userAgent;
-        const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
-
-        if (isSafari) {
-          // Safari → open same tab (popup blockers are strict)
-          window.location.replace(url);
+        if (url) {
+          navigator(url);
         } else {
-          // Others → open in new tab
-          window.open(url, '_blank');
+          toast.error(
+            'Der Procheck24-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'
+          );
         }
-        // window.open(url, 'blank');
+
         setBLoading(false);
       } else {
-        toast.error('Procheck24 login service is unavailable. Please try again');
+        toast.error(
+          'Der Procheck24-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'
+        );
       }
     } catch (error) {
       toast.error(error.message);

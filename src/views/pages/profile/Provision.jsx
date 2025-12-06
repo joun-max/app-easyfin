@@ -390,7 +390,10 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
                             <Grid item xs={12} sm={3} md={3}>
                               <Typography as="p"> Provision document</Typography>
                               {item?.currentProvisionProof?.viewUrl ? (
-                                <Link href={item?.currentProvisionProof?.viewUrl} target="_blank">
+                                <Link
+                                  href={item?.currentProvisionProof?.viewUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer">
                                   <Button variant="outlined" size="small">
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
@@ -509,7 +512,7 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
                         gap={4}
                         flexWrap="wrap">
                         <Box>
-                          <Link target="_blank" href={baufixDoc?.viewUrl}>
+                          <Link target="_blank" href={baufixDoc?.viewUrl} rel="noopener noreferrer">
                             <Button variant="outlined">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -653,7 +656,7 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
                         gap={4}
                         flexWrap="wrap">
                         <Box>
-                          <Link target="_blank" href={forumnDoc?.viewUrl}>
+                          <Link target="_blank" href={forumnDoc?.viewUrl} rel="noopener noreferrer">
                             <Button variant="outlined">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"

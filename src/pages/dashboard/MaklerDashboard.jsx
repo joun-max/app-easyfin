@@ -38,6 +38,7 @@ import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { statsDashboard } from '@/services/api/private';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import { navigator } from '@/utils/hepler';
 
 const MaklerDashboard = ({ role }) => {
   const [collaped, setCollaped] = useState({
@@ -366,19 +367,12 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
         if (otp) {
           let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
 
-          const ua = navigator.userAgent;
-          const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
-
-          if (isSafari) {
-            // Safari → open same tab (popup blockers are strict)
-            window.location.replace(url);
-          } else {
-            // Others → open in new tab
-            window.open(url, '_blank');
-          }
+          navigator(url);
         }
       } else {
-        toast.error('Europace login service is unavailable. Please try again');
+        toast.error(
+          'Der Europace-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'
+        );
       }
     } catch (error) {
       toast.error(error.message);
@@ -527,20 +521,19 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
       if (res && res.success) {
         let url = res.data.url;
 
-        const ua = navigator.userAgent;
-        const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
-
-        if (isSafari) {
-          // Safari → open same tab (popup blockers are strict)
-          window.location.replace(url);
+        if (url) {
+          navigator(url);
         } else {
-          // Others → open in new tab
-          window.open(url, '_blank');
+          toast.error(
+            'Der Procheck-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'
+          );
         }
 
         setBLoading(false);
       } else {
-        toast.error('Procheck login service is unavailable. Please try again');
+        toast.error(
+          'Der Procheck-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'
+        );
       }
     } catch (error) {
       toast.error(error.message);

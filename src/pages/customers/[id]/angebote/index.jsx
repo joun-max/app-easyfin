@@ -150,7 +150,10 @@ function index(props) {
                             variant="label2"
                             color={'primary.main'}
                             sx={{ position: 'relative', width: 'fit-content' }}>
-                            <Link href={`/partner/loan-application/${row.id}`} target="_blank">
+                            <Link
+                              href={`/partner/loan-application/${row.id}`}
+                              target="_blank"
+                              rel="noopener noreferrer">
                               {row.caseId}
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"

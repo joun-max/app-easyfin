@@ -38,6 +38,7 @@ import { useRouter } from 'next/router';
 import Translations from '@/layouts/components/Translations';
 import EuropaseImport from '@/views/components/Intigrations/europace/import';
 import EuropaceImage from '@/images/europace.png';
+import { navigator } from '@/utils/hepler';
 
 const style = {
   position: 'absolute',
@@ -204,16 +205,7 @@ const Europace = () => {
         if (otp) {
           let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
 
-          const ua = navigator.userAgent;
-          const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
-
-          if (isSafari) {
-            // Safari → open same tab (popup blockers are strict)
-            window.location.replace(url);
-          } else {
-            // Others → open in new tab
-            window.open(url, '_blank');
-          }
+          navigator(url);
         }
         setBLoading(false);
       } else {

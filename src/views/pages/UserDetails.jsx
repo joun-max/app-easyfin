@@ -460,7 +460,8 @@ function Details({ id }) {
                     }}>
                     <Link
                       href={partnerOnboarding.creditScoreDoc?.downloadUrl ?? '/'}
-                      target="_blank">
+                      target="_blank"
+                      rel="noopener noreferrer">
                       {partnerOnboarding.creditScoreDoc?.name} <Icon icon="tabler:download" />
                     </Link>
                   </Typography>
@@ -504,7 +505,8 @@ function Details({ id }) {
                     }}>
                     <Link
                       href={partnerOnboarding.tradeRegisterDoc?.downloadUrl ?? '/'}
-                      target="_blank">
+                      target="_blank"
+                      rel="noopener noreferrer">
                       {partnerOnboarding.tradeRegisterDoc?.name} <Icon icon="tabler:download" />
                     </Link>
                   </Typography>
@@ -525,7 +527,10 @@ function Details({ id }) {
                       overflow: 'hidden',
                       textOverflow: 'ellipsis'
                     }}>
-                    <Link href={partnerOnboarding.photoIdDoc?.downloadUrl ?? '/'} target="_blank">
+                    <Link
+                      href={partnerOnboarding.photoIdDoc?.downloadUrl ?? '/'}
+                      target="_blank"
+                      rel="noopener noreferrer">
                       {partnerOnboarding.photoIdDoc?.name} <Icon icon="tabler:download" />
                     </Link>
                   </Typography>
@@ -546,7 +551,10 @@ function Details({ id }) {
                       overflow: 'hidden',
                       textOverflow: 'ellipsis'
                     }}>
-                    <Link href={partnerOnboarding.insuranceDoc?.downloadUrl ?? '/'} target="_blank">
+                    <Link
+                      href={partnerOnboarding.insuranceDoc?.downloadUrl ?? '/'}
+                      target="_blank"
+                      rel="noopener noreferrer">
                       {partnerOnboarding.insuranceDoc?.name} <Icon icon="tabler:download" />
                     </Link>
                   </Typography>

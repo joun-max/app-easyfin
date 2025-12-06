@@ -43,7 +43,7 @@ function DocumentsTab({ activeOffer, applicationId, savedOffers }) {
 
   return (
     <Box m={4}>
-      <Link href={url} target="_blank">
+      <Link href={url} target="_blank" rel="noopener noreferrer">
         <Button variant="contained">Unterlagenakte für den Vorschlag öffnen</Button>
       </Link>
     </Box>

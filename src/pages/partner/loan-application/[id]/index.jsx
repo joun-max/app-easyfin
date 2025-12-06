@@ -751,7 +751,8 @@ function LoanApplication({ id }) {
                   <Link
                     style={{ display: 'block' }}
                     href={`${configs.api}/customers/${id}/generate-pdf`}
-                    target="_blank">
+                    target="_blank"
+                    rel="noopener noreferrer">
                     <MenuItem
                       onClick={(e) => {
                         handleActionClose(id, e);
@@ -763,6 +764,7 @@ function LoanApplication({ id }) {
                   <Link
                     href={`/manage/documents/${id}`}
                     target="_blank"
+                    rel="noopener noreferrer"
                     style={{ display: 'block' }}>
                     <MenuItem
                       onClick={(e) => {

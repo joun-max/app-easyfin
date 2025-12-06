@@ -19,6 +19,7 @@ import configs from '@/configs/config';
 import Slider from 'react-rangeslider';
 // To include the default styles
 import 'react-rangeslider/lib/index.css';
+import { navigator } from '@/utils/hepler';
 
 const OnboardingCard = ({ onboarding, reload }) => {
   const refFramce = useRef(null);
@@ -37,10 +38,10 @@ const OnboardingCard = ({ onboarding, reload }) => {
       userData: localStorage.getItem('userData'),
       accessToken: localStorage.getItem('accessToken')
     };
-   
+
     // refFramce.current.contentWindow.postMessage(message, 'http://test.localhost:4000');
     refFramce.current.contentWindow.postMessage(message, `${configs.publicURL}`);
-    window.open(`${configs.publicURL}/partner/onboarding/${id}/intro`, '_blank');
+    navigator(`${configs.publicURL}/partner/onboarding/${id}/intro`);
   };
 
   return (

@@ -107,6 +107,7 @@ const ExportList = ({ id }) => {
                           <Link
                             href={`https://www.europace2.de/vorgang/oeffne/${list?.caseId}`}
                             target="_blank"
+                            rel="noopener noreferrer"
                             style={{ color: theme.palette.primary.main }}>
                             {list?.caseId}
                             <Icon

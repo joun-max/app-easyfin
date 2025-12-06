@@ -94,7 +94,7 @@ function ProjectForm({ next, id }) {
           });
           setTimeout(() => {
             // setLoading(false)
-            next(res.message.id);
+            next(res.data.id);
           }, 1200);
         } else {
           setLoading(false);

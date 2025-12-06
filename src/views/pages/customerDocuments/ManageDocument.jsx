@@ -46,6 +46,7 @@ import { CircularProgress } from '@mui/material';
 import Presents from '@/views/components/atom/Presents';
 import { usePrevious } from '@/hooks/usePrevious';
 import { useClickOutside } from '@mantine/hooks';
+import { navigator } from '@/utils/hepler';
 
 const ManageDocument = () => {
   const params = useParams();
@@ -82,8 +83,6 @@ const ManageDocument = () => {
 
   // Utility: Find target by nested slot id
   const findTargetBySlotId = (slotId) => {
-   
-
     return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
   };
 
@@ -102,7 +101,7 @@ const ManageDocument = () => {
   const fetchCatalog = async () => {
     try {
       let res = await getSlotCatogories(params?.id); // TODO: dynamic companyid from user logging details
-      
+
       if (res && res?.data?.success && !res?.data?.error) {
         setSlotCategories(res?.data?.data?.slotCategories || []);
         let copy = res?.data?.data?.slotCategories;
@@ -252,16 +251,14 @@ const ManageDocument = () => {
             // setReload((prev) => !prev);
           }
         }
-      
+
         setCustomerDocumentList(response?.data?.data);
       } else {
-    
         if (response?.error?.message !== 'ALREADY_PROCESSING') {
           toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
         }
       }
     } catch (error) {
-      
       toast.error(error?.message || error);
     } finally {
       dispatch(setFetchLoading(false));
@@ -327,7 +324,6 @@ const ManageDocument = () => {
     if (!owner) {
       owner = customerDocumentList.find((t) => t.id.toString() === overId.toString());
     }
-    
 
     // Drag n drop of slot on customer slot groups
     if (active?.data?.current?.type === 'slotGroup:presents:uploadedDocument') {
@@ -464,7 +460,6 @@ const ManageDocument = () => {
           updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
         }
       }
-   
     }
 
     setActiveDragItem(null);
@@ -504,21 +499,21 @@ const ManageDocument = () => {
 
         if (res?.data) {
           if (res?.data?.data?.url) {
-            window.open(res?.data?.data?.url, '_blank');
+            navigator(res?.data?.data?.url);
           } else {
-            toast.error('Download url missing');
+            toast.error('Download-URL fehlt');
           }
         }
       } else {
-        toast.error('Nothing to download');
+        toast.error('Nichts zum Herunterladen');
         return;
       }
 
       if (!res?.data) {
-        toast.error(res?.error?.message || 'Failed to fetch document');
+        toast.error(res?.error?.message || 'Dokument konnte nicht abgerufen werden');
       }
     } catch (error) {
-      toast.error(error?.message || 'An error occurred');
+      toast.error(error?.message || 'Ein Fehler ist aufgetreten.');
     } finally {
       setDownloadLoading(false);
     }

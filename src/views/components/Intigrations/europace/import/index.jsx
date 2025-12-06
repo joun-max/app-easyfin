@@ -164,6 +164,7 @@ function EuropaseImport({ close, integrations, reload = false, setReload = undef
               <Link
                 href={`https://www.europace2.de/vorgang/oeffne/${formik.values.caseId}`}
                 target="_blank"
+                rel="noopener noreferrer"
                 style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 2 }}>
                 <Typography as="span" fontWeight={600} ml={3} mr={1}>
                   {formik.values.caseId}

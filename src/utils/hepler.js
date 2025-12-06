@@ -1956,3 +1956,16 @@ export function calculateTotals(array) {
     return totals;
   }, {});
 }
+
+export const navigator = (url) => {
+  const ua = navigator.userAgent;
+  const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
+
+  if (isSafari) {
+    // Safari → open same tab (popup blockers are strict)
+    window.location.replace(url);
+  } else {
+    // Others → open in new tab
+    window.open(url, '_blank');
+  }
+};
