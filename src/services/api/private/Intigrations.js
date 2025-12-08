@@ -302,3 +302,19 @@ export const validatePr24Key = (data) => {
       return err;
     });
 };
+
+// edit integrsations
+export const editIntegations = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/${id}/edit`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};

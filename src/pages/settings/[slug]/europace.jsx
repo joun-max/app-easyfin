@@ -27,6 +27,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { Icon } from '@iconify/react';
 import {
+  editIntegations,
   EuropaceLogin,
   EurospaceAccountAdd,
   EurospaceAccountDelete,
@@ -70,6 +71,8 @@ const Europace = () => {
   const [bloading, setBLoading] = useState(false);
   const [reload, setReload] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [activeIntegration, setActiveIntegration] = useState(null);
+
   const router = useRouter();
   const [envState, setEnvState] = useState({});
   const schema = yup.object({
@@ -89,7 +92,11 @@ const Europace = () => {
     initialValues: { name: '' },
     validationSchema: schema,
     onSubmit: (values) => {
-      addEuropaceAccount(values);
+      if (activeIntegration) {
+        handleIntegreationEdit(values);
+      } else {
+        addEuropaceAccount(values);
+      }
     }
   });
 
@@ -151,6 +158,33 @@ const Europace = () => {
   };
   const handleImportClose = () => {
     setImportOpen(false);
+  };
+
+  const editHandler = (integration) => {
+    setActiveIntegration(integration);
+    formik.setFieldValue('name', integration?.settings?.label || '');
+    handleOpen();
+  };
+
+  const handleIntegreationEdit = async (values) => {
+    try {
+      let res = await editIntegations(activeIntegration._id, {
+        name: values?.name
+      });
+      if (res && res.success) {
+        handleClose();
+        setReload((prev) => !prev);
+      } else {
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error('Something went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
   };
 
   const removeintigrationAccounts = (id) => {
@@ -294,15 +328,34 @@ const Europace = () => {
                                 <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
                                   {item?.settings?.label}
                                 </Typography>
-                              </Box>
-                              <Box ml="auto">
                                 {!item?.shared && (
                                   <Typography
                                     as="p"
                                     variant="subtitle1"
                                     sx={{ width: 'fit-content', textAlign: 'right' }}>
-                                    {item?.settings?.partnerId}
+                                    ({item?.settings?.partnerId})
                                   </Typography>
+                                )}
+                              </Box>
+                              <Box ml="auto">
+                                {!item?.shared && (
+                                  <IconButton size="small" onClick={() => editHandler(item)}>
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width={16}
+                                      height={16}
+                                      viewBox="0 0 24 24">
+                                      <g
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={2}>
+                                        <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                                        <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                                      </g>
+                                    </svg>
+                                  </IconButton>
                                 )}
                               </Box>
                             </Stack>
@@ -423,6 +476,7 @@ const Europace = () => {
               <TextField
                 placeholder="name *"
                 name="name"
+                value={formik.values?.name}
                 onChange={formik.handleChange}
                 size="small"
                 fullWidth

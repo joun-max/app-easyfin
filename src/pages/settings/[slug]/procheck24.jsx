@@ -31,6 +31,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { Icon } from '@iconify/react';
 import {
+  editIntegations,
   EuropaceLogin,
   EurospaceAccountAdd,
   EurospaceAccountDelete,
@@ -83,6 +84,7 @@ const ProCheck24 = () => {
   const router = useRouter();
   const [envState, setEnvState] = useState({});
   const [toRemove, setToRemove] = useState(null);
+  const [activeIntegration, setActiveIntegration] = useState(null);
   const schema = yup.object({
     name: yup.string().required('Feild is required'),
     ssoType: yup.string().required('Feild is required'),
@@ -94,7 +96,11 @@ const ProCheck24 = () => {
     initialValues: { name: '', ssoType: '', ssoValue: '' },
     validationSchema: schema,
     onSubmit: (values) => {
-      addPC24Account(values);
+      if (activeIntegration) {
+        handleIntegreationEdit(values);
+      } else {
+        addPC24Account(values);
+      }
     }
   });
 
@@ -105,6 +111,36 @@ const ProCheck24 = () => {
   const closeDeleteAlert = (contact) => {
     setToRemove(null);
     setDeleteAlert(false);
+  };
+
+  const editHandler = (integration) => {
+    setActiveIntegration(integration);
+    formik.setFieldValue('name', integration?.name || '');
+    formik.setFieldValue('ssoType', integration?.type || '');
+    formik.setFieldValue('ssoValue', integration?.value || '');
+    handleOpen();
+  };
+
+  const handleIntegreationEdit = async (values) => {
+    try {
+      let res = await editIntegations(activeIntegration._id, {
+        name: values?.name,
+        ssoType: values?.ssoType,
+        ssoValue: values?.ssoValue
+      });
+      if (res && res.success) {
+        handleClose();
+        setReload((prev) => !prev);
+      } else {
+        toast.error('Something went wrong', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+    } catch (error) {
+      toast.error('Something went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
   };
 
   const addPC24Account = (value) => {
@@ -324,13 +360,38 @@ const ProCheck24 = () => {
                               direction="column"
                               alignItems="start"
                               gap={'2px'}
+                              
                               sx={{
                                 padding: '1.5rem 1.5rem 1rem 1.5rem'
                               }}>
-                              <Box>
+                              <Box
+                                style={{
+                                  display: 'flex',
+                                  justifyContent: 'space-between',
+                                  alignItems: 'center',
+                                  gap: '10px',
+                                  width:'100%'
+                                }}>
                                 <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
                                   {item?.name}
                                 </Typography>
+                                <IconButton size="small" onClick={() => editHandler(item)}>
+                                  <svg
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    width={16}
+                                    height={16}
+                                    viewBox="0 0 24 24">
+                                    <g
+                                      fill="none"
+                                      stroke="currentColor"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      strokeWidth={2}>
+                                      <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                                      <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                                    </g>
+                                  </svg>
+                                </IconButton>
                               </Box>
                               <Box mt={3}>
                                 <Typography
@@ -346,43 +407,6 @@ const ProCheck24 = () => {
                             </Stack>
                           </Grid>
 
-                          {/* <Grid item xs={12}>
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            sx={{
-                              padding: '.5rem 1.5rem 1rem 1.5rem'
-                            }}>
-                            <Typography as="p" variant="label2">
-                              Environment
-                            </Typography>
-                            <Typography
-                              as="p"
-                              variant="label4"
-                              ml="auto"
-                              color={item?.settings?.mode === true ? 'secondary' : 'success'}>
-                              Test
-                            </Typography>
-                            <Switch
-                              checked={item?.settings?.mode}
-                              onChange={(e) => handleModeChange(e, item?._id)}
-                              slots={{
-                                root: Root
-                              }}
-                              {...label}
-                            />
-                            <Typography
-                              as="p"
-                              variant="label4"
-                              color={
-                                item?.settings?.mode === false || !item?.settings?.mode
-                                  ? 'secondary'
-                                  : 'success.main'
-                              }>
-                              Live
-                            </Typography>
-                          </Stack>
-                        </Grid> */}
                           <Grid item xs={12}>
                             <Stack
                               direction="row"
@@ -459,6 +483,7 @@ const ProCheck24 = () => {
               <TextField
                 placeholder="name *"
                 name="name"
+                value={formik.values.name}
                 onChange={formik.handleChange}
                 size="small"
                 fullWidth
