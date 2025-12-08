@@ -93,12 +93,14 @@ const IntigrationBox = ({
             </Link>
           </Box>
           <Box ml="auto">
-            <Chip
-              color={active ? 'success' : 'warning'}
-              label={active ? 'Active' : 'In-active'}
-              size="small"
-              sx={{ borderRadius: '5px' }}
-            />
+            {!loading && (
+              <Chip
+                color={active ? 'success' : 'warning'}
+                label={active ? 'Active' : 'In-active'}
+                size="small"
+                sx={{ borderRadius: '5px' }}
+              />
+            )}
           </Box>
         </Stack>
       </Box>

@@ -13,7 +13,6 @@ import {
 import { AclSubjectEnum } from '@/configs/acl';
 import CompanySettings from '@/views/pages/settings/CompanySettings';
 
-
 function Settings(props) {
   const [value, setValue] = React.useState(0);
   const [loading, setLoading] = React.useState({ europace: true, pc24: true });

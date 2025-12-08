@@ -8,6 +8,10 @@ import Translations from '@/layouts/components/Translations';
 import Page from '@/views/pages/activity/Page';
 import DocumentSettings from '@/views/pages/settings/DocumentSettings';
 import CompanySettings from '@/views/pages/settings/CompanySettings';
+import {
+  EurospaceIntigrationLists,
+  PC24IntigrationLists
+} from '@/services/api/private/Intigrations';
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
@@ -16,7 +20,11 @@ function SettingsSlug() {
   const slug = router.query.slug;
   const tabs = ['integrations', 'activity', 'company', 'widgets'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
-
+  const [loadingI, setLoadingI] = React.useState({ europace: true, pc24: true });
+  const [integrations, setIntegration] = React.useState({
+    europace: 0,
+    pr24: 0
+  });
   const handleChange = (event, newValue) => {
     setTab(newValue);
   };
@@ -31,6 +39,51 @@ function SettingsSlug() {
     setTab(index);
     setLoading(false);
   };
+
+  const getEuropaceAccountList = () => {
+    setTimeout(() => {
+      EurospaceIntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoadingI((prev) => ({ ...prev, europace: false }));
+            let list = res.data?.integrations;
+            setIntegration((prev) => ({
+              ...prev,
+              europace: list && Array.isArray(list) && list.length
+            }));
+          }
+        })
+        .catch(() => {
+          setLoadingI((prev) => ({ ...prev, europace: false }));
+        });
+    }, 500);
+  };
+
+  const getPC24AccountList = () => {
+    setTimeout(() => {
+      PC24IntigrationLists()
+        .then((res) => {
+          if (res && res.success) {
+            setLoadingI((prev) => ({ ...prev, pc24: false }));
+
+            let list = res.data?.integrations;
+            setIntegration((prev) => ({
+              ...prev,
+              pc24: list && Array.isArray(list) && list.length
+            }));
+          }
+        })
+        .catch(() => {
+          console.log('CATCH ERRORS');
+          setLoadingI((prev) => ({ ...prev, pc24: false }));
+        });
+    }, 500);
+  };
+
+  React.useEffect(() => {
+    getEuropaceAccountList();
+    getPC24AccountList();
+  }, []);
 
   return (
     <>
@@ -98,7 +151,7 @@ function SettingsSlug() {
 
           {/* <Box sx={{ flexGrow: 1, width: '100%' }}> */}
           <TabPanel value={tab} index={0}>
-            <Intigrations />
+            <Intigrations loading={loadingI} integrations={integrations} />
           </TabPanel>
 
           <TabPanel value={tab} index={1}>
