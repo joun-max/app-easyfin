@@ -870,5 +870,6 @@
     "FAILED": "gescheitert",
     "PC24_CREATED": "Hinzufügung der Procheck24-Integration mit dem Namen",
     "PC24_FAILED": "Versuchte Procheck24-Integration namens"
-  }
+  },
+  "NOT_EXPORTED_YET":"Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert."
 }
