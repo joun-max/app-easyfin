@@ -1198,7 +1198,7 @@ function LoanApplication({ id }) {
               </Tabs>
             </Box>
           </Box>
-          {((ep2Offers && Array.isArray(ep2Offers) && ep2Offers.length > 0) ||
+          {/* {((ep2Offers && Array.isArray(ep2Offers) && ep2Offers.length > 0) ||
             (ep2SavedOffers && Array.isArray(ep2SavedOffers) && ep2SavedOffers.length > 0)) && (
             <Box mt={4}>
               <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
@@ -1275,7 +1275,7 @@ function LoanApplication({ id }) {
                 )}
               </Box>
             </Box>
-          )}
+          )} */}
         </Grid>
         <Grid
           item
@@ -1384,8 +1384,14 @@ function LoanApplication({ id }) {
         open={offerModal}
         close={handleOfferModalClose}
         title={'Angebote'}
-        styleProps={{ minHeight: '85vh', width: { xs: '100%', sm: '80%' } }}>
-        <ApplicationOffers id={id} />
+        styleProps={{ minHeight: '95vh', width: { xs: '100%', sm: '90%' } }}>
+        <ApplicationOffers
+          id={id}
+          ep2SavedOffers={ep2SavedOffers}
+          ep2SavedFilteredOffers={ep2SavedFilteredOffers}
+          setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
+          setEp2SavedOffers={setEp2SavedOffers}
+        />
       </MuiModal>
 
       <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>

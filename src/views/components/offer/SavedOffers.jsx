@@ -1,5 +1,5 @@
 import OfferBlock from '@/views/pages/dashboard/partner/OfferBlock';
-import React from 'react';
+import React, { useState } from 'react';
 import { DataGrid } from '@mui/x-data-grid';
 import Paper from '@mui/material/Paper';
 import ShortUniqueId from 'short-unique-id';
@@ -18,7 +18,8 @@ import {
   Grid,
   Modal,
   Backdrop,
-  Fade
+  Fade,
+  Button
 } from '@mui/material';
 import Image from 'next/image';
 import { FormatNumber } from '@/utils/Formator';
@@ -31,6 +32,7 @@ import EnhanchedTableHeader from '../table/EnhanchedTableHeader';
 import configs from '@/configs/config';
 import { getTitle } from '@/utils/hepler';
 import OfferDetails from '@/views/components/offer/OfferDetails';
+import Translations from '@/layouts/components/Translations';
 
 const modalStyle = {
   position: 'absolute',
@@ -53,6 +55,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
   const [orderBy, setOrderBy] = React.useState('sollZins');
   const [open, setOpen] = React.useState(false);
   const [activeRow, setActiveRow] = React.useState(false);
+
   const handleOpen = (row) => {
     setActiveRow(row);
     setOpen(true);
@@ -275,8 +278,8 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
 
   return (
     <>
-      <Paper sx={{ height: 800, width: '100%' }}>
-        {/* <DataGrid
+      {/* <Paper sx={{ height: 800, width: '100%' }}> */}
+      {/* <DataGrid
           id={rows?.id}
           rows={rows}
           columns={columns}
@@ -285,9 +288,9 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
           sx={{ border: 0 }}
           pagination={false}
         /> */}
-
-        <TableContainer component={Paper}>
-          <Table aria-label="collapsible dense table">
+      {!open && (
+        <TableContainer component={Paper} sx={{ maxHeight: 500, overflow: 'auto' }}>
+          <Table aria-label="collapsible dense table" stickyHeader>
             <EnhanchedTableHeader
               headCells={columns}
               order={order}
@@ -305,52 +308,51 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
                   handleOpen={handleOpen}
                 />
               ))}
+              {Array.isArray(rows) && rows.length === 0 && (
+                <TableRow>
+                  <TableCell colSpan={10} rowSpan={5} style={{ height: '350px' }}>
+                    <Stack direction={'column'} justifyContent={'center'} alignItems={'center'}>
+                      <Typography as="p" variant="h4">
+                        Es wurden noch keine Angebote gespeichert.
+                      </Typography>
+                    </Stack>
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </TableContainer>
-      </Paper>
+      )}
 
-      <Modal
-        aria-labelledby="transition-modal-title"
-        aria-describedby="transition-modal-description"
-        open={open}
-        onClose={handleClose}
-        closeAfterTransition
-        slots={{ backdrop: Backdrop }}
-        slotProps={{
-          backdrop: {
-            timeout: 500
-          }
-        }}>
-        <Fade in={open}>
-          <Box
-            sx={{
-              ...modalStyle,
+      {/* </Paper> */}
 
-              width: { xs: '95%', sm: '80%', md: '75%', lg: '60%' }
-            }}>
-            <Stack direction="row" alignItems={'center'} justifyContent={'space-between'} mb={5}>
-              <Typography as="h5" variant="h5">
-                Offer details
-              </Typography>
-              <IconButton size="small" onClick={handleClose}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
-                  <path
-                    fill="currentColor"
-                    d="M20.48 3.512a11.97 11.97 0 0 0-8.486-3.514C5.366-.002-.007 5.371-.007 11.999c0 3.314 1.344 6.315 3.516 8.487A11.97 11.97 0 0 0 11.995 24c6.628 0 12.001-5.373 12.001-12.001c0-3.314-1.344-6.315-3.516-8.487m-1.542 15.427a9.8 9.8 0 0 1-6.943 2.876c-5.423 0-9.819-4.396-9.819-9.819a9.8 9.8 0 0 1 2.876-6.943a9.8 9.8 0 0 1 6.942-2.876c5.422 0 9.818 4.396 9.818 9.818a9.8 9.8 0 0 1-2.876 6.942z"></path>
-                  <path
-                    fill="currentColor"
-                    d="m13.537 12l3.855-3.855a1.091 1.091 0 0 0-1.542-1.541l.001-.001l-3.855 3.855l-3.855-3.855A1.091 1.091 0 0 0 6.6 8.145l-.001-.001l3.855 3.855l-3.855 3.855a1.091 1.091 0 1 0 1.541 1.542l.001-.001l3.855-3.855l3.855 3.855a1.091 1.091 0 1 0 1.542-1.541l-.001-.001z"></path>
-                </svg>
-              </IconButton>
-            </Stack>
+      {/* Offer Details Modal */}
+      {open && (
+        <>
+          <Stack direction="row" alignItems={'center'} justifyContent={'space-between'} mb={5}>
+            <Typography as="h5" variant="h5">
+              Offer details
+            </Typography>
+            <Button variant="outlined" color="secondary" size="small" onClick={handleClose}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={16}
+                height={16}
+                viewBox="0 0 24 24"
+                style={{ marginRight: '10px' }}>
+                <path
+                  fill="currentColor"
+                  d="M19 11H7.14l3.63-4.36a1 1 0 1 0-1.54-1.28l-5 6a1 1 0 0 0-.09.15c0 .05 0 .08-.07.13A1 1 0 0 0 4 12a1 1 0 0 0 .07.36c0 .05 0 .08.07.13a1 1 0 0 0 .09.15l5 6A1 1 0 0 0 10 19a1 1 0 0 0 .64-.23a1 1 0 0 0 .13-1.41L7.14 13H19a1 1 0 0 0 0-2"></path>
+              </svg>
+              <Translations text="COMMON.BACK" />
+            </Button>
+          </Stack>
 
-            <Box>
-              <OfferDetails activeRow={activeRow} applicationId={applicationId} />
-            </Box>
+          <Box>
+            <OfferDetails activeRow={activeRow} applicationId={applicationId} />
           </Box>
-        </Fade>
-      </Modal>
+        </>
+      )}
 
       <ToastContainer position="bottom-left" />
     </>
@@ -405,6 +407,7 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
         <TableCell>
           <Stack direction={'column'}>
             <Typography variant="label1" as="p">
+              {console.log(row)}
               {row?.pool?.label}
             </Typography>
             <Typography variant="label4" as="p" sx={{ fontSize: '12px' }}>
