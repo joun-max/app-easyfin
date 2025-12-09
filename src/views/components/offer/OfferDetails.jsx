@@ -100,7 +100,7 @@ function OfferDetails({ activeRow, applicationId, savedOffers }) {
           <Tab label="Tilgungspläne" {...a11yProps(3)} sx={{ textTransform: 'initial' }} />
         </Tabs>
       </Box>
-  
+
       <CustomTabPanel value={value} index={0}>
         <FinanceDetailsTab offer={activeRow} />
       </CustomTabPanel>
@@ -108,7 +108,11 @@ function OfferDetails({ activeRow, applicationId, savedOffers }) {
         <CalculationTab calculations={calcuationResults} loading={loading} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <DocumentsTab activeOffer={activeRow} applicationId={applicationId} savedOffers={savedOffers}/>
+        <DocumentsTab
+          activeOffer={activeRow}
+          applicationId={applicationId}
+          savedOffers={savedOffers}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
         <RepaymentPlanTab repaymentPlan={repaymentPlan} loading={loading} activeOffer={activeRow} />
@@ -129,7 +133,7 @@ function CustomTabPanel(props) {
       id={`simple-tabpanel-${index}`}
       aria-labelledby={`simple-tab-${index}`}
       {...other}>
-      {value === index && <Box sx={{ p: 3, overflowY: 'auto', height: '64vh' }}>{children}</Box>}
+      {value === index && <Box sx={{ p: 3, overflowY: 'auto', height: '45vh' }}>{children}</Box>}
     </div>
   );
 }

@@ -74,6 +74,8 @@ import ImmobileAdditionalInfo from '@/views/components/forms/ImmobileAdditionalI
 import SavedOffers from '@/views/components/offer/SavedOffers';
 import { AclSubjectEnum } from '@/configs/acl';
 import LoanAppMoreInfo from '@/views/pages/dashboard/partner/applicant/LoanAppMoreInfo';
+import MuiModal from '@/views/components/molecules/MuiModal';
+import ApplicationOffers from '@/views/components/templates/ApplicationOffers';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -91,6 +93,9 @@ function LoanApplication({ id }) {
   const [goToTab, setGoToTab] = useState(undefined);
   const route = useRouter();
   const { caseid, integrationid } = route.query;
+  const [offerModal, setOfferModal] = useState(false);
+  const handleOfferModalOpen = () => setOfferModal(true);
+  const handleOfferModalClose = () => setOfferModal(false);
   const {
     applicantData,
     setApplicantData,
@@ -206,7 +211,7 @@ function LoanApplication({ id }) {
         if (offers && !offers.success && offers?.data.error.errorCode) {
           toast.error(offers?.data.error.message);
         }
-        toast.error('Das Abrufen gespeicherter Angebote ist fehlgeschlagen');
+        // toast.error('Das Abrufen gespeicherter Angebote ist fehlgeschlagen');
       }
     } catch (error) {
       console.error(error);
@@ -1121,7 +1126,10 @@ function LoanApplication({ id }) {
                     alignItems={'center'}
                     justifyContent={'flex-end'}
                     my={'1.8rem'}>
-                    <Button variant="contained" onClick={getOffers}>
+                    <Button
+                      variant="contained"
+                      //  onClick={getOffers}
+                      onClick={handleOfferModalOpen}>
                       {offerLoading ? (
                         <CircularProgress
                           size={18}
@@ -1190,7 +1198,7 @@ function LoanApplication({ id }) {
               </Tabs>
             </Box>
           </Box>
-          {((ep2Offers && Array.isArray(ep2Offers) && ep2Offers.length > 0) ||
+          {/* {((ep2Offers && Array.isArray(ep2Offers) && ep2Offers.length > 0) ||
             (ep2SavedOffers && Array.isArray(ep2SavedOffers) && ep2SavedOffers.length > 0)) && (
             <Box mt={4}>
               <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
@@ -1267,7 +1275,7 @@ function LoanApplication({ id }) {
                 )}
               </Box>
             </Box>
-          )}
+          )} */}
         </Grid>
         <Grid
           item
@@ -1371,6 +1379,21 @@ function LoanApplication({ id }) {
           <Translations text="MORE_INFO" />
         </Button>
       </Box> */}
+
+      <MuiModal
+        open={offerModal}
+        close={handleOfferModalClose}
+        title={'Angebote'}
+        styleProps={{ minHeight: '95vh', width: { xs: '100%', sm: '90%' } }}>
+        <ApplicationOffers
+          id={id}
+          ep2SavedOffers={ep2SavedOffers}
+          ep2SavedFilteredOffers={ep2SavedFilteredOffers}
+          setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
+          setEp2SavedOffers={setEp2SavedOffers}
+        />
+      </MuiModal>
+
       <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>
         <ExportToEuropace
           application={{

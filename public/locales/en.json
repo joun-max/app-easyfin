@@ -854,5 +854,6 @@
     "FAILED": "failed",
     "PC24_CREATED": "added procheck24 integration named",
     "PC24_FAILED": "tried procheck24 integration named"
-  }
+  },
+  "NOT_EXPORTED_YET": "The loan application has not yet been exported to the Europace pools"
 }

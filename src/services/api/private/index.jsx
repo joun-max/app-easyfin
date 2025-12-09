@@ -984,6 +984,24 @@ export const fetchOffers = (id) => {
 /*
  *
  *
+ * loan caseID fresh fetch offer api
+ *
+ */
+export const regenerateOffers = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/${id}/offers/regenerate`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
  * loan caseID save offer api
  *
  */

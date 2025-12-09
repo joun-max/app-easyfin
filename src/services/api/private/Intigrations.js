@@ -174,6 +174,20 @@ export const ExportLists = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const ExportImportPools = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/loan-applications/${id}/export-import/pools`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
 export const EuropaceLogin = (id) => {
   const options = {
     headers: {
