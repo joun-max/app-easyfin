@@ -83,7 +83,6 @@ const List = () => {
   }, []);
 
   const fetchLeads = async () => {
-    debugger;
     try {
       let res = await getLeads(page + 1);
       if (res && res.success) {
@@ -144,9 +143,7 @@ const List = () => {
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
                 Partner
               </TableCell>
-              <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
-                Company
-              </TableCell>
+             
 
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
                 Status
@@ -178,14 +175,10 @@ const List = () => {
                     </TableCell>
                     <TableCell>
                       <Typography as="p" variant="label1">
-                        {row.partnerId}
+                        {row?.user?.firstName} {row?.user?.lastName}
                       </Typography>
                     </TableCell>
-                    <TableCell>
-                      <Typography as="p" variant="label1">
-                        {row.company}
-                      </Typography>
-                    </TableCell>
+                    
                     {/* <TableCell>
                     <Typography as="p" variant="label1">
                       {row.rawLead?.name}
@@ -217,7 +210,7 @@ const List = () => {
                     <TableCell>
                       <Typography as="p" variant="label1">
                         <Chip
-                          label={row.status === 'new' ? 'New' : ''}
+                          label={row.status ? row.status : 'New'}
                           color="primary"
                           size="small"
                         />

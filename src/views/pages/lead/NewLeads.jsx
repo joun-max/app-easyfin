@@ -16,10 +16,10 @@ const NewLeads = () => {
         </Box>
 
         <Box ml="auto">
-          <Button variant="contained" sx={{ textTransform: 'initial' }}>
+          {/* <Button variant="contained" sx={{ textTransform: 'initial' }}>
             <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
             <Translations text="COMMON.ADD_NEW" />
-          </Button>
+          </Button> */}
         </Box>
       </Stack>
 
