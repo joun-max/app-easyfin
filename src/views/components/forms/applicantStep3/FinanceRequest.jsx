@@ -25,7 +25,7 @@ import {
   BuildingSocietyUseEnum,
   FinancingModulesEnum,
   KfwProgramEnum,
-  RepaymentRequestEnum,
+  RepaymentRequestEnum
 } from '@/utils/LoanAppEnums';
 import KfwHomeOwnership from './financing-modules/kfw-home-ownership';
 import KfwEnergy from './financing-modules/kfw-energy';
@@ -40,6 +40,7 @@ import { useRouter } from 'next/router';
 import BuildingSocityLoan from './financing-modules/building-socity-loan';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import BridgeFinancing from './financing-modules/bridgeFinancing';
+import { FormatNumber } from '@/utils/Formator';
 
 function FinanceRequest({ finAmount }) {
   const {
@@ -403,11 +404,12 @@ function FinanceRequest({ finAmount }) {
                       </Typography>
 
                       <ErrorBoundary>
-                        <Grid container>
+                        <Grid container columnSpacing={2}>
                           <Grid item xs={11}>
                             <Stack
                               direction="row"
                               gap={8}
+                              justifyContent={'space-between'}
                               flexWrap={'wrap'}
                               className={financingModule?.isNew ? 'diffrence' : ''}>
                               {financingModule?.['@type'] !==
@@ -423,7 +425,7 @@ function FinanceRequest({ finAmount }) {
                                     serverData={financingModule?.loanAmount}
                                     thirdPartyData={financingModule?.thirdPartyData?.loanAmount}>
                                     <Typography as="p" variant="label2" mb={1}>
-                                      {financingModule?.loanAmount}
+                                      {FormatNumber(financingModule?.loanAmount)}
                                     </Typography>
                                   </WithoutToolTip>
                                 </Box>

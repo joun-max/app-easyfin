@@ -14,6 +14,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useFormik } from 'formik';
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
+import { FormatNumber } from '@/utils/Formator';
 
 function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
   const {
@@ -85,7 +86,7 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
         return sum + (item.mortgage || 0);
       }, 0);
 
-      return totalMortgage;
+      return totalMortgage ? FormatNumber(totalMortgage) : 0;
     } else {
       return 0;
     }
@@ -105,8 +106,10 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                 }
               </Typography>
             </Box>
-            <Box marginLeft="auto">Immobilienverkauf: {calculationResults.propertySell} €</Box>
-            <Box>Zusatzsicherheit: {calculationResults.additional} €</Box>
+            <Box marginLeft="auto">
+              Immobilienverkauf: {FormatNumber(calculationResults.propertySell)} €
+            </Box>
+            <Box>Zusatzsicherheit: {FormatNumber(calculationResults.additional)} €</Box>
           </Stack>
           {formik.values?.ExistingImmobilien?.map((property, indx) => (
             <>
@@ -119,7 +122,7 @@ function PropertyUsedHousehold({ submitForms, setSubmitForms }) {
                   <Box flexBasis={'20%'}>
                     <Typography as="p" mb={1}>
                       {property?.immobilie?.address?.street} {property?.immobilie?.address?.houseNo}
-                      , {property?.immobilie?.address?.plz} {property?.immobilie?.address?.ort}
+                      , {property?.immobilie?.address?.ort}, {property?.immobilie?.address?.plz}
                     </Typography>
                     <Typography as="p" variant="label1" fontWeight={600}>
                       Grundschuld:{' '}

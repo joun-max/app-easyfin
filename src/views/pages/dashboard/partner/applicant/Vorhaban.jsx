@@ -171,6 +171,10 @@ function Vorhaban({ submitForms, setSubmitForms }) {
     buildingSavingsLoan: [],
     preferences: {}
   };
+  const [personContribution, setPersonContribution] = useState({
+    '@type': 'KEINE_EIGENLEISTUNG',
+    ownContribution: ''
+  });
   // const Schema = yup.object({
   //   amountSaved: yup.number().required("Field is required"),
   //   savingscontribution: yup.number().required("Field is required"),
@@ -458,14 +462,14 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           {[
             FinancePurposeEnum.KAUF_NEUBAU_VOM_BAUTRAEGER,
             FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU,
-            FinancePurposeEnum.NEUBAU,
-            FinancePurposeEnum.KAUF
+            FinancePurposeEnum.NEUBAU
           ].includes(formik.values.finPurpose?.['@type']) && (
             <Box mt={4}>
               <ErrorBoundary>
                 <PersonContribution
                   submitForms={submitForms}
                   setSubmitForms={setSubmitForms}
+                  formik={formik}
                   finPurposeType={formik.values.finPurpose?.['@type']}
                 />
               </ErrorBoundary>
@@ -554,7 +558,6 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               <Translations text="PLAN_OBJECT_DATA.FINANCING_REQUEST" />
             </Box>
             <Box marginLeft="auto">
-              
               {finAmount > 0 ? (
                 <>
                   <Typography color="error.main">
@@ -563,7 +566,7 @@ function Vorhaban({ submitForms, setSubmitForms }) {
                   </Typography>
                 </>
               ) : (
-                <Typography color="#068a41">
+                <Typography color="#fff">
                   <Translations text="PLAN_OBJECT_DATA.OVERFINANCING" />: €
                   {FormatNumber(Math.abs(finAmount ? finAmount : 0))}
                 </Typography>
