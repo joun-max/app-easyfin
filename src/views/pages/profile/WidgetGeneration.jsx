@@ -47,6 +47,7 @@ function WidgetGeneration() {
   const [saveLoading, setSaveLoading] = useState({});
   const [statusLoading, setStatusLoading] = useState({});
   const [script, setScript] = useState({});
+  const [sourceCodeFor, setSourceCodeFor] = useState('html');
   const route = useRouter();
   const { id } = route?.query;
   useEffect(() => {
@@ -132,6 +133,79 @@ function WidgetGeneration() {
       toast.error('Failed to copy');
     }
   };
+  console.log(script);
+  const generatedScripts = (key) => {
+    let data = script[key];
+    const scriptCode = `
+    <script>
+      (function (w, d, v) {
+        w._easyWidgetSettings = {
+          wid: ${data?.wid || '""'},
+          c:${data?.companyId || '""'},
+          key: ${data?.apiKey || '""'},
+          vj: ${data?.version || '""'}
+        };
+
+        // find the current script tag
+        var currentScript = d.currentScript || (function () {
+          var scripts = d.getElementsByTagName("script");
+          return scripts[scripts.length - 1];
+        })();
+
+        // create new script
+        var s = d.createElement("script");
+        s.async = true;
+        s.src = v + ".js?v=" + w._easyWidgetSettings.vj;
+
+        // insert right after the current script
+        if (currentScript && currentScript.parentNode) {
+          currentScript.parentNode.insertBefore(s, currentScript.nextSibling);
+        }
+      })(window, document, ${data?.host}/embed);
+</script>
+`;
+    return scriptCode;
+  };
+
+  const generateForReact = (key) => {
+    let data = script[key];
+    const reactCode = `
+    <script
+  dangerouslySetInnerHTML={{
+    __html: (function (w, d, v) {
+      w._easyWidgetSettings = {
+        wid: ${data?.wid || '""'},
+          c:${data?.companyId || '""'},
+          key: ${data?.apiKey || '""'},
+          vj: ${data?.version || '""'}
+      };
+
+      // find the current script tag
+      var currentScript =
+        d.currentScript ||
+        (function () {
+          var scripts = d.getElementsByTagName('script');
+          return scripts[scripts.length - 1];
+        })();
+
+      // create new script
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = v + '.js?v=' + w._easyWidgetSettings.vj;
+
+      // insert right after the current script
+      if (currentScript && currentScript.parentNode) {
+        currentScript.parentNode.insertBefore(s, currentScript.nextSibling);
+      }
+    })(window, document, ${data?.host}/embed);
+  
+  }}
+/>
+    `;
+
+    return reactCode;
+  };
+
   return (
     <>
       <Typography as="h6" variant="h6">
@@ -183,12 +257,51 @@ function WidgetGeneration() {
                 <>
                   <Divider sx={{ marginBlock: '1.5rem' }} />
                   <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Box>
-                      <code ref={scriptRef}>{script[item.name]?.script}</code>
+                    <Box sx={{ background: '#f6f6f6', padding: '1rem', borderRadius: '4px' }}>
+                      <Stack direction="row" gap={2} mb={2}>
+                        <Typography
+                          as="p"
+                          variant="label4"
+                          sx={{
+                            background: sourceCodeFor === 'html' ? '#1A83CB' : '#f2f2f2',
+                            color: sourceCodeFor === 'html' ? '#fff' : '#222',
+                            padding: '2px 5px',
+                            cursor: 'pointer'
+                          }}
+                          onClick={() => setSourceCodeFor('html')}>
+                          html
+                        </Typography>
+                        <Typography
+                          as="p"
+                          variant="label4"
+                          sx={{
+                            background: sourceCodeFor === 'react' ? '#1A83CB' : '#f2f2f2',
+                            color: sourceCodeFor === 'react' ? '#fff' : '#222',
+                            padding: '2px 5px',
+                            cursor: 'pointer',
+                            borderRadius: '2px'
+                          }}
+                          onClick={() => setSourceCodeFor('react')}>
+                          react
+                        </Typography>
+                      </Stack>
+                      <code ref={scriptRef}>
+                        {sourceCodeFor === 'html' && generatedScripts(item.name)}
+                        {sourceCodeFor === 'react' && generateForReact(item.name)}
+                        {/* {generatedScripts(item.name)} */}
+                        {/* {script[item.name]?.script} */}
+                      </code>
                     </Box>
                     <Box>
                       <Tooltip title="Click to copy" placement="top">
-                        <IconButton onClick={() => handleCopy(script[item.name]?.script)}>
+                        <IconButton
+                          onClick={() =>
+                            handleCopy(
+                              sourceCodeFor === 'html'
+                                ? generatedScripts(item.name)
+                                : generateForReact(item.name)
+                            )
+                          }>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width={28}
