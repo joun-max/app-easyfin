@@ -19,7 +19,8 @@ import {
   Modal,
   Backdrop,
   Fade,
-  Button
+  Button,
+  CircularProgress
 } from '@mui/material';
 import Image from 'next/image';
 import { FormatNumber } from '@/utils/Formator';
@@ -48,7 +49,7 @@ const modalStyle = {
   height: '80vh'
 };
 
-const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers }) => {
+const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers, loading }) => {
   const { provisionState } = useAuth();
   const combinedOffers = offers;
   const [order, setOrder] = React.useState('asc');
@@ -299,22 +300,32 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
               rowCount={rows.length}
             />
             <TableBody>
-              {rows.map((row, index) => (
-                <Row
-                  row={row}
-                  key={row.field}
-                  index={index}
-                  applicationId={applicationId}
-                  handleOpen={handleOpen}
-                />
-              ))}
-              {Array.isArray(rows) && rows.length === 0 && (
+              {!loading &&
+                rows.map((row, index) => (
+                  <Row
+                    row={row}
+                    key={row.field}
+                    index={index}
+                    applicationId={applicationId}
+                    handleOpen={handleOpen}
+                  />
+                ))}
+              {!loading && Array.isArray(rows) && rows.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={10} rowSpan={5} style={{ height: '350px' }}>
                     <Stack direction={'column'} justifyContent={'center'} alignItems={'center'}>
                       <Typography as="p" variant="h4">
                         Es wurden noch keine Angebote gespeichert.
                       </Typography>
+                    </Stack>
+                  </TableCell>
+                </TableRow>
+              )}
+              {loading && (
+                <TableRow>
+                  <TableCell colSpan={10} rowSpan={5} style={{ height: '350px' }}>
+                    <Stack direction={'column'} justifyContent={'center'} alignItems={'center'}>
+                      <CircularProgress />
                     </Stack>
                   </TableCell>
                 </TableRow>

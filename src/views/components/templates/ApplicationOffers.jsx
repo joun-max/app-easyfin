@@ -1,5 +1,5 @@
 import Translations from '@/layouts/components/Translations';
-import { fetchOffers, regenerateOffers } from '@/services/api/private';
+import { fetchOffers, regenerateOffers, savedOffer } from '@/services/api/private';
 import { ExportImportPools } from '@/services/api/private/Intigrations';
 import NoRecord from '@/images/NoRecord.jpg';
 import {
@@ -33,13 +33,16 @@ function ApplicationOffers({
   const [isOfferSaved, setisOfferSaved] = useState(false);
   const [ep2Offers, setEp2Offers] = useState([]);
   const [ep2FilteredOffers, setEp2FilteredOffers] = useState([]);
-
+  const [savedOfferLoading, setSavedOfferLoading] = useState(false);
   const [selectedPool, setSelectedPool] = useState([]);
   const [showDetails, setShowDetails] = useState(false);
   const [tabValue, setTabValue] = React.useState(0);
 
   const handleTabChange = (event, newValue) => {
     setTabValue(newValue);
+    if (newValue === 0) {
+      getSavedOffers();
+    }
   };
 
   const getExportImportPools = async () => {
@@ -99,6 +102,27 @@ function ApplicationOffers({
     }
   };
 
+  const getSavedOffers = async () => {
+    setSavedOfferLoading(true);
+    try {
+      let offers = await savedOffer(id);
+      if (offers && offers.success) {
+        setEp2SavedOffers(offers.data.offers);
+        setEp2SavedFilteredOffers(offers.data.offers);
+        // setPools(offers.data.pools);
+      } else {
+        if (offers && !offers.success && offers?.data.error.errorCode) {
+          toast.error(offers?.data.error.message);
+        }
+        // toast.error('Das Abrufen gespeicherter Angebote ist fehlgeschlagen');
+      }
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setSavedOfferLoading(false);
+    }
+  };
+
   if (loading) {
     return (
       <Stack
@@ -141,6 +165,7 @@ function ApplicationOffers({
             setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
             setEp2SavedOffers={setEp2SavedOffers}
             applicationId={id}
+            loading={savedOfferLoading}
           />
         </CustomTabPanel>
         <CustomTabPanel value={tabValue} index={1}>
