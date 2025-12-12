@@ -10,7 +10,8 @@ import {
   Button,
   Skeleton,
   Tabs,
-  Tab
+  Tab,
+  Tooltip
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -151,15 +152,15 @@ function ApplicationOffers({
                 // border={'1px solid #e0e0e0'}
                 borderRadius={'8px'}
                 padding={'16px'}
-                width={'100px'}
-                height={'100px'}
+                width={'130px'}
+                minHeight={'100px'}
                 boxShadow={4}
                 sx={{ cursor: 'pointer' }}
                 justifyContent={'center'}
                 alignItems={'center'}
                 position={'relative'}
                 onClick={() => handlePoolSelection(pool)}>
-                <Box sx={{ position: 'absolute', top: 8, right: 8 }}>
+                <Box sx={{ position: 'absolute', top: 2, right: 2 }}>
                   {selectedPool?.includes(pool?._id) ? (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -185,12 +186,24 @@ function ApplicationOffers({
                     </svg>
                   )}
                 </Box>
-                <Typography as="h6" variant="h6" textAlign={'center'} mb={1}>
-                  {pool?.intigrationId?.settings?.label || 'N/A'}
-                </Typography>
-
+                <Tooltip title={pool?.intigrationId?.settings?.label || ''} arrow placement="top">
+                  <Typography
+                    as="h6"
+                    variant="h6"
+                    textAlign={'center'}
+                    mb={1}
+                    mt={4}
+                    sx={{
+                      width: '110px',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap'
+                    }}>
+                    {pool?.intigrationId?.settings?.label || ''}
+                  </Typography>
+                </Tooltip>
                 <Typography as="p" variant="label4" textAlign={'center'}>
-                  {pool?.caseId || 'N/A'}
+                  {pool?.caseId || ''}
                 </Typography>
               </Stack>
             ))}

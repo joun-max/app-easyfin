@@ -176,7 +176,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 return null;
               if ((tab.id === 'permissions' || tab.id === 'widget') && userAuth?.role !== 'OWNER')
                 return null;
-              if ((tab.id === 'permissions' || tab.id === 'widget') && role?.role !== 'PARTNER') {
+              if ((tab.id === 'permissions' || tab.id === 'widget') && role?.role !== 'MAKLER') {
                 return null;
               }
               if (clearance && tab.id === 'clearance') return null;
@@ -224,7 +224,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                     return null;
                   if (
                     (tab.id === 'permissions' || tab.id === 'widget') &&
-                    role?.role !== 'PARTNER'
+                    role?.role !== 'MAKLER'
                   ) {
                     return null;
                   }
@@ -275,7 +275,8 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 <ClearanceAssign user={user} loading={loading} />
               </ErrorBoundary>
             )}
-
+            {console.log(currentTab, currentTab)}
+            {console.log(userAuth?.role, userAuth?.role)}
             {currentTab === 'permissions' && userAuth?.role === 'OWNER' && (
               <ErrorBoundary>
                 <PartnerSettings permissions={role?.permission} />

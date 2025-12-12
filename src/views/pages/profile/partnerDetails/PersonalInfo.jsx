@@ -14,7 +14,7 @@ import { UserRoleEnum } from '@/utils/userRoleEnum';
 const PersonalInfo = ({ user, role, loading }) => {
   const getRole = () => {
     switch (role?.role) {
-      case UserRoleEnum.PARTNER:
+      case UserRoleEnum.MAKLER:
         return 'Finanzmakler';
       case UserRoleEnum.MANAGEMENT:
         return 'Management';
