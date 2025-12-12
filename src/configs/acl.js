@@ -15,7 +15,7 @@ const defineRulesFor = (role, subject) => {
   } else if (role === UserRoleEnum.MANAGEMENT) {
     can('manage', AclSubjectEnum.DASHBOARD);
     can('manage', AclSubjectEnum.CLEARANCE);
-  } else if (role === UserRoleEnum.MAKLER || role === UserRoleEnum.PARTNER) {
+  } else if (role === UserRoleEnum.MAKLER || role === UserRoleEnum.MAKLER) {
     can('manage', AclSubjectEnum.DASHBOARD);
     can('manage', AclSubjectEnum.LOAN_APPLICATIONS);
     can('manage', AclSubjectEnum.CUSTOMERS);
