@@ -1,6 +1,7 @@
 import { CsTextFieldSM } from '@/@core/components/styledComponents';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import { FormatNumber } from '@/utils/Formator';
 import { FinancePurposeEnum, PersonalContributionEnum } from '@/utils/LoanAppEnums';
 import {
   Stack,
@@ -14,7 +15,7 @@ import {
 } from '@mui/material';
 import React, { useEffect } from 'react';
 
-function PersonContribution({ finPurposeType }) {
+function PersonContribution({ finPurposeType, formik }) {
   const { applicantData, setApplicantData, personalContricutionCost, calculationResults } =
     useAuth();
 
@@ -109,6 +110,7 @@ function PersonContribution({ finPurposeType }) {
       personalContricutionCost(0);
     }
     if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+      formik.setFieldValue('finPurpose.modernizationCosts.ownWorkCapture.@type', val);
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -143,6 +145,7 @@ function PersonContribution({ finPurposeType }) {
         }
       }));
     } else {
+      formik.setFieldValue('finPurpose.ownWorkCapture.@type', val);
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -164,6 +167,7 @@ function PersonContribution({ finPurposeType }) {
 
     let purpose = applicantData?.financeRequirement?.finPurpose?.['@type'];
     if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
+      formik.setFieldValue('finPurpose.modernizationCosts.ownWorkCapture.ownContribution', val);
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -181,6 +185,11 @@ function PersonContribution({ finPurposeType }) {
         }
       }));
     } else if (purpose === FinancePurposeEnum.KAUF) {
+      formik.setFieldValue(
+        'finPurpose.modernizationCostsCapture.ownWorkCapture.ownContribution',
+        val
+      );
+
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -198,6 +207,7 @@ function PersonContribution({ finPurposeType }) {
         }
       }));
     } else {
+      formik.setFieldValue('finPurpose.ownWorkCapture.ownContribution', val);
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -222,10 +232,11 @@ function PersonContribution({ finPurposeType }) {
 
   return (
     <>
+      
       <Stack direction="row" justifyContent="space-between">
         <Typography as="p">Eigenleistungen</Typography>
         <Typography as="p">
-          Geplante Eigenleistungen: € {calculationResults.personalContribution}
+          Geplante Eigenleistungen: {FormatNumber(calculationResults.personalContribution)} €
         </Typography>
       </Stack>
       <Box sx={{ background: '#fff' }} mt={1} mb={3} p={3}>

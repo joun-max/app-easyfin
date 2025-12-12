@@ -41,6 +41,7 @@ import Widget from './Widget';
 import WidgetSettings from './WidgetSettings';
 import Advanced from './Advanced';
 import CloseBtn from '@/views/components/atom/CloseBtn';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [declineNote, setDecLineNote] = React.useState('');
@@ -171,12 +172,18 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
               if (
                 tab.id === 'company' &&
                 !role?.permission?.enableCompany &&
-                userAuth.role !== 'OWNER'
+                userAuth.role !== UserRoleEnum.OWNER
               )
                 return null;
-              if ((tab.id === 'permissions' || tab.id === 'widget') && userAuth?.role !== 'OWNER')
+              if (
+                (tab.id === 'permissions' || tab.id === 'widget') &&
+                userAuth?.role !== UserRoleEnum.OWNER
+              )
                 return null;
-              if ((tab.id === 'permissions' || tab.id === 'widget') && role?.role !== 'MAKLER') {
+              if (
+                (tab.id === 'permissions' || tab.id === 'widget') &&
+                role?.role !== UserRoleEnum.MAKLER
+              ) {
                 return null;
               }
               if (clearance && tab.id === 'clearance') return null;
@@ -214,17 +221,17 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                   if (
                     tab.id === 'company' &&
                     !role?.permission?.enableCompany &&
-                    userAuth.role !== 'OWNER'
+                    userAuth.role !== UserRoleEnum.OWNER
                   )
                     return null;
                   if (
                     (tab.id === 'permissions' || tab.id === 'widget') &&
-                    userAuth?.role !== 'OWNER'
+                    userAuth?.role !== UserRoleEnum.OWNER
                   )
                     return null;
                   if (
                     (tab.id === 'permissions' || tab.id === 'widget') &&
-                    role?.role !== 'MAKLER'
+                    role?.role !== UserRoleEnum.MAKLER
                   ) {
                     return null;
                   }
@@ -275,8 +282,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 <ClearanceAssign user={user} loading={loading} />
               </ErrorBoundary>
             )}
-            {console.log(currentTab, currentTab)}
-            {console.log(userAuth?.role, userAuth?.role)}
+
             {currentTab === 'permissions' && userAuth?.role === 'OWNER' && (
               <ErrorBoundary>
                 <PartnerSettings permissions={role?.permission} />

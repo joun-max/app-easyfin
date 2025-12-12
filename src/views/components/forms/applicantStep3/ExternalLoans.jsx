@@ -8,6 +8,7 @@ import Translations from '@/layouts/components/Translations';
 import { externalLoansMerge, mergeArraysWithDiffrences } from '@/utils/hepler';
 import FieldWithTooltip from '../../FieldWithTooltip';
 import moment from '@/utils/momentWithLocale';
+import { FormatNumber } from '@/utils/Formator';
 
 function ExternalLoans({ submitForms, setSubmitForms }) {
   const [showCapture, setShowCapture] = useState(false);
@@ -159,7 +160,7 @@ function ExternalLoans({ submitForms, setSubmitForms }) {
         </Box>
         <Box marginLeft="auto">
           <Translations text="PLAN_OBJECT_DATA.EXTERNAL_LOAN" />:{' '}
-          {calculationResults?.externalLoanTotal} €
+          {FormatNumber(calculationResults?.externalLoanTotal)} €
         </Box>
       </Stack>
       <Box className="bg_main applicant_form" sx={{ background: '#fff' }}>
