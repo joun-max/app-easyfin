@@ -1096,7 +1096,8 @@ function Applicant1({ collectData, LoanCustmerId }) {
                       value={
                         formik.values?.financialData?.occupation?.employmentType?.noOfSalriesPerYear
                       }
-                      onChange={formik.handleChange}>
+                      onChange={formik.handleChange}
+                      >
                       <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF}>12</MenuItem>
                       <MenuItem value={NoOfSalariesPerYearEnum.ZWOELF_EINHALB}>12,5</MenuItem>
                       <MenuItem value={NoOfSalariesPerYearEnum.DREIZEHN}>13</MenuItem>

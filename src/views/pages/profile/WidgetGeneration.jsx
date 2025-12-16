@@ -133,38 +133,45 @@ function WidgetGeneration() {
       toast.error('Failed to copy');
     }
   };
-  console.log(script);
+
   const generatedScripts = (key) => {
-    let data = script[key];
-    const scriptCode = `
-    <script>
-      (function (w, d, v) {
-        w._easyWidgetSettings = {
-          wid: ${data?.wid || '""'},
-          c:${data?.companyId || '""'},
-          key: ${data?.apiKey || '""'},
-          vj: ${data?.version || '""'}
-        };
+    const data = script?.[key] || {};
 
-        // find the current script tag
-        var currentScript = d.currentScript || (function () {
-          var scripts = d.getElementsByTagName("script");
-          return scripts[scripts.length - 1];
-        })();
+    const settings = {
+      wid: data.wid || '',
+      c: data.companyId || '',
+      key: data.apiKey || '',
+      vj: Number(data.version) || 1
+    };
 
-        // create new script
-        var s = d.createElement("script");
-        s.async = true;
-        s.src = v + ".js?v=" + w._easyWidgetSettings.vj;
+    const host = data.host || '';
 
-        // insert right after the current script
-        if (currentScript && currentScript.parentNode) {
-          currentScript.parentNode.insertBefore(s, currentScript.nextSibling);
-        }
-      })(window, document, ${data?.host}/embed);
+    if (!host) {
+      console.warn('EasyFin: host is missing');
+    }
+
+    return `
+<script>
+(function (w, d, v) {
+  w._easyWidgetSettings = ${JSON.stringify(settings, null, 2)};
+
+  var currentScript =
+    d.currentScript ||
+    (function () {
+      var scripts = d.getElementsByTagName("script");
+      return scripts[scripts.length - 1];
+    })();
+
+  var s = d.createElement("script");
+  s.async = true;
+  s.src = v + ".js?v=" + w._easyWidgetSettings.vj;
+
+  if (currentScript && currentScript.parentNode) {
+    currentScript.parentNode.insertBefore(s, currentScript.nextSibling);
+  }
+})(window, document, ${JSON.stringify(host + '/embed')});
 </script>
-`;
-    return scriptCode;
+`.trim();
   };
 
   const generateForReact = (key) => {
@@ -271,7 +278,7 @@ function WidgetGeneration() {
                           onClick={() => setSourceCodeFor('html')}>
                           html
                         </Typography>
-                        <Typography
+                        {/* <Typography
                           as="p"
                           variant="label4"
                           sx={{
@@ -283,11 +290,11 @@ function WidgetGeneration() {
                           }}
                           onClick={() => setSourceCodeFor('react')}>
                           react
-                        </Typography>
+                        </Typography> */}
                       </Stack>
                       <code ref={scriptRef}>
                         {sourceCodeFor === 'html' && generatedScripts(item.name)}
-                        {sourceCodeFor === 'react' && generateForReact(item.name)}
+                        {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
                         {/* {generatedScripts(item.name)} */}
                         {/* {script[item.name]?.script} */}
                       </code>
