@@ -213,6 +213,24 @@ function WidgetGeneration() {
     return reactCode;
   };
 
+  const handleOpenUrl = (url) => {
+    const ua = navigator.userAgent;
+    const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
+
+    if (isSafari) {
+      // Safari → open same tab (popup blockers are strict)
+      window.location.replace(url);
+    } else {
+      // Others → open in new tab
+      window.open(url, '_blank');
+    }
+  };
+  const generateUrl = (key) => {
+    let data = script[key];
+    let url = `${data?.host}/widget?wid=${data?.wid}&key=${data?.apiKey}&c=${data.companyId}`;
+    return url;
+  };
+
   return (
     <>
       <Typography as="h6" variant="h6">
@@ -223,13 +241,30 @@ function WidgetGeneration() {
         return (
           <>
             <Box component={Paper} p={4} my={4} key={item?.name}>
-              <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Stack
+                direction={'row'}
+                gap={2}
+                justifyContent={'space-between'}
+                alignItems={'center'}>
                 <Typography as="p" variant="label1">
                   {item?.name}
                 </Typography>
                 {script[item.name] && script[item.name]?.status ? (
-                  <Stack direction="row" gap={4}>
+                  <Stack direction="row" gap={2} flexWrap={'wrap'}>
                     <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={() => handleOpenUrl(generateUrl(item.name))}>
+                      Open URL
+                    </Button>
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      onClick={() => handleCopy(generateUrl(item.name))}>
+                      Copy URL
+                    </Button>
+                    <Button
+                      size="small"
                       variant="outlined"
                       color="error"
                       onClick={() => changeWidgetStatus({ ...item, ...script[item.name] }, false)}
@@ -237,6 +272,7 @@ function WidgetGeneration() {
                       De-activate {statusLoading[index + 1] && <CircularProgress size={15} />}
                     </Button>
                     <Button
+                      size="small"
                       variant="contained"
                       onClick={() => reGenerateWidget({ ...item, ...script[item.name] })}
                       disabled={saveLoading[index]}>
@@ -245,6 +281,7 @@ function WidgetGeneration() {
                   </Stack>
                 ) : script[item.name] && script[item.name]?.status === false ? (
                   <Button
+                    size="small"
                     variant="outlined"
                     color="success"
                     onClick={() => changeWidgetStatus({ ...item, ...script[item.name] }, true)}
