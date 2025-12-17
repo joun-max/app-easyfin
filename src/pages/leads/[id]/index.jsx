@@ -12,6 +12,7 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import BaufiSmart from '@/views/pages/lead/BaufiSmart';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 const LeadDetails = () => {
   const [loading, setLoading] = useState(true);
@@ -124,24 +125,36 @@ const LeadDetails = () => {
       {!loading && details && (
         <Box mb={10}>
           {details.type === leadEnum.HAUSKAUF && (
-            <Hauskauf details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+            <ErrorBoundary>
+              <Hauskauf
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
           )}
           {details.type === leadEnum.NEUBAU && (
-            <Neubau details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+            <ErrorBoundary>
+              <Neubau details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+            </ErrorBoundary>
           )}
           {details.type === leadEnum.UMSCHULDUNG && (
-            <Umschuldung
-              details={details}
-              convertCustomer={convertCustomer}
-              addLoanapp={addLoanapp}
-            />
+            <ErrorBoundary>
+              <Umschuldung
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
           )}
           {details.type === leadEnum.BAUFISMART && (
-            <BaufiSmart
-              details={details}
-              convertCustomer={convertCustomer}
-              addLoanapp={addLoanapp}
-            />
+            <ErrorBoundary>
+              <BaufiSmart
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
           )}
         </Box>
       )}
