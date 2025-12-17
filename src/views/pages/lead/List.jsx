@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { toast } from 'react-toastify';
-import { getLeads } from '@/services/api/private';
+import { getLeads } from '@/services/api/private/leads';
 import { dateFormat } from '@/utils/hepler';
 import moment from '@/utils/momentWithLocale';
 import { useRouter } from 'next/router';
@@ -143,9 +143,7 @@ const List = () => {
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
                 Partner
               </TableCell>
-              <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
-                Company
-              </TableCell>
+             
 
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
                 Status
@@ -177,14 +175,10 @@ const List = () => {
                     </TableCell>
                     <TableCell>
                       <Typography as="p" variant="label1">
-                        {row.partnerId}
+                        {row?.user?.firstName} {row?.user?.lastName}
                       </Typography>
                     </TableCell>
-                    <TableCell>
-                      <Typography as="p" variant="label1">
-                        {row.company}
-                      </Typography>
-                    </TableCell>
+                    
                     {/* <TableCell>
                     <Typography as="p" variant="label1">
                       {row.rawLead?.name}
@@ -216,7 +210,7 @@ const List = () => {
                     <TableCell>
                       <Typography as="p" variant="label1">
                         <Chip
-                          label={row.status === 'new' ? 'New' : ''}
+                          label={row.status ? row.status : 'New'}
                           color="primary"
                           size="small"
                         />

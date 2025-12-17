@@ -47,6 +47,7 @@ const Dashboard = ({ role }) => {
     return (
       <ErrorBoundary>
         <MaklerDashboard role={role} />
+        
       </ErrorBoundary>
     );
   }

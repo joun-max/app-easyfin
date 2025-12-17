@@ -27,14 +27,13 @@ const Umschuldung = ({ details, convertCustomer }) => {
   const [customerId, setCustomerId] = useState(null);
 
   const createCustomer = async (res) => {
-   
     try {
       setLoading(true);
       let sentData = {
         email: rawData?.personData?.email,
         data: {
           '@type': 'GENERAL',
-          salutation: rawData?.personData?.salutation,
+          salutation: rawData?.personData?.gender,
 
           firstName: rawData?.personData?.firstName,
           lastName: rawData?.personData?.lastName,
@@ -55,7 +54,7 @@ const Umschuldung = ({ details, convertCustomer }) => {
       if (rawData?.personData?.phoneNumber) {
         sentData?.data?.contacts.push({
           '@type': 'TELEPHONE',
-          value: rawData?.personData?.phoneNumber,
+          value: rawData?.personData?.phone,
           type: 'PRIVATE',
           stared: true
         });
@@ -63,9 +62,9 @@ const Umschuldung = ({ details, convertCustomer }) => {
       if (rawData?.personData?.address?.ort && rawData?.personData?.address?.plz) {
         sentData?.data?.addresses.push({
           type: 'SONSTIGES',
-          street: rawData?.personData?.address?.street,
-          city: rawData?.personData?.address?.ort,
-          zipCode: rawData?.personData?.address?.plz,
+          street: rawData?.personData?.strabe,
+          city: rawData?.personData?.wohnort,
+          zipCode: rawData?.personData?.postalCode,
           country: 'DE',
           isMain: true
         });
@@ -89,20 +88,20 @@ const Umschuldung = ({ details, convertCustomer }) => {
       let sentData = {
         advisorId: user.roleId,
         address: {
-          street: rawData?.personData?.address?.street ?? '',
-          plz: rawData?.personData?.address?.plz ?? '',
-          ort: rawData?.personData?.address?.ort ?? ''
+          street: rawData?.personData?.strabe ?? '',
+          plz: rawData?.personData?.postalCode ?? '',
+          ort: rawData?.personData?.wohnort ?? ''
         },
-        employmentStatus: rawData?.employment,
-        netIncome: rawData?.netIncome,
-        propertyType: rawData?.typeOfProperty ?? undefined,
+        employmentStatus: rawData?.Berufsgruppe_Antragsteller,
+        netIncome: rawData?.einkommen_antragsteller,
+        propertyType: rawData?.objekt_art ?? undefined,
         finPurpose: {
-          '@type': FinancePurposeEnum.NEUBAU,
-          purchasePrice: rawData?.purchasePrice,
-          otherCosts: rawData?.additionalCost?.otherCosts
+          '@type': FinancePurposeEnum.KAUF,
+          purchasePrice: rawData?.kaufpreis,
+          otherCosts: rawData?.kaufpreis
             ? {
                 otherCosts: {
-                  amount: rawData?.additionalCost?.otherCosts
+                  amount: rawData?.kaufpreis
                 }
               }
             : undefined
@@ -167,12 +166,12 @@ const Umschuldung = ({ details, convertCustomer }) => {
                 <Table size="small">
                   <RowData
                     label="Name"
-                    value={`${salutation(rawData?.personData?.salutation)} ${rawData?.personData?.firstName} ${rawData?.personData?.lastName}`}
+                    value={`${salutation(rawData?.personData?.gender)} ${rawData?.personData?.firstName} ${rawData?.personData?.lastName}`}
                   />
                   <RowData label="E-mail" value={`${rawData?.personData?.email}`} />
                   <RowData
                     label="Telefonnummer"
-                    value={formatPhoneNumber(rawData?.personData?.phoneNumber)}
+                    value={formatPhoneNumber(rawData?.personData?.phone)}
                   />
                   <RowData
                     label="Geburtsdatum"
@@ -180,13 +179,14 @@ const Umschuldung = ({ details, convertCustomer }) => {
                   />
                   <RowData
                     label="Familienstand"
-                    value={`${MarriageStatusName[rawData?.personData?.marriageStatus]}`}
+                    value={`${rawData?.personData?.maritalStatus}`}
+                    // value={`${MarriageStatusName[rawData?.personData?.maritalStatus]}`}
                   />
                   {/* <RowData label="Address" value={``} /> */}
-                  <RowData label="Hausnummer" value={rawData?.personData?.address?.houseNo} />
-                  <RowData label="Straße" value={rawData?.personData?.address?.street} />
-                  <RowData label="Wohnort" value={rawData?.personData?.address?.ort} />
-                  <RowData label="Postleitzahl" value={rawData?.personData?.address?.plz} />
+                  <RowData label="Hausnummer" value={rawData?.personData?.houseNo} />
+                  <RowData label="Straße" value={rawData?.personData?.strabe} />
+                  <RowData label="Wohnort" value={rawData?.personData?.wohnort} />
+                  <RowData label="Postleitzahl" value={rawData?.personData?.postalCode} />
                 </Table>
               </TableContainer>
             </CardContent>
@@ -203,47 +203,49 @@ const Umschuldung = ({ details, convertCustomer }) => {
                     '0px 0px 5px 2px rgba(51, 48, 60, 0.03),0px 3px 4px 0px rgba(51, 48, 60, 0.02),0px 1px 3px 2px rgba(51, 48, 60, 0.01) !important'
                 }}>
                 <Table size="small">
-                  <RowData label={'Art der Immobilie'} value={rawData?.typeOfProperty} />
-                  <RowData label={'Art der Nutzung'} value={rawData?.typeOfUse} />
-                  <RowData label={'Baujahr'} value={rawData?.yearOfConstruction} />
+                  <RowData label={'Art der Immobilie'} value={rawData?.objekt_art} />
+                  <RowData label={'Art der Nutzung'} value={rawData?.objekt_nutzung} />
+                  <RowData label={'Baujahr'} value={rawData?.objekt_baujahr} />
                   <RowData
                     label={'Wohnfläche'}
-                    value={rawData?.livingSpace ? `${rawData?.livingSpace} m²` : ''}
+                    value={rawData?.objekt_wohnflaeche ? `${rawData?.objekt_wohnflaeche} m²` : ''}
                   />
                   <RowData
                     label={'Grundstücksfläche'}
-                    value={rawData?.propertyArea ? `${rawData?.propertyArea} m²` : ''}
+                    value={
+                      rawData?.objekt_grundstuecksflaeche
+                        ? `${rawData?.objekt_grundstuecksflaeche} m²`
+                        : ''
+                    }
                   />
                   <RowData
                     label={'Wert des Objekts'}
-                    value={
-                      rawData?.valueOfProperty ? `${FormatNumber(rawData?.valueOfProperty)} €` : ''
-                    }
+                    value={rawData?.objekt_wert ? `${FormatNumber(rawData?.objekt_wert)} €` : ''}
                   />
                   <RowData
                     label={'abzulösender Betrag'}
                     value={
-                      rawData?.amountToBeRedeemed
-                        ? `${FormatNumber(rawData?.amountToBeRedeemed)} €`
+                      rawData?.objekt_abz_betrag
+                        ? `${FormatNumber(rawData?.objekt_abz_betrag)} €`
                         : ''
                     }
                   />
                   <RowData
                     label={'Freie Verwendung'}
-                    value={rawData?.freeUse ? `${FormatNumber(rawData?.freeUse)} €` : ''}
+                    value={
+                      rawData?.freie_verwendung
+                        ? `${FormatNumber(rawData?.freie_verwendung)} €`
+                        : ''
+                    }
                   />
                   <RowData
                     label={'Eigenkapital'}
-                    value={
-                      rawData?.equityCapital ? `${FormatNumber(rawData?.equityCapital)} €` : ''
-                    }
+                    value={rawData?.eigenkapital ? `${FormatNumber(rawData?.eigenkapital)} €` : ''}
                   />
                   <RowData
                     label={'Eigenleistung'}
                     value={
-                      rawData?.personalContribution
-                        ? `${FormatNumber(rawData?.personalContribution)} €`
-                        : ''
+                      rawData?.eigenleistung ? `${FormatNumber(rawData?.eigenleistung)} €` : ''
                     }
                   />
                 </Table>
@@ -263,18 +265,22 @@ const Umschuldung = ({ details, convertCustomer }) => {
                     '0px 0px 5px 2px rgba(51, 48, 60, 0.03),0px 3px 4px 0px rgba(51, 48, 60, 0.02),0px 1px 3px 2px rgba(51, 48, 60, 0.01) !important'
                 }}>
                 <Table size="small">
-                  <RowData label="Berufsgruppe" value={rawData?.employment} />
+                  <RowData label="Berufsgruppe" value={rawData?.Berufsgruppe_Antragsteller} />
                   <RowData
                     label="Netto-Einkommen"
-                    value={rawData?.netIncome ? `${FormatNumber(rawData?.netIncome)} €` : ''}
+                    value={
+                      rawData?.einkommen_antragsteller
+                        ? `${FormatNumber(rawData?.einkommen_antragsteller)} €`
+                        : ''
+                    }
                   />
                   <RowData
                     label="Personen im zukünftigen Haushalt"
-                    value={rawData?.numberOfhousehold}
+                    value={rawData?.personen_im_haushalt}
                   />
                   <RowData
                     label="Davon Kinder"
-                    value={rawData?.noOfChild ? rawData?.noOfChild : 'Keine'}
+                    value={rawData?.kinder_anzahl ? rawData?.kinder_anzahl : 'Keine'}
                   />
                   {rawData?.numberOfhousehold > 1 && (
                     <>
@@ -282,8 +288,8 @@ const Umschuldung = ({ details, convertCustomer }) => {
                       <RowData
                         label="Netto-Einkommen Partner"
                         value={
-                          rawData?.partnerNetIncome
-                            ? `${FormatNumber(rawData?.partnerNetIncome)} €`
+                          rawData?.einkommen_mitantragsteller
+                            ? `${FormatNumber(rawData?.einkommen_mitantragsteller)} €`
                             : ''
                         }
                       />
@@ -306,40 +312,40 @@ const Umschuldung = ({ details, convertCustomer }) => {
                   <RowData
                     label="Mieteinnahmen (kalt)"
                     value={
-                      rawData?.revenue?.rentalIncome
-                        ? `${FormatNumber(rawData?.revenue?.rentalIncome)} €`
+                      rawData?.mieteinnahmen_kalt
+                        ? `${FormatNumber(rawData?.mieteinnahmen_kalt)} €`
                         : ''
                     }
                   />
                   <RowData
                     label="Nebenjob"
                     value={
-                      rawData?.revenue?.partTimeJobIncome
-                        ? `${FormatNumber(rawData?.revenue?.partTimeJobIncome)} €`
+                      rawData?.einnahme1_umfang
+                        ? `${FormatNumber(rawData?.einnahme1_umfang)} €`
                         : ''
                     }
                   />
                   <RowData
                     label="Rente"
                     value={
-                      rawData?.revenue?.pension
-                        ? `${FormatNumber(rawData?.revenue?.pension)} €`
+                      rawData?.einnahme2_umfang
+                        ? `${FormatNumber(rawData?.einnahme2_umfang)} €`
                         : ''
                     }
                   />
                   <RowData
                     label="Unterhalt"
                     value={
-                      rawData?.revenue?.maintainence
-                        ? `${FormatNumber(rawData?.revenue?.maintainence)} €`
+                      rawData?.einnahme3_umfang
+                        ? `${FormatNumber(rawData?.einnahme3_umfang)} €`
                         : ''
                     }
                   />
                   <RowData
                     label="sonst. selbständige Tätigkeit"
                     value={
-                      rawData?.revenue?.otherSelfIncome
-                        ? `${FormatNumber(rawData?.revenue?.otherSelfIncome)} €`
+                      rawData?.einnahme4_umfang
+                        ? `${FormatNumber(rawData?.einnahme4_umfang)} €`
                         : ''
                     }
                   />
@@ -359,33 +365,25 @@ const Umschuldung = ({ details, convertCustomer }) => {
                   <RowData
                     label="Kredite"
                     value={
-                      rawData?.expenditure?.loans
-                        ? `${FormatNumber(rawData?.expenditure?.loans)} €`
-                        : ''
+                      rawData?.ausgabe1_umfang ? `${FormatNumber(rawData?.ausgabe1_umfang)} €` : ''
                     }
                   />
                   <RowData
                     label="Unterhalt"
                     value={
-                      rawData?.expenditure?.maintainence
-                        ? `${FormatNumber(rawData?.expenditure?.maintainence)} €`
-                        : ''
+                      rawData?.ausgabe2_umfang ? `${FormatNumber(rawData?.ausgabe2_umfang)} €` : ''
                     }
                   />
                   <RowData
                     label="Private KV"
                     value={
-                      rawData?.expenditure?.privateHealtInsurance
-                        ? `${FormatNumber(rawData?.expenditure?.privateHealtInsurance)} €`
-                        : ''
+                      rawData?.ausgabe3_umfang ? `${FormatNumber(rawData?.ausgabe3_umfang)} €` : ''
                     }
                   />
                   <RowData
                     label="Bürgschaften"
                     value={
-                      rawData?.expenditure?.others
-                        ? `${FormatNumber(rawData?.expenditure?.others)} €`
-                        : ''
+                      rawData?.ausgabe4_umfang ? `${FormatNumber(rawData?.ausgabe4_umfang)} €` : ''
                     }
                   />
                 </Table>
@@ -403,12 +401,15 @@ export default Umschuldung;
 function salutation(item) {
   switch (item) {
     case 'FRAU':
+    case 'Frau':
       return 'Frau';
       break;
     case 'HERR':
+    case 'Herr':
       return 'Herr';
       break;
     case 'DIVERS':
+    case 'Divers':
       return 'Divers';
       break;
 

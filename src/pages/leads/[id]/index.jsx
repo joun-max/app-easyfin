@@ -1,6 +1,7 @@
 import { AclSubjectEnum } from '@/configs/acl';
 import Translations from '@/layouts/components/Translations';
-import { CreateLoanApplicationApi, leadDetails } from '@/services/api/private';
+import { CreateLoanApplicationApi } from '@/services/api/private';
+import { leadDetails } from '@/services/api/private/leads';
 import { createNewCustomer } from '@/services/api/private/Customer';
 import { leadEnum } from '@/utils/LoanAppEnums';
 import Hauskauf from '@/views/pages/lead/Hauskauf';
@@ -10,6 +11,8 @@ import { Box, Button, Card, CardHeader, Grid, Stack, Typography } from '@mui/mat
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
+import BaufiSmart from '@/views/pages/lead/BaufiSmart';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 const LeadDetails = () => {
   const [loading, setLoading] = useState(true);
@@ -40,6 +43,7 @@ const LeadDetails = () => {
     try {
       let res = await createNewCustomer({ ...data, leadId: id });
       if (res && res.success) {
+        setDetails((prev) => ({ ...prev, customerId: res?.data?.customer?._id }));
         toast.success('Customer created successfully');
         return res;
       } else {
@@ -121,17 +125,36 @@ const LeadDetails = () => {
       {!loading && details && (
         <Box mb={10}>
           {details.type === leadEnum.HAUSKAUF && (
-            <Hauskauf details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+            <ErrorBoundary>
+              <Hauskauf
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
           )}
           {details.type === leadEnum.NEUBAU && (
-            <Neubau details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+            <ErrorBoundary>
+              <Neubau details={details} convertCustomer={convertCustomer} addLoanapp={addLoanapp} />
+            </ErrorBoundary>
           )}
           {details.type === leadEnum.UMSCHULDUNG && (
-            <Umschuldung
-              details={details}
-              convertCustomer={convertCustomer}
-              addLoanapp={addLoanapp}
-            />
+            <ErrorBoundary>
+              <Umschuldung
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
+          )}
+          {details.type === leadEnum.BAUFISMART && (
+            <ErrorBoundary>
+              <BaufiSmart
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
           )}
         </Box>
       )}
