@@ -5,6 +5,9 @@
  *
  *
  */
+import configs from '@/configs/config';
+import LocalServices from '@/services/LocalServices';
+import api from '@/libs/axios';
 
 export const addLeads = (page, type) => {
   const options = {
@@ -13,7 +16,7 @@ export const addLeads = (page, type) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/leads/create?page=${page.page}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -33,7 +36,7 @@ export const getLeads = (page) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/leads/list?page=${page}`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
@@ -53,7 +56,7 @@ export const leadDetails = (id) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-  return axios
+  return api
     .get(`${configs.api}/leads/${id}/details`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
