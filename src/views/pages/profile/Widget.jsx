@@ -34,6 +34,11 @@ const widgets = [
     id: 3,
     name: 'Umschuldung',
     type: 'LEAD'
+  },
+  {
+    id: 4,
+    name: 'BaufiSmart',
+    type: 'LEAD'
   }
 ];
 
@@ -47,60 +52,45 @@ function Widget() {
     widgets.map((item) => setSaveLoading((prev) => ({ ...prev, [item.name]: false })));
   }, []);
 
-  // const generateWidget = async (item) => {
-  //   try {
-  //     setSaveLoading((prev) => ({ ...prev, [item.name]: true }));
-  //     let res = await getWidgetScript({ name: item?.name });
-  //     if (res && res?.success) {
-  //       let k = item.name;
-  //       setScript((prev) => ({ ...prev, [k]: res?.data }));
-  //     } else {
-  //       toast.error('Failed to generate widget');
-  //     }
-  //   } catch (error) {
-  //     if (error.code === 'ERR_NETWORK') {
-  //       alert('Network issue. Please check your connection.');
-  //     } else {
-  //       console.error(error);
-  //     }
-  //   } finally {
-  //     setSaveLoading((prev) => ({ ...prev, [item.name]: false }));
-  //   }
-  // };
-  // const reGenerateWidget = async (item) => {
-  //   try {
-  //     setSaveLoading((prev) => ({ ...prev, [item.name]: true }));
-  //     let res = await getWidgetScript({ name: item?.name, wid: item?.wid });
-  //     if (res && res?.success) {
-  //       let k = item.name;
-  //       setScript((prev) => ({ ...prev, [k]: res?.data }));
-  //     } else {
-  //       toast.error('Failed to generate widget');
-  //     }
-  //   } catch (error) {
-  //     if (error.code === 'ERR_NETWORK') {
-  //       alert('Network issue. Please check your connection.');
-  //     } else {
-  //       console.error(error);
-  //     }
-  //   } finally {
-  //     setSaveLoading((prev) => ({ ...prev, [item.name]: false }));
-  //   }
-  // };
+  const generatedScripts = (key) => {
+    const data = script?.[key] || {};
 
-  // const changeWidgetStatus = async (item, status) => {
-  //   try {
-  //     setStatusLoading((prev) => ({ ...prev, [item.name]: true }));
-  //     let res = await updateWidgetStatus(item?.wid);
-  //     if (res && res.success) {
-  //       setScript((prev) => ({ ...prev, [item.name]: { ...prev[item.name], status: status } }));
-  //     } else {
-  //       toast.error('Failed to update');
-  //     }
-  //   } catch (error) {
-  //     console.log(error);
-  //   }
-  // };
+    const settings = {
+      wid: data.wid || '',
+      c: data.companyId || '',
+      key: data.apiKey || '',
+      vj: Number(data.version) || 1
+    };
+
+    const host = data.host || '';
+
+    if (!host) {
+      console.warn('EasyFin: host is missing');
+    }
+
+    return `
+<script>
+(function (w, d, v) {
+  w._easyWidgetSettings = ${JSON.stringify(settings, null, 2)};
+
+  var currentScript =
+    d.currentScript ||
+    (function () {
+      var scripts = d.getElementsByTagName("script");
+      return scripts[scripts.length - 1];
+    })();
+
+  var s = d.createElement("script");
+  s.async = true;
+  s.src = v + ".js?v=" + w._easyWidgetSettings.vj;
+
+  if (currentScript && currentScript.parentNode) {
+    currentScript.parentNode.insertBefore(s, currentScript.nextSibling);
+  }
+})(window, document, ${JSON.stringify(host + '/embed')});
+</script>
+`.trim();
+  };
 
   const fetchWidgets = async () => {
     try {
@@ -126,9 +116,28 @@ function Widget() {
       toast.error('Failed to copy');
     }
   };
+
+  const handleOpenUrl = (url) => {
+    const ua = navigator.userAgent;
+    const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
+
+    if (isSafari) {
+      // Safari → open same tab (popup blockers are strict)
+      window.location.replace(url);
+    } else {
+      // Others → open in new tab
+      window.open(url, '_blank');
+    }
+  };
+  const generateUrl = (key) => {
+    let data = script[key];
+    let url = `${data?.host}/widget?wid=${data?.wid}&key=${data?.apiKey}&c=${data.companyId}`;
+    return url;
+  };
+
   return (
     <>
-      <Typography as="h6" variant="h6">
+      <Typography as="p" color="text.primary" fontSize={'1.125rem'}>
         Widgets
       </Typography>
 
@@ -140,49 +149,33 @@ function Widget() {
                 <Typography as="p" variant="label1">
                   {item?.name}
                 </Typography>
-                {/* {script[item.name] && script[item.name]?.status ? (
+                {script[item.name] && script[item.name]?.status ? (
                   <Stack direction="row" gap={4}>
                     <Button
                       variant="outlined"
-                      color="error"
-                      onClick={() => changeWidgetStatus({ ...item, ...script[item.name] }, false)}
-                      disabled={statusLoading[index]}>
-                      De-activate {statusLoading[index + 1] && <CircularProgress size={15} />}
+                      size="small"
+                      onClick={() => handleOpenUrl(generateUrl(item.name))}>
+                      Open URL
                     </Button>
                     <Button
-                      variant="contained"
-                      onClick={() => reGenerateWidget({ ...item, ...script[item.name] })}
-                      disabled={saveLoading[index]}>
-                      Re-generate {saveLoading[index + 1] && <CircularProgress size={15} />}
+                      variant="outlined"
+                      size="small"
+                      onClick={() => handleCopy(generateUrl(item.name))}>
+                      Copy URL
                     </Button>
                   </Stack>
-                ) : script[item.name] && script[item.name]?.status === false ? (
-                  <Button
-                    variant="outlined"
-                    color="success"
-                    onClick={() => changeWidgetStatus({ ...item, ...script[item.name] }, true)}
-                    disabled={statusLoading[index]}>
-                    Activate {statusLoading[index + 1] && <CircularProgress size={15} />}
-                  </Button>
-                ) : (
-                  <Button
-                    variant="contained"
-                    onClick={() => generateWidget(item)}
-                    disabled={saveLoading[index]}>
-                    Generate widget {saveLoading[index + 1] && <CircularProgress size={15} />}
-                  </Button>
-                )} */}
+                ) : null}
               </Stack>
               {script[item.name] && (
                 <>
                   <Divider sx={{ marginBlock: '1.5rem' }} />
                   <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
                     <Box>
-                      <code ref={scriptRef}>{script[item.name]?.script}</code>
+                      <code ref={scriptRef}>{generatedScripts(item.name)}</code>
                     </Box>
                     <Box>
                       <Tooltip title="Click to copy" placement="top">
-                        <IconButton onClick={() => handleCopy(script[item.name]?.script)}>
+                        <IconButton onClick={() => handleCopy(generatedScripts(item.name))}>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width={28}
