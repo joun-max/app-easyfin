@@ -12,7 +12,7 @@ import {
 } from '@/services/api/private/Intigrations';
 import { AclSubjectEnum } from '@/configs/acl';
 import CompanySettings from '@/views/pages/settings/CompanySettings';
-
+import Widget from '@/views/pages/profile/Widget';
 
 function Settings(props) {
   const [value, setValue] = React.useState(0);
@@ -144,6 +144,25 @@ function Settings(props) {
                   }
             }
           />
+          <Tab
+            label={'Widgets'}
+            component={Link}
+            href="/settings/widgets"
+            {...a11yProps(3)}
+            sx={
+              downMd
+                ? {
+                    borderRight: value === 3 ? '2px solid #1976d2' : 'none',
+                    alignItems: 'start',
+                    textTransform: 'initial'
+                  }
+                : {
+                    borderBottom: value === 3 ? '2px solid #1976d2' : 'none',
+                    alignItems: 'start',
+                    textTransform: 'initial'
+                  }
+            }
+          />
         </Tabs>
         <TabPanel value={value} index={0}>
           <Intigrations loading={loading} integrations={integrations} />
@@ -153,6 +172,9 @@ function Settings(props) {
         </TabPanel>
         <TabPanel value={value} index={2}>
           <CompanySettings />
+        </TabPanel>
+        <TabPanel value={value} index={3}>
+          <Widget />
         </TabPanel>
       </Box>
     </>

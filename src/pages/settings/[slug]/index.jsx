@@ -8,6 +8,7 @@ import Translations from '@/layouts/components/Translations';
 import Page from '@/views/pages/activity/Page';
 import DocumentSettings from '@/views/pages/settings/DocumentSettings';
 import CompanySettings from '@/views/pages/settings/CompanySettings';
+import Widget from '@/views/pages/profile/Widget';
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
@@ -94,6 +95,25 @@ function SettingsSlug() {
                     }
               }
             />
+            <Tab
+              label={'Widgets'}
+              component={Link}
+              href="/settings/widgets"
+              {...a11yProps(2)}
+              sx={
+                downMd
+                  ? {
+                      borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
           </Tabs>
 
           <Box sx={{ flexGrow: 1, width: '100%' }}>
@@ -106,6 +126,9 @@ function SettingsSlug() {
             </TabPanel>
             <TabPanel value={tab} index={2}>
               <CompanySettings />
+            </TabPanel>
+            <TabPanel value={tab} index={3}>
+              <Widget/>
             </TabPanel>
           </Box>
         </Box>

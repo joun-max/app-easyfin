@@ -110,9 +110,9 @@ function Profile({ role }) {
                   <Link href="/profile/informationen">
                     <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
                   </Link> */}
-                  <Link href="/profile/widgets">
+                  {/* <Link href="/profile/widgets">
                     <Tab sx={{ height: '60px' }} label="Widgets" {...a11yProps(1)} />
-                  </Link>
+                  </Link> */}
                 </Tabs>
               </Box>
               <CustomTabPanel value={value} index={0}>
@@ -164,9 +164,9 @@ function Profile({ role }) {
                   <Typography variant="h4">Coming soon</Typography>
                 </AccordianComp>
               </CustomTabPanel> */}
-              <CustomTabPanel value={value} index={1}>
+              {/* <CustomTabPanel value={value} index={1}>
                 <Widget />
-              </CustomTabPanel>
+              </CustomTabPanel> */}
             </Box>
           </Card>
         </Box>
