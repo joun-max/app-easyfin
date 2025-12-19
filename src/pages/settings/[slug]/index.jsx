@@ -8,14 +8,11 @@ import Translations from '@/layouts/components/Translations';
 import Page from '@/views/pages/activity/Page';
 import DocumentSettings from '@/views/pages/settings/DocumentSettings';
 import CompanySettings from '@/views/pages/settings/CompanySettings';
-<<<<<<< HEAD
 import {
   EurospaceIntigrationLists,
   PC24IntigrationLists
 } from '@/services/api/private/Intigrations';
-=======
 import Widget from '@/views/pages/profile/Widget';
->>>>>>> demo-master
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
