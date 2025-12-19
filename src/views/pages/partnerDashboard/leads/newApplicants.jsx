@@ -201,7 +201,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       const sentFilters =
         Object.keys(filters).length > 0
           ? Object.entries(filters).reduce((acc, [key, value]) => {
-              
               if (key === 'advisor' && value?.includes?.('All')) {
                 acc[key] = [];
               } else {
@@ -211,7 +210,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
             }, {})
           : {};
 
-    
       loanApplicationApi(p + 1, q, sentFilters, limit ?? rowsPerPage)
         .then((res) => {
           if (res && res.success) {
@@ -361,7 +359,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   }, [reload]);
 
   useEffect(() => {
-    
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
       debouncedGetApplications(page);
@@ -1028,7 +1025,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                         </path>
                                       </g>
                                     </svg>{' '}
-                                    Export List
+                                    <Translations text="EXPORT_LIST" />
                                   </MenuItem>
                                 </Link>
                                 <MenuItem
@@ -1081,7 +1078,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     icon="icon-park-outline:switch"
                                     style={{ marginRight: '8px' }}
                                   />
-                                  Stage change
+                                  <Translations text="CHANGE_STAGE" />
                                 </MenuItem>
                                 <Link
                                   href={`${configs.api}/customers/${row?.id}/generate-pdf`}
@@ -1137,7 +1134,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     height="18px"
                                     style={{ marginRight: '8px' }}
                                   />{' '}
-                                  Archive
+                                  <Translations text="ARCHIVE" />
                                 </MenuItem>
                                 <MenuItem
                                   sx={{ color: '#f00', paddingLeft: '0.6rem' }}
@@ -1152,7 +1149,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     height="18px"
                                     style={{ marginRight: '8px' }}
                                   />{' '}
-                                  Delete
+                                  <Translations text="DELETE" />
                                 </MenuItem>
                               </Menu>
                             </Box>

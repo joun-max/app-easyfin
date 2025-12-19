@@ -295,7 +295,7 @@ const LoginNew = () => {
                   </Typography>
                   <Typography as="p" mb={3}>
                     <Translations text="AUTH.DONT_HAVE_ACCOUNT" />{' '}
-                    <Link href={`${configs.publicURL}/partner/signup`} className="no_styles">
+                    <Link href={`${configs.publicURL}/lizenzen`} className="no_styles">
                       <Typography as="span" color="primary.main">
                         <Translations text="AUTH.SIGNUP" />
                       </Typography>

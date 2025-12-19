@@ -37,6 +37,11 @@
   "TYPE_ATLEAT_3_LEATER": "Type at least 3 letters",
   "ENTER_CUSTOMER_ID": "Enter customer id",
   "NO_OPTIONS": "No options",
+  "SWITCH_ACCOUNT": "Switch account",
+  "ARCHIVE": "Archiv",
+  "DELETE": "löschen",
+  "CHANGE_STAGE": "Stage change ",
+  "EXPORT_LIST": "Export List  ",
   "AUTH": {
     "LOGIN": "Login",
     "RESET_LINK": "Reset link sent",
@@ -807,6 +812,7 @@
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Permission for partner to register their company",
     "PARTNER_INVITE_PERMISSION": "Permission for partner to invite it's own partners",
+    "SSO_PERMISSION": "Permission for partner to use integration SSO service",
     "WIDGET_PERMISSION": "Enable widget generation for partner",
     "BALUDIRKET_PERMISSION": "Enable blaudirket permission"
   },
