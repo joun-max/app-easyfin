@@ -496,7 +496,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                     size="small"
                     variant="outlined"
                     onClick={() => loginToEuropace(item)}
-                    disabled={item?.shared || false}>
+                    disabled={(item?.shared && !item?.ssoPermission) || false}>
                     <Icon
                       icon="uil:external-link-alt"
                       width="18"
@@ -642,7 +642,7 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
                     size="small"
                     variant="outlined"
                     onClick={() => loginToPC24(item)}
-                    disabled={item?.shared || false}>
+                    disabled={(item?.shared && !item?.ssoPermission) || false}>
                     <Icon
                       icon="uil:external-link-alt"
                       width="18"
