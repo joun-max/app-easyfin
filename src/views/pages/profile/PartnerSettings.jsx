@@ -32,6 +32,7 @@ function PartnerSettings({ permissions }) {
   const [widgetPermission, setWidgetPermission] = React.useState(
     permissions?.enableInvitePartner || false
   );
+  const [SSOPermission, setSSOPermission] = React.useState(permissions?.enableSSO || false);
   const [ep2List, setEp2List] = React.useState([]);
   const [pc24List, setPc24List] = React.useState([]);
   const [integrationPermission, setIntegrationPermission] = React.useState({
@@ -44,6 +45,7 @@ function PartnerSettings({ permissions }) {
     setAddCompanyPermission(permissions?.enableCompany || false);
     setSendInvitePermission(permissions?.enableInvitePartner || false);
     setWidgetPermission(permissions?.enableWidget || false);
+    setSSOPermission(permissions?.enableSSO || false);
     setIntegrationPermission({
       ep2: permissions?.ep2Integration || [],
       pc24: permissions?.pc24Integration || [],
@@ -60,6 +62,9 @@ function PartnerSettings({ permissions }) {
   };
   const handleWidgetPermission = (event, newAlignment) => {
     setWidgetPermission(newAlignment);
+  };
+  const handleSSOPermission = (event, newAlignment) => {
+    setSSOPermission(newAlignment);
   };
 
   const getEuropaceAccountList = () => {
@@ -140,6 +145,7 @@ function PartnerSettings({ permissions }) {
         enableCompany: addCompanyPermission,
         enableInvitePartner: sendInvitePermission,
         enableWidget: widgetPermission,
+        enableSSO: SSOPermission,
         ep2: integrationPermission?.ep2,
         pc24: integrationPermission?.pc24
       };
@@ -315,9 +321,84 @@ function PartnerSettings({ permissions }) {
       <Box py={4}>
         {(pc24List && Array.isArray(pc24List) && pc24List.length > 0) ||
         (ep2List && Array.isArray(ep2List) && ep2List.len > 0) ? (
-          <Typography as="h6" variant="h6">
-            Integrations permission
-          </Typography>
+          <>
+            <Typography as="h6" variant="h6">
+              Integrations permission
+            </Typography>
+
+            <Box mt={4}>
+              <Stack
+                direction={'column'}
+                alignItems={'start'}
+                justifyContent={'flex-start'}
+                gap={3}>
+                <Typography as="p" variant="label2">
+                  <Translations text="PARTNER.SSO_PERMISSION" />
+                </Typography>
+                <Box>
+                  {permissions ? (
+                    <ToggleButtonGroup
+                      size="small"
+                      value={SSOPermission}
+                      exclusive
+                      onChange={handleSSOPermission}
+                      aria-label="text SSOPermission">
+                      <ToggleButton
+                        value={true}
+                        aria-label="left aligned"
+                        sx={
+                          SSOPermission
+                            ? {
+                                padding: '3px 10px',
+                                textTransform: 'initial',
+                                background: '#1A83CB !important',
+                                color: '#fff !important',
+                                border: '1px solid rgb(34 34 34 / 37%)',
+                                minWidth: '75px'
+                              }
+                            : {
+                                padding: '3px 10px',
+                                textTransform: 'initial',
+                                border: '1px solid rgb(34 34 34 / 37%)',
+                                minWidth: '75px'
+                              }
+                        }
+                        // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                      >
+                        <Translations text="COMMON.YES" />
+                      </ToggleButton>
+                      <ToggleButton
+                        value={false}
+                        aria-label="centered"
+                        sx={
+                          !SSOPermission
+                            ? {
+                                padding: '3px 10px',
+                                textTransform: 'initial',
+                                background: '#1A83CB !important',
+                                color: '#fff !important',
+                                border: '1px solid rgb(34 34 34 / 37%)',
+                                minWidth: '75px'
+                              }
+                            : {
+                                padding: '3px 10px',
+                                textTransform: 'initial',
+                                border: '1px solid rgb(34 34 34 / 37%)',
+                                minWidth: '75px'
+                              }
+                        }
+                        // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                      >
+                        <Translations text="COMMON.NO" />
+                      </ToggleButton>
+                    </ToggleButtonGroup>
+                  ) : (
+                    <Skeleton animation width={150} height={60} />
+                  )}
+                </Box>
+              </Stack>
+            </Box>
+          </>
         ) : null}
 
         {ep2List && Array.isArray(ep2List) && ep2List.length > 0 && (

@@ -35,8 +35,13 @@
   "IMPORT": "Importieren",
   "CUSTOMER_IMPORTED_FROM": "Kunde importiert aus",
   "TYPE_ATLEAT_3_LEATER": "Geben Sie mindestens 3 Buchstaben ein",
-  "ENTER_CUSTOMER_ID":"Kunden-ID eingeben",
-  "NO_OPTIONS":"Keine Optionen",
+  "ENTER_CUSTOMER_ID": "Kunden-ID eingeben",
+  "NO_OPTIONS": "Keine Optionen",
+  "SWITCH_ACCOUNT": "Kontowechsel",
+  "ARCHIVE": "Archiv",
+  "DELETE": "löschen",
+  "CHANGE_STAGE": "Statuswechsel ",
+  "EXPORT_LIST": "Exportliste  ",
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",
@@ -823,6 +828,7 @@
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
     "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen",
+    "SSO_PERMISSION": "Erlaubnis für Partner zur Nutzung des Integrations-SSO-Dienstes",
     "WIDGET_PERMISSION": "Widget-Generierung für Partner aktivieren",
     "BALUDIRKET_PERMISSION": "blaudirket-Berechtigung aktivieren"
   },
