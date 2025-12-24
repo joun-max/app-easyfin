@@ -1,3 +1,4 @@
+import configs from '@/configs/config';
 import {
   changeStatus,
   getWidget,
@@ -38,6 +39,11 @@ const widgets = [
   {
     id: 4,
     name: 'BaufiSmart',
+    type: 'LEAD'
+  },
+  {
+    id: 5,
+    name: 'Project',
     type: 'LEAD'
   }
 ];
@@ -132,6 +138,12 @@ function WidgetGeneration() {
     } catch (err) {
       toast.error('Failed to copy');
     }
+  };
+
+  const generateProjectUrl = (key) => {
+    const data = script?.[key] || {};
+    let url = `${configs.publicURL}/customer/application/${data.wid}`;
+    return url;
   };
 
   const generatedScripts = (key) => {
@@ -254,30 +266,44 @@ function WidgetGeneration() {
                     <Button
                       variant="outlined"
                       size="small"
-                      onClick={() => handleOpenUrl(generateUrl(item.name))}>
+                      onClick={() =>
+                        handleOpenUrl(
+                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                        )
+                      }>
                       Open URL
                     </Button>
                     <Button
                       variant="outlined"
                       size="small"
-                      onClick={() => handleCopy(generateUrl(item.name))}>
+                      onClick={() =>
+                        handleCopy(
+                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                        )
+                      }>
                       Copy URL
                     </Button>
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      color="error"
-                      onClick={() => changeWidgetStatus({ ...item, ...script[item.name] }, false)}
-                      disabled={statusLoading[index]}>
-                      De-activate {statusLoading[index + 1] && <CircularProgress size={15} />}
-                    </Button>
-                    <Button
-                      size="small"
-                      variant="contained"
-                      onClick={() => reGenerateWidget({ ...item, ...script[item.name] })}
-                      disabled={saveLoading[index]}>
-                      Re-generate {saveLoading[index + 1] && <CircularProgress size={15} />}
-                    </Button>
+                    {item?.id !== 5 && (
+                      <>
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          color="error"
+                          onClick={() =>
+                            changeWidgetStatus({ ...item, ...script[item.name] }, false)
+                          }
+                          disabled={statusLoading[index]}>
+                          De-activate {statusLoading[index + 1] && <CircularProgress size={15} />}
+                        </Button>
+                        <Button
+                          size="small"
+                          variant="contained"
+                          onClick={() => reGenerateWidget({ ...item, ...script[item.name] })}
+                          disabled={saveLoading[index]}>
+                          Re-generate {saveLoading[index + 1] && <CircularProgress size={15} />}
+                        </Button>
+                      </>
+                    )}
                   </Stack>
                 ) : script[item.name] && script[item.name]?.status === false ? (
                   <Button
@@ -329,12 +355,21 @@ function WidgetGeneration() {
                           react
                         </Typography> */}
                       </Stack>
-                      <code ref={scriptRef}>
-                        {sourceCodeFor === 'html' && generatedScripts(item.name)}
-                        {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
-                        {/* {generatedScripts(item.name)} */}
-                        {/* {script[item.name]?.script} */}
-                      </code>
+                      {item?.id === 5 ? (
+                        <code ref={scriptRef}>
+                          {sourceCodeFor === 'html' && generateProjectUrl(item.name)}
+                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
+                          {/* {generatedScripts(item.name)} */}
+                          {/* {script[item.name]?.script} */}
+                        </code>
+                      ) : (
+                        <code ref={scriptRef}>
+                          {sourceCodeFor === 'html' && generatedScripts(item.name)}
+                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
+                          {/* {generatedScripts(item.name)} */}
+                          {/* {script[item.name]?.script} */}
+                        </code>
+                      )}
                     </Box>
                     <Box>
                       <Tooltip title="Click to copy" placement="top">
@@ -342,7 +377,9 @@ function WidgetGeneration() {
                           onClick={() =>
                             handleCopy(
                               sourceCodeFor === 'html'
-                                ? generatedScripts(item.name)
+                                ? item?.id === 5
+                                  ? generateProjectUrl(item.name)
+                                  : generatedScripts(item.name)
                                 : generateForReact(item.name)
                             )
                           }>

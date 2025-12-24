@@ -1,3 +1,4 @@
+import configs from '@/configs/config';
 import { useAuth } from '@/hooks/useAuth';
 import {
   changeStatus,
@@ -39,6 +40,11 @@ const widgets = [
     id: 4,
     name: 'BaufiSmart',
     type: 'LEAD'
+  },
+  {
+    id: 5,
+    name: 'Project',
+    type: 'LEAD'
   }
 ];
 
@@ -51,6 +57,12 @@ function Widget() {
   useEffect(() => {
     widgets.map((item) => setSaveLoading((prev) => ({ ...prev, [item.name]: false })));
   }, []);
+
+  const generateProjectUrl = (key) => {
+    const data = script?.[key] || {};
+    let url = `${configs.publicURL}/customer/application/${data.wid}`;
+    return url;
+  };
 
   const generatedScripts = (key) => {
     const data = script?.[key] || {};
@@ -154,13 +166,21 @@ function Widget() {
                     <Button
                       variant="outlined"
                       size="small"
-                      onClick={() => handleOpenUrl(generateUrl(item.name))}>
+                      onClick={() =>
+                        handleOpenUrl(
+                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                        )
+                      }>
                       Open URL
                     </Button>
                     <Button
                       variant="outlined"
                       size="small"
-                      onClick={() => handleCopy(generateUrl(item.name))}>
+                      onClick={() =>
+                        handleCopy(
+                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                        )
+                      }>
                       Copy URL
                     </Button>
                   </Stack>
@@ -171,7 +191,22 @@ function Widget() {
                   <Divider sx={{ marginBlock: '1.5rem' }} />
                   <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
                     <Box>
-                      <code ref={scriptRef}>{generatedScripts(item.name)}</code>
+                      {item?.id === 5 ? (
+                        <code ref={scriptRef}>
+                          {generateProjectUrl(item.name)}
+                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
+                          {/* {generatedScripts(item.name)} */}
+                          {/* {script[item.name]?.script} */}
+                        </code>
+                      ) : (
+                        <code ref={scriptRef}>
+                          {generatedScripts(item.name)}
+                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
+                          {/* {generatedScripts(item.name)} */}
+                          {/* {script[item.name]?.script} */}
+                        </code>
+                      )}
+                      {/* <code ref={scriptRef}>{generatedScripts(item.name)}</code> */}
                     </Box>
                     <Box>
                       <Tooltip title="Click to copy" placement="top">

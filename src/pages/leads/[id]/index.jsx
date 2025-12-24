@@ -1,6 +1,6 @@
 import { AclSubjectEnum } from '@/configs/acl';
 import Translations from '@/layouts/components/Translations';
-import { CreateLoanApplicationApi } from '@/services/api/private';
+import { CreateLoanApplicationApi, saveLoanApplicationApi } from '@/services/api/private';
 import { leadDetails } from '@/services/api/private/leads';
 import { createNewCustomer } from '@/services/api/private/Customer';
 import { leadEnum } from '@/utils/LoanAppEnums';
@@ -13,6 +13,7 @@ import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import BaufiSmart from '@/views/pages/lead/BaufiSmart';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import Project from '@/views/pages/lead/Project';
 
 const LeadDetails = () => {
   const [loading, setLoading] = useState(true);
@@ -61,11 +62,15 @@ const LeadDetails = () => {
     }
   };
 
-  const addLoanapp = async (data, customerId) => {
+  const addLoanapp = async (data, customerId, rawData = null) => {
     CreateLoanApplicationApi(customerId, data)
-      .then((res) => {
+      .then(async (res) => {
         if (res && res.success) {
-          m;
+          console.log(res);
+          let loanAppid = res?.data?.id;
+          if (loanAppid && rawData) {
+            let update = await saveLoanApplicationApi(loanAppid, rawData);
+          }
           toast.success('Loan application created successfully', {
             position: toast.POSITION.BOTTOM_LEFT
           });
@@ -150,6 +155,15 @@ const LeadDetails = () => {
           {details.type === leadEnum.BAUFISMART && (
             <ErrorBoundary>
               <BaufiSmart
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
+          )}
+          {details.type === leadEnum.PROJECT && (
+            <ErrorBoundary>
+              <Project
                 details={details}
                 convertCustomer={convertCustomer}
                 addLoanapp={addLoanapp}
