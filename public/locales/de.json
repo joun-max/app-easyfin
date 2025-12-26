@@ -862,6 +862,8 @@
     "STEP": "Schritt",
     "NEW_CUSTOMER": "neuen Kunden hinzugefügt",
     "NEW_CUSTOMER_EP2": "Kunden aus Europace2 importiert",
+    "NEW_CUSTOMER_BD": "Kunden aus Blau Direkt importiert",
+    "NEW_CUSTOMER_PC24": "Kunden aus procheck24 importiert",
     "ADDRESS_ADDED": "haben eine Adresse eines Kunden hinzugefügt",
     "EDITED_CUSTOMER": "die Adresse eines Kunden aktualisiert haben",
     "DELETED_ADDRESS": "eine Kundenadresse gelöscht haben",
@@ -870,6 +872,7 @@
     "DELETED_CONTACT": "einen Kundenkontakt gelöscht haben",
     "PROJECT_ADDED": "haben ein Kundenprojekt hinzugefügt",
     "PROJECT_DELETED": "ein Projekt eines Kunden gelöscht haben",
+    "CUSTOMER_DELETED": "einen Kunden gelöscht haben",
     "INTEGRATION_ADD": "Initiierte Europace2-Integration mit dem Namen",
     "CREATED_EP2": "Europace2-Integration hinzugefügt mit dem Namen",
     "FAILED_EP2": "Versuchte Europace2-Integration namens",
@@ -877,5 +880,5 @@
     "PC24_CREATED": "Hinzufügung der Procheck24-Integration mit dem Namen",
     "PC24_FAILED": "Versuchte Procheck24-Integration namens"
   },
-  "NOT_EXPORTED_YET":"Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert."
+  "NOT_EXPORTED_YET": "Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert."
 }

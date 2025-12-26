@@ -235,102 +235,94 @@ const MaklerDashboard = ({ role }) => {
                     overflowX: 'hidden',
                     overflowY: 'scroll'
                   }}>
-                  {integrations && Object.keys(integrations).length > 0 && (
-                    <>
-                      {Object.keys(integrations).map((item, key) => {
-                        return (
-                          <>
-                            <Box
-                              key={item}
-                              sx={{
-                                margin: 2,
-                                marginBottom: '1rem',
-                                borderRadius: 1,
-                                background: '#f6f6f6'
-                              }}>
-                              <Stack
-                                direction={'row'}
-                                justifyContent={'space-between'}
+                  {integrations['ep2'] &&
+                    Array.isArray(integrations['ep2']) &&
+                    integrations['ep2'].length === 0 &&
+                    integrations['pc24'] &&
+                    Array.isArray(integrations['pc24']) &&
+                    integrations['pc24'].length === 0 && (
+                      <Stack
+                        direction={'column'}
+                        justifyContent={'center'}
+                        alignItems={'center'}
+                        height={'215px'}>
+                        <Typography as="p" variant="h5">
+                          Keine kurzen Links
+                        </Typography>
+                      </Stack>
+                    )}
+                  {integrations &&
+                    Object.keys(integrations).length > 0 &&
+                    ((integrations['ep2'] &&
+                      Array.isArray(integrations['ep2']) &&
+                      integrations['ep2'].length > 0) ||
+                      (integrations['pc24'] &&
+                        Array.isArray(integrations['pc24']) &&
+                        integrations['pc24'].length > 0)) && (
+                      <>
+                        {Object.keys(integrations).map((item, key) => {
+                          if (integrations[item].length === 0) return null;
+                          return (
+                            <>
+                              <Box
+                                key={item}
                                 sx={{
-                                  cursor: 'pointer',
-                                  padding: '8px 12px',
-                                  background: collaped?.[item] ? '#edfbed' : 'transparent',
-                                  position: collaped?.[item] ? 'sticky' : 'relative',
-                                  top: collaped?.[item] ? '0' : '0',
-                                  zIndex: 10,
-                                  boxShadow: collaped?.[item]
-                                    ? '0px 5px 5px 0px #bdbbbb'
-                                    : '0px 5px 7px 0px transparent'
-                                }}
-                                onClick={() => handleCollapse(item)}>
-                                <Box>
-                                  <Typography as="h6" variant="h6">
-                                    {getintegrationName(item)}
-                                  </Typography>
-                                </Box>
-                                <Box>
-                                  <svg
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    width={20}
-                                    height={20}
-                                    viewBox="0 0 20 20"
-                                    style={
-                                      collaped?.[item]
-                                        ? {
-                                            transform: 'rotate(180deg)',
-                                            transition: '0.2s ease-in-out'
-                                          }
-                                        : { transition: '0.2s ease-in-out' }
-                                    }>
-                                    <g fill="currentColor">
-                                      <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
-                                      <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
-                                    </g>
-                                  </svg>
-                                </Box>
-                              </Stack>
+                                  margin: 2,
+                                  marginBottom: '1rem',
+                                  borderRadius: 1,
+                                  background: '#f6f6f6'
+                                }}>
+                                <Stack
+                                  direction={'row'}
+                                  justifyContent={'space-between'}
+                                  sx={{
+                                    cursor: 'pointer',
+                                    padding: '8px 12px',
+                                    background: collaped?.[item] ? '#edfbed' : 'transparent',
+                                    position: collaped?.[item] ? 'sticky' : 'relative',
+                                    top: collaped?.[item] ? '0' : '0',
+                                    zIndex: 10,
+                                    boxShadow: collaped?.[item]
+                                      ? '0px 5px 5px 0px #bdbbbb'
+                                      : '0px 5px 7px 0px transparent'
+                                  }}
+                                  onClick={() => handleCollapse(item)}>
+                                  <Box>
+                                    <Typography as="h6" variant="h6">
+                                      {getintegrationName(item)}
+                                    </Typography>
+                                  </Box>
+                                  <Box>
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width={20}
+                                      height={20}
+                                      viewBox="0 0 20 20"
+                                      style={
+                                        collaped?.[item]
+                                          ? {
+                                              transform: 'rotate(180deg)',
+                                              transition: '0.2s ease-in-out'
+                                            }
+                                          : { transition: '0.2s ease-in-out' }
+                                      }>
+                                      <g fill="currentColor">
+                                        <path d="m16.64 8.268l-6 5c-1.024.854-2.304-.683-1.28-1.536l6-5c1.024-.854 2.305.683 1.28 1.536"></path>
+                                        <path d="m4.64 6.732l6 5c1.024.853-.256 2.39-1.28 1.536l-6-5c-1.024-.853.256-2.39 1.28-1.536"></path>
+                                      </g>
+                                    </svg>
+                                  </Box>
+                                </Stack>
 
-                              <Collapse in={collaped?.[item]}>
-                                {quickLinkVomponent(item, integrations?.[item])}
-                              </Collapse>
-                            </Box>
-                          </>
-                        );
-                      })}
-                    </>
-                  )}
-
-                  {/* {integrations &&
-                    integrations?.ep2 &&
-                    Array.isArray(integrations?.ep2) &&
-                    integrations?.ep2.length === 0 &&
-                    integrations?.pc24 &&
-                    Array.isArray(integrations?.pc24) &&
-                    integrations?.pc24.length === 0 && (
-                      <Box
-                        sx={{
-                          position: 'absolute',
-                          top: '50%',
-                          left: '50%',
-                          transform: 'translate(-50%,-50%)'
-                        }}>
-                        <Link href="/settings">
-                          <Button variant="contained">
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width={20}
-                              height={20}
-                              viewBox="0 0 16 16"
-                              style={{ marginRight: '8px' }}>
-                              <path
-                                fill="currentColor"
-                                d="M9 3a1 1 0 0 0-2 0v4H3a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0V9h4a1 1 0 0 0 0-2H9z"></path>
-                            </svg>
-                            Add integrations
-                          </Button>
-                        </Link>
-                      </Box>
-                    )} */}
+                                <Collapse in={collaped?.[item]}>
+                                  {quickLinkVomponent(item, integrations?.[item])}
+                                </Collapse>
+                              </Box>
+                            </>
+                          );
+                        })}
+                      </>
+                    )}
                 </Box>
               )}
 
