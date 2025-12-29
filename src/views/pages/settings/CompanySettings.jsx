@@ -1,11 +1,13 @@
 import Translations from '@/layouts/components/Translations';
 import ProCheckKeyForm from '@/views/components/molecules/ProCheckKeyForm';
-import { Button, Grid, Stack, TextField, Typography, Box, Paper, Skeleton } from '@mui/material';
+import {  Grid, Stack,  Typography, Box, Paper, Skeleton } from '@mui/material';
 import React, { useEffect } from 'react';
 import BrandingSettings from '../dashboard/company/BrandingSettings';
 import { getCompanySettings } from '@/services/api/private/settings';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFetchLoading, setSettings } from '@/redux/slices/settingSlice';
+import SmtpSettings from './SmtpSettings';
+import { ToastContainer } from 'react-toastify';
 
 function CompanySettings() {
   const dispatch = useDispatch();
@@ -19,7 +21,8 @@ function CompanySettings() {
         dispatch(
           setSettings({
             procheck24Key: settings?.procheck24?.key,
-            procheck24KeyStatus: settings?.procheck24?.status
+            procheck24KeyStatus: settings?.procheck24?.status,
+            smtp: settings?.smtp
           })
         );
       }
@@ -59,7 +62,11 @@ function CompanySettings() {
             <ProCheckKeyForm />
           )}
         </Box>
+        <Box mt={6} component={Paper} p={4}>
+          <SmtpSettings />
+        </Box>
       </Grid>
+      <ToastContainer position="bottom-left" />
     </Grid>
   );
 }

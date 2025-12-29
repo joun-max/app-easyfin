@@ -115,13 +115,31 @@ function PartnerSettings({ permissions }) {
     let isActive = splitValue[1];
     if (isActive === 'true') {
       let ep2PrevArry = [...integrationPermission?.ep2];
-      ep2PrevArry.push(id);
+      ep2PrevArry.push({
+        integrationId: id,
+        enableSSO: false
+      });
       setIntegrationPermission((prev) => ({ ...prev, ep2: ep2PrevArry }));
     } else {
       let ep2PrevArry = [...integrationPermission?.ep2];
-      let newArry = ep2PrevArry.filter((item) => item !== id);
+      let newArry = ep2PrevArry.filter((item) => item.integrationId !== id);
       setIntegrationPermission((prev) => ({ ...prev, ep2: newArry }));
     }
+  };
+  const addEp2SSOPermissionChange = (event, newValue) => {
+    let splitValue = newValue.split(':');
+    let id = splitValue[0];
+    let isActive = splitValue[1];
+    let ssoVal = isActive === 'true';
+
+    let ep2PrevArry = [...integrationPermission?.ep2];
+    let newChangesArr = ep2PrevArry.map((item) => {
+      if (item?.integrationId === id) {
+        item.enableSSO = ssoVal;
+      }
+      return item;
+    });
+    setIntegrationPermission((prev) => ({ ...prev, ep2: newChangesArr }));
   };
   const addPc24PermissionChange = (event, newValue) => {
     let splitValue = newValue.split(':');
@@ -129,13 +147,32 @@ function PartnerSettings({ permissions }) {
     let isActive = splitValue[1];
     if (isActive === 'true') {
       let ep2PrevArry = [...integrationPermission?.pc24];
-      ep2PrevArry.push(id);
+      ep2PrevArry.push({
+        integrationId: id,
+        enableSSO: false
+      });
       setIntegrationPermission((prev) => ({ ...prev, pc24: ep2PrevArry }));
     } else {
       let ep2PrevArry = [...integrationPermission?.pc24];
-      let newArry = ep2PrevArry.filter((item) => item !== id);
+      let newArry = ep2PrevArry.filter((item) => item.integrationId !== id);
       setIntegrationPermission((prev) => ({ ...prev, pc24: newArry }));
     }
+  };
+
+  const addPc24SSOPermissionChange = (event, newValue) => {
+    let splitValue = newValue.split(':');
+    let id = splitValue[0];
+    let isActive = splitValue[1];
+    let ssoVal = isActive === 'true';
+
+    let pc24PrevArry = [...integrationPermission?.pc24];
+    let newChangesArr = pc24PrevArry.map((item) => {
+      if (item?.integrationId === id) {
+        item.enableSSO = ssoVal;
+      }
+      return item;
+    });
+    setIntegrationPermission((prev) => ({ ...prev, pc24: newChangesArr }));
   };
 
   const saveSettings = async () => {
@@ -319,88 +356,6 @@ function PartnerSettings({ permissions }) {
       <Divider my={4} />
 
       <Box py={4}>
-        {(pc24List && Array.isArray(pc24List) && pc24List.length > 0) ||
-        (ep2List && Array.isArray(ep2List) && ep2List.len > 0) ? (
-          <>
-            <Typography as="h6" variant="h6">
-              Integrations permission
-            </Typography>
-
-            <Box mt={4}>
-              <Stack
-                direction={'column'}
-                alignItems={'start'}
-                justifyContent={'flex-start'}
-                gap={3}>
-                <Typography as="p" variant="label2">
-                  <Translations text="PARTNER.SSO_PERMISSION" />
-                </Typography>
-                <Box>
-                  {permissions ? (
-                    <ToggleButtonGroup
-                      size="small"
-                      value={SSOPermission}
-                      exclusive
-                      onChange={handleSSOPermission}
-                      aria-label="text SSOPermission">
-                      <ToggleButton
-                        value={true}
-                        aria-label="left aligned"
-                        sx={
-                          SSOPermission
-                            ? {
-                                padding: '3px 10px',
-                                textTransform: 'initial',
-                                background: '#1A83CB !important',
-                                color: '#fff !important',
-                                border: '1px solid rgb(34 34 34 / 37%)',
-                                minWidth: '75px'
-                              }
-                            : {
-                                padding: '3px 10px',
-                                textTransform: 'initial',
-                                border: '1px solid rgb(34 34 34 / 37%)',
-                                minWidth: '75px'
-                              }
-                        }
-                        // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-                      >
-                        <Translations text="COMMON.YES" />
-                      </ToggleButton>
-                      <ToggleButton
-                        value={false}
-                        aria-label="centered"
-                        sx={
-                          !SSOPermission
-                            ? {
-                                padding: '3px 10px',
-                                textTransform: 'initial',
-                                background: '#1A83CB !important',
-                                color: '#fff !important',
-                                border: '1px solid rgb(34 34 34 / 37%)',
-                                minWidth: '75px'
-                              }
-                            : {
-                                padding: '3px 10px',
-                                textTransform: 'initial',
-                                border: '1px solid rgb(34 34 34 / 37%)',
-                                minWidth: '75px'
-                              }
-                        }
-                        // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-                      >
-                        <Translations text="COMMON.NO" />
-                      </ToggleButton>
-                    </ToggleButtonGroup>
-                  ) : (
-                    <Skeleton animation width={150} height={60} />
-                  )}
-                </Box>
-              </Stack>
-            </Box>
-          </>
-        ) : null}
-
         {ep2List && Array.isArray(ep2List) && ep2List.length > 0 && (
           <Box my={5} component={Paper} p={6}>
             <Typography as="p" variant="label2">
@@ -410,33 +365,58 @@ function PartnerSettings({ permissions }) {
               {ep2List &&
                 Array.isArray(ep2List) &&
                 ep2List.map((ep2) => {
-                  let value = integrationPermission?.ep2.includes(ep2?._id)
-                    ? `${ep2?._id}:true`
+                  let isShared = integrationPermission?.ep2.find(
+                    (item) => item.integrationId === ep2?._id
+                  );
+                  let value = isShared ? `${ep2?._id}:true` : `${ep2?._id}:false`;
+                  let ssoValue = isShared
+                    ? isShared?.enableSSO
+                      ? `${ep2?._id}:true`
+                      : `${ep2?._id}:false`
                     : `${ep2?._id}:false`;
 
                   return (
-                    <Stack
-                      key={`ep2_${ep2?._id}`}
-                      component={Paper}
-                      padding="12px 18px"
-                      direction={'row'}
-                      gap={1}
-                      my={4}
-                      justifyContent={'space-between'}
-                      alignItems={'center'}>
-                      <Box>
-                        <Typography as="p" variant="h6" fontWeight={400}>
-                          {ep2?.settings?.label}
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <ConditionButton
-                          value={value}
-                          onChange={addEp2PermissionChange}
-                          id={ep2?._id}
-                        />
-                      </Box>
-                    </Stack>
+                    <Box component={Paper} key={`ep2_${ep2?._id}`}>
+                      <Stack
+                        padding="12px 18px"
+                        direction={'row'}
+                        gap={1}
+                        my={4}
+                        justifyContent={'space-between'}
+                        alignItems={'center'}>
+                        <Box>
+                          <Typography as="p" variant="h6" fontWeight={400}>
+                            {ep2?.settings?.label}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <ConditionButton
+                            value={value}
+                            onChange={addEp2PermissionChange}
+                            id={ep2?._id}
+                          />
+                        </Box>
+                      </Stack>
+                      {isShared && (
+                        <Stack
+                          padding="12px 18px"
+                          direction={'column'}
+                          alignItems={'start'}
+                          justifyContent={'flex-start'}
+                          gap={3}>
+                          <Typography as="p" variant="label2">
+                            <Translations text="PARTNER.SSO_PERMISSION" />
+                          </Typography>
+                          <Box>
+                            <ConditionButton
+                              value={ssoValue}
+                              onChange={addEp2SSOPermissionChange}
+                              id={ep2?._id}
+                            />
+                          </Box>
+                        </Stack>
+                      )}
+                    </Box>
                   );
                 })}
             </Box>
@@ -452,36 +432,61 @@ function PartnerSettings({ permissions }) {
               {pc24List &&
                 Array.isArray(pc24List) &&
                 pc24List.map((pc24) => {
-                  let value = integrationPermission?.pc24.includes(pc24?._id)
-                    ? `${pc24?._id}:true`
+                  let isShared = integrationPermission?.pc24.find(
+                    (item) => item.integrationId === pc24?._id
+                  );
+                  let value = isShared ? `${pc24?._id}:true` : `${pc24?._id}:false`;
+                  let ssoValue = isShared
+                    ? isShared?.enableSSO
+                      ? `${pc24?._id}:true`
+                      : `${pc24?._id}:false`
                     : `${pc24?._id}:false`;
 
                   return (
-                    <Stack
-                      key={`pc24${pc24?._id}`}
-                      component={Paper}
-                      padding="12px 18px"
-                      direction={'row'}
-                      gap={1}
-                      my={4}
-                      justifyContent={'space-between'}
-                      alignItems={'center'}>
-                      <Box>
-                        <Typography as="p" variant="h6" fontWeight={400}>
-                          {pc24?.name}{' '}
-                          <Typography as="span" variant="label4">
-                            ({pc24?.value})
+                    <Box component={Paper} key={`pc24${pc24?._id}`}>
+                      <Stack
+                        padding="12px 18px"
+                        direction={'row'}
+                        gap={1}
+                        my={4}
+                        justifyContent={'space-between'}
+                        alignItems={'center'}>
+                        <Box>
+                          <Typography as="p" variant="h6" fontWeight={400}>
+                            {pc24?.name}{' '}
+                            <Typography as="span" variant="label4">
+                              ({pc24?.value})
+                            </Typography>
                           </Typography>
-                        </Typography>
-                      </Box>
-                      <Box>
-                        <ConditionButton
-                          value={value}
-                          onChange={addPc24PermissionChange}
-                          id={pc24?._id}
-                        />
-                      </Box>
-                    </Stack>
+                        </Box>
+                        <Box>
+                          <ConditionButton
+                            value={value}
+                            onChange={addPc24PermissionChange}
+                            id={pc24?._id}
+                          />
+                        </Box>
+                      </Stack>
+                      {isShared && (
+                        <Stack
+                          padding="12px 18px"
+                          direction={'column'}
+                          alignItems={'start'}
+                          justifyContent={'flex-start'}
+                          gap={3}>
+                          <Typography as="p" variant="label2">
+                            <Translations text="PARTNER.SSO_PERMISSION" />
+                          </Typography>
+                          <Box>
+                            <ConditionButton
+                              value={ssoValue}
+                              onChange={addPc24SSOPermissionChange}
+                              id={pc24?._id}
+                            />
+                          </Box>
+                        </Stack>
+                      )}
+                    </Box>
                   );
                 })}
             </Box>

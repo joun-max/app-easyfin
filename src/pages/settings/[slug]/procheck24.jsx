@@ -360,7 +360,6 @@ const ProCheck24 = () => {
                               direction="column"
                               alignItems="start"
                               gap={'2px'}
-                              
                               sx={{
                                 padding: '1.5rem 1.5rem 1rem 1.5rem'
                               }}>
@@ -370,7 +369,7 @@ const ProCheck24 = () => {
                                   justifyContent: 'space-between',
                                   alignItems: 'center',
                                   gap: '10px',
-                                  width:'100%'
+                                  width: '100%'
                                 }}>
                                 <Typography as="p" variant="h5" sx={{ width: 'fit-content' }}>
                                   {item?.name}
@@ -424,7 +423,7 @@ const ProCheck24 = () => {
                                   <Button
                                     size="small"
                                     variant="outlined"
-                                    disabled={item?.shared || false}
+                                    disabled={(item?.shared && !item?.ssoPermission) || false}
                                     onClick={() => loginToPC24(item)}>
                                     <Icon
                                       icon="uil:external-link-alt"

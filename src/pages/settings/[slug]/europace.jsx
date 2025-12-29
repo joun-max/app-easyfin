@@ -417,7 +417,7 @@ const Europace = () => {
                                   <Button
                                     size="small"
                                     variant="outlined"
-                                    disabled={item?.shared || false}
+                                    disabled={(item?.shared && !item?.ssoPermission) || false}
                                     onClick={() => loginToEuropace(item)}>
                                     <Icon
                                       icon="uil:external-link-alt"

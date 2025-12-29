@@ -95,6 +95,10 @@
     "ACTIVE_LIST": "Aktive Liste",
     "REQUEST_LIST": "Anforderungsliste",
     "REPORTS": "Berichte",
+    "COMPANY_profile": "Unternehmensprofil",
+    "MY_PROFILE": "Mein Profil",
+    "WORKFLOW": "Arbeitsablauf",
+    "RECOMMENDED_EASYFIN": "Empfehlen Sie Easyfin weiter",
     "REPORTS_MENU": {
       "PRODUCTIVITY": "Produktivität",
       "COMMISSION": "Provision",
@@ -125,6 +129,7 @@
     }
   },
   "COMMON": {
+    "LOGOUT": "Ausloggen",
     "HERR": "Herr",
     "FRAU": "Frau",
     "FIRST_NAME": "Vorname",
@@ -146,6 +151,7 @@
     "NEW": "einladen",
     "SEARCH": "Suchen",
     "COMPANY": "Unternehmen",
+    "NO_ROWS": "Keine Zeilen",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -880,5 +886,16 @@
     "PC24_CREATED": "Hinzufügung der Procheck24-Integration mit dem Namen",
     "PC24_FAILED": "Versuchte Procheck24-Integration namens"
   },
-  "NOT_EXPORTED_YET": "Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert."
+  "NOT_EXPORTED_YET": "Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert.",
+  "SETTINGS": {
+    "EMAIL_BOX": "E-Mail Postfach",
+    "OUTGOING_MAIL_SERVER": "Postausgangsserver (SMTP)",
+    "HOST": "Host",
+    "PORT": "Port",
+    "ENCRYPTION": "Verschlüsselung",
+    "USERNAME": "Benutzername",
+    "PASSWORD": "Passwort",
+    "TEST_CONNECTION": "Verbindung testen",
+    "NONE": "Keiner"
+  }
 }
