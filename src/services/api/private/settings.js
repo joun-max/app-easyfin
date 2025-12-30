@@ -1,6 +1,7 @@
 import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
 import api from '@/libs/axios';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 // Common options for axios requests
 const getAxiosOptions = () => ({
@@ -21,6 +22,25 @@ export const getCompanySettings = (id) => {
 
   return api
     .get(`${configs.api}/company/settings`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      if (err.response) {
+        return err.response.data;
+      } else {
+        return { code: 500 };
+      }
+    });
+};
+export const getPartnerSettings = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .get(`${configs.api}/partners/settings`, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {
@@ -148,16 +168,25 @@ export const getWidget = (id) => {
       }
     });
 };
-export const saveSmptSettings = (data) => {
+export const saveSmptSettings = (data, role) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
-
+  let url;
+  let sendData;
+  if (role?.role === UserRoleEnum.OWNER) {
+    url = `${configs.api}/settings/smpt/save`;
+    sendData = { smtp: data };
+  }
+  if (role?.role === UserRoleEnum.MAKLER) {
+    url = `${configs.api}/partner/${role?.roleId}/settings/update`;
+    sendData = { type: 'SMTP', smtp: data };
+  }
   return api
-    .post(`${configs.api}/settings/smpt/save`, { smtp: data }, options)
+    .post(url, sendData, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {

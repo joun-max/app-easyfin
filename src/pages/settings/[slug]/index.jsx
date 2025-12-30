@@ -13,13 +13,14 @@ import {
   PC24IntigrationLists
 } from '@/services/api/private/Intigrations';
 import Widget from '@/views/pages/profile/Widget';
+import SmtpSettings from '@/views/pages/settings/SmtpSettings';
 
 function SettingsSlug() {
   const [loading, setLoading] = React.useState(true);
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity', 'company', 'widgets'];
+  const tabs = ['integrations', 'activity', 'company', 'widgets', 'smtp'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
   const [loadingI, setLoadingI] = React.useState({ europace: true, pc24: true });
   const [integrations, setIntegration] = React.useState({
@@ -152,6 +153,25 @@ function SettingsSlug() {
               label={'Widgets'}
               component={Link}
               href="/settings/widgets"
+              {...a11yProps(4)}
+              sx={
+                downMd
+                  ? {
+                      borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
+            <Tab
+              label={<Translations text="SETTINGS.EMAIL_BOX" />}
+              component={Link}
+              href="/settings/smtp"
               {...a11yProps(2)}
               sx={
                 downMd
@@ -182,6 +202,9 @@ function SettingsSlug() {
           </TabPanel>
           <TabPanel value={tab} index={3}>
             <Widget />
+          </TabPanel>
+          <TabPanel value={tab} index={4}>
+            <SmtpSettings />
           </TabPanel>
         </Box>
       ) : (

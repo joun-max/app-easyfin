@@ -1,21 +1,29 @@
 import Translations from '@/layouts/components/Translations';
 import ProCheckKeyForm from '@/views/components/molecules/ProCheckKeyForm';
-import {  Grid, Stack,  Typography, Box, Paper, Skeleton } from '@mui/material';
+import { Grid, Stack, Typography, Box, Paper, Skeleton } from '@mui/material';
 import React, { useEffect } from 'react';
 import BrandingSettings from '../dashboard/company/BrandingSettings';
-import { getCompanySettings } from '@/services/api/private/settings';
+import { getCompanySettings, getPartnerSettings } from '@/services/api/private/settings';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFetchLoading, setSettings } from '@/redux/slices/settingSlice';
-import SmtpSettings from './SmtpSettings';
+
 import { ToastContainer } from 'react-toastify';
+import { useAuth } from '@/hooks/useAuth';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 function CompanySettings() {
   const dispatch = useDispatch();
+  const { user } = useAuth();
   const { fetchLoading } = useSelector((state) => state.settings);
   const getSettings = async () => {
     dispatch(setFetchLoading(true));
     try {
-      let res = await getCompanySettings();
+      let res;
+      if (user.role === UserRoleEnum.OWNER) {
+        res = await getCompanySettings();
+      } else if (UserRoleEnum.MAKLER === user?.role) {
+        res = await getPartnerSettings();
+      }
       if (res && res.success) {
         let settings = res?.data?.settings;
         dispatch(
@@ -61,9 +69,6 @@ function CompanySettings() {
           ) : (
             <ProCheckKeyForm />
           )}
-        </Box>
-        <Box mt={6} component={Paper} p={4}>
-          <SmtpSettings />
         </Box>
       </Grid>
       <ToastContainer position="bottom-left" />

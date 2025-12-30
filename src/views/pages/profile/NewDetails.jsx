@@ -11,23 +11,18 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-import Image from 'next/image';
+
 import React, { useEffect, useState } from 'react';
-import DefaultProfile from '@/images/default/defaultProfile.png';
-import moment from '@/utils/momentWithLocale';
+
 import { Icon } from '@iconify/react';
 import { formatAddress } from '@/utils/hepler';
 import PersonalInfo from './partnerDetails/PersonalInfo';
 import ErrorBoundary from '@/services/ErrorBoundary';
-import Link from 'next/link';
-import { ta } from 'date-fns/locale';
-import Qualification from './partnerDetails/Qualification';
-import SteuerInformation from './partnerDetails/SteuerInformation';
+
 import Documents from './partnerDetails/Documents';
 import Company from './partnerDetails/Company';
 import { useRouter } from 'next/router';
 import ClearanceAssign from './partnerDetails/ClearanceAssign';
-import ManagementClearanceList from './partnerDetails/ManagementClearanceList';
 import AlertDialog from '@/views/components/AlertDialog';
 import { approveClearance } from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
@@ -37,7 +32,7 @@ import { clearanceStatusEnum } from '@/utils/LoanAppEnums';
 import { useAuth } from '@/hooks/useAuth';
 import PartnerSettings from './PartnerSettings';
 import Roles from './partnerDetails/Roles';
-import Widget from './Widget';
+
 import WidgetSettings from './WidgetSettings';
 import Advanced from './Advanced';
 import CloseBtn from '@/views/components/atom/CloseBtn';

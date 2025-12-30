@@ -6,6 +6,7 @@ import {
   FormControl,
   FormControlLabel,
   FormLabel,
+  InputAdornment,
   MenuItem,
   Radio,
   RadioGroup,
@@ -14,12 +15,20 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
-import { useSelector } from 'react-redux';
-import { saveSmptSettings, testSmptSettings } from '@/services/api/private/settings';
-import { toast } from 'react-toastify';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  getCompanySettings,
+  getPartnerSettings,
+  saveSmptSettings,
+  testSmptSettings
+} from '@/services/api/private/settings';
+import { toast, ToastContainer } from 'react-toastify';
+import { useAuth } from '@/hooks/useAuth';
+import { setFetchLoading, setSettings } from '@/redux/slices/settingSlice';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 const initialState = {
   mailboxType: 'NONE',
@@ -32,7 +41,11 @@ const initialState = {
 };
 
 const SmtpSettings = () => {
-  const { settings } = useSelector((state) => state.settings);
+  const dispatch = useDispatch();
+  const { settings, fetchLoading } = useSelector((state) => state.settings);
+  const { user } = useAuth();
+  const [hasPassword, setHasPassword] = useState(false);
+  const passwordRef = useRef(null);
   const [loading, setLoading] = useState({
     get: true,
     save: false,
@@ -62,14 +75,48 @@ const SmtpSettings = () => {
     })
   });
 
+  const handleEditPassword = () => {
+    passwordRef.current.focus();
+    setHasPassword(false);
+  };
+
+  const getSettings = async () => {
+    dispatch(setFetchLoading(true));
+    try {
+      let res;
+      if (user.role === UserRoleEnum.OWNER) {
+        res = await getCompanySettings();
+      } else if (UserRoleEnum.MAKLER === user?.role) {
+        res = await getPartnerSettings();
+      }
+      if (res && res.success) {
+        let settings = res?.data?.settings;
+        dispatch(
+          setSettings({
+            smtp: settings?.smtp
+          })
+        );
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setTimeout(() => {
+        dispatch(setFetchLoading(false));
+      }, 2000);
+    }
+  };
+
   const formik = useFormik({
     initialValues: initialState,
     validationSchema: schema,
     onSubmit: (values) => {
-      console.log(values);
       handleSave(values);
     }
   });
+
+  useEffect(() => {
+    getSettings();
+  }, []);
 
   useEffect(() => {
     formik.setFieldValue('mailboxType', settings?.smtp?.mailboxType);
@@ -78,12 +125,14 @@ const SmtpSettings = () => {
     formik.setFieldValue('port', settings?.smtp?.port);
     formik.setFieldValue('encryption', settings?.smtp?.encryption);
     formik.setFieldValue('username', settings?.smtp?.username);
-    formik.setFieldValue('password', settings?.smtp?.password);
+
+    if (settings?.smtp?.username) setHasPassword(true);
   }, [settings]);
 
   const handleSave = async (values) => {
+    if (!user.role) return false;
     try {
-      let res = await saveSmptSettings(values);
+      let res = await saveSmptSettings(values, user);
       if (res && res.success) {
         formik.resetForm();
         toast.success('Smpt settings saved');
@@ -99,7 +148,6 @@ const SmtpSettings = () => {
     try {
       let res = await testSmptSettings();
       if (res && res.success) {
-        formik.resetForm();
         toast.success('Smpt Tested successfully');
       } else {
         toast.error('Failed to save settings');
@@ -111,13 +159,12 @@ const SmtpSettings = () => {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(formik.errors, formik.touched)}
       <Box sx={{ maxWidth: 700 }}>
         <Typography variant="h6" mb={2}>
           <Translations text="SETTINGS.EMAIL_BOX" />
         </Typography>
 
-        <RadioGroup
+        {/* <RadioGroup
           value={formik.values?.mailboxType}
           onChange={formik.handleChange}
           name="mailboxType">
@@ -133,9 +180,9 @@ const SmtpSettings = () => {
             label="Microsoft Office 365 Mail"
           />
           <FormControlLabel value="BLUE" control={<Radio />} label="blue email mailbox" />
-        </RadioGroup>
+        </RadioGroup> */}
 
-        <Divider sx={{ my: 3 }} />
+        {/* <Divider sx={{ my: 3 }} />
 
         <Typography variant="h6" mb={2}>
           <Translations text="SETTINGS.OUTGOING_MAIL_SERVER" />
@@ -147,10 +194,10 @@ const SmtpSettings = () => {
             value={formik.values?.smtpService}
             onChange={formik.handleChange}>
             <MenuItem value="OTHER">Other service</MenuItem>
-            {/* <MenuItem value="GMAIL">Gmail</MenuItem>
-          <MenuItem value="MICROSOFT">Microsoft</MenuItem> */}
+            <MenuItem value="GMAIL">Gmail</MenuItem>
+          <MenuItem value="MICROSOFT">Microsoft</MenuItem>
           </Select>
-        </FormControl>
+        </FormControl> */}
 
         <FormControl fullWidth sx={{ mb: 3 }}>
           <FormLabel>
@@ -225,9 +272,36 @@ const SmtpSettings = () => {
             size="small"
             type="password"
             name="password"
+            placeholder="****"
             value={formik.values?.password}
             onChange={formik.handleChange}
+            disabled={hasPassword}
             autoComplete="new-password webauthn"
+            inputRef={passwordRef}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment
+                  position="end"
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => handleEditPassword()}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={16}
+                    height={16}
+                    viewBox="0 0 24 24">
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}>
+                      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                      <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"></path>
+                    </g>
+                  </svg>
+                </InputAdornment>
+              )
+            }}
             sx={{ mb: 3 }}
             error={formik.touched?.password && Boolean(formik.errors?.password)}
             helperText={formik.touched?.password && <Translations text={formik.errors?.password} />}
@@ -243,6 +317,7 @@ const SmtpSettings = () => {
           </Button>
         </Stack>
       </Box>
+      <ToastContainer position="bottom-left" />
     </form>
   );
 };
