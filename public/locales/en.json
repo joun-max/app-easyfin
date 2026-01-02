@@ -152,6 +152,7 @@
     "NEW": "new",
     "SEARCH": "Search",
     "COMPANY": "Company",
+    "NO_ROWS": "No Rows",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",

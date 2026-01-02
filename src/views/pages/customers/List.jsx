@@ -154,11 +154,9 @@ const List = () => {
   };
 
   const handlePageChange = (params) => {
-   
     setPage(params);
 
     if (params > lastpage) {
-   
       setLastPage(params);
       fetchCustomers(params + 1);
     }
@@ -193,6 +191,13 @@ const List = () => {
             disableSelectionOnClick
             loading={loading}
             rowsPerPageOptions={[]}
+            localeText={{
+              noRowsLabel: <Translations text="COMMON.NO_ROWS" />,
+              MuiTablePagination: {
+                labelDisplayedRows: ({ from, to, count }) =>
+                  `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
+              }
+            }}
           />
         </CardContent>
       </Card>

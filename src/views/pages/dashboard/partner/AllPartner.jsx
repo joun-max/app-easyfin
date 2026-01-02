@@ -1059,6 +1059,8 @@ const AllPartners = () => {
             rowsPerPageOptions={[10, 25, 50]}
             onPageSizeChange={handleRowChange}
             localeText={{
+              noRowsLabel: <Translations text="COMMON.NO_ROWS" />,
+              paginationRowsPerPage: 'Zeilen pro Seite:',
               MuiTablePagination: {
                 labelDisplayedRows: ({ from, to, count }) =>
                   `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
@@ -1121,7 +1123,7 @@ const AllPartners = () => {
         }}>
         <InvitePartner close={newPartner} />
       </Drawer>
-      <Backdrop open={actionLoading}>
+      <Backdrop open={actionLoading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
       <ToastContainer

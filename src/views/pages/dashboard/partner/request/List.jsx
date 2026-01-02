@@ -508,6 +508,7 @@ const List = () => {
             rowsPerPageOptions={[10, 25, 50]}
             onPageSizeChange={handleRowChange}
             localeText={{
+              noRowsLabel: <Translations text="COMMON.NO_ROWS" />,
               MuiTablePagination: {
                 labelDisplayedRows: ({ from, to, count }) =>
                   `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
