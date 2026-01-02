@@ -14,8 +14,11 @@ import { AclSubjectEnum } from '@/configs/acl';
 import CompanySettings from '@/views/pages/settings/CompanySettings';
 import Widget from '@/views/pages/profile/Widget';
 import SmtpSettings from '@/views/pages/settings/SmtpSettings';
+import { useAuth } from '@/hooks/useAuth';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 function Settings(props) {
+  const { user } = useAuth();
   const [value, setValue] = React.useState(0);
   const [loading, setLoading] = React.useState({ europace: true, pc24: true });
   const [integrations, setIntegration] = React.useState({
@@ -145,25 +148,28 @@ function Settings(props) {
                   }
             }
           />
-          <Tab
-            label={'Widgets'}
-            component={Link}
-            href="/settings/widgets"
-            {...a11yProps(3)}
-            sx={
-              downMd
-                ? {
-                    borderRight: value === 3 ? '2px solid #1976d2' : 'none',
-                    alignItems: 'start',
-                    textTransform: 'initial'
-                  }
-                : {
-                    borderBottom: value === 3 ? '2px solid #1976d2' : 'none',
-                    alignItems: 'start',
-                    textTransform: 'initial'
-                  }
-            }
-          />
+          {user?.role === UserRoleEnum.MAKLER && (
+            <Tab
+              label={'Widgets'}
+              component={Link}
+              href="/settings/widgets"
+              {...a11yProps(3)}
+              sx={
+                downMd
+                  ? {
+                      borderRight: value === 3 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderBottom: value === 3 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
+          )}
+
           <Tab
             label={<Translations text="SETTINGS.EMAIL_BOX" />}
             component={Link}
@@ -193,9 +199,13 @@ function Settings(props) {
         <TabPanel value={value} index={2}>
           <CompanySettings />
         </TabPanel>
-        <TabPanel value={value} index={3}>
-          <Widget />
-        </TabPanel>
+        {console.log(user?.role)}
+        {user?.role === UserRoleEnum.MAKLER && (
+          <TabPanel value={value} index={3}>
+            <Widget />
+          </TabPanel>
+        )}
+
         <TabPanel value={value} index={4}>
           <SmtpSettings />
         </TabPanel>

@@ -95,10 +95,11 @@
     "ACTIVE_LIST": "Active list",
     "REQUEST_LIST": "Request list",
     "REPORTS": "Reports",
-    "COMPANY_profile": "Company profile",
+    "COMPANY_PROFILE": "Company profile",
     "MY_PROFILE": "My profile",
     "WORKFLOW": "Workflow",
     "RECOMMENDED_EASYFIN": "Recommend Easyfin to others",
+    "PREFERENCES": "Preferences",
     "REPORTS_MENU": {
       "PRODUCTIVITY": "Productivity",
       "COMMISSION": "Commission",
@@ -879,6 +880,12 @@
     "USERNAME": "Username",
     "PASSWORD": "Password",
     "TEST_CONNECTION": "Test connection",
-    "NONE": "None"
+    "NONE": "None",
+    "AUTO_GENERATE_WIDGET": "Generate all widgets automatically",
+    "DEFAULT_LANGUAGE": "Set default language",
+    "CHOOSE_SMTP_TYPE": "Choose smtp services you want to use",
+    "EASYFIN_SMTP_SERVICE": "Easyfin SMTP service",
+    "POOL_SMTP_SERVICE": "Your pools SMTP service",
+    "OWN_SMTP": "Add your own SMTP serive details"
   }
 }

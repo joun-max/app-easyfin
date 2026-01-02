@@ -14,8 +14,11 @@ import {
 } from '@/services/api/private/Intigrations';
 import Widget from '@/views/pages/profile/Widget';
 import SmtpSettings from '@/views/pages/settings/SmtpSettings';
+import { useAuth } from '@/hooks/useAuth';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 function SettingsSlug() {
+  const { user } = useAuth();
   const [loading, setLoading] = React.useState(true);
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
@@ -149,25 +152,28 @@ function SettingsSlug() {
                     }
               }
             />
-            <Tab
-              label={'Widgets'}
-              component={Link}
-              href="/settings/widgets"
-              {...a11yProps(4)}
-              sx={
-                downMd
-                  ? {
-                      borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
-                      alignItems: 'start',
-                      textTransform: 'initial'
-                    }
-                  : {
-                      borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
-                      alignItems: 'start',
-                      textTransform: 'initial'
-                    }
-              }
-            />
+            {user?.role === UserRoleEnum.MAKLER && (
+              <Tab
+                label={'Widgets'}
+                component={Link}
+                href="/settings/widgets"
+                {...a11yProps(4)}
+                sx={
+                  downMd
+                    ? {
+                        borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                    : {
+                        borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                }
+              />
+            )}
+
             <Tab
               label={<Translations text="SETTINGS.EMAIL_BOX" />}
               component={Link}
@@ -200,9 +206,11 @@ function SettingsSlug() {
           <TabPanel value={tab} index={2}>
             <CompanySettings />
           </TabPanel>
-          <TabPanel value={tab} index={3}>
-            <Widget />
-          </TabPanel>
+          {user?.role === UserRoleEnum.MAKLER && (
+            <TabPanel value={tab} index={3}>
+              <Widget />
+            </TabPanel>
+          )}
           <TabPanel value={tab} index={4}>
             <SmtpSettings />
           </TabPanel>

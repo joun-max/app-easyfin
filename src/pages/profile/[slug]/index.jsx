@@ -31,6 +31,7 @@ import Logo from '@/views/pages/profile/Logo';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 import CompanyDetails from '@/views/pages/profile/CompanyDetails';
 import Widget from '@/views/pages/profile/Widget';
+import PreferenceSettings from '@/views/pages/settings/PreferenceSettings';
 
 function Profile({ role }) {
   const [loading, setLoading] = useState(false);
@@ -42,7 +43,7 @@ function Profile({ role }) {
     // 'rechte',
     // 'handel',
     // 'informationen',
-    'widgets'
+    'preferences'
   ];
   const router = useRouter();
   const { slug } = router.query;
@@ -94,7 +95,13 @@ function Profile({ role }) {
                   <Link href="/profile/personendaten">
                     <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
                   </Link>
-
+                  <Link href="/profile/preferences">
+                    <Tab
+                      sx={{ height: '60px' }}
+                      label={<Translations text="MENU.PREFERENCES" />}
+                      {...a11yProps(1)}
+                    />
+                  </Link>
                   {/* <Link href="/profile/vorlagen">
                     <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
                   </Link>
@@ -117,6 +124,9 @@ function Profile({ role }) {
               </Box>
               <CustomTabPanel value={value} index={0}>
                 <PersonalData />
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={1}>
+                <PreferenceSettings />
               </CustomTabPanel>
 
               {/* <CustomTabPanel value={value} index={1}>

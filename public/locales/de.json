@@ -95,10 +95,11 @@
     "ACTIVE_LIST": "Aktive Liste",
     "REQUEST_LIST": "Anforderungsliste",
     "REPORTS": "Berichte",
-    "COMPANY_profile": "Unternehmensprofil",
+    "COMPANY_PROFILE": "Unternehmensprofil",
     "MY_PROFILE": "Mein Profil",
     "WORKFLOW": "Arbeitsablauf",
     "RECOMMENDED_EASYFIN": "Empfehlen Sie Easyfin weiter",
+    "PREFERENCES":"Präferenz",
     "REPORTS_MENU": {
       "PRODUCTIVITY": "Produktivität",
       "COMMISSION": "Provision",
@@ -896,6 +897,12 @@
     "USERNAME": "Benutzername",
     "PASSWORD": "Passwort",
     "TEST_CONNECTION": "Verbindung testen",
-    "NONE": "Keiner"
+    "NONE": "Keiner",
+    "AUTO_GENERATE_WIDGET": "Alle Widgets automatisch generieren",
+    "DEFAULT_LANGUAGE": "Standardsprache festlegen",
+    "CHOOSE_SMTP_TYPE": "Wählen Sie die SMTP-Dienste aus, die Sie verwenden möchten",
+    "EASYFIN_SMTP_SERVICE": "Easyfin SMTP-Dienst",
+    "POOL_SMTP_SERVICE": "Ihr SMTP-Dienst für Pools",
+    "OWN_SMTP": "Fügen Sie Ihre eigenen SMTP-Dienstdaten hinzu"
   }
 }

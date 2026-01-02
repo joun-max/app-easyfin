@@ -178,7 +178,7 @@ export const saveSmptSettings = (data, role) => {
   let url;
   let sendData;
   if (role?.role === UserRoleEnum.OWNER) {
-    url = `${configs.api}/settings/smpt/save`;
+    url = `${configs.api}/company/settings/update`;
     sendData = { smtp: data };
   }
   if (role?.role === UserRoleEnum.MAKLER) {

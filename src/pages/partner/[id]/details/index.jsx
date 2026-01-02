@@ -349,7 +349,7 @@ function Index({ role }) {
         <ErrorBoundary>
           <NewDetails user={userData} loading={loading} role={userRoleDetails} />
         </ErrorBoundary>
-        <Backdrop open={bLoading}>
+        <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
           <CircularProgress />
         </Backdrop>
       </>

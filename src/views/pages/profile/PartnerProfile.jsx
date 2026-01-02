@@ -31,6 +31,7 @@ import Qualification from '@/views/pages/profile/Qualification';
 import Logo from '@/views/pages/profile/Logo';
 import { AclSubjectEnum } from '@/configs/acl';
 import Widget from './Widget';
+import PreferenceSettings from '../settings/PreferenceSettings';
 
 function PartnerProfile({ role }) {
   const [loading, setLoading] = useState(false);
@@ -42,7 +43,7 @@ function PartnerProfile({ role }) {
     // 'rechte',
     // 'handel',
     // 'informationen',
-    'widgets'
+    'preferences'
   ];
   const router = useRouter();
   const { slug } = router.query;
@@ -72,7 +73,7 @@ function PartnerProfile({ role }) {
                   <Link href="/profile/personendaten">
                     <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
                   </Link>
-{/* 
+                  {/* 
                   <Link href="/profile/vorlagen">
                     <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
                   </Link>
@@ -88,8 +89,12 @@ function PartnerProfile({ role }) {
                   <Link href="/profile/informationen">
                     <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
                   </Link> */}
-                  <Link href="/profile/widgets">
-                    <Tab sx={{ height: '60px' }} label="Widgets" {...a11yProps(1)} />
+                  <Link href="/profile/preferences">
+                    <Tab
+                      sx={{ height: '60px' }}
+                      label={<Translations text="MENU.PREFERENCES" />}
+                      {...a11yProps(1)}
+                    />
                   </Link>
                 </Tabs>
               </Box>
@@ -123,7 +128,7 @@ function PartnerProfile({ role }) {
                 </AccordianComp>
               </CustomTabPanel> */}
               <CustomTabPanel value={value} index={1}>
-                <Widget role={role} />
+                <PreferenceSettings />
               </CustomTabPanel>
             </Box>
           </Card>

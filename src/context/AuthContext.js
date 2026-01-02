@@ -16,6 +16,7 @@ import configs from '@/configs/config';
 import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
 import { toast } from 'react-toastify';
 import { AccountType } from '@/utils/userRoleEnum';
+import { useTranslation } from 'react-i18next';
 
 // ** Defaults
 const defaultProvider = {
@@ -70,7 +71,7 @@ const AuthProvider = ({ children }) => {
   // ** Hooks
   const router = useRouter();
   const path = router.pathname;
-
+  const { i18n } = useTranslation();
   useEffect(() => {
     const handleAppMessage = (event) => {
       if (event.origin === `${configs.publicURL}`) {
@@ -90,6 +91,10 @@ const AuthProvider = ({ children }) => {
         validateToken(storedToken)
           .then((res) => {
             if (res.success) {
+              i18n.changeLanguage(
+                res?.data?.user?.roleData?.preferedLanguage &&
+                  res?.data?.user?.roleData?.preferedLanguage?.toLowerCase()
+              );
               if (
                 res.data.user.accountType === AccountType.PARTNER ||
                 res.data.user.accountType === AccountType.COMPANY_OWNER

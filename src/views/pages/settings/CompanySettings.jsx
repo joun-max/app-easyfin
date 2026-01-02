@@ -1,20 +1,45 @@
 import Translations from '@/layouts/components/Translations';
 import ProCheckKeyForm from '@/views/components/molecules/ProCheckKeyForm';
-import { Grid, Stack, Typography, Box, Paper, Skeleton } from '@mui/material';
-import React, { useEffect } from 'react';
+import {
+  Grid,
+  Stack,
+  Typography,
+  Box,
+  Paper,
+  Skeleton,
+  ToggleButtonGroup,
+  ToggleButton,
+  Button,
+  CircularProgress
+} from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import BrandingSettings from '../dashboard/company/BrandingSettings';
-import { getCompanySettings, getPartnerSettings } from '@/services/api/private/settings';
+import {
+  getCompanySettings,
+  getPartnerSettings,
+  updateCompanySettings
+} from '@/services/api/private/settings';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFetchLoading, setSettings } from '@/redux/slices/settingSlice';
 
-import { ToastContainer } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 function CompanySettings() {
   const dispatch = useDispatch();
   const { user } = useAuth();
+  const [autoWidgetEnable, setAutoWidgetEnable] = useState(false);
+  const [defaultLanguage, setDefaultLanguage] = useState('DE');
+  const [saveLoading, setSaveLoading] = useState(false);
   const { fetchLoading } = useSelector((state) => state.settings);
+
+  const handleAlignment = (event, newAlignment) => {
+    setAutoWidgetEnable(newAlignment);
+  };
+  const handleLangAlignment = (event, newAlignment) => {
+    setDefaultLanguage(newAlignment);
+  };
   const getSettings = async () => {
     dispatch(setFetchLoading(true));
     try {
@@ -26,6 +51,8 @@ function CompanySettings() {
       }
       if (res && res.success) {
         let settings = res?.data?.settings;
+        setAutoWidgetEnable(settings?.autoEnableWidget);
+        setDefaultLanguage(settings?.defaultLanguage);
         dispatch(
           setSettings({
             procheck24Key: settings?.procheck24?.key,
@@ -40,6 +67,24 @@ function CompanySettings() {
       setTimeout(() => {
         dispatch(setFetchLoading(false));
       }, 2000);
+    }
+  };
+
+  const saveSettings = async () => {
+    try {
+      setSaveLoading(true);
+      let res = await updateCompanySettings({
+        autoEnableWidget: autoWidgetEnable
+      });
+      if (res && res.success) {
+        toast.success('settings saved successfully');
+      } else {
+        toast.error('Failed to save settings');
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setSaveLoading(false);
     }
   };
 
@@ -69,6 +114,85 @@ function CompanySettings() {
           ) : (
             <ProCheckKeyForm />
           )}
+        </Box>
+        <Box mt={6} component={Paper} p={4}>
+          <Stack
+            direction={'row'}
+            justifyContent="space-between"
+            alignItems={'start'}
+            // justifyContent={'flex-start'}
+            gap={3}>
+            <Typography as="p" variant="label2">
+              <Translations text="SETTINGS.AUTO_GENERATE_WIDGET" />
+            </Typography>
+            <Box>
+              <ToggleButtonGroup
+                size="small"
+                value={autoWidgetEnable}
+                exclusive
+                onChange={handleAlignment}
+                aria-label="text addCompanyPermission">
+                <ToggleButton
+                  value={true}
+                  aria-label="left aligned"
+                  sx={
+                    autoWidgetEnable
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.YES" />
+                </ToggleButton>
+                <ToggleButton
+                  value={false}
+                  aria-label="centered"
+                  sx={
+                    !autoWidgetEnable
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.NO" />
+                </ToggleButton>
+              </ToggleButtonGroup>
+              {/* ) : (
+                <Skeleton animation width={150} height={60} />
+              )} */}
+            </Box>
+          </Stack>
+
+          <Box mt={3}>
+            <Button variant="contained" size="small" onClick={saveSettings} disabled={saveLoading}>
+              <Translations text="COMMON.SAVE" />{' '}
+              {saveLoading && <CircularProgress size={15} sx={{ marginLeft: '10px' }} />}
+            </Button>
+          </Box>
         </Box>
       </Grid>
       <ToastContainer position="bottom-left" />

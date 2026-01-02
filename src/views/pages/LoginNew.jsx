@@ -116,6 +116,10 @@ const LoginNew = () => {
       .then((res) => {
         if (res && res.success) {
           setLoging(false);
+          i18n.changeLanguage(
+            res?.data?.user?.roleData?.preferedLanguage &&
+              res?.data?.user?.roleData?.preferedLanguage?.toLowerCase()
+          );
           if (
             res.data.user.accountType === AccountType.PARTNER ||
             res.data.user.accountType === AccountType.COMPANY_OWNER
