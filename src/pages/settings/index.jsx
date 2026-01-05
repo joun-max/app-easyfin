@@ -199,7 +199,7 @@ function Settings(props) {
         <TabPanel value={value} index={2}>
           <CompanySettings />
         </TabPanel>
-        {console.log(user?.role)}
+       
         {user?.role === UserRoleEnum.MAKLER && (
           <TabPanel value={value} index={3}>
             <Widget />

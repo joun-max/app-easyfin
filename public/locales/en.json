@@ -883,7 +883,7 @@
     "TEST_CONNECTION": "Test connection",
     "NONE": "None",
     "AUTO_GENERATE_WIDGET": "Generate all widgets automatically",
-    "DEFAULT_LANGUAGE": "Set default language",
+    "DEFAULT_LANGUAGE": "Default language",
     "CHOOSE_SMTP_TYPE": "Choose smtp services you want to use",
     "EASYFIN_SMTP_SERVICE": "Easyfin SMTP service",
     "POOL_SMTP_SERVICE": "Your pools SMTP service",
