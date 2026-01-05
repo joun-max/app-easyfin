@@ -13,6 +13,7 @@ import {
   Divider,
   IconButton,
   Paper,
+  Skeleton,
   Stack,
   Tooltip,
   Typography
@@ -51,7 +52,7 @@ const widgets = [
 function Widget() {
   const scriptRef = useRef(null);
   const [saveLoading, setSaveLoading] = useState({});
-  const [statusLoading, setStatusLoading] = useState({});
+  const [loading, setLoading] = useState(true);
   const [script, setScript] = useState({});
   const { user } = useAuth();
   useEffect(() => {
@@ -114,6 +115,8 @@ function Widget() {
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -156,12 +159,12 @@ function Widget() {
       {widgets.map((item, index) => {
         return (
           <>
-            <Box component={Paper} p={4} my={4} key={item?.name}>
+            <Box component={Paper} p={4} my={4} key={item?.name} width={'100%'}>
               <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
                 <Typography as="p" variant="label1">
                   {item?.name}
                 </Typography>
-                {script[item.name] && script[item.name]?.status ? (
+                {script[item.name] && script[item.name]?.status && !loading ? (
                   <Stack direction="row" gap={4}>
                     <Button
                       variant="outlined"
@@ -184,9 +187,14 @@ function Widget() {
                       Copy URL
                     </Button>
                   </Stack>
-                ) : null}
+                ) : (
+                  <Stack direction="row" gap={4}>
+                    <Skeleton animation="wave" width={80} height={36} />
+                    <Skeleton animation="wave" width={80} height={36} />
+                  </Stack>
+                )}
               </Stack>
-              {script[item.name] && (
+              {script[item.name] && !loading ? (
                 <>
                   <Divider sx={{ marginBlock: '1.5rem' }} />
                   <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
@@ -231,6 +239,10 @@ function Widget() {
                     </Box>
                   </Stack>
                 </>
+              ) : (
+                <Box sx={{ marginTop: '1.5rem', width: '100%' }}>
+                  <Skeleton animation="wave" width="100%" height={200} />
+                </Box>
               )}
             </Box>
           </>

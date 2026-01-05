@@ -5,13 +5,16 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Imports from '@/views/pages/settings/Imports';
 import Translations from '@/layouts/components/Translations';
+import { useAuth } from '@/hooks/useAuth';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 function Layout({ children }) {
+  const { user } = useAuth();
   const [loading, setLoading] = React.useState(true);
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity', 'company'];
+  const tabs = ['integrations', 'activity', 'company', 'widgets', 'smtp'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
@@ -97,6 +100,47 @@ function Layout({ children }) {
                     }
                   : {
                       borderBottom: tab === 2 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
+            {user?.role === UserRoleEnum.MAKLER && (
+              <Tab
+                label={'Widgets'}
+                component={Link}
+                href="/settings/widgets"
+                {...a11yProps(4)}
+                sx={
+                  downMd
+                    ? {
+                        borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                    : {
+                        borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                }
+              />
+            )}
+
+            <Tab
+              label={<Translations text="SETTINGS.EMAIL_BOX" />}
+              component={Link}
+              href="/settings/smtp"
+              {...a11yProps(2)}
+              sx={
+                downMd
+                  ? {
+                      borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
                       alignItems: 'start',
                       textTransform: 'initial'
                     }

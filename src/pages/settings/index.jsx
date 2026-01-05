@@ -199,7 +199,7 @@ function Settings(props) {
         <TabPanel value={value} index={2}>
           <CompanySettings />
         </TabPanel>
-       
+
         {user?.role === UserRoleEnum.MAKLER && (
           <TabPanel value={value} index={3}>
             <Widget />
@@ -226,9 +226,10 @@ function TabPanel(props) {
       hidden={value !== index}
       id={`vertical-tabpanel-${index}`}
       aria-labelledby={`vertical-tab-${index}`}
+      style={{ width: '100%' }}
       {...other}>
       {value === index && (
-        <Box sx={{ p: 3 }}>
+        <Box sx={{ p: 3, width: '100%' }}>
           <Typography>{children}</Typography>
         </Box>
       )}
