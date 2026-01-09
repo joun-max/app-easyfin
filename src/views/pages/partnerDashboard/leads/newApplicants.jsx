@@ -1173,7 +1173,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
               </TableBody>
             </Table>
           </TableContainer>
-          <Backdrop open={savingLoading}>
+          <Backdrop open={savingLoading} sx={{ zIndex: 9999 }}>
             <CircularProgress />
           </Backdrop>
 

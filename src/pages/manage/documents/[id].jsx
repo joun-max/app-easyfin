@@ -509,7 +509,7 @@ const DocumentManagement = () => {
         </Flex>
       </Container>
       <ToastContainer position="botton-left" />
-      <Backdrop open={actionLoading}>
+      <Backdrop open={actionLoading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
     </>

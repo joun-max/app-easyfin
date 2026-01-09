@@ -170,7 +170,7 @@ const OnboardingCard = ({ onboarding, reload }) => {
             </Button>
           </Stack>
         </Box>
-        <Backdrop open={loading}>
+        <Backdrop open={loading} sx={{ zIndex: 9999 }}>
           <CircularProgress />
         </Backdrop>
       </StyledBox>

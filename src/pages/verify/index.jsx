@@ -43,7 +43,7 @@ const Verify = ({ token }) => {
 
   return (
     <ErrorBoundary>
-      <Backdrop open={loading}>
+      <Backdrop open={loading} sx={{ zIndex: 9999 }}>
         <FallbackSpinner />
         <Box sx={{ position: 'absolute', left: '20px', bottom: '20px', zIndex: 99 }}>
           <Typography as="p" color={'#fff'} fontWeight={600} fontSize={'18px'}>

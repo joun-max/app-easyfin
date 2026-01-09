@@ -155,7 +155,7 @@ const ForgotPassword = () => {
           <Image src={AuthBanner} fill={1} alt="banner" />
         </Grid>
       </Grid>
-      <Backdrop open={loading}>
+      <Backdrop open={loading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
       <ToastContainer

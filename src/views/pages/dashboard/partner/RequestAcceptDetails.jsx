@@ -1296,7 +1296,7 @@ function RequestAcceptDetails({ id }) {
         </Box>
       )}
 
-      <Backdrop open={loading}>
+      <Backdrop open={loading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
     </>

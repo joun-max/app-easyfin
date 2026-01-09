@@ -265,7 +265,7 @@ function Companies() {
             </StyledBox>
           </Grid>
         </Grid>
-        <Backdrop open={loading}>
+        <Backdrop open={loading} sx={{ zIndex: 9999 }}>
           <CircularProgress />
         </Backdrop>
       </Container>

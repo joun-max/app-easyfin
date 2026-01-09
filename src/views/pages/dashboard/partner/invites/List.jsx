@@ -632,7 +632,7 @@ const List = () => {
         }}>
         <InvitePartner close={newPartner} reload={setReload} />
       </Drawer>
-      <Backdrop open={bloading}>
+      <Backdrop open={bloading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
       <ToastContainer

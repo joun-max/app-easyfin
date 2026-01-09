@@ -178,7 +178,7 @@ const Pools = () => {
           </Grid>
         )}
       </Grid>
-      <Backdrop open={bloading}>
+      <Backdrop open={bloading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
       <ToastContainer

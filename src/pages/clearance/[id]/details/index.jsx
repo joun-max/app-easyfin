@@ -207,7 +207,7 @@ function Index({ role }) {
             clearance={true}
           />
         </ErrorBoundary>
-        <Backdrop open={bLoading}>
+        <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
           <CircularProgress />
         </Backdrop>
         <ToastContainer position="bottom-left" />

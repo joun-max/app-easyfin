@@ -457,7 +457,7 @@ const LicanceForm = ({ partnerOnboarding, toggleSideBar }) => {
           </Grid>
         </Grid>
       </form>
-      <Backdrop open={loading}>
+      <Backdrop open={loading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
       <ToastContainer

@@ -178,7 +178,7 @@ const RolesCard = ({ role, reload, active }) => {
             )}
           </Stack>
         </Box>
-        <Backdrop open={loading}>
+        <Backdrop open={loading} sx={{ zIndex: 9999 }}>
           <CircularProgress />
         </Backdrop>
       </StyledBox>
