@@ -87,6 +87,7 @@
   "MENU": {
     "HOME": "Dashboard",
     "LOAN_APPLICATION": "Kreditantrag",
+    "PERSONAL_LOAN": "Kredismart",
     "PARTNER": "Partner",
     "CUSTOMERS": "Kunden",
     "SETTINGS": "Einstellungen",
@@ -904,5 +905,9 @@
     "EASYFIN_SMTP_SERVICE": "Easyfin SMTP-Dienst",
     "POOL_SMTP_SERVICE": "Ihr SMTP-Dienst für Pools",
     "OWN_SMTP": "Fügen Sie Ihre eigenen SMTP-Dienstdaten hinzu"
+  },
+  "KREDITSMART": {
+    "PERSONAL_DATA": "Persönliche Daten",
+    "FINANCIAL_SITUATION":" Finanzielle Situation"
   }
 }
