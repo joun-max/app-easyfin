@@ -888,5 +888,18 @@
     "EASYFIN_SMTP_SERVICE": "Easyfin SMTP service",
     "POOL_SMTP_SERVICE": "Your pools SMTP service",
     "OWN_SMTP": "Add your own SMTP serive details"
+  },
+  "LEAD": {
+    "LEAD_TYPE": "Lead Type",
+    "CREATED_AT": "Created At",
+    "ACTION": "Actions",
+    "NEW": "New"
+  },
+  "UTILS": {
+    "WEEKS_AGO": "Weaks ago",
+    "A_WEAK_AGO": "a weak ago",
+    "MONTH_AGO": "month ago",
+    "TODAY": "today",
+    "DAY_AGO": "days ago"
   }
 }

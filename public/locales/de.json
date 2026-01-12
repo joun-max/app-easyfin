@@ -904,5 +904,18 @@
     "EASYFIN_SMTP_SERVICE": "Easyfin SMTP-Dienst",
     "POOL_SMTP_SERVICE": "Ihr SMTP-Dienst für Pools",
     "OWN_SMTP": "Fügen Sie Ihre eigenen SMTP-Dienstdaten hinzu"
+  },
+  "LEAD": {
+    "LEAD_TYPE": "Bleiart",
+    "CREATED_AT": "Erstellt am",
+    "ACTION": "Aktionen",
+    "NEW": "Neu"
+  },
+  "UTILS": {
+    "WEEKS_AGO": "vor Wochen",
+    "A_WEAK_AGO": "vor einer Woche",
+    "MONTH_AGO": " vor Monaten",
+    "TODAY": "heute",
+    "DAY_AGO": "vor Tagen"
   }
 }

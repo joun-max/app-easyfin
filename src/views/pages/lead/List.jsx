@@ -24,7 +24,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Translations from '@/layouts/components/Translations';
 
-const columns = ['Sno', 'type', 'partnerId', 'status', 'company', 'createdAt', 'action'];
+const columns = ['Sno', 'type', 'partnerId', 'status', 'createdAt', 'action'];
 
 const DummyData = [
   {
@@ -57,7 +57,7 @@ const SkeletonRow = ({ columnCount }) => (
   <TableRow>
     {Array.from({ length: columnCount }).map((_, i) => (
       <TableCell key={i} sx={{ padding: '16px 12px' }}>
-        <Skeleton variant="text" />
+        <Skeleton variant="text" height={24} />
       </TableCell>
     ))}
   </TableRow>
@@ -138,21 +138,20 @@ const List = () => {
                 S.No
               </TableCell>
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
-                Lead type
+                <Translations text="LEAD.LEAD_TYPE" />
               </TableCell>
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
                 Partner
               </TableCell>
-             
 
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
                 Status
               </TableCell>
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
-                CreatedAt
+                <Translations text="LEAD.CREATED_AT" />
               </TableCell>
               <TableCell as="td" sx={{ padding: '8px 12px', whiteSpace: 'nowrap' }}>
-                Actions
+                <Translations text="LEAD.ACTION" />
               </TableCell>
             </TableRow>
           </TableHead>
@@ -178,7 +177,7 @@ const List = () => {
                         {row?.user?.firstName} {row?.user?.lastName}
                       </Typography>
                     </TableCell>
-                    
+
                     {/* <TableCell>
                     <Typography as="p" variant="label1">
                       {row.rawLead?.name}
@@ -210,7 +209,7 @@ const List = () => {
                     <TableCell>
                       <Typography as="p" variant="label1">
                         <Chip
-                          label={row.status ? row.status : 'New'}
+                          label={row.status ? row.status : <Translations text="LEAD.NEW" />}
                           color="primary"
                           size="small"
                         />
@@ -235,9 +234,12 @@ const List = () => {
       </TableContainer>
       <TablePagination
         labelRowsPerPage={<Translations text="COMMON.ROW_PER_PAGE" />}
-        labelDisplayedRows={({ from, to, count }) =>
-          `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
-        }
+        labelDisplayedRows={({ from, to, count }) => (
+          <>
+            {from} – {to} <Translations text="COMMON.OF" />{' '}
+            {count === -1 ? `more than ${to}` : count}
+          </>
+        )}
         rowsPerPageOptions={[25, 50, 75, 100]}
         component="div"
         count={totalRow}

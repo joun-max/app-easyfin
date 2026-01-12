@@ -311,17 +311,29 @@ export const dateFormat = (date) => {
   const months = now.diff(date, 'months');
   if (days >= 7) {
     if (days <= 13) {
-      result = `a week ago`;
+      result = <Translations text="UTILS.A_WEAK_AGO" />;
     } else if (days > 13 && days <= 25) {
-      result = `${weeks} weeks ago`;
+      result = (
+        <>
+          {weeks} <Translations text="UTILS.WEEKS_AGO" />
+        </>
+      );
     } else if (days > 30) {
-      result = `${months} months ago`;
+      result = (
+        <>
+          {months} <Translations text="UTILS.MONTH_AGO" />
+        </>
+      );
     }
   } else {
     if (days === 0) {
-      result = `today`;
+      result = <Translations text="UTILS.TODAY" />;
     } else {
-      result = `${days} days ago`;
+      result = (
+        <>
+          {days} <Translations text="UTILS.DAY_AGO" />
+        </>
+      );
     }
   }
 
