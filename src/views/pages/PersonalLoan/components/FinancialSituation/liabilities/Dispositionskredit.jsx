@@ -1,0 +1,131 @@
+import {
+  Box,
+  Stack,
+  Typography,
+  IconButton,
+  TextField,
+  Grid,
+  Collapse,
+  FormLabel
+} from '@mui/material';
+import DeleteIcon from '@mui/icons-material/Delete';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import BaseSwitch from '@/views/components/atom/BaseSwitch';
+import { EuroField, PercentField } from '@/views/components/atom/Fields';
+import DatePickerField from '@/views/components/atom/DatePickerField';
+import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
+
+export default function DispositionKredit() {
+  return (
+    <Box
+      sx={{
+        borderRadius: 1,
+        border: ' extraction aside',
+        backgroundColor: '#fff'
+      }}>
+      {/* HEADER */}
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        sx={{ px: 2, py: 1.5, borderBottom: '1px solid #e0e0e0' }}>
+        <Stack flex={1} direction="row" spacing={1} gap={5} alignItems="center">
+          <Box>
+            <Typography fontWeight={600}>Dispositionskredit</Typography>
+          </Box>
+
+          <Stack direction="row" spacing={0.5} alignItems="center">
+            <BaseSwitch />
+            <Typography variant="label4">Umschulden</Typography>
+          </Stack>
+          <Box sx={{ marginLeft: 'auto !important' }}>
+            <IconButton size="small">
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                <path
+                  fill="none"
+                  stroke="#f00"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+              </svg>
+            </IconButton>
+          </Box>
+        </Stack>
+      </Stack>
+
+      <Box sx={{ p: 2 }}>
+        <Grid container spacing={1} alignItems={'center'} justifyContent={'space-between'}>
+          <Grid item xs={12} sm={12} md={9}>
+            <Grid container spacing={2}>
+              <Grid item xs={12} md={3}>
+                <FormLabel className="form-label">Gläubiger</FormLabel>
+                <TextField label="" size="small" fullWidth />
+              </Grid>
+
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Beanspruchter Betrag</FormLabel>
+                <EuroField />
+              </Grid>
+
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Verfügungsrahmen</FormLabel>
+                <EuroField />
+              </Grid>
+
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Zinssatz</FormLabel>
+                <PercentField />
+              </Grid>
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Aktuelle Restschuld</FormLabel>
+                <EuroField />
+              </Grid>
+
+              <Grid item xs={12} md={3}>
+                <FormLabel className="form-label">IBAN</FormLabel>
+                <TextField
+                  label=""
+                  size="small"
+                  fullWidth
+                  //   InputProps={{
+                  //     endAdornment: (
+                  //       <IconButton size="small">
+                  //         <DeleteIcon fontSize="small" />
+                  //       </IconButton>
+                  //     )
+                  //   }}
+                />
+              </Grid>
+
+              <Grid item xs={12} md={3}>
+                <FormLabel className="form-label">BIC</FormLabel>
+                <TextField label="" size="small" fullWidth />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <FormLabel className="form-label">Ursprüngl. Kreditbetrag</FormLabel>
+                <EuroField />
+              </Grid>
+              <Grid item xs={12} md={3}>
+                <FormLabel className="form-label">Datum erste Zahlung</FormLabel>
+                <DatePickerField />
+              </Grid>
+            </Grid>
+          </Grid>
+          <Grid item xs={12} sm={12} md={3}>
+            <FormLabel className="form-label" as="p">
+              Antragsteller
+            </FormLabel>
+            <MuiToggleButton
+              options={[
+                { label: '1', value: '1' },
+                { label: '2', value: '2' },
+                { label: 'Beide', value: 'both' }
+              ]}
+            />
+          </Grid>
+        </Grid>
+      </Box>
+    </Box>
+  );
+}

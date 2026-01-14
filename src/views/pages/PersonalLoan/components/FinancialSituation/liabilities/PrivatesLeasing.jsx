@@ -1,0 +1,103 @@
+import BaseSwitch from '@/views/components/atom/BaseSwitch';
+import DatePickerField from '@/views/components/atom/DatePickerField';
+import { EuroField, PercentField } from '@/views/components/atom/Fields';
+import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
+import {
+  Box,
+  FormControl,
+  FormLabel,
+  IconButton,
+  Stack,
+  TextField,
+  Typography
+} from '@mui/material';
+import React from 'react';
+
+function PrivatesLeasing() {
+  return (
+    <Box
+      sx={{
+        borderRadius: 1,
+        border: ' extraction aside',
+        backgroundColor: '#fff'
+      }}>
+      {/* HEADER */}
+      <Stack
+        direction="row"
+        alignItems="center"
+        justifyContent="space-between"
+        sx={{ px: 2, py: 1.5, borderBottom: '1px solid #e0e0e0' }}>
+        <Stack flex={1} direction="row" spacing={1} gap={5} alignItems="center">
+          <Box>
+            <Typography fontWeight={600}>Privates Leasing</Typography>
+          </Box>
+
+          <Box sx={{ marginLeft: 'auto !important' }}>
+            <IconButton size="small">
+              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                <path
+                  fill="none"
+                  stroke="#f00"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+              </svg>
+            </IconButton>
+          </Box>
+        </Stack>
+      </Stack>
+      <Stack direction={'column'} gap={3} p={2}>
+        <Box>
+          <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
+            <Box>
+              <FormLabel className="form-label" as="p">Gläubiger</FormLabel>
+              <TextField size="small" />
+            </Box>
+            <Box>
+              <FormLabel className="form-label" as="p">Rate</FormLabel>
+              <EuroField size="small" placeholder="monatlich" />
+            </Box>
+            <Box>
+              <FormLabel className="form-label" as="p">Schlussrate</FormLabel>
+              <EuroField size="small" />
+            </Box>
+            <Box>
+              <FormLabel className="form-label" as="p">Datum letzte Rate</FormLabel>
+              <DatePickerField />
+            </Box>
+
+            <Box sx={{ ml: 'auto' }}>
+              <FormLabel className="form-label" as="p">Antragsteller</FormLabel>
+              <MuiToggleButton
+                options={[
+                  { label: '1', value: '1' },
+                  { label: '2', value: '2' },
+                  { label: 'Beide', value: 'both' }
+                ]}
+              />
+            </Box>
+          </Stack>
+        </Box>
+        <Box>
+          <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
+            <Box>
+              <FormControl>
+                <FormLabel className="form-label">IBAN</FormLabel>
+                <TextField size="small" />
+              </FormControl>
+            </Box>
+            <Box>
+              <FormControl>
+                <FormLabel className="form-label">BIC</FormLabel>
+                <TextField size="small" />
+              </FormControl>
+            </Box>
+          </Stack>
+        </Box>
+      </Stack>
+    </Box>
+  );
+}
+
+export default PrivatesLeasing;

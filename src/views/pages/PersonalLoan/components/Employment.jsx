@@ -16,7 +16,7 @@ export default function Employment({ formik }) {
   const tf = (name, label) => (
     <>
       <FormControl fullWidth sx={{ mb: 1 }}>
-        <FormLabel sx={{ marginBottom: 0 }}>{label}</FormLabel>
+        <FormLabel className="form-label" sx={{ marginBottom: 0 }}>{label}</FormLabel>
         <TextField
           fullWidth
           size="small"
@@ -36,7 +36,7 @@ export default function Employment({ formik }) {
       </Typography>
 
       <FormControl fullWidth sx={{ mb: 2 }}>
-        <FormLabel sx={{ marginBottom: 0 }}>Art der Beschäftigung</FormLabel>
+        <FormLabel className="form-label" sx={{ marginBottom: 0 }}>Art der Beschäftigung</FormLabel>
 
         <TextField
           select
@@ -64,7 +64,7 @@ export default function Employment({ formik }) {
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <FormLabel>Branche</FormLabel>
+            <FormLabel className="form-label">Branche</FormLabel>
             <TextField select size="small" fullWidth label="">
               <MenuItem value="Dienstleistungen">Dienstleistungen</MenuItem>
             </TextField>
@@ -86,7 +86,7 @@ export default function Employment({ formik }) {
 
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <FormLabel>Land</FormLabel>
+            <FormLabel className="form-label">Land</FormLabel>
             <TextField select size="small" fullWidth label="">
               <MenuItem value="">Wähle bitte ...</MenuItem>
             </TextField>
@@ -113,7 +113,7 @@ export default function Employment({ formik }) {
 
       {formik.values.employmentStatus === 'BEFRISTET' && (
         <FormControl fullWidth sx={{ mt: 2 }}>
-          <FormLabel sx={{ marginBottom: 0 }}>Befristet bis</FormLabel>
+          <FormLabel className="form-label" sx={{ marginBottom: 0 }}>Befristet bis</FormLabel>
           <TextField
             size="small"
             fullWidth

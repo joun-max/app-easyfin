@@ -16,7 +16,9 @@ import {
 export default function PersonalInfo({ formik }) {
   const tf = (name, label) => (
     <FormControl fullWidth sx={{ mb: 1 }}>
-      <FormLabel sx={{ marginBottom: 0 }}>{label}</FormLabel>
+      <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
+        {label}
+      </FormLabel>
       <TextField
         fullWidth
         size="small"
@@ -33,27 +35,29 @@ export default function PersonalInfo({ formik }) {
         Personendaten
       </Typography>
 
-      <RadioGroup row name="gender" value={formik.values.gender} onChange={formik.handleChange}>
-        <FormControlLabel value="HERR" control={<Radio />} label="Herr" />
-        <FormControlLabel value="FRAU" control={<Radio />} label="Frau" />
-      </RadioGroup>
-
-      <Box>
-        <FormControlLabel
-          control={<Checkbox />}
-          label="Prof."
-          name="titleProf"
-          onChange={formik.handleChange}
-        />
-        <FormControlLabel
-          control={<Checkbox />}
-          label="Dr."
-          name="titleDr"
-          onChange={formik.handleChange}
-        />
-      </Box>
-
       <Grid container spacing={2}>
+        <Grid item xs={6}>
+          <RadioGroup row name="gender" value={formik.values.gender} onChange={formik.handleChange}>
+            <FormControlLabel value="HERR" control={<Radio />} label="Herr" />
+            <FormControlLabel value="FRAU" control={<Radio />} label="Frau" />
+          </RadioGroup>
+        </Grid>
+        <Grid item xs={6}>
+          <Box>
+            <FormControlLabel
+              control={<Checkbox size="small" />}
+              label="Prof."
+              name="titleProf"
+              onChange={formik.handleChange}
+            />
+            <FormControlLabel
+              control={<Checkbox size="small" />}
+              label="Dr."
+              name="titleDr"
+              onChange={formik.handleChange}
+            />
+          </Box>
+        </Grid>
         <Grid item xs={6}>
           {tf('firstName', 'Vorname')}
         </Grid>

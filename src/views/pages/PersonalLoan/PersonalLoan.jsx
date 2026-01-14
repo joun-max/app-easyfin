@@ -1,18 +1,32 @@
 import Translations from '@/layouts/components/Translations';
 import { Icon } from '@iconify/react';
-import { Paper, Stack, Typography, Box, Grid, Button } from '@mui/material';
+import {
+  Paper,
+  Stack,
+  Typography,
+  Box,
+  Grid,
+  Button,
+  FormControl,
+  Select,
+  MenuItem
+} from '@mui/material';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useFormik } from 'formik';
 import PersonalInfo from './components/PersonalInfo';
 import Employment from './components/Employment';
 import Kinder from './components/Kinder';
+import FinancialSituation from './components/FinancialSituation';
+import Immobile from './components/Immobile/Index';
+import Bank from './components/Bank';
+import FinancialNeed from './components/FinancialNeed/Index';
 
 function PersonalLoan() {
   const [accordian, setAccordian] = useState({
-    firstApplicant: true,
+    firstApplicant: false,
     secondApplicant: false,
-    financialSituation: false,
+    financialSituation: true,
     financialNeed: false
   });
 
@@ -99,6 +113,15 @@ function PersonalLoan() {
 
   return (
     <>
+      <Stack
+        direction={'row'}
+        gap={2}
+        mb={5}
+        sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 3 }}>
+        <Typography as="h2" variant="h4">
+          <Translations text="MENU.PERSONAL_LOAN" />
+        </Typography>
+      </Stack>
       <Stack
         direction="row"
         className="acc-head"
@@ -259,10 +282,106 @@ function PersonalLoan() {
             }}>
             <Paper sx={{ padding: 2, mb: 3 }}>
               <Kinder />
+              <FinancialSituation />
+              <Immobile />
+              <Box
+                sx={{
+                  backgroundColor: '#f5f5f5',
+                  p: 2,
+                  borderRadius: 0.5
+                }}>
+                <Stack spacing={1.5}>
+                  <Typography fontWeight={600} variant="h6">
+                    Rücklastschriften
+                  </Typography>
+
+                  <Typography variant="body1">
+                    Gab es bei einem der Antragsteller in letzter Zeit Rücklastschriften?
+                  </Typography>
+
+                  <FormControl sx={{ maxWidth: '300px' }}>
+                    <Select size="small">
+                      <MenuItem value="0: 0"> Nein </MenuItem>
+                      <MenuItem value="1: 30"> In den letzten 30 Tagen </MenuItem>
+                      <MenuItem value="2: 60"> In den letzten 60 Tagen </MenuItem>
+                      <MenuItem value="3: 90"> In den letzten 90 Tagen </MenuItem>
+                    </Select>
+                  </FormControl>
+                </Stack>
+              </Box>
+
+              <Bank />
             </Paper>
           </motion.div>
         </AnimatePresence>
       )}
+
+      {/* FINANCIAL NEED */}
+      <Stack
+        direction="row"
+        className="acc-head"
+        mb={3}
+        borderRadius={0.5}
+        alignItems="center"
+        color="#fff"
+        p={2}
+        sx={{
+          backgroundColor: 'primary.main',
+          cursor: 'pointer'
+        }}
+        onClick={() => handleAccordian('financialNeed')}>
+        <Icon
+          icon="tabler:chevron-down"
+          width={22}
+          style={!accordian.financialNeed ? { rotate: '360deg' } : { rotate: '180deg' }}
+        />
+        <Typography as="h4" color="inherit">
+          <Translations text="KREDITSMART.FINANCIAL_NEED" />
+        </Typography>
+      </Stack>
+      {accordian?.financialNeed && (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key="role"
+            variants={slideVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            style={{
+              overflow: 'hidden'
+            }}>
+            <Paper sx={{ padding: 2, mb: 3 }}>
+              <FinancialNeed />
+            </Paper>
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      <Stack
+        direction={'row'}
+        gap={2}
+        mb={5}
+        component={Paper}
+        elevation={8}
+        mt={4}
+        sx={{ position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', p: 3 }}>
+        <Box ml="auto">
+          <Button variant="contained" color="success">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={20}
+              height={20}
+              viewBox="0 0 512 512"
+              style={{ marginRight: '8px' }}>
+              <path
+                fill="currentColor"
+                d="m465.94 119.76l-73.7-73.7A47.68 47.68 0 0 0 358.3 32H96a64 64 0 0 0-64 64v320a64 64 0 0 0 64 64h320a64 64 0 0 0 64-64V153.7a47.68 47.68 0 0 0-14.06-33.94M120 112h176a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H120a8 8 0 0 1-8-8v-48a8 8 0 0 1 8-8m139.75 319.91a80 80 0 1 1 76.16-76.16a80.06 80.06 0 0 1-76.16 76.16"></path>
+              <circle cx={256} cy={352} r={48} fill="currentColor"></circle>
+            </svg>
+            <Translations text="COMMON.SAVE" />
+          </Button>
+        </Box>
+      </Stack>
     </>
   );
 }

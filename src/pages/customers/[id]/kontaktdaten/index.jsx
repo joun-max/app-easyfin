@@ -231,7 +231,7 @@ function Kontaktdaten(props) {
         <Box>
           <Grid container spacing={4}>
             <Grid item xs={12}>
-              <ToggleButtonGroup
+              {/* <ToggleButtonGroup
                 fullWidth
                 size="small"
                 color="primary"
@@ -239,13 +239,13 @@ function Kontaktdaten(props) {
                 exclusive
                 onChange={handleChange}
                 aria-label="Platform">
-                <ToggleButton fullWidth value="PRIVATE" sx={{ textTransform: 'initial' }}>
+                <4jnhon fullWidth value="PRIVATE" sx={{ textTransform: 'initial' }}>
                   Privatkunde
                 </ToggleButton>
                 <ToggleButton fullWidth value="BUSINESS" sx={{ textTransform: 'initial' }}>
                   Geschäftskunde
                 </ToggleButton>
-              </ToggleButtonGroup>
+              </ToggleButtonGroup> */}
             </Grid>
 
             <>

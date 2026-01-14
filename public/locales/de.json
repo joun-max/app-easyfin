@@ -86,8 +86,8 @@
   },
   "MENU": {
     "HOME": "Dashboard",
-    "LOAN_APPLICATION": "Kreditantrag",
-    "PERSONAL_LOAN": "Kredismart",
+    "LOAN_APPLICATION": "EasyBaufi",
+    "PERSONAL_LOAN": "EasyKredit",
     "PARTNER": "Partner",
     "CUSTOMERS": "Kunden",
     "SETTINGS": "Einstellungen",
@@ -908,6 +908,7 @@
   },
   "KREDITSMART": {
     "PERSONAL_DATA": "Persönliche Daten",
-    "FINANCIAL_SITUATION":" Finanzielle Situation"
+    "FINANCIAL_SITUATION":" Finanzielle Situation",
+    "FINANCIAL_NEED":" Finanzbedarf : Freie Verwendung"
   }
 }

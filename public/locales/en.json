@@ -86,8 +86,8 @@
   },
   "MENU": {
     "HOME": "Dashboard",
-    "LOAN_APPLICATION": "Loan application",
-    "PERSONAL_LOAN": "Personal loan",
+    "LOAN_APPLICATION": "EasyBaufi",
+    "PERSONAL_LOAN": "EasyCredit",
     "PARTNER": "Partner",
     "CUSTOMERS": "Customers",
     "SETTINGS": "Settings",
@@ -891,6 +891,7 @@
     "OWN_SMTP": "Add your own SMTP serive details"
   },
   "KREDITSMART": {
-    "PERSONAL_DATA": "Personal Data"
+    "PERSONAL_DATA": "Personal Data",
+    "FINANCIAL_NEED": " Financial requirements: Free use"
   }
 }
