@@ -187,12 +187,12 @@ function Widget() {
                       Copy URL
                     </Button>
                   </Stack>
-                ) : (
+                ) : loading ? (
                   <Stack direction="row" gap={4}>
                     <Skeleton animation="wave" width={80} height={36} />
                     <Skeleton animation="wave" width={80} height={36} />
                   </Stack>
-                )}
+                ) : null}
               </Stack>
               {script[item.name] && !loading ? (
                 <>
@@ -239,11 +239,11 @@ function Widget() {
                     </Box>
                   </Stack>
                 </>
-              ) : (
+              ) : loading ? (
                 <Box sx={{ marginTop: '1.5rem', width: '100%' }}>
                   <Skeleton animation="wave" width="100%" height={200} />
                 </Box>
-              )}
+              ) : null}
             </Box>
           </>
         );
