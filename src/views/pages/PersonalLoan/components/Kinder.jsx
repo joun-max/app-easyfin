@@ -5,9 +5,11 @@ import ModalHeader from '@/views/components/molecules/ModalHeader';
 import {
   Box,
   Button,
+  Divider,
   FormControl,
   FormControlLabel,
   FormLabel,
+  IconButton,
   InputAdornment,
   MenuItem,
   Radio,
@@ -19,19 +21,83 @@ import {
   ToggleButtonGroup,
   Typography
 } from '@mui/material';
-import React from 'react';
+import React, { useState } from 'react';
+import * as yup from 'yup';
+import { useFormik } from 'formik';
+import { childrenBelongTo } from '@/utils/LoanAppEnums';
+import { EuroField } from '@/views/components/atom/Fields';
+import configs from '@/configs/config';
 
 function Kinder() {
   const [openDrawer, setOpenDrawer] = React.useState(false);
+  const [editChild, setEditChild] = useState(null);
+  const [children, setChildren] = useState([]);
   const handleDrawerOpen = () => {
     setOpenDrawer(true);
   };
+
+  let child = {
+    name: '',
+    childBenefit: '',
+    benefitFor: '',
+    isMaintaince: '',
+    maintainceAmount: '',
+    belongTo: ''
+  };
+  const schema = yup.object().shape({
+    name: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+  });
+
+  const formik = useFormik({
+    initialValues: editChild || editChild === 0 ? children[editChild] : child,
+    validationSchema: schema,
+    onSubmit: (values) => {
+      setChildren((prevState) => {
+        debugger;
+        if (editChild !== null && editChild !== undefined) {
+          // Update the specific child
+          return prevState.map((child, index) =>
+            index === editChild ? { ...child, ...values } : child
+          );
+        } else {
+          // Add a new child
+          return [...prevState, values];
+        }
+      });
+
+      handleDrawerClose();
+    }
+  });
+
   const handleDrawerClose = () => {
+    formik.resetForm();
+    setEditChild(null);
     setOpenDrawer(false);
   };
+
+  const handleEditChild = (i) => {
+    setEditChild(i);
+    let child = children[editChild];
+    formik.setFieldValue('name', child?.name);
+    formik.setFieldValue('childBenefit', child?.childBenefit);
+    formik.setFieldValue('benefitFor', child?.benefitFor);
+    formik.setFieldValue('isMaintaince', child?.isMaintaince);
+    formik.setFieldValue('maintainceAmount', child?.maintainceAmount);
+    formik.setFieldValue('belongTo', child?.belongTo);
+    handleDrawerOpen();
+  };
+
+  const handleDeleteChild = (childIndex) => {
+    setChildren((prevState) => prevState.filter((_, index) => index !== childIndex));
+  };
+
+  const noChildren = (childIndex) => {
+    setChildren([]);
+  };
+
   return (
     <>
-      <Box sx={{ background: '#f5f5f5', p: 3 }}>
+      <Box sx={{ background: '#e9e9e9', p: 3 }}>
         <Typography variant="h6" mb={4}>
           Kinder
         </Typography>
@@ -43,15 +109,168 @@ function Kinder() {
             </Button>
           </Box>
           <Box>
-            <Button variant="text" size="small">
+            <Button variant="text" size="small" onClick={noChildren}>
               Keine Kinder vorhanden
             </Button>
           </Box>
         </Stack>
       </Box>
+      <Box sx={{ background: '#f5f5f5', p: 3 }}>
+        {children &&
+          Array.isArray(children) &&
+          children.length > 0 &&
+          children.map((child, i) => {
+            return (
+              <>
+                <Stack direction={'row'} gap={2} justifyContent={'space-between'}>
+                  <Box>
+                    <FormControl>
+                      <FormLabel
+                        className="form-label"
+                        sx={{ fontWeight: '400 !important', mb: 2 }}>
+                        Name
+                      </FormLabel>
+                      <Typography as="p" variant="label1" mt={2}>
+                        {child?.name}
+                      </Typography>
+                    </FormControl>
+                  </Box>
+                  <Box>
+                    <FormControl>
+                      <FormLabel
+                        className="form-label"
+                        sx={{ fontWeight: '400 !important', mb: 2 }}>
+                        Kindergeld
+                      </FormLabel>
+                      <Typography as="p" variant="label1" mt={2}>
+                        {child?.childBenefit ? (
+                          <Translations text="COMMON.YES" />
+                        ) : (
+                          <Translations text="COMMON.NO" />
+                        )}
+                      </Typography>
+                    </FormControl>
+                  </Box>
+                  <Box>
+                    <FormControl>
+                      <FormLabel
+                        className="form-label"
+                        sx={{ fontWeight: '400 !important', mb: 2 }}>
+                        Betrag
+                      </FormLabel>
+                      <Typography as="p" variant="label1" mt={2}>
+                        {child?.benefitFor
+                          ? child?.benefitFor === 'ERSTES_ODER_ZWEITES_KIND'
+                            ? '259 € (1./2. Kind)'
+                            : child?.benefitFor === 'DRITTES_KIND'
+                              ? '259 € (3. Kind)'
+                              : child?.benefitFor === 'AB_VIERTEM_KIND'
+                                ? '259 € (ab 4. Kind)'
+                                : '-'
+                          : '-'}
+                      </Typography>
+                    </FormControl>
+                  </Box>
+                  <Box>
+                    <FormControl>
+                      <FormLabel
+                        className="form-label"
+                        sx={{ fontWeight: '400 !important', mb: 2 }}>
+                        Unterhaltseinnahmen
+                      </FormLabel>
+                      <Typography as="p" variant="label1" mt={2}>
+                        {child?.isMaintaince ? (
+                          <Translations text="COMMON.YES" />
+                        ) : (
+                          <Translations text="COMMON.NO" />
+                        )}
+                      </Typography>
+                    </FormControl>
+                  </Box>
+                  <Box>
+                    <FormControl>
+                      <FormLabel
+                        className="form-label"
+                        sx={{ fontWeight: '400 !important', mb: 2 }}>
+                        Betrag
+                      </FormLabel>
+                      <Typography as="p" variant="label1" mt={2}>
+                        {child?.maintainceAmount}{' '}
+                        {child?.maintainceAmount ? configs?.currency : '-'}
+                      </Typography>
+                    </FormControl>
+                  </Box>
+                  <Box>
+                    <FormControl>
+                      <FormLabel
+                        className="form-label"
+                        sx={{ fontWeight: '400 !important', mb: 2 }}>
+                        Child allowance for Riester
+                      </FormLabel>
+                      <Typography as="p" variant="label1" mt={2}>
+                        {child?.belongTo === 'ANTRAGSTELLER_1'
+                          ? 'Antragsteller 1'
+                          : child?.belongTo === 'ANTRAGSTELLER_2'
+                            ? 'Antragsteller 1'
+                            : child?.belongTo === 'BEIDE'
+                              ? 'Beide'
+                              : '-'}
+                      </Typography>
+                    </FormControl>
+                  </Box>
+                  <Box>
+                    <Stack direction={'row'} gap={1}>
+                      <Box>
+                        <IconButton onClick={() => handleEditChild(i)}>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24">
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}>
+                              <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                              <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                            </g>
+                          </svg>
+                        </IconButton>
+                      </Box>
+                      <Box>
+                        <IconButton onClick={() => handleDeleteChild(i)}>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24">
+                            <path
+                              fill="none"
+                              stroke="#f00"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                          </svg>
+                        </IconButton>
+                      </Box>
+                    </Stack>
+                  </Box>
+                </Stack>
+                {children.length > 1 && children.length - 1 !== i && (
+                  <Divider
+                    sx={{ my: 3, borderColor: '#9e9e9e', borderRadius: '2px', borderWidth: '1px' }}
+                  />
+                )}
+              </>
+            );
+          })}
+      </Box>
       <MuiDrawer open={openDrawer} onClose={handleDrawerClose}>
         <ModalHeader title="Kinder" close={handleDrawerClose} />
-        <KinderForm />
+        <KinderForm formik={formik} />
       </MuiDrawer>
     </>
   );
@@ -59,77 +278,119 @@ function Kinder() {
 
 export default Kinder;
 
-const KinderForm = () => {
+const KinderForm = ({ formik }) => {
   return (
-    <form>
+    <form onSubmit={formik.handleSubmit}>
       <FormControl fullWidth sx={{ marginBottom: 5 }}>
         <FormLabel className="form-label">Name</FormLabel>
-        <TextField fullWidth size="small" />
-      </FormControl>
-      <FormControl fullWidth sx={{ marginBottom: 5 }}>
-        <FormLabel className="form-label" id="Kindergeld">Kindergeld?</FormLabel>
-        <RadioGroup row aria-labelledby="Kindergeld" name="childBenefit">
-          <FormControlLabel
-            value={true}
-            control={<Radio />}
-            label={<Translations text="COMMON.YES" />}
-          />
-          <FormControlLabel
-            value={false}
-            control={<Radio />}
-            label={<Translations text="COMMON.NO" />}
-          />
-        </RadioGroup>
-      </FormControl>
-
-      <FormControl fullWidth sx={{ marginBottom: 5 }}>
-        <FormLabel className="form-label" id="allowance">Betrag</FormLabel>
-        <Select fullWidth size="small" defaultValue="">
-          <MenuItem value="ERSTES_ODER_ZWEITES_KIND">259 € (1./2. Kind)</MenuItem>
-          <MenuItem value="DRITTES_KIND">259 € (3. Kind)</MenuItem>
-          <MenuItem value="AB_VIERTEM_KIND">259 € (ab 4. Kind)</MenuItem>
-        </Select>
-      </FormControl>
-
-      <FormControl fullWidth sx={{ marginBottom: 5 }}>
-        <FormLabel className="form-label" id="childBenifit">Unterhaltseinnahmen??</FormLabel>
-        <RadioGroup row aria-labelledby="childBenifit" name="childBenefit">
-          <FormControlLabel
-            value={true}
-            control={<Radio />}
-            label={<Translations text="COMMON.YES" />}
-          />
-          <FormControlLabel
-            value={false}
-            control={<Radio />}
-            label={<Translations text="COMMON.NO" />}
-          />
-        </RadioGroup>
-      </FormControl>
-
-      <FormControl fullWidth sx={{ marginBottom: 5 }}>
-        <FormLabel className="form-label" id="benifit">Betrag</FormLabel>
         <TextField
           fullWidth
-          placeholder="monatlich"
           size="small"
-          InputProps={{
-            endAdornment: <InputAdornment position="end">€</InputAdornment>
-          }}
+          name="name"
+          value={formik.values?.name}
+          onChange={formik.handleChange}
         />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: 5 }}>
-        <FormLabel className="form-label" id="Antragsteller">Antragsteller</FormLabel>
+        <FormLabel className="form-label" id="Kindergeld">
+          Kindergeld?
+        </FormLabel>
+
+        <RadioGroup
+          row
+          aria-labelledby="Kindergeld"
+          name="childBenefit"
+          value={formik.values?.childBenefit}
+          onChange={(e) => formik.setFieldValue('childBenefit', e.target.value === 'true')}>
+          <FormControlLabel
+            value={true}
+            control={<Radio />}
+            label={<Translations text="COMMON.YES" />}
+          />
+          <FormControlLabel
+            value={false}
+            control={<Radio />}
+            label={<Translations text="COMMON.NO" />}
+          />
+        </RadioGroup>
+      </FormControl>
+
+      {formik.values?.childBenefit && (
+        <FormControl fullWidth sx={{ marginBottom: 5 }}>
+          <FormLabel className="form-label" id="allowance">
+            Betrag
+          </FormLabel>
+          <Select
+            fullWidth
+            size="small"
+            name="benefitFor"
+            value={formik.values?.benefitFor}
+            onChange={formik.handleChange}>
+            <MenuItem value="ERSTES_ODER_ZWEITES_KIND">259 € (1./2. Kind)</MenuItem>
+            <MenuItem value="DRITTES_KIND">259 € (3. Kind)</MenuItem>
+            <MenuItem value="AB_VIERTEM_KIND">259 € (ab 4. Kind)</MenuItem>
+          </Select>
+        </FormControl>
+      )}
+
+      <FormControl fullWidth sx={{ marginBottom: 5 }}>
+        <FormLabel className="form-label" id="maintainence">
+          Unterhaltseinnahmen??
+        </FormLabel>
+        <RadioGroup
+          row
+          aria-labelledby="maintainence"
+          name="isMaintaince"
+          value={formik.values?.isMaintaince}
+          onChange={(e) => formik.setFieldValue('isMaintaince', e.target.value === 'true')}>
+          <FormControlLabel
+            value={true}
+            control={<Radio />}
+            label={<Translations text="COMMON.YES" />}
+          />
+          <FormControlLabel
+            value={false}
+            control={<Radio />}
+            label={<Translations text="COMMON.NO" />}
+          />
+        </RadioGroup>
+      </FormControl>
+
+      {formik?.values?.isMaintaince && (
+        <FormControl fullWidth sx={{ marginBottom: 5 }}>
+          <FormLabel className="form-label" id="benifit">
+            Betrag
+          </FormLabel>
+          <TextField
+            fullWidth
+            placeholder="monatlich"
+            size="small"
+            name="maintainceAmount"
+            value={formik.values?.maintainceAmount}
+            onChange={formik.handleChange}
+            InputProps={{
+              endAdornment: <InputAdornment position="end">€</InputAdornment>
+            }}
+          />
+        </FormControl>
+      )}
+
+      <FormControl fullWidth sx={{ marginBottom: 5 }}>
+        <FormLabel className="form-label" id="Antragsteller">
+          Antragsteller
+        </FormLabel>
         <MuiToggleButton
           options={[
-            { value: '1', label: '1' },
-            { value: '2', label: '2' },
-            { value: 'both', label: 'Beide' }
+            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
           ]}
+          value={formik.values?.belongTo}
+          onChange={(e) => formik.setFieldValue('belongTo', e)}
         />
       </FormControl>
       <Box mt={5}>
-        <Button variant="contained">
+        <Button variant="contained" type="submit" disabled={formik.isSubmmiting}>
           <Translations text="COMMON.SAVE" />
         </Button>
       </Box>

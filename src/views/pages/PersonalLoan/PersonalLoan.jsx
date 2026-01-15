@@ -82,7 +82,16 @@ function PersonalLoan() {
       employmentUntil: ''
     },
     isSecondApplicant: false,
-    secondApplicant: {}
+    secondApplicant: {},
+    household: {
+      income: {},
+      expense: {},
+      assets: {},
+      liabilities: {},
+      children: [],
+      immobile: []
+    },
+    financeRequirement:{}
   };
 
   const formik = useFormik({

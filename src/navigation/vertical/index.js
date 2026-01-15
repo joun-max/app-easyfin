@@ -21,7 +21,7 @@ const navigation = () => {
     },
     {
       title: 'MENU.PERSONAL_LOAN',
-      path: '/kerditsmart',
+      path: '/easykredit',
       icon: 'streamline-freehand:money-bag-euro',
       view: 'ALL',
       subject: AclSubjectEnum.LOAN_APPLICATIONS

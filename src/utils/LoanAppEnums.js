@@ -4433,3 +4433,18 @@ export const MarriageStatusName = {
 //     "phone": "9865474521",
 //     "email": "test@gmail.com"
 // }
+
+export const childrenBelongTo = {
+  FIRST_APPLICANT: {
+    label: 'First applicant',
+    value: 'ANTRAGSTELLER_1'
+  },
+  SECOND_APPLICANT: {
+    label: 'Second applicant',
+    value: 'ANTRAGSTELLER_2'
+  },
+  BOTH: {
+    label: 'Beide',
+    value: 'BEIDE'
+  }
+};
