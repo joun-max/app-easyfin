@@ -109,7 +109,6 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
   }, [profileData]);
 
   const submit = (data) => {
-    setLoading(true);
     let sentData = {
       basicInfo: {
         gender: data?.gender,
@@ -129,6 +128,7 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
       }
     };
     if (isDirty) {
+      setLoading(true);
       saveBasicInfo(user.roleId, sentData)
         .then((res) => {
           if (res && res.success) {
@@ -178,10 +178,9 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
       let formData = new FormData();
       formData.append('avatar', file);
       let res = await updateProfilePicture(profileId, formData);
-
       if (res && res.success) {
         // Success feedback to user
-        setProfileImage(res?.data?.file);
+        if (res?.data?.file?.viewUrl) setProfileImage(res?.data?.file);
         toast.success('Profile updated successfully', {
           position: toast.POSITION.BOTTOM_LEFT
         });
