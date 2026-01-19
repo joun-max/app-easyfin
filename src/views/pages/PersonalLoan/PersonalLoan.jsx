@@ -84,10 +84,10 @@ function PersonalLoan() {
     isSecondApplicant: false,
     secondApplicant: {},
     household: {
-      income: {},
-      expense: {},
-      assets: {},
-      liabilities: {},
+      income: [],
+      expense: [],
+      assets: [],
+      liabilities: [],
       children: [],
       immobile: []
     },

@@ -1,3 +1,4 @@
+import { childrenBelongTo } from '@/utils/LoanAppEnums';
 import BaseSwitch from '@/views/components/atom/BaseSwitch';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import { EuroField, PercentField } from '@/views/components/atom/Fields';
@@ -51,29 +52,39 @@ function PrivatesLeasing() {
         <Box>
           <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
             <Box>
-              <FormLabel className="form-label" as="p">Gläubiger</FormLabel>
+              <FormLabel className="form-label" as="p">
+                Gläubiger
+              </FormLabel>
               <TextField size="small" />
             </Box>
             <Box>
-              <FormLabel className="form-label" as="p">Rate</FormLabel>
+              <FormLabel className="form-label" as="p">
+                Rate
+              </FormLabel>
               <EuroField size="small" placeholder="monatlich" />
             </Box>
             <Box>
-              <FormLabel className="form-label" as="p">Schlussrate</FormLabel>
+              <FormLabel className="form-label" as="p">
+                Schlussrate
+              </FormLabel>
               <EuroField size="small" />
             </Box>
             <Box>
-              <FormLabel className="form-label" as="p">Datum letzte Rate</FormLabel>
+              <FormLabel className="form-label" as="p">
+                Datum letzte Rate
+              </FormLabel>
               <DatePickerField />
             </Box>
 
             <Box sx={{ ml: 'auto' }}>
-              <FormLabel className="form-label" as="p">Antragsteller</FormLabel>
+              <FormLabel className="form-label" as="p">
+                Antragsteller
+              </FormLabel>
               <MuiToggleButton
                 options={[
-                  { label: '1', value: '1' },
-                  { label: '2', value: '2' },
-                  { label: 'Beide', value: 'both' }
+                  { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                  { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                  { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                 ]}
               />
             </Box>

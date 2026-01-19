@@ -22,6 +22,7 @@ import DispositionKredit from './FinancialSituation/liabilities/Dispositionskred
 import Kreditkarte from './FinancialSituation/liabilities/Kreditkarte';
 import PrivatesLeasing from './FinancialSituation/liabilities/PrivatesLeasing';
 import Sonstige from './FinancialSituation/liabilities/Sonstige';
+import { childrenBelongTo } from '@/utils/LoanAppEnums';
 
 function FinancialSituation() {
   return (
@@ -78,8 +79,9 @@ function FinancialSituation() {
                   </FormLabel>
                   <MuiToggleButton
                     options={[
-                      { value: '1', label: '1' },
-                      { value: '2', label: '2' }
+                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                     ]}
                   />
                 </Box>
@@ -101,8 +103,9 @@ function FinancialSituation() {
                   </FormLabel>
                   <MuiToggleButton
                     options={[
-                      { value: '1', label: '1' },
-                      { value: '2', label: '2' }
+                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                     ]}
                   />
                 </Box>
@@ -123,8 +126,9 @@ function FinancialSituation() {
                   </FormLabel>
                   <MuiToggleButton
                     options={[
-                      { value: '1', label: '1' },
-                      { value: '2', label: '2' }
+                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                     ]}
                   />
                 </Box>
@@ -146,8 +150,9 @@ function FinancialSituation() {
                   </FormLabel>
                   <MuiToggleButton
                     options={[
-                      { value: '1', label: '1' },
-                      { value: '2', label: '2' }
+                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                     ]}
                   />
                 </Box>
@@ -181,9 +186,9 @@ function FinancialSituation() {
                     </FormLabel>
                     <MuiToggleButton
                       options={[
-                        { value: '1', label: '1' },
-                        { value: '2', label: '2' },
-                        { value: 'both', label: 'Beide' }
+                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                        { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                       ]}
                     />
                   </Box>
@@ -203,9 +208,9 @@ function FinancialSituation() {
                     </FormLabel>
                     <MuiToggleButton
                       options={[
-                        { value: '1', label: '1' },
-                        { value: '2', label: '2' },
-                        { value: 'both', label: 'Beide' }
+                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                        { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                       ]}
                     />
                   </Box>
@@ -225,9 +230,9 @@ function FinancialSituation() {
                     </FormLabel>
                     <MuiToggleButton
                       options={[
-                        { value: '1', label: '1' },
-                        { value: '2', label: '2' },
-                        { value: 'both', label: 'Beide' }
+                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                        { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                       ]}
                     />
                   </Box>
@@ -247,8 +252,8 @@ function FinancialSituation() {
                     </FormLabel>
                     <MuiToggleButton
                       options={[
-                        { value: '1', label: '1' },
-                        { value: '2', label: '2' }
+                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
                       ]}
                     />
                   </Box>
@@ -268,8 +273,8 @@ function FinancialSituation() {
                     </FormLabel>
                     <MuiToggleButton
                       options={[
-                        { value: '1', label: '1' },
-                        { value: '2', label: '2' }
+                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
                       ]}
                     />
                   </Box>
@@ -290,8 +295,8 @@ function FinancialSituation() {
                     </FormLabel>
                     <MuiToggleButton
                       options={[
-                        { value: '1', label: '1' },
-                        { value: '2', label: '2' }
+                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
                       ]}
                     />
                   </Box>

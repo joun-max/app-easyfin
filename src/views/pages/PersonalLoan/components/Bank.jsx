@@ -1,3 +1,4 @@
+import { childrenBelongTo } from '@/utils/LoanAppEnums';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 import { Box, FormControl, FormLabel, Stack, TextField, Typography } from '@mui/material';
 import React from 'react';
@@ -26,9 +27,9 @@ function Bank() {
             <FormLabel>Angstaler</FormLabel>
             <MuiToggleButton
               options={[
-                { label: '1', value: '1' },
-                { label: '2', value: '2' },
-                { label: 'Beide', value: 'both' }
+                { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
               ]}
             />
           </FormControl>

@@ -1,3 +1,4 @@
+import { childrenBelongTo } from '@/utils/LoanAppEnums';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import { AreaField, EuroField } from '@/views/components/atom/Fields';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
@@ -161,9 +162,9 @@ const Property = () => {
               <FormLabel className="form-label">Antragsteller</FormLabel>
               <MuiToggleButton
                 options={[
-                  { value: 1, label: '1' },
-                  { value: 2, label: '2' },
-                  { value: 'both', label: 'Beide' }
+                  { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                  { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                  { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
                 ]}
               />
             </FormControl>

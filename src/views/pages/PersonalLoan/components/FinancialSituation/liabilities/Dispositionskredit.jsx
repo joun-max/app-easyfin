@@ -14,6 +14,7 @@ import BaseSwitch from '@/views/components/atom/BaseSwitch';
 import { EuroField, PercentField } from '@/views/components/atom/Fields';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
+import { childrenBelongTo } from '@/utils/LoanAppEnums';
 
 export default function DispositionKredit() {
   return (
@@ -118,9 +119,9 @@ export default function DispositionKredit() {
             </FormLabel>
             <MuiToggleButton
               options={[
-                { label: '1', value: '1' },
-                { label: '2', value: '2' },
-                { label: 'Beide', value: 'both' }
+                { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
               ]}
             />
           </Grid>

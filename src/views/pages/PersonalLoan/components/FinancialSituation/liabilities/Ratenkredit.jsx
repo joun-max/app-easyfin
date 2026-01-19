@@ -14,6 +14,7 @@ import BaseSwitch from '@/views/components/atom/BaseSwitch';
 import { EuroField } from '@/views/components/atom/Fields';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
+import { childrenBelongTo } from '@/utils/LoanAppEnums';
 
 export default function Ratenkredit() {
   return (
@@ -112,12 +113,14 @@ export default function Ratenkredit() {
             </Grid>
           </Grid>
           <Grid item xs={12} sm={12} md={3}>
-            <FormLabel className="form-label" as="p">Antragsteller</FormLabel>
+            <FormLabel className="form-label" as="p">
+              Antragsteller
+            </FormLabel>
             <MuiToggleButton
               options={[
-                { label: '1', value: '1' },
-                { label: '2', value: '2' },
-                { label: 'Beide', value: 'both' }
+                { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
               ]}
             />
           </Grid>
