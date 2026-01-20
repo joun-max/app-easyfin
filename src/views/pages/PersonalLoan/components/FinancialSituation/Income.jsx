@@ -2,18 +2,47 @@ import { Stack, Box, Typography, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 
 const incomeItems = [
-  'Einkünfte aus Nebentätigkeit',
-  'Unbefristete Zusatzrente',
-  'Ehegattenunterhalt',
-  'Sonstige Einnahmen'
+  {
+    name: 'secondaryActivityIncome',
+    label: 'Einkünfte aus Nebentätigkeit',
+    initialState: {
+      activityStartDate: '',
+      monthlyAmount: '',
+      belongsToApplicant: ''
+    }
+  },
+  {
+    name: 'permanentAdditionalPensions',
+    label: 'Unbefristete Zusatzrente',
+    initialState: {
+      monthlyAmount: '',
+      belongsToApplicant: ''
+    }
+  },
+  {
+    name: 'spousalMaintenance',
+    label: 'Ehegattenunterhalt',
+    initialState: {
+      monthlyAmount: '',
+      belongsToApplicant: ''
+    }
+  },
+  {
+    name: 'OtherIncomeSchema',
+    label: 'Sonstige Einnahmen',
+    initialState: {
+      monthlyAmount: '',
+      belongsToApplicant: ''
+    }
+  }
 ];
 
-export default function IncomeAddList() {
-  const handleClick = (label) => {
-    console.log('Clicked:', label);
-    // open dialog / expand section / add form
-  };
+//  'Income from secondary employment',
+//‘Permanent supplementary pension’,
+//‘Spousal support’,
+//'Other income'
 
+export default function IncomeAddList({ handleClick }) {
   return (
     <Box
       sx={{
@@ -56,7 +85,7 @@ export default function IncomeAddList() {
             </IconButton>
 
             <Typography variant="body1" color="primary.main">
-              {item}
+              {item?.label}
             </Typography>
           </Stack>
         ))}

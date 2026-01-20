@@ -25,20 +25,26 @@ import Sonstige from './FinancialSituation/liabilities/Sonstige';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
 
 function FinancialSituation({ formik }) {
-  const addItemIncome = () => {};
+  const addItemIncome = (item) => {
+    let name = item?.name;
+    let initalState = item?.initalState || {};
+
+    formik.setFieldValue(`household.income.${name}`, initalState);
+  };
   const addItemExpence = () => {};
   const addItemLiabiliy = () => {};
   const addItemAssets = () => {};
 
   return (
     <>
+      {console.log('formik?.values?.household?.income : ---->', formik?.values?.household?.income)}
       <Grid container spacing={3} mt={5}>
         <Grid item xs={12} sm={6}>
           <Box sx={{ background: '#f5f5f5', p: 3, borderRadius: 1, height: '100%' }}>
             <Typography variant="h6" mb={4}>
               Einnahmen
             </Typography>
-            <IncomeAddList />
+            <IncomeAddList handleClick={addItemIncome} />
           </Box>
         </Grid>
         <Grid item xs={12} sm={6}>

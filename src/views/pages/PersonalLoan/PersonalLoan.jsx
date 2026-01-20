@@ -86,11 +86,8 @@ function PersonalLoan() {
     household: {
       income: {
         spousalMaintenance: [],
-
         secondaryActivityIncome: [],
-
         otherIncome: [],
-
         permanentAdditionalPensions: []
       },
       expense: {
@@ -99,8 +96,17 @@ function PersonalLoan() {
         otherExpenses: [],
         maintenanceObligations: []
       },
-      assets: [],
-      liabilities: [],
+      assets: {
+        homeSavingsContracts: [],
+        lifeInsurances: []
+      },
+      liabilities: {
+        installmentLoans: [],
+        otherLiabilities: [],
+        creditCards: [],
+        overdrafts: [],
+        leasings: []
+      },
       children: [],
       immobile: []
     },
