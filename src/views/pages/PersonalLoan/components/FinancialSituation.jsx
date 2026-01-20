@@ -24,7 +24,12 @@ import PrivatesLeasing from './FinancialSituation/liabilities/PrivatesLeasing';
 import Sonstige from './FinancialSituation/liabilities/Sonstige';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
 
-function FinancialSituation() {
+function FinancialSituation({ formik }) {
+  const addItemIncome = () => {};
+  const addItemExpence = () => {};
+  const addItemLiabiliy = () => {};
+  const addItemAssets = () => {};
+
   return (
     <>
       <Grid container spacing={3} mt={5}>

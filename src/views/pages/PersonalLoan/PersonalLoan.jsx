@@ -84,14 +84,27 @@ function PersonalLoan() {
     isSecondApplicant: false,
     secondApplicant: {},
     household: {
-      income: [],
-      expense: [],
+      income: {
+        spousalMaintenance: [],
+
+        secondaryActivityIncome: [],
+
+        otherIncome: [],
+
+        permanentAdditionalPensions: []
+      },
+      expense: {
+        rentExpenses: [],
+        privateHealthInsurances: [],
+        otherExpenses: [],
+        maintenanceObligations: []
+      },
       assets: [],
       liabilities: [],
       children: [],
       immobile: []
     },
-    financeRequirement:{}
+    financeRequirement: {}
   };
 
   const formik = useFormik({
@@ -291,7 +304,7 @@ function PersonalLoan() {
             }}>
             <Paper sx={{ padding: 2, mb: 3 }}>
               <Kinder />
-              <FinancialSituation />
+              <FinancialSituation formik={formik} />
               <Immobile />
               <Box
                 sx={{

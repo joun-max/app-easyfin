@@ -21,7 +21,7 @@ function MuiToggleButton({ options = [], value, onChange, disabled = false }) {
           key={option.value}
           value={option.value}
           sx={{
-            minWidth: '80px',
+            minWidth: '60px',
             minHeight: '32px',
             maxHeight: '32px',
             textTransform: 'initial',
