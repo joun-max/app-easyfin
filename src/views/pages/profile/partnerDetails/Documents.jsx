@@ -62,7 +62,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="proof34iDoc"
+            name="Eintragungsnachweis §34i"
             fileName={user?.proof34iDoc?.name}
             fileSize={user?.proof34iDoc?.fileSize}
             fileType={user?.proof34iDoc?.fileType}
@@ -72,7 +72,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="businessRegistrationDoc"
+            name="Gewerbeanmeldung"
             fileName={user?.businessRegistrationDoc?.name}
             fileSize={user?.businessRegistrationDoc?.fileSize}
             fileType={user?.businessRegistrationDoc?.fileType}
