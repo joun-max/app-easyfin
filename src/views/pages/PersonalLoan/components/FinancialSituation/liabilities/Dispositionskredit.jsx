@@ -16,7 +16,7 @@ import DatePickerField from '@/views/components/atom/DatePickerField';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
 
-export default function DispositionKredit() {
+export default function DispositionKredit({ item, i, handleDelete }) {
   return (
     <Box
       sx={{
@@ -40,7 +40,7 @@ export default function DispositionKredit() {
             <Typography variant="label4">Umschulden</Typography>
           </Stack>
           <Box sx={{ marginLeft: 'auto !important' }}>
-            <IconButton size="small">
+            <IconButton size="small" onClick={handleDelete}>
               <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                 <path
                   fill="none"

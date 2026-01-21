@@ -197,6 +197,7 @@
     "ADD_NEW": "Neu hinzufügen",
     "SUBMIT": "Einreichen",
     "CREATE_LOAN_APPLICATION": "Kreditantrag erstellen",
+    "CREATE_EASY_KREDIT": "easyKredit erstellen",
     "ACTION": "Aktion",
     "YEARS": "Jahre",
     "WITH_SOMEONE": "Mit jemandem",
@@ -908,7 +909,7 @@
   },
   "KREDITSMART": {
     "PERSONAL_DATA": "Persönliche Daten",
-    "FINANCIAL_SITUATION":" Finanzielle Situation",
-    "FINANCIAL_NEED":" Finanzbedarf : Freie Verwendung"
+    "FINANCIAL_SITUATION": " Finanzielle Situation",
+    "FINANCIAL_NEED": " Finanzbedarf : Freie Verwendung"
   }
 }

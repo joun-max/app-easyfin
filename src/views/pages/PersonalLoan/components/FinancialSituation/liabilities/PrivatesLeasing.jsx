@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function PrivatesLeasing() {
+function PrivatesLeasing({ item, i, handleDelete }) {
   return (
     <Box
       sx={{
@@ -34,8 +34,13 @@ function PrivatesLeasing() {
           </Box>
 
           <Box sx={{ marginLeft: 'auto !important' }}>
-            <IconButton size="small">
-              <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+            <IconButton size="small" onClick={handleDelete}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={20}
+                height={20}
+                viewBox="0 0 24 24"
+                onClick={handleDelete}>
                 <path
                   fill="none"
                   stroke="#f00"

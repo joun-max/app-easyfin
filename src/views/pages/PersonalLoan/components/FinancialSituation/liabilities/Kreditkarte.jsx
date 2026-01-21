@@ -13,7 +13,7 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function Kreditkarte() {
+function Kreditkarte({ item, i, handleDelete }) {
   return (
     <Box
       sx={{
@@ -37,7 +37,7 @@ function Kreditkarte() {
             <Typography variant="label4">Umschulden</Typography>
           </Stack>
           <Box sx={{ marginLeft: 'auto !important' }}>
-            <IconButton size="small">
+            <IconButton size="small" onClick={handleDelete}>
               <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                 <path
                   fill="none"

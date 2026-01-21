@@ -311,7 +311,7 @@ function PersonalLoan() {
             <Paper sx={{ padding: 2, mb: 3 }}>
               <Kinder />
               <FinancialSituation formik={formik} />
-              <Immobile />
+              <Immobile formik={formik} />
               <Box
                 sx={{
                   backgroundColor: '#f5f5f5',

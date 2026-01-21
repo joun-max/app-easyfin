@@ -54,7 +54,7 @@ export default function IncomeAddList({ handleClick }) {
       <Stack spacing={2}>
         {incomeItems.map((item) => (
           <Stack
-            key={item}
+            key={item?.name}
             direction="row"
             alignItems="center"
             spacing={2}

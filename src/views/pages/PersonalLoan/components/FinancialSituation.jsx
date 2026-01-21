@@ -23,21 +23,58 @@ import Kreditkarte from './FinancialSituation/liabilities/Kreditkarte';
 import PrivatesLeasing from './FinancialSituation/liabilities/PrivatesLeasing';
 import Sonstige from './FinancialSituation/liabilities/Sonstige';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
+import { getIn } from 'formik';
 
 function FinancialSituation({ formik }) {
   const addItemIncome = (item) => {
-    let name = item?.name;
-    let initalState = item?.initalState || {};
+    const initialState = item?.initialState || {};
 
-    formik.setFieldValue(`household.income.${name}`, initalState);
+    const currentIncome = formik.values?.household?.income[item?.name] || [];
+
+    currentIncome.unshift(initialState);
+
+    formik.setFieldValue(`household.income.${item?.name}`, currentIncome);
   };
-  const addItemExpence = () => {};
-  const addItemLiabiliy = () => {};
-  const addItemAssets = () => {};
+  const addItemExpence = (item) => {
+    const initialState = item?.initialState || {};
+
+    const currentIncome = formik.values?.household?.expense[item?.name] || [];
+
+    currentIncome.unshift(initialState);
+
+    formik.setFieldValue(`household.expense.${item?.name}`, currentIncome);
+  };
+  const addItemLiabiliy = (item) => {
+    const initialState = item?.initialState || {};
+
+    const currentIncome = formik.values?.household?.liabilities[item?.name] || [];
+
+    currentIncome.unshift(initialState);
+
+    formik.setFieldValue(`household.liabilities.${item?.name}`, currentIncome);
+  };
+  const addItemAssets = (item) => {
+    const initialState = item?.initialState || {};
+
+    const currentIncome = formik.values?.household?.assets[item?.name] || [];
+
+    currentIncome.unshift(initialState);
+
+    formik.setFieldValue(`household.assets.${item?.name}`, currentIncome);
+  };
+
+  const removeItem = (name, index) => {
+    const currentValue = getIn(formik.values, name);
+
+    if (currentValue && Array.isArray(currentValue) && currentValue.length > 0) {
+      currentValue.splice(index, 1);
+
+      formik.setFieldValue(name, currentValue);
+    }
+  };
 
   return (
     <>
-      {console.log('formik?.values?.household?.income : ---->', formik?.values?.household?.income)}
       <Grid container spacing={3} mt={5}>
         <Grid item xs={12} sm={6}>
           <Box sx={{ background: '#f5f5f5', p: 3, borderRadius: 1, height: '100%' }}>
@@ -52,7 +89,7 @@ function FinancialSituation({ formik }) {
             <Typography variant="h6" mb={4}>
               Ausgaben
             </Typography>
-            <ExpenseAddList />
+            <ExpenseAddList handleExpenceClick={addItemExpence} handleAssetClick={addItemAssets} />
           </Box>
         </Grid>
       </Grid>
@@ -68,107 +105,144 @@ function FinancialSituation({ formik }) {
               flexDirection: 'column',
               gap: '20px'
             }}>
-            <Box>
-              <HeaderTitle title="Einkünfte aus Nebentätigkeit" />
-              <Stack direction={'row'} gap={2}>
-                <Box>
-                  <FormLabel className="form-label">Betrag</FormLabel>
-                  <EuroField placeholder="monatlich" />
-                </Box>
-                <Box>
-                  <FormLabel className="form-label" as="p">
-                    Beginn der Tätigkeit
-                  </FormLabel>
-                  <Box>
-                    <DatePickerField name="date" placeholder="TT.MM.JJJJ" />
-                  </Box>
-                </Box>
+            {formik.values?.household?.income?.secondaryActivityIncome &&
+              Array.isArray(formik.values?.household?.income?.secondaryActivityIncome) &&
+              formik.values?.household?.income?.secondaryActivityIncome.map((item, i) => {
+                return (
+                  <Box key={`secondaryActivityIncome_${i}`}>
+                    <HeaderTitle
+                      title="Einkünfte aus Nebentätigkeit"
+                      handleDelete={() => removeItem('household.income.secondaryActivityIncome', i)}
+                    />
+                    <Stack direction={'row'} gap={2}>
+                      <Box>
+                        <FormLabel className="form-label">Betrag</FormLabel>
+                        <EuroField placeholder="monatlich" />
+                      </Box>
+                      <Box>
+                        <FormLabel className="form-label">Beginn der Tätigkeit</FormLabel>
+                        <Box>
+                          <DatePickerField name="date" placeholder="TT.MM.JJJJ" />
+                        </Box>
+                      </Box>
 
-                <Box sx={{ marginLeft: 'auto' }}>
-                  <FormLabel className="form-label" as="p" sx={{ textAlign: 'left !important' }}>
-                    Antragsteller
-                  </FormLabel>
-                  <MuiToggleButton
-                    options={[
-                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                    ]}
-                  />
-                </Box>
-              </Stack>
-            </Box>
+                      <Box sx={{ marginLeft: 'auto' }}>
+                        <FormLabel className="form-label" sx={{ textAlign: 'left !important' }}>
+                          Antragsteller
+                        </FormLabel>
+                        <MuiToggleButton
+                          options={[
+                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                          ]}
+                        />
+                      </Box>
+                    </Stack>
+                  </Box>
+                );
+              })}
 
             {/* Unbefristete Zusatzrente */}
-            <Box>
-              <HeaderTitle title="Unbefristete Zusatzrente" />
-              <Stack direction={'row'} gap={2}>
-                <Box>
-                  <FormLabel className="form-label">Betrag</FormLabel>
-                  <EuroField placeholder="monatlich" />
-                </Box>
+            {formik.values?.household?.income?.permanentAdditionalPensions &&
+              Array.isArray(formik.values?.household?.income?.permanentAdditionalPensions) &&
+              formik.values?.household?.income?.permanentAdditionalPensions.map((item, i) => {
+                return (
+                  <Box key={`permanentAdditionalPensions_${i}`}>
+                    <HeaderTitle
+                      title="Unbefristete Zusatzrente"
+                      handleDelete={() =>
+                        removeItem('household.income.permanentAdditionalPensions', i)
+                      }
+                    />
+                    <Stack direction={'row'} gap={2}>
+                      <Box>
+                        <FormLabel className="form-label">Betrag</FormLabel>
+                        <EuroField placeholder="monatlich" />
+                      </Box>
 
-                <Box ml="auto">
-                  <FormLabel className="form-label" as="p">
-                    Antragsteller
-                  </FormLabel>
-                  <MuiToggleButton
-                    options={[
-                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                    ]}
-                  />
-                </Box>
-              </Stack>
-            </Box>
+                      <Box ml="auto">
+                        <FormLabel className="form-label" as="p">
+                          Antragsteller
+                        </FormLabel>
+                        <MuiToggleButton
+                          options={[
+                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                          ]}
+                        />
+                      </Box>
+                    </Stack>
+                  </Box>
+                );
+              })}
+
             {/* Ehegattenunterhalt */}
-            <Box>
-              <HeaderTitle title="Ehegattenunterhalt" />
-              <Stack direction={'row'} gap={2}>
-                <Box>
-                  <FormLabel className="form-label">Betrag</FormLabel>
-                  <EuroField placeholder="monatlich" />
-                </Box>
+            {formik.values?.household?.income?.spousalMaintenance &&
+              Array.isArray(formik.values?.household?.income?.spousalMaintenance) &&
+              formik.values?.household?.income?.spousalMaintenance.map((item, i) => {
+                return (
+                  <Box key={`spousalMaintenance_${i}`}>
+                    <HeaderTitle
+                      title="Ehegattenunterhalt"
+                      handleDelete={() => removeItem('household.income.spousalMaintenance', i)}
+                    />
+                    <Stack direction={'row'} gap={2}>
+                      <Box>
+                        <FormLabel className="form-label">Betrag</FormLabel>
+                        <EuroField placeholder="monatlich" />
+                      </Box>
 
-                <Box ml="auto">
-                  <FormLabel className="form-label" as="p">
-                    Antragsteller
-                  </FormLabel>
-                  <MuiToggleButton
-                    options={[
-                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                    ]}
-                  />
-                </Box>
-              </Stack>
-            </Box>
+                      <Box ml="auto">
+                        <FormLabel className="form-label" as="p">
+                          Antragsteller
+                        </FormLabel>
+                        <MuiToggleButton
+                          options={[
+                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                          ]}
+                        />
+                      </Box>
+                    </Stack>
+                  </Box>
+                );
+              })}
 
             {/* Sonstige Einnahmen */}
-            <Box>
-              <HeaderTitle title="Sonstige Einnahmen" />
-              <Stack direction={'row'} gap={2}>
-                <Box>
-                  <FormLabel className="form-label">Betrag</FormLabel>
-                  <EuroField placeholder="monatlich" />
-                </Box>
+            {formik.values?.household?.income?.OtherIncomeSchema &&
+              Array.isArray(formik.values?.household?.income?.OtherIncomeSchema) &&
+              formik.values?.household?.income?.OtherIncomeSchema.map((item, i) => {
+                return (
+                  <Box key={`otherIncome_${i}`}>
+                    <HeaderTitle
+                      title="Sonstige Einnahmen"
+                      handleDelete={() => removeItem('household.income.OtherIncomeSchema', i)}
+                    />
+                    <Stack direction={'row'} gap={2}>
+                      <Box>
+                        <FormLabel className="form-label">Betrag</FormLabel>
+                        <EuroField placeholder="monatlich" />
+                      </Box>
 
-                <Box ml="auto">
-                  <FormLabel className="form-label" as="p">
-                    Antragsteller
-                  </FormLabel>
-                  <MuiToggleButton
-                    options={[
-                      { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                      { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                      { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                    ]}
-                  />
-                </Box>
-              </Stack>
-            </Box>
+                      <Box ml="auto">
+                        <FormLabel className="form-label" as="p">
+                          Antragsteller
+                        </FormLabel>
+                        <MuiToggleButton
+                          options={[
+                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                          ]}
+                        />
+                      </Box>
+                    </Stack>
+                  </Box>
+                );
+              })}
           </Box>
         </Grid>
         <Grid item xs={12} sm={6}>
@@ -183,152 +257,289 @@ function FinancialSituation({ formik }) {
                 flexDirection: 'column',
                 gap: '20px'
               }}>
-              <Box>
-                <HeaderTitle title="Bausparvertrag" />
-                <Stack direction={'row'} gap={2}>
-                  <Box>
-                    <FormLabel className="form-label">Sparbeitrag</FormLabel>
-                    <EuroField placeholder="monatlich" />
-                  </Box>
+              {formik.values?.household?.assets?.homeSavingsContracts &&
+                Array.isArray(formik.values?.household?.assets?.homeSavingsContracts) &&
+                formik.values?.household?.assets?.homeSavingsContracts.map((item, i) => {
+                  return (
+                    <Box key={`homeSavingsContracts_${i}`}>
+                      <HeaderTitle
+                        title="Bausparvertrag"
+                        handleDelete={() => removeItem('household.assets.homeSavingsContracts', i)}
+                      />
+                      <Stack direction={'row'} gap={2}>
+                        <Box>
+                          <FormLabel className="form-label">Sparbeitrag</FormLabel>
+                          <EuroField placeholder="monatlich" />
+                        </Box>
 
-                  <Box sx={{ marginLeft: 'auto' }}>
-                    <FormLabel className="form-label" as="p" sx={{ textAlign: 'left !important' }}>
-                      Antragsteller
-                    </FormLabel>
-                    <MuiToggleButton
-                      options={[
-                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                        { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                      ]}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <HeaderTitle title="Lebens- oder Rentenversicherung" />
-                <Stack direction={'row'} gap={2}>
-                  <Box>
-                    <FormLabel className="form-label">Prämie</FormLabel>
-                    <EuroField placeholder="monatlich" />
-                  </Box>
+                        <Box sx={{ marginLeft: 'auto' }}>
+                          <FormLabel
+                            className="form-label"
+                            as="p"
+                            sx={{ textAlign: 'left !important' }}>
+                            Antragsteller
+                          </FormLabel>
+                          <MuiToggleButton
+                            options={[
+                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                            ]}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
 
-                  <Box sx={{ marginLeft: 'auto' }}>
-                    <FormLabel className="form-label" as="p" sx={{ textAlign: 'left !important' }}>
-                      Antragsteller
-                    </FormLabel>
-                    <MuiToggleButton
-                      options={[
-                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                        { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                      ]}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <HeaderTitle title="Mietausgaben (warm)" />
-                <Stack direction={'row'} gap={2}>
-                  <Box>
-                    <FormLabel className="form-label">Betrag</FormLabel>
-                    <EuroField placeholder="monatlich" />
-                  </Box>
+              {formik.values?.household?.assets?.lifeInsurances &&
+                Array.isArray(formik.values?.household?.assets?.lifeInsurances) &&
+                formik.values?.household?.assets?.lifeInsurances.map((item, i) => {
+                  return (
+                    <Box key={`lifeInsurances_${i}`}>
+                      <HeaderTitle
+                        title="Lebens- oder Rentenversicherung"
+                        handleDelete={() => removeItem('household.assets.lifeInsurances', i)}
+                      />
+                      <Stack direction={'row'} gap={2}>
+                        <Box>
+                          <FormLabel className="form-label">Prämie</FormLabel>
+                          <EuroField placeholder="monatlich" />
+                        </Box>
 
-                  <Box sx={{ marginLeft: 'auto' }}>
-                    <FormLabel className="form-label" as="p" sx={{ textAlign: 'left !important' }}>
-                      Antragsteller
-                    </FormLabel>
-                    <MuiToggleButton
-                      options={[
-                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                        { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                      ]}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <HeaderTitle title="Unterhaltsverpflichtung" />
-                <Stack direction={'row'} gap={2}>
-                  <Box>
-                    <FormLabel className="form-label">Betrag</FormLabel>
-                    <EuroField placeholder="monatlich" />
-                  </Box>
+                        <Box sx={{ marginLeft: 'auto' }}>
+                          <FormLabel
+                            className="form-label"
+                            as="p"
+                            sx={{ textAlign: 'left !important' }}>
+                            Antragsteller
+                          </FormLabel>
+                          <MuiToggleButton
+                            options={[
+                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                            ]}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
 
-                  <Box sx={{ marginLeft: 'auto' }}>
-                    <FormLabel className="form-label" as="p" sx={{ textAlign: 'left !important' }}>
-                      Antragsteller
-                    </FormLabel>
-                    <MuiToggleButton
-                      options={[
-                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
-                      ]}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
-              <Box>
-                <HeaderTitle title="Private Krankenversicherung" />
-                <Stack direction={'row'} gap={2}>
-                  <Box>
-                    <FormLabel className="form-label">Betrag</FormLabel>
-                    <EuroField placeholder="monatlich" />
-                  </Box>
+              {formik.values?.household?.expense?.rentExpenses &&
+                Array.isArray(formik.values?.household?.expense?.rentExpenses) &&
+                formik.values?.household?.expense?.rentExpenses.map((item, i) => {
+                  return (
+                    <Box key={`rentExpenses_${i}`}>
+                      <HeaderTitle
+                        title="Mietausgaben (warm)"
+                        handleDelete={() => removeItem('household.expense.rentExpenses', i)}
+                      />
+                      <Stack direction={'row'} gap={2}>
+                        <Box>
+                          <FormLabel className="form-label">Betrag</FormLabel>
+                          <EuroField placeholder="monatlich" />
+                        </Box>
 
-                  <Box sx={{ marginLeft: 'auto' }}>
-                    <FormLabel className="form-label" as="p" sx={{ textAlign: 'left !important' }}>
-                      Antragsteller
-                    </FormLabel>
-                    <MuiToggleButton
-                      options={[
-                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
-                      ]}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
+                        <Box sx={{ marginLeft: 'auto' }}>
+                          <FormLabel
+                            className="form-label"
+                            as="p"
+                            sx={{ textAlign: 'left !important' }}>
+                            Antragsteller
+                          </FormLabel>
+                          <MuiToggleButton
+                            options={[
+                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                            ]}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
 
-              <Box>
-                <HeaderTitle title="Sonstige Ausgaben" />
-                <Stack direction={'row'} gap={2}>
-                  <Box>
-                    <FormLabel className="form-label">Betrag</FormLabel>
-                    <EuroField placeholder="monatlich" />
-                  </Box>
+              {formik.values?.household?.expense?.maintenanceObligations &&
+                Array.isArray(formik.values?.household?.expense?.maintenanceObligations) &&
+                formik.values?.household?.expense?.maintenanceObligations.map((item, i) => {
+                  return (
+                    <Box key={`maintenanceObligations_${i}`}>
+                      <HeaderTitle
+                        title="Unterhaltsverpflichtung"
+                        handleDelete={() =>
+                          removeItem('household.expense.maintenanceObligations', i)
+                        }
+                      />
+                      <Stack direction={'row'} gap={2}>
+                        <Box>
+                          <FormLabel className="form-label">Betrag</FormLabel>
+                          <EuroField placeholder="monatlich" />
+                        </Box>
 
-                  <Box sx={{ marginLeft: 'auto' }}>
-                    <FormLabel className="form-label" as="p" sx={{ textAlign: 'left !important' }}>
-                      Antragsteller
-                    </FormLabel>
-                    <MuiToggleButton
-                      options={[
-                        { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                        { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
-                      ]}
-                    />
-                  </Box>
-                </Stack>
-              </Box>
+                        <Box sx={{ marginLeft: 'auto' }}>
+                          <FormLabel
+                            className="form-label"
+                            as="p"
+                            sx={{ textAlign: 'left !important' }}>
+                            Antragsteller
+                          </FormLabel>
+                          <MuiToggleButton
+                            options={[
+                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
+                            ]}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
+
+              {formik.values?.household?.expense?.privateHealthInsurances &&
+                Array.isArray(formik.values?.household?.expense?.privateHealthInsurances) &&
+                formik.values?.household?.expense?.privateHealthInsurances.map((item, i) => {
+                  return (
+                    <Box key={`privateHealthInsurances_${i}`}>
+                      <HeaderTitle
+                        title="Private Krankenversicherung"
+                        handleDelete={() =>
+                          removeItem('household.expense.privateHealthInsurances', i)
+                        }
+                      />
+                      <Stack direction={'row'} gap={2}>
+                        <Box>
+                          <FormLabel className="form-label">Betrag</FormLabel>
+                          <EuroField placeholder="monatlich" />
+                        </Box>
+
+                        <Box sx={{ marginLeft: 'auto' }}>
+                          <FormLabel
+                            className="form-label"
+                            as="p"
+                            sx={{ textAlign: 'left !important' }}>
+                            Antragsteller
+                          </FormLabel>
+                          <MuiToggleButton
+                            options={[
+                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
+                            ]}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
+
+              {formik.values?.household?.expense?.otherExpenses &&
+                Array.isArray(formik.values?.household?.expense?.otherExpenses) &&
+                formik.values?.household?.expense?.otherExpenses.map((item, i) => {
+                  return (
+                    <Box key={`otherExpenses_${i}`}>
+                      <HeaderTitle
+                        title="Sonstige Ausgaben"
+                        handleDelete={() => removeItem('household.expense.otherExpenses', i)}
+                      />
+                      <Stack direction={'row'} gap={2}>
+                        <Box>
+                          <FormLabel className="form-label">Betrag</FormLabel>
+                          <EuroField placeholder="monatlich" />
+                        </Box>
+
+                        <Box sx={{ marginLeft: 'auto' }}>
+                          <FormLabel
+                            className="form-label"
+                            as="p"
+                            sx={{ textAlign: 'left !important' }}>
+                            Antragsteller
+                          </FormLabel>
+                          <MuiToggleButton
+                            options={[
+                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
+                            ]}
+                          />
+                        </Box>
+                      </Stack>
+                    </Box>
+                  );
+                })}
             </Box>
           </Box>
         </Grid>
       </Grid>
       <Box mt={4} sx={{ background: '#f5f5f5', p: 3 }}>
         <Typography variant="h6">Verbindlichkeiten</Typography>
-        <LiabilitiesAddList />
-        <Ratenkredit />
+        <LiabilitiesAddList handleClick={addItemLiabiliy} />
+
+        {formik.values?.household?.liabilities?.installmentLoans &&
+          Array.isArray(formik.values?.household?.liabilities?.installmentLoans) &&
+          formik.values?.household?.liabilities?.installmentLoans.map((item, i) => {
+            return (
+              <Ratenkredit
+                item={item}
+                i={i}
+                handleDelete={() => removeItem('household.liabilities.installmentLoans', i)}
+              />
+            );
+          })}
+
         <Box my={1}></Box>
-        <DispositionKredit />
+
+        {formik.values?.household?.liabilities?.overdrafts &&
+          Array.isArray(formik.values?.household?.liabilities?.overdrafts) &&
+          formik.values?.household?.liabilities?.overdrafts.map((item, i) => {
+            return (
+              <DispositionKredit
+                item={item}
+                i={i}
+                handleDelete={() => removeItem('household.liabilities.overdrafts', i)}
+              />
+            );
+          })}
+
         <Box my={1}></Box>
-        <Kreditkarte />
+
+        {formik.values?.household?.liabilities?.creditCards &&
+          Array.isArray(formik.values?.household?.liabilities?.creditCards) &&
+          formik.values?.household?.liabilities?.creditCards.map((item, i) => {
+            return (
+              <Kreditkarte
+                item={item}
+                i={i}
+                handleDelete={() => removeItem('household.liabilities.creditCards', i)}
+              />
+            );
+          })}
+
         <Box my={1}></Box>
-        <PrivatesLeasing />
+        {formik.values?.household?.liabilities?.leasings &&
+          Array.isArray(formik.values?.household?.liabilities?.leasings) &&
+          formik.values?.household?.liabilities?.leasings.map((item, i) => {
+            return (
+              <PrivatesLeasing
+                item={item}
+                i={i}
+                handleDelete={() => removeItem('household.liabilities.leasings', i)}
+              />
+            );
+          })}
+
         <Box my={1}></Box>
-        <Sonstige />
+        {formik.values?.household?.liabilities?.otherLiabilities &&
+          Array.isArray(formik.values?.household?.liabilities?.otherLiabilities) &&
+          formik.values?.household?.liabilities?.otherLiabilities.map((item, i) => {
+            return (
+              <Sonstige
+                item={item}
+                i={i}
+                handleDelete={() => removeItem('household.liabilities.otherLiabilities', i)}
+              />
+            );
+          })}
       </Box>
     </>
   );
@@ -336,11 +547,11 @@ function FinancialSituation({ formik }) {
 
 export default FinancialSituation;
 
-const HeaderTitle = ({ title }) => {
+const HeaderTitle = ({ title, handleDelete }) => {
   return (
     <Stack direction="row" justifyContent={'space-between'} alignItems={'center'}>
       <Typography variant="label2">{title}</Typography>
-      <IconButton size="small">
+      <IconButton size="small" onClick={handleDelete}>
         <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
           <path
             fill="none"

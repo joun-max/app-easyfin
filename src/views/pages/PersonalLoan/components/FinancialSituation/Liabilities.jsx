@@ -1,20 +1,88 @@
 import { Stack, Box, Typography, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 
-const incomeItems = [
-  'Ratenkredit',
-  'Dispositionskredit',
-  'Kreditkarte',
-  'Privates Leasing',
-  'Sonstige Verbindlichkeiten'
+const liablityItems = [
+  {
+    name: 'installmentLoans',
+    label: 'Ratenkredit',
+    initialState: {
+      monthlyRate: '',
+      finalPayment: '',
+      lastPaymentDate: Date,
+      remainingDebt: '',
+      originalLoanAmount: '',
+      firstPaymentDate: '',
+      redeem: '',
+      iban: '',
+      bic: '',
+      bankName: '',
+      belongsToApplicant: '',
+      creditor: ''
+    }
+  },
+  {
+    name: 'overdrafts',
+    label: 'Dispositionskredit',
+    initialState: {
+      interestRate: '',
+      utilizedAmount: '',
+      creditLimit: '',
+      redeem: '',
+      iban: '',
+      bic: '',
+      bankName: '',
+      belongsToApplicant: '',
+      creditor: ''
+    }
+  },
+  {
+    name: 'creditCards',
+    label: 'Kreditkarte',
+    initialState: {
+      monthlyRate: '',
+      interestRate: '',
+      utilizedAmount: '',
+      creditLimit: '',
+      redeem: '',
+      iban: '',
+      bic: '',
+      bankName: '',
+      belongsToApplicant: '',
+      creditor: ''
+    }
+  },
+  {
+    name: 'leasings',
+    label: 'Privates Leasing',
+    initialState: {
+      monthlyRate: '',
+      belongsToApplicant: '',
+      creditor: '',
+      finalPayment: '',
+      lastPaymentDate: ''
+    }
+  },
+  {
+    name: 'otherLiabilities',
+    label: 'Sonstige Verbindlichkeiten',
+    initialState: {
+      monthlyRate: '',
+      finalPayment: '',
+      lastPaymentDate: Date,
+      remainingDebt: '',
+      originalLoanAmount: '',
+      firstPaymentDate: '',
+      redeem: '',
+      iban: '',
+      bic: '',
+      bankName: '',
+      belongsToApplicant: '',
+      creditor: ''
+    }
+  }
 ];
 
-export default function LiabilitiesAddList() {
-  const handleClick = (label) => {
-    console.log('Clicked:', label);
-    // open dialog / expand section / add form
-  };
-
+export default function LiabilitiesAddList({ handleClick }) {
   return (
     <Box
       sx={{
@@ -23,9 +91,9 @@ export default function LiabilitiesAddList() {
         width: '100%'
       }}>
       <Stack direction={'row'} alignItems={'center'} spacing={4}>
-        {incomeItems.map((item) => (
+        {liablityItems.map((item) => (
           <Stack
-            key={item}
+            key={item?.name}
             direction="row"
             alignItems="center"
             spacing={2}
@@ -56,7 +124,7 @@ export default function LiabilitiesAddList() {
             </IconButton>
 
             <Typography variant="body1" color="primary.main">
-              {item}
+              {item?.label}
             </Typography>
           </Stack>
         ))}

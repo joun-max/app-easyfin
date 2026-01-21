@@ -20,10 +20,76 @@ import {
   Radio
 } from '@mui/material';
 import React from 'react';
+import { getIn } from 'formik';
 
-function Immobile() {
+const initialValues = {
+  designation: '',
+  belongsToApplicant: '',
+  propertyType: '',
+  coldRentMonthly: '',
+  warmRentMonthly: '',
+  monthlyAdditionalCosts: '',
+  usageType: '',
+  rentedLivingArea: '',
+  value: '',
+  livingArea: '',
+  loans: []
+};
+
+const loanInitialValue = {
+  monthlyRate: '',
+  remainingDebt: '',
+  interestFixedUntil: '' //Date field
+};
+
+function Immobile({ formik }) {
+  const addNewProperty = () => {
+    const currentIncome = formik.values?.household?.immobile || [];
+
+    currentIncome.unshift(initialValues);
+
+    formik.setFieldValue(`household.immobile`, currentIncome);
+  };
+
+  const removeAllProperty = () => {
+    formik.setFieldValue(`household.immobile`, []);
+  };
+
+  const removeProperty = (index) => {
+    const currentIncome = formik.values?.household?.immobile || [];
+
+    currentIncome.splice(index, 1);
+
+    formik.setFieldValue(`household.immobile`, currentIncome);
+  };
+
+  const addLoanAgainstProperty = (propertyIndex) => {
+    const path = `household.immobile.${propertyIndex}.loans`;
+
+    const currentLoans = getIn(formik.values, path) || [];
+
+    const updatedLoans = [...currentLoans, loanInitialValue];
+
+    formik.setFieldValue(path, updatedLoans);
+  };
+
+  const removePropertyLoan = (propertyIndex, loanIndex) => {
+    const path = `household.immobile.${propertyIndex}.loans`;
+
+    const currentLoans = getIn(formik.values, path) || [];
+
+    const updatedLoans = currentLoans.filter((_, index) => index !== loanIndex);
+
+    formik.setFieldValue(path, updatedLoans);
+  };
+
+  const removeAllLoans = (propertyIndex) => {
+    formik.setFieldValue(`household.immobile.${propertyIndex}.loans`, []);
+  };
+
   return (
     <Box>
+      {console.log(formik.values?.household?.immobile)}
       <Box
         sx={{
           backgroundColor: '#e9e9e9',
@@ -38,7 +104,7 @@ function Immobile() {
           <Typography variant="body1">Sind eigene Immobilien vorhanden?</Typography>
 
           <Stack direction="row" spacing={2} alignItems="center">
-            <Button variant="contained" size="small">
+            <Button variant="contained" size="small" onClick={addNewProperty}>
               Immobilie erfassen
             </Button>
 
@@ -48,7 +114,8 @@ function Immobile() {
               sx={{
                 fontSize: 14,
                 color: 'primary.main'
-              }}>
+              }}
+              onClick={removeAllProperty}>
               Keine Immobilien vorhanden
             </Link>
           </Stack>
@@ -56,50 +123,69 @@ function Immobile() {
       </Box>
 
       <Box mt={3}>
-        <Box>
-          <Property />
-          <Box
-            sx={{
-              backgroundColor: '#e9e9e9',
-              p: 2,
-              borderRadius: 0.5
-            }}>
-            <Stack spacing={1.5}>
-              <Typography fontWeight={600} variant="h6">
-                Darlehen
-              </Typography>
-
-              <Typography variant="body1">Existieren Immobilienfinanzierungen?</Typography>
-
-              <Stack direction="row" spacing={2} alignItems="center">
-                <Button variant="contained" size="small">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width={20}
-                    height={20}
-                    viewBox="0 0 24 24"
-                    style={{ marginRight: '10px' }}>
-                    <path
-                      fill="currentColor"
-                      d="M18 12.998h-5v5a1 1 0 0 1-2 0v-5H6a1 1 0 0 1 0-2h5v-5a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2"></path>
-                  </svg>
-                  Darlehen
-                </Button>
-
-                <Link
-                  component="button"
-                  underline="none"
+        {formik.values?.household?.immobile &&
+          Array.isArray(formik.values?.household?.immobile) &&
+          formik.values?.household?.immobile.map((item, i) => {
+            return (
+              <Box key={`property_${i}`}>
+                <Property deleteProperty={() => removeProperty(i)} />
+                <Box
                   sx={{
-                    fontSize: 14,
-                    color: 'primary.main'
+                    backgroundColor: '#e9e9e9',
+                    p: 2,
+                    borderRadius: 0.5
                   }}>
-                  Keine Darlehen vorhanden
-                </Link>
-              </Stack>
-            </Stack>
-          </Box>
-          <Loan />
-        </Box>
+                  <Stack spacing={1.5}>
+                    <Typography fontWeight={600} variant="h6">
+                      Darlehen
+                    </Typography>
+
+                    <Typography variant="body1">Existieren Immobilienfinanzierungen?</Typography>
+
+                    <Stack direction="row" spacing={2} alignItems="center">
+                      <Button
+                        variant="contained"
+                        size="small"
+                        onClick={() => addLoanAgainstProperty(i)}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={20}
+                          height={20}
+                          viewBox="0 0 24 24"
+                          style={{ marginRight: '10px' }}>
+                          <path
+                            fill="currentColor"
+                            d="M18 12.998h-5v5a1 1 0 0 1-2 0v-5H6a1 1 0 0 1 0-2h5v-5a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2"></path>
+                        </svg>
+                        Darlehen
+                      </Button>
+
+                      <Link
+                        component="button"
+                        underline="none"
+                        sx={{
+                          fontSize: 14,
+                          color: 'primary.main'
+                        }}
+                        onClick={() => removeAllLoans(i)}>
+                        Keine Darlehen vorhanden
+                      </Link>
+                    </Stack>
+                  </Stack>
+                </Box>
+                {item?.loans &&
+                  item?.loans.map((loan, loanIndex) => {
+                    return (
+                      <Loan
+                        loan={loan}
+                        i={loanIndex}
+                        deleteLoan={() => removePropertyLoan(i, loanIndex)}
+                      />
+                    );
+                  })}
+              </Box>
+            );
+          })}
       </Box>
     </Box>
   );
@@ -107,7 +193,7 @@ function Immobile() {
 
 export default Immobile;
 
-const Property = () => {
+const Property = ({ deleteProperty }) => {
   return (
     <Stack direction={'column'} gap={3} sx={{ background: '#f5f5f5', p: 3, mb: 3 }}>
       <Box>
@@ -116,7 +202,7 @@ const Property = () => {
             <Typography variant="label1">Immobile</Typography>
           </Box>
           <Box>
-            <IconButton size="small">
+            <IconButton size="small" onClick={deleteProperty}>
               <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                 <path
                   fill="none"
@@ -229,7 +315,7 @@ const Property = () => {
   );
 };
 
-const Loan = () => {
+const Loan = ({ deleteLoan }) => {
   return (
     <Stack direction={'column'} gap={3} sx={{ background: '#f5f5f5', p: 3, mb: 3 }}>
       <Box>
@@ -238,7 +324,7 @@ const Loan = () => {
             <Typography variant="label1">Darlehen 1</Typography>
           </Box>
           <Box>
-            <IconButton size="small">
+            <IconButton size="small" onClick={deleteLoan}>
               <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                 <path
                   fill="none"

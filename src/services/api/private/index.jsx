@@ -401,6 +401,25 @@ export const CreateLoanApplicationApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * Create easyCredit loan application
+ *
+ */
+
+export const CreateEasyCreditLoanApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/easycredit/create`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 /*
  *
@@ -418,6 +437,28 @@ export const loanApplicationApi = (page, q, filters, limit = 25) => {
   return api
     .post(
       `${configs.api}/loan-applications/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      { filters },
+      options
+    )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * easyCredit Loan aplication list
+ *
+ */
+export const easyCreditListApi = (page, q, filters, limit = 25) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(
+      `${configs.api}/loan-applications/easycredit/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
       { filters },
       options
     )
