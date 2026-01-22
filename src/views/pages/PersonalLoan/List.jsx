@@ -405,7 +405,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                           variant="label2"
                           color={'primary.main'}
                           sx={{ position: 'relative', width: 'fit-content' }}>
-                          <Link href={`/partner/loan-application/${row.id}`}>
+                          <Link href={`/easykredit/${row.id}`}>
                             {row.caseId}
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -631,24 +631,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                           </Tooltip>
                         )}
                       </TableCell>
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        <Typography
-                          as="p"
-                          variant="label2"
-                          textTransform={'capitalize'}
-                          sx={{
-                            background: `rgba(${colorCode[row?.stage]},.1)`,
-                            color: `rgb(${colorCode[row?.stage]})`,
-                            padding: '6px 8px',
-                            borderRadius: '8px',
-                            width: 'min-content',
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis'
-                          }}>
-                          {row?.stage ? LoanAppStagesEnum[row?.stage] : '-'}
-                        </Typography>
-                      </TableCell>
+
                       <TableCell align="left" sx={{ padding: '8px 12px' }}>
                         {row?.advId === LocalServices.getServices('user').id ? (
                           <Link href="/profile" target="_blank" rel="noopener noreferrer">
@@ -727,7 +710,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                             direction="row"
                             alignItems="center"
                             sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
-                            <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
+                            <Link href={`/easykredit/${row.id}`} prefetch={true}>
                               <IconButton>
                                 <Icon icon="tabler:edit" />
                               </IconButton>
@@ -746,276 +729,8 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                                 MenuListProps={{
                                   'aria-labelledby': 'basic-button'
                                 }}>
-                                {row?.role === 'CUSTOMER' && row?.profileId ? (
-                                  <Link
-                                    href={`/customers/${row?.profileId}/overview`}
-                                    style={{ display: 'block' }}>
-                                    <MenuItem
-                                      sx={{ paddingLeft: '0.6rem' }}
-                                      onClick={(e) => {
-                                        setActiveRow(row);
-                                        // setExportSideBar(true);
-                                        handleActionClose(row.id, e);
-                                      }}>
-                                      <Icon icon="carbon:view" style={{ marginRight: '8px' }} />{' '}
-                                      Ansehen
-                                    </MenuItem>
-                                  </Link>
-                                ) : (
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      setActiveRow(row);
-                                      createNewCustomer(row);
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <Icon
-                                      icon="carbon:view"
-                                      width="26px"
-                                      height="26px"
-                                      style={{ marginRight: '8px' }}
-                                    />{' '}
-                                    Ansehen
-                                  </MenuItem>
-                                )}
+                                
 
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    setExportSideBar(true);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    width="22px"
-                                    height="22px"
-                                    icon="carbon:document-export"
-                                    style={{ marginRight: '8px' }}
-                                  />{' '}
-                                  Export to europace
-                                </MenuItem>
-                                <Link
-                                  href={`/partner/loan-application/${row.id}/export/list`}
-                                  style={{ display: 'block' }}>
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <svg
-                                      xmlns="http://www.w3.org/2000/svg"
-                                      width="22"
-                                      height="22"
-                                      viewBox="0 0 24 24"
-                                      style={{ marginRight: '8px' }}>
-                                      <g
-                                        fill="none"
-                                        stroke="black"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={1.1}>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 5h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 5h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.1s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 10h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.3s"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 10h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.4s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 15h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.6s"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 15h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.7s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 20h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.9s"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 20h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="1s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                      </g>
-                                    </svg>{' '}
-                                    <Translations text="EXPORT_LIST" />
-                                  </MenuItem>
-                                </Link>
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    handleVisibility(row);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  {row?.visibility === false ? (
-                                    <Icon
-                                      icon="tabler:eye"
-                                      width="22"
-                                      height="22"
-                                      style={{ marginRight: '8px' }}
-                                    />
-                                  ) : (
-                                    <Icon
-                                      icon="tabler:eye-off"
-                                      width="22"
-                                      height="22"
-                                      style={{ marginRight: '8px' }}
-                                    />
-                                  )}
-                                  {row?.visibility === false ? 'Show' : 'Hide'}
-                                </MenuItem>
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    setReassignAgent(true);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    icon="hugeicons:user-switch"
-                                    width="22px"
-                                    height="22px"
-                                    style={{ marginRight: '8px' }}
-                                  />
-                                  Bearbeiter neu zuordnen
-                                </MenuItem>
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    setStageChange(true);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    icon="icon-park-outline:switch"
-                                    style={{ marginRight: '8px' }}
-                                  />
-                                  <Translations text="CHANGE_STAGE" />
-                                </MenuItem>
-                                <Link
-                                  href={`${configs.api}/customers/${row?.id}/generate-pdf`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  style={{ display: 'block' }}>
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      setActiveRow(row);
-
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <Icon
-                                      icon="teenyicons:pdf-outline"
-                                      width="18px"
-                                      height="18px"
-                                      style={{ marginRight: '8px' }}
-                                    />
-                                    Neue Selbstauskunft
-                                  </MenuItem>
-                                </Link>
-                                <Link
-                                  href={`/manage/documents/${row?.id}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  style={{ display: 'block' }}>
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      setActiveRow(row);
-
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <Icon
-                                      icon="fluent-mdl2:clipboard-list"
-                                      width="18px"
-                                      height="18px"
-                                      style={{ marginRight: '8px' }}
-                                    />{' '}
-                                    Unterlagenliste
-                                  </MenuItem>
-                                </Link>
-
-                                <MenuItem
-                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    archiveApp(row.id);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    icon="tabler:archive"
-                                    width="18px"
-                                    height="18px"
-                                    style={{ marginRight: '8px' }}
-                                  />{' '}
-                                  <Translations text="ARCHIVE" />
-                                </MenuItem>
                                 <MenuItem
                                   sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                   onClick={(e) => {

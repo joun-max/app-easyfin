@@ -11,7 +11,7 @@ import {
   Select,
   MenuItem
 } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useFormik } from 'formik';
 import PersonalInfo from './components/PersonalInfo';
@@ -21,8 +21,15 @@ import FinancialSituation from './components/FinancialSituation';
 import Immobile from './components/Immobile/Index';
 import Bank from './components/Bank';
 import FinancialNeed from './components/FinancialNeed/Index';
+import { useRouter } from 'next/router';
+import { getEasyCreditLoanApi } from '@/services/api/private';
+import { toast } from 'react-toastify';
 
 function PersonalLoan() {
+  const route = useRouter();
+  const [easyCreditData, setEasyCreditData] = useState(null);
+  const [formData, setFormData] = useState(null);
+  const { id } = route?.query;
   const [accordian, setAccordian] = useState({
     firstApplicant: false,
     secondApplicant: false,
@@ -38,7 +45,7 @@ function PersonalLoan() {
   };
 
   const initialValues = {
-    firstApplicatn: {
+    firstApplicant: {
       // Person
       gender: '',
       titleProf: false,
@@ -110,11 +117,11 @@ function PersonalLoan() {
       children: [],
       immobile: []
     },
-    financeRequirement: {}
+    financingRequirement: {}
   };
 
   const formik = useFormik({
-    initialValues,
+    formData,
     onSubmit: (values) => {
       console.log(values);
     }
@@ -138,6 +145,36 @@ function PersonalLoan() {
       transition: { duration: 0.2 }
     }
   };
+
+  const getApplicationInfo = async () => {
+    try {
+      if (id) {
+        let res = await getEasyCreditLoanApi(id);
+        if (res && res.success) {
+          setEasyCreditData(res?.data?.application);
+          setFormData(res?.data?.application);
+          formik.setFieldValue('firstApplicant', res?.data?.application?.firstApplicant);
+          formik.setFieldValue('household', res?.data?.application?.household);
+          formik.setFieldValue(
+            'financingRequirement',
+            res?.data?.application?.financingRequirement
+          );
+          if (res?.data?.application?.secondApplicant) {
+            formik.setFieldValue('secondApplicant', res?.data?.application?.secondApplicant);
+            formik.setFieldValue('isSecondApplicant', true);
+          }
+        } else {
+          toast.error('Failed to get information');
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    getApplicationInfo();
+  }, []);
 
   return (
     <>
@@ -187,10 +224,10 @@ function PersonalLoan() {
               <Box component="form" onSubmit={formik.handleSubmit}>
                 <Grid container spacing={2}>
                   <Grid item xs={12} md={7}>
-                    <PersonalInfo formik={formik} />
+                    <PersonalInfo formik={formik} fName="firstApplicant" />
                   </Grid>
                   <Grid item xs={12} md={5}>
-                    <Employment formik={formik} />
+                    <Employment formik={formik} fName="firstApplicant" />
                   </Grid>
                 </Grid>
               </Box>
@@ -198,7 +235,7 @@ function PersonalLoan() {
           </motion.div>
         </AnimatePresence>
       )}
-      {formik.values.isSecondApplicant ? (
+      {formik.values?.isSecondApplicant ? (
         <>
           <Stack
             direction="row"
@@ -237,10 +274,10 @@ function PersonalLoan() {
                   <Box component="form" onSubmit={formik.handleSubmit}>
                     <Grid container spacing={2}>
                       <Grid item xs={12} md={7}>
-                        <PersonalInfo formik={formik} />
+                        <PersonalInfo formik={formik} fName="secondApplicant" />
                       </Grid>
                       <Grid item xs={12} md={5}>
-                        <Employment formik={formik} />
+                        <Employment formik={formik} fName="secondApplicant" />
                       </Grid>
                     </Grid>
                   </Box>
