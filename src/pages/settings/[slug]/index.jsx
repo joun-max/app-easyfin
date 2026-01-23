@@ -16,6 +16,7 @@ import Widget from '@/views/pages/profile/Widget';
 import SmtpSettings from '@/views/pages/settings/SmtpSettings';
 import { useAuth } from '@/hooks/useAuth';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import CompanyTree from '@/views/pages/settings/CompanyTree';
 
 function SettingsSlug() {
   const { user } = useAuth();
@@ -23,7 +24,7 @@ function SettingsSlug() {
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity', 'company', 'widgets', 'smtp'];
+  const tabs = ['integrations', 'activity', 'company', 'smtp', 'widgets', 'company-tree'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
   const [loadingI, setLoadingI] = React.useState({ europace: true, pc24: true });
   const [integrations, setIntegration] = React.useState({
@@ -152,33 +153,11 @@ function SettingsSlug() {
                     }
               }
             />
-            {user?.role === UserRoleEnum.MAKLER && (
-              <Tab
-                label={'Widgets'}
-                component={Link}
-                href="/settings/widgets"
-                {...a11yProps(4)}
-                sx={
-                  downMd
-                    ? {
-                        borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
-                        alignItems: 'start',
-                        textTransform: 'initial'
-                      }
-                    : {
-                        borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
-                        alignItems: 'start',
-                        textTransform: 'initial'
-                      }
-                }
-              />
-            )}
-
             <Tab
               label={<Translations text="SETTINGS.EMAIL_BOX" />}
               component={Link}
               href="/settings/smtp"
-              {...a11yProps(2)}
+              {...a11yProps(3)}
               sx={
                 downMd
                   ? {
@@ -193,6 +172,48 @@ function SettingsSlug() {
                     }
               }
             />
+            {user?.role === UserRoleEnum.MAKLER && (
+              <Tab
+                label={'Widgets'}
+                component={Link}
+                href="/settings/widgets"
+                {...a11yProps(4)}
+                sx={
+                  downMd
+                    ? {
+                        borderBottom: tab === 4 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                    : {
+                        borderRight: tab === 4 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                }
+              />
+            )}
+            {user?.role === UserRoleEnum.OWNER && (
+              <Tab
+                label={'Company Tree'}
+                component={Link}
+                href="/settings/company-tree"
+                {...a11yProps(5)}
+                sx={
+                  downMd
+                    ? {
+                        borderBottom: tab === 5 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                    : {
+                        borderRight: tab === 5 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                }
+              />
+            )}
           </Tabs>
 
           {/* <Box sx={{ flexGrow: 1, width: '100%' }}> */}
@@ -206,14 +227,19 @@ function SettingsSlug() {
           <TabPanel value={tab} index={2}>
             <CompanySettings />
           </TabPanel>
+          <TabPanel value={tab} index={3}>
+            <SmtpSettings />
+          </TabPanel>
           {user?.role === UserRoleEnum.MAKLER && (
-            <TabPanel value={tab} index={3}>
+            <TabPanel value={tab} index={4}>
               <Widget />
             </TabPanel>
           )}
-          <TabPanel value={tab} index={4}>
-            <SmtpSettings />
-          </TabPanel>
+          {user?.role === UserRoleEnum.OWNER && (
+            <TabPanel value={tab} index={5}>
+              <CompanyTree />
+            </TabPanel>
+          )}
         </Box>
       ) : (
         // </Box>

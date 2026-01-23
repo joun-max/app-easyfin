@@ -14,7 +14,7 @@ function Layout({ children }) {
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity', 'company', 'widgets', 'smtp'];
+  const tabs = ['integrations', 'activity', 'company', 'smtp', 'widgets', 'company-tree'];
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
 
   const handleChange = (event, newValue) => {
@@ -105,33 +105,12 @@ function Layout({ children }) {
                     }
               }
             />
-            {user?.role === UserRoleEnum.MAKLER && (
-              <Tab
-                label={'Widgets'}
-                component={Link}
-                href="/settings/widgets"
-                {...a11yProps(4)}
-                sx={
-                  downMd
-                    ? {
-                        borderBottom: tab === 3 ? '2px solid #1976d2' : 'none',
-                        alignItems: 'start',
-                        textTransform: 'initial'
-                      }
-                    : {
-                        borderRight: tab === 3 ? '2px solid #1976d2' : 'none',
-                        alignItems: 'start',
-                        textTransform: 'initial'
-                      }
-                }
-              />
-            )}
 
             <Tab
               label={<Translations text="SETTINGS.EMAIL_BOX" />}
               component={Link}
               href="/settings/smtp"
-              {...a11yProps(2)}
+              {...a11yProps(3)}
               sx={
                 downMd
                   ? {
@@ -146,6 +125,48 @@ function Layout({ children }) {
                     }
               }
             />
+            {user?.role === UserRoleEnum.MAKLER && (
+              <Tab
+                label={'Widgets'}
+                component={Link}
+                href="/settings/widgets"
+                {...a11yProps(4)}
+                sx={
+                  downMd
+                    ? {
+                        borderBottom: tab === 4 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                    : {
+                        borderRight: tab === 4 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                }
+              />
+            )}
+            {user?.role === UserRoleEnum.OWNER && (
+              <Tab
+                label={'Company Tree'}
+                component={Link}
+                href="/settings/company-tree"
+                {...a11yProps(5)}
+                sx={
+                  downMd
+                    ? {
+                        borderBottom: tab === 5 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                    : {
+                        borderRight: tab === 5 ? '2px solid #1976d2' : 'none',
+                        alignItems: 'start',
+                        textTransform: 'initial'
+                      }
+                }
+              />
+            )}
           </Tabs>
           <TabPanel value={tab} index={0} style={{ width: '100%' }}>
             {children}

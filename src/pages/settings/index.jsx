@@ -16,6 +16,7 @@ import Widget from '@/views/pages/profile/Widget';
 import SmtpSettings from '@/views/pages/settings/SmtpSettings';
 import { useAuth } from '@/hooks/useAuth';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import CompanyTree from '@/views/pages/settings/CompanyTree';
 
 function Settings(props) {
   const { user } = useAuth();
@@ -148,33 +149,12 @@ function Settings(props) {
                   }
             }
           />
-          {user?.role === UserRoleEnum.MAKLER && (
-            <Tab
-              label={'Widgets'}
-              component={Link}
-              href="/settings/widgets"
-              {...a11yProps(3)}
-              sx={
-                downMd
-                  ? {
-                      borderRight: value === 3 ? '2px solid #1976d2' : 'none',
-                      alignItems: 'start',
-                      textTransform: 'initial'
-                    }
-                  : {
-                      borderBottom: value === 3 ? '2px solid #1976d2' : 'none',
-                      alignItems: 'start',
-                      textTransform: 'initial'
-                    }
-              }
-            />
-          )}
 
           <Tab
             label={<Translations text="SETTINGS.EMAIL_BOX" />}
             component={Link}
             href="/settings/smtp"
-            {...a11yProps(4)}
+            {...a11yProps(3)}
             sx={
               downMd
                 ? {
@@ -189,6 +169,48 @@ function Settings(props) {
                   }
             }
           />
+          {user?.role === UserRoleEnum.MAKLER && (
+            <Tab
+              label={'Widgets'}
+              component={Link}
+              href="/settings/widgets"
+              {...a11yProps(4)}
+              sx={
+                downMd
+                  ? {
+                      borderRight: value === 4 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderBottom: value === 4 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
+          )}
+          {user?.role === UserRoleEnum.OWNER && (
+            <Tab
+              label={'Company Tree'}
+              component={Link}
+              href="/settings/company-tree"
+              {...a11yProps(4)}
+              sx={
+                downMd
+                  ? {
+                      borderBottom: value === 4 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+                  : {
+                      borderRight: value === 4 ? '2px solid #1976d2' : 'none',
+                      alignItems: 'start',
+                      textTransform: 'initial'
+                    }
+              }
+            />
+          )}
         </Tabs>
         <TabPanel value={value} index={0}>
           <Intigrations loading={loading} integrations={integrations} />
@@ -199,16 +221,19 @@ function Settings(props) {
         <TabPanel value={value} index={2}>
           <CompanySettings />
         </TabPanel>
-
+        <TabPanel value={value} index={3}>
+          <SmtpSettings />
+        </TabPanel>
         {user?.role === UserRoleEnum.MAKLER && (
-          <TabPanel value={value} index={3}>
+          <TabPanel value={value} index={4}>
             <Widget />
           </TabPanel>
         )}
-
-        <TabPanel value={value} index={4}>
-          <SmtpSettings />
-        </TabPanel>
+        {user?.role === UserRoleEnum.OWNER && (
+          <TabPanel value={value} index={4}>
+            <CompanyTree />
+          </TabPanel>
+        )}
       </Box>
     </>
   );

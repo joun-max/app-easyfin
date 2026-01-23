@@ -172,7 +172,7 @@ const SmtpSettings = () => {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      {console.log(formik.errors)}
+      
       <Box sx={{ maxWidth: 700 }}>
         <Box mb={4}>
           <Typography as="p" mb={2} variant="h6">

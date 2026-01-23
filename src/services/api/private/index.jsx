@@ -1160,3 +1160,19 @@ export const approveCompany = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const companyTreeApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/company/tree`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
