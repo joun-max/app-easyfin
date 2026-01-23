@@ -1,3 +1,4 @@
+import { countries } from '@/utils/hepler';
 import {
   Box,
   Grid,
@@ -10,8 +11,10 @@ import {
   Checkbox,
   Divider,
   FormControl,
-  FormLabel
+  FormLabel,
+  Select
 } from '@mui/material';
+import { getIn } from 'formik';
 
 export default function PersonalInfo({ formik, fName }) {
   const tf = (name, label) => (
@@ -19,12 +22,17 @@ export default function PersonalInfo({ formik, fName }) {
       <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
         {label}
       </FormLabel>
+
       <TextField
         fullWidth
         size="small"
+        label={label}
         name={name}
-        value={formik.values?.[name]}
+        value={getIn(formik.values, name) ?? ''}
         onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={Boolean(getIn(formik.touched, name) && getIn(formik.errors, name))}
+        helperText={getIn(formik.touched, name) && getIn(formik.errors, name)}
       />
     </FormControl>
   );
@@ -185,7 +193,13 @@ export default function PersonalInfo({ formik, fName }) {
         <Grid item xs={6}>
           <FormControl fullWidth>
             <FormLabel>Wohnart</FormLabel>
-            <Select size="small" fullWidth label="">
+            <Select
+              size="small"
+              fullWidth
+              label=""
+              name={`${fName}.livingSituation.housingType`}
+              value={formik.values?.[fName]?.livingSituation?.housingType}
+              onChange={formik.handleChange}>
               <MenuItem value="ZUR_MIETE"> zur Miete </MenuItem>
               <MenuItem value="ZUR_UNTERMIETE"> zur Untermiete </MenuItem>
               <MenuItem value="IM_EIGENEN_HAUS"> im eigenen Haus </MenuItem>
@@ -195,10 +209,10 @@ export default function PersonalInfo({ formik, fName }) {
         </Grid>
 
         <Grid item xs={6}>
-          {tf('cars', 'Anzahl PKW')}
+          {tf(`${fName}.livingSituation.numberOfCars`, 'Anzahl PKW')}
         </Grid>
         <Grid item xs={6}>
-          {tf('householdMembers', 'Personen im Haushalt')}
+          {tf(`${fName}.livingSituation.householdSize`, 'Personen im Haushalt')}
         </Grid>
       </Grid>
 
@@ -211,13 +225,21 @@ export default function PersonalInfo({ formik, fName }) {
         <Grid item xs={6}>
           <FormControl fullWidth>
             <FormLabel>Staatsangehörigkeit</FormLabel>
-            <TextField select size="small" fullWidth label="">
-              <MenuItem value="Deutschland">Deutschland</MenuItem>
-            </TextField>
+            <Select
+              native
+              size="small"
+              fullWidth
+              name={`${fName}.origin.citizenship`}
+              value={formik.values?.[fName]?.origin?.citizenship}
+              onChange={formik.handleChange}>
+              {countries.map((country) => {
+                return <option value={country.code}>{country.label}</option>;
+              })}
+            </Select>
           </FormControl>
         </Grid>
         <Grid item xs={6}>
-          {tf('taxId', 'Steuer-ID')}
+          {tf(`${fName}.origin.taxID`, 'Steuer-ID')}
         </Grid>
       </Grid>
     </Box>
