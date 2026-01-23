@@ -21,14 +21,14 @@ import {
   ToggleButtonGroup,
   Typography
 } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
 import { EuroField } from '@/views/components/atom/Fields';
 import configs from '@/configs/config';
 
-function Kinder() {
+function Kinder({ Mformik }) {
   const [openDrawer, setOpenDrawer] = React.useState(false);
   const [editChild, setEditChild] = useState(null);
   const [children, setChildren] = useState([]);
@@ -53,7 +53,6 @@ function Kinder() {
     validationSchema: schema,
     onSubmit: (values) => {
       setChildren((prevState) => {
-        debugger;
         if (editChild !== null && editChild !== undefined) {
           // Update the specific child
           return prevState.map((child, index) =>
@@ -68,6 +67,10 @@ function Kinder() {
       handleDrawerClose();
     }
   });
+
+  useEffect(() => {
+    Mformik.setFieldValue('household.children', children);
+  }, [children]);
 
   const handleDrawerClose = () => {
     formik.resetForm();

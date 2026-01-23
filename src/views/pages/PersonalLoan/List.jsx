@@ -626,7 +626,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              {finPurposeTypeMap(row?.purpose)}{' '}
+                              {row?.purpose}{' '}
                             </Typography>
                           </Tooltip>
                         )}
@@ -729,8 +729,6 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                                 MenuListProps={{
                                   'aria-labelledby': 'basic-button'
                                 }}>
-                                
-
                                 <MenuItem
                                   sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                   onClick={(e) => {

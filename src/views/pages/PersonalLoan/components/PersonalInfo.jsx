@@ -26,7 +26,6 @@ export default function PersonalInfo({ formik, fName }) {
       <TextField
         fullWidth
         size="small"
-        label={label}
         name={name}
         value={getIn(formik.values, name) ?? ''}
         onChange={formik.handleChange}

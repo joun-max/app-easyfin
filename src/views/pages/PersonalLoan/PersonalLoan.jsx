@@ -9,7 +9,8 @@ import {
   Button,
   FormControl,
   Select,
-  MenuItem
+  MenuItem,
+  CircularProgress
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -27,6 +28,7 @@ import { toast } from 'react-toastify';
 
 function PersonalLoan() {
   const route = useRouter();
+  const [loading, setLoading] = useState(true);
   const [easyCreditData, setEasyCreditData] = useState(null);
   const [formData, setFormData] = useState(null);
   const { id } = route?.query;
@@ -121,7 +123,7 @@ function PersonalLoan() {
   };
 
   const formik = useFormik({
-    formData,
+    initialValues: initialValues,
     onSubmit: (values) => {
       console.log(values);
     }
@@ -147,37 +149,53 @@ function PersonalLoan() {
   };
 
   const getApplicationInfo = async () => {
+    console.log('66666666666666');
     try {
       if (id) {
         let res = await getEasyCreditLoanApi(id);
         if (res && res.success) {
           setEasyCreditData(res?.data?.application);
           setFormData(res?.data?.application);
-          formik.setFieldValue('firstApplicant', res?.data?.application?.firstApplicant);
-          formik.setFieldValue('household', res?.data?.application?.household);
-          formik.setFieldValue(
-            'financingRequirement',
-            res?.data?.application?.financingRequirement
-          );
-          if (res?.data?.application?.secondApplicant) {
-            formik.setFieldValue('secondApplicant', res?.data?.application?.secondApplicant);
-            formik.setFieldValue('isSecondApplicant', true);
-          }
         } else {
           toast.error('Failed to get information');
         }
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (formData) {
+      let firstApplicant = formData?.firstApplicant;
+
+      formik.setFieldValue('firstApplicant', firstApplicant);
+      formik.setFieldValue('household', formData?.household);
+      formik.setFieldValue('financingRequirement', formData?.financingRequirement);
+      if (formData?.secondApplicant) {
+        formik.setFieldValue('secondApplicant', formData?.secondApplicant);
+        formik.setFieldValue('isSecondApplicant', true);
+      }
+    }
+  }, [formData]);
 
   useEffect(() => {
     getApplicationInfo();
   }, []);
 
+  if (loading) {
+    return (
+      <Stack direction={'column'} justifyContent={'center'} alignItems={'center'} height={'80vh'}>
+        <CircularProgress />
+      </Stack>
+    );
+  }
+
   return (
     <>
+      {console.log(formik.values)}
       <Stack
         direction={'row'}
         gap={2}
@@ -346,7 +364,7 @@ function PersonalLoan() {
               overflow: 'hidden'
             }}>
             <Paper sx={{ padding: 2, mb: 3 }}>
-              <Kinder />
+              <Kinder Mformik={formik} />
               <FinancialSituation formik={formik} />
               <Immobile formik={formik} />
               <Box

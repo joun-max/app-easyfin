@@ -29,7 +29,7 @@ function FinancialSituation({ formik }) {
   const addItemIncome = (item) => {
     const initialState = item?.initialState || {};
 
-    const currentIncome = formik.values?.household?.income[item?.name] || [];
+    const currentIncome = formik.values?.household?.income?.[item?.name] || [];
 
     currentIncome.unshift(initialState);
 

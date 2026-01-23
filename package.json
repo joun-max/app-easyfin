@@ -23,6 +23,7 @@
     "@emotion/server": "11.10.0",
     "@emotion/styled": "11.10.5",
     "@fontsource/roboto": "^5.0.8",
+    "framer-motion": "^12.23.12",
     "@hookform/resolvers": "^3.1.1",
     "@iconify/react": "4.0.1",
     "@mantine/core": "^8.1.0",
