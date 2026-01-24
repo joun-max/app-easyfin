@@ -15,8 +15,19 @@ import { EuroField, PercentField } from '@/views/components/atom/Fields';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
+import { getIn } from 'formik';
 
-export default function DispositionKredit({ item, i, handleDelete }) {
+export default function DispositionKredit({ formik, item, i, handleDelete }) {
+  const baseName = `household.liabilities.overdrafts.${i}`;
+  const interestRate = `${baseName}.interestRate`;
+  const utilizedAmount = `${baseName}.utilizedAmount`;
+  const creditLimit = `${baseName}.creditLimit`;
+  const redeem = `${baseName}.redeem`;
+  const iban = `${baseName}.iban`;
+  const bic = `${baseName}.bic`;
+  const bankName = `${baseName}.bankName`;
+  const creditor = `${baseName}.creditor`;
+  const belongToField = `${baseName}.belongsToApplicant`;
   return (
     <Box
       sx={{
@@ -36,7 +47,11 @@ export default function DispositionKredit({ item, i, handleDelete }) {
           </Box>
 
           <Stack direction="row" spacing={0.5} alignItems="center">
-            <BaseSwitch />
+            <BaseSwitch
+              name={redeem}
+              value={getIn(formik.values, redeem)}
+              setFieldValue={formik.setFieldValue}
+            />
             <Typography variant="label4">Umschulden</Typography>
           </Stack>
           <Box sx={{ marginLeft: 'auto !important' }}>
@@ -59,58 +74,78 @@ export default function DispositionKredit({ item, i, handleDelete }) {
         <Grid container spacing={1} alignItems={'center'} justifyContent={'space-between'}>
           <Grid item xs={12} sm={12} md={9}>
             <Grid container spacing={2}>
-              <Grid item xs={12} md={3}>
+              <Grid item xs={12} md={4}>
                 <FormLabel className="form-label">Gläubiger</FormLabel>
-                <TextField label="" size="small" fullWidth />
-              </Grid>
-
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Beanspruchter Betrag</FormLabel>
-                <EuroField />
-              </Grid>
-
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Verfügungsrahmen</FormLabel>
-                <EuroField />
-              </Grid>
-
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Zinssatz</FormLabel>
-                <PercentField />
-              </Grid>
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Aktuelle Restschuld</FormLabel>
-                <EuroField />
-              </Grid>
-
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">IBAN</FormLabel>
                 <TextField
                   label=""
                   size="small"
                   fullWidth
-                  //   InputProps={{
-                  //     endAdornment: (
-                  //       <IconButton size="small">
-                  //         <DeleteIcon fontSize="small" />
-                  //       </IconButton>
-                  //     )
-                  //   }}
+                  name={creditor}
+                  value={getIn(formik.values, creditor)}
+                  onChange={formik.handleChange}
                 />
               </Grid>
 
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">BIC</FormLabel>
-                <TextField label="" size="small" fullWidth />
+              <Grid item xs={6} md={3}>
+                <FormLabel className="form-label">Beanspruchter Betrag</FormLabel>
+                <EuroField
+                  name={utilizedAmount}
+                  value={getIn(formik.values, utilizedAmount)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </Grid>
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">Ursprüngl. Kreditbetrag</FormLabel>
-                <EuroField />
+
+              <Grid item xs={6} md={3}>
+                <FormLabel className="form-label">Verfügungsrahmen</FormLabel>
+                <EuroField
+                  name={creditLimit}
+                  value={getIn(formik.values, creditLimit)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </Grid>
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">Datum erste Zahlung</FormLabel>
-                <DatePickerField />
+
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Zinssatz</FormLabel>
+                <PercentField
+                  name={interestRate}
+                  value={getIn(formik.values, interestRate)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </Grid>
+              {getIn(formik.values, redeem) && (
+                <>
+                  <Grid item xs={12} md={3}>
+                    <FormLabel className="form-label">IBAN</FormLabel>
+                    <TextField
+                      label=""
+                      size="small"
+                      fullWidth
+                      name={iban}
+                      value={getIn(formik.values, iban)}
+                      onChange={formik.handleChange}
+                      //   InputProps={{
+                      //     endAdornment: (
+                      //       <IconButton size="small">
+                      //         <DeleteIcon fontSize="small" />
+                      //       </IconButton>
+                      //     )
+                      //   }}
+                    />
+                  </Grid>
+
+                  <Grid item xs={12} md={3}>
+                    <FormLabel className="form-label">BIC</FormLabel>
+                    <TextField
+                      label=""
+                      size="small"
+                      fullWidth
+                      name={bic}
+                      value={getIn(formik.values, bic)}
+                      onChange={formik.handleChange}
+                    />
+                  </Grid>
+                </>
+              )}
             </Grid>
           </Grid>
           <Grid item xs={12} sm={12} md={3}>
@@ -118,6 +153,8 @@ export default function DispositionKredit({ item, i, handleDelete }) {
               Antragsteller
             </FormLabel>
             <MuiToggleButton
+              value={getIn(formik.values, belongToField)}
+              onChange={(e) => formik.setFieldValue(belongToField, e)}
               options={[
                 { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                 { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },

@@ -2,12 +2,14 @@ import React from 'react';
 import { Switch, switchClasses } from '@mui/base/Switch';
 import { styled } from '@mui/material';
 const label = { slotProps: { input: { 'aria-label': 'Demo switch' } } };
-function BaseSwitch({ value, handleChange }) {
+function BaseSwitch({ name, value, setFieldValue }) {
   return (
     <>
       <Switch
-        checked={value}
-        onChange={(e) => handleChange(e)}
+        checked={Boolean(value)}
+        onChange={(e) => {
+          setFieldValue(name, e.target.checked);
+        }}
         slots={{
           root: Root
         }}

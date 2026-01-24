@@ -11,9 +11,21 @@ import {
   TextField,
   Typography
 } from '@mui/material';
+import { getIn } from 'formik';
 import React from 'react';
 
-function Kreditkarte({ item, i, handleDelete }) {
+function Kreditkarte({ formik, item, i, handleDelete }) {
+  const baseName = `household.liabilities.creditCards.${i}`;
+  const monthlyRate = `${baseName}.monthlyRate`;
+  const interestRate = `${baseName}.interestRate`;
+  const utilizedAmount = `${baseName}.utilizedAmount`;
+  const creditLimit = `${baseName}.creditLimit`;
+  const redeem = `${baseName}.redeem`;
+  const iban = `${baseName}.iban`;
+  const bic = `${baseName}.bic`;
+  const bankName = `${baseName}.bankName`;
+  const creditor = `${baseName}.creditor`;
+  const belongToField = `${baseName}.belongsToApplicant`;
   return (
     <Box
       sx={{
@@ -33,7 +45,11 @@ function Kreditkarte({ item, i, handleDelete }) {
           </Box>
 
           <Stack direction="row" spacing={0.5} alignItems="center">
-            <BaseSwitch />
+            <BaseSwitch
+              name={redeem}
+              value={getIn(formik.values, redeem)}
+              setFieldValue={formik.setFieldValue}
+            />
             <Typography variant="label4">Umschulden</Typography>
           </Stack>
           <Box sx={{ marginLeft: 'auto !important' }}>
@@ -58,31 +74,57 @@ function Kreditkarte({ item, i, handleDelete }) {
               <FormLabel className="form-label" as="p">
                 Gläubiger
               </FormLabel>
-              <TextField size="small" />
+              <TextField
+                size="small"
+                name={creditor}
+                value={getIn(formik.values, creditor)}
+                onChange={formik.handleChange}
+              />
             </Box>
             <Box>
               <FormLabel className="form-label" as="p">
                 Rate
               </FormLabel>
-              <EuroField size="small" placeholder="monatlich" />
+              <EuroField
+                size="small"
+                placeholder="monatlich"
+                name={monthlyRate}
+                value={getIn(formik.values, monthlyRate)}
+                setFieldValue={formik.setFieldValue}
+              />
             </Box>
             <Box>
               <FormLabel className="form-label" as="p">
                 Beanspruchter Betrag
               </FormLabel>
-              <EuroField size="small" />
+              <EuroField
+                size="small"
+                name={utilizedAmount}
+                value={getIn(formik.values, utilizedAmount)}
+                setFieldValue={formik.setFieldValue}
+              />
             </Box>
             <Box>
               <FormLabel className="form-label" as="p">
                 Verfügungsrahmen
               </FormLabel>
-              <EuroField size="small" />
+              <EuroField
+                size="small"
+                name={creditLimit}
+                value={getIn(formik.values, creditLimit)}
+                setFieldValue={formik.setFieldValue}
+              />
             </Box>
             <Box>
               <FormLabel className="form-label" as="p">
                 Zinssatz
               </FormLabel>
-              <PercentField size="small" />
+              <PercentField
+                size="small"
+                name={interestRate}
+                value={getIn(formik.values, interestRate)}
+                setFieldValue={formik.setFieldValue}
+              />
             </Box>
 
             <Box sx={{ ml: 'auto' }}>
@@ -90,6 +132,8 @@ function Kreditkarte({ item, i, handleDelete }) {
                 Antragsteller
               </FormLabel>
               <MuiToggleButton
+                value={getIn(formik.values, belongToField)}
+                onChange={(e) => formik.setFieldValue(belongToField, e)}
                 options={[
                   { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                   { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -100,20 +144,32 @@ function Kreditkarte({ item, i, handleDelete }) {
           </Stack>
         </Box>
         <Box>
-          <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
-            <Box>
-              <FormControl>
-                <FormLabel className="form-label">IBAN</FormLabel>
-                <TextField size="small" />
-              </FormControl>
-            </Box>
-            <Box>
-              <FormControl>
-                <FormLabel className="form-label">BIC</FormLabel>
-                <TextField size="small" />
-              </FormControl>
-            </Box>
-          </Stack>
+          {getIn(formik.values, redeem) && (
+            <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
+              <Box>
+                <FormControl>
+                  <FormLabel className="form-label">IBAN</FormLabel>
+                  <TextField
+                    size="small"
+                    name={iban}
+                    value={getIn(formik.values, iban)}
+                    onChange={formik.handleChange}
+                  />
+                </FormControl>
+              </Box>
+              <Box>
+                <FormControl>
+                  <FormLabel className="form-label">BIC</FormLabel>
+                  <TextField
+                    size="small"
+                    name={bic}
+                    value={getIn(formik.values, bic)}
+                    onChange={formik.handleChange}
+                  />
+                </FormControl>
+              </Box>
+            </Stack>
+          )}
         </Box>
       </Stack>
     </Box>

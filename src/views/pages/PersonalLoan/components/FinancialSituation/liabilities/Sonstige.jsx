@@ -14,7 +14,20 @@ import {
 } from '@mui/material';
 import React from 'react';
 
-function Sonstige({ item, i, handleDelete }) {
+function Sonstige({ formik, item, i, handleDelete }) {
+  const baseName = `household.liabilities.installmentLoans.${i}`;
+  const monthlyRate = `${baseName}.monthlyRate`;
+  const finalPayment = `${baseName}.finalPayment`;
+  const lastPaymentDate = `${baseName}.lastPaymentDate`;
+  const remainingDebt = `${baseName}.remainingDebt`;
+  const originalLoanAmount = `${baseName}.originalLoanAmount`;
+  const firstPaymentDate = `${baseName}.firstPaymentDate`;
+  const redeem = `${baseName}.redeem`;
+  const iban = `${baseName}.iban`;
+  const bic = `${baseName}.bic`;
+  const bankName = `${baseName}.bankName`;
+  const creditor = `${baseName}.creditor`;
+  const belongToField = `${baseName}.belongsToApplicant`;
   return (
     <Box
       sx={{
@@ -33,7 +46,11 @@ function Sonstige({ item, i, handleDelete }) {
             <Typography fontWeight={600}>Sonstige Verbindlichkeiten</Typography>
           </Box>
           <Stack direction="row" spacing={0.5} alignItems="center">
-            <BaseSwitch />
+            <BaseSwitch
+              name={redeem}
+              value={getIn(formik.values, redeem)}
+              setFieldValue={formik.setFieldValue}
+            />
             <Typography variant="label4">Umschulden</Typography>
           </Stack>
           <Box sx={{ marginLeft: 'auto !important' }}>
@@ -57,31 +74,57 @@ function Sonstige({ item, i, handleDelete }) {
             <Box>
               <FormControl>
                 <FormLabel className="form-label">Gläubiger</FormLabel>
-                <TextField label="" size="small" fullWidth />
+                <TextField
+                  label=""
+                  size="small"
+                  fullWidth
+                  name={creditor}
+                  value={getIn(formik.values, creditor)}
+                  onChange={formik.handleChange}
+                />
               </FormControl>
             </Box>
             <Box>
               <FormControl>
                 <FormLabel className="form-label">Rate</FormLabel>
-                <EuroField placeholder="monatlich" />
+                <EuroField
+                  placeholder="monatlich"
+                  name={monthlyRate}
+                  value={getIn(formik.values, monthlyRate)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </FormControl>
             </Box>
             <Box>
               <FormControl>
                 <FormLabel className="form-label">Schlussrate</FormLabel>
-                <EuroField />
+                <EuroField
+                  name={finalPayment}
+                  value={getIn(formik.values, finalPayment)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </FormControl>
             </Box>
             <Box>
               <FormControl>
                 <FormLabel className="form-label">Datum letzte Rate</FormLabel>
-                <DatePickerField />
+                <DatePickerField
+                  name={lastPaymentDate}
+                  value={getIn(formik.values, lastPaymentDate)}
+                  setFieldValue={formik.setFieldValue}
+                  placeholder="TT.MM.JJJJ"
+                  formik={formik}
+                />
               </FormControl>
             </Box>
             <Box>
               <FormControl>
                 <FormLabel className="form-label">Aktuelle Restschuld</FormLabel>
-                <EuroField />
+                <EuroField
+                  name={remainingDebt}
+                  value={getIn(formik.values, remainingDebt)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </FormControl>
             </Box>
 
@@ -102,32 +145,54 @@ function Sonstige({ item, i, handleDelete }) {
           </Stack>
         </Box>
         <Box>
-          <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
-            <Box>
-              <FormControl>
-                <FormLabel className="form-label">IBAN</FormLabel>
-                <TextField size="small" />
-              </FormControl>
-            </Box>
-            <Box>
-              <FormControl>
-                <FormLabel className="form-label">BIC</FormLabel>
-                <TextField size="small" />
-              </FormControl>
-            </Box>
-            <Box>
-              <FormControl>
-                <FormLabel className="form-label">Ursprüngl. Kreditbetrag</FormLabel>
-                <EuroField />
-              </FormControl>
-            </Box>
-            <Box>
-              <FormControl>
-                <FormLabel className="form-label">Datum erste Zahlung</FormLabel>
-                <DatePickerField />
-              </FormControl>
-            </Box>
-          </Stack>
+          {getIn(formik.values, redeem) && (
+            <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
+              <Box>
+                <FormControl>
+                  <FormLabel className="form-label">IBAN</FormLabel>
+                  <TextField
+                    size="small"
+                    name={iban}
+                    value={getIn(formik.values, iban)}
+                    onChange={formik.handleChange}
+                  />
+                </FormControl>
+              </Box>
+              <Box>
+                <FormControl>
+                  <FormLabel className="form-label">BIC</FormLabel>
+                  <TextField
+                    size="small"
+                    name={bic}
+                    value={getIn(formik.values, bic)}
+                    onChange={formik.handleChange}
+                  />
+                </FormControl>
+              </Box>
+              <Box>
+                <FormControl>
+                  <FormLabel className="form-label">Ursprüngl. Kreditbetrag</FormLabel>
+                  <EuroField
+                    name={originalLoanAmount}
+                    value={getIn(formik.values, originalLoanAmount)}
+                    setFieldValue={formik.setFieldValue}
+                  />
+                </FormControl>
+              </Box>
+              <Box>
+                <FormControl>
+                  <FormLabel className="form-label">Datum erste Zahlung</FormLabel>
+                  <DatePickerField
+                    name={firstPaymentDate}
+                    value={getIn(formik.values, firstPaymentDate)}
+                    setFieldValue={formik.setFieldValue}
+                    placeholder="TT.MM.JJJJ"
+                    formik={formik}
+                  />
+                </FormControl>
+              </Box>
+            </Stack>
+          )}
         </Box>
       </Stack>
     </Box>

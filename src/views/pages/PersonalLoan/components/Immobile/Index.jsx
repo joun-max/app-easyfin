@@ -89,7 +89,6 @@ function Immobile({ formik }) {
 
   return (
     <Box>
-      {console.log(formik.values?.household?.immobile)}
       <Box
         sx={{
           backgroundColor: '#e9e9e9',
@@ -128,7 +127,7 @@ function Immobile({ formik }) {
           formik.values?.household?.immobile.map((item, i) => {
             return (
               <Box key={`property_${i}`}>
-                <Property deleteProperty={() => removeProperty(i)} />
+                <Property deleteProperty={() => removeProperty(i)} i={i} formik={formik} />
                 <Box
                   sx={{
                     backgroundColor: '#e9e9e9',
@@ -193,7 +192,19 @@ function Immobile({ formik }) {
 
 export default Immobile;
 
-const Property = ({ deleteProperty }) => {
+const Property = ({ deleteProperty, formik, i }) => {
+  const baseName = `household.immobile.${i}`;
+  const designation = `${baseName}.designation`;
+  const belongsToApplicant = `${baseName}.belongsToApplicant`;
+  const propertyType = `${baseName}.propertyType`;
+  const coldRentMonthly = `${baseName}.coldRentMonthly`;
+  const warmRentMonthly = `${baseName}.warmRentMonthly`;
+  const monthlyAdditionalCosts = `${baseName}.monthlyAdditionalCosts`;
+  const usageType = `${baseName}.usageType`;
+  const rentedLivingArea = `${baseName}.rentedLivingArea`;
+  const value = `${baseName}.value`;
+  const livingArea = `${baseName}.livingArea`;
+
   return (
     <Stack direction={'column'} gap={3} sx={{ background: '#f5f5f5', p: 3, mb: 3 }}>
       <Box>
@@ -221,7 +232,11 @@ const Property = ({ deleteProperty }) => {
           <Box>
             <FormControl>
               <FormLabel className="form-label">Art der Immobilie</FormLabel>
-              <Select size="small">
+              <Select
+                size="small"
+                name={propertyType}
+                value={getIn(formik.values, propertyType)}
+                onChange={formik.handleChange}>
                 <MenuItem value="EIGENTUMSWOHNUNG">Eigentumswohnung</MenuItem>
                 <MenuItem value="EINFAMILIENHAUS">Einfamilienhaus</MenuItem>
                 <MenuItem value="MEHRFAMILIENHAUS">Mehrfamilienhaus</MenuItem>
@@ -234,19 +249,30 @@ const Property = ({ deleteProperty }) => {
               <FormLabel className="form-label">
                 Bezeichnung zur Identifikation (z.B. Straße)
               </FormLabel>
-              <TextField size="small" />
+              <TextField
+                size="small"
+                name={designation}
+                value={getIn(formik.values, designation)}
+                onChange={formik.handleChange}
+              />
             </FormControl>
           </Box>
           <Box>
             <FormControl>
               <FormLabel className="form-label">Wert der Immobilie</FormLabel>
-              <EuroField />
+              <EuroField
+                name={value}
+                value={getIn(formik.values, value)}
+                setFieldValue={formik.setFieldValue}
+              />
             </FormControl>
           </Box>
           <Box sx={{ marginLeft: 'auto' }}>
             <FormControl>
               <FormLabel className="form-label">Antragsteller</FormLabel>
               <MuiToggleButton
+                value={getIn(formik.values, belongsToApplicant)}
+                onChange={(e) => formik.setFieldValue(belongsToApplicant, e)}
                 options={[
                   { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                   { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },

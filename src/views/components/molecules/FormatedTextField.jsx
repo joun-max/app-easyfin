@@ -16,25 +16,35 @@ const parseDE = (value) => {
 };
 
 /* ---------- Component ---------- */
+
 const FormatedTextField = ({ name, value, setFieldValue, onBlur, ...props }) => {
+  const [focused, setFocused] = React.useState(false);
+
   return (
     <TextField
       {...props}
       name={name}
-      value={formatDE(value)}
+      value={
+        focused
+          ? (value ?? '') // show raw while typing
+          : formatDE(value) // show formatted on blur
+      }
+      onFocus={() => setFocused(true)}
       onChange={(e) => {
         const rawValue = parseDE(e.target.value);
-        if (!isNaN(Number(rawValue))) {
+
+        if (rawValue === '' || !isNaN(Number(rawValue))) {
           setFieldValue(name, rawValue);
         }
       }}
       onBlur={(e) => {
-        setFieldValue(name, value ? Number(value).toFixed(2) : '');
+        setFocused(false);
+
+        setFieldValue(name, value !== '' && value != null ? Number(value) : '');
+
         onBlur?.(e);
       }}
-      inputProps={{
-        inputMode: 'decimal'
-      }}
+      inputProps={{ inputMode: 'decimal' }}
     />
   );
 };

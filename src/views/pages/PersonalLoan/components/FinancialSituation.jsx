@@ -47,7 +47,7 @@ function FinancialSituation({ formik }) {
   const addItemLiabiliy = (item) => {
     const initialState = item?.initialState || {};
 
-    const currentIncome = formik.values?.household?.liabilities[item?.name] || [];
+    const currentIncome = formik.values?.household?.liabilities?.[item?.name] || [];
 
     currentIncome.unshift(initialState);
 
@@ -108,6 +108,10 @@ function FinancialSituation({ formik }) {
             {formik.values?.household?.income?.secondaryActivityIncome &&
               Array.isArray(formik.values?.household?.income?.secondaryActivityIncome) &&
               formik.values?.household?.income?.secondaryActivityIncome.map((item, i) => {
+                const baseName = `household.income.secondaryActivityIncome.${i}`;
+                const amountName = `${baseName}.monthlyAmount`;
+                const dateFiled = `${baseName}.activityStartDate`;
+                const belongToField = `${baseName}.belongsToApplicant`;
                 return (
                   <Box key={`secondaryActivityIncome_${i}`}>
                     <HeaderTitle
@@ -117,12 +121,23 @@ function FinancialSituation({ formik }) {
                     <Stack direction={'row'} gap={2}>
                       <Box>
                         <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField placeholder="monatlich" />
+                        <EuroField
+                          placeholder="monatlich"
+                          name={amountName}
+                          value={getIn(formik.values, amountName)}
+                          setFieldValue={formik.setFieldValue}
+                        />
                       </Box>
                       <Box>
                         <FormLabel className="form-label">Beginn der Tätigkeit</FormLabel>
                         <Box>
-                          <DatePickerField name="date" placeholder="TT.MM.JJJJ" />
+                          <DatePickerField
+                            name={dateFiled}
+                            value={getIn(formik.values, dateFiled)}
+                            setFieldValue={formik.setFieldValue}
+                            placeholder="TT.MM.JJJJ"
+                            formik={formik}
+                          />
                         </Box>
                       </Box>
 
@@ -131,6 +146,8 @@ function FinancialSituation({ formik }) {
                           Antragsteller
                         </FormLabel>
                         <MuiToggleButton
+                          value={getIn(formik.values, belongToField)}
+                          onChange={(e) => formik.setFieldValue(belongToField, e)}
                           options={[
                             { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                             { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -147,6 +164,9 @@ function FinancialSituation({ formik }) {
             {formik.values?.household?.income?.permanentAdditionalPensions &&
               Array.isArray(formik.values?.household?.income?.permanentAdditionalPensions) &&
               formik.values?.household?.income?.permanentAdditionalPensions.map((item, i) => {
+                const baseName = `household.income.permanentAdditionalPensions.${i}`;
+                const amountName = `${baseName}.monthlyAmount`;
+                const belongToField = `${baseName}.belongsToApplicant`;
                 return (
                   <Box key={`permanentAdditionalPensions_${i}`}>
                     <HeaderTitle
@@ -158,7 +178,12 @@ function FinancialSituation({ formik }) {
                     <Stack direction={'row'} gap={2}>
                       <Box>
                         <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField placeholder="monatlich" />
+                        <EuroField
+                          placeholder="monatlich"
+                          name={amountName}
+                          value={getIn(formik.values, amountName)}
+                          setFieldValue={formik.setFieldValue}
+                        />
                       </Box>
 
                       <Box ml="auto">
@@ -166,6 +191,8 @@ function FinancialSituation({ formik }) {
                           Antragsteller
                         </FormLabel>
                         <MuiToggleButton
+                          value={getIn(formik.values, belongToField)}
+                          onChange={(e) => formik.setFieldValue(belongToField, e)}
                           options={[
                             { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                             { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -182,6 +209,9 @@ function FinancialSituation({ formik }) {
             {formik.values?.household?.income?.spousalMaintenance &&
               Array.isArray(formik.values?.household?.income?.spousalMaintenance) &&
               formik.values?.household?.income?.spousalMaintenance.map((item, i) => {
+                const baseName = `household.income.spousalMaintenance.${i}`;
+                const amountName = `${baseName}.monthlyAmount`;
+                const belongToField = `${baseName}.belongsToApplicant`;
                 return (
                   <Box key={`spousalMaintenance_${i}`}>
                     <HeaderTitle
@@ -191,7 +221,12 @@ function FinancialSituation({ formik }) {
                     <Stack direction={'row'} gap={2}>
                       <Box>
                         <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField placeholder="monatlich" />
+                        <EuroField
+                          placeholder="monatlich"
+                          name={amountName}
+                          value={getIn(formik.values, amountName)}
+                          setFieldValue={formik.setFieldValue}
+                        />
                       </Box>
 
                       <Box ml="auto">
@@ -199,6 +234,8 @@ function FinancialSituation({ formik }) {
                           Antragsteller
                         </FormLabel>
                         <MuiToggleButton
+                          value={getIn(formik.values, belongToField)}
+                          onChange={(e) => formik.setFieldValue(belongToField, e)}
                           options={[
                             { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                             { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -215,6 +252,9 @@ function FinancialSituation({ formik }) {
             {formik.values?.household?.income?.OtherIncomeSchema &&
               Array.isArray(formik.values?.household?.income?.OtherIncomeSchema) &&
               formik.values?.household?.income?.OtherIncomeSchema.map((item, i) => {
+                const baseName = `household.income.OtherIncomeSchema.${i}`;
+                const amountName = `${baseName}.monthlyAmount`;
+                const belongToField = `${baseName}.belongsToApplicant`;
                 return (
                   <Box key={`otherIncome_${i}`}>
                     <HeaderTitle
@@ -224,7 +264,12 @@ function FinancialSituation({ formik }) {
                     <Stack direction={'row'} gap={2}>
                       <Box>
                         <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField placeholder="monatlich" />
+                        <EuroField
+                          placeholder="monatlich"
+                          name={amountName}
+                          value={getIn(formik.values, amountName)}
+                          setFieldValue={formik.setFieldValue}
+                        />
                       </Box>
 
                       <Box ml="auto">
@@ -232,6 +277,8 @@ function FinancialSituation({ formik }) {
                           Antragsteller
                         </FormLabel>
                         <MuiToggleButton
+                          value={getIn(formik.values, belongToField)}
+                          onChange={(e) => formik.setFieldValue(belongToField, e)}
                           options={[
                             { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                             { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -260,6 +307,9 @@ function FinancialSituation({ formik }) {
               {formik.values?.household?.assets?.homeSavingsContracts &&
                 Array.isArray(formik.values?.household?.assets?.homeSavingsContracts) &&
                 formik.values?.household?.assets?.homeSavingsContracts.map((item, i) => {
+                  const baseName = `household.assets.homeSavingsContracts.${i}`;
+                  const amountName = `${baseName}.monthlySavingsContribution`;
+                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
                     <Box key={`homeSavingsContracts_${i}`}>
                       <HeaderTitle
@@ -269,7 +319,12 @@ function FinancialSituation({ formik }) {
                       <Stack direction={'row'} gap={2}>
                         <Box>
                           <FormLabel className="form-label">Sparbeitrag</FormLabel>
-                          <EuroField placeholder="monatlich" />
+                          <EuroField
+                            placeholder="monatlich"
+                            name={amountName}
+                            value={getIn(formik.values, amountName)}
+                            setFieldValue={formik.setFieldValue}
+                          />
                         </Box>
 
                         <Box sx={{ marginLeft: 'auto' }}>
@@ -280,6 +335,8 @@ function FinancialSituation({ formik }) {
                             Antragsteller
                           </FormLabel>
                           <MuiToggleButton
+                            value={getIn(formik.values, belongToField)}
+                            onChange={(e) => formik.setFieldValue(belongToField, e)}
                             options={[
                               { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                               { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -295,6 +352,9 @@ function FinancialSituation({ formik }) {
               {formik.values?.household?.assets?.lifeInsurances &&
                 Array.isArray(formik.values?.household?.assets?.lifeInsurances) &&
                 formik.values?.household?.assets?.lifeInsurances.map((item, i) => {
+                  const baseName = `household.assets.lifeInsurances.${i}`;
+                  const amountName = `${baseName}.monthlyPremium`;
+                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
                     <Box key={`lifeInsurances_${i}`}>
                       <HeaderTitle
@@ -304,7 +364,12 @@ function FinancialSituation({ formik }) {
                       <Stack direction={'row'} gap={2}>
                         <Box>
                           <FormLabel className="form-label">Prämie</FormLabel>
-                          <EuroField placeholder="monatlich" />
+                          <EuroField
+                            placeholder="monatlich"
+                            name={amountName}
+                            value={getIn(formik.values, amountName)}
+                            setFieldValue={formik.setFieldValue}
+                          />
                         </Box>
 
                         <Box sx={{ marginLeft: 'auto' }}>
@@ -315,6 +380,8 @@ function FinancialSituation({ formik }) {
                             Antragsteller
                           </FormLabel>
                           <MuiToggleButton
+                            value={getIn(formik.values, belongToField)}
+                            onChange={(e) => formik.setFieldValue(belongToField, e)}
                             options={[
                               { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                               { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -330,6 +397,9 @@ function FinancialSituation({ formik }) {
               {formik.values?.household?.expense?.rentExpenses &&
                 Array.isArray(formik.values?.household?.expense?.rentExpenses) &&
                 formik.values?.household?.expense?.rentExpenses.map((item, i) => {
+                  const baseName = `household.expense.rentExpenses.${i}`;
+                  const amountName = `${baseName}.monthlyAmount`;
+                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
                     <Box key={`rentExpenses_${i}`}>
                       <HeaderTitle
@@ -339,7 +409,12 @@ function FinancialSituation({ formik }) {
                       <Stack direction={'row'} gap={2}>
                         <Box>
                           <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField placeholder="monatlich" />
+                          <EuroField
+                            placeholder="monatlich"
+                            name={amountName}
+                            value={getIn(formik.values, amountName)}
+                            setFieldValue={formik.setFieldValue}
+                          />
                         </Box>
 
                         <Box sx={{ marginLeft: 'auto' }}>
@@ -350,6 +425,8 @@ function FinancialSituation({ formik }) {
                             Antragsteller
                           </FormLabel>
                           <MuiToggleButton
+                            value={getIn(formik.values, belongToField)}
+                            onChange={(e) => formik.setFieldValue(belongToField, e)}
                             options={[
                               { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                               { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
@@ -365,6 +442,9 @@ function FinancialSituation({ formik }) {
               {formik.values?.household?.expense?.maintenanceObligations &&
                 Array.isArray(formik.values?.household?.expense?.maintenanceObligations) &&
                 formik.values?.household?.expense?.maintenanceObligations.map((item, i) => {
+                  const baseName = `household.expense.maintenanceObligations.${i}`;
+                  const amountName = `${baseName}.monthlyAmount`;
+                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
                     <Box key={`maintenanceObligations_${i}`}>
                       <HeaderTitle
@@ -376,7 +456,12 @@ function FinancialSituation({ formik }) {
                       <Stack direction={'row'} gap={2}>
                         <Box>
                           <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField placeholder="monatlich" />
+                          <EuroField
+                            placeholder="monatlich"
+                            name={amountName}
+                            value={getIn(formik.values, amountName)}
+                            setFieldValue={formik.setFieldValue}
+                          />
                         </Box>
 
                         <Box sx={{ marginLeft: 'auto' }}>
@@ -387,6 +472,8 @@ function FinancialSituation({ formik }) {
                             Antragsteller
                           </FormLabel>
                           <MuiToggleButton
+                            value={getIn(formik.values, belongToField)}
+                            onChange={(e) => formik.setFieldValue(belongToField, e)}
                             options={[
                               { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                               { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
@@ -401,6 +488,9 @@ function FinancialSituation({ formik }) {
               {formik.values?.household?.expense?.privateHealthInsurances &&
                 Array.isArray(formik.values?.household?.expense?.privateHealthInsurances) &&
                 formik.values?.household?.expense?.privateHealthInsurances.map((item, i) => {
+                  const baseName = `household.expense.privateHealthInsurances.${i}`;
+                  const amountName = `${baseName}.monthlyAmount`;
+                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
                     <Box key={`privateHealthInsurances_${i}`}>
                       <HeaderTitle
@@ -412,7 +502,12 @@ function FinancialSituation({ formik }) {
                       <Stack direction={'row'} gap={2}>
                         <Box>
                           <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField placeholder="monatlich" />
+                          <EuroField
+                            placeholder="monatlich"
+                            name={amountName}
+                            value={getIn(formik.values, amountName)}
+                            setFieldValue={formik.setFieldValue}
+                          />
                         </Box>
 
                         <Box sx={{ marginLeft: 'auto' }}>
@@ -423,6 +518,8 @@ function FinancialSituation({ formik }) {
                             Antragsteller
                           </FormLabel>
                           <MuiToggleButton
+                            value={getIn(formik.values, belongToField)}
+                            onChange={(e) => formik.setFieldValue(belongToField, e)}
                             options={[
                               { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                               { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
@@ -437,6 +534,9 @@ function FinancialSituation({ formik }) {
               {formik.values?.household?.expense?.otherExpenses &&
                 Array.isArray(formik.values?.household?.expense?.otherExpenses) &&
                 formik.values?.household?.expense?.otherExpenses.map((item, i) => {
+                  const baseName = `household.expense.otherExpenses.${i}`;
+                  const amountName = `${baseName}.monthlyAmount`;
+                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
                     <Box key={`otherExpenses_${i}`}>
                       <HeaderTitle
@@ -446,7 +546,12 @@ function FinancialSituation({ formik }) {
                       <Stack direction={'row'} gap={2}>
                         <Box>
                           <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField placeholder="monatlich" />
+                          <EuroField
+                            placeholder="monatlich"
+                            name={amountName}
+                            value={getIn(formik.values, amountName)}
+                            setFieldValue={formik.setFieldValue}
+                          />
                         </Box>
 
                         <Box sx={{ marginLeft: 'auto' }}>
@@ -457,6 +562,8 @@ function FinancialSituation({ formik }) {
                             Antragsteller
                           </FormLabel>
                           <MuiToggleButton
+                            value={getIn(formik.values, belongToField)}
+                            onChange={(e) => formik.setFieldValue(belongToField, e)}
                             options={[
                               { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                               { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
@@ -480,6 +587,7 @@ function FinancialSituation({ formik }) {
           formik.values?.household?.liabilities?.installmentLoans.map((item, i) => {
             return (
               <Ratenkredit
+                formik={formik}
                 item={item}
                 i={i}
                 handleDelete={() => removeItem('household.liabilities.installmentLoans', i)}
@@ -494,6 +602,7 @@ function FinancialSituation({ formik }) {
           formik.values?.household?.liabilities?.overdrafts.map((item, i) => {
             return (
               <DispositionKredit
+                formik={formik}
                 item={item}
                 i={i}
                 handleDelete={() => removeItem('household.liabilities.overdrafts', i)}
@@ -508,6 +617,7 @@ function FinancialSituation({ formik }) {
           formik.values?.household?.liabilities?.creditCards.map((item, i) => {
             return (
               <Kreditkarte
+                formik={formik}
                 item={item}
                 i={i}
                 handleDelete={() => removeItem('household.liabilities.creditCards', i)}
@@ -521,6 +631,7 @@ function FinancialSituation({ formik }) {
           formik.values?.household?.liabilities?.leasings.map((item, i) => {
             return (
               <PrivatesLeasing
+                formik={formik}
                 item={item}
                 i={i}
                 handleDelete={() => removeItem('household.liabilities.leasings', i)}
@@ -534,6 +645,7 @@ function FinancialSituation({ formik }) {
           formik.values?.household?.liabilities?.otherLiabilities.map((item, i) => {
             return (
               <Sonstige
+                formik={formik}
                 item={item}
                 i={i}
                 handleDelete={() => removeItem('household.liabilities.otherLiabilities', i)}

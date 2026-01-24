@@ -1,14 +1,17 @@
-import { InputAdornment, TextField } from "@mui/material";
+import { InputAdornment, TextField } from '@mui/material';
+import FormatedTextField from '../molecules/FormatedTextField';
 
 export const EuroField = (props) => (
-  <TextField
-    size="small"
-    fullWidth
-    InputProps={{
-      endAdornment: <InputAdornment position="end">€</InputAdornment>,
-    }}
-    {...props}
-  />
+  <>
+    <FormatedTextField
+      size="small"
+      fullWidth
+      InputProps={{
+        endAdornment: <InputAdornment position="end">€</InputAdornment>
+      }}
+      {...props}
+    />
+  </>
 );
 
 export const AreaField = (props) => (
@@ -16,18 +19,18 @@ export const AreaField = (props) => (
     size="small"
     fullWidth
     InputProps={{
-      endAdornment: <InputAdornment position="end">m²</InputAdornment>,
+      endAdornment: <InputAdornment position="end">m²</InputAdornment>
     }}
     {...props}
   />
 );
 
 export const PercentField = (props) => (
-  <TextField
+  <FormatedTextField
     size="small"
     fullWidth
     InputProps={{
-      endAdornment: <InputAdornment position="end">%</InputAdornment>,
+      endAdornment: <InputAdornment position="end">%</InputAdornment>
     }}
     {...props}
   />

@@ -15,8 +15,22 @@ import { EuroField } from '@/views/components/atom/Fields';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
+import { getIn } from 'formik';
 
-export default function Ratenkredit({ item, i, handleDelete }) {
+export default function Ratenkredit({ formik, item, i, handleDelete }) {
+  const baseName = `household.liabilities.installmentLoans.${i}`;
+  const monthlyRate = `${baseName}.monthlyRate`;
+  const finalPayment = `${baseName}.finalPayment`;
+  const lastPaymentDate = `${baseName}.lastPaymentDate`;
+  const remainingDebt = `${baseName}.remainingDebt`;
+  const originalLoanAmount = `${baseName}.originalLoanAmount`;
+  const firstPaymentDate = `${baseName}.firstPaymentDate`;
+  const redeem = `${baseName}.redeem`;
+  const iban = `${baseName}.iban`;
+  const bic = `${baseName}.bic`;
+  const bankName = `${baseName}.bankName`;
+  const creditor = `${baseName}.creditor`;
+  const belongToField = `${baseName}.belongsToApplicant`;
   return (
     <Box
       sx={{
@@ -35,7 +49,11 @@ export default function Ratenkredit({ item, i, handleDelete }) {
             <Typography fontWeight={600}>Ratenkredit</Typography>
           </Box>
           <Stack direction="row" spacing={0.5} alignItems="center">
-            <BaseSwitch />
+            <BaseSwitch
+              name={redeem}
+              value={getIn(formik.values, redeem)}
+              setFieldValue={formik.setFieldValue}
+            />
             <Typography variant="label4">Umschulden</Typography>
           </Stack>
           <Box sx={{ marginLeft: 'auto !important' }}>
@@ -60,56 +78,105 @@ export default function Ratenkredit({ item, i, handleDelete }) {
             <Grid container spacing={2}>
               <Grid item xs={12} md={2}>
                 <FormLabel className="form-label">Gläubiger</FormLabel>
-                <TextField label="" size="small" fullWidth />
-              </Grid>
-
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Rate</FormLabel>
-                <EuroField placeholder="monatlich" />
-              </Grid>
-
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Schlussrate</FormLabel>
-                <EuroField />
-              </Grid>
-
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Datum letzte Rate</FormLabel>
-                <DatePickerField />
-              </Grid>
-              <Grid item xs={6} md={2}>
-                <FormLabel className="form-label">Aktuelle Restschuld</FormLabel>
-                <EuroField />
-              </Grid>
-
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">IBAN</FormLabel>
                 <TextField
                   label=""
                   size="small"
                   fullWidth
-                  //   InputProps={{
-                  //     endAdornment: (
-                  //       <IconButton size="small">
-                  //         <DeleteIcon fontSize="small" />
-                  //       </IconButton>
-                  //     )
-                  //   }}
+                  name={creditor}
+                  value={getIn(formik.values, creditor)}
+                  onChange={formik.handleChange}
                 />
               </Grid>
 
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">BIC</FormLabel>
-                <TextField label="" size="small" fullWidth />
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Rate</FormLabel>
+                <EuroField
+                  placeholder="monatlich"
+                  name={monthlyRate}
+                  value={getIn(formik.values, monthlyRate)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </Grid>
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">Ursprüngl. Kreditbetrag</FormLabel>
-                <EuroField />
+
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Schlussrate</FormLabel>
+                <EuroField
+                  name={finalPayment}
+                  value={getIn(formik.values, finalPayment)}
+                  setFieldValue={formik.setFieldValue}
+                />
               </Grid>
-              <Grid item xs={12} md={3}>
-                <FormLabel className="form-label">Datum erste Zahlung</FormLabel>
-                <DatePickerField />
+
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Datum letzte Rate</FormLabel>
+                <DatePickerField
+                  name={lastPaymentDate}
+                  value={getIn(formik.values, lastPaymentDate)}
+                  setFieldValue={formik.setFieldValue}
+                  placeholder="TT.MM.JJJJ"
+                  formik={formik}
+                />
               </Grid>
+              <Grid item xs={6} md={2}>
+                <FormLabel className="form-label">Aktuelle Restschuld</FormLabel>
+                <EuroField
+                  name={remainingDebt}
+                  value={getIn(formik.values, remainingDebt)}
+                  setFieldValue={formik.setFieldValue}
+                />
+              </Grid>
+              {getIn(formik.values, redeem) && (
+                <>
+                  <Grid item xs={12} md={3}>
+                    <FormLabel className="form-label">IBAN</FormLabel>
+                    <TextField
+                      label=""
+                      size="small"
+                      fullWidth
+                      name={iban}
+                      value={getIn(formik.values, iban)}
+                      onChange={formik.handleChange}
+                      //   InputProps={{
+                      //     endAdornment: (
+                      //       <IconButton size="small">
+                      //         <DeleteIcon fontSize="small" />
+                      //       </IconButton>
+                      //     )
+                      //   }}
+                    />
+                  </Grid>
+
+                  <Grid item xs={12} md={3}>
+                    <FormLabel className="form-label">BIC</FormLabel>
+                    <TextField
+                      label=""
+                      size="small"
+                      fullWidth
+                      name={bic}
+                      value={getIn(formik.values, bic)}
+                      onChange={formik.handleChange}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={3}>
+                    <FormLabel className="form-label">Ursprüngl. Kreditbetrag</FormLabel>
+                    <EuroField
+                      name={originalLoanAmount}
+                      value={getIn(formik.values, originalLoanAmount)}
+                      setFieldValue={formik.setFieldValue}
+                    />
+                  </Grid>
+                  <Grid item xs={12} md={3}>
+                    <FormLabel className="form-label">Datum erste Zahlung</FormLabel>
+                    <DatePickerField
+                      name={firstPaymentDate}
+                      value={getIn(formik.values, firstPaymentDate)}
+                      setFieldValue={formik.setFieldValue}
+                      placeholder="TT.MM.JJJJ"
+                      formik={formik}
+                    />
+                  </Grid>
+                </>
+              )}
             </Grid>
           </Grid>
           <Grid item xs={12} sm={12} md={3}>
@@ -117,6 +184,8 @@ export default function Ratenkredit({ item, i, handleDelete }) {
               Antragsteller
             </FormLabel>
             <MuiToggleButton
+              value={getIn(formik.values, belongToField)}
+              onChange={(e) => formik.setFieldValue(belongToField, e)}
               options={[
                 { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                 { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },

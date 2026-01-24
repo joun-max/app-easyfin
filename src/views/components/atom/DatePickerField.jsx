@@ -7,6 +7,7 @@ import 'dayjs/locale/de';
 
 function DatePickerField({
   formik,
+  setFieldValue,
   name,
   value,
   disablePast = false,
@@ -21,15 +22,15 @@ function DatePickerField({
         disableFuture={disableFuture}
         minDate={minDate ? dayjs(minDate) : undefined}
         maxDate={maxDate ? dayjs(maxDate) : undefined}
-        value={formik?.values[name] ? dayjs(formik?.values[name]) : null}
+        value={value ? dayjs(value) : null}
         onChange={(newValue) => {
           if (!newValue || !newValue.isValid()) {
-            formik.setFieldValue(name, null);
+            setFieldValue(name, null);
             return;
           }
-          formik.setFieldValue(name, newValue ? newValue.toDate().toISOString() : null);
+          setFieldValue(name, newValue ? newValue.toDate().toISOString() : null);
         }}
-        onBlur={() => formik.setFieldTouched(name, true)}
+        onBlur={() => setFieldTouched(name, true)}
         slotProps={{
           textField: {
             size: 'small',
