@@ -1,4 +1,3 @@
-'use client';
 import React, { useCallback, useEffect } from 'react';
 import {
   ReactFlow,
@@ -14,8 +13,6 @@ import {
 import '@xyflow/react/dist/style.css';
 import CustomNode from './MindMapNode';
 import dagre from 'dagre';
-import { useRef } from 'react';
-import { FullscreenControl } from './FullScreen';
 
 const nodeTypes = { custom: CustomNode };
 
@@ -102,7 +99,6 @@ function getLayoutedElements(nodes, edges) {
 export default function HorizontalMindMapFlow({ data }) {
   const { nodes: rawNodes, edges: rawEdges } = buildGraphFromTree(data);
   const { nodes: initialNodes, edges: initialEdges } = getLayoutedElements(rawNodes, rawEdges);
-  const wrapperRef = useRef(null);
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
@@ -118,7 +114,7 @@ export default function HorizontalMindMapFlow({ data }) {
   }, [data]);
 
   return (
-    <div ref={wrapperRef} style={{ width: '100%', height: '80vh' }}>
+    <div style={{ width: '100%', height: '80vh' }}>
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -126,13 +122,8 @@ export default function HorizontalMindMapFlow({ data }) {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
-        minZoom={0.2}>
-        <Controls
-          position="bottom-left"
-          showInteractive={false}
-          showFitView={false}
-          showZoom={false}
-        />
+        fitView>
+        <Controls position="bottom-right" showInteractive={false} />
         <Background />
         {/* <ZoomControls minZoom={0.2} maxZoom={1.5} /> */}
       </ReactFlow>
