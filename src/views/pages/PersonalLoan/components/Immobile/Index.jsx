@@ -178,6 +178,7 @@ function Immobile({ formik }) {
                       <Loan
                         loan={loan}
                         i={loanIndex}
+                        pi={i}
                         deleteLoan={() => removePropertyLoan(i, loanIndex)}
                       />
                     );
@@ -288,13 +289,21 @@ const Property = ({ deleteProperty, formik, i }) => {
           <Box>
             <FormControl>
               <FormLabel className="form-label">Nebenkosten</FormLabel>
-              <EuroField />
+              <EuroField
+                name={monthlyAdditionalCosts}
+                value={getIn(formik.values, monthlyAdditionalCosts)}
+                setFieldValue={formik.setFieldValue}
+              />
             </FormControl>
           </Box>
           <Box>
             <FormControl>
               <FormLabel className="form-label">Gesamte Wohnfläche</FormLabel>
-              <AreaField />
+              <AreaField
+                name={livingArea}
+                value={getIn(formik.values, livingArea)}
+                setFieldValue={formik.setFieldValue}
+              />
             </FormControl>
           </Box>
           <Box>
@@ -304,7 +313,9 @@ const Property = ({ deleteProperty, formik, i }) => {
                 row
                 aria-labelledby="demo-radio-buttons-group-label"
                 defaultValue="female"
-                name="radio-buttons-group">
+                name={usageType}
+                value={getIn(formik.values, usageType)}
+                onChange={formik.handleChange}>
                 <FormControlLabel value="EIGENGENUTZT" control={<Radio />} label=" Eigengenutzt " />
                 <FormControlLabel value="VERMIETET" control={<Radio />} label=" Vermietet " />
                 <FormControlLabel
@@ -315,33 +326,52 @@ const Property = ({ deleteProperty, formik, i }) => {
               </RadioGroup>
             </FormControl>
           </Box>
-          <Box ml={'auto'}>
-            <FormControl>
-              <FormLabel className="form-label">Mieteinnahmen (kalt)</FormLabel>
-              <EuroField />
-            </FormControl>
-          </Box>
-          <Box>
-            <FormControl>
-              <Tooltip title="Bezeichnet die Mieteinnahmen laut Mietvertrag">
-                <FormLabel className="form-label">Gesamtmieteinnahmen </FormLabel>
-              </Tooltip>
-              <EuroField />
-            </FormControl>
-          </Box>
-          <Box>
-            <FormControl>
-              <FormLabel className="form-label">Vermietete Wohnfläche</FormLabel>
-              <AreaField />
-            </FormControl>
-          </Box>
+          {(getIn(formik.values, usageType) === 'VERMIETET' ||
+            getIn(formik.values, usageType) === 'EIGENGENUTZT_UND_VERMIETET') && (
+            <>
+              <Box ml={'auto'}>
+                <FormControl>
+                  <FormLabel className="form-label">Mieteinnahmen (kalt)</FormLabel>
+                  <EuroField
+                    name={coldRentMonthly}
+                    value={getIn(formik.values, coldRentMonthly)}
+                    setFieldValue={formik.setFieldValue}
+                  />
+                </FormControl>
+              </Box>
+              <Box>
+                <FormControl>
+                  <Tooltip title="Bezeichnet die Mieteinnahmen laut Mietvertrag">
+                    <FormLabel className="form-label">Gesamtmieteinnahmen </FormLabel>
+                  </Tooltip>
+                  <EuroField
+                    name={warmRentMonthly}
+                    value={getIn(formik.values, warmRentMonthly)}
+                    setFieldValue={formik.setFieldValue}
+                  />
+                </FormControl>
+              </Box>
+            </>
+          )}
+          {getIn(formik.values, usageType) === 'EIGENGENUTZT_UND_VERMIETET' && (
+            <Box>
+              <FormControl>
+                <FormLabel className="form-label">Vermietete Wohnfläche</FormLabel>
+                <AreaField
+                  name={rentedLivingArea}
+                  value={getIn(formik.values, rentedLivingArea)}
+                  setFieldValue={formik.setFieldValue}
+                />
+              </FormControl>
+            </Box>
+          )}
         </Stack>
       </Box>
     </Stack>
   );
 };
 
-const Loan = ({ deleteLoan }) => {
+const Loan = ({ loan, i, pi, deleteLoan }) => {
   return (
     <Stack direction={'column'} gap={3} sx={{ background: '#f5f5f5', p: 3, mb: 3 }}>
       <Box>

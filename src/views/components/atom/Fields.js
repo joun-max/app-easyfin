@@ -15,7 +15,7 @@ export const EuroField = (props) => (
 );
 
 export const AreaField = (props) => (
-  <TextField
+  <FormatedTextField
     size="small"
     fullWidth
     InputProps={{
