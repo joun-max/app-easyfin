@@ -123,7 +123,7 @@ export default function HorizontalMindMapFlow({ data }) {
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
         fitView>
-        <Controls position="bottom-right" showInteractive={false} />
+        {/* <Controls position="bottom-right" showInteractive={false} /> */}
         <Background />
         {/* <ZoomControls minZoom={0.2} maxZoom={1.5} /> */}
       </ReactFlow>
