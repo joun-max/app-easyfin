@@ -12,7 +12,7 @@ import {
 import React from 'react';
 import Request from './Request';
 
-function FinancialNeed() {
+function FinancialNeed({ formik }) {
   return (
     <>
       <Box
@@ -29,7 +29,10 @@ function FinancialNeed() {
             <Typography variant="body1">Wofür soll das Darlehen verwendet werden?</Typography>
 
             <FormControl sx={{ maxWidth: '300px' }}>
-              <Select size="small">
+              <Select
+                size="small"
+                name="financingRequirement.financingPurpose"
+                value={formik.values?.financingRequirement?.financingPurpose}>
                 <MenuItem value="UMSCHULDUNG">Umschuldung</MenuItem>
                 <MenuItem value="FAHRZEUGKAUF" disabled>
                   Fahrzeugkauf (Beim Umschulden nicht möglich)
@@ -40,7 +43,7 @@ function FinancialNeed() {
             </FormControl>
           </Stack>
         </Box>
-        <Box sx={{ mt: 3 }}>
+        {/* <Box sx={{ mt: 3 }}>
           <Typography variant="h6" mb={3}>
             Sonstiger Finanzbedarf
           </Typography>
@@ -48,16 +51,20 @@ function FinancialNeed() {
           <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
             <FormControl>
               <FormLabel className="form-label">Benötigter Betrag</FormLabel>
-              <EuroField />
+              <EuroField
+                // name={monthlyRate}
+                // value={getIn(formik.values, monthlyRate)}
+                // setFieldValue={formik.setFieldValue}
+              />
             </FormControl>
             <FormControl>
               <FormLabel className="form-label">Verwendung</FormLabel>
               <TextField size="small" />
             </FormControl>
           </Stack>
-        </Box>
+        </Box> */}
       </Box>
-      <Request />
+      <Request formik={formik} />
     </>
   );
 }

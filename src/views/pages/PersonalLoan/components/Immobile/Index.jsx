@@ -176,7 +176,7 @@ function Immobile({ formik }) {
                   item?.loans.map((loan, loanIndex) => {
                     return (
                       <Loan
-                        loan={loan}
+                        formik={formik}
                         i={loanIndex}
                         pi={i}
                         deleteLoan={() => removePropertyLoan(i, loanIndex)}
@@ -371,13 +371,18 @@ const Property = ({ deleteProperty, formik, i }) => {
   );
 };
 
-const Loan = ({ loan, i, pi, deleteLoan }) => {
+const Loan = ({ formik, i, pi, deleteLoan }) => {
+  const baseName = `household.immobile.${pi}.loans.${i}`;
+  const designation = `${baseName}.designation`;
+  const monthlyRate = `${baseName}.monthlyRate`;
+  const remainingDebt = `${baseName}.remainingDebt`;
+  const interestFixedUntil = `${baseName}.interestFixedUntil`;
   return (
     <Stack direction={'column'} gap={3} sx={{ background: '#f5f5f5', p: 3, mb: 3 }}>
       <Box>
         <Stack direction={'row'} justifyContent={'space-between'}>
           <Box>
-            <Typography variant="label1">Darlehen 1</Typography>
+            <Typography variant="label1">Darlehen {i+1}</Typography>
           </Box>
           <Box>
             <IconButton size="small" onClick={deleteLoan}>
@@ -399,19 +404,33 @@ const Loan = ({ loan, i, pi, deleteLoan }) => {
           <Box>
             <FormControl>
               <FormLabel className="form-label">Rate</FormLabel>
-              <EuroField />
+              <EuroField
+                name={monthlyRate}
+                value={getIn(formik.values, monthlyRate)}
+                setFieldValue={formik.setFieldValue}
+              />
             </FormControl>
           </Box>
           <Box>
             <FormControl>
               <FormLabel className="form-label">Restschuld</FormLabel>
-              <EuroField />
+              <EuroField
+                name={remainingDebt}
+                value={getIn(formik.values, remainingDebt)}
+                setFieldValue={formik.setFieldValue}
+              />
             </FormControl>
           </Box>
           <Box>
             <FormControl>
               <FormLabel className="form-label">Zinsbindung bis</FormLabel>
-              <DatePickerField />
+              <DatePickerField
+                name={interestFixedUntil}
+                value={getIn(formik.values, interestFixedUntil)}
+                setFieldValue={formik.setFieldValue}
+                placeholder="TT.MM.JJJJ"
+                formik={formik}
+              />
             </FormControl>
           </Box>
         </Stack>

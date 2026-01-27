@@ -393,7 +393,7 @@ function PersonalLoan() {
                 </Stack>
               </Box>
 
-              <Bank />
+              <Bank formik={formik} />
             </Paper>
           </motion.div>
         </AnimatePresence>
@@ -434,7 +434,7 @@ function PersonalLoan() {
               overflow: 'hidden'
             }}>
             <Paper sx={{ padding: 2, mb: 3 }}>
-              <FinancialNeed />
+              <FinancialNeed formik={formik}/>
             </Paper>
           </motion.div>
         </AnimatePresence>
