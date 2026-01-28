@@ -11,14 +11,23 @@ import {
   Checkbox,
   Chip,
   CircularProgress,
+  Divider,
   FormControl,
   FormControlLabel,
   FormGroup,
   FormHelperText,
+  Paper,
   Select,
   Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
   TextareaAutosize,
   TextField,
+  Tooltip,
   Typography
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
@@ -27,6 +36,7 @@ import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useRouter } from 'next/router';
 import { clearanceStatusEnum } from '@/utils/LoanAppEnums';
+import { dateFormat } from '@/utils/hepler';
 
 const ClearanceAssign = () => {
   const [loading, setLoading] = useState(true);
@@ -34,6 +44,7 @@ const ClearanceAssign = () => {
   const [clearance, setClearance] = useState(null);
   const router = useRouter();
   const { id } = router?.query;
+  const [reload, setReload] = useState(false);
 
   const getActiveList = () => {
     partnerActiveApi(1, undefined, { type: 'MANAGEMENT' }, 50)
@@ -73,7 +84,7 @@ const ClearanceAssign = () => {
   useEffect(() => {
     getActiveList();
     getClearanceStatus();
-  }, []);
+  }, [reload]);
 
   const schema = yup.object().shape({
     assignTo: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
@@ -110,6 +121,7 @@ const ClearanceAssign = () => {
       if (res && res.success) {
         formik.resetForm();
         toast.success('Assigned');
+        setReload((prev) => !prev);
       }
     } catch (error) {
       toast.error(error);
@@ -154,61 +166,110 @@ const ClearanceAssign = () => {
 
   return (
     <>
-      <Stack direction="row" alignItems={'center'} justifyContent={'space-between'} gap={2}>
-        <Typography as="h4" variant="h4" mb={8}>
-          Clearance
-        </Typography>
-        {clearance?.status === clearanceStatusEnum.PENDING && (
-          <Button variant="outlined" color="error" onClick={removeClearance} disabled={loading}>
-            Widerrufen
-          </Button>
-        )}
-      </Stack>
-      {clearance && !loading ? (
-        <Box>
-          {clearance?.status === clearanceStatusEnum.PENDING ? (
-            <>
-              <Typography as="p" variant="body1" mb={4}>
-                This partner is already in clearance process.
-              </Typography>
-              <Typography as="p" variant="body1" fontWeight={500} mb={2}>
-                Status: <Chip label={clearance?.status.toLowerCase()} color="warning" />
-              </Typography>
-            </>
-          ) : clearance?.status === clearanceStatusEnum.APPROVED ? (
-            <>
-              <Typography as="p" variant="body1" mb={4}>
-                This partner has been cleared by pool partner.{' '}
-              </Typography>
-              <Typography as="p" variant="body1" fontWeight={500} mb={2}>
-                Status: <Chip label={clearance?.status.toLowerCase()} color="success" />
-              </Typography>
-            </>
-          ) : (
-            <>
-              <Typography as="p" variant="body1" mb={4}>
-                This partner has been declined by pool partner.{' '}
-              </Typography>
-              <Typography as="p" variant="body1" fontWeight={500} mb={8}>
-                Status: <Chip label={clearance?.status.toLowerCase()} color="error" />
-              </Typography>
-              <Typography as="p" variant="body1" mb={3}>
-                Begründung
-              </Typography>
-              <Typography as="p" variant="body2">
-                {clearance?.notes}
-              </Typography>
-            </>
-          )}
-        </Box>
-      ) : !loading ? (
+      {clearance && Array.isArray(clearance) && clearance.length > 0 && !loading && (
+        <>
+          <Stack direction="row" alignItems={'center'} justifyContent={'space-between'} gap={2}>
+            <Typography as="h4" variant="h4" mb={8}>
+              Clearance
+            </Typography>
+          </Stack>
+          <Box mb={10} sx={{ border: '1px solid #bbb', borderRadius: '4px' }}>
+            <TableContainer component={Paper}>
+              <Table aria-label="simple table">
+                <TableHead>
+                  <TableRow>
+                    <TableCell>S.No</TableCell>
+                    <TableCell>
+                      <Translations text="CLEARANCE_P.SHARED_WITH" />
+                    </TableCell>
+                    <TableCell>
+                      <Translations text="CLEARANCE_P.PERMISSION_FOR" />
+                    </TableCell>
+                    <TableCell>Status</TableCell>
+                    <TableCell sx={{ width: '200px' }}>
+                      <Translations text="CLEARANCE_P.MESSAGE" />
+                    </TableCell>
+                    <TableCell>
+                      <Translations text="COMMON.CREATED_AT" />
+                    </TableCell>
+                    {/* <TableCell>Actions</TableCell> */}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {clearance.map((item, i) => {
+                    return (
+                      <TableRow key={item?._id}>
+                        <TableCell>
+                          <Typography as="p" variant="label2">
+                            {i + 1}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Typography as="p" variant="label2">
+                            {item?.sharedTo?.userId?.fullName}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Typography as="p" variant="label2">
+                            {Array.isArray(item?.permissionsFor) &&
+                              item?.permissionsFor.join(', ').toLowerCase()}
+                          </Typography>
+                        </TableCell>
+                        <TableCell>
+                          <Chip
+                            label={item?.status ? item.status.toLowerCase() : '-'}
+                            color={
+                              item?.status === 'APPROVED'
+                                ? 'success'
+                                : item?.status === 'PENDING'
+                                  ? 'warning'
+                                  : 'error'
+                            }
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <Tooltip title={item?.message} placement="top">
+                            <Typography
+                              as="p"
+                              variant="label2"
+                              sx={{
+                                whiteSpace: 'nowrap',
+                                width: '180px',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                              }}>
+                              {item?.message}
+                            </Typography>
+                          </Tooltip>
+                        </TableCell>
+
+                        <TableCell>
+                          <Typography as="p" variant="label2">
+                            {dateFormat(item?.createdAt)}
+                          </Typography>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          </Box>
+          <Divider sx={{ borderColor: '#bbb', borderRadius: '3px', borderWidth: '2px', my: '5' }} />
+        </>
+      )}
+
+      {!loading ? (
         <form onSubmit={formik.handleSubmit}>
-          <Box>
+          <Box mt={10}>
+            <Typography as="h4" variant="h4" mb={8}>
+              Zuweisen{' '}
+            </Typography>
             <FormControl
               sx={{ minWidth: '450px', marginBottom: '1.5rem' }}
               error={formik.touched.assignTo && Boolean(formik.errors.assignTo)}>
               <Typography as="p" variant="label1" fontWeight={500} mb={1}>
-                Select management partner
+                <Translations text="CLEARANCE_P.SELECT_MANAGEMNT" />
               </Typography>
               <Select
                 size="small"

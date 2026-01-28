@@ -42,6 +42,12 @@
   "DELETE": "löschen",
   "CHANGE_STAGE": "Statuswechsel ",
   "EXPORT_LIST": "Exportliste  ",
+  "CLEARANCE_P": {
+    "SHARED_WITH": "Geteilt mit",
+    "PERMISSION_FOR": "Erlaubnis für",
+    "MESSAGE": "Nachricht",
+    "SELECT_MANAGEMNT": "Managementpartner auswählen"
+  },
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",

@@ -288,7 +288,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 <WidgetSettings permissions={role?.permission} />
               </ErrorBoundary>
             )}
-            {currentTab === 'advanced' && (
+            {currentTab === 'advanced' && userAuth?.role === 'OWNER' && (
               <ErrorBoundary>
                 <Advanced permissions={role?.permission} role={role} />
               </ErrorBoundary>
