@@ -38,6 +38,7 @@ function Index() {
   const [bLoading, setBLoading] = useState(false);
   const [userData, setUserData] = useState(null);
   const [userClearanceId, setUserClearanceId] = useState(null);
+  const [userClearanceStatus, setUserClearanceStatus] = useState(null);
   const [profileId, setProfileId] = useState(null);
   const [userRoleDetails, setUserRoleDetails] = useState(null);
   const [expandAll, setExpandAll] = useState(false);
@@ -105,6 +106,7 @@ function Index() {
         setUserData(res?.data?.partner);
         setProfileId(res?.data?.profileId);
         setUserClearanceId(res?.data?.clearanceId);
+        setUserClearanceStatus(res?.data?.clearanceStatus);
         setUserRoleDetails(res?.data?.userRole);
         setProfileNotFound(false);
         setLoading(false);
@@ -202,7 +204,11 @@ function Index() {
 
         <ErrorBoundary>
           <NewDetails
-            user={{ ...userData, clearanceId: userClearanceId }}
+            user={{
+              ...userData,
+              clearanceId: userClearanceId,
+              userClearanceStatus: userClearanceStatus
+            }}
             slug={slug}
             loading={loading}
             clearance={true}

@@ -300,7 +300,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
               </ErrorBoundary>
             )}
 
-            {clearance && (
+            {clearance && user?.userClearanceStatus !== 'APPROVED' && (
               <Box
                 position="fixed"
                 bottom={0}

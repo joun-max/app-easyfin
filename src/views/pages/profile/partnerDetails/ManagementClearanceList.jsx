@@ -1,7 +1,7 @@
 import Translations from '@/layouts/components/Translations';
 import { listClearance } from '@/services/api/private';
 import { Icon } from '@iconify/react';
-import { Typography, Box, IconButton, Tooltip, Stack, Button } from '@mui/material';
+import { Typography, Box, IconButton, Tooltip, Stack, Button, Chip } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
@@ -159,6 +159,29 @@ const TableList = ({ list, loading, setActiveRow }) => {
               <Typography as="span">{row.message}</Typography>
             )}
           </>
+        );
+      }
+    },
+    {
+      field: 'status',
+      headerName: 'Status',
+      disableColumnMenu: true,
+      sortable: false,
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <Chip
+            size="small"
+            label={
+              <Typography as="span" fontSize={'13px'}>
+                {' '}
+                {row.status}
+              </Typography>
+            }
+            color={
+              row.status === 'APPROVED' ? 'success' : row.status === 'PENDING' ? 'warning' : 'error'
+            }
+          />
         );
       }
     },
