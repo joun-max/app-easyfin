@@ -13,15 +13,17 @@ function DatePickerField({
   disablePast = false,
   disableFuture = false,
   minDate,
-  maxDate
+  maxDate,
+  isDob = false
 }) {
+  const dobMaxDate = isDob ? dayjs().subtract(18, 'year') : maxDate;
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="de">
       <DatePicker
         disablePast={disablePast}
         disableFuture={disableFuture}
         minDate={minDate ? dayjs(minDate) : undefined}
-        maxDate={maxDate ? dayjs(maxDate) : undefined}
+        maxDate={dobMaxDate ? dayjs(dobMaxDate) : undefined}
         value={value ? dayjs(value) : null}
         onChange={(newValue) => {
           if (!newValue || !newValue.isValid()) {

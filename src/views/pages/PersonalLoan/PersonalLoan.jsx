@@ -23,19 +23,20 @@ import Immobile from './components/Immobile/Index';
 import Bank from './components/Bank';
 import FinancialNeed from './components/FinancialNeed/Index';
 import { useRouter } from 'next/router';
-import { getEasyCreditLoanApi } from '@/services/api/private';
+import { getEasyCreditLoanApi, saveEasyCreditLoanApi } from '@/services/api/private';
 import { toast } from 'react-toastify';
 
 function PersonalLoan() {
   const route = useRouter();
   const [loading, setLoading] = useState(true);
+  const [saveLoading, setSaveLoading] = useState(false);
   const [easyCreditData, setEasyCreditData] = useState(null);
   const [formData, setFormData] = useState(null);
   const { id } = route?.query;
   const [accordian, setAccordian] = useState({
-    firstApplicant: false,
+    firstApplicant: true,
     secondApplicant: false,
-    financialSituation: true,
+    financialSituation: false,
     financialNeed: false
   });
 
@@ -125,7 +126,7 @@ function PersonalLoan() {
   const formik = useFormik({
     initialValues: initialValues,
     onSubmit: (values) => {
-      console.log(values);
+      saveApplication(values);
     }
   });
 
@@ -185,6 +186,31 @@ function PersonalLoan() {
     getApplicationInfo();
   }, []);
 
+  const saveApplication = async (values) => {
+    setSaveLoading(true);
+    try {
+      let sentData = {
+        data: {
+          firstApplicant: values?.firstApplicant,
+          SecondApplicant: values?.secondApplicant,
+          household: values?.household,
+          financingRequirement: values?.financingRequirement
+        }
+      };
+
+      let res = saveEasyCreditLoanApi(route?.query?.id, sentData);
+      if (res && res.success) {
+        toast.success('Application saved successfully');
+      } else {
+        toast.error('Failed to save application');
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setSaveLoading(false);
+    }
+  };
+
   if (loading) {
     return (
       <Stack direction={'column'} justifyContent={'center'} alignItems={'center'} height={'80vh'}>
@@ -194,8 +220,7 @@ function PersonalLoan() {
   }
 
   return (
-    <>
-      {console.log(formik.values)}
+    <form onSubmit={formik.handleSubmit}>
       <Stack
         direction={'row'}
         gap={2}
@@ -434,7 +459,7 @@ function PersonalLoan() {
               overflow: 'hidden'
             }}>
             <Paper sx={{ padding: 2, mb: 3 }}>
-              <FinancialNeed formik={formik}/>
+              <FinancialNeed formik={formik} />
             </Paper>
           </motion.div>
         </AnimatePresence>
@@ -449,23 +474,28 @@ function PersonalLoan() {
         mt={4}
         sx={{ position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', p: 3 }}>
         <Box ml="auto">
-          <Button variant="contained" color="success">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={20}
-              height={20}
-              viewBox="0 0 512 512"
-              style={{ marginRight: '8px' }}>
-              <path
-                fill="currentColor"
-                d="m465.94 119.76l-73.7-73.7A47.68 47.68 0 0 0 358.3 32H96a64 64 0 0 0-64 64v320a64 64 0 0 0 64 64h320a64 64 0 0 0 64-64V153.7a47.68 47.68 0 0 0-14.06-33.94M120 112h176a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H120a8 8 0 0 1-8-8v-48a8 8 0 0 1 8-8m139.75 319.91a80 80 0 1 1 76.16-76.16a80.06 80.06 0 0 1-76.16 76.16"></path>
-              <circle cx={256} cy={352} r={48} fill="currentColor"></circle>
-            </svg>
+          <Button variant="contained" color="success" type="submit" disabled={saveLoading}>
+            {saveLoading ? (
+              <CircularProgress size={15} sx={{ marginRight: '8px' }} />
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={20}
+                height={20}
+                viewBox="0 0 512 512"
+                style={{ marginRight: '8px' }}>
+                <path
+                  fill="currentColor"
+                  d="m465.94 119.76l-73.7-73.7A47.68 47.68 0 0 0 358.3 32H96a64 64 0 0 0-64 64v320a64 64 0 0 0 64 64h320a64 64 0 0 0 64-64V153.7a47.68 47.68 0 0 0-14.06-33.94M120 112h176a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H120a8 8 0 0 1-8-8v-48a8 8 0 0 1 8-8m139.75 319.91a80 80 0 1 1 76.16-76.16a80.06 80.06 0 0 1-76.16 76.16"></path>
+                <circle cx={256} cy={352} r={48} fill="currentColor"></circle>
+              </svg>
+            )}
+
             <Translations text="COMMON.SAVE" />
           </Button>
         </Box>
       </Stack>
-    </>
+    </form>
   );
 }
 

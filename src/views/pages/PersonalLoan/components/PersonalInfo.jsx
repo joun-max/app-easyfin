@@ -1,4 +1,5 @@
 import { countries } from '@/utils/hepler';
+import DatePickerField from '@/views/components/atom/DatePickerField';
 import {
   Box,
   Grid,
@@ -59,7 +60,7 @@ export default function PersonalInfo({ formik, fName }) {
               control={
                 <Checkbox
                   size="small"
-                  checked={formik.values?.[fName].personalData.titles === 'DOKTOR'}
+                  checked={formik.values?.[fName]?.personalData?.titles === 'DOKTOR'}
                 />
               }
               value={'DOKTOR'}
@@ -71,7 +72,7 @@ export default function PersonalInfo({ formik, fName }) {
               control={
                 <Checkbox
                   size="small"
-                  checked={formik.values?.[fName].personalData.titles === 'PROFESSOR'}
+                  checked={formik.values?.[fName]?.personalData?.titles === 'PROFESSOR'}
                 />
               }
               value={'PROFESSOR'}
@@ -140,7 +141,21 @@ export default function PersonalInfo({ formik, fName }) {
         </Grid>
 
         <Grid item xs={6}>
-          {tf(`${fName}.personalData.birthDate`, 'Geburtsdatum')}
+          {tf(`${fName}.personalData.birthName`, 'Geburtsname, wenn abweichend')}
+        </Grid>
+        <Grid item xs={6}>
+          <FormControl>
+            <FormLabel className="form-label">Geburtsdatum</FormLabel>
+            <DatePickerField
+              name={`${fName}.personalData.birthDate`}
+              value={getIn(formik.values, `${fName}.personalData.birthDate`)}
+              setFieldValue={formik.setFieldValue}
+              placeholder="TT.MM.JJJJ"
+              formik={formik}
+              disableFuture={true}
+              isDob={true}
+            />
+          </FormControl>
         </Grid>
         <Grid item xs={6}>
           {tf(`${fName}.personalData.birthPlace`, 'Geburtsort')}
@@ -155,7 +170,7 @@ export default function PersonalInfo({ formik, fName }) {
               fullWidth
               label=""
               name={`${fName}.personalData.birthCountry`}
-              value={formik.values?.[fName]?.personalData.birthCountry}
+              value={formik.values?.[fName]?.personalData?.birthCountry}
               onChange={formik.handleChange}>
               <MenuItem value="Deutschland">Deutschland</MenuItem>
             </TextField>
@@ -187,7 +202,17 @@ export default function PersonalInfo({ formik, fName }) {
         </Grid>
 
         <Grid item xs={6}>
-          {tf(`${fName}.livingSituation.currentAddress.livingSince`, 'Wohnhaft seit')}
+          <FormControl>
+            <FormLabel className="form-label">Wohnhaft seit</FormLabel>
+            <DatePickerField
+              name={`${fName}.livingSituation.currentAddress.livingSince`}
+              value={getIn(formik.values, `${fName}.livingSituation.currentAddress.livingSince`)}
+              setFieldValue={formik.setFieldValue}
+              placeholder="TT.MM.JJJJ"
+              formik={formik}
+              disableFuture={true}
+            />
+          </FormControl>
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth>

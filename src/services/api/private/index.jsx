@@ -439,6 +439,25 @@ export const getEasyCreditLoanApi = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * update easyCredit loan application
+ *
+ */
+
+export const saveEasyCreditLoanApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/easycredit/${id}/save`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 /*
  *

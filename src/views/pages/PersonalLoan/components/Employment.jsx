@@ -16,25 +16,24 @@ import {
 import { getIn } from 'formik';
 
 export default function Employment({ formik, fName }) {
-const tf = (name, label) => (
-  <FormControl fullWidth sx={{ mb: 1 }}>
-    <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
-      {label}
-    </FormLabel>
+  const tf = (name, label) => (
+    <FormControl fullWidth sx={{ mb: 1 }}>
+      <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
+        {label}
+      </FormLabel>
 
-    <TextField
-      fullWidth
-      size="small"
-      label={label}
-      name={name}
-      value={getIn(formik.values, name) ?? ''}
-      onChange={formik.handleChange}
-      onBlur={formik.handleBlur}
-      error={Boolean(getIn(formik.touched, name) && getIn(formik.errors, name))}
-      helperText={getIn(formik.touched, name) && getIn(formik.errors, name)}
-    />
-  </FormControl>
-);
+      <TextField
+        fullWidth
+        size="small"
+        name={name}
+        value={getIn(formik.values, name) ?? ''}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        error={Boolean(getIn(formik.touched, name) && getIn(formik.errors, name))}
+        helperText={getIn(formik.touched, name) && getIn(formik.errors, name)}
+      />
+    </FormControl>
+  );
 
   return (
     <Box sx={{ bgcolor: '#f5f5f5', p: 2 }}>
@@ -87,7 +86,7 @@ const tf = (name, label) => (
               fullWidth
               label=""
               name={`${fName}.employment.currentEmployment.employer.industry`}
-              value={formik.values?.[fName]?.employment?.currentEmployment.employer.industry}
+              value={formik.values?.[fName]?.employment?.currentEmployment?.employer?.industry}
               onChange={formik.handleChange}>
               <option value="">Wähle bitte ...</option>
               <option value=" DIENSTLEISTUNGEN">Dienstleistungen</option>
