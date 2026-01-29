@@ -169,7 +169,9 @@ function FinanceTypeForm({ value, foundProperty, landOwned, formik }) {
           value === 'ANSCHLUSSFINANZIERUNG') && (
           <Grid item xs={6}>
             <FormControl fullWidth>
-              <CsFormLabel>Current property value</CsFormLabel>
+              <CsFormLabel>
+                <Translations text="APPLICANT_FORM.CURRENT_PROPERTY_VALUE" />
+              </CsFormLabel>
               <CsTextField
                 type="number"
                 InputProps={{

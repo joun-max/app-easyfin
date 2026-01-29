@@ -122,6 +122,12 @@ const ClearanceAssign = () => {
         formik.resetForm();
         toast.success('Assigned');
         setReload((prev) => !prev);
+      } else {
+        if (res?.data?.error?.code === 'ALREADY_EXISTS') {
+          toast.error('Bereits diesem Verwaltungsbenutzer zugewiesen');
+        } else {
+          toast.error('Zuweisung fehlgeschlagen');
+        }
       }
     } catch (error) {
       toast.error(error);
