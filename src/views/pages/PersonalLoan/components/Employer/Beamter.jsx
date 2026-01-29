@@ -37,7 +37,7 @@ export default function Beamter({ formik, fName }) {
         <FormControl>
           <FormLabel className="form-label">Verbeamtet seit</FormLabel>
           <DatePickerField
-            name={`${fName}.employment.currentEmployment.employed_since`}
+            name={`${fName}.employment.currentEmployment.employedSince`}
             value={getIn(formik.values, `${fName}.employment.currentEmployment.employed_since`)}
             setFieldValue={formik.setFieldValue}
             placeholder="TT.MM.JJJJ"
@@ -134,8 +134,8 @@ export default function Beamter({ formik, fName }) {
         <FormControl>
           <FormLabel className="form-label">Beschäftigt seit</FormLabel>
           <DatePickerField
-            name={`${fName}.employment.currentEmployment.appointed_since`}
-            value={getIn(formik.values, `${fName}.employment.currentEmployment.appointed_since`)}
+            name={`${fName}.employment.currentEmployment.appointedSince`}
+            value={getIn(formik.values, `${fName}.employment.currentEmployment.appointedSince`)}
             setFieldValue={formik.setFieldValue}
             placeholder="TT.MM.JJJJ"
             formik={formik}
@@ -150,11 +150,11 @@ export default function Beamter({ formik, fName }) {
             <Checkbox
               checked={getIn(
                 formik.values,
-                `${fName}.employment.currentEmployment.probation_period`
+                `${fName}.employment.currentEmployment.probationPeriod`
               )}
               onChange={(e) =>
                 formik.setFieldValue(
-                  `${fName}.employment.currentEmployment.probation_period`,
+                  `${fName}.employment.currentEmployment.probationPeriod`,
                   e.target.checked
                 )
               }

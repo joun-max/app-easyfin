@@ -16,6 +16,7 @@ import {
 import { getIn } from 'formik';
 import Angesteller from './Employer/Angesteller';
 import Beamter from './Employer/Beamter';
+import Freelancer from './Employer/Freelancer';
 
 export default function Employment({ formik, fName }) {
   const tf = (name, label) => (
@@ -73,6 +74,10 @@ export default function Employment({ formik, fName }) {
       {['BEAMTER'].includes(formik.values?.[fName]?.employment?.['@type']) && (
         <Beamter formik={formik} fName={fName} />
       )}
+      {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
+        formik.values?.[fName]?.employment?.['@type']
+      ) && <Freelancer formik={formik} fName={fName} />}
+
       {['ARBEITSLOSER'].includes(formik.values?.[fName]?.employment?.['@type']) && (
         <Grid container spacing={2}>
           <Grid item xs={6}>
