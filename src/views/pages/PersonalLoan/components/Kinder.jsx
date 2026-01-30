@@ -39,10 +39,10 @@ function Kinder({ Mformik }) {
   let child = {
     name: '',
     childBenefit: '',
-    benefitFor: '',
+    childBenefitFor: '',
     isMaintaince: '',
-    maintainceAmount: '',
-    belongTo: ''
+    monthlyMaintenanceIncome: '',
+    belongsToApplicant: ''
   };
   const schema = yup.object().shape({
     name: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
@@ -72,6 +72,12 @@ function Kinder({ Mformik }) {
     Mformik.setFieldValue('household.children', children);
   }, [children]);
 
+  useEffect(() => {
+    if (Mformik.values?.household?.children && Array.isArray(Mformik.values?.household?.children)) {
+      setChildren(Mformik.values?.household?.children);
+    }
+  }, []);
+
   const handleDrawerClose = () => {
     formik.resetForm();
     setEditChild(null);
@@ -83,10 +89,10 @@ function Kinder({ Mformik }) {
     let child = children[editChild];
     formik.setFieldValue('name', child?.name);
     formik.setFieldValue('childBenefit', child?.childBenefit);
-    formik.setFieldValue('benefitFor', child?.benefitFor);
+    formik.setFieldValue('childBenefitFor', child?.childBenefitFor);
     formik.setFieldValue('isMaintaince', child?.isMaintaince);
-    formik.setFieldValue('maintainceAmount', child?.maintainceAmount);
-    formik.setFieldValue('belongTo', child?.belongTo);
+    formik.setFieldValue('monthlyMaintenanceIncome', child?.monthlyMaintenanceIncome);
+    formik.setFieldValue('belongsToApplicant', child?.belongsToApplicant);
     handleDrawerOpen();
   };
 
@@ -146,7 +152,7 @@ function Kinder({ Mformik }) {
                         Kindergeld
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
-                        {child?.childBenefit ? (
+                        {child?.childBenefit || child?.childBenefitFor ? (
                           <Translations text="COMMON.YES" />
                         ) : (
                           <Translations text="COMMON.NO" />
@@ -162,12 +168,12 @@ function Kinder({ Mformik }) {
                         Betrag
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
-                        {child?.benefitFor
-                          ? child?.benefitFor === 'ERSTES_ODER_ZWEITES_KIND'
+                        {child?.childBenefitFor
+                          ? child?.childBenefitFor === 'ERSTES_ODER_ZWEITES_KIND'
                             ? '259 € (1./2. Kind)'
-                            : child?.benefitFor === 'DRITTES_KIND'
+                            : child?.childBenefitFor === 'DRITTES_KIND'
                               ? '259 € (3. Kind)'
-                              : child?.benefitFor === 'AB_VIERTEM_KIND'
+                              : child?.childBenefitFor === 'AB_VIERTEM_KIND'
                                 ? '259 € (ab 4. Kind)'
                                 : '-'
                           : '-'}
@@ -182,7 +188,7 @@ function Kinder({ Mformik }) {
                         Unterhaltseinnahmen
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
-                        {child?.isMaintaince ? (
+                        {child?.isMaintaince || child?.monthlyMaintenanceIncome ? (
                           <Translations text="COMMON.YES" />
                         ) : (
                           <Translations text="COMMON.NO" />
@@ -198,8 +204,8 @@ function Kinder({ Mformik }) {
                         Betrag
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
-                        {child?.maintainceAmount}{' '}
-                        {child?.maintainceAmount ? configs?.currency : '-'}
+                        {child?.monthlyMaintenanceIncome}{' '}
+                        {child?.monthlyMaintenanceIncome ? configs?.currency : '-'}
                       </Typography>
                     </FormControl>
                   </Box>
@@ -211,11 +217,11 @@ function Kinder({ Mformik }) {
                         Child allowance for Riester
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
-                        {child?.belongTo === 'ANTRAGSTELLER_1'
+                        {child?.belongsToApplicant === 'ANTRAGSTELLER_1'
                           ? 'Antragsteller 1'
-                          : child?.belongTo === 'ANTRAGSTELLER_2'
+                          : child?.belongsToApplicant === 'ANTRAGSTELLER_2'
                             ? 'Antragsteller 1'
-                            : child?.belongTo === 'BEIDE'
+                            : child?.belongsToApplicant === 'BEIDE'
                               ? 'Beide'
                               : '-'}
                       </Typography>
@@ -326,8 +332,8 @@ const KinderForm = ({ formik }) => {
           <Select
             fullWidth
             size="small"
-            name="benefitFor"
-            value={formik.values?.benefitFor}
+            name="childBenefitFor"
+            value={formik.values?.childBenefitFor}
             onChange={formik.handleChange}>
             <MenuItem value="ERSTES_ODER_ZWEITES_KIND">259 € (1./2. Kind)</MenuItem>
             <MenuItem value="DRITTES_KIND">259 € (3. Kind)</MenuItem>
@@ -368,8 +374,8 @@ const KinderForm = ({ formik }) => {
             fullWidth
             placeholder="monatlich"
             size="small"
-            name="maintainceAmount"
-            value={formik.values?.maintainceAmount}
+            name="monthlyMaintenanceIncome"
+            value={formik.values?.monthlyMaintenanceIncome}
             onChange={formik.handleChange}
             InputProps={{
               endAdornment: <InputAdornment position="end">€</InputAdornment>
@@ -388,8 +394,8 @@ const KinderForm = ({ formik }) => {
             { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
             { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
           ]}
-          value={formik.values?.belongTo}
-          onChange={(e) => formik.setFieldValue('belongTo', e)}
+          value={formik.values?.belongsToApplicant}
+          onChange={(e) => formik.setFieldValue('belongsToApplicant', e)}
         />
       </FormControl>
       <Box mt={5}>

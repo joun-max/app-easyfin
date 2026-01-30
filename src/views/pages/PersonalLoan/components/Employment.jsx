@@ -17,6 +17,7 @@ import { getIn } from 'formik';
 import Angesteller from './Employer/Angesteller';
 import Beamter from './Employer/Beamter';
 import Freelancer from './Employer/Freelancer';
+import Retner from './Employer/Retner';
 
 export default function Employment({ formik, fName }) {
   const tf = (name, label) => (
@@ -74,14 +75,17 @@ export default function Employment({ formik, fName }) {
       {['BEAMTER'].includes(formik.values?.[fName]?.employment?.['@type']) && (
         <Beamter formik={formik} fName={fName} />
       )}
+      {['RENTNER'].includes(formik.values?.[fName]?.employment?.['@type']) && (
+        <Retner formik={formik} fName={fName} />
+      )}
       {['FREIBERUFLER', 'SELBSTSTAENDIGER'].includes(
         formik.values?.[fName]?.employment?.['@type']
       ) && <Freelancer formik={formik} fName={fName} />}
 
-      {['ARBEITSLOSER'].includes(formik.values?.[fName]?.employment?.['@type']) && (
+      {['ARBEITSLOSER', 'HAUSFRAU'].includes(formik.values?.[fName]?.employment?.['@type']) && (
         <Grid container spacing={2}>
           <Grid item xs={6}>
-            {tf(`${fName}.employment.currentEmployment.netMonthlyIncome`, 'Einkommen Netto')}
+            {tf(`${fName}.employment.otherIncomeMonthly`, 'Einkommen Netto')}
           </Grid>
         </Grid>
       )}

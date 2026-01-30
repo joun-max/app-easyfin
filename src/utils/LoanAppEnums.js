@@ -4448,3 +4448,10 @@ export const childrenBelongTo = {
     value: 'BEIDE'
   }
 };
+
+export const financinfNeedEnumName = {
+  UMSCHULDUNG: 'Umschuldung',
+  FAHRZEUGKAUF: 'Fahrzeugkauf',
+  WOHNEN: 'Modernisieren',
+  SONSTIGE_VORHABEN: 'Freie Verwendung'
+};

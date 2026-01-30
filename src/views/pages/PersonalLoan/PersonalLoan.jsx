@@ -25,6 +25,7 @@ import FinancialNeed from './components/FinancialNeed/Index';
 import { useRouter } from 'next/router';
 import { getEasyCreditLoanApi, saveEasyCreditLoanApi } from '@/services/api/private';
 import { toast } from 'react-toastify';
+import { financinfNeedEnumName } from '@/utils/LoanAppEnums';
 
 function PersonalLoan() {
   const route = useRouter();
@@ -192,7 +193,7 @@ function PersonalLoan() {
       let sentData = {
         data: {
           firstApplicant: values?.firstApplicant,
-          SecondApplicant: values?.secondApplicant,
+          secondApplicant: values?.secondApplicant,
           household: values?.household,
           financingRequirement: values?.financingRequirement
         }
@@ -248,8 +249,14 @@ function PersonalLoan() {
           width={22}
           style={!accordian.firstApplicant ? { rotate: '360deg' } : { rotate: '180deg' }}
         />
-        <Typography as="h4" color="inherit">
-          <Translations text="KREDITSMART.PERSONAL_DATA" />
+        <Typography as="h4" color="inherit" textTransform={'capitalize'}>
+          <Translations text="KREDITSMART.PERSONAL_DATA" />{' '}
+          {formik.values?.firstApplicant?.personalData?.firstName
+            ? `: ${formik.values?.firstApplicant?.personalData?.firstName}`
+            : ''}{' '}
+          {formik.values?.firstApplicant?.personalData?.lastName
+            ? formik.values?.firstApplicant?.personalData?.lastName
+            : ''}
         </Typography>
       </Stack>
       {accordian.firstApplicant && (
@@ -296,10 +303,16 @@ function PersonalLoan() {
             <Icon
               icon="tabler:chevron-down"
               width={22}
-              style={!accordian.firstApplicant ? { rotate: '360deg' } : { rotate: '180deg' }}
+              style={!accordian.secondApplicant ? { rotate: '360deg' } : { rotate: '180deg' }}
             />
-            <Typography as="h4" color="inherit">
-              <Translations text="KREDITSMART.PERSONAL_DATA" />
+            <Typography as="h4" color="inherit" textTransform={'capitalize'}>
+              <Translations text="KREDITSMART.PERSONAL_DATA" />{' '}
+              {formik.values?.secondApplicant?.personalData?.firstName
+                ? `: ${formik.values?.secondApplicant?.personalData?.firstName}`
+                : ''}{' '}
+              {formik.values?.secondApplicant?.personalData?.lastName
+                ? formik.values?.secondApplicant?.personalData?.lastName
+                : ''}
             </Typography>
           </Stack>
           {accordian.secondApplicant && (
@@ -445,6 +458,10 @@ function PersonalLoan() {
         />
         <Typography as="h4" color="inherit">
           <Translations text="KREDITSMART.FINANCIAL_NEED" />
+
+          {formik.values?.financingRequirement?.financingPurpose
+            ? `: ${financinfNeedEnumName[formik.values?.financingRequirement?.financingPurpose]}`
+            : ''}
         </Typography>
       </Stack>
       {accordian?.financialNeed && (

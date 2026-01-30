@@ -13,6 +13,7 @@ import React from 'react';
 import Request from './Request';
 
 function FinancialNeed({ formik }) {
+  
   return (
     <>
       <Box
@@ -32,7 +33,8 @@ function FinancialNeed({ formik }) {
               <Select
                 size="small"
                 name="financingRequirement.financingPurpose"
-                value={formik.values?.financingRequirement?.financingPurpose}>
+                value={formik.values?.financingRequirement?.financingPurpose}
+                onChange={formik.handleChange}>
                 <MenuItem value="UMSCHULDUNG">Umschuldung</MenuItem>
                 <MenuItem value="FAHRZEUGKAUF" disabled>
                   Fahrzeugkauf (Beim Umschulden nicht möglich)
