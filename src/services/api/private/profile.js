@@ -7,8 +7,7 @@ const getAxiosOptions = () => ({
   headers: {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${LocalServices.getServices('token')}`
-  },
-  timeout: 10000 // Set a timeout of 10 seconds
+  }
 });
 
 export const getPartnerProfile = (id) => {
@@ -74,8 +73,7 @@ export const updateProfilePicture = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -101,8 +99,7 @@ export const uploadProvisionDoc = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -117,8 +114,7 @@ export const uploadBaufinexStatus = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -133,8 +129,7 @@ export const uploadForumStatus = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -149,8 +144,7 @@ export const uploadCompanyLogo = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -165,8 +159,7 @@ export const uploadCompanyIcon = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -181,8 +174,7 @@ export const uploadBuildingPicture = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -198,8 +190,7 @@ export const uploadCreditScore = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -214,8 +205,7 @@ export const uploadPoliceCertificate = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -230,8 +220,7 @@ export const uploadTradeRegisterDoc = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -246,8 +235,7 @@ export const uploadPhotoIdDoc = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -262,8 +250,7 @@ export const uploadInsuranceDoc = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -279,8 +266,7 @@ export const uploadProof34iDoc = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api
@@ -296,8 +282,7 @@ export const uploadBusinessRegistrationDoc = (id, data) => {
     headers: {
       'Content-Type': 'multipart/form-data',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
-    },
-    timeout: 10000 // Set a timeout of 10 seconds
+    }
   };
 
   return api

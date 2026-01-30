@@ -64,7 +64,7 @@ const Company = ({ user, loading }) => {
                   src={
                     organization?.companyLogo?.viewUrl &&
                     ['image/webp', 'image/png', 'image/jpg', 'image/jpeg'].includes(
-                      user?.companyLogo?.fileType
+                      organization?.companyLogo?.fileType
                     )
                       ? organization?.companyLogo?.viewUrl
                       : DefaultLogo
