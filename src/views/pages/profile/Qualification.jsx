@@ -142,7 +142,7 @@ function Qualification({ profileData, user, disabled }) {
             <MenuItem value="Versicherungsberater nach § 34d Absatz 2 GewO">
               <Translations text="IHK_34d_option.option3" />
             </MenuItem>
-            <MenuItem value="Versicherungsvermittler mit Ausnahme von de">
+            <MenuItem value="Versicherungsvermittler mit Ausnahme von der Erlaubnispflicht nach § 34d Absatz 6 GewO">
               <Translations text="IHK_34d_option.option4" />
             </MenuItem>
             <MenuItem value="Erlaubnispflicht nach § 34d Absatz 6 GewO ">
