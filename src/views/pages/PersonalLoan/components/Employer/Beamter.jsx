@@ -1,6 +1,15 @@
 import { countries } from '@/utils/hepler';
 import DatePickerField from '@/views/components/atom/DatePickerField';
-import { Grid, TextField, MenuItem, Checkbox, FormControlLabel, FormControl, FormLabel, Select } from '@mui/material';
+import {
+  Grid,
+  TextField,
+  MenuItem,
+  Checkbox,
+  FormControlLabel,
+  FormControl,
+  FormLabel,
+  Select
+} from '@mui/material';
 import { getIn } from 'formik';
 
 export default function Beamter({ formik, fName }) {
@@ -38,7 +47,7 @@ export default function Beamter({ formik, fName }) {
           <FormLabel className="form-label">Verbeamtet seit</FormLabel>
           <DatePickerField
             name={`${fName}.employment.currentEmployment.employedSince`}
-            value={getIn(formik.values, `${fName}.employment.currentEmployment.employed_since`)}
+            value={getIn(formik.values, `${fName}.employment.currentEmployment.employedSince`)}
             setFieldValue={formik.setFieldValue}
             placeholder="TT.MM.JJJJ"
             formik={formik}

@@ -38,11 +38,11 @@ function FinancialSituation({ formik }) {
   const addItemExpence = (item) => {
     const initialState = item?.initialState || {};
 
-    const currentIncome = formik.values?.household?.expense[item?.name] || [];
+    const currentIncome = formik.values?.household?.expenses?.[item?.name] || [];
 
     currentIncome.unshift(initialState);
 
-    formik.setFieldValue(`household.expense.${item?.name}`, currentIncome);
+    formik.setFieldValue(`household.expenses.${item?.name}`, currentIncome);
   };
   const addItemLiabiliy = (item) => {
     const initialState = item?.initialState || {};
@@ -56,7 +56,7 @@ function FinancialSituation({ formik }) {
   const addItemAssets = (item) => {
     const initialState = item?.initialState || {};
 
-    const currentIncome = formik.values?.household?.assets[item?.name] || [];
+    const currentIncome = formik.values?.household?.assets?.[item?.name] || [];
 
     currentIncome.unshift(initialState);
 
@@ -118,42 +118,48 @@ function FinancialSituation({ formik }) {
                       title="Einkünfte aus Nebentätigkeit"
                       handleDelete={() => removeItem('household.income.secondaryActivityIncome', i)}
                     />
-                    <Stack direction={'row'} gap={2}>
+                    <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
                       <Box>
-                        <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField
-                          placeholder="monatlich"
-                          name={amountName}
-                          value={getIn(formik.values, amountName)}
-                          setFieldValue={formik.setFieldValue}
-                        />
+                        <FormControl fullWidth>
+                          <FormLabel className="form-label">Betrag</FormLabel>
+                          <EuroField
+                            placeholder="monatlich"
+                            name={amountName}
+                            value={getIn(formik.values, amountName)}
+                            setFieldValue={formik.setFieldValue}
+                          />
+                        </FormControl>
                       </Box>
                       <Box>
-                        <FormLabel className="form-label">Beginn der Tätigkeit</FormLabel>
-                        <Box>
-                          <DatePickerField
-                            name={dateFiled}
-                            value={getIn(formik.values, dateFiled)}
-                            setFieldValue={formik.setFieldValue}
-                            placeholder="TT.MM.JJJJ"
-                            formik={formik}
-                          />
-                        </Box>
+                        <FormControl>
+                          <FormLabel className="form-label">Beginn der Tätigkeit</FormLabel>
+                          <Box>
+                            <DatePickerField
+                              name={dateFiled}
+                              value={getIn(formik.values, dateFiled)}
+                              setFieldValue={formik.setFieldValue}
+                              placeholder="TT.MM.JJJJ"
+                              formik={formik}
+                            />
+                          </Box>
+                        </FormControl>
                       </Box>
 
-                      <Box sx={{ marginLeft: 'auto' }}>
-                        <FormLabel className="form-label" sx={{ textAlign: 'left !important' }}>
-                          Antragsteller
-                        </FormLabel>
-                        <MuiToggleButton
-                          value={getIn(formik.values, belongToField)}
-                          onChange={(e) => formik.setFieldValue(belongToField, e)}
-                          options={[
-                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                          ]}
-                        />
+                      <Box sx={{ marginLeft: { xs: 'unset', sm: 'auto' } }}>
+                        <FormControl>
+                          <FormLabel className="form-label" sx={{ textAlign: 'left !important' }}>
+                            Antragsteller
+                          </FormLabel>
+                          <MuiToggleButton
+                            value={getIn(formik.values, belongToField)}
+                            onChange={(e) => formik.setFieldValue(belongToField, e)}
+                            options={[
+                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                            ]}
+                          />
+                        </FormControl>
                       </Box>
                     </Stack>
                   </Box>
@@ -394,10 +400,10 @@ function FinancialSituation({ formik }) {
                   );
                 })}
 
-              {formik.values?.household?.expense?.rentExpenses &&
-                Array.isArray(formik.values?.household?.expense?.rentExpenses) &&
-                formik.values?.household?.expense?.rentExpenses.map((item, i) => {
-                  const baseName = `household.expense.rentExpenses.${i}`;
+              {formik.values?.household?.expenses?.rentExpenses &&
+                Array.isArray(formik.values?.household?.expenses?.rentExpenses) &&
+                formik.values?.household?.expenses?.rentExpenses.map((item, i) => {
+                  const baseName = `household.expenses.rentExpenses.${i}`;
                   const amountName = `${baseName}.monthlyAmount`;
                   const belongToField = `${baseName}.belongsToApplicant`;
                   return (
@@ -439,10 +445,10 @@ function FinancialSituation({ formik }) {
                   );
                 })}
 
-              {formik.values?.household?.expense?.maintenanceObligations &&
-                Array.isArray(formik.values?.household?.expense?.maintenanceObligations) &&
-                formik.values?.household?.expense?.maintenanceObligations.map((item, i) => {
-                  const baseName = `household.expense.maintenanceObligations.${i}`;
+              {formik.values?.household?.expenses?.maintenanceObligations &&
+                Array.isArray(formik.values?.household?.expenses?.maintenanceObligations) &&
+                formik.values?.household?.expenses?.maintenanceObligations.map((item, i) => {
+                  const baseName = `household.expenses.maintenanceObligations.${i}`;
                   const amountName = `${baseName}.monthlyAmount`;
                   const belongToField = `${baseName}.belongsToApplicant`;
                   return (
@@ -485,10 +491,10 @@ function FinancialSituation({ formik }) {
                   );
                 })}
 
-              {formik.values?.household?.expense?.privateHealthInsurances &&
-                Array.isArray(formik.values?.household?.expense?.privateHealthInsurances) &&
-                formik.values?.household?.expense?.privateHealthInsurances.map((item, i) => {
-                  const baseName = `household.expense.privateHealthInsurances.${i}`;
+              {formik.values?.household?.expenses?.privateHealthInsurances &&
+                Array.isArray(formik.values?.household?.expenses?.privateHealthInsurances) &&
+                formik.values?.household?.expenses?.privateHealthInsurances.map((item, i) => {
+                  const baseName = `household.expenses.privateHealthInsurances.${i}`;
                   const amountName = `${baseName}.monthlyAmount`;
                   const belongToField = `${baseName}.belongsToApplicant`;
                   return (
@@ -531,10 +537,10 @@ function FinancialSituation({ formik }) {
                   );
                 })}
 
-              {formik.values?.household?.expense?.otherExpenses &&
-                Array.isArray(formik.values?.household?.expense?.otherExpenses) &&
-                formik.values?.household?.expense?.otherExpenses.map((item, i) => {
-                  const baseName = `household.expense.otherExpenses.${i}`;
+              {formik.values?.household?.expenses?.otherExpenses &&
+                Array.isArray(formik.values?.household?.expenses?.otherExpenses) &&
+                formik.values?.household?.expenses?.otherExpenses.map((item, i) => {
+                  const baseName = `household.expenses.otherExpenses.${i}`;
                   const amountName = `${baseName}.monthlyAmount`;
                   const belongToField = `${baseName}.belongsToApplicant`;
                   return (

@@ -42,6 +42,7 @@
   "DELETE": "löschen",
   "CHANGE_STAGE": "Stage change ",
   "EXPORT_LIST": "Export List  ",
+  "REASSIGN_ADVISOR": "Reassign Advisor",
   "AUTH": {
     "LOGIN": "Login",
     "RESET_LINK": "Reset link sent",

@@ -76,6 +76,7 @@ import StageChange from '@/views/components/forms/StageChange';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 import CreateEasyCredit from '@/views/components/forms/CreateEasyCredit';
+import FilterHeader from './FilterHeader';
 
 const List = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -325,6 +326,42 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
     }
   }, [q, memoizedFilters, limit, route.query, alignment, reload]);
 
+  const archiveApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await archiveLoanApp(id);
+      if (res && res.success) {
+        setLoading(false);
+        setReload((prev) => !prev);
+        toast.success('Successfully archive the loan application');
+      } else {
+        toast.error('Failed to archive loan application');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+
+  const deleteApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await deleteLoanApp(id);
+      if (res && res.success) {
+        setDeleteConfermation(false);
+        setLoading(false);
+        setReload((prev) => !prev);
+        toast.success('Successfully deleted the loan application');
+      } else {
+        setLoading(false);
+
+        toast.error('Failed to delete loan application');
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error(error);
+    }
+  };
+
   return (
     <Box sx={{ width: '100%' }}>
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
@@ -341,6 +378,18 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
           </Button>
         </Box>
       </Stack>
+      <FilterHeader
+        setFilters={setFilters}
+        filters={filters}
+        reload={reload}
+        setReload={setReload}
+        loading={loading}
+        setLoading={setLoading}
+        customers={customers}
+        partners={partners}
+        setCachedPages={setCachedPages}
+        setPage={setPage}
+      />
       {/* <LoanListHeader
         setFilters={setFilters}
         filters={filters}
@@ -730,6 +779,163 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                                   'aria-labelledby': 'basic-button'
                                 }}>
                                 <MenuItem
+                                  sx={{ paddingLeft: '0.6rem' }}
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    setExportSideBar(true);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Icon
+                                    width="22px"
+                                    height="22px"
+                                    icon="carbon:document-export"
+                                    style={{ marginRight: '8px' }}
+                                  />{' '}
+                                  Export to europace
+                                </MenuItem>
+                                <Link
+                                  href={`/partner/loan-application/${row.id}/export/list`}
+                                  style={{ display: 'block' }}>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width="22"
+                                      height="22"
+                                      viewBox="0 0 24 24"
+                                      style={{ marginRight: '8px' }}>
+                                      <g
+                                        fill="none"
+                                        stroke="black"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        strokeWidth={1.1}>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 5h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 5h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.1s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 10h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.3s"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 10h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.4s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 15h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.6s"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 15h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.7s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={2}
+                                          strokeDashoffset={2}
+                                          d="M4 20h0.01">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="0.9s"
+                                            dur="0.1s"
+                                            values="2;0"></animate>
+                                        </path>
+                                        <path
+                                          strokeDasharray={14}
+                                          strokeDashoffset={14}
+                                          d="M8 20h12">
+                                          <animate
+                                            fill="freeze"
+                                            attributeName="stroke-dashoffset"
+                                            begin="1s"
+                                            dur="0.2s"
+                                            values="14;0"></animate>
+                                        </path>
+                                      </g>
+                                    </svg>{' '}
+                                    <Translations text="EXPORT_LIST" />
+                                  </MenuItem>
+                                </Link>
+                                <MenuItem
+                                  sx={{ paddingLeft: '0.6rem' }}
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    setReassignAgent(true);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Icon
+                                    icon="hugeicons:user-switch"
+                                    width="22px"
+                                    height="22px"
+                                    style={{ marginRight: '8px' }}
+                                  />
+                                  <Translations text="REASSIGN_ADVISOR" />
+                                </MenuItem>
+                                <MenuItem
+                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
+                                  onClick={(e) => {
+                                    setActiveRow(row);
+                                    archiveApp(row.id);
+                                    handleActionClose(row.id, e);
+                                  }}>
+                                  <Icon
+                                    icon="tabler:archive"
+                                    width="18px"
+                                    height="18px"
+                                    style={{ marginRight: '8px' }}
+                                  />{' '}
+                                  <Translations text="ARCHIVE" />
+                                </MenuItem>
+                                <MenuItem
                                   sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                   onClick={(e) => {
                                     setActiveRow(row);
@@ -828,7 +1034,11 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
         sx={{
           '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 2rem' }
         }}>
-        <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
+        <ExportToEuropace
+          application={activeRow}
+          close={closeExportSideBAr}
+          seriveType="KREDIT_SMART"
+        />
       </Drawer>
 
       {/* Reassign agent */}

@@ -131,7 +131,7 @@ function Kinder({ Mformik }) {
           children.map((child, i) => {
             return (
               <>
-                <Stack direction={'row'} gap={2} justifyContent={'space-between'}>
+                <Stack direction={'row'} gap={2} flexWrap={'wrap'} justifyContent={'space-between'}>
                   <Box>
                     <FormControl>
                       <FormLabel

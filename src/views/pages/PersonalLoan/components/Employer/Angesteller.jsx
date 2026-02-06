@@ -15,6 +15,8 @@ import {
   Select
 } from '@mui/material';
 import { getIn } from 'formik';
+import DatePickerField from '@/views/components/atom/DatePickerField';
+import { EuroField } from '@/views/components/atom/Fields';
 
 function Angesteller({ formik, fName }) {
   const tf = (name, label) => (
@@ -42,7 +44,12 @@ function Angesteller({ formik, fName }) {
           {tf(`${fName}.employment.currentEmployment.jobTitle`, 'Berufsbezeichnung')}
         </Grid>
         <Grid item xs={6}>
-          {tf(`${fName}.employment.currentEmployment.netMonthlyIncome`, 'Einkommen Netto')}
+          {/* {tf(`${fName}.employment.currentEmployment.netMonthlyIncome`, 'Einkommen Netto')} */}
+          <EuroField
+            name={`${fName}.employment.currentEmployment.netMonthlyIncome`}
+            value={getIn(formik.values, `${fName}.employment.currentEmployment.netMonthlyIncome`)}
+            setFieldValue={formik.setFieldValue}
+          />
         </Grid>
 
         <Grid item xs={6}>
@@ -60,9 +67,9 @@ function Angesteller({ formik, fName }) {
               value={formik.values?.[fName]?.employment?.currentEmployment?.employer?.industry}
               onChange={formik.handleChange}>
               <option value="">Wähle bitte ...</option>
-              <option value=" DIENSTLEISTUNGEN">Dienstleistungen</option>
-              <option value=" BAUGEWERBE">Baugewerbe</option>
-              <option value=" ENERGIE_WASSERVERSORGUNG_BERGBAU">
+              <option value="DIENSTLEISTUNGEN">Dienstleistungen</option>
+              <option value="BAUGEWERBE">Baugewerbe</option>
+              <option value="ENERGIE_WASSERVERSORGUNG_BERGBAU">
                 Energie/Wasserversorgung/Bergbau
               </option>
               <option value="ERZIEHUNG_UNTERRICHT">Erziehung- und Unterricht</option>
@@ -85,16 +92,16 @@ function Angesteller({ formik, fName }) {
           </FormControl>
         </Grid>
 
-        <Grid item xs={5}>
+        <Grid item xs={6} sm={5}>
           {tf(`${fName}.employment.currentEmployment.employer.address.street`, 'Straße')}
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={6} sm={2}>
           {tf(`${fName}.employment.currentEmployment.employer.address.houseNumber`, 'Nr.')}
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={6} sm={2}>
           {tf(`${fName}.employment.currentEmployment.employer.address.plz`, 'PLZ')}
         </Grid>
-        <Grid item xs={3}>
+        <Grid item xs={6} sm={3}>
           {tf(`${fName}.employment.currentEmployment.employer.address.city`, 'Ort')}
         </Grid>
 
@@ -119,8 +126,18 @@ function Angesteller({ formik, fName }) {
           </FormControl>
         </Grid>
 
-        <Grid item xs={4}>
-          {tf(`${fName}.employment.currentEmployment.employedSince`, 'Beschäftigt seit')}
+        <Grid item xs={6} sm={4}>
+          <FormControl>
+            <FormLabel className="form-label">Beschäftigt seit</FormLabel>
+            <DatePickerField
+              name={`${fName}.employment.currentEmployment.employedSince`}
+              value={getIn(formik.values, `${fName}.employment.currentEmployment.employedSince`)}
+              setFieldValue={formik.setFieldValue}
+              placeholder="TT.MM.JJJJ"
+              formik={formik}
+              disableFuture={true}
+            />
+          </FormControl>
         </Grid>
         <Grid item xs={12}>
           <FormControlLabel
@@ -128,11 +145,11 @@ function Angesteller({ formik, fName }) {
               <Checkbox
                 checked={getIn(
                   formik.values,
-                  `${fName}.employment.currentEmployment.probation_period`
+                  `${fName}.employment.currentEmployment.probationPeriod`
                 )}
                 onChange={(e) =>
                   formik.setFieldValue(
-                    `${fName}.employment.currentEmployment.probation_period`,
+                    `${fName}.employment.currentEmployment.probationPeriod`,
                     e.target.checked
                   )
                 }
@@ -146,25 +163,23 @@ function Angesteller({ formik, fName }) {
       <Typography sx={{ my: 3 }}>Beschäftigungsstatus</Typography>
       <RadioGroup
         row
-        name="employmentStatus"
-        value={formik.values?.employmentStatus}
+        name={`${fName}.employment.currentEmployment.contractType`}
+        value={getIn(formik.values, `${fName}.employment.currentEmployment.contractType`)}
         onChange={formik.handleChange}>
         <FormControlLabel value="UNBEFRISTET" control={<Radio />} label="Unbefristet" />
         <FormControlLabel value="BEFRISTET" control={<Radio />} label="Befristet" />
       </RadioGroup>
 
-      {formik.values?.employmentStatus === 'BEFRISTET' && (
-        <FormControl fullWidth sx={{ mt: 2 }}>
-          <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
-            Befristet bis
-          </FormLabel>
-          <TextField
-            size="small"
-            fullWidth
-            label=""
-            name="employmentUntil"
-            value={formik.values.employmentUntil}
-            onChange={formik.handleChange}
+      {getIn(formik.values, `${fName}.employment.currentEmployment.contractType`) ===
+        'BEFRISTET' && (
+        <FormControl>
+          <FormLabel className="form-label"> Befristet bis</FormLabel>
+          <DatePickerField
+            name={`${fName}.employment.currentEmployment.contractValidUntil`}
+            value={getIn(formik.values, `${fName}.employment.currentEmployment.contractValidUntil`)}
+            setFieldValue={formik.setFieldValue}
+            placeholder="TT.MM.JJJJ"
+            formik={formik}
           />
         </FormControl>
       )}

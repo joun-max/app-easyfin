@@ -1,9 +1,267 @@
+import Translations from '@/layouts/components/Translations';
+import { archiveLoanApp, deleteLoanApp } from '@/services/api/private';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import DialogAlert from '@/views/components/DialogAlert';
+import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
+
 import PersonalLoan from '@/views/pages/PersonalLoan/PersonalLoan';
-import { Container } from '@mui/material';
+import { Icon } from '@iconify/react';
+import {
+  Box,
+  Container,
+  Drawer,
+  IconButton,
+  Menu,
+  MenuItem,
+  Stack,
+  Typography
+} from '@mui/material';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import React from 'react';
+import { toast, ToastContainer } from 'react-toastify';
 
 function Index() {
-  return <PersonalLoan />;
+  const [loading, setLoading] = React.useState(false);
+  const [customer, setCustomer] = React.useState(null);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [exportSideBar, setExportSideBar] = React.useState(false);
+  const open = Boolean(anchorEl);
+  const router = useRouter();
+  const { id } = router.query;
+  const [reassignAgent, setReassignAgent] = React.useState(false);
+  const [stageChange, setStageChange] = React.useState(false);
+  const [deleteConfermation, setDeleteConfermation] = React.useState(false);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const exportToEuropace = () => {
+    setExportSideBar(true);
+    handleClose();
+  };
+  const closeExportSideBAr = () => {
+    setExportSideBar(false);
+  };
+
+  const archiveApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await archiveLoanApp(id);
+      if (res && res.success) {
+        setLoading(false);
+        router.push('/easykredit');
+        toast.success('Successfully archive the loan application');
+      } else {
+        toast.error('Failed to archive loan application');
+      }
+    } catch (error) {
+      toast.error(error);
+    }
+  };
+
+  const deleteApp = async (id) => {
+    setLoading(true);
+    try {
+      let res = await deleteLoanApp(id);
+      if (res && res.success) {
+        debugger;
+        setDeleteConfermation(false);
+        setLoading(false);
+        router.push('/easykredit');
+        toast.success('Successfully deleted the loan application');
+      } else {
+        setLoading(false);
+
+        toast.error('Failed to delete loan application');
+      }
+    } catch (error) {
+      setLoading(false);
+      toast.error(error);
+    }
+  };
+
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
+  };
+
+  return (
+    <>
+      <Stack
+        direction={'row'}
+        gap={2}
+        mb={1}
+        sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 3 }}>
+        <Typography as="h2" variant="h4">
+          <Translations text="MENU.PERSONAL_LOAN" />
+        </Typography>
+        <Box ml="auto">
+          <IconButton onClick={handleClick}>
+            <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="M14 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0m0-6a2 2 0 1 1-4 0a2 2 0 0 1 4 0m-2-4a2 2 0 1 0 0-4a2 2 0 0 0 0 4"></path>
+            </svg>
+          </IconButton>
+          <Menu
+            id="basic-menu"
+            anchorEl={anchorEl}
+            open={open}
+            onClose={handleClose}
+            slotProps={{
+              list: {
+                'aria-labelledby': 'basic-button'
+              }
+            }}>
+            <MenuItem onClick={exportToEuropace}>Export to Europace</MenuItem>
+
+            <Link href={`/partner/loan-application/${id}/export/list`} style={{ display: 'block' }}>
+              <MenuItem
+                sx={{ paddingLeft: '0.6rem' }}
+                onClick={(e) => {
+                  handleClose();
+                }}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  style={{ marginRight: '8px' }}>
+                  <g
+                    fill="none"
+                    stroke="black"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.1}>
+                    <path strokeDasharray={2} strokeDashoffset={2} d="M4 5h0.01">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        dur="0.1s"
+                        values="2;0"></animate>
+                    </path>
+                    <path strokeDasharray={14} strokeDashoffset={14} d="M8 5h12">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        begin="0.1s"
+                        dur="0.2s"
+                        values="14;0"></animate>
+                    </path>
+                    <path strokeDasharray={2} strokeDashoffset={2} d="M4 10h0.01">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        begin="0.3s"
+                        dur="0.1s"
+                        values="2;0"></animate>
+                    </path>
+                    <path strokeDasharray={14} strokeDashoffset={14} d="M8 10h12">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        begin="0.4s"
+                        dur="0.2s"
+                        values="14;0"></animate>
+                    </path>
+                    <path strokeDasharray={2} strokeDashoffset={2} d="M4 15h0.01">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        begin="0.6s"
+                        dur="0.1s"
+                        values="2;0"></animate>
+                    </path>
+                    <path strokeDasharray={14} strokeDashoffset={14} d="M8 15h12">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        begin="0.7s"
+                        dur="0.2s"
+                        values="14;0"></animate>
+                    </path>
+                    <path strokeDasharray={2} strokeDashoffset={2} d="M4 20h0.01">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        begin="0.9s"
+                        dur="0.1s"
+                        values="2;0"></animate>
+                    </path>
+                    <path strokeDasharray={14} strokeDashoffset={14} d="M8 20h12">
+                      <animate
+                        fill="freeze"
+                        attributeName="stroke-dashoffset"
+                        begin="1s"
+                        dur="0.2s"
+                        values="14;0"></animate>
+                    </path>
+                  </g>
+                </svg>{' '}
+                <Translations text="EXPORT_LIST" />
+              </MenuItem>
+            </Link>
+            <MenuItem
+              sx={{ color: '#f00', paddingLeft: '0.6rem' }}
+              onClick={(e) => {
+                archiveApp(id);
+                handleClose();
+              }}>
+              <Icon
+                icon="tabler:archive"
+                width="18px"
+                height="18px"
+                style={{ marginRight: '8px' }}
+              />{' '}
+              <Translations text="ARCHIVE" />
+            </MenuItem>
+            <MenuItem
+              sx={{ color: '#f00', paddingLeft: '0.6rem' }}
+              onClick={(e) => {
+                handleOpenDeleteConfirmation(true);
+                handleClose();
+              }}>
+              <Icon icon="tabler:trash" width="18px" height="18px" style={{ marginRight: '8px' }} />{' '}
+              <Translations text="DELETE" />
+            </MenuItem>
+          </Menu>
+        </Box>
+      </Stack>
+
+      <PersonalLoan setCustomer={setCustomer} />
+      <MuiDrawer open={exportSideBar} onClose={closeExportSideBAr} title="Export to Europace">
+        <ExportToEuropace
+          application={{
+            id: id,
+            email: customer?.email
+              ? customer?.email
+              : customer?.contacts && Array.isArray(customer?.contacts)
+                ? customer?.contacts.find((c) => c['@type'] === 'EMAIL')?.value || ''
+                : '',
+            firstName: customer?.firstName || '',
+            secondName: customer?.lastName || ''
+          }}
+          seriveType="KREDIT_SMART"
+          close={closeExportSideBAr}
+        />
+      </MuiDrawer>
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => deleteApp(id)}
+      />
+      <ToastContainer position="bottom-left" />
+    </>
+  );
 }
 
 export default Index;

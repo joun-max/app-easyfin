@@ -22,15 +22,16 @@ function DatePickerField({
       <DatePicker
         disablePast={disablePast}
         disableFuture={disableFuture}
-        minDate={minDate ? dayjs(minDate) : undefined}
-        maxDate={dobMaxDate ? dayjs(dobMaxDate) : undefined}
-        value={value ? dayjs(value) : null}
+        minDate={minDate ? dayjs(minDate, 'DD/MM/YYYY') : undefined}
+        maxDate={dobMaxDate ? dayjs(dobMaxDate, 'DD/MM/YYYY') : undefined}
+        value={value ? dayjs(value, 'DD/MM/YYYY') : null}
         onChange={(newValue) => {
           if (!newValue || !newValue.isValid()) {
             setFieldValue(name, null);
             return;
           }
-          setFieldValue(name, newValue ? newValue.toDate().toISOString() : null);
+
+          setFieldValue(name, newValue.format('DD/MM/YYYY'));
         }}
         onBlur={() => setFieldTouched(name, true)}
         slotProps={{

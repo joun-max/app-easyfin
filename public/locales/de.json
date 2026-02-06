@@ -42,6 +42,7 @@
   "DELETE": "löschen",
   "CHANGE_STAGE": "Statuswechsel ",
   "EXPORT_LIST": "Exportliste  ",
+  "REASSIGN_ADVISOR":"Bearbeiter neu zuordnen",
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",

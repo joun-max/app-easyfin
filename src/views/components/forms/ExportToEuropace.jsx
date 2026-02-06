@@ -38,7 +38,7 @@ import { getDiffApp, removeUndefinedValues } from '@/utils/hepler';
 import { getDataGridUtilityClass } from '@mui/x-data-grid';
 import Link from 'next/link';
 
-function ExportToEuropace({ application, close }) {
+function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
   const [europaseAllAccounts, setEuropaceAllAccounts] = useState([]);
   const [europaseAccounts, setEuropaceAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -54,7 +54,7 @@ function ExportToEuropace({ application, close }) {
   const [caseId, setCaseId] = useState(null);
   const [checkboxStates, setCheckboxStates] = useState(Array(checkStatusData.length).fill(false));
   const initialState = {
-    service: 'BAUFI_SMART',
+    service: seriveType,
     account: [],
     applicant: '',
     isNew: false
@@ -80,102 +80,6 @@ function ExportToEuropace({ application, close }) {
     });
   };
 
-  //   let accounts = data.account;
-  //   setCheckStatusData([]);
-  //   for (let index = 0; index < accounts.length; index++) {
-  //     setSaveLoading(true);
-  //     setUploading(true);
-  //     setExportProgress((prevProgress) => {
-  //       const newProgress = [...prevProgress];
-  //       newProgress[index] = { ...newProgress[index], loading: true, success: false, error: null };
-  //       return newProgress;
-  //     });
-  //     let sentData = {
-  //       service: data.service,
-  //       integration: data.account[index]
-  //     };
-  //     try {
-  //       let res = await exportToEuropaceApi(data.applicant.id, sentData, (progress) =>
-  //         updateProgress(index, progress)
-  //       );
-  //       if (res && res.success) {
-  //         setSaveLoading(false);
-  //         if (res.message === 'Already exported') {
-  //           console.log('RES>DATA', res.data);
-  //           // setCheckStatusData((prev) => [...prev, res.data]);
-  //           // let getDataFromEuropace = await ImportFromEuropaceApi({
-  //           //   integrationId: res.data.integrationId,
-  //           //   caseId: res.data.caseId
-  //           // });
-  //           setCaseId(res.data.caseId);
-  //           // let getDataFromEasyFin = await showLoanApplicationApi(data.applicant.id);
-  //           let getDiffrence = await getDiffrenceLoanAppApi(data.applicant.id, {
-  //             integration: res.data.integrationId,
-  //             caseid: res.data.caseId
-  //           });
-
-  //           if (getDiffrence.message === 'No diffrence') {
-  //             exportToEuropaceViaPut();
-  //             return false;
-  //           }
-  //           if (getDiffrence && Object.keys(getDiffrence.data.diffrence)) {
-  //             setCheckStatusData((prev) => [...prev, res.data]);
-  //             setForReview(true);
-  //           }
-  //           setUploading(false);
-  //         } else {
-  //           setExportProgress((prevProgress) => {
-  //             const newProgress = [...prevProgress];
-  //             newProgress[index] = {
-  //               ...newProgress[index],
-  //               loading: false,
-  //               success: true,
-  //               error: null
-  //             };
-  //             return newProgress;
-  //           });
-  //           toast.success('Successfully Exported to europace', {
-  //             position: toast.POSITION.BOTTOM_LEFT
-  //           });
-  //         }
-  //         formik.resetForm();
-  //       } else {
-  //         setSaveLoading(false);
-  //         setExportProgress((prevProgress) => {
-  //           const newProgress = [...prevProgress];
-  //           newProgress[index] = {
-  //             ...newProgress[index],
-  //             loading: false,
-  //             success: false,
-  //             error: 'Export failed'
-  //           };
-  //           return newProgress;
-  //         });
-  //         toast.error('Exported to europace failed', {
-  //           position: toast.POSITION.BOTTOM_LEFT
-  //         });
-  //       }
-  //     } catch (error) {
-  //       console.log(error);
-  //       setSaveLoading(false);
-  //       setExportProgress((prevProgress) => {
-  //         const newProgress = [...prevProgress];
-  //         newProgress[index] = {
-  //           ...newProgress[index],
-  //           loading: false,
-  //           success: false,
-  //           error: JSON.stringify(error)
-  //         };
-  //         return newProgress;
-  //       });
-  //       toast.error(JSON.stringify(error), {
-  //         position: toast.POSITION.BOTTOM_LEFT
-  //       });
-  //     }
-  //   }
-  //   setCheckState(true);
-  //   // close();
-  // };
 
   const exportToEuropace = async (data) => {
     let accounts = data.account;
@@ -486,25 +390,30 @@ function ExportToEuropace({ application, close }) {
                   aria-labelledby="demo-row-radio-buttons-group-label"
                   name="service"
                   onChange={formik.handleChange}
-                  defaultValue={'BAUFI_SMART'}>
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="BAUFI_SMART"
-                    control={<Radio />}
-                    label="Baufismart"
-                  />
-                  <FormControlLabel
-                    sx={{ fontSize: '14px' }}
-                    value="KREDIT_SMART"
-                    control={<Radio />}
-                    label="Kreditsmart"
-                  />
-                  <FormControlLabel
+                  value={formik.values?.service}>
+                  {formik.values?.service === 'BAUFI_SMART' && (
+                    <FormControlLabel
+                      sx={{ fontSize: '14px' }}
+                      value="BAUFI_SMART"
+                      control={<Radio />}
+                      label="Baufismart"
+                    />
+                  )}
+                  {formik.values?.service === 'KREDIT_SMART' && (
+                    <FormControlLabel
+                      sx={{ fontSize: '14px' }}
+                      value="KREDIT_SMART"
+                      control={<Radio />}
+                      label="Kreditsmart"
+                    />
+                  )}
+
+                  {/* <FormControlLabel
                     sx={{ fontSize: '14px' }}
                     value="all"
                     control={<Radio />}
                     label="All"
-                  />
+                  /> */}
                 </RadioGroup>
               </FormControl>
             </Grid>

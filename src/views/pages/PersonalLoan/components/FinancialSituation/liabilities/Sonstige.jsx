@@ -3,6 +3,7 @@ import BaseSwitch from '@/views/components/atom/BaseSwitch';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import { EuroField, PercentField } from '@/views/components/atom/Fields';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
+import { getIn } from 'formik';
 import {
   Box,
   FormControl,
@@ -15,7 +16,7 @@ import {
 import React from 'react';
 
 function Sonstige({ formik, item, i, handleDelete }) {
-  const baseName = `household.liabilities.installmentLoans.${i}`;
+  const baseName = `household.liabilities.otherLiabilities.${i}`;
   const monthlyRate = `${baseName}.monthlyRate`;
   const finalPayment = `${baseName}.finalPayment`;
   const lastPaymentDate = `${baseName}.lastPaymentDate`;
@@ -28,6 +29,7 @@ function Sonstige({ formik, item, i, handleDelete }) {
   const bankName = `${baseName}.bankName`;
   const creditor = `${baseName}.creditor`;
   const belongToField = `${baseName}.belongsToApplicant`;
+  console.log(formik.values?.household?.liabilities?.otherLiabilities);
   return (
     <Box
       sx={{
@@ -134,6 +136,8 @@ function Sonstige({ formik, item, i, handleDelete }) {
                   Antragsteller
                 </FormLabel>
                 <MuiToggleButton
+                  value={getIn(formik.values, belongToField)}
+                  onChange={(e) => formik.setFieldValue(belongToField, e)}
                   options={[
                     { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                     { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },

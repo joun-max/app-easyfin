@@ -27,7 +27,7 @@ import { getEasyCreditLoanApi, saveEasyCreditLoanApi } from '@/services/api/priv
 import { toast } from 'react-toastify';
 import { financinfNeedEnumName } from '@/utils/LoanAppEnums';
 
-function PersonalLoan() {
+function PersonalLoan({ setCustomer }) {
   const route = useRouter();
   const [loading, setLoading] = useState(true);
   const [saveLoading, setSaveLoading] = useState(false);
@@ -51,7 +51,7 @@ function PersonalLoan() {
   const initialValues = {
     firstApplicant: {
       // Person
-      gender: '',
+      salutation: '',
       titleProf: false,
       titleDr: false,
       firstName: '',
@@ -157,6 +157,7 @@ function PersonalLoan() {
         let res = await getEasyCreditLoanApi(id);
         if (res && res.success) {
           setEasyCreditData(res?.data?.application);
+          setCustomer(res?.data?.customer);
           setFormData(res?.data?.application);
         } else {
           toast.error('Failed to get information');
@@ -222,15 +223,6 @@ function PersonalLoan() {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      <Stack
-        direction={'row'}
-        gap={2}
-        mb={5}
-        sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 3 }}>
-        <Typography as="h2" variant="h4">
-          <Translations text="MENU.PERSONAL_LOAN" />
-        </Typography>
-      </Stack>
       <Stack
         direction="row"
         className="acc-head"

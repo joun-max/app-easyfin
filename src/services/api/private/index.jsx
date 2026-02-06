@@ -788,8 +788,14 @@ export const exportToEuropaceApi = (id, data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
+  let url;
+  if (data?.service === 'KREDIT_SMART') {
+    url = `${configs.api}/loan-applications/easycredit/${id}/export`;
+  } else {
+    url = `${configs.api}/loan-applications/${id}/export-europace`;
+  }
   return api
-    .post(`${configs.api}/loan-applications/${id}/export-europace`, data, options)
+    .post(url, data, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
