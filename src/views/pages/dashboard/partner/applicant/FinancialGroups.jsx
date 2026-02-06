@@ -926,7 +926,7 @@ function FinancialGroups() {
                             <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
                           </Typography>
                           <Typography as="p" variant="label2">
-                            {item?.startOfActivity}
+                            {formatDate(item?.startOfActivity)}
                           </Typography>
                         </Box>
                         <Box alignSelf="center">

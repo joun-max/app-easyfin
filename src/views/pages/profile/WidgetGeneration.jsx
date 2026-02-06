@@ -24,26 +24,31 @@ const widgets = [
   {
     id: 1,
     name: 'Hauskauf',
+    label: 'Hauskauf',
     type: 'LEAD'
   },
   {
     id: 2,
     name: 'Neubau',
+    label: 'Neubau',
     type: 'LEAD'
   },
   {
     id: 3,
     name: 'Umschuldung',
+    label: 'Umschuldung',
     type: 'LEAD'
   },
   {
     id: 4,
     name: 'BaufiSmart',
+    label: 'BaufiSmart',
     type: 'LEAD'
   },
   {
     id: 5,
     name: 'Project',
+    label: 'Selbstauskunft',
     type: 'LEAD'
   }
 ];
@@ -259,7 +264,7 @@ function WidgetGeneration() {
                 justifyContent={'space-between'}
                 alignItems={'center'}>
                 <Typography as="p" variant="label1">
-                  {item?.name}
+                  {item?.label}
                 </Typography>
                 {script[item.name] && script[item.name]?.status ? (
                   <Stack direction="row" gap={2} flexWrap={'wrap'}>
@@ -327,47 +332,21 @@ function WidgetGeneration() {
                 <>
                   <Divider sx={{ marginBlock: '1.5rem' }} />
                   <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Box sx={{ background: '#f6f6f6', padding: '1rem', borderRadius: '4px' }}>
-                      <Stack direction="row" gap={2} mb={2}>
-                        <Typography
-                          as="p"
-                          variant="label4"
-                          sx={{
-                            background: sourceCodeFor === 'html' ? '#1A83CB' : '#f2f2f2',
-                            color: sourceCodeFor === 'html' ? '#fff' : '#222',
-                            padding: '2px 5px',
-                            cursor: 'pointer'
-                          }}
-                          onClick={() => setSourceCodeFor('html')}>
-                          html
-                        </Typography>
-                        {/* <Typography
-                          as="p"
-                          variant="label4"
-                          sx={{
-                            background: sourceCodeFor === 'react' ? '#1A83CB' : '#f2f2f2',
-                            color: sourceCodeFor === 'react' ? '#fff' : '#222',
-                            padding: '2px 5px',
-                            cursor: 'pointer',
-                            borderRadius: '2px'
-                          }}
-                          onClick={() => setSourceCodeFor('react')}>
-                          react
-                        </Typography> */}
-                      </Stack>
+                    <Box
+                      sx={{
+                        background: '#f6f6f6',
+                        padding: '1rem',
+                        borderRadius: '4px',
+                        width: '100%'
+                      }}>
+                      <Stack direction="row" gap={2} mb={2}></Stack>
                       {item?.id === 5 ? (
                         <code ref={scriptRef}>
                           {sourceCodeFor === 'html' && generateProjectUrl(item.name)}
-                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
-                          {/* {generatedScripts(item.name)} */}
-                          {/* {script[item.name]?.script} */}
                         </code>
                       ) : (
                         <code ref={scriptRef}>
                           {sourceCodeFor === 'html' && generatedScripts(item.name)}
-                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
-                          {/* {generatedScripts(item.name)} */}
-                          {/* {script[item.name]?.script} */}
                         </code>
                       )}
                     </Box>

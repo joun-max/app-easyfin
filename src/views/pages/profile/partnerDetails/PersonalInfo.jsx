@@ -136,7 +136,11 @@ const PersonalInfo = ({ user, role, loading }) => {
                       <Skeleton variant="text" animation="wave" width="150px" />
                     </>
                   ) : (
-                    <>{user?.address ? formatAddress(user?.address) : 'N/A'}</>
+                    <>
+                      {user?.address
+                        ? formatAddress({ ...user?.address, address1: user?.address?.building })
+                        : 'N/A'}
+                    </>
                   )}
                 </Typography>
               </Box>

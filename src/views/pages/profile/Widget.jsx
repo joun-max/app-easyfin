@@ -25,26 +25,31 @@ const widgets = [
   {
     id: 1,
     name: 'Hauskauf',
+    label: 'Hauskauf',
     type: 'LEAD'
   },
   {
     id: 2,
     name: 'Neubau',
+    label: 'Neubau',
     type: 'LEAD'
   },
   {
     id: 3,
     name: 'Umschuldung',
+    label: 'Umschuldung',
     type: 'LEAD'
   },
   {
     id: 4,
     name: 'BaufiSmart',
+    label: 'BaufiSmart',
     type: 'LEAD'
   },
   {
     id: 5,
     name: 'Project',
+    label: 'Selbstauskunft',
     type: 'LEAD'
   }
 ];

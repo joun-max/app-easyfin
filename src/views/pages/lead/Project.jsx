@@ -34,6 +34,7 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
   const [customerId, setCustomerId] = useState(null);
 
   const createCustomer = async (data, key) => {
+    console.log(data?.personData?.person?.dob);
     try {
       if (key === 1) {
         setLoading1(true);
@@ -45,7 +46,10 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
         data: {
           '@type': 'GENERAL',
           salutation: data?.personData?.person?.gender ?? '',
-
+          dob: data?.personData?.dob ?? '',
+          nationality: data?.personData?.nationality ?? '',
+          profession: data?.financialData?.occupation?.profession ?? '',
+          mediator: user?.roleId || '',
           firstName: data?.personData?.person?.firstName ?? '',
           lastName: data?.personData?.person?.lastName ?? '',
           contacts: [],
@@ -203,8 +207,9 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
               </Button>
             )}
           </Stack>
+
           {rawData?.households?.[0]?.applicants?.secondApplicant && (
-            <Applicant data={rawData?.households0?.[0]?.applicants?.secondApplicant} />
+            <Applicant data={rawData?.households?.[0]?.applicants?.secondApplicant} />
           )}
         </Grid>
         {rawData?.households?.[0]?.childCapture?.children &&
