@@ -1981,3 +1981,24 @@ export const navigator = (url) => {
     window.open(url, '_blank');
   }
 };
+
+export const trackDiffCredit = (original, updated) => {
+  if (typeof original !== 'object' || original === null) {
+    return original !== updated ? updated : undefined;
+  }
+
+  if (Array.isArray(original)) {
+    return JSON.stringify(original) !== JSON.stringify(updated) ? updated : undefined;
+  }
+
+  const diff = {};
+
+  Object.keys(updated).forEach((key) => {
+    const changed = trackDiffCredit(original[key], updated[key]);
+    if (changed !== undefined) {
+      diff[key] = changed;
+    }
+  });
+
+  return Object.keys(diff).length > 0 ? diff : undefined;
+};

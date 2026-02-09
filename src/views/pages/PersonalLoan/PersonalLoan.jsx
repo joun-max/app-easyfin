@@ -26,6 +26,7 @@ import { useRouter } from 'next/router';
 import { getEasyCreditLoanApi, saveEasyCreditLoanApi } from '@/services/api/private';
 import { toast } from 'react-toastify';
 import { financinfNeedEnumName } from '@/utils/LoanAppEnums';
+import { trackDiffCredit } from '@/utils/hepler';
 
 function PersonalLoan({ setCustomer }) {
   const route = useRouter();
@@ -189,13 +190,15 @@ function PersonalLoan({ setCustomer }) {
 
   const saveApplication = async (values) => {
     setSaveLoading(true);
+    const getChanges = trackDiffCredit(easyCreditData, values);
+
     try {
       let sentData = {
         data: {
-          firstApplicant: values?.firstApplicant,
-          secondApplicant: values?.secondApplicant,
-          household: values?.household,
-          financingRequirement: values?.financingRequirement
+          firstApplicant: getChanges?.firstApplicant ?? undefined,
+          secondApplicant: getChanges?.secondApplicant ?? undefined,
+          household: getChanges?.household ?? undefined,
+          financingRequirement: getChanges?.financingRequirement ?? undefined
         }
       };
 

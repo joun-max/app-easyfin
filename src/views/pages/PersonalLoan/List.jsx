@@ -284,26 +284,8 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
     setActiveRow(null);
   };
 
-  const handleVisibility = async (row) => {
-    try {
-      let visibility = row?.visibility === false ? true : false;
-      setSavingLoading(true);
-      let res = await visibilityLoanApp(row._id, { visibility });
-      if (res && res.success) {
-        setReload((prev) => !prev);
-        toast.success('Visibility status changes successfully');
-      } else {
-        toast.error('Failed to update');
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setSavingLoading(false);
-    }
-  };
-
-  const debouncedGetApplications = debounce(getApplications, 300);
-  const memoizedFilters = useMemo(() => filters, [JSON.stringify(filters)]);
+  const debouncedGetApplications = useMemo(() => debounce(getApplications, 300), [getApplications]);
+  const memoizedFilters = useMemo(() => filters, [filters]);
 
   useEffect(() => {
     if (window.localStorage.getItem('LoanListFilters')) {
