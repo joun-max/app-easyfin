@@ -151,7 +151,6 @@ function PersonalLoan({ setCustomer }) {
   };
 
   const getApplicationInfo = async () => {
-    console.log('66666666666666');
     try {
       if (id) {
         let res = await getEasyCreditLoanApi(id);
@@ -200,7 +199,8 @@ function PersonalLoan({ setCustomer }) {
         }
       };
 
-      let res = saveEasyCreditLoanApi(route?.query?.id, sentData);
+      let res = await saveEasyCreditLoanApi(route?.query?.id, sentData);
+
       if (res && res.success) {
         toast.success('Application saved successfully');
       } else {
