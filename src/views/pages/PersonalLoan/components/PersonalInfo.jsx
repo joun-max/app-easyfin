@@ -18,6 +18,7 @@ import {
 } from '@mui/material';
 import { getIn } from 'formik';
 import moment from 'moment';
+import { isSteuerIdValid } from 'validate-steuerid';
 
 export default function PersonalInfo({ formik, fName }) {
   const tf = (name, label) => (
@@ -52,8 +53,24 @@ export default function PersonalInfo({ formik, fName }) {
             name={`${fName}.personalData.salutation`}
             value={getIn(formik.values, `${fName}.personalData.salutation`)}
             onChange={formik.handleChange}>
-            <FormControlLabel value="HERR" control={<Radio />} label="Herr" />
-            <FormControlLabel value="FRAU" control={<Radio />} label="Frau" />
+            <FormControlLabel
+              value="HERR"
+              control={
+                <Radio
+                  checked={getIn(formik.values, `${fName}.personalData.salutation`) === 'HERR'}
+                />
+              }
+              label="Herr"
+            />
+            <FormControlLabel
+              value="FRAU"
+              control={
+                <Radio
+                  checked={getIn(formik.values, `${fName}.personalData.salutation`) === 'FRAU'}
+                />
+              }
+              label="Frau"
+            />
           </RadioGroup>
         </Grid>
         <Grid item xs={6}>
@@ -371,7 +388,36 @@ export default function PersonalInfo({ formik, fName }) {
           </FormControl>
         </Grid>
         <Grid item xs={6} sm={3}>
-          {tf(`${fName}.origin.taxID`, 'Steuer-ID')}
+          <FormControl fullWidth sx={{ mb: 1 }}>
+            <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
+              Steuer-ID
+            </FormLabel>
+
+            <TextField
+              fullWidth
+              size="small"
+              name={`${fName}.origin.taxID`}
+              value={getIn(formik.values, `${fName}.origin.taxID`) ?? ''}
+              onChange={formik.handleChange}
+              onBlur={(e) => {
+                debugger;
+                let val = e.target.value.replace(/\s+/g, '');
+
+                if (!isSteuerIdValid(val)) {
+                  formik.setFieldError(`${fName}.origin.taxID`, 'Ungültige Steuer-ID');
+                  formik.setFieldTouched(`${fName}.origin.taxID`, true, false);
+                }
+              }}
+              error={Boolean(
+                getIn(formik.touched, `${fName}.origin.taxID`) &&
+                getIn(formik.errors, `${fName}.origin.taxID`)
+              )}
+              helperText={
+                getIn(formik.touched, `${fName}.origin.taxID`) &&
+                getIn(formik.errors, `${fName}.origin.taxID`)
+              }
+            />
+          </FormControl>
         </Grid>
         <Grid item xs={6} sm={3}>
           {formik.values?.[fName]?.origin?.citizenship !== 'DE' && (

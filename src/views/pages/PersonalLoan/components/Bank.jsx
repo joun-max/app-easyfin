@@ -1,6 +1,8 @@
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 import { Box, FormControl, FormLabel, Stack, TextField, Typography } from '@mui/material';
+import { getIn } from 'formik';
+import IBAN from 'iban';
 import React from 'react';
 
 function Bank({ formik }) {
@@ -18,6 +20,23 @@ function Bank({ formik }) {
               name="household.bankAccount.iban"
               value={formik.values?.household?.bankAccount?.iban}
               onChange={formik.handleChange}
+              onBlur={(e) => {
+                debugger;
+                let val = e.target.value.replace(/\s+/g, '');
+
+                if (IBAN.isValid(val) === false) {
+                  formik.setFieldError(`household.bankAccount.iban`, 'Ungültige IBAN');
+                  formik.setFieldTouched(`household.bankAccount.iban`, true, false);
+                }
+              }}
+              error={Boolean(
+                getIn(formik.touched, `household.bankAccount.iban`) &&
+                getIn(formik.errors, `household.bankAccount.iban`)
+              )}
+              helperText={
+                getIn(formik.touched, `household.bankAccount.iban`) &&
+                getIn(formik.errors, `household.bankAccount.iban`)
+              }
             />
           </FormControl>
         </Box>

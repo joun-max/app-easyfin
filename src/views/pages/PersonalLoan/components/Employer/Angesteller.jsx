@@ -14,7 +14,7 @@ import {
   FormLabel,
   Select
 } from '@mui/material';
-import { getIn } from 'formik';
+import { Form, getIn } from 'formik';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import { EuroField } from '@/views/components/atom/Fields';
 
@@ -45,11 +45,14 @@ function Angesteller({ formik, fName }) {
         </Grid>
         <Grid item xs={6}>
           {/* {tf(`${fName}.employment.currentEmployment.netMonthlyIncome`, 'Einkommen Netto')} */}
-          <EuroField
-            name={`${fName}.employment.currentEmployment.netMonthlyIncome`}
-            value={getIn(formik.values, `${fName}.employment.currentEmployment.netMonthlyIncome`)}
-            setFieldValue={formik.setFieldValue}
-          />
+          <FormControl>
+            <FormLabel className="form-label">Einkommen Netto</FormLabel>
+            <EuroField
+              name={`${fName}.employment.currentEmployment.netMonthlyIncome`}
+              value={getIn(formik.values, `${fName}.employment.currentEmployment.netMonthlyIncome`)}
+              setFieldValue={formik.setFieldValue}
+            />
+          </FormControl>
         </Grid>
 
         <Grid item xs={6}>

@@ -5724,6 +5724,11 @@ i18next@22.4.9:
   dependencies:
     "@babel/runtime" "^7.20.6"
 
+iban@^0.0.14:
+  version "0.0.14"
+  resolved "https://registry.yarnpkg.com/iban/-/iban-0.0.14.tgz#fd8a65ac50c8b770682634b20dc5c5c9feba5c24"
+  integrity sha512-+rocNKk+Ga9m8Lr9fTMWd+87JnsBrucm0ZsIx5ROOarZlaDLmd+FKdbtvb0XyoBw9GAFOYG2GuLqoNB16d+p3w==
+
 iconv-lite@0.6.3, iconv-lite@^0.6.2, iconv-lite@^0.6.3:
   version "0.6.3"
   resolved "https://registry.yarnpkg.com/iconv-lite/-/iconv-lite-0.6.3.tgz#a52f80bf38da1952eb5c681790719871a1a72501"
@@ -10278,6 +10283,11 @@ uuid@^8.3.2:
   version "8.3.2"
   resolved "https://registry.yarnpkg.com/uuid/-/uuid-8.3.2.tgz#80d5b5ced271bb9af6c445f21a1a04c606cefbe2"
   integrity sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==
+
+validate-steuerid@^1.0.4:
+  version "1.0.4"
+  resolved "https://registry.yarnpkg.com/validate-steuerid/-/validate-steuerid-1.0.4.tgz#428684f28b09c36f0275a5ce059fbb38c2708e1f"
+  integrity sha512-23i7Y9zxzqT8oNd3WeeSdhC4EHrHizcWx6+k6TrqteTsjyruufldNcbX7SfrKP6L/tpb2AEnz61QjHqUdGyEKg==
 
 varint@5.0.0:
   version "5.0.0"
