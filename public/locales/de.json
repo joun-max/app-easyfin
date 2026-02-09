@@ -882,6 +882,7 @@
     "NEW_CUSTOMER_BD": "Kunden aus Blau Direkt importiert",
     "NEW_CUSTOMER_PC24": "Kunden aus procheck24 importiert",
     "ADDRESS_ADDED": "haben eine Adresse eines Kunden hinzugefügt",
+    "OVERVIEW_EDITED": "Kunden bearbeitet",
     "EDITED_CUSTOMER": "die Adresse eines Kunden aktualisiert haben",
     "DELETED_ADDRESS": "eine Kundenadresse gelöscht haben",
     "CONTACT_ADDED": "einen Kundenkontakt hinzugefügt",

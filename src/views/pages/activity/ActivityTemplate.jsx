@@ -24,6 +24,7 @@ import Translations from '@/layouts/components/Translations';
 import CreatedViaBlauDirekt from '@/views/components/activity/customer/CreatedViaBlauDirekt';
 import CreatedViaPC24 from '@/views/components/activity/customer/CreatedViaPC24';
 import CustomerDeleted from '@/views/components/activity/customer/CustomerDeleted';
+import OverEdited from '@/views/components/activity/customer/OverviewEdited';
 
 const ActivityTemplate = ({
   loggedInUser,
@@ -727,6 +728,23 @@ const ActivityTemplate = ({
         </>
       );
     }
+    if (eventType === EventTypeEnum.CUSTOMER_EDITED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <OverEdited
+            partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
+        </>
+      );
+    }
     if (eventType === EventTypeEnum.CUSTOMER_ADDRESS_EDITED) {
       return (
         <>
@@ -841,7 +859,6 @@ const ActivityTemplate = ({
       );
     }
     if (eventType === EventTypeEnum.DELETED) {
-      console.log('')
       return (
         <>
           <Typography as="p" variant="h6" mb={2}>

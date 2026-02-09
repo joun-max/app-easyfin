@@ -24,6 +24,7 @@ function Advanced({ permissions, role }) {
   const [idSaveLoading, setIdSaveLoading] = useState(false);
   const [blauDirektId, setBlauDirektId] = useState('');
   const router = useRouter();
+  console.log('permissions?.blauDirekt', permissions?.blauDirekt);
   React.useEffect(() => {
     setBlauDirektPermission(permissions?.blauDirekt || false);
     setBlauDirektId(role?.blauDirektPartnerId);

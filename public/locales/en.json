@@ -866,6 +866,7 @@
     "NEW_CUSTOMER_BD": "have imported customer from blau dirket",
     "NEW_CUSTOMER_PC24": "have imported customer from procheck24",
     "ADDRESS_ADDED": "have added an address of customer",
+    "OVERVIEW_EDITED": "have edited customer",
     "EDITED_CUSTOMER": "have updated an address of customer",
     "DELETED_ADDRESS": "have deleted an address of customer",
     "CONTACT_ADDED": "have added a contact of customer",
