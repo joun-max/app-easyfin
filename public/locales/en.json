@@ -48,6 +48,7 @@
     "MESSAGE": "Message",
     "SELECT_MANAGEMNT": "Select management partner"
   },
+  "REASSIGN_ADVISOR": "Reassign Advisor",
   "AUTH": {
     "LOGIN": "Login",
     "RESET_LINK": "Reset link sent",
@@ -92,7 +93,8 @@
   },
   "MENU": {
     "HOME": "Dashboard",
-    "LOAN_APPLICATION": "Loan application",
+    "LOAN_APPLICATION": "EasyBaufi",
+    "PERSONAL_LOAN": "EasyCredit",
     "PARTNER": "Partner",
     "CUSTOMERS": "Customers",
     "SETTINGS": "Settings",
@@ -203,6 +205,7 @@
     "ADD_NEW": "Add new",
     "SUBMIT": "Submit",
     "CREATE_LOAN_APPLICATION": "Create loan application",
+    "CREATE_EASY_KREDIT": "Create EasyCredit",
     "ACTION": "Action",
     "YEARS": "Years",
     "WITH_SOMEONE": "With someone",
@@ -908,5 +911,9 @@
     "MONTH_AGO": "month ago",
     "TODAY": "today",
     "DAY_AGO": "days ago"
+  },
+  "KREDITSMART": {
+    "PERSONAL_DATA": "Personal Data",
+    "FINANCIAL_NEED": " Financial requirements"
   }
 }

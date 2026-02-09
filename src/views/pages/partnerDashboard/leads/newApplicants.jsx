@@ -1071,7 +1071,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     height="22px"
                                     style={{ marginRight: '8px' }}
                                   />
-                                  Bearbeiter neu zuordnen
+                                  <Translations text="REASSIGN_ADVISOR" />
                                 </MenuItem>
                                 <MenuItem
                                   sx={{ paddingLeft: '0.6rem' }}

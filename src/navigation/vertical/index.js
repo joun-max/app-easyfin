@@ -20,6 +20,13 @@ const navigation = () => {
       subject: AclSubjectEnum.LOAN_APPLICATIONS
     },
     {
+      title: 'MENU.PERSONAL_LOAN',
+      path: '/easykredit',
+      icon: 'streamline-freehand:money-bag-euro',
+      view: 'ALL',
+      subject: AclSubjectEnum.LOAN_APPLICATIONS
+    },
+    {
       title: 'MENU.PARTNER',
       path: '/partner',
       icon: 'fa6-solid:handshake',

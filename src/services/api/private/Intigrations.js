@@ -127,24 +127,34 @@ export const ImportFromEuropaceApi = (data) => {
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
+  let url = '';
+  if (data.service === 'KREDIT_SMART') {
+    url = `${configs.api}/loan-applications/easycredit/${data.integrationId}/europace/import-case/${data.caseId}`;
+  } else {
+    url = `${configs.api}/integrations/${data.integrationId}/europace/import-case/${data.caseId}`;
+  }
   return api
-    .post(
-      `${configs.api}/integrations/${data.integrationId}/europace/import-case/${data.caseId}`,
-      {},
-      options
-    )
+    .post(url, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
-export const saveImportDataApi = (id, relation) => {
+export const saveImportDataApi = (id, relation, service) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
+
+  let url = '';
+  if (service === 'KREDIT_SMART') {
+    url = `${configs.api}/loan-applications/easycredit/${id}/import/save`;
+  } else {
+    url = `${configs.api}/integrations/${id}/europace/save/import-case`;
+  }
+
   return api
-    .post(`${configs.api}/integrations/${id}/europace/save/import-case`, relation, options)
+    .post(url, relation, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

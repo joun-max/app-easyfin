@@ -48,6 +48,7 @@
     "MESSAGE": "Nachricht",
     "SELECT_MANAGEMNT": "Managementpartner auswählen"
   },
+  "REASSIGN_ADVISOR": "Bearbeiter neu zuordnen",
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",
@@ -92,7 +93,8 @@
   },
   "MENU": {
     "HOME": "Dashboard",
-    "LOAN_APPLICATION": "Kreditantrag",
+    "LOAN_APPLICATION": "EasyBaufi",
+    "PERSONAL_LOAN": "EasyKredit",
     "PARTNER": "Partner",
     "CUSTOMERS": "Kunden",
     "SETTINGS": "Einstellungen",
@@ -202,6 +204,7 @@
     "ADD_NEW": "Neu hinzufügen",
     "SUBMIT": "Einreichen",
     "CREATE_LOAN_APPLICATION": "Kreditantrag erstellen",
+    "CREATE_EASY_KREDIT": "easyKredit erstellen",
     "ACTION": "Aktion",
     "YEARS": "Jahre",
     "WITH_SOMEONE": "Mit jemandem",
@@ -307,7 +310,7 @@
     "CUSTOMERS": "Kunde",
     "SELECT_CUSTOMER": "Kunde auswählen",
     "NATIONALITY": "Nationalität",
-    "CURRENT_PROPERTY_VALUE":"Aktueller Immobilienwert",
+    "CURRENT_PROPERTY_VALUE": "Aktueller Immobilienwert",
     "FINANCING_TYPE_DATA": {
       "BUY_A_NEW_BUILDING_FROM_DEVELOPER": "Kauf (Neubau vom Bauträger)",
       "BUY_AN_EXISTING_PROPERTY": "Kauf",
@@ -924,5 +927,10 @@
     "MONTH_AGO": " vor Monaten",
     "TODAY": "heute",
     "DAY_AGO": "vor Tagen"
+  },
+  "KREDITSMART": {
+    "PERSONAL_DATA": "Persönliche Daten",
+    "FINANCIAL_SITUATION": " Finanzielle Situation",
+    "FINANCIAL_NEED": " Finanzbedarf"
   }
 }
