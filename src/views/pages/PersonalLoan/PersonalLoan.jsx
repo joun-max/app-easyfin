@@ -177,7 +177,7 @@ function PersonalLoan({ setCustomer }) {
       formik.setFieldValue('firstApplicant', firstApplicant);
       formik.setFieldValue('household', formData?.household);
       formik.setFieldValue('financingRequirement', formData?.financingRequirement);
-      if (formData?.secondApplicant) {
+      if (formData?.secondApplicant && formData?.secondApplicant?.personalData?.firstName) {
         formik.setFieldValue('secondApplicant', formData?.secondApplicant);
         formik.setFieldValue('isSecondApplicant', true);
       }
@@ -205,6 +205,7 @@ function PersonalLoan({ setCustomer }) {
       let res = await saveEasyCreditLoanApi(route?.query?.id, sentData);
 
       if (res && res.success) {
+        setEasyCreditData(res?.data?.application);
         toast.success('Application saved successfully');
       } else {
         toast.error('Failed to save application');
@@ -214,6 +215,11 @@ function PersonalLoan({ setCustomer }) {
     } finally {
       setSaveLoading(false);
     }
+  };
+
+  const removeSecondApplicant = () => {
+    formik.setFieldValue('secondApplicant', {});
+    formik.setFieldValue('isSecondApplicant', false);
   };
 
   if (loading) {
@@ -295,20 +301,40 @@ function PersonalLoan({ setCustomer }) {
               cursor: 'pointer'
             }}
             onClick={() => handleAccordian('secondApplicant')}>
-            <Icon
-              icon="tabler:chevron-down"
-              width={22}
-              style={!accordian.secondApplicant ? { rotate: '360deg' } : { rotate: '180deg' }}
-            />
-            <Typography as="h4" color="inherit" textTransform={'capitalize'}>
-              <Translations text="KREDITSMART.PERSONAL_DATA" />{' '}
-              {formik.values?.secondApplicant?.personalData?.firstName
-                ? `: ${formik.values?.secondApplicant?.personalData?.firstName}`
-                : ''}{' '}
-              {formik.values?.secondApplicant?.personalData?.lastName
-                ? formik.values?.secondApplicant?.personalData?.lastName
-                : ''}
-            </Typography>
+            <Stack direction="row" alignItems="center" gap={1}>
+              <Icon
+                icon="tabler:chevron-down"
+                width={22}
+                style={!accordian.secondApplicant ? { rotate: '360deg' } : { rotate: '180deg' }}
+              />
+              <Typography as="h4" color="inherit" textTransform={'capitalize'}>
+                <Translations text="KREDITSMART.PERSONAL_DATA" />{' '}
+                {formik.values?.secondApplicant?.personalData?.firstName
+                  ? `: ${formik.values?.secondApplicant?.personalData?.firstName}`
+                  : ''}{' '}
+                {formik.values?.secondApplicant?.personalData?.lastName
+                  ? formik.values?.secondApplicant?.personalData?.lastName
+                  : ''}
+              </Typography>
+            </Stack>
+            <Box ml="auto">
+              <Button
+                variant="contained"
+                size="small"
+                color="error"
+                sx={{ padding: '2px !important' }}
+                onClick={removeSecondApplicant}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <path
+                    fill="none"
+                    stroke="#fff"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                </svg>
+              </Button>
+            </Box>
           </Stack>
           {accordian.secondApplicant && (
             <AnimatePresence mode="wait">

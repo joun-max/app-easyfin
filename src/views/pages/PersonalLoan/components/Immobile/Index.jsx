@@ -19,7 +19,7 @@ import {
   IconButton,
   Radio
 } from '@mui/material';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { getIn } from 'formik';
 
 const initialValues = {
@@ -205,6 +205,11 @@ const Property = ({ deleteProperty, formik, i }) => {
   const rentedLivingArea = `${baseName}.rentedLivingArea`;
   const value = `${baseName}.value`;
   const livingArea = `${baseName}.livingArea`;
+  useEffect(() => {
+    if (formik.values?.isSecondApplicant === false) {
+      formik.setFieldValue(belongsToApplicant, childrenBelongTo?.FIRST_APPLICANT?.value);
+    }
+  }, [formik.values?.isSecondApplicant]);
 
   return (
     <Stack direction={'column'} gap={3} sx={{ background: '#f5f5f5', p: 3, mb: 3 }}>
@@ -269,18 +274,20 @@ const Property = ({ deleteProperty, formik, i }) => {
             </FormControl>
           </Box>
           <Box sx={{ marginLeft: 'auto' }}>
-            <FormControl>
-              <FormLabel className="form-label">Antragsteller</FormLabel>
-              <MuiToggleButton
-                value={getIn(formik.values, belongsToApplicant)}
-                onChange={(e) => formik.setFieldValue(belongsToApplicant, e)}
-                options={[
-                  { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                  { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                  { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                ]}
-              />
-            </FormControl>
+            {formik.values?.isSecondApplicant !== false && (
+              <FormControl>
+                <FormLabel className="form-label">Antragsteller</FormLabel>
+                <MuiToggleButton
+                  value={getIn(formik.values, belongsToApplicant)}
+                  onChange={(e) => formik.setFieldValue(belongsToApplicant, e)}
+                  options={[
+                    { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                    { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                    { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                  ]}
+                />
+              </FormControl>
+            )}
           </Box>
         </Stack>
       </Box>
@@ -382,7 +389,7 @@ const Loan = ({ formik, i, pi, deleteLoan }) => {
       <Box>
         <Stack direction={'row'} justifyContent={'space-between'}>
           <Box>
-            <Typography variant="label1">Darlehen {i+1}</Typography>
+            <Typography variant="label1">Darlehen {i + 1}</Typography>
           </Box>
           <Box>
             <IconButton size="small" onClick={deleteLoan}>

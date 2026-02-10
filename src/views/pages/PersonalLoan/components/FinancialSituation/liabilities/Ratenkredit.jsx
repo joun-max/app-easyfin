@@ -31,6 +31,11 @@ export default function Ratenkredit({ formik, item, i, handleDelete }) {
   const bankName = `${baseName}.bankName`;
   const creditor = `${baseName}.creditor`;
   const belongToField = `${baseName}.belongsToApplicant`;
+  useEffect(() => {
+    if (formik.values?.isSecondApplicant === false) {
+      formik.setFieldValue(belongToField, childrenBelongTo?.FIRST_APPLICANT?.value);
+    }
+  }, [formik.values?.isSecondApplicant]);
   return (
     <Box
       sx={{
@@ -179,20 +184,22 @@ export default function Ratenkredit({ formik, item, i, handleDelete }) {
               )}
             </Grid>
           </Grid>
-          <Grid item xs={12} sm={12} md={3}>
-            <FormLabel className="form-label" as="p">
-              Antragsteller
-            </FormLabel>
-            <MuiToggleButton
-              value={getIn(formik.values, belongToField)}
-              onChange={(e) => formik.setFieldValue(belongToField, e)}
-              options={[
-                { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-              ]}
-            />
-          </Grid>
+          {formik.values?.isSecondApplicant === false && (
+            <Grid item xs={12} sm={12} md={3}>
+              <FormLabel className="form-label" as="p">
+                Antragsteller
+              </FormLabel>
+              <MuiToggleButton
+                value={getIn(formik.values, belongToField)}
+                onChange={(e) => formik.setFieldValue(belongToField, e)}
+                options={[
+                  { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                  { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                  { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                ]}
+              />
+            </Grid>
+          )}
         </Grid>
       </Box>
     </Box>

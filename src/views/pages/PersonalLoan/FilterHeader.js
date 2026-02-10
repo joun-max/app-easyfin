@@ -172,7 +172,7 @@ const FilterHeader = (props) => {
           return obj;
         }, {});
       setFilters((prev) => ({ ...thisIsObject }));
-      window.localStorage.setItem('LoanListFilters', JSON.stringify(thisIsObject));
+      window.localStorage.setItem('EasyCreditListFilters', JSON.stringify(thisIsObject));
     }
   };
 
@@ -284,7 +284,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
         Object.entries(values).filter(([_, value]) => value !== '' && value.length !== 0) // Exclude empty values
       );
       setFilters(filteredValues);
-      window.localStorage.setItem('LoanListFilters', JSON.stringify(filteredValues));
+      window.localStorage.setItem('EasyCreditListFilters', JSON.stringify(filteredValues));
       close();
     }
   });
@@ -312,7 +312,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
 
   const clearFilter = (key = undefined) => {
     if (!key) {
-      window.localStorage.removeItem('LoanListFilters');
+      window.localStorage.removeItem('EasyCreditListFilters');
       setFilters({});
       formik.resetForm();
       setFilterSideBar(false);

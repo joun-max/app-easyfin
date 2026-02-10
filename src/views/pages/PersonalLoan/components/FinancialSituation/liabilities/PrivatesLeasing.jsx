@@ -22,6 +22,11 @@ function PrivatesLeasing({ formik, item, i, handleDelete }) {
   const finalPayment = `${baseName}.finalPayment`;
   const lastPaymentDate = `${baseName}.lastPaymentDate`;
   const belongToField = `${baseName}.belongsToApplicant`;
+  useEffect(() => {
+    if (formik.values?.isSecondApplicant === false) {
+      formik.setFieldValue(belongToField, childrenBelongTo?.FIRST_APPLICANT?.value);
+    }
+  }, [formik.values?.isSecondApplicant]);
   return (
     <Box
       sx={{
@@ -110,20 +115,22 @@ function PrivatesLeasing({ formik, item, i, handleDelete }) {
               />
             </Box>
 
-            <Box sx={{ ml: 'auto' }}>
-              <FormLabel className="form-label" as="p">
-                Antragsteller
-              </FormLabel>
-              <MuiToggleButton
-                value={getIn(formik.values, belongToField)}
-                onChange={(e) => formik.setFieldValue(belongToField, e)}
-                options={[
-                  { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                  { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                  { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                ]}
-              />
-            </Box>
+            {formik.values?.isSecondApplicant === false && (
+              <Box sx={{ ml: 'auto' }}>
+                <FormLabel className="form-label" as="p">
+                  Antragsteller
+                </FormLabel>
+                <MuiToggleButton
+                  value={getIn(formik.values, belongToField)}
+                  onChange={(e) => formik.setFieldValue(belongToField, e)}
+                  options={[
+                    { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+                    { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+                    { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                  ]}
+                />
+              </Box>
+            )}
           </Stack>
         </Box>
       </Stack>

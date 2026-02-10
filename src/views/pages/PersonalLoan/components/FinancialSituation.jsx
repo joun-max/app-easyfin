@@ -24,6 +24,16 @@ import PrivatesLeasing from './FinancialSituation/liabilities/PrivatesLeasing';
 import Sonstige from './FinancialSituation/liabilities/Sonstige';
 import { childrenBelongTo } from '@/utils/LoanAppEnums';
 import { getIn } from 'formik';
+import SecondaryActivityIncome from './FinancialSituation/income/SecondaryActivityIncome';
+import PermanentAdditionalPension from './FinancialSituation/income/PermanentAdditionalPension';
+import SpousalMaintenance from './FinancialSituation/income/SpousalMaintenance';
+import OtherIncome from './FinancialSituation/income/OtherIncome';
+import HomeSavingsContracts from './FinancialSituation/assets/HomeSavingsContracts';
+import LifeInsurance from './FinancialSituation/assets/LifeInsurances';
+import RentExpenses from './FinancialSituation/expences/RentExpenses';
+import MaintenanceObligations from './FinancialSituation/expences/MaintenanceObligations';
+import PrivateHealthInsurances from './FinancialSituation/expences/PrivateHealthInsurances';
+import OtherExpenses from './FinancialSituation/expences/OtherExpenses';
 
 function FinancialSituation({ formik }) {
   const addItemIncome = (item) => {
@@ -108,61 +118,13 @@ function FinancialSituation({ formik }) {
             {formik.values?.household?.income?.secondaryActivityIncome &&
               Array.isArray(formik.values?.household?.income?.secondaryActivityIncome) &&
               formik.values?.household?.income?.secondaryActivityIncome.map((item, i) => {
-                const baseName = `household.income.secondaryActivityIncome.${i}`;
-                const amountName = `${baseName}.monthlyAmount`;
-                const dateFiled = `${baseName}.activityStartDate`;
-                const belongToField = `${baseName}.belongsToApplicant`;
                 return (
-                  <Box key={`secondaryActivityIncome_${i}`}>
-                    <HeaderTitle
-                      title="Einkünfte aus Nebentätigkeit"
-                      handleDelete={() => removeItem('household.income.secondaryActivityIncome', i)}
-                    />
-                    <Stack direction={'row'} gap={2} flexWrap={'wrap'}>
-                      <Box>
-                        <FormControl fullWidth>
-                          <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField
-                            placeholder="monatlich"
-                            name={amountName}
-                            value={getIn(formik.values, amountName)}
-                            setFieldValue={formik.setFieldValue}
-                          />
-                        </FormControl>
-                      </Box>
-                      <Box>
-                        <FormControl>
-                          <FormLabel className="form-label">Beginn der Tätigkeit</FormLabel>
-                          <Box>
-                            <DatePickerField
-                              name={dateFiled}
-                              value={getIn(formik.values, dateFiled)}
-                              setFieldValue={formik.setFieldValue}
-                              placeholder="TT.MM.JJJJ"
-                              formik={formik}
-                            />
-                          </Box>
-                        </FormControl>
-                      </Box>
-
-                      <Box sx={{ marginLeft: { xs: 'unset', sm: 'auto' } }}>
-                        <FormControl>
-                          <FormLabel className="form-label" sx={{ textAlign: 'left !important' }}>
-                            Antragsteller
-                          </FormLabel>
-                          <MuiToggleButton
-                            value={getIn(formik.values, belongToField)}
-                            onChange={(e) => formik.setFieldValue(belongToField, e)}
-                            options={[
-                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                            ]}
-                          />
-                        </FormControl>
-                      </Box>
-                    </Stack>
-                  </Box>
+                  <SecondaryActivityIncome
+                    formik={formik}
+                    item={item}
+                    i={i}
+                    handleDelete={() => removeItem('household.income.secondaryActivityIncome', i)}
+                  />
                 );
               })}
 
@@ -170,44 +132,15 @@ function FinancialSituation({ formik }) {
             {formik.values?.household?.income?.permanentAdditionalPensions &&
               Array.isArray(formik.values?.household?.income?.permanentAdditionalPensions) &&
               formik.values?.household?.income?.permanentAdditionalPensions.map((item, i) => {
-                const baseName = `household.income.permanentAdditionalPensions.${i}`;
-                const amountName = `${baseName}.monthlyAmount`;
-                const belongToField = `${baseName}.belongsToApplicant`;
                 return (
-                  <Box key={`permanentAdditionalPensions_${i}`}>
-                    <HeaderTitle
-                      title="Unbefristete Zusatzrente"
-                      handleDelete={() =>
-                        removeItem('household.income.permanentAdditionalPensions', i)
-                      }
-                    />
-                    <Stack direction={'row'} gap={2}>
-                      <Box>
-                        <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField
-                          placeholder="monatlich"
-                          name={amountName}
-                          value={getIn(formik.values, amountName)}
-                          setFieldValue={formik.setFieldValue}
-                        />
-                      </Box>
-
-                      <Box ml="auto">
-                        <FormLabel className="form-label" as="p">
-                          Antragsteller
-                        </FormLabel>
-                        <MuiToggleButton
-                          value={getIn(formik.values, belongToField)}
-                          onChange={(e) => formik.setFieldValue(belongToField, e)}
-                          options={[
-                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                          ]}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
+                  <PermanentAdditionalPension
+                    formik={formik}
+                    item={item}
+                    i={i}
+                    handleDelete={() =>
+                      removeItem('household.income.permanentAdditionalPensions', i)
+                    }
+                  />
                 );
               })}
 
@@ -215,85 +148,27 @@ function FinancialSituation({ formik }) {
             {formik.values?.household?.income?.spousalMaintenance &&
               Array.isArray(formik.values?.household?.income?.spousalMaintenance) &&
               formik.values?.household?.income?.spousalMaintenance.map((item, i) => {
-                const baseName = `household.income.spousalMaintenance.${i}`;
-                const amountName = `${baseName}.monthlyAmount`;
-                const belongToField = `${baseName}.belongsToApplicant`;
                 return (
-                  <Box key={`spousalMaintenance_${i}`}>
-                    <HeaderTitle
-                      title="Ehegattenunterhalt"
-                      handleDelete={() => removeItem('household.income.spousalMaintenance', i)}
-                    />
-                    <Stack direction={'row'} gap={2}>
-                      <Box>
-                        <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField
-                          placeholder="monatlich"
-                          name={amountName}
-                          value={getIn(formik.values, amountName)}
-                          setFieldValue={formik.setFieldValue}
-                        />
-                      </Box>
-
-                      <Box ml="auto">
-                        <FormLabel className="form-label" as="p">
-                          Antragsteller
-                        </FormLabel>
-                        <MuiToggleButton
-                          value={getIn(formik.values, belongToField)}
-                          onChange={(e) => formik.setFieldValue(belongToField, e)}
-                          options={[
-                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                          ]}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
+                  <SpousalMaintenance
+                    formik={formik}
+                    item={item}
+                    i={i}
+                    handleDelete={() => removeItem('household.income.spousalMaintenance', i)}
+                  />
                 );
               })}
 
             {/* Sonstige Einnahmen */}
-            {formik.values?.household?.income?.OtherIncomeSchema &&
-              Array.isArray(formik.values?.household?.income?.OtherIncomeSchema) &&
-              formik.values?.household?.income?.OtherIncomeSchema.map((item, i) => {
-                const baseName = `household.income.OtherIncomeSchema.${i}`;
-                const amountName = `${baseName}.monthlyAmount`;
-                const belongToField = `${baseName}.belongsToApplicant`;
+            {formik.values?.household?.income?.otherIncome &&
+              Array.isArray(formik.values?.household?.income?.otherIncome) &&
+              formik.values?.household?.income?.otherIncome.map((item, i) => {
                 return (
-                  <Box key={`otherIncome_${i}`}>
-                    <HeaderTitle
-                      title="Sonstige Einnahmen"
-                      handleDelete={() => removeItem('household.income.OtherIncomeSchema', i)}
-                    />
-                    <Stack direction={'row'} gap={2}>
-                      <Box>
-                        <FormLabel className="form-label">Betrag</FormLabel>
-                        <EuroField
-                          placeholder="monatlich"
-                          name={amountName}
-                          value={getIn(formik.values, amountName)}
-                          setFieldValue={formik.setFieldValue}
-                        />
-                      </Box>
-
-                      <Box ml="auto">
-                        <FormLabel className="form-label" as="p">
-                          Antragsteller
-                        </FormLabel>
-                        <MuiToggleButton
-                          value={getIn(formik.values, belongToField)}
-                          onChange={(e) => formik.setFieldValue(belongToField, e)}
-                          options={[
-                            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                          ]}
-                        />
-                      </Box>
-                    </Stack>
-                  </Box>
+                  <OtherIncome
+                    formik={formik}
+                    item={item}
+                    i={i}
+                    handleDelete={() => removeItem('household.income.otherIncome', i)}
+                  />
                 );
               })}
           </Box>
@@ -313,271 +188,82 @@ function FinancialSituation({ formik }) {
               {formik.values?.household?.assets?.homeSavingsContracts &&
                 Array.isArray(formik.values?.household?.assets?.homeSavingsContracts) &&
                 formik.values?.household?.assets?.homeSavingsContracts.map((item, i) => {
-                  const baseName = `household.assets.homeSavingsContracts.${i}`;
-                  const amountName = `${baseName}.monthlySavingsContribution`;
-                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
-                    <Box key={`homeSavingsContracts_${i}`}>
-                      <HeaderTitle
-                        title="Bausparvertrag"
-                        handleDelete={() => removeItem('household.assets.homeSavingsContracts', i)}
-                      />
-                      <Stack direction={'row'} gap={2}>
-                        <Box>
-                          <FormLabel className="form-label">Sparbeitrag</FormLabel>
-                          <EuroField
-                            placeholder="monatlich"
-                            name={amountName}
-                            value={getIn(formik.values, amountName)}
-                            setFieldValue={formik.setFieldValue}
-                          />
-                        </Box>
-
-                        <Box sx={{ marginLeft: 'auto' }}>
-                          <FormLabel
-                            className="form-label"
-                            as="p"
-                            sx={{ textAlign: 'left !important' }}>
-                            Antragsteller
-                          </FormLabel>
-                          <MuiToggleButton
-                            value={getIn(formik.values, belongToField)}
-                            onChange={(e) => formik.setFieldValue(belongToField, e)}
-                            options={[
-                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                            ]}
-                          />
-                        </Box>
-                      </Stack>
-                    </Box>
+                    <HomeSavingsContracts
+                      formik={formik}
+                      item={item}
+                      i={i}
+                      handleDelete={() => removeItem('household.assets.homeSavingsContracts', i)}
+                    />
                   );
                 })}
 
               {formik.values?.household?.assets?.lifeInsurances &&
                 Array.isArray(formik.values?.household?.assets?.lifeInsurances) &&
                 formik.values?.household?.assets?.lifeInsurances.map((item, i) => {
-                  const baseName = `household.assets.lifeInsurances.${i}`;
-                  const amountName = `${baseName}.monthlyPremium`;
-                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
-                    <Box key={`lifeInsurances_${i}`}>
-                      <HeaderTitle
-                        title="Lebens- oder Rentenversicherung"
-                        handleDelete={() => removeItem('household.assets.lifeInsurances', i)}
-                      />
-                      <Stack direction={'row'} gap={2}>
-                        <Box>
-                          <FormLabel className="form-label">Prämie</FormLabel>
-                          <EuroField
-                            placeholder="monatlich"
-                            name={amountName}
-                            value={getIn(formik.values, amountName)}
-                            setFieldValue={formik.setFieldValue}
-                          />
-                        </Box>
-
-                        <Box sx={{ marginLeft: 'auto' }}>
-                          <FormLabel
-                            className="form-label"
-                            as="p"
-                            sx={{ textAlign: 'left !important' }}>
-                            Antragsteller
-                          </FormLabel>
-                          <MuiToggleButton
-                            value={getIn(formik.values, belongToField)}
-                            onChange={(e) => formik.setFieldValue(belongToField, e)}
-                            options={[
-                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                            ]}
-                          />
-                        </Box>
-                      </Stack>
-                    </Box>
+                    <LifeInsurance
+                      formik={formik}
+                      item={item}
+                      i={i}
+                      handleDelete={() => removeItem('household.assets.lifeInsurances', i)}
+                    />
                   );
                 })}
 
               {formik.values?.household?.expenses?.rentExpenses &&
                 Array.isArray(formik.values?.household?.expenses?.rentExpenses) &&
                 formik.values?.household?.expenses?.rentExpenses.map((item, i) => {
-                  const baseName = `household.expenses.rentExpenses.${i}`;
-                  const amountName = `${baseName}.monthlyAmount`;
-                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
-                    <Box key={`rentExpenses_${i}`}>
-                      <HeaderTitle
-                        title="Mietausgaben (warm)"
-                        handleDelete={() => removeItem('household.expense.rentExpenses', i)}
-                      />
-                      <Stack direction={'row'} gap={2}>
-                        <Box>
-                          <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField
-                            placeholder="monatlich"
-                            name={amountName}
-                            value={getIn(formik.values, amountName)}
-                            setFieldValue={formik.setFieldValue}
-                          />
-                        </Box>
-
-                        <Box sx={{ marginLeft: 'auto' }}>
-                          <FormLabel
-                            className="form-label"
-                            as="p"
-                            sx={{ textAlign: 'left !important' }}>
-                            Antragsteller
-                          </FormLabel>
-                          <MuiToggleButton
-                            value={getIn(formik.values, belongToField)}
-                            onChange={(e) => formik.setFieldValue(belongToField, e)}
-                            options={[
-                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-                            ]}
-                          />
-                        </Box>
-                      </Stack>
-                    </Box>
+                    <RentExpenses
+                      formik={formik}
+                      item={item}
+                      i={i}
+                      handleDelete={() => removeItem('household.expenses.rentExpenses', i)}
+                    />
                   );
                 })}
 
               {formik.values?.household?.expenses?.maintenanceObligations &&
                 Array.isArray(formik.values?.household?.expenses?.maintenanceObligations) &&
                 formik.values?.household?.expenses?.maintenanceObligations.map((item, i) => {
-                  const baseName = `household.expenses.maintenanceObligations.${i}`;
-                  const amountName = `${baseName}.monthlyAmount`;
-                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
-                    <Box key={`maintenanceObligations_${i}`}>
-                      <HeaderTitle
-                        title="Unterhaltsverpflichtung"
-                        handleDelete={() =>
-                          removeItem('household.expense.maintenanceObligations', i)
-                        }
-                      />
-                      <Stack direction={'row'} gap={2}>
-                        <Box>
-                          <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField
-                            placeholder="monatlich"
-                            name={amountName}
-                            value={getIn(formik.values, amountName)}
-                            setFieldValue={formik.setFieldValue}
-                          />
-                        </Box>
-
-                        <Box sx={{ marginLeft: 'auto' }}>
-                          <FormLabel
-                            className="form-label"
-                            as="p"
-                            sx={{ textAlign: 'left !important' }}>
-                            Antragsteller
-                          </FormLabel>
-                          <MuiToggleButton
-                            value={getIn(formik.values, belongToField)}
-                            onChange={(e) => formik.setFieldValue(belongToField, e)}
-                            options={[
-                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
-                            ]}
-                          />
-                        </Box>
-                      </Stack>
-                    </Box>
+                    <MaintenanceObligations
+                      formik={formik}
+                      item={item}
+                      i={i}
+                      handleDelete={() =>
+                        removeItem('household.expenses.MaintenanceObligations', i)
+                      }
+                    />
                   );
                 })}
 
               {formik.values?.household?.expenses?.privateHealthInsurances &&
                 Array.isArray(formik.values?.household?.expenses?.privateHealthInsurances) &&
                 formik.values?.household?.expenses?.privateHealthInsurances.map((item, i) => {
-                  const baseName = `household.expenses.privateHealthInsurances.${i}`;
-                  const amountName = `${baseName}.monthlyAmount`;
-                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
-                    <Box key={`privateHealthInsurances_${i}`}>
-                      <HeaderTitle
-                        title="Private Krankenversicherung"
-                        handleDelete={() =>
-                          removeItem('household.expense.privateHealthInsurances', i)
-                        }
-                      />
-                      <Stack direction={'row'} gap={2}>
-                        <Box>
-                          <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField
-                            placeholder="monatlich"
-                            name={amountName}
-                            value={getIn(formik.values, amountName)}
-                            setFieldValue={formik.setFieldValue}
-                          />
-                        </Box>
-
-                        <Box sx={{ marginLeft: 'auto' }}>
-                          <FormLabel
-                            className="form-label"
-                            as="p"
-                            sx={{ textAlign: 'left !important' }}>
-                            Antragsteller
-                          </FormLabel>
-                          <MuiToggleButton
-                            value={getIn(formik.values, belongToField)}
-                            onChange={(e) => formik.setFieldValue(belongToField, e)}
-                            options={[
-                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
-                            ]}
-                          />
-                        </Box>
-                      </Stack>
-                    </Box>
+                    <PrivateHealthInsurances
+                      formik={formik}
+                      item={item}
+                      i={i}
+                      handleDelete={() =>
+                        removeItem('household.expenses.privateHealthInsurances', i)
+                      }
+                    />
                   );
                 })}
 
               {formik.values?.household?.expenses?.otherExpenses &&
                 Array.isArray(formik.values?.household?.expenses?.otherExpenses) &&
                 formik.values?.household?.expenses?.otherExpenses.map((item, i) => {
-                  const baseName = `household.expenses.otherExpenses.${i}`;
-                  const amountName = `${baseName}.monthlyAmount`;
-                  const belongToField = `${baseName}.belongsToApplicant`;
                   return (
-                    <Box key={`otherExpenses_${i}`}>
-                      <HeaderTitle
-                        title="Sonstige Ausgaben"
-                        handleDelete={() => removeItem('household.expense.otherExpenses', i)}
-                      />
-                      <Stack direction={'row'} gap={2}>
-                        <Box>
-                          <FormLabel className="form-label">Betrag</FormLabel>
-                          <EuroField
-                            placeholder="monatlich"
-                            name={amountName}
-                            value={getIn(formik.values, amountName)}
-                            setFieldValue={formik.setFieldValue}
-                          />
-                        </Box>
-
-                        <Box sx={{ marginLeft: 'auto' }}>
-                          <FormLabel
-                            className="form-label"
-                            as="p"
-                            sx={{ textAlign: 'left !important' }}>
-                            Antragsteller
-                          </FormLabel>
-                          <MuiToggleButton
-                            value={getIn(formik.values, belongToField)}
-                            onChange={(e) => formik.setFieldValue(belongToField, e)}
-                            options={[
-                              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-                              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' }
-                            ]}
-                          />
-                        </Box>
-                      </Stack>
-                    </Box>
+                    <OtherExpenses
+                      formik={formik}
+                      item={item}
+                      i={i}
+                      handleDelete={() => removeItem('household.expenses.otherExpenses', i)}
+                    />
                   );
                 })}
             </Box>

@@ -91,7 +91,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
   const [exportSideBar, setExportSideBar] = useState(false);
-  const [filters, setFilters] = useState({});
+  const [easyCreditfilters, setEasyCreditFilters] = useState({});
   const [reassignAgent, setReassignAgent] = useState(false);
   const [stageChange, setStageChange] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
@@ -192,8 +192,8 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
 
     try {
       const sentFilters =
-        Object.keys(filters).length > 0
-          ? Object.entries(filters).reduce((acc, [key, value]) => {
+        Object.keys(easyCreditfilters).length > 0
+          ? Object.entries(easyCreditfilters).reduce((acc, [key, value]) => {
               if (key === 'advisor' && value?.includes?.('All')) {
                 acc[key] = [];
               } else {
@@ -285,12 +285,12 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
   };
 
   const debouncedGetApplications = useMemo(() => debounce(getApplications, 300), [getApplications]);
-  const memoizedFilters = useMemo(() => filters, [filters]);
+  const memoizedFilters = useMemo(() => easyCreditfilters, [easyCreditfilters]);
 
   useEffect(() => {
-    if (window.localStorage.getItem('LoanListFilters')) {
-      let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
-      setFilters((prev) => {
+    if (window.localStorage.getItem('EasyCreditListFilters')) {
+      let filter = JSON.parse(window.localStorage.getItem('EasyCreditListFilters'));
+      setEasyCreditFilters((prev) => {
         // Prevent unnecessary updates
         return JSON.stringify(prev) === JSON.stringify(filter) ? prev : { ...prev, ...filter };
       });
@@ -361,8 +361,8 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
         </Box>
       </Stack>
       <FilterHeader
-        setFilters={setFilters}
-        filters={filters}
+        setEasyCreditFilters={setEasyCreditFilters}
+        filters={easyCreditfilters}
         reload={reload}
         setReload={setReload}
         loading={loading}
@@ -373,7 +373,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
         setPage={setPage}
       />
       {/* <LoanListHeader
-        setFilters={setFilters}
+        setEasyCreditFilters={setEasyCreditFilters}
         filters={filters}
         reload={reload}
         setReload={setReload}
@@ -968,7 +968,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
       )}
 
       {!viewLoading && alignment === 'boardView' && (
-        <KanbanBoard q={q} filters={filters} rowsPerPage={rowsPerPage} />
+        <KanbanBoard q={q} filters={easyCreditfilters} rowsPerPage={rowsPerPage} />
       )}
 
       {/* New application  */}

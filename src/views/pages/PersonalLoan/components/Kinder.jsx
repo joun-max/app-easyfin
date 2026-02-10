@@ -73,6 +73,22 @@ function Kinder({ Mformik }) {
   }, [children]);
 
   useEffect(() => {
+    if (Mformik.values?.isSecondApplicant === false) {
+      let childs = children.map((child, i) => {
+        if (
+          child?.belongsToApplicant === 'ANTRAGSTELLER_2' ||
+          child?.belongsToApplicant === 'BEIDE'
+        ) {
+          child.belongsToApplicant = 'ANTRAGSTELLER_1';
+        }
+        return child;
+      });
+
+      setChildren(childs);
+    }
+  }, [Mformik.values?.isSecondApplicant]);
+
+  useEffect(() => {
     if (Mformik.values?.household?.children && Array.isArray(Mformik.values?.household?.children)) {
       setChildren(Mformik.values?.household?.children);
     }
@@ -86,11 +102,18 @@ function Kinder({ Mformik }) {
 
   const handleEditChild = (i) => {
     setEditChild(i);
-    let child = children[editChild];
+    let child = children[i];
+
     formik.setFieldValue('name', child?.name);
-    formik.setFieldValue('childBenefit', child?.childBenefit);
+    formik.setFieldValue(
+      'childBenefit',
+      child?.childBenefit || child?.childBenefitFor ? true : false
+    );
     formik.setFieldValue('childBenefitFor', child?.childBenefitFor);
-    formik.setFieldValue('isMaintaince', child?.isMaintaince);
+    formik.setFieldValue(
+      'isMaintaince',
+      child?.isMaintaince || child?.monthlyMaintenanceIncome ? true : false
+    );
     formik.setFieldValue('monthlyMaintenanceIncome', child?.monthlyMaintenanceIncome);
     formik.setFieldValue('belongsToApplicant', child?.belongsToApplicant);
     handleDrawerOpen();
@@ -209,24 +232,27 @@ function Kinder({ Mformik }) {
                       </Typography>
                     </FormControl>
                   </Box>
-                  <Box>
-                    <FormControl>
-                      <FormLabel
-                        className="form-label"
-                        sx={{ fontWeight: '400 !important', mb: 2 }}>
-                        Child allowance for Riester
-                      </FormLabel>
-                      <Typography as="p" variant="label1" mt={2}>
-                        {child?.belongsToApplicant === 'ANTRAGSTELLER_1'
-                          ? 'Antragsteller 1'
-                          : child?.belongsToApplicant === 'ANTRAGSTELLER_2'
+                  {Mformik.values?.isSecondApplicant && (
+                    <Box>
+                      <FormControl>
+                        <FormLabel
+                          className="form-label"
+                          sx={{ fontWeight: '400 !important', mb: 2 }}>
+                          Child allowance for Riester
+                        </FormLabel>
+                        <Typography as="p" variant="label1" mt={2}>
+                          {child?.belongsToApplicant === 'ANTRAGSTELLER_1'
                             ? 'Antragsteller 1'
-                            : child?.belongsToApplicant === 'BEIDE'
-                              ? 'Beide'
-                              : '-'}
-                      </Typography>
-                    </FormControl>
-                  </Box>
+                            : child?.belongsToApplicant === 'ANTRAGSTELLER_2'
+                              ? 'Antragsteller 1'
+                              : child?.belongsToApplicant === 'BEIDE'
+                                ? 'Beide'
+                                : '-'}
+                        </Typography>
+                      </FormControl>
+                    </Box>
+                  )}
+
                   <Box>
                     <Stack direction={'row'} gap={1}>
                       <Box>
@@ -279,7 +305,7 @@ function Kinder({ Mformik }) {
       </Box>
       <MuiDrawer open={openDrawer} onClose={handleDrawerClose}>
         <ModalHeader title="Kinder" close={handleDrawerClose} />
-        <KinderForm formik={formik} />
+        <KinderForm formik={formik} isSecondApplicant={Mformik.values?.isSecondApplicant} />
       </MuiDrawer>
     </>
   );
@@ -287,7 +313,7 @@ function Kinder({ Mformik }) {
 
 export default Kinder;
 
-const KinderForm = ({ formik }) => {
+const KinderForm = ({ formik, isSecondApplicant }) => {
   return (
     <form onSubmit={formik.handleSubmit}>
       <FormControl fullWidth sx={{ marginBottom: 5 }}>
@@ -383,21 +409,23 @@ const KinderForm = ({ formik }) => {
           />
         </FormControl>
       )}
+      {isSecondApplicant && (
+        <FormControl fullWidth sx={{ marginBottom: 5 }}>
+          <FormLabel className="form-label" id="Antragsteller">
+            Antragsteller
+          </FormLabel>
+          <MuiToggleButton
+            options={[
+              { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
+              { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
+              { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+            ]}
+            value={formik.values?.belongsToApplicant}
+            onChange={(e) => formik.setFieldValue('belongsToApplicant', e)}
+          />
+        </FormControl>
+      )}
 
-      <FormControl fullWidth sx={{ marginBottom: 5 }}>
-        <FormLabel className="form-label" id="Antragsteller">
-          Antragsteller
-        </FormLabel>
-        <MuiToggleButton
-          options={[
-            { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
-            { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-            { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
-          ]}
-          value={formik.values?.belongsToApplicant}
-          onChange={(e) => formik.setFieldValue('belongsToApplicant', e)}
-        />
-      </FormControl>
       <Box mt={5}>
         <Button variant="contained" type="submit" disabled={formik.isSubmmiting}>
           <Translations text="COMMON.SAVE" />
