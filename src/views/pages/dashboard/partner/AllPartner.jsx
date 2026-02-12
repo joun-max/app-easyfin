@@ -203,7 +203,7 @@ const AllPartners = () => {
         localStorage.setItem('userParentData', ownerData);
         localStorage.setItem('userParentToken', ownerToken);
         localStorage.setItem('userData', JSON.stringify(res.data.user));
-
+        localStorage.removeItem('LoanListFilters');
         localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
         setImpersonated(true);
         setUser({
@@ -401,7 +401,8 @@ const AllPartners = () => {
                   <Icon icon="line-md:phone" width="25" height="25" />
                 </Typography>
               )}
-              {row?.fax && (
+
+              {row?.fax !== 0 && row?.fax && (
                 <Typography
                   as="p"
                   // href={`tel:${row.phone}`}
@@ -479,7 +480,7 @@ const AllPartners = () => {
                       </IconButton>
                     </MenuItem>
                   )}
-                  {row?.fax && (
+                  {row?.fax !== 0 && row?.fax && (
                     <MenuItem
                       sx={{ display: 'flex', justifyContent: 'space-between' }}
                       onClick={(e) => {

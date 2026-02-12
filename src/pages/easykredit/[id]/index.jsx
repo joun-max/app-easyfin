@@ -232,7 +232,7 @@ function Index() {
         </Box>
       </Stack>
 
-      <PersonalLoan setCustomer={setCustomer} />
+      <PersonalLoan setCustomer={setCustomer} customer={customer} />
       <MuiDrawer open={exportSideBar} onClose={closeExportSideBAr} title="Export to Europace">
         <ExportToEuropace
           application={{

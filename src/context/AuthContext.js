@@ -801,6 +801,7 @@ const AuthProvider = ({ children }) => {
     window.localStorage.removeItem('applicationData');
     window.localStorage.removeItem('userParentData');
     window.localStorage.removeItem('userParentToken');
+    window.localStorage.removeItem('LoanListFilters');
     setImpersonated(false);
     window.localStorage.removeItem(authConfig.storageTokenKeyName);
     router.push('/signin');

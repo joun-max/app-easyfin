@@ -196,7 +196,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const getApplications = async (p) => {
     //mock.restore()
     // setLoading(true);
-    console.log('FILTERS', filters);
+   
     try {
       const sentFilters =
         Object.keys(filters).length > 0
@@ -209,7 +209,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
               return acc;
             }, {})
           : {};
-      console.log('SENT FILTERS', sentFilters);
+
       loanApplicationApi(p + 1, q, sentFilters, limit ?? rowsPerPage)
         .then((res) => {
           if (res && res.success) {
@@ -352,7 +352,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     if (window.localStorage.getItem('LoanListFilters')) {
       let filter = JSON.parse(window.localStorage.getItem('LoanListFilters'));
       setFilters((prev) => {
-        console.log('000000000');
         // Prevent unnecessary updates
         return JSON.stringify(prev) === JSON.stringify(filter) ? prev : { ...prev, ...filter };
       });
@@ -362,7 +361,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   useEffect(() => {
     if (limit) setRowsPerPage(limit);
     if (alignment === 'listView') {
-      console.log(111111111111);
       debouncedGetApplications(page);
       // getApplications(page);
     } else {

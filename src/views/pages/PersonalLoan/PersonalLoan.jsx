@@ -27,8 +27,9 @@ import { getEasyCreditLoanApi, saveEasyCreditLoanApi } from '@/services/api/priv
 import { toast } from 'react-toastify';
 import { financinfNeedEnumName } from '@/utils/LoanAppEnums';
 import { trackDiffCredit } from '@/utils/hepler';
+import EasyCreditApplicant2 from './EasyCreditApplicant2';
 
-function PersonalLoan({ setCustomer }) {
+function PersonalLoan({ setCustomer, customer }) {
   const route = useRouter();
   const [loading, setLoading] = useState(true);
   const [saveLoading, setSaveLoading] = useState(false);
@@ -196,7 +197,9 @@ function PersonalLoan({ setCustomer }) {
       let sentData = {
         data: {
           firstApplicant: getChanges?.firstApplicant ?? undefined,
-          secondApplicant: getChanges?.secondApplicant ?? undefined,
+          secondApplicant: values?.isSecondApplicant
+            ? (getChanges?.secondApplicant ?? undefined)
+            : {},
           household: getChanges?.household ?? undefined,
           financingRequirement: getChanges?.financingRequirement ?? undefined
         }
