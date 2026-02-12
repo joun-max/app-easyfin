@@ -54,8 +54,8 @@ const CustomNode = ({ data }) => {
       )}
 
       {/* React Flow handles */}
-      {/* <Handle type="target" position={Position.Top} />
-      <Handle type="source" position={Position.Bottom} /> */}
+      <Handle type="target" position={Position.Top} style={{ opacity: 0 }} />
+      <Handle type="source" position={Position.Bottom} style={{ opacity: 0 }} />
     </div>
   );
 };
