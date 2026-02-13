@@ -49,19 +49,25 @@ import { hasValue, mergeAndShowDifferences, mergeArraysWithDiffrences } from '@/
 import ErrorBoundary from '@/services/ErrorBoundary';
 import { AclSubjectEnum } from '@/configs/acl';
 
-
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
     household: true,
     banking: true
   });
   const [saving, setSaving] = useState(false);
-  const [submitForms, setSubmitForms] = useState(false);
   const [goToTab, setGoToTab] = useState(undefined);
   const route = useRouter();
   const { caseid, integrationid } = route.query;
-  const { applicantData, setApplicantData, formDirty, setFormDirty, importData, setImportData } =
-    useAuth();
+  const {
+    applicantData,
+    setApplicantData,
+    formDirty,
+    setFormDirty,
+    importData,
+    setImportData,
+    submitForms,
+    setSubmitForms
+  } = useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
   const [childNumber, setChildNumber] = useState({});
@@ -137,13 +143,12 @@ function LoanApplication({ id }) {
 
   // function to add child to sate from server
   const setChildren = (data, importD) => {
-   
     if (caseid && integrationid && importD) {
       let serverData = data.households?.['0'].childCapture?.children ?? [];
       let thirdPartyData = importD.households?.['0'].childCapture?.children ?? [];
 
       let mergeData = mergeArraysWithDiffrences(serverData, thirdPartyData);
-     
+
       mergeData.map((child, index) => {
         setIsChild(true);
         const childs = {
@@ -214,6 +219,11 @@ function LoanApplication({ id }) {
     setSubmitForms(true);
   };
 
+  // const removeKeys = (arr, keysToRemove) => {
+  //   return arr.map((obj) =>
+  //     Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)))
+  //   );
+  // };
   const removeKeys = (arr, keysToRemove) => {
     return arr.map((obj) =>
       Object.fromEntries(Object.entries(obj).filter(([key]) => !keysToRemove.includes(key)))
@@ -333,7 +343,6 @@ function LoanApplication({ id }) {
   };
 
   useEffect(() => {
-   
     if (submitForms) {
       setSaving(true);
       setSubmitForms(false);
