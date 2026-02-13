@@ -4452,6 +4452,6 @@ export const childrenBelongTo = {
 export const financinfNeedEnumName = {
   UMSCHULDUNG: 'Umschuldung',
   FAHRZEUGKAUF: 'Fahrzeugkauf',
-  WOHNEN: 'Modernisieren',
-  SONSTIGE_VORHABEN: 'Freie Verwendung'
+  MODERNISIEREN: 'Modernisieren',
+  FREIE_VERWENDUNG: 'Freie Verwendung'
 };

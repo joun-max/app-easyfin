@@ -80,7 +80,6 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
     });
   };
 
-
   const exportToEuropace = async (data) => {
     let accounts = data.account;
     setCheckStatusData([]); // Reset the check status data at the beginning
@@ -101,7 +100,7 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
     // Initialize check state for all accounts
     const initialCheckState = accounts.map(() => false);
     setCheckState(initialCheckState); // Set initial check state for each account
-
+    let accountsNeedingPut = [];
     for (let index = 0; index < accounts.length; index++) {
       let sentData = {
         service: data.service,
@@ -124,7 +123,12 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
             });
 
             if (getDiffrence.message === 'No diffrence') {
-              await exportToEuropaceViaPut();
+              accountsNeedingPut.push({
+                applicationId: data.applicant.id,
+                integrationId: res.data.integrationId,
+                caseId: res.data.caseId
+              });
+
               // Update check state for this account to false (no need for review)
               handleCheckStateChange(index, false);
             } else if (getDiffrence && Object.keys(getDiffrence.data.diffrence).length) {
@@ -197,6 +201,10 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
 
         handleCheckStateChange(index, false); // Set check state to false for accounts with error
       }
+    }
+
+    if (accountsNeedingPut.length > 0) {
+      await exportToEuropaceViaPut(accountsNeedingPut);
     }
 
     // Mark all iterations as completed
@@ -284,93 +292,82 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
     setCheckStatusData(updatedItems);
   };
 
-  const exportToEuropaceViaPut = async () => {
-    if (checkStatusData && checkStatusData.length > 0) {
-      for (let index = 0; index < checkStatusData.length; index++) {
-        setCheckState(false);
-        setUploading(true);
+  const exportToEuropaceViaPut = async (accountsNeedingPut) => {
+    if (!accountsNeedingPut || accountsNeedingPut.length === 0) {
+      toast.error('Nothing found to export');
+      return;
+    }
+
+    setUploading(true);
+
+    for (let index = 0; index < accountsNeedingPut.length; index++) {
+      setCheckState((prev) => prev.map(() => false));
+
+      setExportProgress((prevProgress) => {
+        const newProgress = [...prevProgress];
+        newProgress[index] = {
+          loading: true,
+          success: false,
+          error: null,
+          intigration: {
+            settings: {
+              label: accountsNeedingPut[index].label
+            }
+          }
+        };
+        return newProgress;
+      });
+
+      const sentData = {
+        integration: accountsNeedingPut[index].integrationId,
+        caseId: accountsNeedingPut[index].caseId
+      };
+
+      try {
+        const res = await replaceExportToEuropaceApi(
+          accountsNeedingPut[index].applicationId,
+          sentData
+        );
+
         setExportProgress((prevProgress) => {
           const newProgress = [...prevProgress];
           newProgress[index] = {
-            loading: true,
-            success: false,
-            error: null,
-            intigration: {
-              settings: {
-                label: checkStatusData[index].label
-              }
-            }
+            ...newProgress[index],
+            loading: false,
+            success: !!res?.success,
+            error: res?.success ? null : 'Export failed'
           };
           return newProgress;
         });
-        let sentData = {
-          integration: checkStatusData[index].integrationId,
-          caseId: checkStatusData[index].caseId
-        };
 
-        try {
-          let res = await replaceExportToEuropaceApi(
-            checkStatusData[index].applicationId,
-            sentData
-          );
-          if (res && res.success) {
-            setSaveLoading(false);
-
-            setExportProgress((prevProgress) => {
-              const newProgress = [...prevProgress];
-              newProgress[index] = {
-                ...newProgress[index],
-                loading: false,
-                success: true,
-                error: null
-              };
-              return newProgress;
-            });
-            toast.success('Successfully Exported to europace', {
-              position: toast.POSITION.BOTTOM_LEFT
-            });
-          } else {
-            setSaveLoading(false);
-            setExportProgress((prevProgress) => {
-              const newProgress = [...prevProgress];
-              newProgress[index] = {
-                ...newProgress[index],
-                loading: false,
-                success: false,
-                error: 'Export failed'
-              };
-              return newProgress;
-            });
-            if (res && !res.success && res?.data?.error) {
-              toast.error(res?.data?.error?.message, {
-                position: toast.POSITION.BOTTOM_LEFT
-              });
-            } else {
-              toast.error('Export to europace failed', {
-                position: toast.POSITION.BOTTOM_LEFT
-              });
-            }
-          }
-        } catch (error) {
-          setSaveLoading(false);
-          setExportProgress((prevProgress) => {
-            const newProgress = [...prevProgress];
-            newProgress[index] = {
-              ...newProgress[index],
-              loading: false,
-              success: false,
-              error: JSON.stringify(error)
-            };
-            return newProgress;
+        if (res?.success) {
+          toast.success('Successfully Exported to europace', {
+            position: toast.POSITION.BOTTOM_LEFT
           });
-          toast.error(JSON.stringify(error), {
+        } else {
+          toast.error(res?.data?.error?.message || 'Export to europace failed', {
             position: toast.POSITION.BOTTOM_LEFT
           });
         }
+      } catch (error) {
+        setExportProgress((prevProgress) => {
+          const newProgress = [...prevProgress];
+          newProgress[index] = {
+            ...newProgress[index],
+            loading: false,
+            success: false,
+            error: JSON.stringify(error)
+          };
+          return newProgress;
+        });
+
+        toast.error(JSON.stringify(error), {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
       }
-    } else {
-      toast.error('Nothing found to export');
     }
+
+    setUploading(false);
   };
 
   return (
