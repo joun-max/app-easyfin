@@ -86,11 +86,19 @@ export default function Applicant({ data = {} }) {
         />
         <LabelValue
           label="Einkommen Vorjahr"
-          value={`${financialData?.otherInfo?.prevGrossAnnualIncome} €`}
+          value={
+            financialData?.otherInfo?.prevGrossAnnualIncome
+              ? `${financialData?.otherInfo?.prevGrossAnnualIncome} €`
+              : '-'
+          }
         />
         <LabelValue
           label="Einkommen aktuelles Jahr"
-          value={`${financialData?.otherInfo?.grossAnnualIncomeExpected} €`}
+          value={
+            financialData?.otherInfo?.grossAnnualIncomeExpected
+              ? `${financialData?.otherInfo?.grossAnnualIncomeExpected} €`
+              : '-'
+          }
         />
       </Grid>
 
@@ -206,15 +214,27 @@ export default function Applicant({ data = {} }) {
         />
         <LabelValue
           label="Gesetzliche Rente"
-          value={`${financialData?.occupation?.situationAfterRetirement?.statutoryPensionMonthly} €`}
+          value={
+            financialData?.occupation?.situationAfterRetirement?.statutoryPensionMonthly
+              ? `${financialData?.occupation?.situationAfterRetirement?.statutoryPensionMonthly} €`
+              : '-'
+          }
         />
         <LabelValue
           label="Private Rente"
-          value={`${financialData?.occupation?.situationAfterRetirement?.privatePensionMonthly} €`}
+          value={
+            financialData?.occupation?.situationAfterRetirement?.privatePensionMonthly
+              ? `${financialData?.occupation?.situationAfterRetirement?.privatePensionMonthly} €`
+              : '-'
+          }
         />
         <LabelValue
           label="Sonstiges Einkommen"
-          value={`${financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly} €`}
+          value={
+            financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly
+              ? `${financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly} €`
+              : '-'
+          }
         />
       </Grid>
     </Paper>

@@ -34,7 +34,6 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
   const [customerId, setCustomerId] = useState(null);
 
   const createCustomer = async (data, key) => {
-    console.log(data?.personData?.person?.dob);
     try {
       if (key === 1) {
         setLoading1(true);
@@ -126,7 +125,9 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
       let cid = null;
 
       if (!details?.customerId) {
-        cid = createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1);
+        let res = await createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1);
+
+        cid = res;
       }
 
       if (cid || details?.customerId)
@@ -167,7 +168,7 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
         </Button>
       </Stack>
-      {console.log(rawData)}
+
       <Grid container spacing={2}>
         <Grid item xs={12} sm={6}>
           <Stack direction={'row'} gap={5}>
