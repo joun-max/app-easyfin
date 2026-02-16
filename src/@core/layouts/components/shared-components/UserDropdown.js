@@ -97,6 +97,7 @@ const UserDropdown = (props) => {
   };
 
   const accountType = (u) => {
+    console.log('USER', u);
     if (u?.roleData?.role === UserRoleEnum.MAKLER) {
       return 'Finanzmakler';
     }

@@ -13,6 +13,7 @@ import Image from 'next/image';
 import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
+import { switchDashboard } from '@/services/api/private';
 
 const RolesCard = ({ role, reload, active }) => {
   const route = useRouter();
@@ -25,11 +26,12 @@ const RolesCard = ({ role, reload, active }) => {
   };
 
   const switchAccounthandler = async (roleid) => {
+    debugger;
     setLoading(true);
     try {
-      let res = await switchAccount(roleid);
+      let res = await switchDashboard(roleid);
       if (res && res.success) {
-        route.push('/dashboard');
+        window.location.href = '/dashboard';
       } else {
         route.push('/');
       }
