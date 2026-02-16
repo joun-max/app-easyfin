@@ -14,7 +14,7 @@ const navigation = () => {
     },
     {
       title: 'MENU.LOAN_APPLICATION',
-      path: '/partner/applicants',
+      path: '/easybaufi',
       icon: 'ep:list',
       view: 'ALL',
       subject: AclSubjectEnum.LOAN_APPLICATIONS

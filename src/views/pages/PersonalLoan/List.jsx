@@ -776,7 +776,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                                   Export to europace
                                 </MenuItem>
                                 <Link
-                                  href={`/partner/loan-application/${row.id}/export/list`}
+                                  href={`/easybaufi/${row.id}/export/list`}
                                   style={{ display: 'block' }}>
                                   <MenuItem
                                     sx={{ paddingLeft: '0.6rem' }}

@@ -146,7 +146,7 @@ function EuropaseImport({
             setReload((prev) => !prev);
           } else {
             setReload((prev) => !prev);
-            // router.push('/partner/applicants');
+            // router.push('/easybaufi');
           }
         } else {
           setSaveLoading(false);

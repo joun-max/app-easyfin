@@ -568,7 +568,7 @@ const NoOfferUI = ({
             Für diesen Fall wurden keine Angebote erstellt/gespeichert. Um die Dokumentenliste
             anzuzeigen, erstellen Sie bitte ein Angebot für den Fall.
           </Text>
-          <Link href={`/partner/loan-application/${id}`} style={{ textAlign: 'center' }}>
+          <Link href={`/easybaufi/${id}`} style={{ textAlign: 'center' }}>
             <Button mt={16}>Zum Fall zurückkehren</Button>
           </Link>
         </>

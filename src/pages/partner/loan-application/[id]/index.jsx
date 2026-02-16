@@ -480,7 +480,7 @@ function LoanApplication({ id }) {
     if (submitForms && Object.keys(changesData).length > 0) {
       setSaving(true);
       setSubmitForms(false);
-      
+
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
           if (res.success) {
@@ -493,7 +493,7 @@ function LoanApplication({ id }) {
               replaceExportToEuropaceApi(id, sentData)
                 .then((res) => {
                   if (res && res.success) {
-                    route.push('/partner/applicants');
+                    route.push('/easybaufi');
                   } else {
                     toast.error('Failed to export');
                   }
@@ -551,7 +551,7 @@ function LoanApplication({ id }) {
         setDeleteConfermation(false);
         setLoading(false);
         toast.success('Successfully deleted the loan application');
-        route.push('/partner/applicants');
+        route.push('/easybaufi');
       } else {
         setLoading(false);
 
@@ -570,7 +570,7 @@ function LoanApplication({ id }) {
       if (res && res.success) {
         setLoading(false);
         toast.success('Successfully archive the loan application');
-        route.push('/partner/applicants');
+        route.push('/easybaufi');
       } else {
         toast.error('Failed to archive loan application');
       }
@@ -659,9 +659,7 @@ function LoanApplication({ id }) {
                     <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
                     europace
                   </MenuItem>
-                  <Link
-                    href={`/partner/loan-application/${id}/export/list`}
-                    style={{ display: 'block' }}>
+                  <Link href={`/easybaufi/${id}/export/list`} style={{ display: 'block' }}>
                     <MenuItem
                       onClick={(e) => {
                         handleActionClose(id, e);

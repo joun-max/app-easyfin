@@ -97,6 +97,8 @@ const LoanListHeader = (props) => {
 
   useEffect(() => {
     getEuropaceAccountList();
+  }, []);
+  useEffect(() => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
   }, [router.query]);
@@ -114,7 +116,9 @@ const LoanListHeader = (props) => {
     if (val) {
       setSearchQuery(val);
       setClearSearch(false);
-      searchGlobal(val);
+      if (val.length >= 3) {
+        searchGlobal(val);
+      }
     } else {
       setSearchQuery(val);
       setClearSearch(false);
@@ -583,7 +587,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             </FormHelperText>
           </FormControl>
         </FormControl>
-     
+
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             Stage
@@ -596,7 +600,11 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             <Select name="stage" value={formik.values.stage} onChange={formik.handleChange}>
               {LoanAppStagesEnum &&
                 Object.keys(LoanAppStagesEnum).map((st) => {
-                  return <MenuItem value={st} key={st}>{LoanAppStagesEnum[st]}</MenuItem>;
+                  return (
+                    <MenuItem value={st} key={st}>
+                      {LoanAppStagesEnum[st]}
+                    </MenuItem>
+                  );
                 })}
             </Select>
             <FormHelperText className="form_error_absolute">

@@ -58,7 +58,7 @@ function index(props) {
 
   const nextStep = (loanId) => {
     if (step == 1) {
-      router.push(`/partner/loan-application/${loanId}`);
+      router.push(`/easybaufi/${loanId}`);
     } else {
       setStep((prev) => ++prev);
     }
@@ -151,7 +151,7 @@ function index(props) {
                             color={'primary.main'}
                             sx={{ position: 'relative', width: 'fit-content' }}>
                             <Link
-                              href={`/partner/loan-application/${row.id}`}
+                              href={`/easybaufi/${row.id}`}
                               target="_blank"
                               rel="noopener noreferrer">
                               {row.caseId}

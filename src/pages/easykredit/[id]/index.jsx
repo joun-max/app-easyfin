@@ -119,7 +119,7 @@ function Index() {
             }}>
             <MenuItem onClick={exportToEuropace}>Export to Europace</MenuItem>
 
-            <Link href={`/partner/loan-application/${id}/export/list`} style={{ display: 'block' }}>
+            <Link href={`/easybaufi/${id}/export/list`} style={{ display: 'block' }}>
               <MenuItem
                 sx={{ paddingLeft: '0.6rem' }}
                 onClick={(e) => {

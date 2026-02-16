@@ -607,7 +607,7 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
                       </Button>
 
                       <Link
-                        href={`/partner/loan-application/${application?.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}
+                        href={`/easybaufi/${application?.id}/export?caseid=${caseId}&integrationid=${data.integrationId}`}
                         target="_blank"
                         rel="noopener noreferrer">
                         <Button
