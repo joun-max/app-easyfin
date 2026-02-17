@@ -789,7 +789,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                           </Link>
                         ) : (
                           <Link
-                            href={`/partner/${row?.roleId}/details`}
+                            href={`/partner/${row?.advisorId}/details`}
                             target="_blank"
                             rel="noopener noreferrer"
                             sx={{ '&:hover': { textDecoration: 'underline' } }}>

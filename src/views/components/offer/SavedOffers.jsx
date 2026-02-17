@@ -20,7 +20,8 @@ import {
   Backdrop,
   Fade,
   Button,
-  CircularProgress
+  CircularProgress,
+  Icon
 } from '@mui/material';
 import Image from 'next/image';
 import { FormatNumber } from '@/utils/Formator';
@@ -247,6 +248,21 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
                   d="m16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
               </svg>
             </IconButton>
+            <Box>
+              <Link href={`/manage/documents/${applicationId}?offerId=${row?.id}`}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}>
+                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"></path>
+                    <path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"></path>
+                  </g>
+                </svg>
+              </Link>
+            </Box>
           </Stack>
         );
       }
@@ -418,7 +434,6 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
         <TableCell>
           <Stack direction={'column'}>
             <Typography variant="label1" as="p">
-              {console.log(row)}
               {row?.pool?.label}
             </Typography>
             <Typography variant="label4" as="p" sx={{ fontSize: '12px' }}>
@@ -507,6 +522,25 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
                   d="m16 2l-4.55 9.22l-10.17 1.47l7.36 7.18L6.9 30l9.1-4.78L25.1 30l-1.74-10.13l7.36-7.17l-10.17-1.48Z"></path>
               </svg>
             </IconButton>
+            <Box>
+              <IconButton
+                onClick={() => {
+                  handleOpen(row);
+                }}
+                size="small">
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}>
+                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"></path>
+                    <path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"></path>
+                  </g>
+                </svg>
+              </IconButton>
+            </Box>
           </Stack>
         </TableCell>
       </TableRow>
