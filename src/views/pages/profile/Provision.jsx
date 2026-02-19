@@ -30,6 +30,7 @@ import Banks from './Banks';
 import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 
 const Provision = ({ profileData, user, profileId, disabled }) => {
   const [loading, setLoading] = useState(false);
@@ -177,33 +178,46 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
     }
     try {
       setFileLoader(true);
-      let formData = new FormData();
-      formData.append('forumStatusProof', file);
-      let res = await uploadForumStatus(profileId, formData);
+      let key = `media/partner/forumStatusProof/${Date.now().toString()}`;
+      let contentType = file?.type;
+      let type = 'PARTNER_DOCUMENT';
 
-      if (res && res.success) {
-        // Success feedback to user
-        setForumnDoc(res.data.file);
-        toast.success('Erfolgreich hochgeladen ', {
-          position: toast.POSITION.BOTTOM_LEFT
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
         });
-        setFileLoader(false);
-      } else if (res.code === 400) {
-        // Bad request handling
-        toast.error('Ungültige Daten übermittelt', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      } else if (res.code === 401) {
-        // Unauthorized error
-        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadForumStatus(profileId, {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          });
+          if (res && res?.success) {
+            setForumnDoc(res.data.file);
+            toast.success('Erfolgreich hochgeladen ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+            setFileLoader(false);
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        // Handle other status codes
-        toast.error('Profilaktualisierung fehlgeschlagen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+        toast.error('Failed to get aws signed URL');
       }
+
       setFileLoader(false);
     } catch (err) {
       setFileLoader(false);
@@ -260,33 +274,46 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
     }
     try {
       setFileLoaderF(true);
-      let formData = new FormData();
-      formData.append('baufinexStatusProof', file);
-      let res = await uploadBaufinexStatus(profileId, formData);
+      let key = `media/partner/baufinexStatusProof/${Date.now().toString()}`;
+      let contentType = file?.type;
+      let type = 'PARTNER_DOCUMENT';
 
-      if (res && res.success) {
-        // Success feedback to user
-        setBaufixDoc(res.data.file);
-        toast.success('Erfolgreich hochgeladen ', {
-          position: toast.POSITION.BOTTOM_LEFT
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
         });
-        setFileLoaderF(false);
-      } else if (res.code === 400) {
-        // Bad request handling
-        toast.error('Ungültige Daten übermittelt', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      } else if (res.code === 401) {
-        // Unauthorized error
-        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadBaufinexStatus(profileId, {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          });
+          if (res && res?.success) {
+            setForumnDoc(res.data.file);
+            toast.success('Erfolgreich hochgeladen ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+            setFileLoader(false);
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        // Handle other status codes
-        toast.error('Profilaktualisierung fehlgeschlagen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+        toast.error('Failed to get aws signed URL');
       }
+
       setFileLoaderF(false);
     } catch (err) {
       setFileLoaderF(false);

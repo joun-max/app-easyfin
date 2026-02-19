@@ -44,9 +44,14 @@ import {
   updateProfilePicture
 } from '@/services/api/private/profile';
 import { LoadingButton } from '@mui/lab';
+import configs from '@/configs/config';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
+import { useAuth } from '@/hooks/useAuth';
 
 function ProfileForm({ profileData = null, user, profileId, disabled }) {
+  const { setUser } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [profileUploading, setProfileUploading] = useState(false);
   const [profileImage, setProfileImage] = useState(null);
   const schema = yup.object().shape({
     firstName: yup.string().required(errorTransaltion.required),
@@ -167,40 +172,67 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
     }
 
     // Check file size (max 2MB for example)
-    const maxSizeInMB = 25;
-    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
-    if (file.size > maxSizeInBytes) {
-      toast.error(`File size exceeds ${maxSizeInMB} MB.`);
+
+    if (file.size > configs.maxFileSizeInKB) {
+      toast.error(`File size exceeds ${configs.maxFileSizeInKB} MB.`);
       return;
     }
     try {
       setLoading(true);
-      let formData = new FormData();
-      formData.append('avatar', file);
-      let res = await updateProfilePicture(profileId, formData);
-      if (res && res.success) {
-        // Success feedback to user
-        if (res?.data?.file?.viewUrl) setProfileImage(res?.data?.file);
-        toast.success('Profile updated successfully', {
-          position: toast.POSITION.BOTTOM_LEFT
+      setProfileUploading(true);
+
+      let key = `media/avatars/${Date.now().toString()}`;
+      let contentType = file?.type;
+      let type = 'AVATAR';
+
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
         });
-        setLoading(false);
-      } else if (res.code === 400) {
-        // Bad request handling
-        toast.error('Invalid data submitted', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      } else if (res.code === 401) {
-        // Unauthorized error
-        toast.error('You are not authorized to perform this action', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+
+        if (upload && upload?.status === 200) {
+          let res = await updateProfilePicture(profileId, {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          });
+          if (res && res?.success) {
+            if (res?.data?.file?.viewUrl) {
+              setProfileImage(res?.data?.file);
+              setUser((prev) => ({
+                ...prev,
+                avatar: {
+                  _id: res?.data?.file?.id,
+                  name: res?.data?.file?.name,
+                  path: key,
+                  url: res?.data?.file?.viewUrl,
+                  id: res?.data?.file?.id
+                }
+              }));
+            }
+            toast.success('Profile updated successfully', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+            setLoading(false);
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        // Handle other status codes
-        toast.error('Profile update failed', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+        toast.error('Failed to get aws signed URL');
       }
+
       setLoading(false);
     } catch (err) {
       if (err.response && err.response.status === 500) {
@@ -227,6 +259,9 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
 
       // Log error details for debugging
       console.error('Error details:', err);
+    } finally {
+      setProfileUploading(false);
+      setLoading(false);
     }
     e.target.value = '';
   };
@@ -374,7 +409,7 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
                     position: 'relative',
                     padding: '10px'
                   }}>
-                  {profileImage ? (
+                  {profileImage && !profileUploading ? (
                     <>
                       <Image
                         src={
@@ -420,12 +455,17 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
                     </>
                   ) : (
                     <>
-                      {loading && (
+                      {profileUploading && (
                         <Stack direction="column" justifyContent="center" alignItems="center">
-                          <CircularProgress />
+                          <Skeleton
+                            animation="wave"
+                            width={'140px'}
+                            height={'130px'}
+                            sx={{ transform: 'scale(1)' }}
+                          />
                         </Stack>
                       )}
-                      {!loading && (
+                      {!profileImage && !profileUploading && (
                         <Image
                           src={DefaultProfile}
                           fill={1}

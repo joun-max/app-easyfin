@@ -20,15 +20,18 @@ import * as yup from 'yup';
 import { useFormik } from 'formik';
 import {
   saveBasicInfo,
+  uploadBusinessRegistrationDoc,
   uploadCreditScore,
   uploadInsuranceDoc,
   uploadPhotoIdDoc,
   uploadPoliceCertificate,
+  uploadProof34iDoc,
   uploadTradeRegisterDoc
 } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import e from 'cors';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState({
@@ -139,19 +142,41 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           creditScore: { ...prev?.creditScore, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('creditScoreDoc', file);
-        let res = await uploadCreditScore(profileId, formData);
+        let key = `media/partner/crscdoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Schufaauskunft Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadCreditScore(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              toast.success('Schufaauskunft Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Schufaauskunft kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -185,19 +210,41 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           policeCertificate: { ...prev?.policeCertificate, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('criminalRecordDoc', file);
-        let res = await uploadPoliceCertificate(profileId, formData);
+        let key = `media/partner/crrcdoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Polizeiliches Führungszeugnis Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadPoliceCertificate(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              toast.success('Polizeiliches Führungszeugnis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Polizeiliches Führungszeugnis kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -230,19 +277,41 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           centralBusiness: { ...prev?.centralBusiness, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('tradeRegisterDoc', file);
-        let res = await uploadTradeRegisterDoc(profileId, formData);
+        let key = `media/partner/trdregdoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Gewerbezentralregister Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadTradeRegisterDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              toast.success('Personalausweis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Gewerbezentralregister kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -275,19 +344,41 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           personId: { ...prev?.personId, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('photoIdDoc', file);
-        let res = await uploadPhotoIdDoc(profileId, formData);
+        let key = `media/partner/phtoiddoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Personalausweis Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadPhotoIdDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              toast.success('Personalausweis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Personalausweis kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -320,19 +411,41 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           insurance: { ...prev?.insurance, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('insuranceDoc', file);
-        let res = await uploadInsuranceDoc(profileId, formData);
+        let key = `media/partner/insuredoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Vermögensschadenhaftpflichtversicherung Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadInsuranceDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              toast.success('Vermögensschadenhaftpflichtversicherung Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Vermögensschadenhaftpflichtversicherung kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -365,19 +478,41 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           proof34iDoc: { ...prev?.proof34iDoc, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('proof34iDoc', file);
-        let res = await uploadInsuranceDoc(profileId, formData);
+        let key = `media/partner/proof34i/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Eintragungsnachweis 34i Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadProof34iDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              toast.success('Personalausweis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Eintragungsnachweis 34i kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -411,19 +546,41 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('businessRegistrationDoc', file);
-        let res = await uploadInsuranceDoc(profileId, formData);
+        let key = `media/partner/businessRegistration/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Eintragungsnachweis 34i Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadBusinessRegistrationDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              toast.success('Eintragungsnachweis 34i Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Eintragungsnachweis 34i kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -1002,7 +1159,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               <Box>
                 <Stack direction="row" alignItems={'center'} gap={4}>
                   <Box>
-                    <label htmlFor="insurance-upload">
+                    <label htmlFor="proof-upload">
                       <Button
                         variant="outlined"
                         component="span"
@@ -1032,8 +1189,8 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                       disabled={uploading?.proof34iDoc?.loading}
                       type="file"
                       accept="image/jpg,image/png,image/jpeg,image/webp,application/pdf"
-                      onChange={saveInsurance}
-                      id="insurance-upload"
+                      onChange={saveProof34i}
+                      id="proof-upload"
                       style={{ display: 'none' }}
                       ref={inputRef}
                     />
@@ -1082,7 +1239,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               <Box>
                 <Stack direction="row" alignItems={'center'} gap={4}>
                   <Box>
-                    <label htmlFor="insurance-upload">
+                    <label htmlFor="registration-upload">
                       <Button
                         variant="outlined"
                         component="span"
@@ -1112,8 +1269,8 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                       disabled={uploading?.businessRegistrationDoc?.loading}
                       type="file"
                       accept="image/jpg,image/png,image/jpeg,image/webp,application/pdf"
-                      onChange={saveInsurance}
-                      id="insurance-upload"
+                      onChange={saveBusinessRegistration}
+                      id="registration-upload"
                       style={{ display: 'none' }}
                       ref={inputRef}
                     />

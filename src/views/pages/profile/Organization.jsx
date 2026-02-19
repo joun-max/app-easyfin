@@ -41,7 +41,8 @@ import Image from 'next/image';
 import DefaultLogo from '@/images/default/defaultLogo.svg';
 import DefaultImage from '@/images/default/buildingimage.svg';
 import { CsFormLabel, CsTextField } from '@/@core/components/styledComponents';
-
+import configs from '@/configs/config';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 // import { setLocale } from 'yup';
 
 const Organization = ({ profileData, user, profileId, disabled }) => {
@@ -242,34 +243,44 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
     }
     try {
       setFileUploading((prev) => ({ ...prev, icon: true }));
-      let formData = new FormData();
-      formData.append('companyIcon', file);
-      let res = await uploadCompanyIcon(profileId, formData);
+      let key = `media/partner/companyLogos/${Date.now().toString()}`;
+      let contentType = file?.type;
+      let type = 'LOGO';
 
-      if (res && res.success) {
-        // Success feedback to user
-        setIcon(res.data.file);
-        toast.success('Erfolgreich hochgeladen ', {
-          position: toast.POSITION.BOTTOM_LEFT
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
         });
-        setFileUploading((prev) => ({ ...prev, icon: false }));
-      } else if (res.code === 400) {
-        // Bad request handling
-        toast.error('Ungültige Daten übermittelt', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      } else if (res.code === 401) {
-        // Unauthorized error
-        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadCompanyIcon(profileId, {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          });
+          if (res && res?.success) {
+            setIcon(res.data.file);
+            toast.success('Erfolgreich hochgeladen ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        // Handle other status codes
-        toast.error('Profilaktualisierung fehlgeschlagen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+        toast.error('Failed to get aws signed URL');
       }
-      setFileUploading((prev) => ({ ...prev, icon: false }));
     } catch (err) {
       setFileUploading((prev) => ({ ...prev, icon: false }));
       if (err.response && err.response.status === 500) {
@@ -296,6 +307,8 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
 
       // Log error details for debugging
       console.error('Error details:', err);
+    } finally {
+      setFileUploading((prev) => ({ ...prev, icon: false }));
     }
     e.target.value = '';
   };
@@ -316,42 +329,52 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       return;
     }
 
-    // Check file size (max 2MB for example)
-    const maxSizeInMB = 25;
-    const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
-    if (file.size > maxSizeInBytes) {
-      toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+    if (file.size > configs.maxFileSizeInKB) {
+      toast.error(`File size exceeds ${configs.maxFileSizeInKB} MB.`);
       return;
     }
     try {
       setFileUploading((prev) => ({ ...prev, logo: true }));
-      let formData = new FormData();
-      formData.append('companyLogo', file);
-      let res = await uploadCompanyLogo(profileId, formData);
 
-      if (res && res.success) {
-        // Success feedback to user
-        setLogo(res.data.file);
-        toast.success('Erfolgreich hochgeladen ', {
-          position: toast.POSITION.BOTTOM_LEFT
+      let key = `media/partner/companyLogos/${Date.now().toString()}`;
+      let contentType = file?.type;
+      let type = 'LOGO';
+
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
         });
-        setFileUploading((prev) => ({ ...prev, logo: false }));
-      } else if (res.code === 400) {
-        // Bad request handling
-        toast.error('Ungültige Daten übermittelt', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      } else if (res.code === 401) {
-        // Unauthorized error
-        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadCompanyLogo(profileId, {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          });
+          if (res && res?.success) {
+            setLogo(res.data.file);
+            toast.success('Erfolgreich hochgeladen ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        // Handle other status codes
-        toast.error('Profilaktualisierung fehlgeschlagen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+        toast.error('Failed to get aws signed URL');
       }
+
       setFileUploading((prev) => ({ ...prev, logo: false }));
     } catch (err) {
       setFileUploading((prev) => ({ ...prev, logo: false }));
@@ -379,6 +402,8 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
 
       // Log error details for debugging
       console.error('Error details:', err);
+    } finally {
+      setFileUploading((prev) => ({ ...prev, logo: false }));
     }
     e.target.value = '';
   };
@@ -407,35 +432,48 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
       return;
     }
+
     try {
       setFileUploading((prev) => ({ ...prev, building: true }));
-      let formData = new FormData();
-      formData.append('buildingImage', file);
-      let res = await uploadBuildingPicture(profileId, formData);
+      let key = `media/partner/companyLogos/${Date.now().toString()}`;
+      let contentType = file?.type;
+      let type = 'LOGO';
 
-      if (res && res.success) {
-        // Success feedback to user
-        setBuildingImage(res.data.file);
-        toast.success('Erfolgreich hochgeladen ', {
-          position: toast.POSITION.BOTTOM_LEFT
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
         });
-        setFileUploading((prev) => ({ ...prev, building: false }));
-      } else if (res.code === 400) {
-        // Bad request handling
-        toast.error('Ungültige Daten übermittelt', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      } else if (res.code === 401) {
-        // Unauthorized error
-        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadBuildingPicture(profileId, {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          });
+          if (res && res?.success) {
+            setBuildingImage(res.data.file);
+            toast.success('Erfolgreich hochgeladen ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        // Handle other status codes
-        toast.error('Profilaktualisierung fehlgeschlagen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+        toast.error('Failed to get aws signed URL');
       }
+
       setFileUploading((prev) => ({ ...prev, building: false }));
     } catch (err) {
       setFileUploading((prev) => ({ ...prev, building: false }));
@@ -463,6 +501,8 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
 
       // Log error details for debugging
       console.error('Error details:', err);
+    } finally {
+      setFileUploading((prev) => ({ ...prev, building: false }));
     }
     e.target.value = '';
   };

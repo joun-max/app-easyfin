@@ -15,6 +15,7 @@ import {
 } from '@mui/material';
 import { uploadProvisionDoc } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 
 const Banks = ({ editBank, editIndex, update, saveNew, data, profileId }) => {
   const initialValue = {
@@ -107,34 +108,46 @@ const Banks = ({ editBank, editIndex, update, saveNew, data, profileId }) => {
     }
     try {
       setFileLoader(true);
-      let formData = new FormData();
-      formData.append('currentProvisionProof', file);
-      let res = await uploadProvisionDoc(profileId, formData);
+      let key = `media/partner/provisionProof/${Date.now().toString()}`;
+      let contentType = file?.type;
+      let type = 'PARTNER_DOCUMENT';
 
-      if (res && res.success) {
-        // Success feedback to user
-        setDocName(res?.data?.file?.name);
-        formik.setFieldValue('currentProvisionProof', res.data?.file ?? null);
-        toast.success('Erfolgreich hochgeladen ', {
-          position: toast.POSITION.BOTTOM_LEFT
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+      
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
         });
-        setFileLoader(false);
-      } else if (res.code === 400) {
-        // Bad request handling
-        toast.error('Ungültige Daten übermittelt', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
-      } else if (res.code === 401) {
-        // Unauthorized error
-        toast.error('Sie sind nicht berechtigt, diese Aktion durchzuführen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadProvisionDoc(profileId, {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          });
+          if (res && res?.success) {
+            setDocName(res?.data?.file?.name);
+            formik.setFieldValue('currentProvisionProof', res.data?.file ?? null);
+            toast.success('Erfolgreich hochgeladen ', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        // Handle other status codes
-        toast.error('Profilaktualisierung fehlgeschlagen', {
-          position: toast.POSITION.BOTTOM_LEFT
-        });
+        toast.error('Failed to get aws signed URL');
       }
+
       setFileLoader(false);
     } catch (err) {
       setFileLoader(false);
@@ -168,7 +181,6 @@ const Banks = ({ editBank, editIndex, update, saveNew, data, profileId }) => {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" mb={1}>

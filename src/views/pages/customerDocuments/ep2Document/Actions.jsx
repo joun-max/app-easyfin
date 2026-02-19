@@ -7,6 +7,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { categories } from '@/data/catalog';
 import styles from '@/styles/pages/main.module.css';
 import classes from '@/styles/components/manTineTab.module.css';
+import configs from '@/configs/config';
 import {
   Box,
   Button,
@@ -43,6 +44,7 @@ import Slot from '@/views/components/atom/Slot';
 import { useRouter } from 'next/router';
 import ArrowTransfer from '@/views/components/atom/ArrowTransfer';
 import { Icon } from '@iconify/react';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 // import Image from 'next/image';
 const Actions = ({ activeDocumetSlot, slotCategories, activeDocument, moveSinglePageBtnRef }) => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -632,25 +634,52 @@ const Attachment = ({ activeDocumetSlot }) => {
         toast.error('Incorrect file type(accepts PNG,JPEG,JPG)');
         return false;
       }
+      if (file?.size > configs.maxFileSizeInKB) {
+        toast.error('File size is too large. max size 25MB');
+        return false;
+      }
 
-      let formData = new FormData();
-      formData.append('documentSlotActionSample', file);
-
-      updateSlotDocument(formData);
+      updateSlotDocument(file);
     }
   };
 
   const updateSlotDocument = async (formData) => {
     try {
       setLoading(true);
-      let res = await uploadActionFile(activeDocumetSlot?.documentSlot?.id, formData, (percent) => {
-        setUploadProgress(percent);
-      }); // TODO: dynamic companyid from user logging details
+      let key = `media/${user?.roleData?.companyId}/cases/${id}/document/${Date.now().toString()}`;
+      let contentType = formData?.type;
+      let type = 'BANK_DOCUMENT';
 
-      if (res && res?.data?.success && !res?.data?.error) {
-        toast.success('Updated successfully');
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: formData,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
+        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadActionFile(activeDocumetSlot?.documentSlot?.id, {
+            name: formData.name,
+            path: key,
+            fileSize: formData.size,
+            fileType: formData?.type
+          });
+          if (res && res?.data?.success) {
+            toast.success('Updated successfully');
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        toast.error(res?.data?.error?.message || 'Failed to upload attachment');
+        toast.error('Failed to get aws signed URL');
       }
     } catch (error) {
       toast.error(error?.message || error);

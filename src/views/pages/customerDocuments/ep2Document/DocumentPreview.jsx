@@ -26,6 +26,9 @@ import { Backdrop, CircularProgress } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFetchLoading, setPageDocuments, setUploadLoading } from '@/redux/slices/documentSlice';
 import { useRouter } from 'next/router';
+import configs from '@/configs/config';
+import { useAuth } from '@/hooks/useAuth';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 
 const DocumentPreview = ({
   // documents,
@@ -34,6 +37,7 @@ const DocumentPreview = ({
   activeCustomerSlotItem,
   setCustomerDocumentList
 }) => {
+  const { user } = useAuth();
   const router = useRouter();
   const { id } = router.query;
   const [loading, setLoading] = useState(false);
@@ -113,17 +117,20 @@ const DocumentPreview = ({
       toast.error("Unsupported file (only accepts 'jpg','jpeg','png','pdf')");
     }
 
+    if (files[0].size > configs.maxFileSizeInKB) {
+      toast.error('File size is too large. max size 25MB');
+      return false;
+    }
+
     if (activeCustomerSlotItem && files && files.length > 0) {
-      let formData = new FormData();
-      formData.append('documentCaseId', files[0]);
       setIsDraggingFile(false);
-      uploadSlotDocument(formData);
+      uploadSlotDocument(files[0]);
     }
     if (!activeCustomerSlotItem && files && files.length > 0) {
       let formData = new FormData();
-      formData.append('documentCaseId', files[0]);
+
       setIsDraggingFile(false);
-      uploadToCase(formData);
+      uploadToCase(files[0]);
     }
     setIsDraggingFile(false);
     // process files
@@ -146,23 +153,51 @@ const DocumentPreview = ({
   const uploadSlotDocument = async (formData) => {
     dispatch(setUploadLoading(true));
     try {
+      if (!activeCustomerSlotItem) {
+        return false;
+      }
       setLoading(true);
-      if (activeCustomerSlotItem) {
-        let res = await uploadSlotDocumentApi(
-          activeCustomerSlotItem?.documentSlot?.caseId,
-          activeCustomerSlotItem?.documentSlot?.id,
-          formData
-        ); // TODO: dynamic companyid from user logging details
 
-        if (res && res?.data?.success && !res?.data?.error) {
-          setIsDocument(false);
-          dispatch(setFetchLoading(true));
-          toast.success('Updated successfully');
+      let key = `media/${user?.roleData?.companyId}/cases/${id}/document/${Date.now().toString()}`;
+      let contentType = formData?.type;
+      let type = 'BANK_DOCUMENT';
+
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: formData,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
+        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadSlotDocumentApi(
+            activeCustomerSlotItem?.documentSlot?.caseId,
+            activeCustomerSlotItem?.documentSlot?.id,
+            {
+              name: formData.name,
+              path: key,
+              fileSize: formData.size,
+              fileType: formData?.type
+            }
+          );
+          if (res && res?.data?.success) {
+            setIsDocument(false);
+            dispatch(setFetchLoading(true));
+            toast.success('Successfully Uploaded');
+          } else {
+            toast.error('Failed to save media');
+          }
         } else {
-          toast.error(res?.data?.error?.message || 'Failed to upload attachment');
+          toast.error('Failed to upload document');
         }
       } else {
-        toast.info('Document not selected');
+        toast.error('Failed to get aws signed URL');
       }
     } catch (error) {
       toast.error(error?.message || error);
@@ -174,18 +209,45 @@ const DocumentPreview = ({
   };
 
   const uploadToCase = async (formData) => {
-    setLoading(true);
     try {
-      let res = await uploadFileToCaseId(id, formData, (percent) => {
-        setUploadProgress(percent);
+      setLoading(true);
+
+      let key = `media/${user?.roleData?.companyId}/cases/${id}/document/${Date.now().toString()}`;
+      let contentType = formData?.type;
+      let type = 'BANK_DOCUMENT';
+
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
       });
-      if (res && res?.data?.success && !res?.data?.error) {
-        dispatch(setFetchLoading(true));
-        toast.success('Successfully Uploaded');
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: formData,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
+        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadFileToCaseId(id, {
+            name: formData.name,
+            path: key,
+            fileSize: formData.size,
+            fileType: formData?.type
+          });
+          if (res && res?.data?.success) {
+            dispatch(setFetchLoading(true));
+            toast.success('Successfully Uploaded');
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        toast.error(res?.data?.error?.message || 'Failed to upload files');
+        toast.error('Failed to get aws signed URL');
       }
-      // dispatch(setUploadLoading(false));
     } catch (error) {
       toast.error(error);
     } finally {
@@ -385,7 +447,6 @@ const DocumentPreview = ({
               items={documents && Array.isArray(documents) && documents.map((doc) => doc.id)}
               strategy={rectSortingStrategy}>
               <div
-              
                 className={Styles.doc_pages_view}
                 style={{
                   gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
@@ -395,7 +456,6 @@ const DocumentPreview = ({
                   documents &&
                   Array.isArray(documents) &&
                   documents.map((doc, index) => {
-                    
                     return (
                       <GridList
                         key={doc?.mediaId?.id}
