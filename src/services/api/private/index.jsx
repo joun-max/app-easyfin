@@ -1261,3 +1261,33 @@ export const companyTreeApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const generateSignedUrl = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/aws/s3/signed-url`;
+
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const uploadViaSignedUrl = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': data.contentType
+    }
+  };
+
+  const url = data?.url;
+
+  return api
+    .put(url, data.file, options)
+    .then((res) => res)
+    .catch((err) => err.response);
+};
