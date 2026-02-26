@@ -24,6 +24,7 @@ import { ListProjects, RemoveProject } from '@/services/api/private/Customer';
 import { formatAddress, propertyTypeMap } from '@/utils/hepler';
 import moment from '@/utils/momentWithLocale';
 import { toast, ToastContainer } from 'react-toastify';
+import Translations from '@/layouts/components/Translations';
 
 function createData(address, type, date) {
   return { address, type, date };
@@ -100,20 +101,28 @@ function Projects(props) {
       <CustomerLayout id={props.id}>
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Typography as="h5" variant="h5">
-            Projects
+            <Translations text="CUSTOMERS.PROJECTS.TITLE" />
           </Typography>
           <Button variant="contained" onClick={handleOpen}>
             <Icon icon="ic:round-plus" width={25} />
-            Neues Projekt
+            <Translations text="CUSTOMERS.PROJECTS.NEW_PROJECT" />
           </Button>
         </Stack>
         <TableContainer component={Paper} sx={{ marginTop: '2rem' }}>
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell>Adressen</TableCell>
-                <TableCell>Art der Immobilie</TableCell>
-                <TableCell>ERSTELLT AM</TableCell>
+                <TableCell>
+                  {' '}
+                  <Translations text="CUSTOMERS.PROJECTS.ADDRESSES" />
+                </TableCell>
+                <TableCell>
+                  <Translations text="CUSTOMERS.PROJECTS.PROPERTY_TYPE" />
+                </TableCell>
+                <TableCell>
+                  {' '}
+                  <Translations text="CUSTOMERS.PROJECTS.CREATED_AT" />
+                </TableCell>
                 <TableCell>&nbsp;</TableCell>
               </TableRow>
             </TableHead>
@@ -149,7 +158,7 @@ function Projects(props) {
           }}>
           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={6}>
             <Typography variant="h6" fontWeight={600}>
-              Neues Projekt
+              <Translations text="CUSTOMERS.PROJECTS.NEW_PROJECT" />
             </Typography>
             <IconButton size="small" onClick={handleClose}>
               <svg
@@ -170,8 +179,8 @@ function Projects(props) {
         save={removeProject}
         open={deleteAlert}
         close={closeDeleteAlert}
-        title="Sind Sie sicher, dass Sie löschen wollen?"
-        content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+        title={<Translations text="CUSTOMERS.PROJECTS.DELETE_CONFIRM_TITLE" />}
+        content={<Translations text="CUSTOMERS.PROJECTS.DELETE_CONFIRM_CONTENT" />}
       />
       {/* <Documnet /> */}
       <ToastContainer position="bottom-left" autoClose={5000} />

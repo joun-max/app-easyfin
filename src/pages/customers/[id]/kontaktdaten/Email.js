@@ -48,7 +48,9 @@ function Email({ id, type, reload }) {
     <form onSubmit={formik.handleSubmit}>
       <Grid container spacing={4}>
         <Grid item xs={12}>
-          <Typography>E-mail</Typography>
+          <Typography>
+            <Translations text="CUSTOMERS.CONTACT_DATA.EMAIL_LABEL" />
+          </Typography>
           <FormControl fullWidth>
             <CsTextField
               onChange={formik.handleChange}
@@ -60,7 +62,9 @@ function Email({ id, type, reload }) {
           </FormControl>
         </Grid>
         <Grid item xs={12}>
-          <Typography>Kommentar (optional)</Typography>
+          <Typography>
+            <Translations text="CUSTOMERS.CONTACT_DATA.COMMENT" />
+          </Typography>
           <FormControl fullWidth>
             <CsTextField
               onChange={formik.handleChange}
@@ -73,7 +77,7 @@ function Email({ id, type, reload }) {
         </Grid>
         <Grid item xs={12} textAlign="right">
           <Button variant="contained" type="submit">
-            Speichern{' '}
+            <Translations text="CUSTOMERS.CONTACT_DATA.SAVE" />
             {loading && <CircularProgress size={15} sx={{ marginLeft: '8px', color: '#fff' }} />}
           </Button>
         </Grid>

@@ -4,7 +4,7 @@ import { Box, FormControl, FormLabel, Stack, TextField, Typography } from '@mui/
 import { getIn } from 'formik';
 import IBAN from 'iban';
 import React, { useEffect } from 'react';
-
+import Translations from '@/layouts/components/Translations';
 function Bank({ formik }) {
   useEffect(() => {
     if (formik.values?.isSecondApplicant === false) {
@@ -17,12 +17,14 @@ function Bank({ formik }) {
   return (
     <Box sx={{ background: '#f5f5f5', p: 3, my: 3 }}>
       <Typography as="h6" variant="h6" mb={4}>
-        Kontoverbindung
+        <Translations text="EASYCREDIT.BANK_DETAILS" />
       </Typography>
       <Stack direction={'row'} gap={2}>
         <Box>
           <FormControl>
-            <FormLabel className="form-label">IBAN</FormLabel>
+            <FormLabel className="form-label">
+              <Translations text="EASYCREDIT.BANK_DETAILS" />
+            </FormLabel>
             <TextField
               size="small"
               name="household.bankAccount.iban"
@@ -39,7 +41,7 @@ function Bank({ formik }) {
               }}
               error={Boolean(
                 getIn(formik.touched, `household.bankAccount.iban`) &&
-                getIn(formik.errors, `household.bankAccount.iban`)
+                  getIn(formik.errors, `household.bankAccount.iban`)
               )}
               helperText={
                 getIn(formik.touched, `household.bankAccount.iban`) &&
@@ -50,7 +52,9 @@ function Bank({ formik }) {
         </Box>
         <Box>
           <FormControl>
-            <FormLabel className="form-label">BIC</FormLabel>
+            <FormLabel className="form-label">
+              <Translations text="EASYCREDIT.BIC" />
+            </FormLabel>
             <TextField
               size="small"
               name="household.bankAccount.bic"
@@ -62,7 +66,9 @@ function Bank({ formik }) {
         <Box ml="auto">
           {formik.values?.isSecondApplicant && (
             <FormControl>
-              <FormLabel>Angstaler</FormLabel>
+              <FormLabel>
+                <Translations text="EASYCREDIT.EMPLOYEE" />
+              </FormLabel>
               <MuiToggleButton
                 value={formik.values?.household?.bankAccount?.belongsToApplicant}
                 onChange={(e) =>

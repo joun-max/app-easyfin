@@ -98,7 +98,7 @@ const UserDropdown = (props) => {
 
   const accountType = (u) => {
     if (u?.roleData?.role === UserRoleEnum.MAKLER) {
-      return 'Finanzmakler';
+      return <Translations text="ACTIVELIST.OVERVIEW.COMPANY.FINANCIAL_BROKER" />;
     }
     return u?.roleData?.role.toLowerCase() || 'N/A';
   };

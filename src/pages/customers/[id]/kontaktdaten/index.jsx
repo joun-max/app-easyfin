@@ -3,6 +3,8 @@ import React, { useState, useEffect } from 'react';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import { Icon } from '@iconify/react';
 import Dcard from '@/views/components/Cards/Dcard';
+import Translations from '@/layouts/components/Translations';
+
 import {
   Stack,
   Typography,
@@ -218,12 +220,13 @@ function Kontaktdaten(props) {
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={6}>
         <Box>
           <Typography as="h5" variant="h5">
-            Kontaktdaten
+            <Translations text="CUSTOMERS.CONTACT_DATA.TITLE" />
           </Typography>
         </Box>
         <Box>
           <Button variant="contained" onClick={() => setShowAdd((prevState) => !prevState)}>
-            <Icon icon="ic:round-plus" width={25} /> Kontaktdaten hinzufügen
+            <Icon icon="ic:round-plus" width={25} />{' '}
+            <Translations text="CUSTOMERS.CONTACT_DATA.ADD_CONTACT_DATA" />
           </Button>
         </Box>
       </Stack>
@@ -254,27 +257,27 @@ function Kontaktdaten(props) {
                   <Button
                     onClick={() => handleToggleChange('email')}
                     variant={pGroup === 'email' ? 'contained' : 'outlined'}>
-                    E-Mail
+                    <Translations text="CUSTOMERS.CONTACT_DATA.EMAIL" />
                   </Button>
                   <Button
                     onClick={() => handleToggleChange('mobil')}
                     variant={pGroup === 'mobil' ? 'contained' : 'outlined'}>
-                    Mobil
+                    <Translations text="CUSTOMERS.CONTACT_DATA.MOBILE" />
                   </Button>
                   <Button
                     onClick={() => handleToggleChange('telefon')}
                     variant={pGroup === 'telefon' ? 'contained' : 'outlined'}>
-                    Telefon
+                    <Translations text="CUSTOMERS.CONTACT_DATA.PHONE" />
                   </Button>
                   <Button
                     onClick={() => handleToggleChange('fax')}
                     variant={pGroup === 'fax' ? 'contained' : 'outlined'}>
-                    Fax
+                    <Translations text="CUSTOMERS.CONTACT_DATA.FAX" />
                   </Button>
                   <Button
                     onClick={() => handleToggleChange('website')}
                     variant={pGroup === 'website' ? 'contained' : 'outlined'}>
-                    Website
+                    <Translations text="CUSTOMERS.CONTACT_DATA.WEBSITE" />
                   </Button>
                 </ButtonGroup>
               </Grid>
@@ -315,9 +318,9 @@ function Kontaktdaten(props) {
                   </Grid>
                   <Grid item xs={12} sm={2}>
                     {contact?.type === 'PRIVATE' ? (
-                      <Chip label="Privat" />
+                      <Chip label={<Translations text="CUSTOMERS.CONTACT_DATA.PRIVATE" />} />
                     ) : (
-                      <Chip label="Geschäfts" />
+                      <Chip label={<Translations text="CUSTOMERS.CONTACT_DATA.BUSINESS" />} />
                     )}
                   </Grid>
                   <Grid item xs={12} sm={3}>
@@ -340,8 +343,8 @@ function Kontaktdaten(props) {
         save={removeContact}
         open={deleteAlert}
         close={closeDeleteAlert}
-        title="Sind Sie sicher, dass Sie löschen wollen?"
-        content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+        title={<Translations text="CUSTOMERS.CONTACT_DATA.DELETE_CONFIRM_TITLE" />}
+        content={<Translations text="CUSTOMERS.CONTACT_DATA.DELETE_CONFIRM_CONTENT" />}
       />
       <ToastContainer position="bottom-left" autoClose={5000} />
     </CustomerLayout>

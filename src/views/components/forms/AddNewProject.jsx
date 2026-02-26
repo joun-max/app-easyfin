@@ -42,7 +42,6 @@ function AddNewProject({ id, setReload, close }) {
     initialValues: initialValue,
     validationSchema: validation,
     onSubmit: (values) => {
-
       submitProject(values);
     }
   });
@@ -69,7 +68,10 @@ function AddNewProject({ id, setReload, close }) {
   };
   return (
     <form onSubmit={formik.handleSubmit}>
-      <Typography as="label">Art der Immobilie</Typography>
+      <Typography as="label">
+        {' '}
+        <Translations text="REAL_ESTATES.BASIC_INFO.FORM.PROPERTY_TYPE_LABEL" />
+      </Typography>
       <FormControl
         fullWidth
         sx={{ marginBottom: '1rem' }}
@@ -80,28 +82,28 @@ function AddNewProject({ id, setReload, close }) {
           value={formik.values?.['@type']}
           onChange={formik.handleChange}>
           <MenuItem value="DOPPELHAUSHAELFTE">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
           </MenuItem>
           <MenuItem value="EIGENTUMSWOHNUNG">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
           </MenuItem>
           <MenuItem value="EINFAMILIENHAUS">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
           </MenuItem>
           <MenuItem value="IMMOBILIE_OHNE_TYP">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
           </MenuItem>
           <MenuItem value="MEHRFAMILIENHAUS">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
           </MenuItem>
           <MenuItem value="REIHENHAUS">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
           </MenuItem>
           <MenuItem value="ZWEIFAMILIENHAUS">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
           </MenuItem>
           <MenuItem value="BAUGRUNDSTUECK">
-            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
+            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
           </MenuItem>
         </CsSelect>
         {formik.touched?.['@type'] && (
@@ -109,7 +111,9 @@ function AddNewProject({ id, setReload, close }) {
         )}
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Adresszusatz</Typography>
+        <Typography as="label">
+          <Translations text="REAL_ESTATES.BASIC_INFO.FORM.ADDITIONAL_ADDRESS" />
+        </Typography>
         <CsTextField
           name="additionalAddress"
           value={formik.values?.additionalAddress}
@@ -117,11 +121,17 @@ function AddNewProject({ id, setReload, close }) {
         />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Straße</Typography>
+        <Typography as="label">
+          {' '}
+          <Translations text="REAL_ESTATES.BASIC_INFO.FORM.STREET" />
+        </Typography>
         <CsTextField name="street" value={formik.values?.street} onChange={formik.handleChange} />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Ort</Typography>
+        <Typography as="label">
+          {' '}
+          <Translations text="REAL_ESTATES.BASIC_INFO.FORM.CITY" />
+        </Typography>
         <CsTextField
           name="city"
           value={formik.values?.city}
@@ -131,7 +141,10 @@ function AddNewProject({ id, setReload, close }) {
         />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">PLZ</Typography>
+        <Typography as="label">
+          {' '}
+          <Translations text="REAL_ESTATES.BASIC_INFO.FORM.ZIP_CODE" />
+        </Typography>
         <CsTextField
           name="zipCode"
           value={formik.values?.zipCode}
@@ -145,7 +158,10 @@ function AddNewProject({ id, setReload, close }) {
         fullWidth
         sx={{ marginBottom: '1rem' }}
         error={formik.touched.country && Boolean(formik.errors.country)}>
-        <Typography as="label">Land</Typography>
+        <Typography as="label">
+          {' '}
+          <Translations text="REAL_ESTATES.BASIC_INFO.FORM.COUNTRY" />
+        </Typography>
         <CsSelect
           displayEmpty
           name="country"
@@ -162,7 +178,9 @@ function AddNewProject({ id, setReload, close }) {
         {formik.touched?.country && <FormHelperText error>{formik.errors?.country}</FormHelperText>}
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Grundstücksgröße</Typography>
+        <Typography as="label">
+          <Translations text="REAL_ESTATES.BASIC_INFO.FORM.PLOT_SIZE" />
+        </Typography>
         <CsTextField
           name="plotSize"
           value={formik.values?.plotSize}
@@ -178,7 +196,8 @@ function AddNewProject({ id, setReload, close }) {
       </FormControl>
       <Stack direction="row" justifyContent="end" gap={4} alignItems="center" mt={6}>
         <Button variant="contained" type="submit" disabled={loading}>
-          Speichern {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
+          <Translations text="REAL_ESTATES.BASIC_INFO.FORM.SAVE" />{' '}
+          {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
         </Button>
       </Stack>
     </form>

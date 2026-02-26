@@ -1,10 +1,10 @@
 import { Stack, Box, Typography, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-
+import Translations from '@/layouts/components/Translations';
 const liablityItems = [
   {
     name: 'installmentLoans',
-    label: 'Ratenkredit',
+    label: <Translations text="EASYCREDIT.INSTALLMENT_LOAN" />,
     initialState: {
       monthlyRate: '',
       finalPayment: '',
@@ -22,7 +22,7 @@ const liablityItems = [
   },
   {
     name: 'overdrafts',
-    label: 'Dispositionskredit',
+    label: <Translations text="EASYCREDIT.OVERDRAFT" />,
     initialState: {
       interestRate: '',
       utilizedAmount: '',
@@ -37,7 +37,7 @@ const liablityItems = [
   },
   {
     name: 'creditCards',
-    label: 'Kreditkarte',
+    label: <Translations text="EASYCREDIT.CREDIT_CARD" />,
     initialState: {
       monthlyRate: '',
       interestRate: '',
@@ -53,7 +53,7 @@ const liablityItems = [
   },
   {
     name: 'leasings',
-    label: 'Privates Leasing',
+    label: <Translations text="EASYCREDIT.PRIVATE_LEASING" />,
     initialState: {
       monthlyRate: '',
       belongsToApplicant: '',
@@ -64,7 +64,7 @@ const liablityItems = [
   },
   {
     name: 'otherLiabilities',
-    label: 'Sonstige Verbindlichkeiten',
+    label: <Translations text="EASYCREDIT.OTHER_LIABILITIES" />,
     initialState: {
       monthlyRate: '',
       finalPayment: '',

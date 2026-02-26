@@ -196,7 +196,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const getApplications = async (p) => {
     //mock.restore()
     // setLoading(true);
-   
+
     try {
       const sentFilters =
         Object.keys(filters).length > 0

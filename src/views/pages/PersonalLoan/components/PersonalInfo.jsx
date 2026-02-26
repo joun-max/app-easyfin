@@ -43,7 +43,7 @@ export default function PersonalInfo({ formik, fName }) {
   return (
     <Box sx={{ bgcolor: '#f5f5f5', p: 2 }}>
       <Typography fontWeight={600} variant="h6" mb={3}>
-        Personendaten
+        <Translations text="EASYCREDIT.PERSONAL_DETAILS" />
       </Typography>
 
       <Grid container spacing={2}>
@@ -60,7 +60,7 @@ export default function PersonalInfo({ formik, fName }) {
                   checked={getIn(formik.values, `${fName}.personalData.salutation`) === 'HERR'}
                 />
               }
-              label="Herr"
+              label={<Translations text="EASYCREDIT.SALUTATION_MR" />}
             />
             <FormControlLabel
               value="FRAU"
@@ -69,7 +69,7 @@ export default function PersonalInfo({ formik, fName }) {
                   checked={getIn(formik.values, `${fName}.personalData.salutation`) === 'FRAU'}
                 />
               }
-              label="Frau"
+              label={<Translations text="EASYCREDIT.SALUTATION_MS" />}
             />
           </RadioGroup>
         </Grid>
@@ -86,7 +86,7 @@ export default function PersonalInfo({ formik, fName }) {
                 />
               }
               value={'DOKTOR'}
-              label="Prof."
+              label={<Translations text="EASYCREDIT.TITLE_DR" />}
               name={`${fName}.personalData.titles`}
             />
             <FormControlLabel
@@ -100,31 +100,40 @@ export default function PersonalInfo({ formik, fName }) {
                 />
               }
               value={'PROFESSOR'}
-              label="Dr."
+              label={<Translations text="EASYCREDIT.TITLE_PROF" />}
               name={`${fName}.personalData.titles`}
             />
           </Box>
         </Grid>
         <Grid item xs={6}>
-          {tf(`${fName}.personalData.firstName`, 'Vorname')}
+          {tf(`${fName}.personalData.firstName`, <Translations text="EASYCREDIT.FIRST_NAME" />)}
         </Grid>
         <Grid item xs={6}>
-          {tf(`${fName}.personalData.lastName`, 'Nachname')}
-        </Grid>
-
-        <Grid item xs={6}>
-          {tf(`${fName}.personalData.phonePrivate`, 'Telefon privat')}
-        </Grid>
-        <Grid item xs={6}>
-          {tf(`${fName}.personalData.email`, 'E-Mail')}
+          {tf(`${fName}.personalData.lastName`, <Translations text="EASYCREDIT.LAST_NAME" />)}
         </Grid>
 
         <Grid item xs={6}>
-          {tf(`${fName}.personalData.phoneBusiness`, 'Telefon geschäftlich')}
+          {tf(
+            `${fName}.personalData.phonePrivate`,
+            <Translations text="EASYCREDIT.PHONE_PRIVATE" />
+          )}
+        </Grid>
+        <Grid item xs={6}>
+          {tf(`${fName}.personalData.email`, <Translations text="EASYCREDIT.EMAIL" />)}
+        </Grid>
+
+        <Grid item xs={6}>
+          {tf(
+            `${fName}.personalData.phoneBusiness`,
+            <Translations text="EASYCREDIT.PHONE_BUSINESS" />
+          )}
         </Grid>
         <Grid item xs={6}>
           <FormControl fullWidth sx={{ mb: 1 }}>
-            <FormLabel sx={{ marginBottom: 0 }}>Weitere Kontaktmöglichkeiten</FormLabel>
+            <FormLabel sx={{ marginBottom: 0 }}>
+              {' '}
+              <Translations text="EASYCREDIT.ADDITIONAL_CONTACT_OPTIONS" />
+            </FormLabel>
             <TextField
               fullWidth
               size="small"
@@ -138,7 +147,10 @@ export default function PersonalInfo({ formik, fName }) {
 
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <FormLabel>Familienstand</FormLabel>
+            <FormLabel>
+              {' '}
+              <Translations text="EASYCREDIT.MARITAL_STATUS" />
+            </FormLabel>
 
             <Select
               native
@@ -150,27 +162,40 @@ export default function PersonalInfo({ formik, fName }) {
               <option value="">
                 <Translations text="COMMON.SELECT" />
               </option>
-              <option value="LEDIG">ledig</option>
-              <option value="VERHEIRATET">verheiratet</option>
-              <option value="GESCHIEDEN">geschieden</option>
-              <option value="VERWITWET">verwitwet</option>
-              <option value="GETRENNT_LEBEND">getrennt lebend</option>
+              <option value="LEDIG">
+                <Translations text="EASYCREDIT.MARITAL_STATUS_SINGLE" />
+              </option>
+              <option value="VERHEIRATET">
+                <Translations text="EASYCREDIT.MARITAL_STATUS_MARRIED" />
+              </option>
+              <option value="GESCHIEDEN">
+                <Translations text="EASYCREDIT.MARITAL_STATUS_DIVORCED" />
+              </option>
+              <option value="VERWITWET">
+                <Translations text="EASYCREDIT.MARITAL_STATUS_WIDOWED" />
+              </option>
+              <option value="GETRENNT_LEBEND">
+                {' '}
+                <Translations text="EASYCREDIT.MARITAL_STATUS_SEPARATED" />
+              </option>
               <option value="EHEAEHNLICHE_LEBENSGEMEINSCHAFT">
-                eheähnliche Lebensgemeinschaft
+                <Translations text="EASYCREDIT.MARITAL_STATUS_PARTNERSHIP" />
               </option>
               <option value="EINGETRAGENE_LEBENSPARTNERSCHAFT">
-                eingetragene Lebenspartnerschaft
+                <Translations text="EASYCREDIT.MARITAL_STATUS_REGISTERED_PARTNERSHIP" />
               </option>
             </Select>
           </FormControl>
         </Grid>
 
         <Grid item xs={6}>
-          {tf(`${fName}.personalData.birthName`, 'Geburtsname, wenn abweichend')}
+          {tf(`${fName}.personalData.birthName`, <Translations text="EASYCREDIT.BIRTH_NAME" />)}
         </Grid>
         <Grid item xs={6}>
           <FormControl>
-            <FormLabel className="form-label">Geburtsdatum</FormLabel>
+            <FormLabel className="form-label">
+              <Translations text="EASYCREDIT.DATE_OF_BIRTH" />
+            </FormLabel>
             <DatePickerField
               name={`${fName}.personalData.birthDate`}
               value={getIn(formik.values, `${fName}.personalData.birthDate`)}
@@ -183,12 +208,17 @@ export default function PersonalInfo({ formik, fName }) {
           </FormControl>
         </Grid>
         <Grid item xs={6}>
-          {tf(`${fName}.personalData.birthPlace`, 'Geburtsort')}
+          {tf(
+            `${fName}.personalData.birthPlace`,
+            <Translations text="EASYCREDIT.PLACE_OF_BIRTH" />
+          )}
         </Grid>
 
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <FormLabel>Geburtsland</FormLabel>
+            <FormLabel>
+              <Translations text="EASYCREDIT.COUNTRY_OF_BIRTH" />
+            </FormLabel>
             <Select
               native
               size="small"
@@ -215,14 +245,16 @@ export default function PersonalInfo({ formik, fName }) {
       <Divider sx={{ my: 2 }} />
 
       <Typography fontWeight={600} mb={3} variant="h6">
-        Wohnsituation
+        <Translations text="EASYCREDIT.LIVING_SITUATION" />
       </Typography>
       <Typography variant="body2" mb={2}>
-        Aktuelle Anschrift
+        <Translations text="EASYCREDIT.CURRENT_ADDRESS" />
       </Typography>
       {fName === 'secondApplicant' && (
         <FormControl>
-          <Typography sx={{ my: 3 }}>Gemeinsamer Haushalt mit Antragsteller 1?</Typography>
+          <Typography sx={{ my: 3 }}>
+            <Translations text="EASYCREDIT.SHARED_HOUSEHOLD_WITH_APPLICANT_1" />
+          </Typography>
           <RadioGroup
             row
             name={`${fName}.livingSituation.sharedHousehold`}
@@ -253,23 +285,37 @@ export default function PersonalInfo({ formik, fName }) {
             !getIn(formik.values, `${fName}.livingSituation.sharedHousehold`))) && (
           <>
             <Grid item xs={6} sm={5}>
-              {tf(`${fName}.livingSituation.currentAddress.street`, 'Straße')}
+              {tf(
+                `${fName}.livingSituation.currentAddress.street`,
+                <Translations text="EASYCREDIT.STREET" />
+              )}
             </Grid>
             <Grid item xs={6} sm={2}>
-              {tf(`${fName}.livingSituation.currentAddress.houseNumber`, 'Nr.')}
+              {tf(
+                `${fName}.livingSituation.currentAddress.houseNumber`,
+                <Translations text="EASYCREDIT.HOUSE_NUMBER" />
+              )}
             </Grid>
             <Grid item xs={6} sm={2}>
-              {tf(`${fName}.livingSituation.currentAddress.plz`, 'PLZ')}
+              {tf(
+                `${fName}.livingSituation.currentAddress.plz`,
+                <Translations text="EASYCREDIT.POSTAL_CODE" />
+              )}
             </Grid>
             <Grid item xs={6} sm={3}>
-              {tf(`${fName}.livingSituation.currentAddress.city`, 'Ort')}
+              {tf(
+                `${fName}.livingSituation.currentAddress.city`,
+                <Translations text="EASYCREDIT.CITY" />
+              )}
             </Grid>
           </>
         )}
 
         <Grid item xs={6}>
           <FormControl>
-            <FormLabel className="form-label">Wohnhaft seit</FormLabel>
+            <FormLabel className="form-label">
+              <Translations text="EASYCREDIT.RESIDING_SINCE" />
+            </FormLabel>
             <DatePickerField
               name={`${fName}.livingSituation.currentAddress.livingSince`}
               value={getIn(formik.values, `${fName}.livingSituation.currentAddress.livingSince`)}
@@ -287,7 +333,9 @@ export default function PersonalInfo({ formik, fName }) {
           <>
             <Grid item xs={6}>
               <FormControl fullWidth>
-                <FormLabel>Wohnart</FormLabel>
+                <FormLabel>
+                  <Translations text="EASYCREDIT.HOUSING_TYPE" />
+                </FormLabel>
                 <Select
                   native
                   size="small"
@@ -299,20 +347,36 @@ export default function PersonalInfo({ formik, fName }) {
                   <option value="">
                     <Translations text="COMMON.SELECT" />
                   </option>
-                  <option value="EIGENTUM"> Eigentum </option>
-                  <option value="ZUR_MIETE"> zur Miete </option>
-                  <option value="ZUR_UNTERMIETE"> zur Untermiete </option>
-                  <option value="IM_EIGENEN_HAUS"> im eigenen Haus </option>
-                  <option value="BEI_DEN_ELTERN"> mietfrei / bei den Eltern </option>
+                  <option value="EIGENTUM">
+                    <Translations text="EASYCREDIT.HOUSING_TYPE_OWNER" />
+                  </option>
+                  <option value="ZUR_MIETE">
+                    <Translations text="EASYCREDIT.HOUSING_TYPE_RENT" />
+                  </option>
+                  <option value="ZUR_UNTERMIETE">
+                    <Translations text="EASYCREDIT.HOUSING_TYPE_SUBRENT" />
+                  </option>
+                  <option value="IM_EIGENEN_HAUS">
+                    <Translations text="EASYCREDIT.HOUSING_TYPE_OWN_HOUSE" />
+                  </option>
+                  <option value="BEI_DEN_ELTERN">
+                    <Translations text="EASYCREDIT.HOUSING_TYPE_PARENTS" />
+                  </option>
                 </Select>
               </FormControl>
             </Grid>
 
             <Grid item xs={6}>
-              {tf(`${fName}.livingSituation.numberOfCars`, 'Anzahl PKW')}
+              {tf(
+                `${fName}.livingSituation.numberOfCars`,
+                <Translations text="EASYCREDIT.NUMBER_OF_CARS" />
+              )}
             </Grid>
             <Grid item xs={6}>
-              {tf(`${fName}.livingSituation.householdSize`, 'Personen im Haushalt')}
+              {tf(
+                `${fName}.livingSituation.householdSize`,
+                <Translations text="EASYCREDIT.HOUSEHOLD_SIZE" />
+              )}
             </Grid>
           </>
         )}
@@ -328,26 +392,40 @@ export default function PersonalInfo({ formik, fName }) {
           3 && (
           <>
             <Typography variant="body2" mb={2}>
-              Voranschrift
+              <Translations text="EASYCREDIT.PREVIOUS_ADDRESS" />
             </Typography>
 
             <Grid container spacing={2}>
               <Grid item xs={6} sm={5}>
-                {tf(`${fName}.livingSituation.previousAddress.street`, 'Straße')}
+                {tf(
+                  `${fName}.livingSituation.previousAddress.street`,
+                  <Translations text="EASYCREDIT.STREET" />
+                )}
               </Grid>
               <Grid item xs={6} sm={2}>
-                {tf(`${fName}.livingSituation.previousAddress.houseNumber`, 'Nr.')}
+                {tf(
+                  `${fName}.livingSituation.previousAddress.houseNumber`,
+                  <Translations text="EASYCREDIT.HOUSE_NUMBER" />
+                )}
               </Grid>
               <Grid item xs={6} sm={2}>
-                {tf(`${fName}.livingSituation.previousAddress.plz`, 'PLZ')}
+                {tf(
+                  `${fName}.livingSituation.previousAddress.plz`,
+                  <Translations text="EASYCREDIT.POSTAL_CODE" />
+                )}
               </Grid>
               <Grid item xs={6} sm={3}>
-                {tf(`${fName}.livingSituation.previousAddress.city`, 'Ort')}
+                {tf(
+                  `${fName}.livingSituation.previousAddress.city`,
+                  <Translations text="EASYCREDIT.CITY" />
+                )}
               </Grid>
 
               <Grid item xs={6}>
                 <FormControl>
-                  <FormLabel className="form-label">Wohnhaft seit</FormLabel>
+                  <FormLabel className="form-label">
+                    <Translations text="EASYCREDIT.RESIDING_SINCE" />
+                  </FormLabel>
                   <DatePickerField
                     name={`${fName}.livingSituation.previousAddress.livingSince`}
                     value={getIn(
@@ -368,12 +446,15 @@ export default function PersonalInfo({ formik, fName }) {
       <Divider sx={{ my: 2 }} />
 
       <Typography fontWeight={600} variant="h6" mb={3}>
-        Herkunft
+        <Translations text="EASYCREDIT.ORIGIN" />
       </Typography>
       <Grid container spacing={2}>
         <Grid item xs={6}>
           <FormControl fullWidth>
-            <FormLabel className="form-label">Staatsangehörigkeit</FormLabel>
+            <FormLabel className="form-label">
+              {' '}
+              <Translations text="EASYCREDIT.CITIZENSHIP" />
+            </FormLabel>
             <Select
               native
               size="small"
@@ -390,7 +471,7 @@ export default function PersonalInfo({ formik, fName }) {
         <Grid item xs={6} sm={3}>
           <FormControl fullWidth sx={{ mb: 1 }}>
             <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
-              Steuer-ID
+              <Translations text="EASYCREDIT.TAX_ID" />
             </FormLabel>
 
             <TextField
@@ -404,13 +485,16 @@ export default function PersonalInfo({ formik, fName }) {
                 let val = e.target.value.replace(/\s+/g, '');
 
                 if (!isSteuerIdValid(val)) {
-                  formik.setFieldError(`${fName}.origin.taxID`, 'Ungültige Steuer-ID');
+                  formik.setFieldError(
+                    `${fName}.origin.taxID`,
+                    <Translations text="EASYCREDIT.INVALID_TAX_ID" />
+                  );
                   formik.setFieldTouched(`${fName}.origin.taxID`, true, false);
                 }
               }}
               error={Boolean(
                 getIn(formik.touched, `${fName}.origin.taxID`) &&
-                getIn(formik.errors, `${fName}.origin.taxID`)
+                  getIn(formik.errors, `${fName}.origin.taxID`)
               )}
               helperText={
                 getIn(formik.touched, `${fName}.origin.taxID`) &&
@@ -422,7 +506,10 @@ export default function PersonalInfo({ formik, fName }) {
         <Grid item xs={6} sm={3}>
           {formik.values?.[fName]?.origin?.citizenship !== 'DE' && (
             <FormControl>
-              <FormLabel className="form-label">In Deutschland seit</FormLabel>
+              <FormLabel className="form-label">
+                {' '}
+                <Translations text="EASYCREDIT.IN_GERMANY_SINCE" />
+              </FormLabel>
               <DatePickerField
                 name={`${fName}.origin.inGermanySince`}
                 value={getIn(formik.values, `${fName}.origin.inGermanySince`)}
@@ -437,7 +524,10 @@ export default function PersonalInfo({ formik, fName }) {
           <>
             <Grid item xs={6}>
               <FormControl fullWidth>
-                <FormLabel className="form-label">Aufenthaltstitel</FormLabel>
+                <FormLabel className="form-label">
+                  {' '}
+                  <Translations text="EASYCREDIT.RESIDENCE_PERMIT" />
+                </FormLabel>
                 <Select
                   native
                   size="small"
@@ -448,11 +538,18 @@ export default function PersonalInfo({ formik, fName }) {
                   <option value="">
                     <Translations text="COMMON.SELECT" />
                   </option>
-                  <option value="VISUM">Visum</option>
-                  <option value="AUFENTHALTSERLAUBNIS">Aufenthaltserlaubnis</option>
-                  <option value="NIEDERLASSUNGSERLAUBNIS">Niederlassungserlaubnis</option>
+                  <option value="VISUM">
+                    {' '}
+                    <Translations text="EASYCREDIT.RESIDENCE_PERMIT_VISA" />
+                  </option>
+                  <option value="AUFENTHALTSERLAUBNIS">
+                    <Translations text="EASYCREDIT.RESIDENCE_PERMIT_RESIDENCE_PERMIT" />
+                  </option>
+                  <option value="NIEDERLASSUNGSERLAUBNIS">
+                    <Translations text="EASYCREDIT.RESIDENCE_PERMIT_SETTLEMENT_PERMIT" />
+                  </option>
                   <option value="ERLAUBNIS_ZUM_DAUERAUFENTHALT_EU">
-                    Erlaubnis zum Daueraufenthalt EU
+                    <Translations text="EASYCREDIT.RESIDENCE_PERMIT_EU" />
                   </option>
                 </Select>
               </FormControl>
@@ -463,7 +560,10 @@ export default function PersonalInfo({ formik, fName }) {
               <>
                 <Grid item xs={12} sm={3}>
                   <FormControl>
-                    <FormLabel className="form-label">Befristet bis</FormLabel>
+                    <FormLabel className="form-label">
+                      {' '}
+                      <Translations text="EASYCREDIT.VALID_UNTIL" />
+                    </FormLabel>
                     <DatePickerField
                       name={`${fName}.origin.residencePermitValidUntil`}
                       value={getIn(formik.values, `${fName}.origin.residencePermitValidUntil`)}
@@ -475,21 +575,35 @@ export default function PersonalInfo({ formik, fName }) {
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   <FormControl>
-                    <FormLabel className="form-label">Arbeitserlaubnis</FormLabel>
+                    <FormLabel className="form-label">
+                      {' '}
+                      <Translations text="EASYCREDIT.WORK_PERMIT" />
+                    </FormLabel>
                     <RadioGroup
                       row
                       name={`${fName}.origin.workPermitAvailable`}
                       value={getIn(formik.values, `${fName}.origin.workPermitAvailable`)}
                       onChange={formik.handleChange}>
-                      <FormControlLabel value={false} control={<Radio />} label="Keine" />
-                      <FormControlLabel value={true} control={<Radio />} label="Vorhanden" />
+                      <FormControlLabel
+                        value={false}
+                        control={<Radio />}
+                        label={<Translations text="EASYCREDIT.WORK_PERMIT_NONE" />}
+                      />
+                      <FormControlLabel
+                        value={true}
+                        control={<Radio />}
+                        label={<Translations text="EASYCREDIT.WORK_PERMIT_AVAILABLE" />}
+                      />
                     </RadioGroup>
                   </FormControl>
                 </Grid>
                 <Grid item xs={12} sm={6}>
                   {getIn(formik.values, `${fName}.origin.workPermitAvailable`) && (
                     <FormControl>
-                      <FormLabel className="form-label">Arbeitserlaubnis befristet bis</FormLabel>
+                      <FormLabel className="form-label">
+                        {' '}
+                        <Translations text="EASYCREDIT.WORK_PERMIT_VALID_UNTIL" />
+                      </FormLabel>
                       <DatePickerField
                         name={`${fName}.origin.workPermitValidUntil`}
                         value={getIn(formik.values, `${fName}.origin.workPermitValidUntil`)}

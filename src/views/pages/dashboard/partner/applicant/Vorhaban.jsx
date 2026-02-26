@@ -295,7 +295,9 @@ function Vorhaban({ submitForms, setSubmitForms }) {
           textAlign: 'right',
           '&:hover': { textDecoration: 'underline' }
         }}>
-        {!provisionState ? 'Vollständige Darstellung' : 'Beratungsdarstellung'}
+        <Translations
+          text={!provisionState ? 'EASYBAUFI.FULL_DISPLAY' : 'EASYBAUFI.CONSULTING_DISPLAY'}
+        />
       </Typography>
       <form>
         {/* Accrodian 1 */}

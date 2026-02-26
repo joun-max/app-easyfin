@@ -43,7 +43,8 @@ function CompanyDetails() {
     <Card>
       <CardHeader
         sx={{ paddingBottom: '3rem' }}
-        title="Unternehmen"
+        // title="Unternehmen"
+        title={<Translations text="COMMON.COMPANY" />}
         action={
           <Link href={'/profile'}>
             <Button variant="outlined">

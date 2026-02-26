@@ -1,4 +1,3 @@
-import Translations from '@/layouts/components/Translations';
 import { Icon } from '@iconify/react';
 import {
   Paper,
@@ -28,7 +27,7 @@ import { toast } from 'react-toastify';
 import { financinfNeedEnumName } from '@/utils/LoanAppEnums';
 import { trackDiffCredit } from '@/utils/hepler';
 import EasyCreditApplicant2 from './EasyCreditApplicant2';
-
+import Translations from '@/layouts/components/Translations';
 function PersonalLoan({ setCustomer, customer }) {
   const route = useRouter();
   const [loading, setLoading] = useState(true);
@@ -369,21 +368,24 @@ function PersonalLoan({ setCustomer, customer }) {
       ) : (
         <Box sx={{ background: '#f5f5f5', p: 3, mb: 3 }}>
           <Typography variant="h6" mb={4}>
-            Antragsteller
+            <Translations text="EASYCREDIT.APPLICANT" />
           </Typography>
-          <Typography mb={3}>Gibt es einen zweiten Antragsteller?</Typography>
+          <Typography mb={3}>
+            {' '}
+            <Translations text="EASYCREDIT.SECOND_APPLICANT_NOTE" />
+          </Typography>
           <Stack direction={'row'} gap={4}>
             <Box>
               <Button
                 variant="contained"
                 size="small"
                 onClick={() => formik.setFieldValue('isSecondApplicant', true)}>
-                Antragsteller 2 erfassen
+                <Translations text="EASYCREDIT.CREATE_NEW_CUSTOMER" />
               </Button>
             </Box>
             <Box>
               <Button variant="text" size="small">
-                Kein zweiter Antragsteller vorhanden
+                <Translations text="EASYCREDIT.NO_SECOND_APPLICANT" />
               </Button>
             </Box>
           </Stack>
@@ -437,19 +439,30 @@ function PersonalLoan({ setCustomer, customer }) {
                 }}>
                 <Stack spacing={1.5}>
                   <Typography fontWeight={600} variant="h6">
-                    Rücklastschriften
+                    <Translations text="EASYCREDIT.RETURN_DEBITS" />
                   </Typography>
 
                   <Typography variant="body1">
-                    Gab es bei einem der Antragsteller in letzter Zeit Rücklastschriften?
+                    <Translations text="EASYCREDIT.RETURN_DEBITS_QUESTION" />
                   </Typography>
 
                   <FormControl sx={{ maxWidth: '300px' }}>
                     <Select size="small">
-                      <MenuItem value="0: 0"> Nein </MenuItem>
-                      <MenuItem value="1: 30"> In den letzten 30 Tagen </MenuItem>
-                      <MenuItem value="2: 60"> In den letzten 60 Tagen </MenuItem>
-                      <MenuItem value="3: 90"> In den letzten 90 Tagen </MenuItem>
+                      <MenuItem value="0: 0">
+                        {' '}
+                        <Translations text="EASYCREDIT.NO" />{' '}
+                      </MenuItem>
+                      <MenuItem value="1: 30">
+                        <Translations text="EASYCREDIT.LAST_30_DAYS" />{' '}
+                      </MenuItem>
+                      <MenuItem value="2: 60">
+                        {' '}
+                        <Translations text="EASYCREDIT.LAST_60_DAYS" />{' '}
+                      </MenuItem>
+                      <MenuItem value="3: 90">
+                        {' '}
+                        <Translations text="EASYCREDIT.LAST_90_DAYS" />{' '}
+                      </MenuItem>
                     </Select>
                   </FormControl>
                 </Stack>

@@ -104,14 +104,13 @@ function Qualification({ profileData, user, disabled }) {
     <form onSubmit={formik.handleSubmit}>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          § 34d Abs. 1 GewO: Makler / Vertreter / § 34d Abs. 2 GewO: Berater:
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34D_TITLE" />
         </Typography>
         <Typography>
-          Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner
-          Registrierungsnummer
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34D_DESCRIPTION" />
         </Typography>
         <Typography as="label" mt={3} display="block" mb={1}>
-          Registrierungsnummer
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.REGISTRATION_NUMBER" />
         </Typography>
         <FormControl>
           <CsTextField
@@ -125,7 +124,7 @@ function Qualification({ profileData, user, disabled }) {
           />
         </FormControl>
         <Typography as="label" mt={3} display="block" mb={1}>
-          Welche Erlaubnis der Tätigkeit nach §34d GewO haben Sie
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.ACTIVITY_LICENSE_DESCRIPTION" />
         </Typography>
         <FormControl
           fullWidth
@@ -162,14 +161,13 @@ function Qualification({ profileData, user, disabled }) {
       </Box>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          § 34i GewO: Immobiliardarlehensvermittler
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34I_TITLE" />
         </Typography>
         <Typography>
-          Bitte bestätige deine Gewerbeerlaubnis nach §34i Gewerbeordnung mit deiner
-          Registrierungsnummer
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34I_DESCRIPTION" />
         </Typography>
         <Typography as="label" mt={3} display="block" mb={1}>
-          Registrierungsnummer
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.REGISTRATION_NUMBER" />
         </Typography>
         <FormControl>
           <CsTextField
@@ -183,7 +181,7 @@ function Qualification({ profileData, user, disabled }) {
           />
         </FormControl>
         <Typography as="label" mt={3} display="block" mb={1}>
-          34i zuständige Aufsichtsbehörde (IHK)
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SUPERVISORY_AUTHORITY" />
         </Typography>
         <FormControl fullWidth>
           <CsTextField
@@ -199,14 +197,13 @@ function Qualification({ profileData, user, disabled }) {
       </Box>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          § 34c GewO: Darlehensvermittler
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34C_TITLE" />
         </Typography>
         <Typography>
-          Bitte bestätige deine Gewerbeerlaubnis nach §34c Gewerbeordnung mit deiner
-          Registrierungsnummer
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34C_DESCRIPTION" />
         </Typography>
         <Typography as="label" mt={3} display="block" mb={1}>
-          Aufsichtsbehörde
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.AUTHORITY" />
         </Typography>
         <FormControl>
           <CsTextField
@@ -219,7 +216,9 @@ function Qualification({ profileData, user, disabled }) {
             helperText={formik.touched.authority34C && formik.errors.authority34C}
           />
         </FormControl>
-        <Typography mt={3}> Adresse der Zulassungsbehörde für 34c</Typography>
+        <Typography mt={3}>
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.AUTHORITY_ADDRESS_DESCRIPTION" />
+        </Typography>
         <FormControl fullWidth>
           <CsTextField
             disabled={disabled}
@@ -231,7 +230,10 @@ function Qualification({ profileData, user, disabled }) {
             helperText={formik.touched.address34C && formik.errors.address34C}
           />
         </FormControl>
-        <Typography mt={3}> Steuernummer</Typography>
+        <Typography mt={3}>
+          {' '}
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.TAX_NUMBER" />
+        </Typography>
         <FormControl fullWidth>
           <CsTextField
             disabled={disabled}
@@ -243,7 +245,10 @@ function Qualification({ profileData, user, disabled }) {
             helperText={formik.touched.taxId34c && formik.errors.taxId34c}
           />
         </FormControl>
-        <Typography mt={3}> Umsatzsteuer-lD</Typography>
+        <Typography mt={3}>
+          {' '}
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.VAT_ID" />
+        </Typography>
         <FormControl fullWidth>
           <CsTextField
             disabled={disabled}
@@ -258,14 +263,13 @@ function Qualification({ profileData, user, disabled }) {
       </Box>
       <Box mb={4}>
         <Typography as="p" variant="h6" fontWeight={600}>
-          § 34f GewO: Finanzanlagenvermittler / § 34h GewO: Honorar-Finanzanlagenberater
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34F_TITLE" />
         </Typography>
         <Typography>
-          Bitte bestätige deine Gewerbeerlaubnis nach §34f Gewerbeordnung mit deiner
-          Registrierungsnummer
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34F_DESCRIPTION" />
         </Typography>
         <Typography as="label" mt={3} display="block" mb={1}>
-          Registrierungsnummer
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.REGISTRATION_NUMBER" />
         </Typography>
         <FormControl>
           <CsTextField
@@ -278,7 +282,10 @@ function Qualification({ profileData, user, disabled }) {
             helperText={formik.touched.licenceNo34F && formik.errors.licenceNo34F}
           />
         </FormControl>
-        <Typography mt={3}>34f zuständige Aufsichtsbehörde (IHK)</Typography>
+        <Typography mt={3}>
+          {' '}
+          <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SUPERVISORY_AUTHORITY" />
+        </Typography>
         <FormControl fullWidth>
           <CsTextField
             disabled={disabled}

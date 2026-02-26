@@ -2,97 +2,98 @@ import { Icon } from '@iconify/react';
 import { Box, Stack, Typography } from '@mui/material';
 import React from 'react';
 import Link from 'next/link';
+import Translations from '@/layouts/components/Translations';
 
 function CustomerMenu({ id }) {
   const menu = [
     {
       icon: 'flowbite:home-outline',
-      name: 'Übersicht',
+      name: <Translations text="MENU.OVERVIEW" />,
       badge: '',
       link: `/customers/${id}/overview`
     },
     {
       icon: 'mdi:contact-outline',
-      name: 'Kontaktdaten',
+      name: <Translations text="MENU.CONTACT_DATA" />,
       badge: '',
       link: `/customers/${id}/kontaktdaten`
     },
     {
       icon: 'la:address-card-solid',
-      name: 'Adressen',
+      name: <Translations text="MENU.ADDRESSES" />,
       badge: '',
       link: `/customers/${id}/adressen`
     },
     {
       icon: 'carbon:copy-file',
-      name: 'Projects',
+      name: <Translations text="MENU.PROJECTS" />,
       badge: '',
       link: `/customers/${id}/projects`
     },
     {
       icon: 'maki:bank',
-      name: 'Bankkonten / Bank API',
+      name: <Translations text="MENU.BANK_ACCOUNTS" />,
       badge: '',
       link: `/customers/${id}/bankkonten`
     },
     {
       icon: 'gg:details-more',
-      name: 'Details',
+      name: <Translations text="MENU.DETAILS" />,
       badge: '',
       link: `/customers/${id}/details`
     },
     {
       icon: 'carbon:copy-file',
-      name: 'Verträge',
+      name: <Translations text="MENU.CONTRACTS" />,
       badge: '',
       link: `/customers/${id}/vertrage`
     },
     {
       icon: 'bxs:offer',
-      name: 'Angebote',
+      name: <Translations text="MENU.OFFERS" />,
       badge: '',
       link: `/customers/${id}/angebote`
     },
     {
       icon: 'raphael:chat',
-      name: 'Anfragen',
+      name: <Translations text="MENU.REQUESTS" />,
       badge: '',
       link: `/customers/${id}/anfragen`
     },
 
     {
       icon: 'gravity-ui:face-robot',
-      name: 'Robosave PrivatKredit',
+      name: <Translations text="MENU.ROBOSAVE_PRIVATE_LOAN" />,
       badge: '',
       link: `/customers/${id}/robosave-privatkredit`
     },
     {
       icon: 'tabler:puzzle',
-      name: 'Integrationen',
+      name: <Translations text="MENU.INTEGRATIONS" />,
       badge: '',
       link: `/customers/${id}/integrationen`
     },
     {
       icon: 'lucide:edit',
-      name: 'Vertragsdatenänderungen',
+      name: <Translations text="MENU.CONTRACT_DATA_CHANGES" />,
       badge: '',
       link: `/customers/${id}/vertragsdatenanderungen`
     },
     {
       icon: 'mdi:file-cancel-outline',
-      name: 'Benachrichtigungen',
+      name: <Translations text="MENU.NOTIFICATIONS" />,
       badge: '',
       link: `/customers/${id}/benachrichtigungen`
     },
     {
       icon: 'mdi:sign',
-      name: 'E-Signaturen',
+      name: <Translations text="MENU.E_SIGNATURES" />,
       badge: '',
       link: `/customers/${id}/e-signaturen`
     },
     {
       icon: 'uil:compress-alt',
-      name: 'Kundenzusammenführung',
+      name: <Translations text="MENU.CUSTOMER_MERGE" />,
       badge: '',
       link: `/customers/${id}/kundenzusammenfuhrung`
     }

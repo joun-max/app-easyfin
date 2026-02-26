@@ -203,7 +203,7 @@ function PartnerSettings({ permissions }) {
     <Box position={'relative'}>
       <Stack direction={'row'} justifyContent={'space-between'} mb={8}>
         <Typography as="h4" variant="h4" mb={5}>
-          Permissions
+          <Translations text="PERMISSIONS" />
         </Typography>
         <Box>
           <Button

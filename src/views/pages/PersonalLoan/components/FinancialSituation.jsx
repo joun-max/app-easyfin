@@ -34,7 +34,7 @@ import RentExpenses from './FinancialSituation/expences/RentExpenses';
 import MaintenanceObligations from './FinancialSituation/expences/MaintenanceObligations';
 import PrivateHealthInsurances from './FinancialSituation/expences/PrivateHealthInsurances';
 import OtherExpenses from './FinancialSituation/expences/OtherExpenses';
-
+import Translations from '@/layouts/components/Translations';
 function FinancialSituation({ formik }) {
   const addItemIncome = (item) => {
     const initialState = item?.initialState || {};
@@ -89,7 +89,7 @@ function FinancialSituation({ formik }) {
         <Grid item xs={12} sm={6}>
           <Box sx={{ background: '#f5f5f5', p: 3, borderRadius: 1, height: '100%' }}>
             <Typography variant="h6" mb={4}>
-              Einnahmen
+              <Translations text="EASYCREDIT.ASSETS" />
             </Typography>
             <IncomeAddList handleClick={addItemIncome} />
           </Box>
@@ -97,7 +97,7 @@ function FinancialSituation({ formik }) {
         <Grid item xs={12} sm={6}>
           <Box sx={{ background: '#f5f5f5', p: 3, borderRadius: 1 }}>
             <Typography variant="h6" mb={4}>
-              Ausgaben
+              <Translations text="EASYCREDIT.INCOME" />
             </Typography>
             <ExpenseAddList handleExpenceClick={addItemExpence} handleAssetClick={addItemAssets} />
           </Box>
@@ -271,7 +271,9 @@ function FinancialSituation({ formik }) {
         </Grid>
       </Grid>
       <Box mt={4} sx={{ background: '#f5f5f5', p: 3 }}>
-        <Typography variant="h6">Verbindlichkeiten</Typography>
+        <Typography variant="h6">
+          <Translations text="EASYCREDIT.LIABILITIES" />
+        </Typography>
         <LiabilitiesAddList handleClick={addItemLiabiliy} />
 
         {formik.values?.household?.liabilities?.installmentLoans &&

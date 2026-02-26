@@ -131,18 +131,20 @@ function Kinder({ Mformik }) {
     <>
       <Box sx={{ background: '#e9e9e9', p: 3 }}>
         <Typography variant="h6" mb={4}>
-          Kinder
+          <Translations text="EASYCREDIT.CHILDREN" />
         </Typography>
-        <Typography mb={3}>Leben Kinder im Haushalt?</Typography>
+        <Typography mb={3}>
+          <Translations text="EASYCREDIT.CHILDREN_IN_HOUSEHOLD" />
+        </Typography>
         <Stack direction={'row'} gap={4}>
           <Box>
             <Button variant="contained" size="small" onClick={handleDrawerOpen}>
-              Kind erfassen
+              <Translations text="EASYCREDIT.ADD_CHILD" />
             </Button>
           </Box>
           <Box>
             <Button variant="text" size="small" onClick={noChildren}>
-              Keine Kinder vorhanden
+              <Translations text="EASYCREDIT.NO_CHILDREN" />
             </Button>
           </Box>
         </Stack>
@@ -160,7 +162,7 @@ function Kinder({ Mformik }) {
                       <FormLabel
                         className="form-label"
                         sx={{ fontWeight: '400 !important', mb: 2 }}>
-                        Name
+                        <Translations text="EASYCREDIT.CHILD_NAME" />
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
                         {child?.name}
@@ -172,7 +174,7 @@ function Kinder({ Mformik }) {
                       <FormLabel
                         className="form-label"
                         sx={{ fontWeight: '400 !important', mb: 2 }}>
-                        Kindergeld
+                        <Translations text="EASYCREDIT.CHILD_ALLOWANCE" />
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
                         {child?.childBenefit || child?.childBenefitFor ? (
@@ -188,7 +190,7 @@ function Kinder({ Mformik }) {
                       <FormLabel
                         className="form-label"
                         sx={{ fontWeight: '400 !important', mb: 2 }}>
-                        Betrag
+                        <Translations text="EASYCREDIT.AMOUNT" />
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
                         {child?.childBenefitFor
@@ -208,7 +210,7 @@ function Kinder({ Mformik }) {
                       <FormLabel
                         className="form-label"
                         sx={{ fontWeight: '400 !important', mb: 2 }}>
-                        Unterhaltseinnahmen
+                        <Translations text="EASYCREDIT.MAINTENANCE_INCOME" />
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
                         {child?.isMaintaince || child?.monthlyMaintenanceIncome ? (
@@ -224,7 +226,7 @@ function Kinder({ Mformik }) {
                       <FormLabel
                         className="form-label"
                         sx={{ fontWeight: '400 !important', mb: 2 }}>
-                        Betrag
+                        <Translations text="EASYCREDIT.AMOUNT" />
                       </FormLabel>
                       <Typography as="p" variant="label1" mt={2}>
                         {child?.monthlyMaintenanceIncome}{' '}
@@ -238,7 +240,7 @@ function Kinder({ Mformik }) {
                         <FormLabel
                           className="form-label"
                           sx={{ fontWeight: '400 !important', mb: 2 }}>
-                          Child allowance for Riester
+                          <Translations text="EASYCREDIT.RIESTER_CHILD_ALLOWANCE" />
                         </FormLabel>
                         <Typography as="p" variant="label1" mt={2}>
                           {child?.belongsToApplicant === 'ANTRAGSTELLER_1'
@@ -317,7 +319,9 @@ const KinderForm = ({ formik, isSecondApplicant }) => {
   return (
     <form onSubmit={formik.handleSubmit}>
       <FormControl fullWidth sx={{ marginBottom: 5 }}>
-        <FormLabel className="form-label">Name</FormLabel>
+        <FormLabel className="form-label">
+          <Translations text="EASYCREDIT.CHILD_NAME" />
+        </FormLabel>
         <TextField
           fullWidth
           size="small"
@@ -328,7 +332,7 @@ const KinderForm = ({ formik, isSecondApplicant }) => {
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: 5 }}>
         <FormLabel className="form-label" id="Kindergeld">
-          Kindergeld?
+          <Translations text="EASYCREDIT.CHILD_ALLOWANCE" />
         </FormLabel>
 
         <RadioGroup
@@ -353,7 +357,7 @@ const KinderForm = ({ formik, isSecondApplicant }) => {
       {formik.values?.childBenefit && (
         <FormControl fullWidth sx={{ marginBottom: 5 }}>
           <FormLabel className="form-label" id="allowance">
-            Betrag
+            <Translations text="EASYCREDIT.AMOUNT" />
           </FormLabel>
           <Select
             fullWidth
@@ -370,7 +374,7 @@ const KinderForm = ({ formik, isSecondApplicant }) => {
 
       <FormControl fullWidth sx={{ marginBottom: 5 }}>
         <FormLabel className="form-label" id="maintainence">
-          Unterhaltseinnahmen??
+          <Translations text="EASYCREDIT.MAINTENANCE_INCOME" />
         </FormLabel>
         <RadioGroup
           row
@@ -394,7 +398,7 @@ const KinderForm = ({ formik, isSecondApplicant }) => {
       {formik?.values?.isMaintaince && (
         <FormControl fullWidth sx={{ marginBottom: 5 }}>
           <FormLabel className="form-label" id="benifit">
-            Betrag
+            <Translations text="EASYCREDIT.AMOUNT" />
           </FormLabel>
           <TextField
             fullWidth
@@ -412,7 +416,7 @@ const KinderForm = ({ formik, isSecondApplicant }) => {
       {isSecondApplicant && (
         <FormControl fullWidth sx={{ marginBottom: 5 }}>
           <FormLabel className="form-label" id="Antragsteller">
-            Antragsteller
+            <Translations text="EASYCREDIT.APPLICANT" />
           </FormLabel>
           <MuiToggleButton
             options={[

@@ -480,7 +480,7 @@ function LoanApplication({ id }) {
     if (submitForms && Object.keys(changesData).length > 0) {
       setSaving(true);
       setSubmitForms(false);
-      
+
       saveLoanApplicationApi(id, changesData)
         .then((res) => {
           if (res.success) {
@@ -656,8 +656,8 @@ function LoanApplication({ id }) {
                       setExportDrawer(true);
                       handleActionClose(id, e);
                     }}>
-                    <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
-                    europace
+                    <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} />
+                    <Translations text="LOAN_APPLICATION.EXPORT_TO_EUROPACE" />
                   </MenuItem>
                   <Link
                     href={`/partner/loan-application/${id}/export/list`}
@@ -743,7 +743,7 @@ function LoanApplication({ id }) {
                           </path>
                         </g>
                       </svg>{' '}
-                      Export List
+                      <Translations text="LOAN_APPLICATION.EXPORT_LIST" />
                     </MenuItem>
                   </Link>
                   <MenuItem
@@ -752,7 +752,7 @@ function LoanApplication({ id }) {
                       handleActionClose(id, e);
                     }}>
                     <Icon icon="icon-park-outline:switch" style={{ marginRight: '8px' }} />
-                    Stage change
+                    <Translations text="LOAN_APPLICATION.STAGE_CHANGE" />
                   </MenuItem>
                   <Link
                     style={{ display: 'block' }}
@@ -764,7 +764,7 @@ function LoanApplication({ id }) {
                         handleActionClose(id, e);
                       }}>
                       <Icon icon="teenyicons:pdf-outline" style={{ marginRight: '8px' }} />
-                      Neue Selbstauskunft
+                      <Translations text="LOAN_APPLICATION.NEW_SELF_DISCLOSURE" />
                     </MenuItem>
                   </Link>
                   <Link
@@ -777,7 +777,7 @@ function LoanApplication({ id }) {
                         handleActionClose(id, e);
                       }}>
                       <Icon icon="fluent-mdl2:clipboard-list" style={{ marginRight: '8px' }} />{' '}
-                      Unterlagenliste
+                      <Translations text="LOAN_APPLICATION.DOCUMENT_LIST" />
                     </MenuItem>
                   </Link>
                   <MenuItem
@@ -786,7 +786,8 @@ function LoanApplication({ id }) {
                       archiveApp(id);
                       handleActionClose(id, e);
                     }}>
-                    <Icon icon="tabler:archive" style={{ marginRight: '8px' }} /> Archive
+                    <Icon icon="tabler:archive" style={{ marginRight: '8px' }} />{' '}
+                    <Translations text="LOAN_APPLICATION.ARCHIVE" />
                   </MenuItem>
                   <MenuItem
                     sx={{ color: '#f00' }}
@@ -794,7 +795,8 @@ function LoanApplication({ id }) {
                       handleOpenDeleteConfirmation(true);
                       handleActionClose(id, e);
                     }}>
-                    <Icon icon="tabler:trash" style={{ marginRight: '8px' }} /> Delete
+                    <Icon icon="tabler:trash" style={{ marginRight: '8px' }} />{' '}
+                    <Translations text="LOAN_APPLICATION.DELETE" />
                   </MenuItem>
                 </Menu>
               </Box>
@@ -1153,7 +1155,7 @@ function LoanApplication({ id }) {
                             d="m15.167 1l.598 1.118c.404.755.606 1.133.472 1.295c-.133.162-.573.031-1.454-.23A9.8 9.8 0 0 0 12 2.78c-5.247 0-9.5 4.128-9.5 9.22a8.97 8.97 0 0 0 1.27 4.61M8.834 23l-.598-1.118c-.404-.756-.606-1.134-.472-1.295c.133-.162.573-.032 1.454.23c.88.261 1.815.402 2.783.402c5.247 0 9.5-4.128 9.5-9.22a8.97 8.97 0 0 0-1.27-4.609"></path>
                         </svg>
                       )}
-                      Aktualisieren
+                      <Translations text="EASYBAUFI.UPDATE" />
                     </Button>
                   </Stack>
                 </ErrorBoundary>

@@ -105,7 +105,9 @@ function AddNewAddress({ id, close, editAddress }) {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      <Typography as="label">Art</Typography>
+      <Typography as="label">
+        <Translations text="CUSTOMERS.ADDRESS_FORM.TYPE" />
+      </Typography>
       <FormControl
         fullWidth
         sx={{ marginBottom: '1rem' }}
@@ -115,23 +117,61 @@ function AddNewAddress({ id, close, editAddress }) {
           displayEmpty
           value={formik.values.type}
           onChange={formik.handleChange}>
-          <MenuItem value="FERIENHAUS">Ferienhaus</MenuItem>
-          <MenuItem value="ZWEITWOHNSITZ">Zweitwohnsitz</MenuItem>
-          <MenuItem value="ARBEITGEBER">Arbeitgeber</MenuItem>
-          <MenuItem value="FIRMA">Firma</MenuItem>
-          <MenuItem value="PRAXISKANZLEI">PraxisKanzlei</MenuItem>
-          <MenuItem value="KANZLEI">Kanzlei</MenuItem>
-          <MenuItem value="BÜRO">Büro</MenuItem>
-          <MenuItem value="LAGER">Lager</MenuItem>
-          <MenuItem value="NIEDERLASSUNG">Niederlassung</MenuItem>
-          <MenuItem value="GARAGE">Garage</MenuItem>
-          <MenuItem value="FILIALE">Filiale</MenuItem>
-          <MenuItem value="SONSTIGES">Sonstiges</MenuItem>
+          <MenuItem value="FERIENHAUS">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.FERIENHAUS" />
+          </MenuItem>
+
+          <MenuItem value="ZWEITWOHNSITZ">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.ZWEITWOHNSITZ" />
+          </MenuItem>
+
+          <MenuItem value="ARBEITGEBER">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.ARBEITGEBER" />
+          </MenuItem>
+
+          <MenuItem value="FIRMA">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.FIRMA" />
+          </MenuItem>
+
+          <MenuItem value="PRAXISKANZLEI">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.PRAXISKANZLEI" />
+          </MenuItem>
+
+          <MenuItem value="KANZLEI">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.KANZLEI" />
+          </MenuItem>
+
+          <MenuItem value="BUERO">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.BUERO" />
+          </MenuItem>
+
+          <MenuItem value="LAGER">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.LAGER" />
+          </MenuItem>
+
+          <MenuItem value="NIEDERLASSUNG">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.NIEDERLASSUNG" />
+          </MenuItem>
+
+          <MenuItem value="GARAGE">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.GARAGE" />
+          </MenuItem>
+
+          <MenuItem value="FILIALE">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.FILIALE" />
+          </MenuItem>
+
+          <MenuItem value="SONSTIGES">
+            <Translations text="CUSTOMERS.ADDRESS_FORM.TYPES.SONSTIGES" />
+          </MenuItem>
         </CsSelect>
         {formik.touched.type && <FormHelperText error>{formik.errors.type}</FormHelperText>}
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Adresszusatz</Typography>
+        <Typography as="label">
+          {' '}
+          <Translations text="CUSTOMERS.ADDRESS_FORM.ADDRESS1" />
+        </Typography>
         <CsTextField
           name="address1"
           onChange={formik.handleChange}
@@ -141,7 +181,9 @@ function AddNewAddress({ id, close, editAddress }) {
         />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Straße</Typography>
+        <Typography as="label">
+          <Translations text="CUSTOMERS.ADDRESS_FORM.STREET" />
+        </Typography>
         <CsTextField
           name="street"
           onChange={formik.handleChange}
@@ -151,7 +193,10 @@ function AddNewAddress({ id, close, editAddress }) {
         />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Ort</Typography>
+        <Typography as="label">
+          {' '}
+          <Translations text="CUSTOMERS.ADDRESS_FORM.CITY" />
+        </Typography>
         <CsTextField
           name="city"
           onChange={formik.handleChange}
@@ -161,7 +206,10 @@ function AddNewAddress({ id, close, editAddress }) {
         />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">PLZ</Typography>
+        <Typography as="label">
+          {' '}
+          <Translations text="CUSTOMERS.ADDRESS_FORM.ZIP_CODE" />
+        </Typography>
         <CsTextField
           name="zipCode"
           onChange={formik.handleChange}
@@ -171,7 +219,9 @@ function AddNewAddress({ id, close, editAddress }) {
         />
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label">Land</Typography>
+        <Typography as="label">
+          <Translations text="CUSTOMERS.ADDRESS_FORM.COUNTRY" />
+        </Typography>
         <CsSelect
           displayEmpty
           native
@@ -191,7 +241,7 @@ function AddNewAddress({ id, close, editAddress }) {
       </FormControl>
       <Stack direction="row" justifyContent="end" gap={4} alignItems="center" mt={6}>
         <Button variant="contained" type="submit" disabled={loading}>
-          Speichern{' '}
+          <Translations text="CUSTOMERS.ADDRESS_FORM.SAVE" />
           {loading && <CircularProgress size={15} sx={{ color: '#fff', marginLeft: '8px' }} />}
         </Button>
       </Stack>

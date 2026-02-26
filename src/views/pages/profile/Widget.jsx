@@ -20,36 +20,36 @@ import {
 } from '@mui/material';
 import React, { useEffect, useRef, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
-
+import Translations from '@/layouts/components/Translations';
 const widgets = [
   {
     id: 1,
     name: 'Hauskauf',
-    label: 'Hauskauf',
+    label: <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.HOUSE_PURCHASE" />,
     type: 'LEAD'
   },
   {
     id: 2,
     name: 'Neubau',
-    label: 'Neubau',
+    label: <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.NEW_CONSTRUCTION" />,
     type: 'LEAD'
   },
   {
     id: 3,
     name: 'Umschuldung',
-    label: 'Umschuldung',
+    label: <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.REFINANCING" />,
     type: 'LEAD'
   },
   {
     id: 4,
     name: 'BaufiSmart',
-    label: 'BaufiSmart',
+    label: <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.BAUFISMART" />,
     type: 'LEAD'
   },
   {
     id: 5,
     name: 'Project',
-    label: 'Selbstauskunft',
+    label: <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.SELF_DISCLOSURE" />,
     type: 'LEAD'
   }
 ];
