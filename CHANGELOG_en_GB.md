@@ -15,6 +15,16 @@ this file.
 
 ---
 
+## \[1.0.2\] - 2026-02-27
+
+### Fixed
+
+- Europace export violation error shown on to sidebard of export component
+- Translation fixes on new customer page.
+- easyBaufi application field Plan > Own contributions missing field in kauf purpose fix.
+
+---
+
 ## \[1.0.1\] - 2026-02-18
 
 ### Changed

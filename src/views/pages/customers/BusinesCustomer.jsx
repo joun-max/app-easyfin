@@ -314,7 +314,7 @@ const BusinesCustomer = ({ partners, tree }) => {
 
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label2">
-            Vermittier
+            <Translations text="COMMON.INTERMIDIATORY" />
           </Typography>
 
           <FormControl fullWidth size="small">

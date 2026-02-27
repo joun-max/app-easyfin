@@ -161,6 +161,8 @@
     "SEARCH": "Search",
     "COMPANY": "Company",
     "NO_ROWS": "No Rows",
+    "INTERMIDIATORY": "Intermediary",
+    "TITLE":"Title",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",
@@ -360,7 +362,8 @@
       "VISA": "Visa",
       "RESIDENCE_PERMIT": "Residence permit",
       "SETTELMENT_PERMIT": "Settlement permit",
-      "PERMANENT_PERMIT": " Permanent residence permit (EU)"
+      "PERMANENT_PERMIT": " Permanent residence permit (EU)",
+      "EU_BLUE_CARD": "EU Blue Card"
     },
     "LIMITED_UNTILL": "Limited until",
     "WORK_PERMIT": "Work permit",

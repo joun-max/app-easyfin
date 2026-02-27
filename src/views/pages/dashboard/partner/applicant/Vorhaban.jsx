@@ -29,7 +29,11 @@ import FollowUpFinance from '@/views/components/forms/applicantStep3/FollowUpFin
 import ImmobileBlocks from '@/views/components/forms/applicantStep3/ImmobileBlocks';
 import LiabilitiesBlock from '@/views/components/forms/applicantStep3/LiabilitiesBlock';
 import { FormatNumber } from '@/utils/Formator';
-import { FinancePurposeEnum } from '@/utils/LoanAppEnums';
+import {
+  FinancePurposeEnum,
+  ModernizationCaptureEnum,
+  ModernizationCostRecordEnum
+} from '@/utils/LoanAppEnums';
 import { newMerge } from '@/utils/hepler';
 import FieldWithTooltip from '@/views/components/FieldWithTooltip';
 import { useRouter } from 'next/router';
@@ -475,7 +479,20 @@ function Vorhaban({ submitForms, setSubmitForms }) {
               </ErrorBoundary>
             </Box>
           )}
-
+          {formik.values.finPurpose?.['@type'] === FinancePurposeEnum.KAUF &&
+            formik.values?.finPurpose?.modernizationCostsCapture?.['@type'] ===
+              ModernizationCostRecordEnum.VORHANDENE_MODERNISIERUNGSKOSTEN && (
+              <Box mt={4}>
+                <ErrorBoundary>
+                  <PersonContribution
+                    submitForms={submitForms}
+                    setSubmitForms={setSubmitForms}
+                    formik={formik}
+                    finPurposeType={formik.values.finPurpose?.['@type']}
+                  />
+                </ErrorBoundary>
+              </Box>
+            )}
           <Box mt={4}>
             <ErrorBoundary>
               <AssetsUsedHousehold submitForms={submitForms} setSubmitForms={setSubmitForms} />

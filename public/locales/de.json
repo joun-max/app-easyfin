@@ -161,6 +161,8 @@
     "SEARCH": "Suchen",
     "COMPANY": "Unternehmen",
     "NO_ROWS": "Keine Zeilen",
+    "INTERMIDIATORY":"Vermittler",
+    "TITLE": "Titel",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -341,7 +343,8 @@
       "VISA": "Visum",
       "RESIDENCE_PERMIT": "Aufenthaltserlaubnis",
       "SETTELMENT_PERMIT": "Niederlassungserlaubnis",
-      "PERMANENT_PERMIT": "Erlaubnis zum Daueraufenthalt-EU"
+      "PERMANENT_PERMIT": "Erlaubnis zum Daueraufenthalt-EU",
+      "EU_BLUE_CARD":"EU Blue Card"
     },
     "LIMITED_UNTILL": "Beschränkt bis",
     "WORK_PERMIT": "Arbeitserlaubnis",

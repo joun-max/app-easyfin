@@ -43,7 +43,7 @@ function CostsPurchase({ formik }) {
       formik.setFieldValue('finPurpose.incidentalCosts.notaryFee.unit', 'EURO');
     } else if (name === 'brokrage_percentage') {
       formik.setFieldValue('brokrage_euro', undefined);
-      formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.worth', e.target.value);
+      formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.worth', value);
       formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'PROZENT');
     } else if (name === 'brokrage_euro') {
       formik.setFieldValue('brokrage_percentage', undefined);
@@ -401,7 +401,7 @@ function CostsPurchase({ formik }) {
                       'finPurpose.incidentalCosts.brokerageFee.worth',
                       e.target.value
                     );
-                    formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'PROZENT');
+                    formik.setFieldValue('finPurpose.incidentalCosts.brokerageFee.unit', 'EURO');
                   }}
                   onBlur={() => financialNeedsCalculation(formik)}
                   InputProps={{

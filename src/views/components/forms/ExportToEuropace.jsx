@@ -52,6 +52,7 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
   const [checkStatusData, setCheckStatusData] = useState([]);
   const [forReview, setForReview] = useState(false);
   const [caseId, setCaseId] = useState(null);
+  const [violoationError, setViolationError] = useState(null);
   const [checkboxStates, setCheckboxStates] = useState(Array(checkStatusData.length).fill(false));
   const initialState = {
     service: seriveType,
@@ -96,7 +97,7 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
         account: item
       }))
     );
-
+    debugger;
     // Initialize check state for all accounts
     const initialCheckState = accounts.map(() => false);
     setCheckState(initialCheckState); // Set initial check state for each account
@@ -154,7 +155,30 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
             return newProgress;
           });
         } else {
-          if (res && !res.success && res?.data?.error) {
+          if (res && !res.success && res?.data?.data?.violations) {
+            const errors = res?.data?.data?.violations;
+
+            if (Array.isArray(errors)) {
+              setViolationError(errors);
+              toast.error(
+                <div>
+                  <strong>Validation Errors</strong>
+                </div>,
+                {
+                  position: toast.POSITION.BOTTOM_LEFT,
+                  autoClose: 6000
+                }
+              );
+            } else {
+              toast.error('Export to europace failed', {
+                position: toast.POSITION.BOTTOM_LEFT
+              });
+            }
+          } else if (res && !res.data?.success && res?.data?.data?.errorCode) {
+            toast.error(res?.data?.data?.message, {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else if (res && !res.success && res?.data?.error) {
             toast.error(res?.data?.error?.message, {
               position: toast.POSITION.BOTTOM_LEFT
             });
@@ -554,6 +578,47 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
               </Stack>
             </Grid>
           </Grid>
+
+          {violoationError && Array.isArray(violoationError) && (
+            <>
+              <Typography as="p" variant="h4" mt={6} color={'error'}>
+                Violation Errors
+              </Typography>
+              <ul
+                style={{
+                  margin: '25px 0 0 0px',
+                  height: '450px',
+                  overflowY: 'auto',
+                  overflowX: 'hidden'
+                }}>
+                {violoationError.map((err, i) => (
+                  <>
+                    <li key={i}>
+                      <Typography as="p" fontWeight={'600'}>
+                        Field:
+                      </Typography>
+                      <Typography
+                        as="p"
+                        sx={{
+                          wordBreak: 'break-all',
+                          overflowWrap: 'anywhere',
+                          whiteSpace: 'normal'
+                        }}>
+                        {err.field}
+                      </Typography>
+                      <Typography as="p" mt={1} fontWeight={'600'}>
+                        Message:
+                      </Typography>
+                      <Typography as="p" mt={1}>
+                        {err.message}
+                      </Typography>
+                      <hr />
+                    </li>
+                  </>
+                ))}
+              </ul>
+            </>
+          )}
         </form>
       ) : (
         <Stack sx={{ height: '40vh' }} justifyContent="center" alignItems="center">

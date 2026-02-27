@@ -833,6 +833,9 @@ function Applicant1({ collectData, LoanCustmerId }) {
                         <MenuItem value="DAUERAUFENTHALT_EU">
                           <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.PERMANENT_PERMIT" />
                         </MenuItem>
+                        <MenuItem value="BLAUE_KARTE_EU">
+                          <Translations text="HOUSEHOLD.RESIDENCE_PERMIT_OBJ.EU_BLUE_CARD" />
+                        </MenuItem>
                       </CsSelectSM>
                     </FormControl>
                   </FieldWithTooltip>
@@ -1074,7 +1077,6 @@ function Applicant1({ collectData, LoanCustmerId }) {
               formik.values?.financialData?.occupation?.['@type']
             ) && (
               <Grid item xs={12} sm={6}>
-                
                 <FieldWithTooltip
                   action={switchValueAction}
                   name={`financialData.occupation.employmentType.noOfSalriesPerYear`}
