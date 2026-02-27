@@ -162,7 +162,8 @@
     "COMPANY": "Company",
     "NO_ROWS": "No Rows",
     "INTERMIDIATORY": "Intermediary",
-    "TITLE":"Title",
+    "TITLE": "Title",
+    "NOTE": "Note",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",

@@ -76,6 +76,7 @@ import { AclSubjectEnum } from '@/configs/acl';
 import LoanAppMoreInfo from '@/views/pages/dashboard/partner/applicant/LoanAppMoreInfo';
 import MuiModal from '@/views/components/molecules/MuiModal';
 import ApplicationOffers from '@/views/components/templates/ApplicationOffers';
+import LoanAppTextInfo from '@/views/pages/dashboard/partner/applicant/LoanAppTextInfo';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -123,6 +124,7 @@ function LoanApplication({ id }) {
   const [stageChange, setStageChange] = useState(false);
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
   const [loanBasicInfo, setLoanBasicInfo] = useState({});
+  const [notes, setNotes] = useState(null);
 
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
@@ -1197,84 +1199,6 @@ function LoanApplication({ id }) {
               </Tabs>
             </Box>
           </Box>
-          {/* {((ep2Offers && Array.isArray(ep2Offers) && ep2Offers.length > 0) ||
-            (ep2SavedOffers && Array.isArray(ep2SavedOffers) && ep2SavedOffers.length > 0)) && (
-            <Box mt={4}>
-              <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
-                <Box ml={'auto'}>
-                  <Stack direction={'row'} alignItems={'center'} gap={2}>
-                    {pools.map((pool) => {
-                      return (
-                        <FormControlLabel
-                          key={pool?._id}
-                          control={
-                            <Checkbox
-                              defaultChecked
-                              onChange={(e) => filterOffers(e, pool?._id, pool?.caseId)}
-                              value={pool?._id}
-                            />
-                          }
-                          label={
-                            <>
-                              <Typography as="p" variant="label2">
-                                {pool?.settings?.label}
-                                <sub style={{ fontSize: '11px' }}>({pool?.caseId})</sub>
-                              </Typography>
-                            </>
-                          }
-                        />
-                      );
-                    })}
-                  </Stack>
-                </Box>
-              </Stack>
-              <Stack
-                direction="row"
-                gap={2}
-                mb={4}
-                alignItems="center"
-                color="#fff"
-                p={2}
-                borderRadius={0.5}
-                sx={{ backgroundColor: 'primary.main', cursor: 'pointer' }}>
-                <Box
-                  sx={{ display: 'flex', flexDirection: 'row', cursor: 'pointer', flex: '1' }}
-                  onClick={() =>
-                    setAccordian((prevState) => ({
-                      ...prevState,
-                      offers: !prevState.offers
-                    }))
-                  }>
-                  <Box>
-                    <Icon
-                      icon="tabler:chevron-down"
-                      width={22}
-                      style={!accordian.offers ? { rotate: '360deg' } : { rotate: '180deg' }}
-                    />
-                  </Box>
-                  <Box>Angebote</Box>
-                </Box>
-              </Stack>
-              <Box sx={accordian.offers ? { display: 'block' } : { display: 'none' }}>
-                {ep2SavedOffers ? (
-                  <SavedOffers
-                    offers={ep2SavedFilteredOffers}
-                    setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
-                    setEp2SavedOffers={setEp2SavedOffers}
-                    applicationId={id}
-                  />
-                ) : (
-                  <Offers
-                    offers={ep2FilteredOffers}
-                    setEp2FilteredOffers={setEp2FilteredOffers}
-                    setEp2Offers={setEp2Offers}
-                    applicationId={id}
-                    isOfferSaved={isOfferSaved}
-                  />
-                )}
-              </Box>
-            </Box>
-          )} */}
         </Grid>
         <Grid
           item
@@ -1288,96 +1212,9 @@ function LoanApplication({ id }) {
             <Translations text="MORE_INFO" />
           </Typography>
           <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} />
-          {/* {hasValue(diffrenceData) && diffrenceData && caseId && (
-            <Box
-              as={Card}
-              boxShadow={4}
-              padding={4}
-              sx={{
-                marginBottom: '2rem',
-                position: { sm: 'relative', md: 'sticky' },
-                top: 0,
-                minHeight: '500px',
-                maxHeight: '80vh',
-                boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
-
-                marginTop: '2rem',
-                zIndex: 1,
-                maxWidth: '300px'
-              }}>
-              <Typography as="h4" variant="h4" textAlign="center" mb={5}>
-                Europace data{' '}
-                <Tooltip position={'top'} title="Europace data diffrence">
-                  <Icon icon="akar-icons:question" width="1rem" />
-                </Tooltip>
-              </Typography>
-
-              <Review data={diffrenceData} />
-            </Box>
-          )} */}
-          {/* {true && (
-            <Box
-              as={Card}
-              boxShadow={4}
-              padding={4}
-              sx={{
-                marginBottom: '2rem',
-                position: { sm: 'relative', md: 'sticky' },
-                // top: !hasValue(diffrenceData) && !diffrenceData ? 0 : 500,
-                top: 0,
-                minHeight: '500px',
-                boxShadow: 'rgba(47, 43, 61, 0.1) 0px 4px 18px 0px',
-
-                marginTop: '2rem',
-                zIndex: 1,
-                maxWidth: '300px'
-              }}>
-              <Box textAlign="center">
-                <Icon
-                  icon="ri:customer-service-2-line"
-                  width={80}
-                  style={{ marginBottom: '1rem' }}
-                />
-              </Box>
-              <Typography as="h4" variant="h4" fontWeight={600} textAlign={'center'} mb={'1.5rem'}>
-                <Translations text={'Note'} />
-              </Typography>
-              <Box>
-                <ul style={{ listStyle: 'circle' }}>
-                  <li style={{ listStyle: 'circle', marginBottom: '1rem' }}>
-                    <Typography as="p">
-                      <Translations text="side_li_one" />
-                    </Typography>
-                  </li>
-                  <li style={{ listStyle: 'circle' }}>
-                    <Typography as="p">
-                      <Translations text="side_li_two" />
-                    </Typography>
-                  </li>
-                </ul>
-              </Box>
-            </Box>
-          )} */}
+          <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
         </Grid>
       </Grid>
-      {/* <Box
-        sx={{
-          position: { xs: 'fixed', sm: 'fixed', md: 'none' },
-          top: '150px',
-          right: 0,
-          width: '38px'
-        }}>
-        <Button
-          variant="contained"
-          sx={{
-            padding: '5px 0',
-            minWidth: '40px',
-            writingMode: 'sideways-rl',
-            textOrientation: 'upright'
-          }}>
-          <Translations text="MORE_INFO" />
-        </Button>
-      </Box> */}
 
       <MuiModal
         open={offerModal}
