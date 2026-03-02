@@ -18,8 +18,6 @@ function BrandingSettings() {
       let res = await getCompanyDetails();
       if (res && res.success) {
         setCompanyDetails(res?.data?.companyDetails);
-      } else {
-        toast.error('Failed to get company Details');
       }
     } catch (error) {
       console.log(error);
