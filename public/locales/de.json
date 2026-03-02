@@ -164,6 +164,7 @@
     "INTERMIDIATORY":"Vermittler",
     "TITLE": "Titel",
     "NOTE":"Hinweis",
+    "SKIP_ONBOARDING":"Onboarding überspringen",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",

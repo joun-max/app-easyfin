@@ -74,6 +74,13 @@ const MaklerDashboard = ({ role }) => {
       type: 'LOAN_APPLICATION',
       title: <Translations text="MENU.LOAN_APPLICATION" />,
       icon: 'tabler:clipboard-list'
+    },
+    {
+      stats: '0',
+      avatarColor: 'error',
+      type: 'EASY_CREDIT',
+      title: <Translations text="MENU.PERSONAL_LOAN" />,
+      icon: 'tabler:clipboard-list'
     }
   ];
   const [stats, setStats] = useState(statsHorizontal);
@@ -91,6 +98,9 @@ const MaklerDashboard = ({ role }) => {
           }
           if (item?.type === 'LOAN_APPLICATION') {
             item.stats = res?.data?.loanAplication;
+          }
+          if (item?.type === 'EASY_CREDIT') {
+            item.stats = res?.data?.easyCredit;
           }
 
           return item;
@@ -203,7 +213,7 @@ const MaklerDashboard = ({ role }) => {
             </Grid>
             {stats.map((item, index) => {
               return (
-                <Grid item xs={12} sm={12} md={4} key={`${index}_cards`}>
+                <Grid item xs={12} sm={6} md={3} key={`${index}_cards`}>
                   <ErrorBoundary>
                     <CardStatsHorizontal data={item} />
                   </ErrorBoundary>
@@ -447,9 +457,28 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                     gap: 1,
                     flexWrap: 'wrap'
                   }}>
-                  <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
-                    {item?.settings?.label}
-                  </Typography>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                      {item?.settings?.label}
+                    </Typography>
+                    <Box>
+                      {item?.shared && (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={20}
+                          height={20}
+                          viewBox="0 0 24 24">
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m12-6a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m-6.3-7.3l6.6-3.4m-6.6 6l6.6 3.4"></path>
+                        </svg>
+                      )}
+                    </Box>
+                  </Stack>
                   <Box
                     sx={{
                       display: 'flex',
@@ -471,11 +500,10 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                       }}>
                       BaufiSmart
                     </Typography>
-                    {!item?.shared && (
-                      <Typography as="p" variant="label4">
-                        {item?.settings?.partnerId}
-                      </Typography>
-                    )}
+                    {/* {!item?.shared && ( */}
+                    <Typography as="p" variant="label4">
+                      {item?.settings?.partnerId}
+                    </Typography>
                   </Box>
                 </Box>
               </Grid>
@@ -610,9 +638,28 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
                     gap: 1,
                     flexWrap: 'wrap'
                   }}>
-                  <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
-                    {item?.name}
-                  </Typography>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                      {item?.name}
+                    </Typography>
+                    <Box>
+                      {item?.shared && (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={20}
+                          height={20}
+                          viewBox="0 0 24 24">
+                          <path
+                            fill="none"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m12-6a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m-6.3-7.3l6.6-3.4m-6.6 6l6.6 3.4"></path>
+                        </svg>
+                      )}
+                    </Box>
+                  </Stack>
                   <Box
                     sx={{
                       display: 'flex',

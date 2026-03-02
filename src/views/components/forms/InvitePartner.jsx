@@ -2,8 +2,11 @@ import { sendPartnerInviteApi } from '@/services/api/private';
 import {
   Box,
   Button,
+  Checkbox,
   CircularProgress,
   FormControl,
+  FormControlLabel,
+  FormGroup,
   IconButton,
   MenuItem,
   Select,
@@ -33,7 +36,7 @@ function InvitePartner({ close, reload }) {
   });
 
   const formik = useFormik({
-    initialValues: { partnerEmail: '', partnerPhoneNumber: '', role: '' },
+    initialValues: { partnerEmail: '', partnerPhoneNumber: '', role: '', skipOnBoarding: false },
     validationSchema: Schema,
     onSubmit: (values) => {
       sendInvite(values);
@@ -45,8 +48,9 @@ function InvitePartner({ close, reload }) {
       const email = data?.partnerEmail;
       const phone = data?.partnerPhoneNumber;
       const role = data?.role;
+      const skipOnBoarding = data?.skipOnBoarding;
       setLoading(true);
-      sendPartnerInviteApi({ email, phone, role })
+      sendPartnerInviteApi({ email, phone, role, skipOnBoarding })
         .then((res) => {
           if (res && res.success) {
             toast.success('Invite been sent successfully', {
@@ -146,6 +150,21 @@ function InvitePartner({ close, reload }) {
               <MenuItem value="TIPGIVER">Tippgeber</MenuItem>
             </Select>
           </FormControl>
+          <FormControl sx={{ marginBottom: '1rem' }} fullWidth>
+            <FormGroup>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    name="skipOnBoarding"
+                    checked={formik.values?.skipOnBoarding}
+                    onChange={(e) => formik.setFieldValue('skipOnBoarding', e.target.checked)}
+                  />
+                }
+                label={<Translations text="COMMON.SKIP_ONBOARDING" />}
+              />
+            </FormGroup>
+          </FormControl>
+          <Box></Box>
           <Box textAlign="right" mt={'2rem'}>
             <Button variant="contained" type="submit" disabled={loading} sx={{ fontSize: '1rem' }}>
               <Icon icon="carbon:send-alt" style={{ marginRight: '8px' }} width={25} />

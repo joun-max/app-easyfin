@@ -164,6 +164,7 @@
     "INTERMIDIATORY": "Intermediary",
     "TITLE": "Title",
     "NOTE": "Note",
+    "SKIP_ONBOARDING": "Skip onboarding",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",
