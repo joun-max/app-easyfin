@@ -15,6 +15,17 @@ this file.
 
 ---
 
+## \[1.0.3\] - 2026-03-05
+
+### Fixed
+
+- Easybaufi notes(remark) option added to application
+- Partner invite skip onboarding option added.
+- Alter added to show onboarding not completed.
+- Onboarding deatils completion ui created
+
+---
+
 ## \[1.0.2\] - 2026-02-27
 
 ### Fixed

@@ -48,7 +48,15 @@ import configs from '@/configs/config';
 import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 import { useAuth } from '@/hooks/useAuth';
 
-function ProfileForm({ profileData = null, user, profileId, disabled }) {
+function ProfileForm({
+  profileData = null,
+  user,
+  profileId,
+  disabled,
+  handleBack,
+  handleNext,
+  activeStep
+}) {
   const { setUser } = useAuth();
   const [loading, setLoading] = useState(false);
   const [profileUploading, setProfileUploading] = useState(false);
@@ -115,6 +123,7 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
 
   const submit = (data) => {
     let sentData = {
+      onBoardingStep: handleNext ? activeStep : undefined,
       basicInfo: {
         gender: data?.gender,
         firstName: data.firstName,
@@ -138,6 +147,9 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
+            if (handleNext) {
+              handleNext();
+            }
             toast.success('Profile updated successfully');
           } else {
             setLoading(false);
@@ -152,6 +164,8 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
             position: toast.POSITION.BOTTOM_LEFT
           });
         });
+    } else if (handleNext) {
+      handleNext();
     }
   };
 
@@ -776,6 +790,9 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
                       id="demo-simple-select"
                       value={value}
                       onChange={onChange}>
+                      <option value="">
+                        <Translations text="COMMON.SELECT" />
+                      </option>
                       {countryList.map((item) => {
                         return (
                           <option
@@ -796,19 +813,21 @@ function ProfileForm({ profileData = null, user, profileId, disabled }) {
         </Grid>
         {!disabled && (
           <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'start' }}>
-            <Box mt={5}>
-              {!loading && (
-                <Button variant="contained" type="submit" size="medium">
-                  <Translations text="COMMON.SUBMIT" />
-                </Button>
-              )}
-              {loading && (
-                <Button variant="outlined" size="medium">
-                  <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
-                  <Translations text="COMMON.SUBMIT" />
-                </Button>
-              )}
-            </Box>
+            <Stack direction={'row'} justifyContent={'space-between'}>
+              <Box mt={5}>
+                {!loading && (
+                  <Button variant="contained" type="submit" size="medium">
+                    <Translations text="COMMON.SUBMIT" />
+                  </Button>
+                )}
+                {loading && (
+                  <Button variant="outlined" size="medium">
+                    <CircularProgress size={20} style={{ marginRight: '10px' }} />{' '}
+                    <Translations text="COMMON.SUBMIT" />
+                  </Button>
+                )}
+              </Box>
+            </Stack>
           </Grid>
         )}
       </Grid>

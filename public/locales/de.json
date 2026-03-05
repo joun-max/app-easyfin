@@ -42,6 +42,10 @@
   "DELETE": "löschen",
   "CHANGE_STAGE": "Statuswechsel ",
   "EXPORT_LIST": "Exportliste  ",
+  "ONBOARDING_SUMMARY": "Um alle Funktionen von easyfin nutzen zu können, schließen Sie bitte den Onboarding-Prozess ab.",
+  "COMPLETE_ONBOARDING": " Vollständiges Onboarding",
+  "DISMISS": "Entlassen",
+  "ONBOARDING_PENDING":"Onboarding ausstehend",
   "CLEARANCE_P": {
     "SHARED_WITH": "Geteilt mit",
     "PERMISSION_FOR": "Erlaubnis für",
@@ -161,10 +165,13 @@
     "SEARCH": "Suchen",
     "COMPANY": "Unternehmen",
     "NO_ROWS": "Keine Zeilen",
-    "INTERMIDIATORY":"Vermittler",
+    "INTERMIDIATORY": "Vermittler",
     "TITLE": "Titel",
-    "NOTE":"Hinweis",
-    "SKIP_ONBOARDING":"Onboarding überspringen",
+    "NOTE": "Hinweis",
+    "SKIP_ONBOARDING": "Onboarding überspringen",
+    "SHORT": "Kurz",
+    "DETAILED": "Ausführlich",
+    "NO_COMPANY_REQUIRED": "Für Ihr Konto sind keine Unternehmensdaten erforderlich. Sie können mit dem nächsten Schritt fortfahren.",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -346,7 +353,7 @@
       "RESIDENCE_PERMIT": "Aufenthaltserlaubnis",
       "SETTELMENT_PERMIT": "Niederlassungserlaubnis",
       "PERMANENT_PERMIT": "Erlaubnis zum Daueraufenthalt-EU",
-      "EU_BLUE_CARD":"EU Blue Card"
+      "EU_BLUE_CARD": "EU Blue Card"
     },
     "LIMITED_UNTILL": "Beschränkt bis",
     "WORK_PERMIT": "Arbeitserlaubnis",

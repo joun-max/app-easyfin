@@ -1261,6 +1261,21 @@ export const companyTreeApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const completeOnboarding = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/onboarding/complete`;
+
+  return api
+    .post(url, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 export const generateSignedUrl = (data) => {
   const options = {

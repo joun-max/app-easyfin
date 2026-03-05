@@ -29,7 +29,6 @@ function Bank({ formik }) {
               value={formik.values?.household?.bankAccount?.iban}
               onChange={formik.handleChange}
               onBlur={(e) => {
-                debugger;
                 let val = e.target.value.replace(/\s+/g, '');
 
                 if (IBAN.isValid(val) === false) {

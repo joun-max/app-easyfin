@@ -32,7 +32,15 @@ import { toast } from 'react-toastify';
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 
-const Provision = ({ profileData, user, profileId, disabled }) => {
+const Provision = ({
+  profileData,
+  user,
+  profileId,
+  disabled,
+  handleBack,
+  handleNext,
+  activeStep
+}) => {
   const [loading, setLoading] = useState(false);
   const [bankAdd, setBankAdd] = useState(false);
   const [editBank, setEditBank] = useState(null);
@@ -113,6 +121,7 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
   const saveProfile = async (values) => {
     try {
       let sentData = {
+        onBoardingStep: handleNext ? activeStep : undefined,
         provision: {
           workingFinAgent:
             values?.workingFinAgent &&
@@ -134,6 +143,9 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
+            if (handleNext) {
+              handleNext();
+            }
             toast.success('Profile updated successfully');
           } else {
             setLoading(false);
@@ -299,7 +311,7 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
             fileType: file?.type
           });
           if (res && res?.success) {
-            setForumnDoc(res.data.file);
+            setBaufixDoc(res.data.file);
             toast.success('Erfolgreich hochgeladen ', {
               position: toast.POSITION.BOTTOM_LEFT
             });
@@ -706,11 +718,11 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
                         <Box>{fileLoader ? <CircularProgress size={20} /> : forumnDoc?.name}</Box>
                         {!disabled && (
                           <Box>
-                            <label htmlFor="forumnProof" style={{ cursor: 'pointer' }}>
+                            <label htmlFor="formStatus" style={{ cursor: 'pointer' }}>
                               <input
                                 type="file"
                                 style={{ display: 'none' }}
-                                id="forumnProof"
+                                id="formStatus"
                                 onChange={(e) => {
                                   handleForumStatus(e);
                                 }}
@@ -858,14 +870,23 @@ const Provision = ({ profileData, user, profileId, disabled }) => {
               </>
             )}
             <Grid item xs={12}>
-              {!disabled && (
-                <Box textAlign="right">
-                  <Button variant="contained" type="submit" disabled={loading || fileLoader}>
-                    {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-                    <Translations text="COMMON.SUBMIT" />
-                  </Button>
-                </Box>
-              )}
+              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                {!disabled && (
+                  <Box textAlign="right">
+                    <Button variant="contained" type="submit" disabled={loading || fileLoader}>
+                      {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+                      <Translations text="COMMON.SUBMIT" />
+                    </Button>
+                  </Box>
+                )}
+                {handleBack && (
+                  <Box>
+                    <Button variant="outlined" onClick={handleBack} size="medium">
+                      <Translations text="COMMON.BACK" />
+                    </Button>
+                  </Box>
+                )}
+              </Stack>
             </Grid>
           </Grid>
         </Box>

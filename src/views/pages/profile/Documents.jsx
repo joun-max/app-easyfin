@@ -32,7 +32,16 @@ import { toast } from 'react-toastify';
 import Link from 'next/link';
 import e from 'cors';
 import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
-const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
+const Documents = ({
+  profileData,
+  user,
+  disabled,
+  profileId,
+  setReload,
+  handleBack,
+  handleNext,
+  activeStep
+}) => {
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState({
     creditScore: {
@@ -91,9 +100,88 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     formik.setFieldValue('haveTradeRegistered', profileData?.haveTradeRegistered);
   }, [profileData]);
 
+  useEffect(() => {
+    if (!profileData) return;
+
+    setUploading((prev) => ({
+      ...prev,
+
+      creditScore: {
+        ...prev.creditScore,
+        downloadUrl: profileData?.creditScoreDoc?.downloadUrl || null,
+        name: profileData?.creditScoreDoc?.name,
+        fileType: profileData?.creditScoreDoc?.fileType
+      },
+
+      policeCertificate: {
+        ...prev.policeCertificate,
+        downloadUrl: profileData?.criminalRecordDoc?.downloadUrl || null,
+        name: profileData?.criminalRecordDoc?.name,
+        fileType: profileData?.criminalRecordDoc?.fileType
+      },
+
+      centralBusiness: {
+        ...prev.centralBusiness,
+        downloadUrl: profileData?.tradeRegisterDoc?.downloadUrl || null,
+        name: profileData?.tradeRegisterDoc?.name,
+        fileType: profileData?.tradeRegisterDoc?.fileType
+      },
+
+      personId: {
+        ...prev.personId,
+        downloadUrl: profileData?.photoIdDoc?.downloadUrl || null,
+        name: profileData?.photoIdDoc?.name,
+        fileType: profileData?.photoIdDoc?.fileType
+      },
+
+      insurance: {
+        ...prev.insurance,
+        downloadUrl: profileData?.insuranceDoc?.downloadUrl || null,
+        name: profileData?.insuranceDoc?.name,
+        fileType: profileData?.insuranceDoc?.fileType
+      },
+
+      proof34iDoc: {
+        ...prev.proof34iDoc,
+        downloadUrl: profileData?.proof34iDoc?.downloadUrl || null,
+        name: profileData?.proof34iDoc?.name,
+        fileType: profileData?.proof34iDoc?.fileType
+      },
+
+      businessRegistrationDoc: {
+        ...prev.businessRegistrationDoc,
+        downloadUrl: profileData?.businessRegistrationDoc?.downloadUrl || null,
+        name: profileData?.businessRegistrationDoc?.name,
+        fileType: profileData?.businessRegistrationDoc?.fileType
+      }
+    }));
+  }, [profileData]);
+
+  const validateDocuments = () => {
+    const docs = [
+      { key: 'creditScore', message: 'Schufaauskunft ist erforderlich' },
+      { key: 'policeCertificate', message: 'Polizeiliches Führungszeugnis ist erforderlich' },
+      { key: 'centralBusiness', message: 'Gewerbezentralregister Dokument ist erforderlich' },
+      { key: 'personId', message: 'Personalausweis ist erforderlich' },
+      { key: 'insurance', message: 'Versicherungsdokument ist erforderlich' }
+    ];
+
+    for (const doc of docs) {
+      if (!uploading?.[doc.key]?.downloadUrl) {
+        toast.error(doc.message);
+        return false;
+      }
+    }
+
+    return true;
+  };
+
   const saveProfile = async (values) => {
+    debugger;
     try {
+      if (!validateDocuments()) return;
       let sentData = {
+        onBoardingStep: handleNext ? activeStep : undefined,
         document: {
           haveGoodCreditScore: values?.haveGoodCreditScore,
           haveCriminalRecord: values?.haveCriminalRecord,
@@ -105,6 +193,9 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
+            if (handleNext) {
+              handleNext();
+            }
             toast.success('Profile updated successfully');
           } else {
             setLoading(false);
@@ -120,7 +211,9 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             position: toast.POSITION.BOTTOM_LEFT
           });
         });
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const saveCreditscoreFile = async (e, name) => {
@@ -168,6 +261,16 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             });
             if (res && res?.success) {
               setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                creditScore: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
               toast.success('Schufaauskunft Hochgeladen');
             } else {
               toast.error('Failed to save media');
@@ -186,7 +289,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        creditScore: { ...prev?.creditScore, loading: false, file: '' }
+        creditScore: { ...prev?.creditScore, loading: false }
       }));
     }
   };
@@ -236,6 +339,16 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             });
             if (res && res?.success) {
               setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                policeCertificate: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
               toast.success('Polizeiliches Führungszeugnis Hochgeladen');
             } else {
               toast.error('Failed to save media');
@@ -254,7 +367,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        policeCertificate: { ...prev?.policeCertificate, loading: false, file: '' }
+        policeCertificate: { ...prev?.policeCertificate, loading: false }
       }));
     }
   };
@@ -303,6 +416,17 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             });
             if (res && res?.success) {
               setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                centralBusiness: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+
               toast.success('Personalausweis Hochgeladen');
             } else {
               toast.error('Failed to save media');
@@ -321,7 +445,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        centralBusiness: { ...prev?.centralBusiness, loading: false, file: '' }
+        centralBusiness: { ...prev?.centralBusiness, loading: false }
       }));
     }
   };
@@ -370,6 +494,16 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             });
             if (res && res?.success) {
               setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                personId: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
               toast.success('Personalausweis Hochgeladen');
             } else {
               toast.error('Failed to save media');
@@ -388,7 +522,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        personId: { ...prev?.personId, loading: false, file: '' }
+        personId: { ...prev?.personId, loading: false }
       }));
     }
   };
@@ -436,6 +570,16 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               fileType: file?.type
             });
             if (res && res?.success) {
+              setUploading((prev) => ({
+                ...prev,
+                insurance: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
               setReload((prev) => !prev);
               toast.success('Vermögensschadenhaftpflichtversicherung Hochgeladen');
             } else {
@@ -455,7 +599,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        insurance: { ...prev?.insurance, loading: false, file: '' }
+        insurance: { ...prev?.insurance, loading: false }
       }));
     }
   };
@@ -503,6 +647,16 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               fileType: file?.type
             });
             if (res && res?.success) {
+              setUploading((prev) => ({
+                ...prev,
+                proof34iDoc: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
               setReload((prev) => !prev);
               toast.success('Personalausweis Hochgeladen');
             } else {
@@ -522,7 +676,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        proof34iDoc: { ...prev?.proof34iDoc, loading: false, file: '' }
+        proof34iDoc: { ...prev?.proof34iDoc, loading: false }
       }));
     }
   };
@@ -571,6 +725,16 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               fileType: file?.type
             });
             if (res && res?.success) {
+              setUploading((prev) => ({
+                ...prev,
+                businessRegistrationDoc: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
               setReload((prev) => !prev);
               toast.success('Eintragungsnachweis 34i Hochgeladen');
             } else {
@@ -590,7 +754,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: false, file: '' }
+        businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: false }
       }));
     }
   };
@@ -724,11 +888,11 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Schufaauskunft
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6} mb={2}>
-              {profileData?.creditScoreDoc?.downloadUrl && (
+              {uploading?.creditScore?.downloadUrl && (
                 <Box>
                   <Link
                     target="_blank"
-                    href={profileData?.creditScoreDoc?.downloadUrl}
+                    href={uploading?.creditScore?.downloadUrl}
                     rel="noopener noreferrer">
                     <Button variant="outlined">
                       <svg
@@ -794,10 +958,14 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                       uploading?.creditScore?.file &&
                       uploading?.creditScore?.file.name}
                   </Typography>
+                  {/* {!uploading?.creditScore?.loading &&
+                    uploading?.creditScore?.downloadUrl &&
+                    uploading?.creditScore?.file?.name} */}
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.creditScoreDoc)}
+
+            {showNamesFile(uploading?.creditScore)}
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
@@ -805,10 +973,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Polizeiliches Führungszeugnis
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.criminalRecordDoc?.downloadUrl ? (
+              {uploading?.policeCertificate?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.criminalRecordDoc?.downloadUrl}
+                  href={uploading?.policeCertificate?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -878,7 +1046,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.criminalRecordDoc)}
+            {showNamesFile(uploading?.policeCertificate)}
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
@@ -886,10 +1054,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Gewerbezentralregister
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.tradeRegisterDoc?.downloadUrl ? (
+              {uploading?.centralBusiness?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.tradeRegisterDoc?.downloadUrl}
+                  href={uploading?.centralBusiness?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -960,7 +1128,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.tradeRegisterDoc)}
+            {showNamesFile(uploading?.centralBusiness)}
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
@@ -968,10 +1136,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Personalausweis
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.photoIdDoc?.downloadUrl ? (
+              {uploading?.personId?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.photoIdDoc?.downloadUrl}
+                  href={uploading?.personId?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -1041,7 +1209,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.photoIdDoc)}
+            {showNamesFile(uploading?.personId)}
 
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
@@ -1050,10 +1218,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Vermögensschadenhaftpflichtversicherung
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.insuranceDoc?.downloadUrl ? (
+              {uploading?.insurance?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.insuranceDoc?.downloadUrl}
+                  href={uploading?.insurance?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -1122,18 +1290,19 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                   </Typography>
                 </Stack>
               </Box>
-              {showNamesFile(profileData?.insuranceDoc)}
+              {showNamesFile(uploading?.insurance)}
             </Stack>
+            <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
             <Typography as="p" mb={2}>
               Eintragungsnachweis 34i
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.proof34iDoc?.downloadUrl ? (
+              {uploading?.proof34iDoc?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.proof34iDoc?.downloadUrl}
+                  href={uploading?.proof34iDoc?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -1202,18 +1371,19 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                   </Typography>
                 </Stack>
               </Box>
-              {showNamesFile(profileData?.proof34iDoc)}
+              {showNamesFile(uploading?.proof34iDoc)}
             </Stack>
+            <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
             <Typography as="p" mb={2}>
               Gewerbeanmeldung
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.businessRegistrationDoc?.downloadUrl ? (
+              {uploading?.businessRegistrationDoc?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.businessRegistrationDoc?.downloadUrl}
+                  href={uploading?.businessRegistrationDoc?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -1282,17 +1452,31 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                   </Typography>
                 </Stack>
               </Box>
-              {showNamesFile(profileData?.businessRegistrationDoc)}
+              {showNamesFile(uploading?.businessRegistrationDoc)}
             </Stack>
           </Grid>
           {!disabled && (
             <Grid item xs={12}>
-              <Box textAlign="right">
-                <Button variant="contained" type="submit" disabled={loading}>
-                  {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-                  <Translations text="COMMON.SUBMIT" />
-                </Button>
-              </Box>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                mt={8}
+                alignItems="center"
+                gap={4}>
+                <Box textAlign="right">
+                  <Button variant="contained" type="submit" disabled={loading}>
+                    {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+                    <Translations text="COMMON.SUBMIT" />
+                  </Button>
+                </Box>
+                <Box>
+                  {handleBack && (
+                    <Button variant="outlined" onClick={handleBack} size="medium">
+                      <Translations text="COMMON.BACK" />
+                    </Button>
+                  )}
+                </Box>
+              </Stack>
             </Grid>
           )}
         </Grid>

@@ -458,9 +458,6 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                     flexWrap: 'wrap'
                   }}>
                   <Stack direction={'row'} alignItems={'center'} gap={2}>
-                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
-                      {item?.settings?.label}
-                    </Typography>
                     <Box>
                       {item?.shared && (
                         <svg
@@ -468,16 +465,23 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                           width={20}
                           height={20}
                           viewBox="0 0 24 24">
-                          <path
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m12-6a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m-6.3-7.3l6.6-3.4m-6.6 6l6.6 3.4"></path>
+                          <g fill="none">
+                            <path
+                              stroke="currentColor"
+                              strokeWidth={2}
+                              d="M9 6a3 3 0 1 0 6 0a3 3 0 0 0-6 0Zm-4.562 7.902a3 3 0 1 0 3 5.195a3 3 0 0 0-3-5.196Zm15.124 0a2.999 2.999 0 1 1-2.998 5.194a2.999 2.999 0 0 1 2.998-5.194Z"></path>
+                            <path
+                              fill="currentColor"
+                              fillRule="evenodd"
+                              d="M9.07 6.643a3 3 0 0 1 .42-2.286a9 9 0 0 0-6.23 10.79a3 3 0 0 1 1.77-1.506a7 7 0 0 1 4.04-6.998m5.86 0a7 7 0 0 1 4.04 6.998a3 3 0 0 1 1.77 1.507a9 9 0 0 0-6.23-10.79a3 3 0 0 1 .42 2.285m3.3 12.852a3 3 0 0 1-2.19-.779a7 7 0 0 1-8.08 0a3 3 0 0 1-2.19.78a9 9 0 0 0 12.46 0"
+                              clipRule="evenodd"></path>
+                          </g>
                         </svg>
                       )}
                     </Box>
+                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                      {item?.settings?.label}
+                    </Typography>
                   </Stack>
                   <Box
                     sx={{
@@ -639,9 +643,6 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
                     flexWrap: 'wrap'
                   }}>
                   <Stack direction={'row'} alignItems={'center'} gap={2}>
-                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
-                      {item?.name}
-                    </Typography>
                     <Box>
                       {item?.shared && (
                         <svg
@@ -649,16 +650,23 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
                           width={20}
                           height={20}
                           viewBox="0 0 24 24">
-                          <path
-                            fill="none"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M3 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m12-6a3 3 0 1 0 6 0a3 3 0 1 0-6 0m0 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0m-6.3-7.3l6.6-3.4m-6.6 6l6.6 3.4"></path>
+                          <g fill="none">
+                            <path
+                              stroke="currentColor"
+                              strokeWidth={2}
+                              d="M9 6a3 3 0 1 0 6 0a3 3 0 0 0-6 0Zm-4.562 7.902a3 3 0 1 0 3 5.195a3 3 0 0 0-3-5.196Zm15.124 0a2.999 2.999 0 1 1-2.998 5.194a2.999 2.999 0 0 1 2.998-5.194Z"></path>
+                            <path
+                              fill="currentColor"
+                              fillRule="evenodd"
+                              d="M9.07 6.643a3 3 0 0 1 .42-2.286a9 9 0 0 0-6.23 10.79a3 3 0 0 1 1.77-1.506a7 7 0 0 1 4.04-6.998m5.86 0a7 7 0 0 1 4.04 6.998a3 3 0 0 1 1.77 1.507a9 9 0 0 0-6.23-10.79a3 3 0 0 1 .42 2.285m3.3 12.852a3 3 0 0 1-2.19-.779a7 7 0 0 1-8.08 0a3 3 0 0 1-2.19.78a9 9 0 0 0 12.46 0"
+                              clipRule="evenodd"></path>
+                          </g>
                         </svg>
                       )}
                     </Box>
+                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                      {item?.name}
+                    </Typography>
                   </Stack>
                   <Box
                     sx={{

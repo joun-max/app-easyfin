@@ -151,20 +151,18 @@ function InvitePartner({ close, reload }) {
             </Select>
           </FormControl>
           <FormControl sx={{ marginBottom: '1rem' }} fullWidth>
-            <FormGroup>
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    name="skipOnBoarding"
-                    checked={formik.values?.skipOnBoarding}
-                    onChange={(e) => formik.setFieldValue('skipOnBoarding', e.target.checked)}
-                  />
-                }
-                label={<Translations text="COMMON.SKIP_ONBOARDING" />}
-              />
-            </FormGroup>
+            <Typography as="label" variant="label1" mb={1}>
+              Onboarding
+            </Typography>
+            <Select name="skipOnBoarding" fullWidth size="small" onChange={formik.handleChange}>
+              <MenuItem value={false}>
+                <Translations text="COMMON.DETAILED" /> onboarding
+              </MenuItem>
+              <MenuItem value={true}>
+                <Translations text="COMMON.SHORT" /> onboarding
+              </MenuItem>
+            </Select>
           </FormControl>
-          <Box></Box>
           <Box textAlign="right" mt={'2rem'}>
             <Button variant="contained" type="submit" disabled={loading} sx={{ fontSize: '1rem' }}>
               <Icon icon="carbon:send-alt" style={{ marginRight: '8px' }} width={25} />

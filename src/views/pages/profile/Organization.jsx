@@ -42,10 +42,10 @@ import DefaultLogo from '@/images/default/defaultLogo.svg';
 import DefaultImage from '@/images/default/buildingimage.svg';
 import { CsFormLabel, CsTextField } from '@/@core/components/styledComponents';
 import configs from '@/configs/config';
-import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
+import { completeOnboarding, generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 // import { setLocale } from 'yup';
 
-const Organization = ({ profileData, user, profileId, disabled }) => {
+const Organization = ({ profileData, user, profileId, disabled, handleBack, handleNext }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [haveCompany, setHaveCompany] = useState(false);
@@ -171,6 +171,24 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
     }
   }, [profileData]);
 
+  const handleSubmit = async () => {
+    try {
+      let res = await completeOnboarding();
+      if (res && res.success) {
+        toast.success('Onboarding completed successfully');
+        window.location.href = '/profile'; // Redirect to dashboard after successful onboarding
+      } else {
+        toast.error('Failed to complete onboarding. Please try again.', {
+          position: toast.POSITION.BOTTOM_LEFT
+        });
+      }
+    } catch (error) {
+      toast.error('An error occurred while submitting the form. Please try again.', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    }
+  };
+
   const submit = (data) => {
     setLoading(true);
 
@@ -200,6 +218,9 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
       .then((res) => {
         if (res && res.success) {
           setLoading(false);
+          if (handleNext) {
+            handleSubmit();
+          }
           toast.success('Profile updated successfully');
         } else {
           setLoading(false);
@@ -1042,17 +1063,26 @@ const Organization = ({ profileData, user, profileId, disabled }) => {
         )}
 
         <Grid item xs={12} textAlign="left">
-          {!disabled && (
-            <Box textAlign="left" mt={5}>
-              <Button
-                variant="contained"
-                type="submit"
-                disabled={loading || fileUplading.logo || fileUplading.building}>
-                <Translations text="COMMON.SUBMIT" />
-                {loading && <CircularProgress size={20} sx={{ marginLeft: '5px' }} />}
-              </Button>
-            </Box>
-          )}
+          <Stack direction="row" spacing={2} alignItems="center" justifyContent={'space-between'}>
+            {!disabled && (
+              <Box textAlign="left" mt={5}>
+                <Button
+                  variant="contained"
+                  type="submit"
+                  disabled={loading || fileUplading.logo || fileUplading.building}>
+                  <Translations text="COMMON.SUBMIT" />
+                  {loading && <CircularProgress size={20} sx={{ marginLeft: '5px' }} />}
+                </Button>
+              </Box>
+            )}
+            {handleBack && (
+              <Box mt={5}>
+                <Button variant="outlined" onClick={handleBack} size="medium">
+                  <Translations text="COMMON.BACK" />
+                </Button>
+              </Box>
+            )}
+          </Stack>
         </Grid>
       </Grid>
     </form>

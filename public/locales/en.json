@@ -42,6 +42,10 @@
   "DELETE": "löschen",
   "CHANGE_STAGE": "Stage change ",
   "EXPORT_LIST": "Export List  ",
+  "ONBOARDING_SUMMARY": "Um alle Funktionen von easyfin nutzen zu können, schließen Sie bitte den Onboarding-Prozess ab.",
+  "COMPLETE_ONBOARDING": " Vollständiges Onboarding",
+  "DISMISS": "Entlassen",
+  "ONBOARDING_PENDING": "Onboarding ausstehend",
   "CLEARANCE_P": {
     "SHARED_WITH": "Shared with",
     "PERMISSION_FOR": "Permission for",
@@ -165,6 +169,9 @@
     "TITLE": "Title",
     "NOTE": "Note",
     "SKIP_ONBOARDING": "Skip onboarding",
+    "SHORT": "Kurz",
+    "DETAILED": "Ausführlich",
+    "NO_COMPANY_REQUIRED": "Company details are not required for your account. You can proceed to the next step.",
     "ADDRESS": {
       "ADDRESS": "Address",
       "STREET": "Street",

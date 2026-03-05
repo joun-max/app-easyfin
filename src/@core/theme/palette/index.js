@@ -1,7 +1,7 @@
 const DefaultPalette = (mode, skin) => {
   // ** Vars
   const whiteColor = '#FFF';
-  const lightColor = '34, 34, 34';
+  const lightColor = '#222';
   const darkColor = '228, 230, 244';
   const darkPaperBgColor = '#2F3349';
   const mainColor = mode === 'light' ? lightColor : darkColor;
