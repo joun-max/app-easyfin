@@ -49,7 +49,8 @@ function EuropaseImport({
   reload = false,
   setReload = undefined,
   service = 'BAUFI_SMART'
-}) {
+})
+ {
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
   const [next, setNext] = useState();

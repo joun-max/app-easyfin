@@ -34,6 +34,8 @@ import Fade from '@mui/material/Fade';
 import Icon from 'src/@core/components/icon';
 import LocalServices from '@/services/LocalServices';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
+import BulkImport from '@/views/components/Intigrations/europace/BulkImport';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -52,6 +54,7 @@ const LoanListHeader = (props) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [bulkImportOpen, setBulkImportOpen] = useState(false);
   const router = useRouter();
   const defaultAdvisor = LocalServices.getServices('user').roleId;
   const { q } = router.query;
@@ -185,6 +188,12 @@ const LoanListHeader = (props) => {
   };
   const handleImportClose = () => {
     setImportOpen(false);
+  };
+  const handleBulkImportOpen = () => {
+    setBulkImportOpen(true);
+  };
+  const handleBulkImportClose = () => {
+    setBulkImportOpen(false);
   };
 
   return (
@@ -335,6 +344,17 @@ const LoanListHeader = (props) => {
                 Import
               </Button>
             </Box>
+            <Box>
+              <Button variant="outlined" onClick={handleBulkImportOpen}>
+                <Icon
+                  icon="hugeicons:database-import"
+                  width="20"
+                  height="20"
+                  style={{ marginRight: '8px' }}
+                />
+                Bulk Import
+              </Button>
+            </Box>
           </Stack>
         </Box>
       </Stack>
@@ -345,6 +365,21 @@ const LoanListHeader = (props) => {
         <Box sx={style1}>
           <EuropaseImport
             close={handleImportClose}
+            integrations={intigrationAccounts}
+            reload={true}
+            setReload={props.setReload}
+          />
+        </Box>
+      </Modal>
+      <Modal
+        open={bulkImportOpen}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description">
+        <Box sx={style1}>
+          <ModalHeader title="Bulk Import" close={handleBulkImportClose} />
+
+          <BulkImport
+            close={handleBulkImportClose}
             integrations={intigrationAccounts}
             reload={true}
             setReload={props.setReload}
