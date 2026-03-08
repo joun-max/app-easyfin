@@ -1,7 +1,7 @@
 const DefaultPalette = (mode, skin) => {
   // ** Vars
   const whiteColor = '#FFF';
-  const lightColor = '#222';
+  const lightColor = '34, 34, 34';
   const darkColor = '228, 230, 244';
   const darkPaperBgColor = '#2F3349';
   const mainColor = mode === 'light' ? lightColor : darkColor;
@@ -18,9 +18,9 @@ const DefaultPalette = (mode, skin) => {
 
   return {
     customColors: {
-      dark: darkColor,
-      main: mainColor,
-      light: lightColor,
+      dark: `rgb(${darkColor})`,
+      main: `rgb(${mainColor})`,
+      light: `rgb(${lightColor})`,
       lightPaperBg: whiteColor,
       darkPaperBg: darkPaperBgColor,
       bodyBg: mode === 'light' ? '#fff' : '#25293C',
