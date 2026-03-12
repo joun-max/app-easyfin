@@ -33,6 +33,13 @@
   "PERMISSIONS": "Berechtigungen",
   "ADVANCED": "Erweitert",
   "IMPORT": "Importieren",
+  "BULK_IMPORT": "Massenimport",
+  "SORT_ORDER": "Sortierreihenfolge",
+  "LIMIT": "Grenzwert",
+  "CHANGE_FROM": "AenderungSeit",
+  "CHANGE_TO": "AenderungBis",
+  "DESCENDING": "AenderungBis",
+  "ASCENDING": "Aufsteigend",
   "CUSTOMER_IMPORTED_FROM": "Kunde importiert aus",
   "TYPE_ATLEAT_3_LEATER": "Geben Sie mindestens 3 Buchstaben ein",
   "ENTER_CUSTOMER_ID": "Kunden-ID eingeben",
@@ -45,7 +52,7 @@
   "ONBOARDING_SUMMARY": "Um alle Funktionen von easyfin nutzen zu können, schließen Sie bitte den Onboarding-Prozess ab.",
   "COMPLETE_ONBOARDING": " Vollständiges Onboarding",
   "DISMISS": "Entlassen",
-  "ONBOARDING_PENDING":"Onboarding ausstehend",
+  "ONBOARDING_PENDING": "Onboarding ausstehend",
   "CLEARANCE_P": {
     "SHARED_WITH": "Geteilt mit",
     "PERMISSION_FOR": "Erlaubnis für",
@@ -142,6 +149,8 @@
     }
   },
   "COMMON": {
+    "PREV":"",
+    "NEXT":"",
     "LOGOUT": "Ausloggen",
     "HERR": "Herr",
     "FRAU": "Frau",

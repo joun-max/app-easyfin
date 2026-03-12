@@ -15,6 +15,15 @@ this file.
 
 ---
 
+## \[1.0.4\] - 2026-03-06
+
+### Fixed
+
+- Europace mass import ui build
+- Mui theme config color rgb format issue. some of component not accepting rgb format color.
+
+---
+
 ## \[1.0.3\] - 2026-03-05
 
 ### Fixed

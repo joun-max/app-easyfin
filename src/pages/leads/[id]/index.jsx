@@ -1,6 +1,11 @@
 import { AclSubjectEnum } from '@/configs/acl';
 import Translations from '@/layouts/components/Translations';
-import { CreateLoanApplicationApi, saveLoanApplicationApi } from '@/services/api/private';
+import {
+  CreateEasyCreditLoanApi,
+  CreateLoanApplicationApi,
+  saveEasyCreditLoanApi,
+  saveLoanApplicationApi
+} from '@/services/api/private';
 import { leadDetails } from '@/services/api/private/leads';
 import { createNewCustomer } from '@/services/api/private/Customer';
 import { leadEnum } from '@/utils/LoanAppEnums';
@@ -14,6 +19,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import BaufiSmart from '@/views/pages/lead/BaufiSmart';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import Project from '@/views/pages/lead/Project';
+import EasyCredit from '@/views/pages/lead/EasyCredit';
 
 const LeadDetails = () => {
   const [loading, setLoading] = useState(true);
@@ -92,6 +98,40 @@ const LeadDetails = () => {
       });
   };
 
+  const createEasyCreditApplication = (data, customerId, rawData = null) => {
+    try {
+      let sentData = {
+        ...data,
+        customerId: customerId
+      };
+
+      CreateEasyCreditLoanApi(sentData)
+        .then(async (res) => {
+          if (res && res.success) {
+            let loanAppid = res?.data?.id;
+            if (loanAppid && rawData) {
+              let update = await saveEasyCreditLoanApi(loanAppid, rawData);
+            }
+            toast.success('Loan application created successfully', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          } else {
+            toast.error('Die Erstellung eines Darlehensantrags ist fehlgeschlagen.', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        })
+        .catch((error) => {
+          console.log(error);
+          toast.error('Etwas ist schiefgelaufen.', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+        });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     if (id) {
       getDetails(id);
@@ -167,6 +207,15 @@ const LeadDetails = () => {
                 details={details}
                 convertCustomer={convertCustomer}
                 addLoanapp={addLoanapp}
+              />
+            </ErrorBoundary>
+          )}
+          {details.type === leadEnum.EASYCREDIT && (
+            <ErrorBoundary>
+              <EasyCredit
+                details={details}
+                convertCustomer={convertCustomer}
+                addLoanapp={createEasyCreditApplication}
               />
             </ErrorBoundary>
           )}

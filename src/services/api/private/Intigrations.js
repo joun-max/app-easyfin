@@ -342,3 +342,18 @@ export const editIntegations = (id, data) => {
       return err;
     });
 };
+
+export const massImportApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/${id}/ep2/mass-import`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};

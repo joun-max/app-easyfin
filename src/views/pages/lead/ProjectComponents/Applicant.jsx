@@ -16,7 +16,7 @@ const LabelValue = ({ label, value }) => (
 );
 
 export default function Applicant({ data = {} }) {
-  const { personData = {}, livingSituation = {}, financialData = {}, contactInfo = {} } = data;
+  const { personalData = {}, livingSituation = {} } = data;
 
   function salutation(item) {
     switch (item) {
@@ -44,28 +44,19 @@ export default function Applicant({ data = {} }) {
       </Typography>
 
       <Grid container spacing={2}>
-        <LabelValue label="Anrede" value={salutation(personData?.person?.gender)} />
-        <LabelValue
-          label="Titel"
-          value={
-            personData?.person?.title?.prof ? 'Prof.' : personData?.person?.title?.dr ? 'Dr.' : '-'
-          }
-        />
-        <LabelValue label="Vorname" value={personData?.person?.firstName} />
-        <LabelValue label="Nachname" value={personData?.person?.lastName} />
-        <LabelValue label="Geburtsdatum" value={formatDate(personData?.dob)} />
-        <LabelValue label="Geburtsort" value={personData?.birthPlace} />
+        <LabelValue label="Anrede" value={salutation(personalData?.salutation)} />
+        <LabelValue label="Titel" value={personalData?.titles} />
+        <LabelValue label="Vorname" value={personalData?.firstName} />
+        <LabelValue label="Nachname" value={personalData?.lastName} />
+        <LabelValue label="Geburtsdatum" value={formatDate(personalData?.birthDate)} />
+        <LabelValue label="Geburtsort" value={personalData?.birthPlace} />
         <LabelValue
           label="Familienstand"
-          value={
-            personData?.maritalStatus?.['@type']
-              ? MarriageStatusName[personData?.maritalStatus?.['@type']]
-              : ''
-          }
+          value={personalData?.maritalStatus ? MarriageStatusName[personalData?.maritalStatus] : ''}
         />
         <LabelValue
-          label="Staatsangehörigkeit"
-          value={personData?.nationality ? getCountryName(personData?.nationality, 2) : null}
+          label="Geburtsland"
+          value={personalData?.birthCountry ? getCountryName(personalData?.birthCountry, 2) : null}
         />
       </Grid>
       <Divider sx={{ my: 3 }} />
@@ -75,31 +66,9 @@ export default function Applicant({ data = {} }) {
       </Typography>
 
       <Grid container spacing={2}>
-        <LabelValue
-          label="Telefon"
-          value={`${contactInfo?.telephone?.phonePrefix} ${contactInfo?.telephone?.phoneNumber}`}
-        />
-        <LabelValue label="E-Mail" value={contactInfo?.email} />
-        <LabelValue
-          label="Sozialversicherungsnummer"
-          value={financialData?.otherInfo?.socialSecurityNumber}
-        />
-        <LabelValue
-          label="Einkommen Vorjahr"
-          value={
-            financialData?.otherInfo?.prevGrossAnnualIncome
-              ? `${financialData?.otherInfo?.prevGrossAnnualIncome} €`
-              : '-'
-          }
-        />
-        <LabelValue
-          label="Einkommen aktuelles Jahr"
-          value={
-            financialData?.otherInfo?.grossAnnualIncomeExpected
-              ? `${financialData?.otherInfo?.grossAnnualIncomeExpected} €`
-              : '-'
-          }
-        />
+        <LabelValue label="Telefon privat" value={`${personalData?.phonePrivate}`} />
+        <LabelValue label="Telefon geschäftlich" value={`${personalData?.phoneBusiness}`} />
+        <LabelValue label="E-Mail" value={personalData?.email} />
       </Grid>
 
       <Divider sx={{ my: 3 }} />
@@ -110,131 +79,13 @@ export default function Applicant({ data = {} }) {
       </Typography>
 
       <Grid container spacing={2}>
-        <LabelValue label="Straße" value={livingSituation?.address?.street} />
-        <LabelValue label="Nr." value={livingSituation?.address?.houseNo} />
-        <LabelValue label="PLZ" value={livingSituation?.address?.plz} />
-        <LabelValue label="Ort" value={livingSituation?.address?.ort} />
-        <LabelValue label="Wohnhaft seit" value={formatDate(livingSituation?.residenseSince)} />
-      </Grid>
-
-      <Divider sx={{ my: 3 }} />
-
-      {/* ================= Aufenthalt ================= */}
-      <Typography variant="h6" gutterBottom>
-        Aufenthalt & Arbeitserlaubnis
-      </Typography>
-
-      <Grid container spacing={2}>
+        <LabelValue label="Straße" value={livingSituation?.currentAddress?.street} />
+        <LabelValue label="Nr." value={livingSituation?.currentAddress?.houseNumber} />
+        <LabelValue label="PLZ" value={livingSituation?.currentAddress?.plz} />
+        <LabelValue label="Ort" value={livingSituation?.currentAddress?.city} />
         <LabelValue
-          label="In Deutschland seit"
-          value={formatDate(personData?.notEUCitizen?.inGermanySince)}
-        />
-        <LabelValue
-          label="Aufenthaltstitel"
-          value={
-            personData?.notEUCitizen?.residencePermit?.['@type']
-              ? ResidencePermitName[personData?.notEUCitizen?.residencePermit?.['@type']]
-              : null
-          }
-        />
-        <LabelValue
-          label="Aufenthalt befristet bis"
-          value={formatDate(personData?.notEUCitizen?.residencePermit?.limitedTo)}
-        />
-        <LabelValue
-          label="Arbeitserlaubnis"
-          value={
-            personData?.notEUCitizen?.residencePermit?.workPermit?.['@type'] ? (
-              personData?.notEUCitizen?.residencePermit?.workPermit?.['@type'] ===
-              'ARBEITSERLAUBNIS_VORHANDEN' ? (
-                <Translations text="COMMON.YES" />
-              ) : (
-                <Translations text="COMMON.NO" />
-              )
-            ) : null
-          }
-        />
-        <LabelValue
-          label="Arbeitserlaubnis befristet bis"
-          value={formatDate(personData?.notEUCitizen?.residencePermit?.workPermit?.limitedTo)}
-        />
-      </Grid>
-
-      <Divider sx={{ my: 3 }} />
-
-      {/* ================= Job & Income ================= */}
-      <Typography variant="h6" gutterBottom>
-        Beruf & Einkommen
-      </Typography>
-
-      <Grid container spacing={2}>
-        <LabelValue
-          label="Art der Beschäftigung"
-          value={
-            financialData?.occupation?.['@type']
-              ? OccupationEnum[financialData?.occupation?.['@type']]
-              : null
-          }
-        />
-        <LabelValue label="Beruf" value={financialData?.occupation?.profession} />
-        <LabelValue
-          label="Tätigkeit"
-          value={financialData?.occupation?.independentActivity?.jobTitle}
-        />
-        <LabelValue
-          label="Arbeitgeber"
-          value={financialData?.occupation?.independentActivity?.company}
-        />
-        <LabelValue
-          label="Beschäftigt seit"
-          value={formatDate(financialData?.occupation?.independentActivity?.workingSince)}
-        />
-        <LabelValue
-          label="Monatliches Einkommen"
-          value={
-            financialData?.occupation?.monthlyIncome
-              ? `${financialData.occupation.monthlyIncome} €`
-              : '-'
-          }
-        />
-        <LabelValue label="Steuer-ID" value={financialData?.taxId} />
-      </Grid>
-
-      <Divider sx={{ my: 3 }} />
-
-      {/* ================= Retirement ================= */}
-      <Typography variant="h6" gutterBottom>
-        Situation nach Renteneintritt
-      </Typography>
-
-      <Grid container spacing={2}>
-        <LabelValue
-          label="Renteneintritt"
-          value={formatDate(financialData?.occupation?.situationAfterRetirement?.retirementDate)}
-        />
-        <LabelValue
-          label="Gesetzliche Rente"
-          value={
-            financialData?.occupation?.situationAfterRetirement?.statutoryPensionMonthly
-              ? `${financialData?.occupation?.situationAfterRetirement?.statutoryPensionMonthly} €`
-              : '-'
-          }
-        />
-        <LabelValue
-          label="Private Rente"
-          value={
-            financialData?.occupation?.situationAfterRetirement?.privatePensionMonthly
-              ? `${financialData?.occupation?.situationAfterRetirement?.privatePensionMonthly} €`
-              : '-'
-          }
-        />
-        <LabelValue
-          label="Sonstiges Einkommen"
-          value={
-            financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly
-              ? `${financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly} €`
-              : '-'
-          }
+          label="Wohnhaft seit"
+          value={formatDate(livingSituation?.currentAddress?.livingSince)}
         />
       </Grid>
     </Paper>

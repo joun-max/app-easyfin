@@ -50,6 +50,12 @@ const widgets = [
     name: 'Project',
     label: 'Selbstauskunft',
     type: 'LEAD'
+  },
+  {
+    id: 6,
+    name: 'EasyKredit',
+    label: 'EasyKredit',
+    type: 'LEAD'
   }
 ];
 
@@ -148,6 +154,11 @@ function WidgetGeneration() {
   const generateProjectUrl = (key) => {
     const data = script?.[key] || {};
     let url = `${configs.publicURL}/customer/application/${data.wid}`;
+    return url;
+  };
+  const generateEasyCreditUrl = (key) => {
+    const data = script?.[key] || {};
+    let url = `${configs.publicURL}/customer/easycredit/${data.wid}`;
     return url;
   };
 
@@ -273,7 +284,11 @@ function WidgetGeneration() {
                       size="small"
                       onClick={() =>
                         handleOpenUrl(
-                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                          item?.id === 5
+                            ? generateProjectUrl(item.name)
+                            : item?.id === 6
+                              ? generateEasyCreditUrl(item?.name)
+                              : generateUrl(item.name)
                         )
                       }>
                       Open URL
@@ -283,12 +298,16 @@ function WidgetGeneration() {
                       size="small"
                       onClick={() =>
                         handleCopy(
-                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                          item?.id === 5
+                            ? generateProjectUrl(item.name)
+                            : item?.id === 6
+                              ? generateEasyCreditUrl(item?.name)
+                              : generateUrl(item.name)
                         )
                       }>
                       Copy URL
                     </Button>
-                    {item?.id !== 5 && (
+                    {item?.id !== 5 && item?.id !== 6 && (
                       <>
                         <Button
                           size="small"
@@ -344,6 +363,10 @@ function WidgetGeneration() {
                         <code ref={scriptRef}>
                           {sourceCodeFor === 'html' && generateProjectUrl(item.name)}
                         </code>
+                      ) : item?.id === 6 ? (
+                        <code ref={scriptRef}>
+                          {sourceCodeFor === 'html' && generateEasyCreditUrl(item.name)}
+                        </code>
                       ) : (
                         <code ref={scriptRef}>
                           {sourceCodeFor === 'html' && generatedScripts(item.name)}
@@ -358,7 +381,9 @@ function WidgetGeneration() {
                               sourceCodeFor === 'html'
                                 ? item?.id === 5
                                   ? generateProjectUrl(item.name)
-                                  : generatedScripts(item.name)
+                                  : item?.id === 6
+                                    ? generateEasyCreditUrl(item.name)
+                                    : generatedScripts(item.name)
                                 : generateForReact(item.name)
                             )
                           }>

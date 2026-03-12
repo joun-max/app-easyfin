@@ -165,6 +165,11 @@ const Europace = () => {
     formik.setFieldValue('name', integration?.settings?.label || '');
     handleOpen();
   };
+  const viewHandler = (integration) => {
+    router.push(
+      `/settings/${router.query.slug}/europace/${integration._id}?name=${integration?.settings?.label || ''}`
+    );
+  };
 
   const handleIntegreationEdit = async (values) => {
     try {
@@ -338,6 +343,24 @@ const Europace = () => {
                                 )}
                               </Box>
                               <Box ml="auto">
+                                {!item?.shared && (
+                                  <IconButton size="small" onClick={() => viewHandler(item)}>
+                                    <svg
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      width={20}
+                                      height={20}
+                                      viewBox="0 0 16 16">
+                                      <g
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeLinejoin="round"
+                                        strokeWidth={0.929}>
+                                        <path d="M8 3.895C12.447 3.895 14.5 8 14.5 8s-2.053 4.105-6.5 4.105S1.5 8 1.5 8S3.553 3.895 8 3.895Z"></path>
+                                        <path d="M9.94 8a2 2 0 1 1-3.999 0a2 2 0 0 1 4 0Z"></path>
+                                      </g>
+                                    </svg>
+                                  </IconButton>
+                                )}
                                 {!item?.shared && (
                                   <IconButton size="small" onClick={() => editHandler(item)}>
                                     <svg
