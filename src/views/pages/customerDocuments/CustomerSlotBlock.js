@@ -75,8 +75,6 @@ const CustomerSlotBlock = ({
 
       uploadToCaseSlot(files[0], slotItem.id);
     }
-
-    setUploadingId(null);
   };
 
   const uploadToCaseSlot = async (formData, slotItemId) => {
@@ -119,6 +117,8 @@ const CustomerSlotBlock = ({
       }
     } catch (error) {
       console.log('ERROR', error);
+    } finally {
+      setUploadingId(null);
     }
   };
 
