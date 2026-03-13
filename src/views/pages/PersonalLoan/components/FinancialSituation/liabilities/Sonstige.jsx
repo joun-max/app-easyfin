@@ -13,7 +13,7 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 function Sonstige({ formik, item, i, handleDelete }) {
   const baseName = `household.liabilities.otherLiabilities.${i}`;

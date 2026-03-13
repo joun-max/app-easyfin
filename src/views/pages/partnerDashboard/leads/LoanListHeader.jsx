@@ -344,17 +344,6 @@ const LoanListHeader = (props) => {
                 Import
               </Button>
             </Box>
-            <Box>
-              <Button variant="outlined" onClick={handleBulkImportOpen}>
-                <Icon
-                  icon="hugeicons:database-import"
-                  width="20"
-                  height="20"
-                  style={{ marginRight: '8px' }}
-                />
-                Bulk Import
-              </Button>
-            </Box>
           </Stack>
         </Box>
       </Stack>
