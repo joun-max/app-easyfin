@@ -299,7 +299,7 @@ const Actions = ({ activeDocumetSlot, slotCategories, activeDocument, moveSingle
               )}
             {activeDocument && (
               <Button variant="outline" onClick={openSingle}>
-                Seite verschieben
+                verschieben
               </Button>
             )}
           </Flex>

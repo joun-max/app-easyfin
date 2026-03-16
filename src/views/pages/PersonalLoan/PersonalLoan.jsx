@@ -27,7 +27,6 @@ import { getEasyCreditLoanApi, saveEasyCreditLoanApi } from '@/services/api/priv
 import { toast } from 'react-toastify';
 import { financinfNeedEnumName } from '@/utils/LoanAppEnums';
 import { trackDiffCredit } from '@/utils/hepler';
-import EasyCreditApplicant2 from './EasyCreditApplicant2';
 
 function PersonalLoan({ setCustomer, customer }) {
   const route = useRouter();

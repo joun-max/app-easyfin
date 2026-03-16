@@ -54,7 +54,7 @@ const LoanListHeader = (props) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
-  const [bulkImportOpen, setBulkImportOpen] = useState(false);
+
   const router = useRouter();
   const defaultAdvisor = LocalServices.getServices('user').roleId;
   const { q } = router.query;
@@ -188,12 +188,6 @@ const LoanListHeader = (props) => {
   };
   const handleImportClose = () => {
     setImportOpen(false);
-  };
-  const handleBulkImportOpen = () => {
-    setBulkImportOpen(true);
-  };
-  const handleBulkImportClose = () => {
-    setBulkImportOpen(false);
   };
 
   return (
@@ -360,21 +354,7 @@ const LoanListHeader = (props) => {
           />
         </Box>
       </Modal>
-      <Modal
-        open={bulkImportOpen}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description">
-        <Box sx={style1}>
-          <ModalHeader title="Bulk Import" close={handleBulkImportClose} />
 
-          <BulkImport
-            close={handleBulkImportClose}
-            integrations={intigrationAccounts}
-            reload={true}
-            setReload={props.setReload}
-          />
-        </Box>
-      </Modal>
       <Drawer
         anchor="right"
         open={filterSideBar}

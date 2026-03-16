@@ -33,6 +33,13 @@
   "PERMISSIONS": "Permissions",
   "ADVANCED": "Advanced",
   "IMPORT": "Import",
+  "BULK_IMPORT": "Bulk import",
+  "SORT_ORDER": "Sort order",
+  "LIMIT": "Limit",
+  "CHANGE_FROM": "Changes from",
+  "CHANGE_TO": "Changes to",
+  "DESCENDING": "Descending",
+  "ASCENDING": "Ascending",
   "CUSTOMER_IMPORTED_FROM": "Customer imported from",
   "TYPE_ATLEAT_3_LEATER": "Type at least 3 letters",
   "ENTER_CUSTOMER_ID": "Enter customer id",
@@ -142,6 +149,8 @@
     }
   },
   "COMMON": {
+    "PREV": "",
+    "NEXT": "",
     "LOGOUT": "Log out",
     "HERR": "Mr.",
     "FRAU": "Mrs.",
@@ -171,6 +180,7 @@
     "SKIP_ONBOARDING": "Skip onboarding",
     "SHORT": "Kurz",
     "DETAILED": "Ausführlich",
+    "REFRESH": "Refresh",
     "NO_COMPANY_REQUIRED": "Company details are not required for your account. You can proceed to the next step.",
     "ADDRESS": {
       "ADDRESS": "Address",

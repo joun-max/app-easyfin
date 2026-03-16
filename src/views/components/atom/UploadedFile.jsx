@@ -4,7 +4,7 @@ import { Flex, Text, Box, Stack } from '@mantine/core';
 import { useDraggable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 
-const UploadedFile = ({ type, documentName, id }) => {
+const UploadedFile = ({ type, documentName, id, activeDoc, clickHandler }) => {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useDraggable({
     id: `slotGroup:presents:uploadedDocument:${id}`,
     data: {
@@ -65,8 +65,17 @@ const UploadedFile = ({ type, documentName, id }) => {
 
   return (
     <div ref={setNodeRef} style={style} {...listeners} {...attributes}>
-      <div className={styles.fixed_slot}>
-        <Stack justify="center" px={'md'} py={'sm'}>
+      <div
+        className={styles.fixed_slot}
+        onClick={() => {
+          clickHandler(id);
+        }}
+        style={
+          activeDoc === id
+            ? { border: '1px solid var(--mantine-color-brand-5)' }
+            : { border: '1px solid transparent' }
+        }>
+        <Stack justify="center" px={'md'} py={'sm'} id={id}>
           <Flex direction={'row'} align={'center'} gap={'md'}>
             <Flex>{iconType()}</Flex>
             <Text size="sm">{documentName}</Text>

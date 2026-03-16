@@ -187,18 +187,18 @@ const CustomerDocumetList = ({
             )}
             {grouped[group].map((slt) => {
               return (
-                <>
-                  <CustomerSlotCategorySortable
-                    key={slt?.id}
-                    slt={slt}
-                    clickHandler={clickHandler}
-                    active={activeCustomerSlotItem}
-                    activeDragItem={activeDragItem}
-                    removeSlotItem={removeSlotItem}
-                    type={group}
-                    overId={overId}
-                  />
-                </>
+                // <Box style={{ border: '1px solid red' }}>
+                <CustomerSlotCategorySortable
+                  key={slt?.id}
+                  slt={slt}
+                  clickHandler={clickHandler}
+                  active={activeCustomerSlotItem}
+                  activeDragItem={activeDragItem}
+                  removeSlotItem={removeSlotItem}
+                  type={group}
+                  overId={overId}
+                />
+                // </Box>
               );
             })}
           </Box>

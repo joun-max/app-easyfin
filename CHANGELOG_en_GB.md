@@ -15,6 +15,26 @@ this file.
 
 ---
 
+## \[1.0.5\] - 2026-03-16
+
+### Fixed
+
+- Integration details page details beed fetcjed from api.
+- Document service uncategoried documents images fetch and shown on Documents
+- File drop directly to document list item function created.
+- Easycredit export/import list europace url corrected.
+
+---
+
+## \[1.0.4\] - 2026-03-06
+
+### Fixed
+
+- Europace mass import ui build
+- Mui theme config color rgb format issue. some of component not accepting rgb format color.
+
+---
+
 ## \[1.0.3\] - 2026-03-05
 
 ### Fixed
