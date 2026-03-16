@@ -22,6 +22,7 @@ this file.
 - Integration details page details beed fetcjed from api.
 - Document service uncategoried documents images fetch and shown on Documents
 - File drop directly to document list item function created.
+- Easycredit export/import list europace url corrected.
 
 ---
 
