@@ -28,7 +28,7 @@ const incomeItems = [
     }
   },
   {
-    name: 'OtherIncomeSchema',
+    name: 'otherIncome',
     label: 'Sonstige Einnahmen',
     initialState: {
       monthlyAmount: '',
