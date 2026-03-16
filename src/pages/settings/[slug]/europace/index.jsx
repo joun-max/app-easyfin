@@ -344,11 +344,16 @@ const Europace = () => {
                                   </Typography>
                                 )}
                               </Box>
+                              {console.log(
+                                !item?.shared,
+                                user?.roleId,
+                                user?.roleId === '65ca240bdb63cde73ba4c8af' ||
+                                  user?.roleId === '65a7aabe399494fc3edd320c'
+                              )}
                               <Box ml="auto">
                                 {!item?.shared &&
-                                  ['65ca240bdb63cde73ba4c8af', '65a7aabe399494fc3edd320c'].includes(
-                                    user?.roleId
-                                  ) && (
+                                  (user?.roleId === '65ca240bdb63cde73ba4c8af' ||
+                                    user?.roleId === '65a7aabe399494fc3edd320c') && (
                                     <IconButton size="small" onClick={() => viewHandler(item)}>
                                       <svg
                                         xmlns="http://www.w3.org/2000/svg"
