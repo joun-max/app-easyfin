@@ -180,6 +180,7 @@
     "SKIP_ONBOARDING": "Skip onboarding",
     "SHORT": "Kurz",
     "DETAILED": "Ausführlich",
+    "REFRESH": "Refresh",
     "NO_COMPANY_REQUIRED": "Company details are not required for your account. You can proceed to the next step.",
     "ADDRESS": {
       "ADDRESS": "Address",

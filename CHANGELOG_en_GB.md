@@ -15,6 +15,16 @@ this file.
 
 ---
 
+## \[1.0.5\] - 2026-03-16
+
+### Fixed
+
+- Integration details page details beed fetcjed from api.
+- Document service uncategoried documents images fetch and shown on Documents
+- File drop directly to document list item function created.
+
+---
+
 ## \[1.0.4\] - 2026-03-06
 
 ### Fixed

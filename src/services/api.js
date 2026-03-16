@@ -151,6 +151,38 @@ export const getDocumentById = async (slotId, caseId) => {
     };
   }
 };
+export const getUncategoryDocument = async (documentId, caseId) => {
+  try {
+    const response = await api.get(
+      `/documents/${caseId}/uncategory-document/${documentId}/pages`,
+
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
 export const setCustomerSlotGroup = async (caseId, list) => {
   try {
     const response = await api.post(
