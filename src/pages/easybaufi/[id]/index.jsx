@@ -599,7 +599,11 @@ function LoanApplication({ id }) {
               }}>
               <Box>
                 <ErrorBoundary>
-                  <Tabs value={tabValue} onChange={handleTabChange} aria-label="basic tabs example">
+                  <Tabs
+                    value={tabValue}
+                    onChange={handleTabChange}
+                    aria-label="basic tabs example"
+                    sx={{ minHeight: '41px', borderBottom: 'unset !important' }}>
                     <Tab
                       label={<Translations text="APPLICANT" />}
                       icon={<Icon icon="carbon:user" />}
