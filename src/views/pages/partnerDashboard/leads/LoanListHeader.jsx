@@ -408,7 +408,8 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
     stage: '',
     visibility: ''
   };
-
+  const [customerInputValue, setCustomerInputValue] = useState('');
+  const [open, setOpen] = useState(false);
   const formik = useFormik({
     initialValues: { ...filter, advisor: [] },
     onSubmit: (values) => {
@@ -420,6 +421,23 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       close();
     }
   });
+  const filterOptions = (options, { inputValue }) => {
+    const search = inputValue.toLowerCase();
+
+    return options.filter((option) => option.name?.toLowerCase().includes(search));
+  };
+  const filteredCustomers = useMemo(() => {
+    const search = customerInputValue.toLowerCase();
+
+    return customers.filter((option) => option.name?.toLowerCase().includes(search));
+  }, [customers, customerInputValue]);
+
+  useEffect(() => {
+    if (open) {
+      setOpen(false);
+      setTimeout(() => setOpen(true), 0);
+    }
+  }, [filteredCustomers]);
 
   useEffect(() => {
     // if (defaultAdvisor) setFilters((prev) => ({ ...prev, advisor: formik.advisor }));
@@ -628,22 +646,36 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
                 fullWidth
                 error={formik.touched.customer && Boolean(formik.errors.customer)}>
                 <Autocomplete
+                  open={open}
+                  onOpen={() => setOpen(true)}
+                  onClose={() => setOpen(false)}
                   name="customer"
                   value={customers.find((c) => c.id === formik.values.customer) || null}
+                  inputValue={customerInputValue}
+                  onInputChange={(event, newInputValue, reason) => {
+                    if (reason === 'input') {
+                      setCustomerInputValue(newInputValue);
+                    }
+                  }}
                   onChange={(event, newValue) => {
                     formik.setFieldValue('customer', newValue?.id || '');
+                    // setCustomerInputValue(newValue?.name || '');
                   }}
+                  isOptionEqualToValue={(option, value) => option.id === value.id}
                   size="small"
                   disablePortal
                   id="customers"
-                  options={customers}
+                  options={filteredCustomers}
+                  filterOptions={(x) => x}
                   getOptionLabel={(option) => option.name || ''}
                   renderOption={(props, option) => (
                     <Box component="li" {...props}>
-                      <Typography as="p">{option.name}</Typography>
-                      <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
-                        ({option.email})
-                      </Typography>
+                      <Typography>{option.name}</Typography>
+                      {option?.email && (
+                        <Typography fontSize="13px" color="text.secondary" ml={1}>
+                          ({option.email})
+                        </Typography>
+                      )}
                     </Box>
                   )}
                   renderInput={(params) => (

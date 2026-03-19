@@ -121,7 +121,7 @@ const DocumentManagement = () => {
         toast.error('Incorrect file type(accepts PNG,JPEG,JPG,PDF)');
         return false;
       }
-      
+
       if (file?.size > configs.maxFileSizeInKB) {
         toast.error('File size is too large. max size 25MB');
         return false;
@@ -538,10 +538,11 @@ const DocumentManagement = () => {
               setActiveOfferDetails={setActiveOfferDetails}
               savedOffers={savedOffers}
             />
+            // <Ep2ManageDocument />
           )}
         </Flex>
       </Container>
-      <ToastContainer position="botton-left" />
+      {/* <ToastContainer position="botton-left" /> */}
       <Backdrop open={actionLoading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
