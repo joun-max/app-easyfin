@@ -236,6 +236,16 @@
     "DE_ACTIVATE": "De-activate",
     "ACTIVATE": "Activate"
   },
+  "EASY_BAUFI": {
+    "UNBEARBEITETER_LEAD": "Unprocessed Lead",
+    "BERATUNG_ANTRAGSTELLER": "Applicant Consultation",
+    "DOKUMENTE_ZUSAMMENSTELLEN": "Document Management",
+    "LAUFENDER_ANTRAG": "Ongoing Application",
+    "UNTERSCHRIEBENER_VERTRAG": "Signed Contract",
+    "TEILZAHLUNG_PROVISION": "Partial Commission Payment",
+    "ERFOLGREICHER_ABSCHLUSS": "Successful Completion",
+    "ANTRAG_ERFOLGLOS": "Application Unsuccessful"
+  },
   "COMPANIES": {
     "VIEW_POOLS": "View Pools",
     "INVITES": "Invites",

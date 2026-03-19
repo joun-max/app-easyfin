@@ -43,8 +43,15 @@ function BulkimportTable({
   // select all rows
   const handleSelectAll = (event) => {
     if (event.target.checked) {
-      const allIds = rows.map((row) => row.vorgangsNummer);
-      setSelected(allIds);
+      const selectableIds = rows
+        .filter(
+          (row) =>
+            rowStatus[row.vorgangsNummer] !== 'success' &&
+            rowStatus[row.vorgangsNummer] !== 'importing'
+        )
+        .map((row) => row.vorgangsNummer);
+
+      setSelected(selectableIds);
     } else {
       setSelected([]);
     }

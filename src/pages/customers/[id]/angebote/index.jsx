@@ -169,16 +169,8 @@ function index(props) {
                             </Link>
                           </Typography>
                         </TableCell>
-                        <TableCell>
-                          {row?.households?.[0]?.applicants?.firstApplicant?.personData?.person
-                            ?.firstName +
-                            ' ' +
-                            row?.households?.[0]?.applicants?.firstApplicant?.personData?.person
-                              ?.lastName}
-                        </TableCell>
-                        <TableCell>
-                          {finPurposeTypeMap(row?.financeRequirement?.finPurpose?.['@type'])}{' '}
-                        </TableCell>
+                        <TableCell>{row?.name}</TableCell>
+                        <TableCell>{finPurposeTypeMap(row?.purpose)} </TableCell>
                         <TableCell>{formatDate(row?.updatedAt)}</TableCell>
                         <TableCell>
                           <IconButton>

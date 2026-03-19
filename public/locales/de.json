@@ -149,8 +149,8 @@
     }
   },
   "COMMON": {
-    "PREV":"",
-    "NEXT":"",
+    "PREV": "",
+    "NEXT": "",
     "LOGOUT": "Ausloggen",
     "HERR": "Herr",
     "FRAU": "Frau",
@@ -180,7 +180,7 @@
     "SKIP_ONBOARDING": "Onboarding überspringen",
     "SHORT": "Kurz",
     "DETAILED": "Ausführlich",
-    "REFRESH":"Aktualisieren",
+    "REFRESH": "Aktualisieren",
     "NO_COMPANY_REQUIRED": "Für Ihr Konto sind keine Unternehmensdaten erforderlich. Sie können mit dem nächsten Schritt fortfahren.",
     "ADDRESS": {
       "ADDRESS": "Adresse",
@@ -241,6 +241,16 @@
     "NO_ONBOARDING": "Kein Onboarding gefunden",
     "NO_INVITES": "Keine Einladungen gefunden",
     "NO_POOLS": "Keine Pools gefunden"
+  },
+  "EASY_BAUFI": {
+    "UNBEARBEITETER_LEAD": "Unbearbeiteter Lead",
+    "BERATUNG_ANTRAGSTELLER": "Beratung Antragsteller",
+    "DOKUMENTE_ZUSAMMENSTELLEN": "Dokumentenmanagement",
+    "LAUFENDER_ANTRAG": "Laufender Antrag",
+    "UNTERSCHRIEBENER_VERTRAG": "Unterschriebener Vertrag",
+    "TEILZAHLUNG_PROVISION": "Teilzahlung Provision",
+    "ERFOLGREICHER_ABSCHLUSS": "Erfolgreicher Abschluss",
+    "ANTRAG_ERFOLGLOS": "Antrag Erfolglos"
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",

@@ -4164,14 +4164,14 @@ export const parsedLenders = {
 };
 
 export const LoanAppStagesEnum = {
-  UNBEARBEITETER_LEAD: 'Unbearbeiteter Lead',
-  BERATUNG_ANTRAGSTELLER: 'Beratung Antragsteller',
-  DOKUMENTE_ZUSAMMENSTELLEN: 'Dokumentenmanagement',
-  LAUFENDER_ANTRAG: 'Laufender Antrag',
-  UNTERSCHRIEBENER_VERTRAG: 'Unterschriebener Vertrag',
-  TEILZAHLUNG_PROVISION: 'Teilzahlung Provision',
-  ERFOLGREICHER_ABSCHLUSS: 'Erfolgreicher Abschluss',
-  ANTRAG_ERFOLGLOS: 'Antrag Erfolglos'
+  UNBEARBEITETER_LEAD: <Translations text="EASY_BAUFI.UNBEARBEITETER_LEAD" />,
+  BERATUNG_ANTRAGSTELLER: <Translations text="EASY_BAUFI.BERATUNG_ANTRAGSTELLER" />,
+  DOKUMENTE_ZUSAMMENSTELLEN: <Translations text="EASY_BAUFI.DOKUMENTE_ZUSAMMENSTELLEN" />,
+  LAUFENDER_ANTRAG: <Translations text="EASY_BAUFI.LAUFENDER_ANTRAG" />,
+  UNTERSCHRIEBENER_VERTRAG: <Translations text="EASY_BAUFI.UNTERSCHRIEBENER_VERTRAG" />,
+  TEILZAHLUNG_PROVISION: <Translations text="EASY_BAUFI.TEILZAHLUNG_PROVISION" />,
+  ERFOLGREICHER_ABSCHLUSS: <Translations text="EASY_BAUFI.ERFOLGREICHER_ABSCHLUSS" />,
+  ANTRAG_ERFOLGLOS: <Translations text="EASY_BAUFI.ANTRAG_ERFOLGLOS" />
 };
 
 export const ExtraBuildingSavingsBank = {
