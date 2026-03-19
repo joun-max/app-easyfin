@@ -241,7 +241,7 @@ function Index() {
       <PersonalLoan setCustomer={setCustomer} customer={customer} />
 
       <Box sx={{ textAlign: 'right' }}>
-        {/* <Button variant="contained" onClick={handleOfferModalOpen}>
+        <Button variant="contained" onClick={handleOfferModalOpen}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width={18}
@@ -257,7 +257,7 @@ function Index() {
               d="m15.167 1l.598 1.118c.404.755.606 1.133.472 1.295c-.133.162-.573.031-1.454-.23A9.8 9.8 0 0 0 12 2.78c-5.247 0-9.5 4.128-9.5 9.22a8.97 8.97 0 0 0 1.27 4.61M8.834 23l-.598-1.118c-.404-.756-.606-1.134-.472-1.295c.133-.162.573-.032 1.454.23c.88.261 1.815.402 2.783.402c5.247 0 9.5-4.128 9.5-9.22a8.97 8.97 0 0 0-1.27-4.609"></path>
           </svg>
           Aktualisieren
-        </Button> */}
+        </Button>
       </Box>
 
       <MuiModal
