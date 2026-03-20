@@ -693,14 +693,18 @@ function getFileNameFromDisposition(header) {
 }
 
 // download single document slot pdf
-export const downloadDocumentSlotApi = async (caseid, slotid) => {
+export const downloadDocumentSlotApi = async (caseid, slotid, fileName) => {
   try {
-    const response = await api.get(`/documents/${caseid}/document-slot/${slotid}/download-pdf`, {
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${LocalServices.getServices('token')}`
+    const response = await api.post(
+      `/documents/${caseid}/document-slot/${slotid}/download-pdf`,
+      { fileName },
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
       }
-    });
+    );
 
     return {
       data: response.data,

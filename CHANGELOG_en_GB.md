@@ -15,6 +15,14 @@ this file.
 
 ---
 
+## \[1.0.7\] - 2026-03-20
+
+### Fixed
+
+- Document service single document file api method change and fileName send to api
+
+---
+
 ## \[1.0.6\] - 2026-03-19
 
 ### Fixed
@@ -23,8 +31,8 @@ this file.
 - Easybaufi application Tab border gap issue fix
 - EasyBaufi application detect change in form on reload fix
 
-
 ---
+
 ## \[1.0.5\] - 2026-03-16
 
 ### Fixed

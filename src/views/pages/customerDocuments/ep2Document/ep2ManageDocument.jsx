@@ -599,7 +599,12 @@ const Ep2ManageDocument = () => {
           window.URL.revokeObjectURL(url);
         }
       } else if (activeCustomerSlotItem) {
-        res = await downloadDocumentSlotApi(params?.id, activeCustomerSlotItem?.id);
+       
+        res = await downloadDocumentSlotApi(
+          params?.id,
+          activeCustomerSlotItem?.id,
+          activeCustomerSlotItem?.documentSlot?.fileName
+        );
 
         if (res?.data) {
           if (res?.data?.data?.url) {

@@ -76,18 +76,25 @@ const CustomerDocumetList = ({
     }
   }, [fileUploaded, activeCustomerSlotItem]);
 
-  const clickHandler = (id, catId, data) => {
+  const clickHandler = (id, catId, data, itemName, roleTyp) => {
+    let fileName;
+    if (roleTyp) {
+      fileName = `${data?.key}_(${roleTyp}_${itemName})`;
+    } else {
+      fileName = `${data?.key}_(${itemName})`;
+    }
+
     setActiveCustomerSlotItem({
       id: id,
       categoryId: catId,
-      documentSlot: data
+      documentSlot: { ...data, fileName: fileName }
     });
     toggleTrash(true);
     if (activeCustomerSlotItem?.id != id) {
       fetchDocument({
         id: id,
         categoryId: catId,
-        documentSlot: data
+        documentSlot: { ...data, fileName: fileName }
       });
     }
   };
@@ -191,6 +198,8 @@ const CustomerDocumetList = ({
                 <CustomerSlotCategorySortable
                   key={slt?.id}
                   slt={slt}
+                  itemName={slt?.name}
+                  roleTyp={slt?.role?.typ}
                   clickHandler={clickHandler}
                   active={activeCustomerSlotItem}
                   activeDragItem={activeDragItem}

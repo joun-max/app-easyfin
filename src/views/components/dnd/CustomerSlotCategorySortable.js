@@ -9,6 +9,8 @@ import { useState } from 'react';
 import { is } from 'date-fns/locale';
 
 const CustomerSlotCategorySortable = ({
+  roleTyp,
+  itemName,
   slt,
   clickHandler,
   active,
@@ -139,15 +141,17 @@ const CustomerSlotCategorySortable = ({
             </Box>
           )}
           {/* <Box style={{ border: '1px solid blue' }}> */}
-            <CustomerSlotBlock
-              activeDragItem={activeDragItem}
-              slot={slt}
-              clickHandler={clickHandler}
-              active={active}
-              removeSlotItem={removeSlotItem}
-              overId={overId}
-              type={type}
-            />
+          <CustomerSlotBlock
+            activeDragItem={activeDragItem}
+            slot={slt}
+            itemName={itemName}
+            roleTyp={roleTyp}
+            clickHandler={clickHandler}
+            active={active}
+            removeSlotItem={removeSlotItem}
+            overId={overId}
+            type={type}
+          />
           {/* </Box> */}
           {/* <div className={styles.list_footer}>
             {!addNew && (

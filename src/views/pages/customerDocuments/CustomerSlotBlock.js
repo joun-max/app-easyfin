@@ -13,6 +13,8 @@ import { setFetchLoading } from '@/redux/slices/documentSlice';
 import { useDispatch, useSelector } from 'react-redux';
 
 const CustomerSlotBlock = ({
+  roleTyp,
+  itemName,
   slot = [],
   clickHandler,
   active,
@@ -149,6 +151,8 @@ const CustomerSlotBlock = ({
                     data={slotItem}
                     key={slotItem?.id}
                     categoryId={slotItem?.preset?.categoryId}
+                    itemName={itemName}
+                    roleTyp={roleTyp}
                     clickHandler={clickHandler}
                     active={active}
                     removeSlotItem={removeSlotItem}

@@ -10,6 +10,8 @@ import DropIndicator from '@/views/pages/customerDocuments/DropIndicator';
 import React from 'react';
 
 const CustomerSlotSortable = ({
+  roleTyp,
+  itemName,
   name,
   data,
   id,
@@ -83,7 +85,7 @@ const CustomerSlotSortable = ({
       }
       {...attributes}
       {...listeners}
-      onClick={() => clickHandler(id, categoryId, data)}>
+      onClick={() => clickHandler(id, categoryId, data, itemName, roleTyp)}>
       <div ref={setDropableRef}>
         <div
           style={{
