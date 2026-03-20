@@ -82,7 +82,6 @@ function LeadForm({ close, reload }) {
             reload((prev) => !prev);
           }, 1200);
         } else {
-      
           if (res.data.error.code === 'ALREADY_INVITED') {
             toast.error(res.data.error.message, {
               position: toast.POSITION.BOTTOM_LEFT
@@ -515,7 +514,7 @@ function LeadForm({ close, reload }) {
         )}
         <Box sx={{ marginTop: '18px', textAlign: 'right' }}>
           <Button pt={2} variant="contained" type="submit">
-            Submit
+            <Translations text="COMMON.SUBMIT" />
           </Button>
         </Box>
       </form>
