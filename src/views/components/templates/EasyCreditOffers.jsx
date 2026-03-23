@@ -16,7 +16,12 @@ import {
   Skeleton,
   Tabs,
   Tab,
-  Tooltip
+  Tooltip,
+  Select,
+  MenuItem,
+  Chip,
+  OutlinedInput,
+  FormControl
 } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -25,6 +30,18 @@ import SavedOffers from '../offer/SavedOffers';
 import Image from 'next/image';
 import EasyCreditSavedOffers from '../offer/EasyCreditSavedOffers';
 import EasyCreditReCalculatedOffer from '../offer/EasyCreditReCalculatedOffer';
+import { useFormik } from 'formik';
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250
+    }
+  }
+};
 
 function EasyCreditOffers({ id }) {
   const [pools, setPools] = useState([]);
@@ -38,6 +55,17 @@ function EasyCreditOffers({ id }) {
   const [selectedPool, setSelectedPool] = useState([]);
   const [showDetails, setShowDetails] = useState(false);
   const [tabValue, setTabValue] = React.useState(0);
+
+  const initialValules = {
+    includeVollstaendigkeitsstatus: ['UNVOLLSTAENDIG', 'VOLLSTAENDIG'],
+    includeMachbarkeitsstatus: ['MACHBAR', 'MACHBAR_UNTER_VORBEHALT', 'NICHT_MACHBAR']
+  };
+  const filterForm = useFormik({
+    initialValues: initialValules,
+    onSubmit: (values) => {
+      getOffers(values);
+    }
+  });
 
   const handleTabChange = (event, newValue) => {
     setTabValue(newValue);
@@ -70,7 +98,7 @@ function EasyCreditOffers({ id }) {
     );
   };
 
-  const getOffers = async () => {
+  const getOffers = async (inputOptions) => {
     if (selectedPool.length === 0) {
       toast.error('Bitte wählen Sie mindestens einen Pool aus.');
       return;
@@ -82,7 +110,10 @@ function EasyCreditOffers({ id }) {
     setEp2FilteredOffers([]);
     setOfferLoading(true);
     try {
-      let offers = await regenerateEasyCreditOffers(id, { pools: selectedPool });
+      let offers = await regenerateEasyCreditOffers(id, {
+        pools: selectedPool,
+        inputOptions: inputOptions
+      });
       if (offers && offers.success) {
         // setEp2SavedFilteredOffers(null);
 
@@ -234,7 +265,7 @@ function EasyCreditOffers({ id }) {
               </Stack>
             ))}
           </Stack>
-          <Button variant="contained" onClick={getOffers}>
+          <Button variant="contained" onClick={() => getOffers(initialValules)}>
             {offerLoading ? (
               <CircularProgress size={18} style={{ marginRight: '10px' }} sx={{ color: '#fff' }} />
             ) : (
@@ -260,16 +291,119 @@ function EasyCreditOffers({ id }) {
             {ep2FilteredOffers &&
               Array.isArray(ep2FilteredOffers) &&
               ep2FilteredOffers.length > 0 && (
-                <EasyCreditReCalculatedOffer
-                  offers={ep2FilteredOffers}
-                  setEp2FilteredOffers={setEp2FilteredOffers}
-                  setEp2Offers={setEp2Offers}
-                  applicationId={id}
-                  isOfferSaved={isOfferSaved}
-                  onModal={false}
-                  setShowDetails={setShowDetails}
-                  showDetails={showDetails}
-                />
+                <>
+                  <form onSubmit={filterForm.handleSubmit}>
+                    <Stack
+                      direction={'row'}
+                      alignItems={'flex-end'}
+                      gap={4}
+                      justifyContent={'flex-end'}
+                      mb={4}>
+                      <Box>
+                        <Typography as="p" variant="label4">
+                          <Translations text="KREDITSMART.COMPLETNESS" /> status
+                        </Typography>
+                        <FormControl sx={{ width: 250 }}>
+                          <Select
+                            labelId="demo-completion-chip-label"
+                            id="completion-chip"
+                            multiple
+                            name="includeVollstaendigkeitsstatus"
+                            size="small"
+                            onChange={filterForm.handleChange}
+                            value={filterForm.values?.includeVollstaendigkeitsstatus}
+                            input={<OutlinedInput id="select-completion-chip" />}
+                            renderValue={(selected) => (
+                              <Box sx={{ display: 'flex', gap: 0.5 }}>
+                                {selected.map((value) => (
+                                  <Chip
+                                    size="small"
+                                    key={value}
+                                    label={
+                                      value === 'UNVOLLSTAENDIG' ? (
+                                        <Translations text="KREDITSMART.INCOMPLETE" />
+                                      ) : (
+                                        <Translations text="KREDITSMART.COMPLETE" />
+                                      )
+                                    }
+                                  />
+                                ))}
+                              </Box>
+                            )}
+                            MenuProps={MenuProps}>
+                            <MenuItem value="UNVOLLSTAENDIG">
+                              <Translations text="KREDITSMART.INCOMPLETE" />
+                            </MenuItem>
+                            <MenuItem value="VOLLSTAENDIG">
+                              <Translations text="KREDITSMART.COMPLETE" />
+                            </MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Box>
+                      <Box>
+                        <Typography as="p" variant="label4">
+                          <Translations text="KREDITSMART.FEASIBILITY" /> status
+                        </Typography>
+                        <FormControl sx={{ width: 300 }}>
+                          <Select
+                            labelId="demo-feasiblity-chip-label"
+                            id="feasiblity-chip"
+                            multiple
+                            size="small"
+                            name="includeMachbarkeitsstatus"
+                            onChange={filterForm.handleChange}
+                            value={filterForm.values?.includeMachbarkeitsstatus}
+                            input={<OutlinedInput id="select-feasiblity-chip" />}
+                            renderValue={(selected) => (
+                              <Box sx={{ display: 'flex', gap: 0.5 }}>
+                                {selected.map((value) => (
+                                  <Chip
+                                    key={value}
+                                    label={
+                                      value === 'MACHBAR' ? (
+                                        <Translations text="KREDITSMART.FEASIBLITY" />
+                                      ) : value === 'MACHBAR_UNTER_VORBEHALT' ? (
+                                        <Translations text="KREDITSMART.FEASIBILITY_WITH_RESERVATION" />
+                                      ) : (
+                                        <Translations text="KREDITSMART.NOT_FEASIBLE" />
+                                      )
+                                    }
+                                    size="small"
+                                  />
+                                ))}
+                              </Box>
+                            )}
+                            MenuProps={MenuProps}>
+                            <MenuItem value="MACHBAR">
+                              <Translations text="KREDITSMART.FEASIBLITY" />
+                            </MenuItem>
+                            <MenuItem value="MACHBAR_UNTER_VORBEHALT">
+                              <Translations text="KREDITSMART.FEASIBILITY_WITH_RESERVATION" />
+                            </MenuItem>
+                            <MenuItem value="NICHT_MACHBAR">
+                              <Translations text="KREDITSMART.NOT_FEASIBLE" />
+                            </MenuItem>
+                          </Select>
+                        </FormControl>
+                      </Box>
+                      <Box>
+                        <Button variant="contained" type="submit">
+                          <Translations text="COMMON.SEARCH" />
+                        </Button>
+                      </Box>
+                    </Stack>
+                  </form>
+                  <EasyCreditReCalculatedOffer
+                    offers={ep2FilteredOffers}
+                    setEp2FilteredOffers={setEp2FilteredOffers}
+                    setEp2Offers={setEp2Offers}
+                    applicationId={id}
+                    isOfferSaved={isOfferSaved}
+                    onModal={false}
+                    setShowDetails={setShowDetails}
+                    showDetails={showDetails}
+                  />
+                </>
               )}
             {offerLoading && (
               <>

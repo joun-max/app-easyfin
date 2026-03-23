@@ -149,8 +149,8 @@
     }
   },
   "COMMON": {
-    "PREV":"",
-    "NEXT":"",
+    "PREV": "",
+    "NEXT": "",
     "LOGOUT": "Ausloggen",
     "HERR": "Herr",
     "FRAU": "Frau",
@@ -180,7 +180,7 @@
     "SKIP_ONBOARDING": "Onboarding überspringen",
     "SHORT": "Kurz",
     "DETAILED": "Ausführlich",
-    "REFRESH":"Aktualisieren",
+    "REFRESH": "Aktualisieren",
     "NO_COMPANY_REQUIRED": "Für Ihr Konto sind keine Unternehmensdaten erforderlich. Sie können mit dem nächsten Schritt fortfahren.",
     "ADDRESS": {
       "ADDRESS": "Adresse",
@@ -954,6 +954,13 @@
   "KREDITSMART": {
     "PERSONAL_DATA": "Persönliche Daten",
     "FINANCIAL_SITUATION": " Finanzielle Situation",
-    "FINANCIAL_NEED": " Finanzbedarf"
+    "FINANCIAL_NEED": " Finanzbedarf",
+    "COMPLETNESS": "Vollstaendigkeits",
+    "FEASIBILITY": "Machbarkeits",
+    "INCOMPLETE": "Unvollstaendig",
+    "COPLETE": "Vollstaendig",
+    "FEASIBLITY": "Machabar",
+    "FEASIBILITY_WITH_RESERVATION": "Machabar unter vorbehalt",
+    "NOT_FEASIBLE": "Nicht machabar"
   }
 }

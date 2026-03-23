@@ -937,6 +937,13 @@
   },
   "KREDITSMART": {
     "PERSONAL_DATA": "Personal Data",
-    "FINANCIAL_NEED": " Financial requirements"
+    "FINANCIAL_NEED": " Financial requirements",
+    "COMPLETNESS": "Completeness",
+    "FEASIBILITY": "Feasibility",
+    "INCOMPLETE": "Incomplete",
+    "COMPLETE": "Complete",
+    "FEASIBILE": "Feasible",
+    "FEASIBILITY_WITH_RESERVATION": "Feasible with reservations",
+    "NOT_FEASIBLE": "Not feasible"
   }
 }

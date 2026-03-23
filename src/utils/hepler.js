@@ -6,6 +6,9 @@ export const isEmpty = (o) => Object.keys(o).length === 0;
 export const isObject = (o) => o != null && typeof o === 'object';
 export const hasOwnProperty = (o, ...args) => Object.prototype.hasOwnProperty.call(o, ...args);
 export const isEmptyObject = (o) => isObject(o) && isEmpty(o);
+export const isPastDate = (date) => {
+  return moment(date).isBefore(moment());
+};
 export const makeObjectWithoutPrototype = () => Object.create(null);
 export const isValidDate = (value) => {
   if (!value) return false; // Ensure the value is not empty or null
