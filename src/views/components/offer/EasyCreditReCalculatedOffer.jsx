@@ -36,6 +36,7 @@ import { getTitle } from '@/utils/hepler';
 import OfferDetails from '@/views/components/offer/OfferDetails';
 import Translations from '@/layouts/components/Translations';
 import EasyCreditOfferDetails from './EasyCreditOfferDetails';
+import { Icon } from '@iconify/react';
 
 const modalStyle = {
   position: 'absolute',
@@ -234,6 +235,17 @@ const EasyCreditReCalculatedOffer = ({
               ({row?.pool?.caseId})
             </Typography>
           </Stack>
+        );
+      }
+    },
+    {
+      field: 'Status',
+      sortable: false,
+      headerName: 'Status',
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <Typography variant="label1">{moment(row?.annahmeFrist).format('DD.MM.YYYY')}</Typography>
         );
       }
     },
@@ -559,6 +571,44 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
           </Stack>
         </TableCell>
         <TableCell>
+          <Stack direction={'row'} alignItems={'center'}>
+            {row?.machbarkeit?.messages &&
+              Array.isArray(row?.machbarkeit?.messages) &&
+              row?.machbarkeit?.messages.length > 0 && (
+                <Icon
+                  icon="tabler:triangle-filled"
+                  width="20"
+                  height="20"
+                  style={{ color: '#f00' }}
+                />
+              )}
+            {row?.machbarkeit?.messages &&
+              Array.isArray(row?.machbarkeit?.messages) &&
+              row?.machbarkeit?.messages.length === 0 && (
+                <Icon
+                  icon="material-symbols-light:circle"
+                  width="25"
+                  height="25"
+                  style={{ color: '#37f900' }}
+                />
+              )}
+            {row?.vollstaendigkeit?.messages &&
+              Array.isArray(row?.vollstaendigkeit?.messages) &&
+              row?.vollstaendigkeit?.messages.length > 0 && (
+                <Icon
+                  icon="material-symbols-light:unknown-document-outline-rounded"
+                  width="35"
+                  height="35"
+                />
+              )}
+            {row?.vollstaendigkeit?.messages &&
+              Array.isArray(row?.vollstaendigkeit?.messages) &&
+              row?.vollstaendigkeit?.messages.length == 0 && (
+                <Icon icon="heroicons:document-check" width="35" height="35" />
+              )}
+          </Stack>
+        </TableCell>
+        <TableCell>
           {/* <Link
             href={`/manage/documents/${applicationId}?integrationId=${row?.pool?.id}&caseId=${row?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${row?.ergebnislisteId}`}> */}
           <Stack
@@ -600,6 +650,7 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
           </Stack>
           {/* </Link> */}
         </TableCell>
+
         <TableCell>
           <Typography variant="label1">
             {FormatNumber(row?.gesamtkonditionen?.sollzins)} % /{' '}
