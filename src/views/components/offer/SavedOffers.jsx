@@ -544,7 +544,7 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
           </Stack>
         </TableCell>
       </TableRow>
-      {console.log('ROW', row)}
+      
       <TableRow>
         <TableCell sx={{ padding: '0 !important' }} colSpan={11}>
           <Collapse in={!hideDetails} timeout="auto" unmountOnExit>

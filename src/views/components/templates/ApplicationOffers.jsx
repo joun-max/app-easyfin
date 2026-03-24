@@ -261,7 +261,6 @@ function ApplicationOffers({
               Array.isArray(ep2FilteredOffers) &&
               ep2FilteredOffers.length > 0 && (
                 <ErrorBoundary>
-                  console.log(ep2FilteredOffers)
                   <Offers
                     offers={ep2FilteredOffers}
                     setEp2FilteredOffers={setEp2FilteredOffers}
