@@ -161,13 +161,13 @@ function ApplicationOffers({
           </Tabs>
         </Box>
         <CustomTabPanel value={tabValue} index={0}>
-          <SavedOffers
+          {/* <SavedOffers
             offers={ep2SavedFilteredOffers}
             setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
             setEp2SavedOffers={setEp2SavedOffers}
             applicationId={id}
             loading={savedOfferLoading}
-          />
+          /> */}
         </CustomTabPanel>
         <CustomTabPanel value={tabValue} index={1}>
           <Stack direction={'row'} alignContent={'center'} gap={2} flexWrap={'wrap'} mb={5}>
