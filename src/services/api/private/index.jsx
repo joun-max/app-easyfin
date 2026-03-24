@@ -1150,11 +1150,30 @@ export const saveEasyCreditOffer = (id, data) => {
         resultId: data.resultId,
         offerNumber: data.offerNumber,
         importExportId: data?.importExportId,
-        offerDetail: data?.offer
+        offer: data?.offer
       },
 
       options
     )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * GET:  Easycredit  caseId saved offer api
+ *
+ */
+export const easyCreditSavedOffer = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/loan-applications/easycredit/${id}/fetch-saved-offers`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

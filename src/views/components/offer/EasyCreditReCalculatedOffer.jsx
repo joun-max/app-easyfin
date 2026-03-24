@@ -180,7 +180,8 @@ const EasyCreditReCalculatedOffer = ({
         offerNumber: offerNo,
         integrationId: row?.pool?.id,
         importExportId: row?.pool?.importExportId,
-        id: applicationId
+        id: applicationId,
+        offer: row
       };
 
       rows.map((item) => (item.id === row?.offerId ? (item['fav'] = true) : item));

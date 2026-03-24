@@ -1,5 +1,6 @@
 import Translations from '@/layouts/components/Translations';
 import {
+  easyCreditSavedOffer,
   fetchOffers,
   regenerateEasyCreditOffers,
   regenerateOffers,
@@ -55,6 +56,7 @@ function EasyCreditOffers({ id }) {
   const [selectedPool, setSelectedPool] = useState([]);
   const [showDetails, setShowDetails] = useState(false);
   const [tabValue, setTabValue] = React.useState(0);
+  const [savedOffers, setSavedOffers] = React.useState([]);
 
   const initialValules = {
     includeVollstaendigkeitsstatus: ['UNVOLLSTAENDIG', 'VOLLSTAENDIG'],
@@ -137,10 +139,12 @@ function EasyCreditOffers({ id }) {
   const getSavedOffers = async () => {
     setSavedOfferLoading(true);
     try {
-      let offers = await savedOffer(id);
+      let offers = await easyCreditSavedOffer(id);
       if (offers && offers.success) {
-        setEp2SavedOffers(offers.data.offers);
-        setEp2SavedFilteredOffers(offers.data.offers);
+        console.log(offers);
+
+        setSavedOffers(offers.data.offers.flat());
+        //  savedStartedOfferOfEp2(offers.data.offers.flat());
         // setPools(offers.data.pools);
       } else {
         if (offers && !offers.success && offers?.data.error.errorCode) {
@@ -154,6 +158,10 @@ function EasyCreditOffers({ id }) {
       setSavedOfferLoading(false);
     }
   };
+
+  React.useEffect(() => {
+    getSavedOffers();
+  }, []);
 
   if (loading) {
     return (
@@ -193,11 +201,9 @@ function EasyCreditOffers({ id }) {
         </Box>
         <CustomTabPanel value={tabValue} index={0}>
           <EasyCreditSavedOffers
-          // offers={ep2SavedFilteredOffers}
-          // setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
-          // setEp2SavedOffers={setEp2SavedOffers}
-          // applicationId={id}
-          // loading={savedOfferLoading}
+            offers={savedOffers}
+            applicationId={id}
+            loading={savedOfferLoading}
           />
         </CustomTabPanel>
         <CustomTabPanel value={tabValue} index={1}>
