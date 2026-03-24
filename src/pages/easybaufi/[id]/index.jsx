@@ -1225,13 +1225,15 @@ function LoanApplication({ id }) {
         close={handleOfferModalClose}
         title={'Angebote'}
         styleProps={{ minHeight: '95vh', width: { xs: '100%', sm: '90%' } }}>
-        <ApplicationOffers
-          id={id}
-          ep2SavedOffers={ep2SavedOffers}
-          ep2SavedFilteredOffers={ep2SavedFilteredOffers}
-          setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
-          setEp2SavedOffers={setEp2SavedOffers}
-        />
+        <ErrorBoundary>
+          <ApplicationOffers
+            id={id}
+            ep2SavedOffers={ep2SavedOffers}
+            ep2SavedFilteredOffers={ep2SavedFilteredOffers}
+            setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
+            setEp2SavedOffers={setEp2SavedOffers}
+          />
+        </ErrorBoundary>
       </MuiModal>
 
       <MuiDrawer open={exportDrawer} onClose={() => setExportDrawer(false)}>
