@@ -18,6 +18,7 @@ import { toast } from 'react-toastify';
 import Offers from '../offer/Offers';
 import SavedOffers from '../offer/SavedOffers';
 import Image from 'next/image';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 function ApplicationOffers({
   id,
@@ -259,16 +260,19 @@ function ApplicationOffers({
             {ep2FilteredOffers &&
               Array.isArray(ep2FilteredOffers) &&
               ep2FilteredOffers.length > 0 && (
-                <Offers
-                  offers={ep2FilteredOffers}
-                  setEp2FilteredOffers={setEp2FilteredOffers}
-                  setEp2Offers={setEp2Offers}
-                  applicationId={id}
-                  isOfferSaved={isOfferSaved}
-                  onModal={false}
-                  setShowDetails={setShowDetails}
-                  showDetails={showDetails}
-                />
+                <ErrorBoundary>
+                  console.log(ep2FilteredOffers)
+                  <Offers
+                    offers={ep2FilteredOffers}
+                    setEp2FilteredOffers={setEp2FilteredOffers}
+                    setEp2Offers={setEp2Offers}
+                    applicationId={id}
+                    isOfferSaved={isOfferSaved}
+                    onModal={false}
+                    setShowDetails={setShowDetails}
+                    showDetails={showDetails}
+                  />
+                </ErrorBoundary>
               )}
             {offerLoading && (
               <>

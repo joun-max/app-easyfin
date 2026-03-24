@@ -35,6 +35,7 @@ import EnhanchedTableHeader from '../table/EnhanchedTableHeader';
 import { getTitle } from '@/utils/hepler';
 import OfferDetails from '@/views/components/offer/OfferDetails';
 import Translations from '@/layouts/components/Translations';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 const modalStyle = {
   position: 'absolute',
@@ -667,273 +668,278 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
       <TableRow>
         <TableCell sx={{ padding: '0 !important' }} colSpan={11}>
           <Collapse in={!hideDetails} timeout="auto" unmountOnExit>
-            <Box sx={{ backgroundColor: '#f3f3f3' }}>
-              {row?.darlehen.map((loan, index) => {
-                return (
-                  <Grid
-                    key={`${index}_darlehen`}
-                    container
-                    sx={{
-                      marginBottom: index === row?.darlehen.length - 1 ? 'unset' : '1.5rem',
-                      padding: '10px 20px',
-                      borderBottom: '1px solid #ccc'
-                    }}>
-                    <Grid item xs={3}>
-                      <Stack
-                        direction={'row'}
-                        alignItems={'center'}
-                        gap={2}
-                        data-productProviderId={loan?.produktAnbieter?.produktAnbieterId}>
-                        <Box flexShrink={0}>
-                          <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
-                            <Image
-                              src={loan?.produktAnbieter?._links?.logo?.href}
-                              width={20}
-                              height={20}
-                              //   sx={{ width: '100%', height: 'auto' }}
-                              alt={`${loan?.produktAnbieter?.produktAnbieterId}`}
-                            />
-                          </Box>
-                        </Box>
-                        <Box>
-                          <Tooltip placement="top" title={loan?.produktAnbieter?.name}>
-                            <Typography
-                              as="p"
-                              variant="label4"
-                              color={'primary'}
-                              sx={{
-                                width: 200,
-                                overflow: 'hidden',
-                                whiteSpace: 'nowrap',
-                                textOverflow: 'ellipsis'
-                              }}>
-                              <Typography as="p" variant="body1">
-                                {getTitle(loan?.typ)}
-                              </Typography>
-                            </Typography>
-                          </Tooltip>
-                        </Box>
-                      </Stack>
-                    </Grid>
-                    <Grid item xs={9}>
-                      <Stack direction="row" alignItems="center" flexWrap={'wrap'} gap={8}>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              Soll / Effektiv
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {loan?.sollZins}% / {loan?.effektivZins}%
-                            </Typography>
-                          </Stack>
-                        </Box>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              Monatliche Rate
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {FormatNumber(loan?.rateMonatlich)} {configs.currency}
-                            </Typography>
-                          </Stack>
-                        </Box>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              Provision
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {loan?.provisionKundenbetreuerRelativ} %
-                            </Typography>
-                          </Stack>
-                        </Box>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              Darlehenssumme
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {FormatNumber(loan?.darlehensBetrag)} {configs.currency}
-                            </Typography>
-                          </Stack>
-                        </Box>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              Zinsbindung
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {loan?.zinsBindung?.jahre} jahre
-                            </Typography>
-                          </Stack>
-                        </Box>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              Anf. Tilgung
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {loan?.tilgung?.anfaenglicheTilgung} % (ausgesetzt){' '}
-                            </Typography>
-                          </Stack>
-                        </Box>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              Sondertilgung
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {loan?.tilgung?.sonderTilgungJaehrlich} %
-                            </Typography>
-                          </Stack>
-                        </Box>
-                        <Box>
-                          <Stack direction={'column'} gap={1}>
-                            <Typography as="p" variant="label4">
-                              BZ frei
-                            </Typography>
-                            <Typography as="p" variant="label3">
-                              {loan?.bereitstellung?.bereitstellungsZinsfreieZeitInMonaten} Monate
-                            </Typography>
-                          </Stack>
-                        </Box>
-                      </Stack>
-                    </Grid>
-                  </Grid>
-                );
-              })}
-              {row?.bausparAngebote &&
-                Array.isArray(row?.bausparAngebote) &&
-                row?.bausparAngebote.map((loan, index) => {
-                  return (
-                    <Grid
-                      container
-                      key={`${loan?.produktAnbieter?.produktAnbieterId}_${index}`}
-                      sx={{
-                        marginBottom:
-                          index === row?.bausparAngebote.length - 1 ? 'unset' : '1.5rem',
-                        padding: '10px 20px',
-                        borderBottom: '1px solid #ccc'
-                      }}>
-                      <Grid item xs={3}>
-                        <Stack
-                          direction={'row'}
-                          alignItems={'center'}
-                          gap={2}
-                          data-productProviderId={loan?.bausparkasse?.produktAnbieterId}>
-                          <Box flexShrink={0}>
-                            <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
-                              <Image
-                                src={loan?.bausparkasse?._links?.logo?.href}
-                                width={20}
-                                height={20}
-                                //   sx={{ width: '100%', height: 'auto' }}
-                                alt={`${loan?.bausparkasse?.produktAnbieterId}`}
-                              />
+            <ErrorBoundary>
+              <Box sx={{ backgroundColor: '#f3f3f3' }}>
+                {row?.darlehen &&
+                  Array.isArray(row?.darlehen) &&
+                  row?.darlehen.map((loan, index) => {
+                    return (
+                      <Grid
+                        key={`${index}_darlehen`}
+                        container
+                        sx={{
+                          marginBottom: index === row?.darlehen.length - 1 ? 'unset' : '1.5rem',
+                          padding: '10px 20px',
+                          borderBottom: '1px solid #ccc'
+                        }}>
+                        <Grid item xs={3}>
+                          <Stack
+                            direction={'row'}
+                            alignItems={'center'}
+                            gap={2}
+                            data-productProviderId={loan?.produktAnbieter?.produktAnbieterId}>
+                            <Box flexShrink={0}>
+                              <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
+                                <Image
+                                  src={loan?.produktAnbieter?._links?.logo?.href}
+                                  width={20}
+                                  height={20}
+                                  //   sx={{ width: '100%', height: 'auto' }}
+                                  alt={`${loan?.produktAnbieter?.produktAnbieterId}`}
+                                />
+                              </Box>
                             </Box>
-                          </Box>
-                          <Box>
-                            <Tooltip placement="top" title={loan?.bausparkasse?.name}>
-                              <Typography
-                                as="p"
-                                variant="label4"
-                                color={'primary'}
-                                sx={{
-                                  width: 200,
-                                  overflow: 'hidden',
-                                  whiteSpace: 'nowrap',
-                                  textOverflow: 'ellipsis'
-                                }}>
-                                <Typography as="p" variant="body1">
-                                  Bausparvertrag
+                            <Box>
+                              <Tooltip placement="top" title={loan?.produktAnbieter?.name}>
+                                <Typography
+                                  as="p"
+                                  variant="label4"
+                                  color={'primary'}
+                                  sx={{
+                                    width: 200,
+                                    overflow: 'hidden',
+                                    whiteSpace: 'nowrap',
+                                    textOverflow: 'ellipsis'
+                                  }}>
+                                  <Typography as="p" variant="body1">
+                                    {getTitle(loan?.typ)}
+                                  </Typography>
                                 </Typography>
-                                <Typography as="p" variant="body1">
-                                  (neuer Vertrag)
+                              </Tooltip>
+                            </Box>
+                          </Stack>
+                        </Grid>
+                        <Grid item xs={9}>
+                          <Stack direction="row" alignItems="center" flexWrap={'wrap'} gap={8}>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Soll / Effektiv
                                 </Typography>
-                              </Typography>
-                            </Tooltip>
-                          </Box>
-                        </Stack>
+                                <Typography as="p" variant="label3">
+                                  {loan?.sollZins}% / {loan?.effektivZins}%
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Monatliche Rate
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {FormatNumber(loan?.rateMonatlich)} {configs.currency}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Provision
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.provisionKundenbetreuerRelativ} %
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Darlehenssumme
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {FormatNumber(loan?.darlehensBetrag)} {configs.currency}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Zinsbindung
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.zinsBindung?.jahre} jahre
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Anf. Tilgung
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.tilgung?.anfaenglicheTilgung} % (ausgesetzt){' '}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Sondertilgung
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.tilgung?.sonderTilgungJaehrlich} %
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  BZ frei
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.bereitstellung?.bereitstellungsZinsfreieZeitInMonaten}{' '}
+                                  Monate
+                                </Typography>
+                              </Stack>
+                            </Box>
+                          </Stack>
+                        </Grid>
                       </Grid>
-                      <Grid item xs={9}>
-                        <Stack direction="row" alignItems="center" flexWrap={'wrap'} gap={8}>
-                          <Box>
-                            <Stack direction={'column'} gap={1}>
-                              <Typography as="p" variant="label4">
-                                Tarif
-                              </Typography>
-                              <Typography as="p" variant="label3">
-                                {loan?.bausparkasse?.name}
-                              </Typography>
-                            </Stack>
-                          </Box>
-                          <Box>
-                            <Stack direction={'column'} gap={1}>
-                              <Typography as="p" variant="label4">
-                                Sparbeitrag
-                              </Typography>
-                              <Typography as="p" variant="label3">
-                                {FormatNumber(loan?.sparBeitragMonatlich)} {configs.currency}
-                              </Typography>
-                            </Stack>
-                          </Box>
-                          <Box>
-                            <Stack direction={'column'} gap={1}>
-                              <Typography as="p" variant="label4">
-                                Provision
-                              </Typography>
-                              <Typography as="p" variant="label3">
-                                {loan?.provisionKundenbetreuerRelativ ?? '0,00'} %
-                              </Typography>
-                            </Stack>
-                          </Box>
-                          <Box>
-                            <Stack direction={'column'} gap={1}>
-                              <Typography as="p" variant="label4">
-                                Abschlussgebühr
-                              </Typography>
-                              <Typography as="p" variant="label3">
-                                {FormatNumber(loan?.abschlussGebuehr)} {configs.currency}
-                              </Typography>
-                            </Stack>
-                          </Box>
-                          <Box>
-                            <Stack direction={'column'} gap={1}>
-                              <Typography as="p" variant="label4">
-                                Bausparsumme
-                              </Typography>
-                              <Typography as="p" variant="label3">
-                                {FormatNumber(loan?.bausparSumme)} {configs.currency}
-                              </Typography>
-                            </Stack>
-                          </Box>
-                          <Box>
-                            <Stack direction={'column'} gap={1}>
-                              <Typography as="p" variant="label4">
-                                Voraussichtliches Zuteilungsquartal
-                              </Typography>
-                              <Typography as="p" variant="label3">
-                                {loan?.zuteilungsDatum &&
-                                  moment(loan?.zuteilungsDatum).format('YYYY')}
-                              </Typography>
-                            </Stack>
-                          </Box>
-                          <Box>
-                            <Stack direction={'column'} gap={1}>
-                              <Typography as="p" variant="label4">
-                                Tilgungsbeitrag
-                              </Typography>
-                              <Typography as="p" variant="label3">
-                                {FormatNumber(loan?.tilgungsBeitragMonatlich)} {configs.currency}
-                              </Typography>
-                            </Stack>
-                          </Box>
-                        </Stack>
+                    );
+                  })}
+                {row?.bausparAngebote &&
+                  Array.isArray(row?.bausparAngebote) &&
+                  row?.bausparAngebote.map((loan, index) => {
+                    return (
+                      <Grid
+                        container
+                        key={`${loan?.produktAnbieter?.produktAnbieterId}_${index}`}
+                        sx={{
+                          marginBottom:
+                            index === row?.bausparAngebote.length - 1 ? 'unset' : '1.5rem',
+                          padding: '10px 20px',
+                          borderBottom: '1px solid #ccc'
+                        }}>
+                        <Grid item xs={3}>
+                          <Stack
+                            direction={'row'}
+                            alignItems={'center'}
+                            gap={2}
+                            data-productProviderId={loan?.bausparkasse?.produktAnbieterId}>
+                            <Box flexShrink={0}>
+                              <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
+                                <Image
+                                  src={loan?.bausparkasse?._links?.logo?.href}
+                                  width={20}
+                                  height={20}
+                                  //   sx={{ width: '100%', height: 'auto' }}
+                                  alt={`${loan?.bausparkasse?.produktAnbieterId}`}
+                                />
+                              </Box>
+                            </Box>
+                            <Box>
+                              <Tooltip placement="top" title={loan?.bausparkasse?.name}>
+                                <Typography
+                                  as="p"
+                                  variant="label4"
+                                  color={'primary'}
+                                  sx={{
+                                    width: 200,
+                                    overflow: 'hidden',
+                                    whiteSpace: 'nowrap',
+                                    textOverflow: 'ellipsis'
+                                  }}>
+                                  <Typography as="p" variant="body1">
+                                    Bausparvertrag
+                                  </Typography>
+                                  <Typography as="p" variant="body1">
+                                    (neuer Vertrag)
+                                  </Typography>
+                                </Typography>
+                              </Tooltip>
+                            </Box>
+                          </Stack>
+                        </Grid>
+                        <Grid item xs={9}>
+                          <Stack direction="row" alignItems="center" flexWrap={'wrap'} gap={8}>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Tarif
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.bausparkasse?.name}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Sparbeitrag
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {FormatNumber(loan?.sparBeitragMonatlich)} {configs.currency}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Provision
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.provisionKundenbetreuerRelativ ?? '0,00'} %
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Abschlussgebühr
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {FormatNumber(loan?.abschlussGebuehr)} {configs.currency}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Bausparsumme
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {FormatNumber(loan?.bausparSumme)} {configs.currency}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Voraussichtliches Zuteilungsquartal
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {loan?.zuteilungsDatum &&
+                                    moment(loan?.zuteilungsDatum).format('YYYY')}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                            <Box>
+                              <Stack direction={'column'} gap={1}>
+                                <Typography as="p" variant="label4">
+                                  Tilgungsbeitrag
+                                </Typography>
+                                <Typography as="p" variant="label3">
+                                  {FormatNumber(loan?.tilgungsBeitragMonatlich)} {configs.currency}
+                                </Typography>
+                              </Stack>
+                            </Box>
+                          </Stack>
+                        </Grid>
                       </Grid>
-                    </Grid>
-                  );
-                })}
-            </Box>
+                    );
+                  })}
+              </Box>
+            </ErrorBoundary>
           </Collapse>
         </TableCell>
       </TableRow>
