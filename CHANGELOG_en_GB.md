@@ -22,6 +22,8 @@ this file.
 - Missing Translation added to project
 - EasyCredit offer save ui created
 - Easycredit fetch offer option filter added to offer ui
+- Leads pagination issue fix
+- Lead type project details not shown bug fix
 
 ---
 
