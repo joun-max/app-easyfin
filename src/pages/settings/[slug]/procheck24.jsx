@@ -1,4 +1,3 @@
-import Layout from '@/views/pages/settings/Layout';
 import {
   Button,
   Card,
@@ -291,7 +290,7 @@ const ProCheck24 = () => {
     }
   };
   return (
-    <Layout>
+    <>
       <Stack direction={'row'} alignItems={'center'}>
         <Stack direction={'row'} alignItems={'center'} gap={3}>
           <Image
@@ -568,7 +567,7 @@ const ProCheck24 = () => {
         pauseOnFocusLoss
         pauseOnHover
       />
-    </Layout>
+    </>
   );
 };
 

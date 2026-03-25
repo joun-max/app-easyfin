@@ -14,22 +14,27 @@ function Layout({ children }) {
   const [tab, setTab] = React.useState(null);
   const router = useRouter();
   const slug = router.query.slug;
-  const tabs = ['integrations', 'activity', 'company', 'smtp', 'widgets', 'company-tree'];
+  if (!user) return null;
+
   const downMd = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  React.useEffect(() => {
+    if (!user) return;
+
+    const path = router.asPath;
+
+    if (path.includes('/settings/integrations')) setTab(0);
+    else if (path.includes('/settings/activity')) setTab(1);
+    else if (path.includes('/settings/company')) setTab(2);
+    else if (path.includes('/settings/smtp')) setTab(3);
+    else if (path.includes('/settings/widgets')) setTab(4);
+    else if (path.includes('/settings/company-tree')) setTab(5);
+
+    setLoading(false);
+  }, [router.asPath, user]);
 
   const handleChange = (event, newValue) => {
     setTab(newValue);
-  };
-
-  React.useEffect(() => {
-    mapTab();
-  }, [slug]);
-
-  const mapTab = () => {
-    let callBackFun = (element) => element === slug;
-    let index = tabs.findIndex(callBackFun);
-    setTab(index);
-    setLoading(false);
   };
 
   return (
@@ -168,9 +173,7 @@ function Layout({ children }) {
               />
             )}
           </Tabs>
-          <TabPanel value={tab} index={0} style={{ width: '100%' }}>
-            {children}
-          </TabPanel>
+          <Box sx={{ width: '100%', p: 3 }}>{children}</Box>
         </Box>
       ) : (
         <Stack sx={{ height: '80vh' }} justifyContent="center" alignItems="center">

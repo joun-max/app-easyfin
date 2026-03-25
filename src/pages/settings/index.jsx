@@ -11,7 +11,7 @@ import {
   PC24IntigrationLists
 } from '@/services/api/private/Intigrations';
 import { AclSubjectEnum } from '@/configs/acl';
-import CompanySettings from '@/views/pages/settings/CompanySettings';
+import CompanySettings from '@/views/pages/settings/CompanySettings'; 
 import Widget from '@/views/pages/profile/Widget';
 import SmtpSettings from '@/views/pages/settings/SmtpSettings';
 import { useAuth } from '@/hooks/useAuth';
@@ -195,16 +195,16 @@ function Settings(props) {
               label={'Company Tree'}
               component={Link}
               href="/settings/company-tree"
-              {...a11yProps(4)}
+              {...a11yProps(5)}
               sx={
                 downMd
                   ? {
-                      borderBottom: value === 4 ? '2px solid #1976d2' : 'none',
+                      borderBottom: value === 5 ? '2px solid #1976d2' : 'none',
                       alignItems: 'start',
                       textTransform: 'initial'
                     }
                   : {
-                      borderRight: value === 4 ? '2px solid #1976d2' : 'none',
+                      borderRight: value === 5 ? '2px solid #1976d2' : 'none',
                       alignItems: 'start',
                       textTransform: 'initial'
                     }
@@ -229,8 +229,9 @@ function Settings(props) {
             <Widget />
           </TabPanel>
         )}
+
         {user?.role === UserRoleEnum.OWNER && (
-          <TabPanel value={value} index={4}>
+          <TabPanel value={value} index={5}>
             <CompanyTree />
           </TabPanel>
         )}
