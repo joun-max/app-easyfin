@@ -15,6 +15,16 @@ this file.
 
 ---
 
+## \[1.0.6\] - 2026-03-25
+
+### Fixed
+
+- Missing Translation added to project
+- EasyCredit offer save ui created
+- Easycredit fetch offer option filter added to offer ui
+
+---
+
 ## \[1.0.6\] - 2026-03-19
 
 ### Fixed
@@ -23,8 +33,8 @@ this file.
 - Easybaufi application Tab border gap issue fix
 - EasyBaufi application detect change in form on reload fix
 
-
 ---
+
 ## \[1.0.5\] - 2026-03-16
 
 ### Fixed
