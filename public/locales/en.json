@@ -37,6 +37,13 @@
   "PERMISSIONS": "Permissions",
   "ADVANCED": "Advanced",
   "IMPORT": "Import",
+  "BULK_IMPORT": "Bulk import",
+  "SORT_ORDER": "Sort order",
+  "LIMIT": "Limit",
+  "CHANGE_FROM": "Changes from",
+  "CHANGE_TO": "Changes to",
+  "DESCENDING": "Descending",
+  "ASCENDING": "Ascending",
   "CUSTOMER_IMPORTED_FROM": "Customer imported from",
   "TYPE_ATLEAT_3_LEATER": "Type at least 3 letters",
   "ENTER_CUSTOMER_ID": "Enter customer id",
@@ -46,6 +53,10 @@
   "DELETE": "löschen",
   "CHANGE_STAGE": "Stage change ",
   "EXPORT_LIST": "Export List  ",
+  "ONBOARDING_SUMMARY": "Um alle Funktionen von easyfin nutzen zu können, schließen Sie bitte den Onboarding-Prozess ab.",
+  "COMPLETE_ONBOARDING": " Vollständiges Onboarding",
+  "DISMISS": "Entlassen",
+  "ONBOARDING_PENDING": "Onboarding ausstehend",
   "CLEARANCE_P": {
     "SHARED_WITH": "Shared with",
     "PERMISSION_FOR": "Permission for",
@@ -158,6 +169,8 @@
     }
   },
   "COMMON": {
+    "PREV": "",
+    "NEXT": "",
     "TYPE": "Customer Type",
     "LOGOUT": "Log out",
     "COMING_SOON": "Coming soon",
@@ -183,6 +196,14 @@
     "SEARCH": "Search",
     "COMPANY": "Company",
     "NO_ROWS": "No Rows",
+    "INTERMIDIATORY": "Intermediary",
+    "TITLE": "Title",
+    "NOTE": "Note",
+    "SKIP_ONBOARDING": "Skip onboarding",
+    "SHORT": "Kurz",
+    "DETAILED": "Ausführlich",
+    "REFRESH": "Refresh",
+    "NO_COMPANY_REQUIRED": "Company details are not required for your account. You can proceed to the next step.",
     "ADDRESS": {
       "ADDRESS": "Address",
       "PREVIOUS_ADDRESS": "Previous Address",
@@ -386,7 +407,8 @@
       "VISA": "Visa",
       "RESIDENCE_PERMIT": "Residence permit",
       "SETTELMENT_PERMIT": "Settlement permit",
-      "PERMANENT_PERMIT": " Permanent residence permit (EU)"
+      "PERMANENT_PERMIT": " Permanent residence permit (EU)",
+      "EU_BLUE_CARD": "EU Blue Card"
     },
     "LIMITED_UNTILL": "Limited until",
     "WORK_PERMIT": "Work permit",
@@ -958,7 +980,15 @@
   "KREDITSMART": {
     "PERSONAL_DATA": "Personal Data",
     "FINANCIAL_SITUATION": " Financial Situation",
-    "FINANCIAL_NEED": " Financial requirements"
+    "FINANCIAL_NEED": " Financial requirements",
+    "FINANCIAL_NEED": " Financial requirements",
+    "COMPLETNESS": "Completeness",
+    "FEASIBILITY": "Feasibility",
+    "INCOMPLETE": "Incomplete",
+    "COMPLETE": "Complete",
+    "FEASIBILE": "Feasible",
+    "FEASIBILITY_WITH_RESERVATION": "Feasible with reservations",
+    "NOT_FEASIBLE": "Not feasible"
   },
   "DASHBOARD": {
     "PROLONGATION_CONSTRUCTION_FINANCING": "Construction Financing Prolongations",
@@ -1056,7 +1086,6 @@
     "SELECT": "Select",
     "EMPLOYMENT_AND_INCOME": "Employment & Income",
     "EMPLOYMENT_TYPE": "Type of Employment",
-
     "EMPLOYMENT_TYPE_EMPLOYEE": "Employee",
     "EMPLOYMENT_TYPE_WORKER": "Worker",
     "EMPLOYMENT_TYPE_UNEMPLOYED": "Unemployed",
@@ -1069,9 +1098,7 @@
     "NET_INCOME": "Net Income",
     "EMPLOYER_NAME": "Employer Name",
     "INDUSTRY": "Industry",
-
     "SELECT_OPTION": "Please select...",
-
     "INDUSTRY_SERVICES": "Services",
     "INDUSTRY_CONSTRUCTION": "Construction",
     "INDUSTRY_ENERGY_WATER_MINING": "Energy/Water Supply/Mining",
@@ -1089,13 +1116,9 @@
     "INDUSTRY_PRIVATE_HOUSEHOLDS": "Private Households",
     "INDUSTRY_MANUFACTURING": "Manufacturing",
     "INDUSTRY_TRANSPORT_LOGISTICS": "Transport and Logistics",
-
     "COUNTRY": "Country",
-
     "EMPLOYED_SINCE": "Employed Since",
-
     "PROBATION_PERIOD": "Probation Period",
-
     "EMPLOYMENT_STATUS": "Employment Status",
     "PERMANENT": "Permanent",
     "TEMPORARY": "Temporary",
@@ -1186,7 +1209,6 @@
     "EMPLOYEE": "Employee",
     "FINANCING_PURPOSE_TITLE": "Purpose of financing",
     "FINANCING_PURPOSE_QUESTION": "What will the loan be used for?",
-
     "PURPOSE_REFINANCING": "Refinancing",
     "PURPOSE_VEHICLE_PURCHASE_DISABLED": "Vehicle purchase (Not possible when refinancing)",
     "PURPOSE_MODERNIZATION": "Modernization",
@@ -1203,7 +1225,6 @@
     "PAYMENT_MIDMONTH": "Mid-month",
     "PAYMENT_ENDMONTH": "End of month",
     "INSTALLMENT_PAUSE": "Installment pause",
-
     "JANUARY": "January",
     "FEBRUARY": "February",
     "MARCH": "March",
@@ -1216,13 +1237,11 @@
     "OCTOBER": "October",
     "NOVEMBER": "November",
     "DECEMBER": "December",
-
     "COMMISSION_REQUEST": "Commission request",
     "ACCOUNT_CHECK_TITLE": "Account check for faster credit decisions",
     "ACCOUNT_CHECK_INSTRUCTION": "Instructions",
     "ACCOUNT_CHECK_START": "Start account check"
   },
-
   "ACTIVELIST": {
     "REQUESTED": "Partner requested",
     "OVERVIEW": {
@@ -1342,7 +1361,6 @@
     "LIABILITY_INSURANCE": "Professional liability insurance",
     "REGISTRATION_CERTIFICATE_34I": "Registration certificate §34i",
     "BUSINESS_REGISTRATION": "Business registration",
-
     "YES": "Yes",
     "NO": "No",
     "ACTIVE": "Active",
@@ -1368,7 +1386,6 @@
       "PRIVACY_POLICY_LINK": "Privacy policy link",
       "TERMS_CONDITIONS_LINK": "Terms & conditions link",
       "OFFICE_PHOTO": "Office exterior photo",
-
       "APPROVE": "Approve",
       "DECLINE": "Decline",
       "ARCHIVE": "Archive",
@@ -1432,16 +1449,13 @@
     "CONTACT_DATA": {
       "TITLE": "Contact Data",
       "ADD_CONTACT_DATA": "Add Contact Data",
-
       "EMAIL": "Email",
       "MOBILE": "Mobile",
       "PHONE": "Phone",
       "FAX": "Fax",
       "WEBSITE": "Website",
-
       "PRIVATE": "Private",
       "BUSINESS": "Business",
-
       "DELETE_CONFIRM_TITLE": "Are you sure you want to delete?",
       "DELETE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?",
       "EMAIL_LABEL": "Email",
@@ -1453,11 +1467,9 @@
       "ADD_ADDRESS": "Add Address",
       "PRIMARY_RESIDENCE": "Primary Residence",
       "EDIT": "Edit",
-
       "CHANGE": "Change",
       "EDIT_ADDRESS": "Edit Address",
       "NEW_ADDRESS": "Add New Address",
-
       "DELETE_CONFIRM_TITLE": "Are you sure you want to delete?",
       "DELETE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?"
     },
@@ -1469,7 +1481,6 @@
       "ZIP_CODE": "Postal Code",
       "COUNTRY": "Country",
       "SAVE": "Save",
-
       "TYPES": {
         "FERIENHAUS": "Holiday Home",
         "ZWEITWOHNSITZ": "Second Residence",

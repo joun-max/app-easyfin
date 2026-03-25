@@ -112,7 +112,7 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
       let cid = null;
 
       if (!details?.customerId) {
-        cid = createCustomer(true);
+        cid = await createCustomer(true);
       }
 
       if (cid || details?.customerId) await addLoanapp(sentData, details?.customerId || cid);

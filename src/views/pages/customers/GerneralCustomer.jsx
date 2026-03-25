@@ -19,8 +19,10 @@ import { toast, ToastContainer } from 'react-toastify';
 import LocalServices from '@/services/LocalServices';
 import { partnerAllActiveApi } from '@/services/api/private';
 import { RelationshipEnum } from '@/utils/LoanAppEnums';
+import { useTranslation } from 'react-i18next';
 
 const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = React.useState(false);
   const [partners, setPartners] = useState([]);
   const [tree, setTree] = useState([]);
@@ -54,7 +56,6 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
       }
     } catch (error) {
       toast.error(error);
-      
     } finally {
       setLoading(false);
     }
@@ -200,7 +201,7 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
               <FormControl fullWidth>
                 <CsTextField
                   fullWidth
-                  placeholder="title"
+                  placeholder={t('COMMON.TITLE')}
                   name="title"
                   value={formik.values?.title}
                   onChange={formik.handleChange}
@@ -365,7 +366,7 @@ const GerneralCustomer = ({ sm = 6, getNewCustomer = undefined, profileId }) => 
 
         <Grid item xs={12} sm={sm}>
           <Typography as="label" variant="label2">
-            Vermittier
+            <Translations text="COMMON.INTERMIDIATORY" />
           </Typography>
           <FormControl fullWidth size="small">
             {partners && tree ? (

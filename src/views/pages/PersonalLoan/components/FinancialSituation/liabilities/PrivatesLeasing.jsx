@@ -13,7 +13,7 @@ import {
   Typography
 } from '@mui/material';
 import { getIn } from 'formik';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 function PrivatesLeasing({ formik, item, i, handleDelete }) {
   const baseName = `household.liabilities.leasings.${i}`;

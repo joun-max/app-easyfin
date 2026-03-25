@@ -297,14 +297,17 @@ const Ep2ManageDocument = () => {
         offerNumber: searchParams.get('offerNumber'),
         offerId: searchParams.get('offerId')
       };
-      let res = await fetchBankDocumentsList(params?.id, data);
-      if (res && res.data?.success) {
-        setBankDocuments(res?.data?.data?.bankDocumentList);
-        // toast.success('Bank Documents successfully fetched');
 
-        return true;
-      } else {
-        toast.error(res?.data?.error?.message || 'Failed to get bank document list');
+      if (data && Array.isArray(data) && data.length > 0) {
+        let res = await fetchBankDocumentsList(params?.id, data);
+        if (res && res.data?.success) {
+          setBankDocuments(res?.data?.data?.bankDocumentList);
+          // toast.success('Bank Documents successfully fetched');
+
+          return true;
+        } else {
+          toast.error(res?.data?.error?.message || 'Failed to get bank document list');
+        }
       }
     } catch (error) {
       toast.error(error?.message || 'An error occurred while updating document slot ');
@@ -963,7 +966,7 @@ const Ep2ManageDocument = () => {
           zIndex={1000}
           overlayProps={{ radius: 'sm', blur: 2 }}
         /> */}
-        <ToastContainer position="bottom-left" />
+        {/* <ToastContainer position="bottom-left" /> */}
       </main>
 
       {createPortal(

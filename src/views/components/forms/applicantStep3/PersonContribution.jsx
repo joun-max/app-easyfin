@@ -93,6 +93,14 @@ function PersonContribution({ finPurposeType, formik }) {
     if (val === PersonalContributionEnum.VORHANDENE_EIGENLEISTUNG) {
       if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
         personalContricutionCost(
+          applicantData?.financeRequirement?.finPurpose?.modernizationCostsCapture?.ownWorkCapture
+            ?.ownContribution
+            ? applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
+                ?.ownContribution
+            : 0
+        );
+      } else if (purpose === FinancePurposeEnum.KAUF) {
+        personalContricutionCost(
           applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
             ?.ownContribution
             ? applicantData?.financeRequirement?.finPurpose?.modernizationCosts?.ownWorkCapture
@@ -109,6 +117,7 @@ function PersonContribution({ finPurposeType, formik }) {
     } else {
       personalContricutionCost(0);
     }
+
     if (purpose === FinancePurposeEnum.MODERNISIERUNG_UMBAU_ANBAU) {
       formik.setFieldValue('finPurpose.modernizationCosts.ownWorkCapture.@type', val);
       setApplicantData((prev) => ({
@@ -128,6 +137,7 @@ function PersonContribution({ finPurposeType, formik }) {
         }
       }));
     } else if (purpose === FinancePurposeEnum.KAUF) {
+      formik.setFieldValue('finPurpose.modernizationCostsCapture.ownWorkCapture.@type', val);
       setApplicantData((prev) => ({
         ...prev,
         financeRequirement: {
@@ -232,7 +242,7 @@ function PersonContribution({ finPurposeType, formik }) {
 
   return (
     <>
-      
+     
       <Stack direction="row" justifyContent="space-between">
         <Typography as="p">Eigenleistungen</Typography>
         <Typography as="p">

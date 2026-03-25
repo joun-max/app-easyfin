@@ -125,9 +125,9 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
     if (newAlignment === 'listView') {
-      route.push('/partner/applicants?view=list');
+      route.push('/easybaufi?view=list');
     } else {
-      route.push('/partner/applicants?view=board');
+      route.push('/easybaufi?view=board');
     }
     setViewLoading(true);
   };
@@ -311,11 +311,11 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const newApplicantForm = useCallback(() => {
     setSideDrawer((prevState) => {
       if (!prevState) {
-        route.push('/partner/applicants?add=application', undefined, {
+        route.push('/easybaufi?add=application', undefined, {
           shallow: true
         });
       } else {
-        route.push('/partner/applicants', undefined, {
+        route.push('/easybaufi', undefined, {
           shallow: true
         });
       }
@@ -531,7 +531,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                           variant="label2"
                           color={'primary.main'}
                           sx={{ position: 'relative', width: 'fit-content' }}>
-                          <Link href={`/partner/loan-application/${row.id}`}>
+                          <Link href={`/easybaufi/${row.id}`}>
                             {row.caseId}
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
@@ -789,7 +789,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                           </Link>
                         ) : (
                           <Link
-                            href={`/partner/${row?.roleId}/details`}
+                            href={`/partner/${row?.advisorId}/details`}
                             target="_blank"
                             rel="noopener noreferrer"
                             sx={{ '&:hover': { textDecoration: 'underline' } }}>
@@ -853,7 +853,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                             direction="row"
                             alignItems="center"
                             sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
-                            <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
+                            <Link href={`/easybaufi/${row.id}`} prefetch={true}>
                               <IconButton>
                                 <Icon icon="tabler:edit" />
                               </IconButton>
@@ -921,7 +921,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                   Export to europace
                                 </MenuItem>
                                 <Link
-                                  href={`/partner/loan-application/${row.id}/export/list`}
+                                  href={`/easybaufi/${row.id}/export/list`}
                                   style={{ display: 'block' }}>
                                   <MenuItem
                                     sx={{ paddingLeft: '0.6rem' }}

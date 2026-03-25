@@ -82,70 +82,74 @@ const AuthProvider = ({ children }) => {
 
     window.addEventListener('message', handleAppMessage, false);
 
-    const initAuth = async () => {
-      const storedToken = window.localStorage.getItem('accessToken');
+    let isMounted = true;
 
-      if (storedToken) {
-        setLoading(true);
-        //mock.restore()
-        validateToken(storedToken)
-          .then((res) => {
-            if (res.success) {
-              i18n.changeLanguage(
-                res?.data?.user?.roleData?.preferedLanguage &&
-                  res?.data?.user?.roleData?.preferedLanguage?.toLowerCase()
-              );
-              if (
-                res.data.user.accountType === AccountType.PARTNER ||
-                res.data.user.accountType === AccountType.COMPANY_OWNER
-              ) {
-                setLoading(false);
-                setUser({
-                  ...res.data.user,
-                  role: res?.data?.user?.roleData?.role || 'PARTNER'
-                });
-                localStorage.setItem(
-                  'userData',
-                  JSON.stringify({
-                    ...res.data.user,
-                    role: res?.data?.user?.roleData?.role || 'PARTNER'
-                  })
-                );
-              } else {
-                setLoading(false);
-                setUser(null);
-                window.localStorage.removeItem('userData');
-                router.replace('/signin');
-              }
-            } else {
-              setLoading(false);
-              setUser(null);
-              window.localStorage.removeItem('userData');
-              router.replace('/signin');
-            }
-          })
-          .catch(() => {
-            setLoading(false);
+    const initAuth = async () => {
+      
+      try {
+        const rawToken = localStorage.getItem('accessToken');
+
+        if (!rawToken) {
+          if (isMounted) {
             setUser(null);
-            router.replace('/signin');
-          });
-      } else {
-        setLoading(false);
-        // setUser(null);
-        // localStorage.removeItem('userData');
-        // router.push('/');
+            setLoading(false);
+          }
+          return;
+        }
+
+        let token;
+        try {
+          token = JSON.parse(rawToken);
+        } catch {
+          token = rawToken;
+        }
+
+        const res = await validateToken(token);
+
+        if (!isMounted) return;
+
+        if (res?.success && res?.data?.user) {
+          const validatedUser = res.data.user;
+
+          if (
+            validatedUser.accountType === AccountType.PARTNER ||
+            validatedUser.accountType === AccountType.COMPANY_OWNER
+          ) {
+            const finalUser = {
+              ...validatedUser,
+              role: validatedUser?.roleData?.role || 'PARTNER'
+            };
+
+            if (validatedUser?.roleData?.preferedLanguage) {
+              i18n.changeLanguage(validatedUser.roleData.preferedLanguage.toLowerCase());
+            }
+
+            setUser(finalUser);
+            localStorage.setItem('userData', JSON.stringify(finalUser));
+          } else {
+            setUser(null);
+            localStorage.clear();
+          }
+        } else {
+          setUser(null);
+          localStorage.clear();
+        }
+      } catch {
+        if (isMounted) {
+          setUser(null);
+          localStorage.clear();
+        }
+      } finally {
+        if (isMounted) setLoading(false);
       }
     };
 
-    if (localStorage.getItem('userParentData')) {
-      setImpersonated(true);
-    } else {
-      setImpersonated(false);
-    }
-    // if (path.includes('/dashboard') || path.includes('/companies')) {
-    //   initAuth();
-    // }
+    setImpersonated(!!localStorage.getItem('userParentData'));
     initAuth();
+
+    return () => {
+      isMounted = false;
+    };
     // setLoading(false);
     return () => {
       window.removeEventListener('message', handleAppMessage);

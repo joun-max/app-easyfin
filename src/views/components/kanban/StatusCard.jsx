@@ -59,7 +59,7 @@ function StatusCard({ task, deleteTask, updateTask }) {
       onMouseLeave={() => {
         setMouseIsOver(false);
       }}>
-      {/* <Link href="/partner/loan-application"> */}
+      {/* <Link href="/easybaufi"> */}
       <Box padding={'12px 0 0 12px'}>
         {task.tag === 'new' && <Chip color="primary" label={task.tag} size="small" />}
       </Box>
@@ -68,7 +68,7 @@ function StatusCard({ task, deleteTask, updateTask }) {
         title={`${task?.firstName ?? ''} ${task?.lastName ?? ''}`}
       /> */}
       <CardContent>
-        <Link href={`/partner/loan-application/${task._id}`}>
+        <Link href={`/easybaufi/${task._id}`}>
           <Typography
             as="p"
             sx={{ '&:hover': { textDecoration: 'underline' } }}

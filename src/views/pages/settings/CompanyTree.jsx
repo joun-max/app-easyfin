@@ -39,7 +39,7 @@ function CompanyTree() {
           <CircularProgress />
         </Stack>
       ) : (
-        <Box position={'relative'} sx={{ zIndex: 9999 }}>
+        <Box position={'relative'}>
           <ReactFlowProvider>
             <HorizontalMindMapFlow data={data} />
           </ReactFlowProvider>

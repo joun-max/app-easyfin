@@ -18,11 +18,18 @@ import HorizontalAppBarContent from './components/horizontal/AppBarContent';
 
 // ** Hook Import
 import { useSettings } from 'src/@core/hooks/useSettings';
+import { useAuth } from '@/hooks/useAuth';
+import { Alert, AlertTitle, Box, Button, Stack, Typography } from '@mui/material';
+import { useState } from 'react';
+import CloseBtn from '@/views/components/atom/CloseBtn';
+import { useRouter } from 'next/router';
+import Translations from './components/Translations';
 
 const UserLayout = ({ children, contentHeightFixed }) => {
+  const router = useRouter();
   // ** Hooks
   const { settings, saveSettings } = useSettings();
-
+  const [hideAlert, setHideAlert] = useState(false);
   // ** Vars for server side navigation
   // const { menuItems: verticalMenuItems } = ServerSideVerticalNavItems()
   // const { menuItems: horizontalMenuItems } = ServerSideHorizontalNavItems()
@@ -34,10 +41,15 @@ const UserLayout = ({ children, contentHeightFixed }) => {
    *  to know more about what values can be passed to this hook.
    *  ! Do not change this value unless you know what you are doing. It can break the template.
    */
+  const { user } = useAuth();
   const hidden = useMediaQuery((theme) => theme.breakpoints.down('lg'));
   if (hidden && settings.layout === 'horizontal') {
     settings.layout = 'vertical';
   }
+
+  const routeProfile = () => {
+    router.push('/onboarding');
+  };
 
   return (
     <Layout
@@ -78,6 +90,33 @@ const UserLayout = ({ children, contentHeightFixed }) => {
           }
         }
       })}>
+      {user?.roleData?.onboardingStatus === 'SHORT' && !hideAlert && (
+        <Box mb={2}>
+          <Alert
+            variant="outlined"
+            severity="warning"
+            action={
+              <Stack direction="row" spacing={1}>
+                <Button color="inherit" variant="outlined" size="small" onClick={routeProfile}>
+                  <Translations text="COMPLETE_ONBOARDING" />
+                </Button>
+                <Button
+                  variant="outlined"
+                  color="inherit"
+                  onClick={() => setHideAlert(true)}
+                  size="small">
+                  <Translations text="DISMISS" />
+                </Button>
+              </Stack>
+            }>
+            <AlertTitle>
+              <Translations text="ONBOARDING_PENDING" />
+            </AlertTitle>
+            <Translations text="ONBOARDING_SUMMARY" />
+          </Alert>
+        </Box>
+      )}
+
       {children}
     </Layout>
   );

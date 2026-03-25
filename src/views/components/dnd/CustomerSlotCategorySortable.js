@@ -33,7 +33,6 @@ const CustomerSlotCategorySortable = ({
     setAddnew(categoryId);
   };
 
-
   // const {
   //   attributes,
   //   listeners,
@@ -139,17 +138,17 @@ const CustomerSlotCategorySortable = ({
               </Text>
             </Box>
           )}
-
-          <CustomerSlotBlock
-            activeDragItem={activeDragItem}
-            slot={slt}
-            clickHandler={clickHandler}
-            active={active}
-            removeSlotItem={removeSlotItem}
-            overId={overId}
-            type={type}
-          />
-
+          {/* <Box style={{ border: '1px solid blue' }}> */}
+            <CustomerSlotBlock
+              activeDragItem={activeDragItem}
+              slot={slt}
+              clickHandler={clickHandler}
+              active={active}
+              removeSlotItem={removeSlotItem}
+              overId={overId}
+              type={type}
+            />
+          {/* </Box> */}
           {/* <div className={styles.list_footer}>
             {!addNew && (
               <Button

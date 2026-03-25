@@ -71,7 +71,7 @@ export const saveBasicInfo = (id, data) => {
 export const updateProfilePicture = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -97,7 +97,7 @@ export const deleteProfilePicture = (id, data) => {
 export const uploadProvisionDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -112,7 +112,7 @@ export const uploadProvisionDoc = (id, data) => {
 export const uploadBaufinexStatus = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -127,7 +127,7 @@ export const uploadBaufinexStatus = (id, data) => {
 export const uploadForumStatus = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -142,7 +142,7 @@ export const uploadForumStatus = (id, data) => {
 export const uploadCompanyLogo = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -157,7 +157,7 @@ export const uploadCompanyLogo = (id, data) => {
 export const uploadCompanyIcon = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -172,7 +172,7 @@ export const uploadCompanyIcon = (id, data) => {
 export const uploadBuildingPicture = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -188,7 +188,7 @@ export const uploadBuildingPicture = (id, data) => {
 export const uploadCreditScore = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -203,7 +203,7 @@ export const uploadCreditScore = (id, data) => {
 export const uploadPoliceCertificate = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -218,7 +218,7 @@ export const uploadPoliceCertificate = (id, data) => {
 export const uploadTradeRegisterDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -233,7 +233,7 @@ export const uploadTradeRegisterDoc = (id, data) => {
 export const uploadPhotoIdDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -248,7 +248,7 @@ export const uploadPhotoIdDoc = (id, data) => {
 export const uploadInsuranceDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -264,7 +264,7 @@ export const uploadInsuranceDoc = (id, data) => {
 export const uploadProof34iDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -280,7 +280,7 @@ export const uploadProof34iDoc = (id, data) => {
 export const uploadBusinessRegistrationDoc = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'multipart/form-data',
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };

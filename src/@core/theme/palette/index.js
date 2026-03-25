@@ -18,9 +18,9 @@ const DefaultPalette = (mode, skin) => {
 
   return {
     customColors: {
-      dark: darkColor,
-      main: mainColor,
-      light: lightColor,
+      dark: `rgb(${darkColor})`,
+      main: `rgb(${mainColor})`,
+      light: `rgb(${lightColor})`,
       lightPaperBg: whiteColor,
       darkPaperBg: darkPaperBgColor,
       bodyBg: mode === 'light' ? '#fff' : '#25293C',

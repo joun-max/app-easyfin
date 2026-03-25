@@ -10,7 +10,8 @@ import {
   Select,
   FormHelperText,
   MenuItem,
-  CircularProgress
+  CircularProgress,
+  Stack
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
@@ -19,7 +20,7 @@ import { saveBasicInfo } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 
-function Qualification({ profileData, user, disabled }) {
+function Qualification({ profileData, user, disabled, handleBack, handleNext, activeStep }) {
   const [loading, setLoading] = useState(false);
 
   const yupSchema = yup.object().shape({
@@ -75,13 +76,17 @@ function Qualification({ profileData, user, disabled }) {
           addRegAuth34f: values?.authority34f,
           licenceNo34i: values?.licenceNo34I,
           addRegAuth34i: values?.authority34i
-        }
+        },
+        onBoardingStep: handleNext ? activeStep : undefined
       };
       setLoading(true);
       saveBasicInfo(user.roleId, sentData)
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
+            if (handleNext) {
+              handleNext();
+            }
             toast.success('Profile updated successfully');
           } else {
             setLoading(false);
@@ -298,14 +303,23 @@ function Qualification({ profileData, user, disabled }) {
           />
         </FormControl>
       </Box>
-      {!disabled && (
-        <Box textAlign="right">
-          <Button variant="contained" type="submit" disabled={loading}>
-            {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-            <Translations text="COMMON.SUBMIT" />
-          </Button>
-        </Box>
-      )}
+      <Stack direction={'row'} justifyContent={'space-between'}>
+        {!disabled && (
+          <Box textAlign="right">
+            <Button variant="contained" type="submit" disabled={loading}>
+              {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+              <Translations text="COMMON.SUBMIT" />
+            </Button>
+          </Box>
+        )}
+        {handleBack && (
+          <Box mt={5}>
+            <Button variant="outlined" onClick={handleBack} size="medium">
+              <Translations text="COMMON.BACK" />
+            </Button>
+          </Box>
+        )}
+      </Stack>
     </form>
   );
 }

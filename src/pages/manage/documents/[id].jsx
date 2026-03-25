@@ -35,13 +35,15 @@ import configs from '@/configs/config';
 import Link from 'next/link';
 import Ep2ManageDocument from '@/views/pages/customerDocuments/ep2Document/ep2ManageDocument';
 import SavedOffers from '@/views/components/offer/SavedOffers';
-import { savedOffer } from '@/services/api/private';
+import { generateSignedUrl, savedOffer, uploadViaSignedUrl } from '@/services/api/private';
 import SavedOfferPopover from '@/views/components/offer/SavedOfferPopover';
 import { sub } from 'date-fns';
 import { AclSubjectEnum } from '@/configs/acl';
 import { navigator } from '@/utils/hepler';
+import { useAuth } from '@/hooks/useAuth';
 
 const DocumentManagement = () => {
+  const { user } = useAuth();
   const router = useRouter();
   const dispatch = useDispatch();
   const { id, offerId, integrationId, caseId, offerNumber, offerListId } = router.query;
@@ -120,28 +122,59 @@ const DocumentManagement = () => {
         return false;
       }
 
-      let formData = new FormData();
-      formData.append('documentCaseId', file);
+      if (file?.size > configs.maxFileSizeInKB) {
+        toast.error('File size is too large. max size 25MB');
+        return false;
+      }
 
-      uploadToCase(formData);
+      // let formData = new FormData();
+      // formData.append('documentCaseId', file);
+
+      uploadToCase(file);
       // fileRef.current = null;
     }
   };
   const uploadToCase = async (formData) => {
-    setActionLoading(true);
     try {
-      let res = await uploadFileToCaseId(id, formData, (percent) => {
-        setUploadProgress(percent);
+      setActionLoading(true);
+      let key = `media/${user?.roleData?.companyId}/cases/${id}/document/${Date.now().toString()}`;
+      let contentType = formData?.type;
+      let type = 'BANK_DOCUMENT';
+
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
       });
-      if (res && res?.data?.success && !res?.data?.error) {
-        dispatch(setFetchLoading(true));
-        toast.success('Successfully Uploaded');
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: formData,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
+        });
+
+        if (upload && upload?.status === 200) {
+          let res = await uploadFileToCaseId(id, {
+            name: formData.name,
+            path: key,
+            fileSize: formData.size,
+            fileType: formData?.type
+          });
+          if (res && res?.data?.success) {
+            dispatch(setFetchLoading(true));
+            toast.success('Successfully Uploaded');
+          } else {
+            toast.error('Failed to save media');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
       } else {
-        toast.error(res?.data?.error?.message || 'Failed to upload files');
+        toast.error('Failed to get aws signed URL');
       }
-      // dispatch(setUploadLoading(false));
     } catch (error) {
-      toast.error(error);
+      console.log('ERROR', error);
     } finally {
       setActionLoading(false);
     }
@@ -505,10 +538,11 @@ const DocumentManagement = () => {
               setActiveOfferDetails={setActiveOfferDetails}
               savedOffers={savedOffers}
             />
+            // <Ep2ManageDocument />
           )}
         </Flex>
       </Container>
-      <ToastContainer position="botton-left" />
+      {/* <ToastContainer position="botton-left" /> */}
       <Backdrop open={actionLoading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
@@ -568,7 +602,7 @@ const NoOfferUI = ({
             Für diesen Fall wurden keine Angebote erstellt/gespeichert. Um die Dokumentenliste
             anzuzeigen, erstellen Sie bitte ein Angebot für den Fall.
           </Text>
-          <Link href={`/partner/loan-application/${id}`} style={{ textAlign: 'center' }}>
+          <Link href={`/easybaufi/${id}`} style={{ textAlign: 'center' }}>
             <Button mt={16}>Zum Fall zurückkehren</Button>
           </Link>
         </>

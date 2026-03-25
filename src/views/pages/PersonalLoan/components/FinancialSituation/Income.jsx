@@ -28,7 +28,7 @@ const incomeItems = [
     }
   },
   {
-    name: 'OtherIncomeSchema',
+    name: 'otherIncome',
     label: <Translations text="EASYCREDIT.OTHER_INCOME" />,
     initialState: {
       monthlyAmount: '',

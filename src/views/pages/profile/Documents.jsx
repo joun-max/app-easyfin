@@ -20,16 +20,28 @@ import * as yup from 'yup';
 import { useFormik } from 'formik';
 import {
   saveBasicInfo,
+  uploadBusinessRegistrationDoc,
   uploadCreditScore,
   uploadInsuranceDoc,
   uploadPhotoIdDoc,
   uploadPoliceCertificate,
+  uploadProof34iDoc,
   uploadTradeRegisterDoc
 } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
 import Link from 'next/link';
 import e from 'cors';
-const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
+const Documents = ({
+  profileData,
+  user,
+  disabled,
+  profileId,
+  setReload,
+  handleBack,
+  handleNext,
+  activeStep
+}) => {
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState({
     creditScore: {
@@ -88,9 +100,88 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     formik.setFieldValue('haveTradeRegistered', profileData?.haveTradeRegistered);
   }, [profileData]);
 
+  useEffect(() => {
+    if (!profileData) return;
+
+    setUploading((prev) => ({
+      ...prev,
+
+      creditScore: {
+        ...prev.creditScore,
+        downloadUrl: profileData?.creditScoreDoc?.downloadUrl || null,
+        name: profileData?.creditScoreDoc?.name,
+        fileType: profileData?.creditScoreDoc?.fileType
+      },
+
+      policeCertificate: {
+        ...prev.policeCertificate,
+        downloadUrl: profileData?.criminalRecordDoc?.downloadUrl || null,
+        name: profileData?.criminalRecordDoc?.name,
+        fileType: profileData?.criminalRecordDoc?.fileType
+      },
+
+      centralBusiness: {
+        ...prev.centralBusiness,
+        downloadUrl: profileData?.tradeRegisterDoc?.downloadUrl || null,
+        name: profileData?.tradeRegisterDoc?.name,
+        fileType: profileData?.tradeRegisterDoc?.fileType
+      },
+
+      personId: {
+        ...prev.personId,
+        downloadUrl: profileData?.photoIdDoc?.downloadUrl || null,
+        name: profileData?.photoIdDoc?.name,
+        fileType: profileData?.photoIdDoc?.fileType
+      },
+
+      insurance: {
+        ...prev.insurance,
+        downloadUrl: profileData?.insuranceDoc?.downloadUrl || null,
+        name: profileData?.insuranceDoc?.name,
+        fileType: profileData?.insuranceDoc?.fileType
+      },
+
+      proof34iDoc: {
+        ...prev.proof34iDoc,
+        downloadUrl: profileData?.proof34iDoc?.downloadUrl || null,
+        name: profileData?.proof34iDoc?.name,
+        fileType: profileData?.proof34iDoc?.fileType
+      },
+
+      businessRegistrationDoc: {
+        ...prev.businessRegistrationDoc,
+        downloadUrl: profileData?.businessRegistrationDoc?.downloadUrl || null,
+        name: profileData?.businessRegistrationDoc?.name,
+        fileType: profileData?.businessRegistrationDoc?.fileType
+      }
+    }));
+  }, [profileData]);
+
+  const validateDocuments = () => {
+    const docs = [
+      { key: 'creditScore', message: 'Schufaauskunft ist erforderlich' },
+      { key: 'policeCertificate', message: 'Polizeiliches Führungszeugnis ist erforderlich' },
+      { key: 'centralBusiness', message: 'Gewerbezentralregister Dokument ist erforderlich' },
+      { key: 'personId', message: 'Personalausweis ist erforderlich' },
+      { key: 'insurance', message: 'Versicherungsdokument ist erforderlich' }
+    ];
+
+    for (const doc of docs) {
+      if (!uploading?.[doc.key]?.downloadUrl) {
+        toast.error(doc.message);
+        return false;
+      }
+    }
+
+    return true;
+  };
+
   const saveProfile = async (values) => {
+    debugger;
     try {
+      if (!validateDocuments()) return;
       let sentData = {
+        onBoardingStep: handleNext ? activeStep : undefined,
         document: {
           haveGoodCreditScore: values?.haveGoodCreditScore,
           haveCriminalRecord: values?.haveCriminalRecord,
@@ -102,6 +193,9 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
+            if (handleNext) {
+              handleNext();
+            }
             toast.success('Profile updated successfully');
           } else {
             setLoading(false);
@@ -117,7 +211,9 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
             position: toast.POSITION.BOTTOM_LEFT
           });
         });
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const saveCreditscoreFile = async (e, name) => {
@@ -139,19 +235,51 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           creditScore: { ...prev?.creditScore, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('creditScoreDoc', file);
-        let res = await uploadCreditScore(profileId, formData);
+        let key = `media/partner/crscdoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Schufaauskunft Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadCreditScore(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                creditScore: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+              toast.success('Schufaauskunft Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Schufaauskunft kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -161,7 +289,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        creditScore: { ...prev?.creditScore, loading: false, file: '' }
+        creditScore: { ...prev?.creditScore, loading: false }
       }));
     }
   };
@@ -185,19 +313,51 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           policeCertificate: { ...prev?.policeCertificate, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('criminalRecordDoc', file);
-        let res = await uploadPoliceCertificate(profileId, formData);
+        let key = `media/partner/crrcdoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Polizeiliches Führungszeugnis Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadPoliceCertificate(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                policeCertificate: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+              toast.success('Polizeiliches Führungszeugnis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Polizeiliches Führungszeugnis kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -207,7 +367,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        policeCertificate: { ...prev?.policeCertificate, loading: false, file: '' }
+        policeCertificate: { ...prev?.policeCertificate, loading: false }
       }));
     }
   };
@@ -230,19 +390,52 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           centralBusiness: { ...prev?.centralBusiness, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('tradeRegisterDoc', file);
-        let res = await uploadTradeRegisterDoc(profileId, formData);
+        let key = `media/partner/trdregdoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Gewerbezentralregister Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadTradeRegisterDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                centralBusiness: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+
+              toast.success('Personalausweis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Gewerbezentralregister kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -252,7 +445,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        centralBusiness: { ...prev?.centralBusiness, loading: false, file: '' }
+        centralBusiness: { ...prev?.centralBusiness, loading: false }
       }));
     }
   };
@@ -275,19 +468,51 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           personId: { ...prev?.personId, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('photoIdDoc', file);
-        let res = await uploadPhotoIdDoc(profileId, formData);
+        let key = `media/partner/phtoiddoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Personalausweis Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadPhotoIdDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setReload((prev) => !prev);
+              setUploading((prev) => ({
+                ...prev,
+                personId: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+              toast.success('Personalausweis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Personalausweis kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -297,7 +522,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        personId: { ...prev?.personId, loading: false, file: '' }
+        personId: { ...prev?.personId, loading: false }
       }));
     }
   };
@@ -320,19 +545,51 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           insurance: { ...prev?.insurance, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('insuranceDoc', file);
-        let res = await uploadInsuranceDoc(profileId, formData);
+        let key = `media/partner/insuredoc/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Vermögensschadenhaftpflichtversicherung Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadInsuranceDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setUploading((prev) => ({
+                ...prev,
+                insurance: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+              setReload((prev) => !prev);
+              toast.success('Vermögensschadenhaftpflichtversicherung Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Vermögensschadenhaftpflichtversicherung kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -342,7 +599,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        insurance: { ...prev?.insurance, loading: false, file: '' }
+        insurance: { ...prev?.insurance, loading: false }
       }));
     }
   };
@@ -365,19 +622,51 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           proof34iDoc: { ...prev?.proof34iDoc, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('proof34iDoc', file);
-        let res = await uploadInsuranceDoc(profileId, formData);
+        let key = `media/partner/proof34i/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Eintragungsnachweis 34i Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadProof34iDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setUploading((prev) => ({
+                ...prev,
+                proof34iDoc: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+              setReload((prev) => !prev);
+              toast.success('Personalausweis Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Eintragungsnachweis 34i kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -387,7 +676,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        proof34iDoc: { ...prev?.proof34iDoc, loading: false, file: '' }
+        proof34iDoc: { ...prev?.proof34iDoc, loading: false }
       }));
     }
   };
@@ -411,19 +700,51 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
           ...prev,
           businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: true, file: file }
         }));
-        let formData = new FormData();
-        formData.append('businessRegistrationDoc', file);
-        let res = await uploadInsuranceDoc(profileId, formData);
+        let key = `media/partner/businessRegistration/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'PARTNER_DOCUMENT';
 
-        if (res && res.success) {
-          setReload((prev) => !prev);
-          toast.success('Eintragungsnachweis 34i Hochgeladen');
-        } else {
-          if (res && !res.success && res?.data?.error) {
-            toast.error(res?.data?.error?.message);
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          if (upload && upload?.status === 200) {
+            let res = await uploadBusinessRegistrationDoc(profileId, {
+              name: file.name,
+              path: key,
+              fileSize: file.size,
+              fileType: file?.type
+            });
+            if (res && res?.success) {
+              setUploading((prev) => ({
+                ...prev,
+                businessRegistrationDoc: {
+                  ...prev?.creditScore,
+                  loading: false,
+                  downloadUrl: res?.data?.file?.downloadUrl,
+                  name: file.name,
+                  fileType: file?.type
+                }
+              }));
+              setReload((prev) => !prev);
+              toast.success('Eintragungsnachweis 34i Hochgeladen');
+            } else {
+              toast.error('Failed to save media');
+            }
           } else {
-            toast.error('Eintragungsnachweis 34i kann nicht hochgeladen werden');
+            toast.error('Failed to upload document');
           }
+        } else {
+          toast.error('Failed to get aws signed URL');
         }
       } else {
         toast.error('Bitte wählen Sie eine Datei');
@@ -433,7 +754,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
     } finally {
       setUploading((prev) => ({
         ...prev,
-        businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: false, file: '' }
+        businessRegistrationDoc: { ...prev?.businessRegistrationDoc, loading: false }
       }));
     }
   };
@@ -567,11 +888,11 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Schufaauskunft
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6} mb={2}>
-              {profileData?.creditScoreDoc?.downloadUrl && (
+              {uploading?.creditScore?.downloadUrl && (
                 <Box>
                   <Link
                     target="_blank"
-                    href={profileData?.creditScoreDoc?.downloadUrl}
+                    href={uploading?.creditScore?.downloadUrl}
                     rel="noopener noreferrer">
                     <Button variant="outlined">
                       <svg
@@ -637,10 +958,14 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                       uploading?.creditScore?.file &&
                       uploading?.creditScore?.file.name}
                   </Typography>
+                  {/* {!uploading?.creditScore?.loading &&
+                    uploading?.creditScore?.downloadUrl &&
+                    uploading?.creditScore?.file?.name} */}
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.creditScoreDoc)}
+
+            {showNamesFile(uploading?.creditScore)}
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
@@ -648,10 +973,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Polizeiliches Führungszeugnis
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.criminalRecordDoc?.downloadUrl ? (
+              {uploading?.policeCertificate?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.criminalRecordDoc?.downloadUrl}
+                  href={uploading?.policeCertificate?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -721,7 +1046,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.criminalRecordDoc)}
+            {showNamesFile(uploading?.policeCertificate)}
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
@@ -729,10 +1054,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Gewerbezentralregister
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.tradeRegisterDoc?.downloadUrl ? (
+              {uploading?.centralBusiness?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.tradeRegisterDoc?.downloadUrl}
+                  href={uploading?.centralBusiness?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -803,7 +1128,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.tradeRegisterDoc)}
+            {showNamesFile(uploading?.centralBusiness)}
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
@@ -811,10 +1136,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Personalausweis
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.photoIdDoc?.downloadUrl ? (
+              {uploading?.personId?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.photoIdDoc?.downloadUrl}
+                  href={uploading?.personId?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -884,7 +1209,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                 </Stack>
               </Box>
             </Stack>
-            {showNamesFile(profileData?.photoIdDoc)}
+            {showNamesFile(uploading?.personId)}
 
             <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
@@ -893,10 +1218,10 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               Vermögensschadenhaftpflichtversicherung
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.insuranceDoc?.downloadUrl ? (
+              {uploading?.insurance?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.insuranceDoc?.downloadUrl}
+                  href={uploading?.insurance?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -965,18 +1290,19 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                   </Typography>
                 </Stack>
               </Box>
-              {showNamesFile(profileData?.insuranceDoc)}
+              {showNamesFile(uploading?.insurance)}
             </Stack>
+            <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
             <Typography as="p" mb={2}>
               Eintragungsnachweis 34i
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.proof34iDoc?.downloadUrl ? (
+              {uploading?.proof34iDoc?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.proof34iDoc?.downloadUrl}
+                  href={uploading?.proof34iDoc?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -1002,7 +1328,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               <Box>
                 <Stack direction="row" alignItems={'center'} gap={4}>
                   <Box>
-                    <label htmlFor="insurance-upload">
+                    <label htmlFor="proof-upload">
                       <Button
                         variant="outlined"
                         component="span"
@@ -1032,8 +1358,8 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                       disabled={uploading?.proof34iDoc?.loading}
                       type="file"
                       accept="image/jpg,image/png,image/jpeg,image/webp,application/pdf"
-                      onChange={saveInsurance}
-                      id="insurance-upload"
+                      onChange={saveProof34i}
+                      id="proof-upload"
                       style={{ display: 'none' }}
                       ref={inputRef}
                     />
@@ -1045,18 +1371,19 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                   </Typography>
                 </Stack>
               </Box>
-              {showNamesFile(profileData?.proof34iDoc)}
+              {showNamesFile(uploading?.proof34iDoc)}
             </Stack>
+            <Divider sx={{ borderColor: '#222', margin: '1rem 0 0 0' }} />
           </Grid>
           <Grid item xs={6} mb={3}>
             <Typography as="p" mb={2}>
               Gewerbeanmeldung
             </Typography>
             <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} gap={6}>
-              {profileData?.businessRegistrationDoc?.downloadUrl ? (
+              {uploading?.businessRegistrationDoc?.downloadUrl ? (
                 <Link
                   target="_blank"
-                  href={profileData?.businessRegistrationDoc?.downloadUrl}
+                  href={uploading?.businessRegistrationDoc?.downloadUrl}
                   rel="noopener noreferrer">
                   <Button variant="outlined">
                     <svg
@@ -1082,7 +1409,7 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
               <Box>
                 <Stack direction="row" alignItems={'center'} gap={4}>
                   <Box>
-                    <label htmlFor="insurance-upload">
+                    <label htmlFor="registration-upload">
                       <Button
                         variant="outlined"
                         component="span"
@@ -1112,8 +1439,8 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                       disabled={uploading?.businessRegistrationDoc?.loading}
                       type="file"
                       accept="image/jpg,image/png,image/jpeg,image/webp,application/pdf"
-                      onChange={saveInsurance}
-                      id="insurance-upload"
+                      onChange={saveBusinessRegistration}
+                      id="registration-upload"
                       style={{ display: 'none' }}
                       ref={inputRef}
                     />
@@ -1125,17 +1452,31 @@ const Documents = ({ profileData, user, disabled, profileId, setReload }) => {
                   </Typography>
                 </Stack>
               </Box>
-              {showNamesFile(profileData?.businessRegistrationDoc)}
+              {showNamesFile(uploading?.businessRegistrationDoc)}
             </Stack>
           </Grid>
           {!disabled && (
             <Grid item xs={12}>
-              <Box textAlign="right">
-                <Button variant="contained" type="submit" disabled={loading}>
-                  {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-                  <Translations text="COMMON.SUBMIT" />
-                </Button>
-              </Box>
+              <Stack
+                direction="row"
+                justifyContent="space-between"
+                mt={8}
+                alignItems="center"
+                gap={4}>
+                <Box textAlign="right">
+                  <Button variant="contained" type="submit" disabled={loading}>
+                    {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+                    <Translations text="COMMON.SUBMIT" />
+                  </Button>
+                </Box>
+                <Box>
+                  {handleBack && (
+                    <Button variant="outlined" onClick={handleBack} size="medium">
+                      <Translations text="COMMON.BACK" />
+                    </Button>
+                  )}
+                </Box>
+              </Stack>
             </Grid>
           )}
         </Grid>

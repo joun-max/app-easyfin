@@ -51,6 +51,12 @@ const widgets = [
     name: 'Project',
     label: <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.SELF_DISCLOSURE" />,
     type: 'LEAD'
+  },
+  {
+    id: 6,
+    name: 'EasyKredit',
+    label: 'EasyKredit',
+    type: 'LEAD'
   }
 ];
 
@@ -67,6 +73,11 @@ function Widget() {
   const generateProjectUrl = (key) => {
     const data = script?.[key] || {};
     let url = `${configs.publicURL}/customer/application/${data.wid}`;
+    return url;
+  };
+  const generateEasyCreditUrl = (key) => {
+    const data = script?.[key] || {};
+    let url = `${configs.publicURL}/customer/easycredit/${data.wid}`;
     return url;
   };
 
@@ -176,7 +187,11 @@ function Widget() {
                       size="small"
                       onClick={() =>
                         handleOpenUrl(
-                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                          item?.id === 5
+                            ? generateProjectUrl(item.name)
+                            : item?.id === 6
+                              ? generateEasyCreditUrl(item.name)
+                              : generateUrl(item.name)
                         )
                       }>
                       Open URL
@@ -186,7 +201,11 @@ function Widget() {
                       size="small"
                       onClick={() =>
                         handleCopy(
-                          item?.id === 5 ? generateProjectUrl(item.name) : generateUrl(item.name)
+                          item?.id === 5
+                            ? generateProjectUrl(item.name)
+                            : item?.id === 6
+                              ? generateEasyCreditUrl(item.name)
+                              : generateUrl(item.name)
                         )
                       }>
                       Copy URL
@@ -205,19 +224,11 @@ function Widget() {
                   <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
                     <Box>
                       {item?.id === 5 ? (
-                        <code ref={scriptRef}>
-                          {generateProjectUrl(item.name)}
-                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
-                          {/* {generatedScripts(item.name)} */}
-                          {/* {script[item.name]?.script} */}
-                        </code>
+                        <code ref={scriptRef}>{generateProjectUrl(item.name)}</code>
+                      ) : item?.id === 6 ? (
+                        <code ref={scriptRef}>{generateEasyCreditUrl(item.name)}</code>
                       ) : (
-                        <code ref={scriptRef}>
-                          {generatedScripts(item.name)}
-                          {/* {sourceCodeFor === 'react' && generateForReact(item.name)} */}
-                          {/* {generatedScripts(item.name)} */}
-                          {/* {script[item.name]?.script} */}
-                        </code>
+                        <code ref={scriptRef}>{generatedScripts(item.name)}</code>
                       )}
                       {/* <code ref={scriptRef}>{generatedScripts(item.name)}</code> */}
                     </Box>

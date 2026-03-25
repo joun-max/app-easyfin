@@ -96,57 +96,45 @@ const App = (props) => {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   let path = router.pathname;
-  useEffect(() => {
-    // Show loader when route change starts
-    let previousUrl = router.asPath;
-
-    // Show loader when route change starts, excluding query-only changes
-    const handleRouteChangeStart = (url) => {
-      const currentPath = url.split('?')[0];
-      const previousPath = previousUrl.split('?')[0];
-
-      if (currentPath !== previousPath) {
-        setLoading(true);
-      }
-    };
-    // Hide loader when route change finishes
-    const handleRouteChangeComplete = () => setLoading(false);
-    const handleRouteChangeError = () => setLoading(false);
-
-    // Add event listeners
-    router.events.on('routeChangeStart', handleRouteChangeStart);
-    router.events.on('routeChangeComplete', handleRouteChangeComplete);
-    router.events.on('routeChangeError', handleRouteChangeError);
-
-    // Cleanup listeners on unmount
-    return () => {
-      router.events.off('routeChangeStart', handleRouteChangeStart);
-      router.events.off('routeChangeComplete', handleRouteChangeComplete);
-      router.events.off('routeChangeError', handleRouteChangeError);
-    };
-  }, [router]);
-
-  useEffect(() => {
-    // Run only on client
-    if (typeof window !== 'undefined') {
-      if (window.location.host !== configs.appHost) {
-        window.location.href = 'https://app.easyfin.io'; // redirect, don't open in new tab
-      }
-
-      const handleAppMessage = (event) => {
-        if (event.origin === configs.publicURL) {
-          localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
-          localStorage.setItem('userData', JSON.stringify(event.data.user));
-        }
-      };
-
-      window.addEventListener('message', handleAppMessage);
-
-      return () => {
-        window.removeEventListener('message', handleAppMessage);
-      };
+useEffect(() => {
+  const handleStart = (url) => {
+    if (url.split('?')[0] !== router.pathname) {
+      setLoading(true);
     }
-  }, []);
+  };
+
+  const handleStop = () => {
+    setLoading(false);
+  };
+
+  router.events.on('routeChangeStart', handleStart);
+  router.events.on('routeChangeComplete', handleStop);
+  router.events.on('routeChangeError', handleStop);
+
+  return () => {
+    router.events.off('routeChangeStart', handleStart);
+    router.events.off('routeChangeComplete', handleStop);
+    router.events.off('routeChangeError', handleStop);
+  };
+}, [router]);
+
+useEffect(() => {
+  if (typeof window === 'undefined') return;
+
+  const handleMessage = (event) => {
+    if (event.origin !== configs.publicURL) return;
+    if (!event.data?.accessToken || !event.data?.user) return;
+
+    localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
+    localStorage.setItem('userData', JSON.stringify(event.data.user));
+  };
+
+  window.addEventListener('message', handleMessage);
+
+  return () => {
+    window.removeEventListener('message', handleMessage);
+  };
+}, []);
 
   // Check if the current page is a 404 page
   const is404Page = router.pathname === '/404' || pageProps.statusCode === 404;

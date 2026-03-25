@@ -39,6 +39,7 @@ import Translations from '@/layouts/components/Translations';
 import EuropaseImport from '@/views/components/Intigrations/europace/import';
 import EuropaceImage from '@/images/europace.png';
 import { navigator } from '@/utils/hepler';
+import { useAuth } from '@/hooks/useAuth';
 
 const style = {
   position: 'absolute',
@@ -71,6 +72,7 @@ const Europace = () => {
   const [reload, setReload] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [activeIntegration, setActiveIntegration] = useState(null);
+  const { user } = useAuth();
 
   const router = useRouter();
 
@@ -164,6 +166,11 @@ const Europace = () => {
     setActiveIntegration(integration);
     formik.setFieldValue('name', integration?.settings?.label || '');
     handleOpen();
+  };
+  const viewHandler = (integration) => {
+    router.push(
+      `/settings/${router.query.slug}/europace/${integration._id}?name=${integration?.settings?.label || ''}`
+    );
   };
 
   const handleIntegreationEdit = async (values) => {
@@ -337,7 +344,33 @@ const Europace = () => {
                                   </Typography>
                                 )}
                               </Box>
+                              {console.log(
+                                !item?.shared,
+                                user?.roleId,
+                                user?.roleId === '65ca240bdb63cde73ba4c8af' ||
+                                  user?.roleId === '65a7aabe399494fc3edd320c'
+                              )}
                               <Box ml="auto">
+                                {!item?.shared &&
+                                  (user?.roleId === '65ca240bdb63cde73ba4c8af' ||
+                                    user?.roleId === '65a7aabe399494fc3edd320c') && (
+                                    <IconButton size="small" onClick={() => viewHandler(item)}>
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width={20}
+                                        height={20}
+                                        viewBox="0 0 16 16">
+                                        <g
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeLinejoin="round"
+                                          strokeWidth={0.929}>
+                                          <path d="M8 3.895C12.447 3.895 14.5 8 14.5 8s-2.053 4.105-6.5 4.105S1.5 8 1.5 8S3.553 3.895 8 3.895Z"></path>
+                                          <path d="M9.94 8a2 2 0 1 1-3.999 0a2 2 0 0 1 4 0Z"></path>
+                                        </g>
+                                      </svg>
+                                    </IconButton>
+                                  )}
                                 {!item?.shared && (
                                   <IconButton size="small" onClick={() => editHandler(item)}>
                                     <svg

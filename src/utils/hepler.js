@@ -6,6 +6,9 @@ export const isEmpty = (o) => Object.keys(o).length === 0;
 export const isObject = (o) => o != null && typeof o === 'object';
 export const hasOwnProperty = (o, ...args) => Object.prototype.hasOwnProperty.call(o, ...args);
 export const isEmptyObject = (o) => isObject(o) && isEmpty(o);
+export const isPastDate = (date) => {
+  return moment(date).isBefore(moment());
+};
 export const makeObjectWithoutPrototype = () => Object.create(null);
 export const isValidDate = (value) => {
   if (!value) return false; // Ensure the value is not empty or null
@@ -2001,4 +2004,16 @@ export const trackDiffCredit = (original, updated) => {
   });
 
   return Object.keys(diff).length > 0 ? diff : undefined;
+};
+
+export const hexToRGBA = (hexCode, opacity) => {
+  let hex = hexCode.replace('#', '');
+  if (hex.length === 3) {
+    hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+  }
+  const r = parseInt(hex.substring(0, 2), 16);
+  const g = parseInt(hex.substring(2, 4), 16);
+  const b = parseInt(hex.substring(4, 6), 16);
+
+  return `rgba(${r}, ${g}, ${b}, ${opacity})`;
 };

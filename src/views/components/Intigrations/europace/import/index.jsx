@@ -49,7 +49,8 @@ function EuropaseImport({
   reload = false,
   setReload = undefined,
   service = 'BAUFI_SMART'
-}) {
+})
+ {
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
   const [next, setNext] = useState();
@@ -146,7 +147,7 @@ function EuropaseImport({
             setReload((prev) => !prev);
           } else {
             setReload((prev) => !prev);
-            // router.push('/partner/applicants');
+            // router.push('/easybaufi');
           }
         } else {
           setSaveLoading(false);

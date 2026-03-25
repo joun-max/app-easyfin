@@ -231,7 +231,7 @@ const LoanApplications = ({ customers, partners }) => {
       sortable: false,
       renderCell: ({ row }) => (
         <Typography as="p" variant="label2" color={'primary.main'} sx={{ position: 'relative' }}>
-          <Link href={`/partner/loan-application/${row.id}`}>
+          <Link href={`/easybaufi/${row.id}`}>
             {row.caseId}
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -379,7 +379,7 @@ const LoanApplications = ({ customers, partners }) => {
         return (
           <>
             <Stack direction="row" alignItems="center">
-              <Link href={`/partner/loan-application/${row.id}`} prefetch={true}>
+              <Link href={`/easybaufi/${row.id}`} prefetch={true}>
                 <IconButton>
                   <Icon icon="tabler:edit" />
                 </IconButton>
@@ -429,9 +429,7 @@ const LoanApplications = ({ customers, partners }) => {
                     <Icon icon="carbon:document-export" style={{ marginRight: '8px' }} /> Export to
                     europace
                   </MenuItem>
-                  <Link
-                    href={`/partner/loan-application/${row.id}/export/list`}
-                    style={{ display: 'block' }}>
+                  <Link href={`/easybaufi/${row.id}/export/list`} style={{ display: 'block' }}>
                     <MenuItem
                       onClick={(e) => {
                         handleActionClose(row.id, e);
@@ -611,7 +609,7 @@ const LoanApplications = ({ customers, partners }) => {
             disableSelectionOnClick
             rowsPerPageOptions={[25]}
             localeText={{
-               noRowsLabel: <Translations text="COMMON.NO_ROWS" />,
+              noRowsLabel: <Translations text="COMMON.NO_ROWS" />,
               MuiTablePagination: {
                 labelDisplayedRows: ({ from, to, count }) =>
                   `${from} - ${to} von ${count === -1 ? `more than ${to}` : count}`
@@ -672,7 +670,6 @@ const LoanApplications = ({ customers, partners }) => {
         sx={{
           '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 2rem' }
         }}>
-        
         <ExportToEuropace application={activeRow} close={closeExportSideBAr} />
       </Drawer>
 

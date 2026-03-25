@@ -130,8 +130,8 @@ const UserDropdown = (props) => {
               {
                 <Image
                   style={{ borderRadius: '50%', padding: '2px', objectFit: 'contain' }}
-                  src={LocalServices.getServices('user')?.avatar?.url}
-                  alt={LocalServices.getServices('user')?.avatar?.name}
+                  src={user?.avatar?.url}
+                  alt={user?.avatar?.name}
                   fill={1}
                   onError={handleImageError} // Trigger error handler
                 />

@@ -12,7 +12,7 @@ import {
   Typography
 } from '@mui/material';
 import { getIn } from 'formik';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 function Kreditkarte({ formik, item, i, handleDelete }) {
   const baseName = `household.liabilities.creditCards.${i}`;
@@ -27,10 +27,10 @@ function Kreditkarte({ formik, item, i, handleDelete }) {
   const creditor = `${baseName}.creditor`;
   const belongToField = `${baseName}.belongsToApplicant`;
   useEffect(() => {
-      if (formik.values?.isSecondApplicant === false) {
-        formik.setFieldValue(belongToField, childrenBelongTo?.FIRST_APPLICANT?.value);
-      }
-    }, [formik.values?.isSecondApplicant]);
+    if (formik.values?.isSecondApplicant === false) {
+      formik.setFieldValue(belongToField, childrenBelongTo?.FIRST_APPLICANT?.value);
+    }
+  }, [formik.values?.isSecondApplicant]);
   return (
     <Box
       sx={{

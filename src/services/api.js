@@ -29,18 +29,12 @@ export const getCustomerData = async (caseId) => {
   }
 };
 
-export const uploadFileToCaseId = async (caseid, formData, onUploadProgress) => {
+export const uploadFileToCaseId = async (caseid, formData) => {
   try {
     const response = await api.post(`/documents/${caseid}/upload-doc-case`, formData, {
       headers: {
-        'Content-Type': 'multipart/formdata',
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${LocalServices.getServices('token')}`
-      },
-      onUploadProgress: (progressEvent) => {
-        const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-        if (onUploadProgress) {
-          onUploadProgress(percent);
-        }
       }
     });
     return {
@@ -157,6 +151,38 @@ export const getDocumentById = async (slotId, caseId) => {
     };
   }
 };
+export const getUncategoryDocument = async (documentId, caseId) => {
+  try {
+    const response = await api.get(
+      `/documents/${caseId}/uncategory-document/${documentId}/pages`,
+
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
 export const setCustomerSlotGroup = async (caseId, list) => {
   try {
     const response = await api.post(
@@ -297,18 +323,12 @@ export const editDocumentSlot = async (id, data) => {
   }
 };
 // Document slot updates
-export const uploadActionFile = async (id, data, onUploadProgress) => {
+export const uploadActionFile = async (id, data) => {
   try {
     const response = await api.post(`/documents/document-slot/${id}/upload-sample`, data, {
       headers: {
-        'Content-Type': 'multipart/formdata',
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${LocalServices.getServices('token')}`
-      },
-      onUploadProgress: (progressEvent) => {
-        const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-        if (onUploadProgress) {
-          onUploadProgress(percent);
-        }
       }
     });
     return {
@@ -613,7 +633,7 @@ export const uploadSlotDocumentApi = async (caseid, slotid, data) => {
       data,
       {
         headers: {
-          'Content-Type': 'multipart/formdata',
+          'Content-Type': 'application/json',
           Authorization: `Bearer ${LocalServices.getServices('token')}`
         }
       }

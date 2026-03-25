@@ -74,6 +74,13 @@ const MaklerDashboard = ({ role }) => {
       type: 'LOAN_APPLICATION',
       title: <Translations text="MENU.LOAN_APPLICATION" />,
       icon: 'tabler:clipboard-list'
+    },
+    {
+      stats: '0',
+      avatarColor: 'error',
+      type: 'EASY_CREDIT',
+      title: <Translations text="MENU.PERSONAL_LOAN" />,
+      icon: 'tabler:clipboard-list'
     }
   ];
   const [stats, setStats] = useState(statsHorizontal);
@@ -91,6 +98,9 @@ const MaklerDashboard = ({ role }) => {
           }
           if (item?.type === 'LOAN_APPLICATION') {
             item.stats = res?.data?.loanAplication;
+          }
+          if (item?.type === 'EASY_CREDIT') {
+            item.stats = res?.data?.easyCredit;
           }
 
           return item;
@@ -210,7 +220,7 @@ const MaklerDashboard = ({ role }) => {
             </Grid>
             {stats.map((item, index) => {
               return (
-                <Grid item xs={12} sm={12} md={4} key={`${index}_cards`}>
+                <Grid item xs={12} sm={6} md={3} key={`${index}_cards`}>
                   <ErrorBoundary>
                     <CardStatsHorizontal data={item} />
                   </ErrorBoundary>
@@ -452,9 +462,32 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                     gap: 1,
                     flexWrap: 'wrap'
                   }}>
-                  <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
-                    {item?.settings?.label}
-                  </Typography>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    <Box>
+                      {item?.shared && (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={20}
+                          height={20}
+                          viewBox="0 0 24 24">
+                          <g fill="none">
+                            <path
+                              stroke="currentColor"
+                              strokeWidth={2}
+                              d="M9 6a3 3 0 1 0 6 0a3 3 0 0 0-6 0Zm-4.562 7.902a3 3 0 1 0 3 5.195a3 3 0 0 0-3-5.196Zm15.124 0a2.999 2.999 0 1 1-2.998 5.194a2.999 2.999 0 0 1 2.998-5.194Z"></path>
+                            <path
+                              fill="currentColor"
+                              fillRule="evenodd"
+                              d="M9.07 6.643a3 3 0 0 1 .42-2.286a9 9 0 0 0-6.23 10.79a3 3 0 0 1 1.77-1.506a7 7 0 0 1 4.04-6.998m5.86 0a7 7 0 0 1 4.04 6.998a3 3 0 0 1 1.77 1.507a9 9 0 0 0-6.23-10.79a3 3 0 0 1 .42 2.285m3.3 12.852a3 3 0 0 1-2.19-.779a7 7 0 0 1-8.08 0a3 3 0 0 1-2.19.78a9 9 0 0 0 12.46 0"
+                              clipRule="evenodd"></path>
+                          </g>
+                        </svg>
+                      )}
+                    </Box>
+                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                      {item?.settings?.label}
+                    </Typography>
+                  </Stack>
                   <Box
                     sx={{
                       display: 'flex',
@@ -476,11 +509,10 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                       }}>
                       <Translations text="DASHBOARD.BAUFISMART" />
                     </Typography>
-                    {!item?.shared && (
-                      <Typography as="p" variant="label4">
-                        {item?.settings?.partnerId}
-                      </Typography>
-                    )}
+                    {/* {!item?.shared && ( */}
+                    <Typography as="p" variant="label4">
+                      {item?.settings?.partnerId}
+                    </Typography>
                   </Box>
                 </Box>
               </Grid>
@@ -620,9 +652,32 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
                     gap: 1,
                     flexWrap: 'wrap'
                   }}>
-                  <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
-                    {item?.name}
-                  </Typography>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    <Box>
+                      {item?.shared && (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={20}
+                          height={20}
+                          viewBox="0 0 24 24">
+                          <g fill="none">
+                            <path
+                              stroke="currentColor"
+                              strokeWidth={2}
+                              d="M9 6a3 3 0 1 0 6 0a3 3 0 0 0-6 0Zm-4.562 7.902a3 3 0 1 0 3 5.195a3 3 0 0 0-3-5.196Zm15.124 0a2.999 2.999 0 1 1-2.998 5.194a2.999 2.999 0 0 1 2.998-5.194Z"></path>
+                            <path
+                              fill="currentColor"
+                              fillRule="evenodd"
+                              d="M9.07 6.643a3 3 0 0 1 .42-2.286a9 9 0 0 0-6.23 10.79a3 3 0 0 1 1.77-1.506a7 7 0 0 1 4.04-6.998m5.86 0a7 7 0 0 1 4.04 6.998a3 3 0 0 1 1.77 1.507a9 9 0 0 0-6.23-10.79a3 3 0 0 1 .42 2.285m3.3 12.852a3 3 0 0 1-2.19-.779a7 7 0 0 1-8.08 0a3 3 0 0 1-2.19.78a9 9 0 0 0 12.46 0"
+                              clipRule="evenodd"></path>
+                          </g>
+                        </svg>
+                      )}
+                    </Box>
+                    <Typography as="p" variant="label3" sx={{ textTransform: 'capitalize' }}>
+                      {item?.name}
+                    </Typography>
+                  </Stack>
                   <Box
                     sx={{
                       display: 'flex',

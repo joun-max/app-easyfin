@@ -36,6 +36,13 @@
   "PERMISSIONS": "Berechtigungen",
   "ADVANCED": "Erweitert",
   "IMPORT": "Importieren",
+  "BULK_IMPORT": "Massenimport",
+  "SORT_ORDER": "Sortierreihenfolge",
+  "LIMIT": "Grenzwert",
+  "CHANGE_FROM": "AenderungSeit",
+  "CHANGE_TO": "AenderungBis",
+  "DESCENDING": "AenderungBis",
+  "ASCENDING": "Aufsteigend",
   "CUSTOMER_IMPORTED_FROM": "Kunde importiert aus",
   "TYPE_ATLEAT_3_LEATER": "Geben Sie mindestens 3 Buchstaben ein",
   "ENTER_CUSTOMER_ID": "Kunden-ID eingeben",
@@ -45,6 +52,10 @@
   "DELETE": "löschen",
   "CHANGE_STAGE": "Statuswechsel ",
   "EXPORT_LIST": "Exportliste  ",
+  "ONBOARDING_SUMMARY": "Um alle Funktionen von easyfin nutzen zu können, schließen Sie bitte den Onboarding-Prozess ab.",
+  "COMPLETE_ONBOARDING": " Vollständiges Onboarding",
+  "DISMISS": "Entlassen",
+  "ONBOARDING_PENDING": "Onboarding ausstehend",
   "CLEARANCE_P": {
     "SHARED_WITH": "Geteilt mit",
     "PERMISSION_FOR": "Erlaubnis für",
@@ -157,6 +168,8 @@
     }
   },
   "COMMON": {
+    "PREV": "",
+    "NEXT": "",
     "TYPE": "Kundentyp",
     "LOGOUT": "Ausloggen",
     "COMING_SOON": "Coming soon",
@@ -182,6 +195,14 @@
     "SEARCH": "Suchen",
     "COMPANY": "Unternehmen",
     "NO_ROWS": "Keine Zeilen",
+    "INTERMIDIATORY": "Vermittler",
+    "TITLE": "Titel",
+    "NOTE": "Hinweis",
+    "SKIP_ONBOARDING": "Onboarding überspringen",
+    "SHORT": "Kurz",
+    "DETAILED": "Ausführlich",
+    "REFRESH": "Aktualisieren",
+    "NO_COMPANY_REQUIRED": "Für Ihr Konto sind keine Unternehmensdaten erforderlich. Sie können mit dem nächsten Schritt fortfahren.",
     "ADDRESS": {
       "ADDRESS": "Adresse",
       "PREVIOUS_ADDRESS": "Vorherige Adresse",
@@ -365,7 +386,8 @@
       "VISA": "Visum",
       "RESIDENCE_PERMIT": "Aufenthaltserlaubnis",
       "SETTELMENT_PERMIT": "Niederlassungserlaubnis",
-      "PERMANENT_PERMIT": "Erlaubnis zum Daueraufenthalt-EU"
+      "PERMANENT_PERMIT": "Erlaubnis zum Daueraufenthalt-EU",
+      "EU_BLUE_CARD": "EU Blue Card"
     },
     "LIMITED_UNTILL": "Beschränkt bis",
     "WORK_PERMIT": "Arbeitserlaubnis",
@@ -957,7 +979,14 @@
   "KREDITSMART": {
     "PERSONAL_DATA": "Persönliche Daten",
     "FINANCIAL_SITUATION": " Finanzielle Situation",
-    "FINANCIAL_NEED": " Finanzbedarf"
+    "FINANCIAL_NEED": " Finanzbedarf",
+    "COMPLETNESS": "Vollstaendigkeits",
+    "FEASIBILITY": "Machbarkeits",
+    "INCOMPLETE": "Unvollstaendig",
+    "COPLETE": "Vollstaendig",
+    "FEASIBLITY": "Machabar",
+    "FEASIBILITY_WITH_RESERVATION": "Machabar unter vorbehalt",
+    "NOT_FEASIBLE": "Nicht machabar"
   },
   "DASHBOARD": {
     "PROLONGATION_CONSTRUCTION_FINANCING": "Prolongationen Baufinanzierung",
@@ -1055,7 +1084,6 @@
     "SELECT": "Auswählen",
     "EMPLOYMENT_AND_INCOME": "Beschäftigung & Einkommen",
     "EMPLOYMENT_TYPE": "Art der Beschäftigung",
-
     "EMPLOYMENT_TYPE_EMPLOYEE": "Angestellter",
     "EMPLOYMENT_TYPE_WORKER": "Arbeiter",
     "EMPLOYMENT_TYPE_UNEMPLOYED": "Arbeitsloser",
@@ -1068,9 +1096,7 @@
     "NET_INCOME": "Einkommen Netto",
     "EMPLOYER_NAME": "Name Arbeitgeber",
     "INDUSTRY": "Branche",
-
     "SELECT_OPTION": "Wähle bitte ...",
-
     "INDUSTRY_SERVICES": "Dienstleistungen",
     "INDUSTRY_CONSTRUCTION": "Baugewerbe",
     "INDUSTRY_ENERGY_WATER_MINING": "Energie/Wasserversorgung/Bergbau",
@@ -1088,13 +1114,9 @@
     "INDUSTRY_PRIVATE_HOUSEHOLDS": "Private Haushalte",
     "INDUSTRY_MANUFACTURING": "Verarbeitendes Gewerbe",
     "INDUSTRY_TRANSPORT_LOGISTICS": "Verkehr und Logistik",
-
     "COUNTRY": "Land",
-
     "EMPLOYED_SINCE": "Beschäftigt seit",
-
     "PROBATION_PERIOD": "Probezeit",
-
     "EMPLOYMENT_STATUS": "Beschäftigungsstatus",
     "PERMANENT": "Unbefristet",
     "TEMPORARY": "Befristet",
@@ -1185,7 +1207,6 @@
     "EMPLOYEE": "Angestellter",
     "FINANCING_PURPOSE_TITLE": "Verwendungszweck",
     "FINANCING_PURPOSE_QUESTION": "Wofür soll das Darlehen verwendet werden?",
-
     "PURPOSE_REFINANCING": "Umschuldung",
     "PURPOSE_VEHICLE_PURCHASE_DISABLED": "Fahrzeugkauf (Beim Umschulden nicht möglich)",
     "PURPOSE_MODERNIZATION": "Modernisieren",
@@ -1201,7 +1222,6 @@
     "PAYMENT_MIDMONTH": "Monatsmitte",
     "PAYMENT_ENDMONTH": "Monatsende",
     "INSTALLMENT_PAUSE": "Ratenpause",
-
     "JANUARY": "Januar",
     "FEBRUARY": "Februar",
     "MARCH": "März",
@@ -1214,7 +1234,6 @@
     "OCTOBER": "Oktober",
     "NOVEMBER": "November",
     "DECEMBER": "Dezember",
-
     "COMMISSION_REQUEST": "Provisionswunsch",
     "PURPOSE_FREE_USE": "Freie Verwendung",
     "ACCOUNT_CHECK_TITLE": "Kontocheck für schnellere Kreditentscheidungen",
@@ -1340,7 +1359,6 @@
     "LIABILITY_INSURANCE": "Vermögensschadenhaftpflichtversicherung",
     "REGISTRATION_CERTIFICATE_34I": "Eintragungsnachweis §34i",
     "BUSINESS_REGISTRATION": "Gewerbeanmeldung",
-
     "YES": "Ja",
     "NO": "Nein",
     "ACTIVE": "Aktiv",
@@ -1349,7 +1367,6 @@
     "SUPERVISORY_AUTHORITY_34I_SHORT": "34i zuständige Aufsichtsbehörde (IHK)",
     "IHK_34D_SHORT": "IHK 34d",
     "SUPERVISORY_AUTHORITY_34F_SHORT": "34f zuständige Aufsichtsbehörde (IHK)",
-
     "ORGANIZATION": {
       "TITLE": "Organisation",
       "PROFILE_PICTURE": "Profilbild",
@@ -1430,16 +1447,13 @@
     "CONTACT_DATA": {
       "TITLE": "Kontaktdaten",
       "ADD_CONTACT_DATA": "Kontaktdaten hinzufügen",
-
       "EMAIL": "E-Mail",
       "MOBILE": "Mobil",
       "PHONE": "Telefon",
       "FAX": "Fax",
       "WEBSITE": "Website",
-
       "PRIVATE": "Privat",
       "BUSINESS": "Geschäftlich",
-
       "DELETE_CONFIRM_TITLE": "Sind Sie sicher, dass Sie löschen wollen?",
       "DELETE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?",
       "EMAIL_LABEL": "E-Mail",
@@ -1451,11 +1465,9 @@
       "ADD_ADDRESS": "Adresse hinzufügen",
       "PRIMARY_RESIDENCE": "Hauptwohnsitz",
       "EDIT": "Bearbeiten",
-
       "CHANGE": "Ändern",
       "EDIT_ADDRESS": "Adresse bearbeiten",
       "NEW_ADDRESS": "Neue Adresse hinzufügen",
-
       "DELETE_CONFIRM_TITLE": "Sind Sie sicher, dass Sie löschen wollen?",
       "DELETE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
     },
@@ -1467,7 +1479,6 @@
       "ZIP_CODE": "PLZ",
       "COUNTRY": "Land",
       "SAVE": "Speichern",
-
       "TYPES": {
         "FERIENHAUS": "Ferienhaus",
         "ZWEITWOHNSITZ": "Zweitwohnsitz",

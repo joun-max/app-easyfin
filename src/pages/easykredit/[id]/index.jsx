@@ -3,11 +3,14 @@ import { archiveLoanApp, deleteLoanApp } from '@/services/api/private';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import DialogAlert from '@/views/components/DialogAlert';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
+import MuiModal from '@/views/components/molecules/MuiModal';
+import EasyCreditOffers from '@/views/components/templates/EasyCreditOffers';
 
 import PersonalLoan from '@/views/pages/PersonalLoan/PersonalLoan';
 import { Icon } from '@iconify/react';
 import {
   Box,
+  Button,
   Container,
   Drawer,
   IconButton,
@@ -32,6 +35,9 @@ function Index() {
   const [reassignAgent, setReassignAgent] = React.useState(false);
   const [stageChange, setStageChange] = React.useState(false);
   const [deleteConfermation, setDeleteConfermation] = React.useState(false);
+  const [offerModal, setOfferModal] = React.useState(false);
+  const handleOfferModalOpen = () => setOfferModal(true);
+  const handleOfferModalClose = () => setOfferModal(false);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -122,7 +128,7 @@ function Index() {
               <Translations text="LOAN_APPLICATION.EXPORT_TO_EUROPACE" />
             </MenuItem>
 
-            <Link href={`/partner/loan-application/${id}/export/list`} style={{ display: 'block' }}>
+            <Link href={`/easybaufi/${id}/export/list`} style={{ display: 'block' }}>
               <MenuItem
                 sx={{ paddingLeft: '0.6rem' }}
                 onClick={(e) => {
@@ -236,6 +242,35 @@ function Index() {
       </Stack>
 
       <PersonalLoan setCustomer={setCustomer} customer={customer} />
+
+      <Box sx={{ textAlign: 'right' }}>
+        <Button variant="contained" onClick={handleOfferModalOpen}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width={18}
+            height={18}
+            viewBox="0 0 24 24"
+            style={{ marginRight: '10px' }}>
+            <path
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="m15.167 1l.598 1.118c.404.755.606 1.133.472 1.295c-.133.162-.573.031-1.454-.23A9.8 9.8 0 0 0 12 2.78c-5.247 0-9.5 4.128-9.5 9.22a8.97 8.97 0 0 0 1.27 4.61M8.834 23l-.598-1.118c-.404-.756-.606-1.134-.472-1.295c.133-.162.573-.032 1.454.23c.88.261 1.815.402 2.783.402c5.247 0 9.5-4.128 9.5-9.22a8.97 8.97 0 0 0-1.27-4.609"></path>
+          </svg>
+          Aktualisieren
+        </Button>
+      </Box>
+
+      <MuiModal
+        open={offerModal}
+        close={handleOfferModalClose}
+        title={'Angebote'}
+        styleProps={{ minHeight: '95vh', width: { xs: '100%', sm: '90%' } }}>
+        <EasyCreditOffers id={id} />
+      </MuiModal>
+
       <MuiDrawer open={exportSideBar} onClose={closeExportSideBAr} title="Export to Europace">
         <ExportToEuropace
           application={{

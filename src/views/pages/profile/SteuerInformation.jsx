@@ -13,7 +13,8 @@ import {
   Radio,
   RadioGroup,
   FormControlLabel,
-  CircularProgress
+  CircularProgress,
+  Stack
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
 import * as yup from 'yup';
@@ -21,9 +22,27 @@ import { useFormik } from 'formik';
 import { saveBasicInfo } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
 import { CsTextField } from '@/@core/components/styledComponents';
+import IBAN from 'iban';
+import { isSteuerIdValid } from 'validate-steuerid';
 
-const SteuerInformation = ({ profileData, user, disabled }) => {
+const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext, activeStep }) => {
   const [loading, setLoading] = useState(false);
+  const schema = yup.object().shape({
+    taxId: yup
+      .string()
+      .required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+      .test('is-valid-taxid', 'Invalid Steuer ID', function (value) {
+        if (!value) return false;
+        return isSteuerIdValid(value);
+      }),
+    iban: yup
+      .string()
+      .required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+      .test('is-valid-iban', 'Invalid IBAN number', (value) => {
+        if (!value) return false;
+        return IBAN.isValid(value.replace(/\s+/g, ''));
+      })
+  });
 
   const formik = useFormik({
     initialValues: {
@@ -33,6 +52,7 @@ const SteuerInformation = ({ profileData, user, disabled }) => {
       referred_from: '',
       holding_over_10p: ''
     },
+    validationSchema: schema,
     onSubmit: (values) => {
       saveProfile(values);
     }
@@ -49,6 +69,7 @@ const SteuerInformation = ({ profileData, user, disabled }) => {
   const saveProfile = async (values) => {
     try {
       let sentData = {
+        onBoardingStep: handleNext ? activeStep : undefined,
         steuerInfo: {
           taxId: values?.taxId,
           iban: values?.iban,
@@ -62,6 +83,9 @@ const SteuerInformation = ({ profileData, user, disabled }) => {
         .then((res) => {
           if (res && res.success) {
             setLoading(false);
+            if (handleNext) {
+              handleNext();
+            }
             toast.success('Profile updated successfully');
           } else {
             setLoading(false);
@@ -141,7 +165,7 @@ const SteuerInformation = ({ profileData, user, disabled }) => {
         </Grid>
         <Grid item xs={12} sm={12} md={6}>
           <Typography as="label" display="block">
-            <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.IBAN" />
+            IBAN
           </Typography>
           <FormControl fullWidth>
             <CsTextField
@@ -188,13 +212,22 @@ const SteuerInformation = ({ profileData, user, disabled }) => {
           </FormControl>
         </Grid>
         {!disabled && (
-          <Grid xs={12}>
-            <Box textAlign="right">
-              <Button variant="contained" type="submit" disabled={loading}>
-                {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
-                <Translations text="COMMON.SUBMIT" />
-              </Button>
-            </Box>
+          <Grid item xs={12}>
+            <Stack direction={'row'} justifyContent={'space-between'}>
+              <Box>
+                <Button variant="contained" type="submit" disabled={loading}>
+                  {loading && <CircularProgress size={20} sx={{ marginRight: '5px' }} />}
+                  <Translations text="COMMON.SUBMIT" />
+                </Button>
+              </Box>
+              <Box>
+                {handleBack && (
+                  <Button variant="outlined" onClick={handleBack} size="medium">
+                    <Translations text="COMMON.BACK" />
+                  </Button>
+                )}
+              </Box>
+            </Stack>
           </Grid>
         )}
       </Grid>

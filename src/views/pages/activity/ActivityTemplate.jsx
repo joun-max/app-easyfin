@@ -56,7 +56,7 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.CREATED_LOAN_APPLICATION" />{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -82,7 +82,7 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.UPDATED_LOAN_APPLICATION" />{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -108,7 +108,7 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.DELETE_LOAN_APPLICATION" />
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -137,7 +137,7 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.IMPORTED_EP2" />{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -163,7 +163,7 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.ARCHIVE_APPLICATION" />{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -190,7 +190,7 @@ const ActivityTemplate = ({
                 fontWeight={400}
                 sx={{ display: 'inline !important' }}>
                 <Translations text="ACTIVITY.STATUS_CHANGE" />{' '}
-                <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>{' '}
+                <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>{' '}
                 <Translations text="ACTIVITY.FROM" /> {LoanAppStagesEnum[metaData?.oldStage]}{' '}
                 {' -> '}
                 {LoanAppStagesEnum[metaData?.newStage]}
@@ -202,7 +202,7 @@ const ActivityTemplate = ({
                 fontWeight={400}
                 sx={{ display: 'inline !important' }}>
                 <Translations text="ACTIVITY.STATUS_CHANGE" />{' '}
-                <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+                <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
               </Typography>
             )}
           </Typography>
@@ -229,8 +229,8 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.EXPORTED_LOAN_APP" />{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>,
-              caseId {metaData?.caseId}
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>, caseId{' '}
+              {metaData?.caseId}
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -256,7 +256,7 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.PASSED" />{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>{' '}
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>{' '}
               <Translations text="ACTIVITY.TO" /> <Translations text="ACTIVITY.OTHER_ADVISOR" />
             </Typography>
           </Typography>
@@ -286,7 +286,7 @@ const ActivityTemplate = ({
               fontWeight={400}
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.EXPORTED_LOAN_APP_EP2" />{' '}
-              <Link href={`/partner/loan-application/${moduleId}`}>#{metaData?.caseId}</Link>
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>

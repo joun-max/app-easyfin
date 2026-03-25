@@ -51,7 +51,7 @@ function PersonalData({ role }) {
   const getData = async () => {
     try {
       let roleId = user.roleId;
-      console.log('roleId : ', roleId);
+
       let res = await getPartnerProfile(roleId);
       if (res && res.success) {
         setUserData(res.data.partner);

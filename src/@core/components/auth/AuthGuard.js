@@ -1,38 +1,29 @@
-// ** React Imports
+// src/@core/components/auth/AuthGuard.js
+
 import { useEffect } from 'react';
-
-// ** Next Import
 import { useRouter } from 'next/router';
-
-// ** Hooks Import
 import { useAuth } from 'src/hooks/useAuth';
 
-const AuthGuard = (props) => {
-  const { children, fallback } = props;
-  const auth = useAuth();
+const AuthGuard = ({ children, fallback }) => {
+  const { user, loading } = useAuth();
   const router = useRouter();
-  const path = router.pathname;
 
   useEffect(() => {
-    if (!router.isReady) {
+    if (!router.isReady || loading) return;
+
+    // Not logged in
+    if (!user) {
+      router.replace('/signin');
       return;
     }
-    if (auth.user === null && !window.localStorage.getItem('userData')) {
-      if (router.asPath !== '/') {
-        router.replace({
-          pathname: '/signin'
-        });
-      } else {
-        router.replace('/signin');
-      }
-    } else {
-      if (!JSON.parse(window.localStorage.getItem('userData'))?.roleId) {
-        router.replace('/companies');
-      }
-    }
-  }, [router.route]);
 
-  if (auth.loading || auth.user === null) {
+    // Logged in but no role
+    if (!user?.roleId) {
+      router.replace('/companies');
+    }
+  }, [router.isReady, router.pathname, loading, user]);
+
+  if (loading || !user) {
     return fallback;
   }
 

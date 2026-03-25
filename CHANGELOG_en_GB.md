@@ -1,0 +1,87 @@
+# Changelog
+
+All notable changes to the **Easyfin App** will be documented in
+this file.
+
+---
+
+## \[Unreleased\]
+
+## \### Added
+
+## \### Changed
+
+## \### Fixed
+
+---
+
+## \[1.0.6\] - 2026-03-25
+
+### Fixed
+
+- Missing Translation added to project
+- EasyCredit offer save ui created
+- Easycredit fetch offer option filter added to offer ui
+
+---
+
+## \[1.0.6\] - 2026-03-19
+
+### Fixed
+
+- EasyBaufi Filter - Customer Autocomplete filter issue fix
+- Easybaufi application Tab border gap issue fix
+- EasyBaufi application detect change in form on reload fix
+
+---
+
+## \[1.0.5\] - 2026-03-16
+
+### Fixed
+
+- Integration details page details beed fetcjed from api.
+- Document service uncategoried documents images fetch and shown on Documents
+- File drop directly to document list item function created.
+- Easycredit export/import list europace url corrected.
+
+---
+
+## \[1.0.4\] - 2026-03-06
+
+### Fixed
+
+- Europace mass import ui build
+- Mui theme config color rgb format issue. some of component not accepting rgb format color.
+
+---
+
+## \[1.0.3\] - 2026-03-05
+
+### Fixed
+
+- Easybaufi notes(remark) option added to application
+- Partner invite skip onboarding option added.
+- Alter added to show onboarding not completed.
+- Onboarding deatils completion ui created
+
+---
+
+## \[1.0.2\] - 2026-02-27
+
+### Fixed
+
+- Europace export violation error shown on to sidebard of export component
+- Translation fixes on new customer page.
+- easyBaufi application field Plan > Own contributions missing field in kauf purpose fix.
+
+---
+
+## \[1.0.1\] - 2026-02-18
+
+### Changed
+
+- File upload system is now using ASW S3 Signed_URL to upload media
+- Changes happened in Profile(avatar), Company profile(logo,log icon,building picture), Partner document(like ID card, credit score report, police records)
+- Bank offer documents upload is also changes to Signed_url upload system
+
+---

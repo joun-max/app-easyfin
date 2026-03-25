@@ -32,7 +32,7 @@ import { toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
 import EnhanchedTableHeader from '../table/EnhanchedTableHeader';
-import { getTitle } from '@/utils/hepler';
+import { getTitle, isPastDate } from '@/utils/hepler';
 import OfferDetails from '@/views/components/offer/OfferDetails';
 import Translations from '@/layouts/components/Translations';
 
@@ -332,7 +332,20 @@ const Offers = ({
       width: 150,
       renderCell: ({ row }) => {
         return (
-          <Typography variant="label1">{moment(row?.annahmeFrist).format('DD.MM.YYYY')}</Typography>
+          <>
+            <Typography
+              variant="label1"
+              sx={isPastDate(row?.annahmeFrist) ? { color: '#f00' } : {}}>
+              {moment(row?.annahmeFrist).format('DD.MM.YYYY')}
+            </Typography>
+            {isPastDate(row?.annahmeFrist) ? (
+              <Typography as="p" variant="label4" sx={{ color: '#f00' }}>
+                Expired
+              </Typography>
+            ) : (
+              <></>
+            )}
+          </>
         );
       }
     },
@@ -614,7 +627,7 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
             ) : (
               <>
                 {fav || row?.gemerktesAngebot ? (
-                  <IconButton size="small" onClick={() => removeFavOffer(row)}>
+                  <IconButton size="small">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={18}
@@ -641,6 +654,25 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
                 )}
               </>
             )}
+            <Box>
+              <IconButton
+                onClick={() => {
+                  handleOpen(row);
+                }}
+                size="small">
+                <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}>
+                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"></path>
+                    <path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6"></path>
+                  </g>
+                </svg>
+              </IconButton>
+            </Box>
           </Stack>
         </TableCell>
       </TableRow>

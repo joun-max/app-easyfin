@@ -111,7 +111,7 @@ const Neubau = ({ details, convertCustomer }) => {
       let cid = null;
 
       if (!details?.customerId) {
-        cid = createCustomer(true);
+        cid = await createCustomer(true);
       }
 
       if (cid || details?.customerId) await addLoanapp(sentData, details?.customerId || cid);
@@ -150,7 +150,7 @@ const Neubau = ({ details, convertCustomer }) => {
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
           {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
         </Button>
-        <Button variant="contained" size="small">
+        <Button variant="contained" size="small" onCanPlay={createApplication}>
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
         </Button>
       </Stack>

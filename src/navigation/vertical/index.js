@@ -3,6 +3,7 @@ import { subject } from '@casl/ability';
 import { sub } from 'date-fns';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 const navigation = () => {
+  
   return [
     {
       title: 'MENU.HOME',
@@ -14,7 +15,7 @@ const navigation = () => {
     },
     {
       title: 'MENU.LOAN_APPLICATION',
-      path: '/partner/applicants',
+      path: '/easybaufi',
       icon: 'ep:list',
       view: 'ALL',
       subject: AclSubjectEnum.LOAN_APPLICATIONS
@@ -57,7 +58,6 @@ const navigation = () => {
       view: 'ALL',
       subject: AclSubjectEnum.CUSTOMERS
     },
-
     {
       title: 'MENU.BANKS',
       path: '/intermediaries',

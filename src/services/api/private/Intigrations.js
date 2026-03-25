@@ -17,6 +17,20 @@ export const EurospaceIntigrationLists = () => {
       return err;
     });
 };
+export const EurospaceIntigrationDetails = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/europace/${id}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const EurospaceAccountAdd = (data) => {
   const options = {
@@ -340,5 +354,20 @@ export const editIntegations = (id, data) => {
     .then((res) => res.data)
     .catch((err) => {
       return err;
+    });
+};
+
+export const massImportApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/${id}/ep2/mass-import`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
     });
 };

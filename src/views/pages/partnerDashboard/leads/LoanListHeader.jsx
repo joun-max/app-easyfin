@@ -34,6 +34,8 @@ import Fade from '@mui/material/Fade';
 import Icon from 'src/@core/components/icon';
 import LocalServices from '@/services/LocalServices';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
+import BulkImport from '@/views/components/Intigrations/europace/BulkImport';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -52,6 +54,7 @@ const LoanListHeader = (props) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [clearSearch, setClearSearch] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+
   const router = useRouter();
   const defaultAdvisor = LocalServices.getServices('user').roleId;
   const { q } = router.query;
@@ -97,6 +100,8 @@ const LoanListHeader = (props) => {
 
   useEffect(() => {
     getEuropaceAccountList();
+  }, []);
+  useEffect(() => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
   }, [router.query]);
@@ -114,7 +119,9 @@ const LoanListHeader = (props) => {
     if (val) {
       setSearchQuery(val);
       setClearSearch(false);
-      searchGlobal(val);
+      if (val.length >= 3) {
+        searchGlobal(val);
+      }
     } else {
       setSearchQuery(val);
       setClearSearch(false);
@@ -347,6 +354,7 @@ const LoanListHeader = (props) => {
           />
         </Box>
       </Modal>
+
       <Drawer
         anchor="right"
         open={filterSideBar}
@@ -400,7 +408,8 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
     stage: '',
     visibility: ''
   };
-
+  const [customerInputValue, setCustomerInputValue] = useState('');
+  const [open, setOpen] = useState(false);
   const formik = useFormik({
     initialValues: { ...filter, advisor: [] },
     onSubmit: (values) => {
@@ -412,6 +421,23 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       close();
     }
   });
+  const filterOptions = (options, { inputValue }) => {
+    const search = inputValue.toLowerCase();
+
+    return options.filter((option) => option.name?.toLowerCase().includes(search));
+  };
+  const filteredCustomers = useMemo(() => {
+    const search = customerInputValue.toLowerCase();
+
+    return customers.filter((option) => option.name?.toLowerCase().includes(search));
+  }, [customers, customerInputValue]);
+
+  useEffect(() => {
+    if (open) {
+      setOpen(false);
+      setTimeout(() => setOpen(true), 0);
+    }
+  }, [filteredCustomers]);
 
   useEffect(() => {
     // if (defaultAdvisor) setFilters((prev) => ({ ...prev, advisor: formik.advisor }));
@@ -583,7 +609,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             </FormHelperText>
           </FormControl>
         </FormControl>
-     
+
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
             Stage
@@ -596,7 +622,11 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
             <Select name="stage" value={formik.values.stage} onChange={formik.handleChange}>
               {LoanAppStagesEnum &&
                 Object.keys(LoanAppStagesEnum).map((st) => {
-                  return <MenuItem value={st} key={st}>{LoanAppStagesEnum[st]}</MenuItem>;
+                  return (
+                    <MenuItem value={st} key={st}>
+                      {LoanAppStagesEnum[st]}
+                    </MenuItem>
+                  );
                 })}
             </Select>
             <FormHelperText className="form_error_absolute">
@@ -616,22 +646,36 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
                 fullWidth
                 error={formik.touched.customer && Boolean(formik.errors.customer)}>
                 <Autocomplete
+                  open={open}
+                  onOpen={() => setOpen(true)}
+                  onClose={() => setOpen(false)}
                   name="customer"
                   value={customers.find((c) => c.id === formik.values.customer) || null}
+                  inputValue={customerInputValue}
+                  onInputChange={(event, newInputValue, reason) => {
+                    if (reason === 'input') {
+                      setCustomerInputValue(newInputValue);
+                    }
+                  }}
                   onChange={(event, newValue) => {
                     formik.setFieldValue('customer', newValue?.id || '');
+                    // setCustomerInputValue(newValue?.name || '');
                   }}
+                  isOptionEqualToValue={(option, value) => option.id === value.id}
                   size="small"
                   disablePortal
                   id="customers"
-                  options={customers}
+                  options={filteredCustomers}
+                  filterOptions={(x) => x}
                   getOptionLabel={(option) => option.name || ''}
                   renderOption={(props, option) => (
                     <Box component="li" {...props}>
-                      <Typography as="p">{option.name}</Typography>
-                      <Typography as="p" fontSize={'13px'} color={'text.secondary'} ml={1}>
-                        ({option.email})
-                      </Typography>
+                      <Typography>{option.name}</Typography>
+                      {option?.email && (
+                        <Typography fontSize="13px" color="text.secondary" ml={1}>
+                          ({option.email})
+                        </Typography>
+                      )}
                     </Box>
                   )}
                   renderInput={(params) => (
