@@ -48,7 +48,9 @@ function Profile({ role }) {
   }
   return (
     <Container>
-      <h1>Comming soon</h1>
+      <h1>
+        <Translations text="COMMON.COMING_SOON" />
+      </h1>
     </Container>
   );
 }

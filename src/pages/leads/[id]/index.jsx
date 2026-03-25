@@ -138,6 +138,14 @@ const LeadDetails = () => {
     }
   }, [id]);
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      route.back();
+    } else {
+      route.push('/leads');
+    }
+  };
+
   return (
     <>
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
@@ -147,7 +155,7 @@ const LeadDetails = () => {
           </Typography>
         </Box>
         <Box ml="auto">
-          <Button variant="outlined" onClick={() => route.back()} color="secondary">
+          <Button variant="outlined" onClick={handleBack} color="secondary">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width={22}
