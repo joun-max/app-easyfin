@@ -16,7 +16,7 @@ const LabelValue = ({ label, value }) => (
 );
 
 export default function Applicant({ data = {} }) {
-  const { personalData = {}, livingSituation = {} } = data;
+  const { personData = {}, contactInfo = {}, financialData = {}, livingSituation = {} } = data;
 
   function salutation(item) {
     switch (item) {
@@ -38,25 +38,30 @@ export default function Applicant({ data = {} }) {
 
   return (
     <Paper sx={{ p: 3 }}>
+      {console.log('DATA', data)}
+
       {/* ================= Personal Data ================= */}
       <Typography variant="h6" gutterBottom>
         Persönliche Daten
       </Typography>
-
       <Grid container spacing={2}>
-        <LabelValue label="Anrede" value={salutation(personalData?.salutation)} />
-        <LabelValue label="Titel" value={personalData?.titles} />
-        <LabelValue label="Vorname" value={personalData?.firstName} />
-        <LabelValue label="Nachname" value={personalData?.lastName} />
-        <LabelValue label="Geburtsdatum" value={formatDate(personalData?.birthDate)} />
-        <LabelValue label="Geburtsort" value={personalData?.birthPlace} />
+        <LabelValue label="Anrede" value={salutation(personData?.person?.gender)} />
+        {/* <LabelValue label="Titel" value={personData?.titles} /> */}
+        <LabelValue label="Vorname" value={personData?.person?.firstName} />
+        <LabelValue label="Nachname" value={personData?.person?.lastName} />
+        <LabelValue label="Geburtsdatum" value={formatDate(personData?.dob)} />
+        <LabelValue label="Geburtsort" value={personData?.birthPlace} />
         <LabelValue
           label="Familienstand"
-          value={personalData?.maritalStatus ? MarriageStatusName[personalData?.maritalStatus] : ''}
+          value={
+            personData?.maritalStatus
+              ? MarriageStatusName[personData?.maritalStatus?.['@type']]
+              : ''
+          }
         />
         <LabelValue
           label="Geburtsland"
-          value={personalData?.birthCountry ? getCountryName(personalData?.birthCountry, 2) : null}
+          value={personData?.nationality ? getCountryName(personData?.nationality, 2) : null}
         />
       </Grid>
       <Divider sx={{ my: 3 }} />
@@ -64,29 +69,21 @@ export default function Applicant({ data = {} }) {
       <Typography variant="h6" gutterBottom>
         Weitere Angaben
       </Typography>
-
       <Grid container spacing={2}>
-        <LabelValue label="Telefon privat" value={`${personalData?.phonePrivate}`} />
-        <LabelValue label="Telefon geschäftlich" value={`${personalData?.phoneBusiness}`} />
-        <LabelValue label="E-Mail" value={personalData?.email} />
+        <LabelValue label="Telefon privat" value={`${contactInfo?.telephone?.phoneNumber}`} />
+        <LabelValue label="E-Mail" value={contactInfo?.email} />
       </Grid>
-
       <Divider sx={{ my: 3 }} />
-
       {/* ================= Address ================= */}
       <Typography variant="h6" gutterBottom>
         Adresse
       </Typography>
-
       <Grid container spacing={2}>
-        <LabelValue label="Straße" value={livingSituation?.currentAddress?.street} />
-        <LabelValue label="Nr." value={livingSituation?.currentAddress?.houseNumber} />
-        <LabelValue label="PLZ" value={livingSituation?.currentAddress?.plz} />
-        <LabelValue label="Ort" value={livingSituation?.currentAddress?.city} />
-        <LabelValue
-          label="Wohnhaft seit"
-          value={formatDate(livingSituation?.currentAddress?.livingSince)}
-        />
+        <LabelValue label="Straße" value={livingSituation?.address?.street} />
+        <LabelValue label="Nr." value={livingSituation?.address?.houseNo} />
+        <LabelValue label="PLZ" value={livingSituation?.address?.plz} />
+        <LabelValue label="Ort" value={livingSituation?.address?.ort} />
+        <LabelValue label="Wohnhaft seit" value={formatDate(livingSituation?.residenseSince)} />
       </Grid>
     </Paper>
   );

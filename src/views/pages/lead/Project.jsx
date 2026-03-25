@@ -175,18 +175,19 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 1
             </Typography>
-            {rawData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email && (
-              <Button
-                variant="contained"
-                size="small"
-                onClick={() =>
-                  createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1)
-                }
-                disabled={loading}>
-                <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-              </Button>
-            )}
+            {rawData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email &&
+              !details?.customerId && (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() =>
+                    createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1)
+                  }
+                  disabled={loading}>
+                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+                  {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                </Button>
+              )}
           </Stack>
           <Applicant data={rawData?.households?.[0]?.applicants?.firstApplicant} />
         </Grid>
@@ -195,18 +196,19 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 2
             </Typography>
-            {rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email && (
-              <Button
-                variant="contained"
-                size="small"
-                onClick={() =>
-                  createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
-                }
-                disabled={loading}>
-                <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-              </Button>
-            )}
+            {rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email &&
+              !details?.customerId && (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() =>
+                    createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
+                  }
+                  disabled={loading}>
+                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+                  {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                </Button>
+              )}
           </Stack>
 
           {rawData?.households?.[0]?.applicants?.secondApplicant && (
@@ -220,7 +222,6 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
               <Kinder data={rawData?.households?.[0]?.childCapture?.children} />
             </Grid>
           )}
-
         <Grid item xs={12}>
           <Object data={rawData?.financeObject?.immobilie} />
         </Grid>

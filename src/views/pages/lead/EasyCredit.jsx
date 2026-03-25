@@ -21,9 +21,7 @@ import { FormatNumber } from '@/utils/Formator';
 import { finPurposeTypeMap, formatPhoneNumber, propertyTypeMap } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
-import Applicant from './ProjectComponents/Applicant';
-import Kinder from './ProjectComponents/Kinder';
-import Object from './ProjectComponents/Object';
+import Applicant from './EasyCreditComponent/Applicant';
 
 const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
@@ -163,7 +161,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 1
             </Typography>
-            {rawData?.firstApplicant?.personalData?.email && (
+            {rawData?.firstApplicant?.personalData?.email && !details?.customerId && (
               <Button
                 variant="contained"
                 size="small"
@@ -181,7 +179,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 2
             </Typography>
-            {rawData?.secondApplicant?.personalData?.email && (
+            {rawData?.secondApplicant?.personalData?.email && !details?.customerId && (
               <Button
                 variant="contained"
                 size="small"
