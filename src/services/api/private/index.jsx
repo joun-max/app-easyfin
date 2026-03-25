@@ -1087,6 +1087,24 @@ export const regenerateOffers = (id, data) => {
 /*
  *
  *
+ * Generate offer for easyCredit Case
+ *
+ */
+export const regenerateEasyCreditOffers = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/easycredit/${id}/fetch-offers`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
  * loan caseID save offer api
  *
  */
@@ -1108,6 +1126,54 @@ export const saveOffer = (data) => {
       },
       options
     )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * loan caseID save offer api
+ *
+ */
+export const saveEasyCreditOffer = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(
+      `${configs.api}/loan-applications/easycredit/${id}/offer/save`,
+      {
+        integrationId: data.integrationId,
+        resultId: data.resultId,
+        offerNumber: data.offerNumber,
+        importExportId: data?.importExportId,
+        offer: data?.offer
+      },
+
+      options
+    )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * GET:  Easycredit  caseId saved offer api
+ *
+ */
+export const easyCreditSavedOffer = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/loan-applications/easycredit/${id}/fetch-saved-offers`, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

@@ -355,7 +355,7 @@ const List = () => {
       <Stack direction="row" justifyContent="space-between" mb={5}>
         <Box>
           <Typography as="h3" variant="h5">
-            Partner Angefordert
+            <Translations text="ACTIVELIST.REQUESTED" />
           </Typography>
         </Box>
       </Stack>

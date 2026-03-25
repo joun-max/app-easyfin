@@ -15,7 +15,7 @@ const PersonalInfo = ({ user, role, loading }) => {
   const getRole = () => {
     switch (role?.role) {
       case UserRoleEnum.MAKLER:
-        return 'Finanzmakler';
+        return <Translations text="ACTIVELIST.OVERVIEW.COMPANY.FINANCIAL_BROKER" />;
       case UserRoleEnum.MANAGEMENT:
         return 'Management';
       case UserRoleEnum.OWNER:

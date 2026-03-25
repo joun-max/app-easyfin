@@ -705,7 +705,7 @@ function Details({ id }) {
             <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
               <Box>
                 <Typography sx={{ cursor: 'pointer' }} variant="h5">
-                  Makler Informationen
+                  <Translations text="REQUEST_DETAILS.BROKER_INFORMATION" />
                 </Typography>
               </Box>
               <Box>
@@ -760,7 +760,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Name der Zulassungsbehörde für 34c
+                        <Translations text="REQUEST_DETAILS.AUTHORITY_NAME_34C" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -783,7 +783,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Adresse der Zulassungsbehörde für 34c
+                        <Translations text="REQUEST_DETAILS.AUTHORITY_ADDRESS_34C" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -806,7 +806,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Steuernummer
+                        <Translations text="REQUEST_DETAILS.TAX_NUMBER" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -829,7 +829,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Umsatzsteuer-lD
+                        <Translations text="REQUEST_DETAILS.VAT_ID" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -852,7 +852,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        Lizenznummer 34f
+                        <Translations text="REQUEST_DETAILS.LICENSE_NUMBER_34F" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -879,7 +879,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        Lizenznummer 34i
+                        <Translations text="REQUEST_DETAILS.LICENSE_NUMBER_34I" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -902,7 +902,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        34i zuständige Aufsichtsbehörde (IHK)
+                        <Translations text="REQUEST_DETAILS.SUPERVISORY_AUTHORITY_34I_SHORT" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -925,7 +925,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        Lizenznummer 34d
+                        <Translations text="REQUEST_DETAILS.LICENSE_NUMBER_34D" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -948,7 +948,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        IHK 34d
+                        <Translations text="REQUEST_DETAILS.IHK_34D_SHORT" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -971,7 +971,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        34f zuständige Aufsichtsbehörde (IHK)
+                        <Translations text="REQUEST_DETAILS.SUPERVISORY_AUTHORITY_34F_SHORT" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -999,7 +999,7 @@ function Details({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('taxInfo')}>
-                  Steuerinformationen
+                  <Translations text="REQUEST_DETAILS.TAX_INFORMATION" />
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'row' }}>
@@ -1052,7 +1052,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Unternehmensform
+                        <Translations text="REQUEST_DETAILS.COMPANY_FORM" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1075,7 +1075,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        IBAN
+                        <Translations text="REQUEST_DETAILS.IBAN" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1098,7 +1098,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Recommendation From
+                        <Translations text="REQUEST_DETAILS.RECOMMENDATION_FROM" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1121,7 +1121,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Beteiligungen: von und an Versicherungsunternehmen über 10%
+                        <Translations text="REQUEST_DETAILS.SHAREHOLDING_INFO" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1149,7 +1149,7 @@ function Details({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('document')}>
-                  Dokumente
+                  <Translations text="REQUEST_DETAILS.DOCUMENTS" />
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'row' }}>
@@ -1202,7 +1202,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Gibt es Eintragungen im polizeilichen Führungszeugnis?
+                        <Translations text="REQUEST_DETAILS.CRIMINAL_RECORD_ENTRY" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1229,7 +1229,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Gibt es Eintragungen im Gewerbezentralregister?
+                        <Translations text="REQUEST_DETAILS.TRADE_REGISTER_ENTRY" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1256,8 +1256,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Lebst du in geordneten Vermögensverhältnissen und hast eine positive
-                        Schufaauskunft?
+                        <Translations text="REQUEST_DETAILS.FINANCIAL_STATUS_CONFIRMATION" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1284,7 +1283,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Schufa report
+                        <Translations text="REQUEST_DETAILS.SCHUFA_REPORT" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1327,7 +1326,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Polizeiliches Führungszeugnis
+                        <Translations text="REQUEST_DETAILS.POLICE_CERTIFICATE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1370,7 +1369,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Rechnung/Quittung
+                        <Translations text="REQUEST_DETAILS.INVOICE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1413,7 +1412,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Personalausweis
+                        <Translations text="REQUEST_DETAILS.PERSONAL_ID" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1456,7 +1455,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Vermögensschadenhaftpflichtversicherung
+                        <Translations text="REQUEST_DETAILS.LIABILITY_INSURANCE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1498,7 +1497,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Eintragungsnachweis 34i
+                        <Translations text="REQUEST_DETAILS.REGISTRATION_CERTIFICATE_34I" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1540,7 +1539,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'60%'}>
-                        Gewerbeanmeldung
+                        <Translations text="REQUEST_DETAILS.BUSINESS_REGISTRATION" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1587,7 +1586,7 @@ function Details({ id }) {
                   sx={{ cursor: 'pointer' }}
                   variant="h5"
                   onClick={() => verifyToggler('provision')}>
-                  Provision
+                  <Translations text="PROVISION.COMMISSION" />
                 </Typography>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'row' }}>
@@ -1639,13 +1638,13 @@ function Details({ id }) {
                       saveStatus={saveStatus}
                     />
                     <Typography as="span" fontWeight={600}>
-                      <Translations text="Are you already working as a financing agent" /> :
+                      <Translations text="PROVISION.WORKING_AS_AGENT" /> :
                     </Typography>
                     <Typography as="span" ml={2}>
                       {data.isFinancialAgent === 'true' ? (
-                        <Translations text="yes" />
+                        <Translations text="PROVISION.YES" />
                       ) : (
-                        <Translations text="no" />
+                        <Translations text="PROVISION.NO" />
                       )}
                     </Typography>
                     <CommentBox
@@ -1664,16 +1663,16 @@ function Details({ id }) {
                         <TableHead>
                           <TableRow>
                             <TableCell as="th">
-                              <Typography as="p">Bank</Typography>
+                              <Typography as="p"><Translations text="PROVISION.BANK" /></Typography>
                             </TableCell>
                             <TableCell as="th">
-                              <Typography as="p">Wunsch in %</Typography>
+                              <Typography as="p"> <Translations text="PROVISION.DESIRED_COMMISSION" /></Typography>
                             </TableCell>
                             <TableCell as="th">
-                              <Typography as="p">Ist-Situation in %</Typography>
+                              <Typography as="p"><Translations text="PROVISION.CURRENT_COMMISSION" /></Typography>
                             </TableCell>
                             <TableCell as="th">
-                              <Typography as="p">Screenshot</Typography>
+                              <Typography as="p"> <Translations text="PROVISION.SCREENSHOT" /></Typography>
                             </TableCell>
                           </TableRow>
                         </TableHead>
@@ -1720,7 +1719,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Welchen Baufinex Status haben Sie
+                       <Translations text="PROVISION.BAUFINEX_STATUS" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1743,7 +1742,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Status Bild
+                       <Translations text="PROVISION.STATUS_IMAGE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1785,7 +1784,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Welchen Forum Status haben Sie?
+                        <Translations text="PROVISION.FORUM_STATUS" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1808,7 +1807,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Status Bild
+                        <Translations text="PROVISION.STATUS_IMAGE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1850,7 +1849,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Welchen Ehyp-Status haben Sie?
+                       <Translations text="PROVISION.EHYP_STATUS" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1873,7 +1872,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'50%'}>
-                        Provisionsvereinbarung in %
+                        <Translations text="PROVISION.COMMISSION_AGREEMENT" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1954,7 +1953,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'32%'}>
-                        Profile picture
+                        <Translations text="REQUEST_DETAILS.ORGANIZATION.PROFILE_PICTURE" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -1996,7 +1995,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'32%'}>
-                        Impressum link
+                       <Translations text="REQUEST_DETAILS.ORGANIZATION.IMPRINT_LINK" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -2019,7 +2018,7 @@ function Details({ id }) {
                         saveStatus={saveStatus}
                       />
                       <Typography as="p" fontWeight={600} flexBasis={'32%'}>
-                        Impressum
+                        <Translations text="REQUEST_DETAILS.ORGANIZATION.IMPRINT" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -2044,7 +2043,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Organization name
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.ORGANIZATION_NAME" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2067,7 +2066,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Website
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.WEBSITE" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2090,7 +2089,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Email
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.EMAIL" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2113,7 +2112,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Phone
+                           <Translations text="REQUEST_DETAILS.ORGANIZATION.PHONE" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2136,7 +2135,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Address
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.ADDRESS_FULL" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2159,7 +2158,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Organization chamber number
+                          <Translations text="REQUEST_DETAILS.ORGANIZATION.CHAMBER_NUMBER" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2182,7 +2181,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Managing director
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.MANAGING_DIRECTOR" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2205,7 +2204,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Broker registration number
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.BROKER_REGISTRATION_NUMBER" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2228,7 +2227,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Organisation chamber of commerce
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.CHAMBER_OF_COMMERCE" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2251,7 +2250,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Privacy policy link
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.PRIVACY_POLICY_LINK" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2274,7 +2273,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Terms & condition link
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.TERMS_CONDITIONS_LINK" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2297,7 +2296,7 @@ function Details({ id }) {
                             saveStatus={saveStatus}
                           />
                           <Typography as="p" fontWeight={600} flexBasis={'240px'}>
-                            Büroaußenaufnahme
+                            <Translations text="REQUEST_DETAILS.ORGANIZATION.OFFICE_PHOTO" />
                           </Typography>
                           <Typography as="p" fontWeight={600}>
                             :
@@ -2346,24 +2345,24 @@ function Details({ id }) {
             }}>
             <Stack direction="row" alignItems="center" gap={4}>
               <Button variant="contained" color="error" onClick={() => handleAlertOpen('DECLINE')}>
-                Decline
+                <Translations text="REQUEST_DETAILS.ORGANIZATION.DECLINE" />
               </Button>
               <Button variant="outlined" color="error">
-                Archive
+                <Translations text="REQUEST_DETAILS.ORGANIZATION.ARCHIVE" />
               </Button>
               <Button
                 color="warning"
                 sx={{ marginLeft: 'auto' }}
                 variant="outlined"
                 onClick={() => handleAlertOpen('REVISION')}>
-                Revision
+                <Translations text="REQUEST_DETAILS.ORGANIZATION.REVISION" />
               </Button>
               <Button
                 disabled={isApproveDisabled}
                 color="success"
                 variant="contained"
                 onClick={() => handleAlertOpen('APPROVE')}>
-                Approve
+                  <Translations text="REQUEST_DETAILS.ORGANIZATION.APPROVE" />
               </Button>
             </Stack>
           </Card>

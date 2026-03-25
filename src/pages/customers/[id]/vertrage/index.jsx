@@ -8,7 +8,9 @@ function index(props) {
     <>
       <CustomerLayout id={props.id}>
         <Box position="relative">
-          <Typography variant='h2' >Coming soon</Typography>
+          <Typography variant="h2">
+            <Translations text="COMMON.COMING_SOON" />
+          </Typography>
         </Box>
       </CustomerLayout>
     </>
@@ -18,5 +20,5 @@ function index(props) {
 export default index;
 
 export async function getServerSideProps(context) {
-    return { props: { id: context.query.id } };
-  }
+  return { props: { id: context.query.id } };
+}

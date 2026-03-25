@@ -50,11 +50,11 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
   const [openMenu, setOpenMenu] = useState(false);
   const tabs = [
     { id: 'overview', label: <Translations text="OVERVIEW" />, permission: 'ALL' },
-    { id: 'document', label: 'Dokumente', permission: 'MAKLER' },
-    { id: 'company', label: 'Unternehmen', permission: 'MAKLER' },
+    { id: 'document', label: <Translations text="DOCUMENTS" />, permission: 'MAKLER' },
+    { id: 'company', label: <Translations text="COMPANY" />, permission: 'MAKLER' },
     { id: 'clearance', label: <Translations text="CLEARANCE" />, permission: 'MAKLER' },
     { id: 'permissions', label: <Translations text="PERMISSIONS" />, permission: 'ALL' },
-    { id: 'widget', label: 'Widgets', permission: 'ALL' },
+    { id: 'widget', label: <Translations text="WIDGETS" />, permission: 'ALL' },
     { id: 'advanced', label: <Translations text="ADVANCED" />, permission: 'MAKLER' }
     // { id: 'role', label: 'Roles', permission: 'ALL' }
   ];

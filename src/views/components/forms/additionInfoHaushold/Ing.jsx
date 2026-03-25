@@ -63,7 +63,10 @@ const Ing = ({ submitForms, setSubmitForms, name, occupation }) => {
 
       // const newValues = filteredArray.find((item) => item['@type'] === 'ZUSATZANGABEN_KUNDE_ING');
       if (filteredArray) {
+<<<<<<< HEAD
         
+=======
+>>>>>>> dev-master
         formik.resetForm({ values: filteredArray });
       }
     }

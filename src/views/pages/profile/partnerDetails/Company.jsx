@@ -40,7 +40,7 @@ const Company = ({ user, loading }) => {
     return (
       <>
         <Typography as="h4" variant="h4" mb={5}>
-          Unternehmen
+          <Translations text="COMMON.COMPANY" />
         </Typography>
 
         <Box sx={{ border: '1px solid #cfcfcf', borderRadius: '4px', marginBottom: '1.5rem' }}>
@@ -411,7 +411,7 @@ const Company = ({ user, loading }) => {
       <Box>
         <Typography as="p" variant="body2">
           {' '}
-          <Translations text="COMMON.NO" /> Unternehmen
+          <Translations text="COMMON.NO" /> <Translations text="COMMON.COMPANY" />
         </Typography>
       </Box>
     </Stack>

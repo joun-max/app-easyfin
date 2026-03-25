@@ -1,7 +1,7 @@
 import { germanLabels, hasValue } from '@/utils/hepler';
 import { Box, Typography } from '@mui/material';
 import React from 'react';
-
+import Translations from '@/layouts/components/Translations';
 function Review({ data }) {
   return (
     <Box
@@ -44,49 +44,63 @@ const renderObject = (obj, level = 0) => {
     // Define parent labels
     switch (key) {
       case 'firstApplicant':
-        parentLabel = 'Antragsteller 1';
+        parentLabel = <Translations text="EASYCREDIT.APPLICANT_1" />;
         break;
+
       case 'secondApplicant':
-        parentLabel = 'Antragsteller 2';
+        parentLabel = <Translations text="EASYCREDIT.APPLICANT_2" />;
         break;
+
       case 'childCapture':
-        parentLabel = 'Kinder';
+        parentLabel = <Translations text="EASYCREDIT.CHILD_CAPTURE" />;
         break;
+
       case 'assets':
-        parentLabel = 'Vermögen';
+        parentLabel = <Translations text="EASYCREDIT.ASSETS" />;
         break;
+
       case 'income':
-        parentLabel = 'Einkommen';
+        parentLabel = <Translations text="EASYCREDIT.INCOME" />;
         break;
+
       case 'expense':
-        parentLabel = 'Ausgaben';
+        parentLabel = <Translations text="EASYCREDIT.EXPENSE" />;
         break;
+
       case 'liabilities':
-        parentLabel = 'Verbindlichkeiten';
+        parentLabel = <Translations text="EASYCREDIT.LIABILITIES" />;
         break;
+
       case 'existingLoan':
-        parentLabel = 'Darlehen';
+        parentLabel = <Translations text="EASYCREDIT.EXISTING_LOAN" />;
         break;
+
       case 'additionalInfo':
-        parentLabel = key;
+        parentLabel = <Translations text="EASYCREDIT.ADDITIONAL_INFO" />;
         break;
+
       case 'immobilie':
-        parentLabel = 'Immobilie';
+        parentLabel = <Translations text="EASYCREDIT.REAL_ESTATE" />;
         break;
+
       case 'loanListCapture':
-        parentLabel = 'Darlehen';
+        parentLabel = <Translations text="EASYCREDIT.LOAN_LIST_CAPTURE" />;
         break;
+
       case 'finPurpose':
-        parentLabel = 'Finanzbedarf';
+        parentLabel = <Translations text="EASYCREDIT.FINANCING_PURPOSE" />;
         break;
+
       case 'unsecuredExternalLoans':
-        parentLabel = 'Ungesicherte externe Darlehen';
+        parentLabel = <Translations text="EASYCREDIT.UNSECURED_EXTERNAL_LOANS" />;
         break;
+
       case 'financingModules':
-        parentLabel = 'Finanzierungswunsch';
+        parentLabel = <Translations text="EASYCREDIT.FINANCING_MODULES" />;
         break;
+
       case 'bankDetails':
-        parentLabel = 'Bankverbindung';
+        parentLabel = <Translations text="EASYCREDIT.BANK_DETAILS" />;
         break;
     }
 

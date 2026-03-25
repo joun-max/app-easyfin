@@ -32,7 +32,7 @@ import { toast } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
 import EnhanchedTableHeader from '../table/EnhanchedTableHeader';
-import { getTitle } from '@/utils/hepler';
+import { getTitle, isPastDate } from '@/utils/hepler';
 import OfferDetails from '@/views/components/offer/OfferDetails';
 import Translations from '@/layouts/components/Translations';
 import ErrorBoundary from '@/services/ErrorBoundary';
@@ -333,7 +333,20 @@ const Offers = ({
       width: 150,
       renderCell: ({ row }) => {
         return (
-          <Typography variant="label1">{moment(row?.annahmeFrist).format('DD.MM.YYYY')}</Typography>
+          <>
+            <Typography
+              variant="label1"
+              sx={isPastDate(row?.annahmeFrist) ? { color: '#f00' } : {}}>
+              {moment(row?.annahmeFrist).format('DD.MM.YYYY')}
+            </Typography>
+            {isPastDate(row?.annahmeFrist) ? (
+              <Typography as="p" variant="label4" sx={{ color: '#f00' }}>
+                Expired
+              </Typography>
+            ) : (
+              <></>
+            )}
+          </>
         );
       }
     },
@@ -615,7 +628,7 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
             ) : (
               <>
                 {fav || row?.gemerktesAngebot ? (
-                  <IconButton size="small" onClick={() => removeFavOffer(row)}>
+                  <IconButton size="small">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width={18}

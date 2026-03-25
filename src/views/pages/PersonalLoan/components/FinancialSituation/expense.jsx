@@ -1,10 +1,10 @@
 import { Stack, Box, Typography, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-
+import Translations from '@/layouts/components/Translations';
 const expenceItems = [
   {
     name: 'rentExpenses',
-    label: 'Mietausgaben',
+    label: <Translations text="EASYCREDIT.RENT_EXPENSES" />,
     initialState: {
       monthlyAmount: '',
       belongsToApplicant: ''
@@ -12,7 +12,7 @@ const expenceItems = [
   },
   {
     name: 'maintenanceObligations',
-    label: 'Unterhaltsverpflichtung',
+    label: <Translations text="EASYCREDIT.MAINTENANCE_OBLIGATION" />,
     initialState: {
       monthlyAmount: '',
       belongsToApplicant: ''
@@ -20,7 +20,7 @@ const expenceItems = [
   },
   {
     name: 'privateHealthInsurances',
-    label: 'Private Krankenversicherung',
+    label: <Translations text="EASYCREDIT.PRIVATE_HEALTH_INSURANCE" />,
     initialState: {
       monthlyAmount: '',
       belongsToApplicant: ''
@@ -28,7 +28,7 @@ const expenceItems = [
   },
   {
     name: 'otherExpenses',
-    label: 'Sonstige Ausgaben',
+    label: <Translations text="EASYCREDIT.OTHER_EXPENSES" />,
     initialState: {
       monthlyAmount: '',
       belongsToApplicant: ''
@@ -39,7 +39,7 @@ const expenceItems = [
 const assetItems = [
   {
     name: 'lifeInsurances',
-    label: 'Lebens-/Rentenversicherung',
+    label: <Translations text="EASYCREDIT.LIFE_INSURANCE" />,
     initialState: {
       belongsToApplicant: '',
       monthlyPremium: ''
@@ -47,13 +47,14 @@ const assetItems = [
   },
   {
     name: 'homeSavingsContracts',
-    label: 'Bausparvertrag',
+    label: <Translations text="EASYCREDIT.HOME_SAVINGS_CONTRACT" />,
     initialState: {
       belongsToApplicant: '',
       monthlySavingsContribution: ''
     }
   }
 ];
+
 export default function ExpenseAddList({ handleAssetClick, handleExpenceClick }) {
   return (
     <Box

@@ -1,18 +1,18 @@
 import { Button, Stack, Typography, Box, Grid } from '@mui/material';
 import React from 'react';
 import { DocumentCard } from './components';
-
+import Translations from '@/layouts/components/Translations';
 const Documents = ({ user, loading }) => {
   return (
     <>
       <Typography as="h4" variant="h4" mb={5}>
-        Dokumente
+        <Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.TITLE" />
       </Typography>
       <Grid container rowGap={4}>
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="Schufaauskunft"
+            name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.CREDIT_SCORE" />}
             fileName={user?.creditScoreDoc?.name}
             fileSize={user?.creditScoreDoc?.fileSize}
             fileType={user?.creditScoreDoc?.fileType}
@@ -22,7 +22,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="Polizeiliches Führungszeugnis"
+            name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.CRIMINAL_RECORD" />}
             fileName={user?.criminalRecordDoc?.name}
             fileSize={user?.criminalRecordDoc?.fileSize}
             fileType={user?.criminalRecordDoc?.fileType}
@@ -32,7 +32,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="Gewerbezentralregister"
+            name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.TRADE_REGISTER" />}
             fileName={user?.tradeRegisterDoc?.name}
             fileSize={user?.tradeRegisterDoc?.fileSize}
             fileType={user?.tradeRegisterDoc?.fileType}
@@ -42,7 +42,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="Personalausweis"
+            name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.PHOTO_ID" />}
             fileName={user?.photoIdDoc?.name}
             fileSize={user?.photoIdDoc?.fileSize}
             fileType={user?.photoIdDoc?.fileType}
@@ -52,7 +52,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="Vermögensschadenhaftpflichtversicherung"
+            name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.LIABILITY_INSURANCE" />}
             fileName={user?.insuranceDoc?.name}
             fileSize={user?.insuranceDoc?.fileSize}
             fileType={user?.insuranceDoc?.fileType}
@@ -62,7 +62,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="Eintragungsnachweis §34i"
+            name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.PROOF_34I" />}
             fileName={user?.proof34iDoc?.name}
             fileSize={user?.proof34iDoc?.fileSize}
             fileType={user?.proof34iDoc?.fileType}
@@ -72,7 +72,7 @@ const Documents = ({ user, loading }) => {
         <Grid item xs={12}>
           <DocumentCard
             loading={loading}
-            name="Gewerbeanmeldung"
+            name={<Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.BUSINESS_REGISTRATION" />}
             fileName={user?.businessRegistrationDoc?.name}
             fileSize={user?.businessRegistrationDoc?.fileSize}
             fileType={user?.businessRegistrationDoc?.fileType}

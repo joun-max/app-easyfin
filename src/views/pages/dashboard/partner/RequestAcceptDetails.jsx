@@ -522,7 +522,7 @@ function RequestAcceptDetails({ id }) {
             <Stack direction="row" alignItems="center" gap="10px" padding="20px 25px">
               <Box>
                 <Typography sx={{ cursor: 'pointer' }} variant="h5">
-                  Makler information
+                  <Translations text="REQUEST_DETAILS.BROKER_INFORMATION" />
                 </Typography>
               </Box>
             </Stack>
@@ -532,7 +532,7 @@ function RequestAcceptDetails({ id }) {
                   <Stack gap={3}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Name der Zulassungsbehörde für 34c
+                        <Translations text="REQUEST_DETAILS.AUTHORITY_NAME_34C" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -543,7 +543,7 @@ function RequestAcceptDetails({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Adresse der Zulassungsbehörde für 34c
+                        <Translations text="REQUEST_DETAILS.AUTHORITY_ADDRESS_34C" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -554,7 +554,7 @@ function RequestAcceptDetails({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Taxinformation
+                        <Translations text="REQUEST_DETAILS.TAX_NUMBER" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -565,7 +565,7 @@ function RequestAcceptDetails({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'270px'}>
-                        Umsatzsteuer-lD
+                        <Translations text="REQUEST_DETAILS.VAT_ID" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -580,7 +580,7 @@ function RequestAcceptDetails({ id }) {
                   <Stack gap={3}>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        Lizenznummer 34i
+                        <Translations text="REQUEST_DETAILS.LICENSE_NUMBER_34I" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -591,7 +591,7 @@ function RequestAcceptDetails({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        Lizenznummer 34d
+                        <Translations text="REQUEST_DETAILS.LICENSE_NUMBER_34D" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -602,7 +602,7 @@ function RequestAcceptDetails({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        IHK 34d
+                        <Translations text="REQUEST_DETAILS.SUPERVISORY_AUTHORITY_34D" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :
@@ -613,7 +613,7 @@ function RequestAcceptDetails({ id }) {
                     </Stack>
                     <Stack direction="row" alignItems={'center'} gap={4}>
                       <Typography as="p" fontWeight={600} flexBasis={'140px'}>
-                        Lizenznummer 34f
+                        <Translations text="REQUEST_DETAILS.LICENSE_NUMBER_34F" />
                       </Typography>
                       <Typography as="p" fontWeight={600}>
                         :

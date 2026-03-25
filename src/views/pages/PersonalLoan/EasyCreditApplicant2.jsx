@@ -322,9 +322,11 @@ function EasyCreditApplicant2({ MFormik, customer }) {
   return (
     <>
       <Typography variant="h6" mb={4}>
-        Antragsteller
+        <Translations text="EASYCREDIT.APPLICANT" />
       </Typography>
-      <Typography mb={3}>Gibt es einen zweiten Antragsteller?</Typography>
+      <Typography mb={3}>
+        <Translations text="EASYCREDIT.SECOND_APPLICANT_NOTE" />
+      </Typography>
       <Stack direction={'row'} gap={4}>
         <Box>
           <Button
@@ -334,12 +336,12 @@ function EasyCreditApplicant2({ MFormik, customer }) {
               setOpenSideBar(true);
               // formik.setFieldValue('isSecondApplicant', true);
             }}>
-            Antragsteller 2 erfassen
+            <Translations text="EASYCREDIT.CREATE_NEW_CUSTOMER" />
           </Button>
         </Box>
         <Box>
           <Button variant="text" size="small">
-            Kein zweiter Antragsteller vorhanden
+            <Translations text="EASYCREDIT.NO_SECOND_APPLICANT" />
           </Button>
         </Box>
       </Stack>
@@ -352,7 +354,7 @@ function EasyCreditApplicant2({ MFormik, customer }) {
         }}>
         <Stack direction="row" alignItems={'center'} gap={3} mb={8}>
           <Typography as="p" variant="h5">
-            Antragsteller 2
+            <Translations text="EASYCREDIT.SECOND_APPLICANT" />
           </Typography>
           <IconButton
             onClick={() => {
@@ -400,17 +402,16 @@ function EasyCreditApplicant2({ MFormik, customer }) {
                         mb={1}
                         fontWeight={600}
                         color={'rgb(1, 67, 97)'}>
-                        Hinweis:
+                        <Translations text="EASYCREDIT.NOTE" />
                       </Typography>
                       <Typography as="p" color={'rgb(1, 67, 97)'} fontSize={'14px'}>
-                        Sie können einen bestehenden Kunden auswählen oder einen neuen Kunden
-                        anlegen, um ihn als Antragsteller hinzuzufügen
+                        <Translations text="EASYCREDIT.SECOND_APPLICANT_NOTE" />
                       </Typography>
                     </Box>
                   </Stack>
                   <FormControl fullWidth>
                     <Typography as="p" variant="label3" mb={1}>
-                      Kunde auswählen
+                      <Translations text="EASYCREDIT.SELECT_CUSTOMER" />
                     </Typography>
                     <Autocomplete
                       size="small"
@@ -432,12 +433,12 @@ function EasyCreditApplicant2({ MFormik, customer }) {
                 </Button>
                 <Box ml="auto">
                   <Typography as="p" variant="h6">
-                    Oder
+                    <Translations text="EASYCREDIT.OR" />
                   </Typography>
                 </Box>
                 <Box>
                   <Button variant="outlined" onClick={() => setOpenGeneralCustomer(true)}>
-                    Neuen Kunden anlegen
+                    <Translations text="EASYCREDIT.CREATE_NEW_CUSTOMER" />
                   </Button>
                 </Box>
               </Stack>

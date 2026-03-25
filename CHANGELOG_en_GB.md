@@ -15,13 +15,23 @@ this file.
 
 ---
 
+## \[1.0.8\] - 2026-03-25
+
+### Fixed
+
+- Missing Translation added to project
+- EasyCredit offer save ui created
+- Easycredit fetch offer option filter added to offer ui
+
+---
+
 ## \[1.0.7\] - 2026-03-20
 
 ### Fixed
 
 - Document service single document file api method change and fileName send to api
 
----
+----
 
 ## \[1.0.6\] - 2026-03-19
 
