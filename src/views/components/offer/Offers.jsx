@@ -204,6 +204,14 @@ const Offers = ({
       renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
     },
     {
+      field: 'status',
+      headerName: 'staus',
+      disableColumnMenu: true,
+      sortable: true,
+      width: 80
+    },
+
+    {
       field: 'pool',
       headerName: 'Pool',
       sortable: false,
@@ -394,6 +402,7 @@ const Offers = ({
 
   return (
     <>
+      {console.log('OFFERS', rows)}
       {/* <Paper sx={{ height: 500, width: '100%' }}> */}
       {!open && (
         <TableContainer component={Paper} sx={{ maxHeight: '55vh', overflow: 'auto' }}>
@@ -543,6 +552,77 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
           </Stack>
         </TableCell>
         <TableCell>
+          {row?.gemerktesAngebot ? (
+            <>
+              {row?.gemerktesAngebot?.machbarkeit === 'NICHT_MACHBAR' ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 14 14">
+                  <g fill="none">
+                    <path fill="#EA5455" d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"></path>
+                    <path
+                      stroke="#6c6b6b"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"
+                      strokeWidth={0.8}></path>
+                  </g>
+                </svg>
+              ) : row?.gemerktesAngebot?.machbarkeit === 'UNTER_VORBEHALT' ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 14 14">
+                  <g fill="none">
+                    <path fill="#FF9F43" d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"></path>
+                    <path
+                      stroke="#6c6b6b"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"
+                      strokeWidth={0.8}></path>
+                  </g>
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 14 14">
+                  <g fill="none">
+                    <path fill="#28C76F" d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"></path>
+                    <path
+                      stroke="#6c6b6b"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"
+                      strokeWidth={0.8}></path>
+                  </g>
+                </svg>
+              )}
+            </>
+          ) : (
+            <>
+              {row?.machbarkeit === 'NICHT_MACHBAR' ? (
+                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 14 14">
+                  <g fill="none">
+                    <path fill="#f00" d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"></path>
+                    <path
+                      stroke="#6c6b6b"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"
+                      strokeWidth={0.8}></path>
+                  </g>
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 14 14">
+                  <g fill="none">
+                    <path fill="#2f0" d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"></path>
+                    <path
+                      stroke="#6c6b6b"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M7 13.5a6.5 6.5 0 1 0 0-13a6.5 6.5 0 0 0 0 13"
+                      strokeWidth={0.8}></path>
+                  </g>
+                </svg>
+              )}
+            </>
+          )}
+        </TableCell>
+        <TableCell>
           <Stack direction={'column'}>
             <Typography variant="label1" as="p">
               {row?.pool?.label}
@@ -567,16 +647,26 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
             <Box flexShrink={0}>
               <Box sx={{ borderRadius: '8px', boxShadow: 4 }}>
                 <Image
-                  src={row?.produktAnbieter?._links?.logo?.href}
+                  src={
+                    row?.gemerktesAngebot
+                      ? row?.gemerktesAngebot?.produktAnbieter?._links?.logo?.href
+                      : row?.produktAnbieter?._links?.logo?.href
+                  }
                   width={20}
                   height={20}
                   //   sx={{ width: '100%', height: 'auto' }}
-                  alt={`${row?.produktAnbieter?.produktAnbieterId}`}
+                  alt={`produktAnbieter`}
                 />
               </Box>
             </Box>
             <Box>
-              <Tooltip placement="top" title={row?.produktAnbieter?.name}>
+              <Tooltip
+                placement="top"
+                title={
+                  row?.gemerktesAngebot
+                    ? row?.gemerktesAngebot?.produktAnbieter?.name
+                    : row?.produktAnbieter?.name
+                }>
                 <Typography
                   as="p"
                   variant="label2"
@@ -587,7 +677,9 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
                     whiteSpace: 'nowrap',
                     textOverflow: 'ellipsis'
                   }}>
-                  {row?.produktAnbieter?.name}
+                  {row?.gemerktesAngebot
+                    ? row?.gemerktesAngebot?.produktAnbieter?.name
+                    : row?.produktAnbieter?.name}
                 </Typography>
               </Tooltip>
             </Box>
