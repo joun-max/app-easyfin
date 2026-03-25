@@ -209,7 +209,7 @@ function Immobile({ submitForms, setSubmitForms, collectData }) {
               }}
             /> */}
             <Button variant="contained" onClick={() => setOpenCustomModal(true)}>
-              Objektunterlagen bestellen{' '}
+              <Translations text="EASYBAUFI.ORDER_PROPERTY_DOCUMENTS" />{' '}
             </Button>
           </Box>
         </Grid>

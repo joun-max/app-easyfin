@@ -109,22 +109,22 @@ function PartnerProfile({ role }) {
               </CustomTabPanel>
               <CustomTabPanel value={value} index={2}>
                 <AccordianComp id="panel3" header="Provision">
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={3}>
                 <AccordianComp id="panel4" header="Rechte">
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={4}>
                 <AccordianComp id="panel4" header="Handel">
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={5}>
                 <AccordianComp id="panel4" header="Informationen">
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel> */}
               <CustomTabPanel value={value} index={1}>

@@ -12,12 +12,14 @@ function FinancingCost({ formik }) {
     <>
       <Stack direction="row" justifyContent="space-between">
         <Box>
-          <Typography as="p">Finanzierungskosten</Typography>
+          <Typography as="p">
+            <Translations text="EASYBAUFI.FINANCING_COSTS" />
+          </Typography>
         </Box>
         <Box>
           <Typography as="p">
-            <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />:{' '}
-            {FormatNumber(formik.values.agentFee)} €
+            <Translations text="EASYBAUFI.CONSULTING_FEE" />: {FormatNumber(formik.values.agentFee)}{' '}
+            €
           </Typography>
         </Box>
       </Stack>
@@ -25,7 +27,7 @@ function FinancingCost({ formik }) {
         <Stack direction="row" alignItems="center" gap={4}>
           <Box>
             <Typography as="label" variant="label4" mb={1}>
-              <Translations text="PLAN_OBJECT_DATA.FINANCE.CONSULTING_FEE" />
+              <Translations text="EASYBAUFI.CONSULTING_FEE" />
             </Typography>
             <Box position="relative">
               <CsTextFieldSM

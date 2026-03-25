@@ -198,17 +198,24 @@ const MaklerDashboard = ({ role }) => {
           <Grid container spacing={5} mb={12}>
             <Grid item xs={12} sm={12} md={4}>
               <ErrorBoundary>
-                <AnalyticCard title="Prolongationen Baufinanzierung" subtitle="" percentage="6" />
+                <AnalyticCard
+                  title={<Translations text="DASHBOARD.PROLONGATION_CONSTRUCTION_FINANCING" />}
+                  subtitle=""
+                  percentage="6"
+                />
               </ErrorBoundary>
             </Grid>
             <Grid item xs={12} sm={12} md={4}>
               <ErrorBoundary>
-                <AnalyticCard title="Automatisierter Privatkredit-Optimierer" percentage="85" />
+                <AnalyticCard
+                  title={<Translations text="DASHBOARD.AUTOMATED_PERSONAL_LOAN_OPTIMIZER" />}
+                  percentage="85"
+                />
               </ErrorBoundary>
             </Grid>
             <Grid item xs={12} sm={12} md={4}>
               <ErrorBoundary>
-                <AnalyticCard title="Ranking" percentage="90" />
+                <AnalyticCard title={<Translations text="DASHBOARD.RANKING" />} percentage="90" />
               </ErrorBoundary>
             </Grid>
             {stats.map((item, index) => {
@@ -257,7 +264,7 @@ const MaklerDashboard = ({ role }) => {
                         alignItems={'center'}
                         height={'215px'}>
                         <Typography as="p" variant="h5">
-                          Keine kurzen Links
+                          <Translations text="DASHBOARD.NO_QUICK_LINKS" />
                         </Typography>
                       </Stack>
                     )}
@@ -372,9 +379,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
           navigator(url);
         }
       } else {
-        toast.error(
-          'Der Europace-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'
-        );
+        toast.error(<Translations text="DASHBOARD.EUROPACE_LOGIN_SERVICE_UNAVAILABLE" />);
       }
     } catch (error) {
       toast.error(error.message);
@@ -394,7 +399,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
           padding: '1.5rem'
         }}>
         <Typography as="p" fontWeight={500} mb={5}>
-          Kein Schnellzugriff
+          <Translations text="DASHBOARD.NO_QUICK_ACCESS" />
         </Typography>
         <Link href="/settings/integrations/europace">
           <Button variant="contained">
@@ -408,7 +413,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                 fill="currentColor"
                 d="M9 3a1 1 0 0 0-2 0v4H3a1 1 0 0 0 0 2h4v4a1 1 0 0 0 2 0V9h4a1 1 0 0 0 0-2H9z"></path>
             </svg>
-            Add integrations
+            <Translations text="DASHBOARD.ADD_INTEGRATIONS" />
           </Button>
         </Link>
       </Box>
@@ -502,7 +507,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                         fontSize: '12px',
                         whiteSpace: 'nowrap'
                       }}>
-                      BaufiSmart
+                      <Translations text="DASHBOARD.BAUFISMART" />
                     </Typography>
                     {/* {!item?.shared && ( */}
                     <Typography as="p" variant="label4">
@@ -514,7 +519,12 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
 
               <Grid item xs={5} textAlign={'right'}>
                 <Tooltip
-                  title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
+                  title={
+                    <Translations
+                      text="DASHBOARD.GO_TO_LOGIN_WITH"
+                      values={{ provider: item?.settings?.label }}
+                    />
+                  }
                   placement="top">
                   <Button
                     size="small"
@@ -527,7 +537,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
                       height="18"
                       style={{ marginRight: '5px', marginTop: '-2px' }}
                     />
-                    Anmeldung
+                    <Translations text="DASHBOARD.LOGIN" />
                   </Button>
                 </Tooltip>
               </Grid>

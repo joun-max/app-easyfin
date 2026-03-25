@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, Grid, Stack, Tooltip, Typography } from '@mui/material';
 import { Icon } from '@iconify/react';
 import { CardTitle, InfoCard } from './components';
-
+import Translations from '@/layouts/components/Translations';
 const Qualification = ({ user, loading }) => {
   return (
     <>
@@ -13,25 +13,38 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§ 34d Abs. 1 GewO: Makler / Vertreter / § 34d Abs. 2 GewO: Berater:"
-              description="Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner
-            Registrierungsnummer"
+              title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34D_TITLE" />}
+              description={
+                <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34D_DESCRIPTION" />
+              }
             />
 
             <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Registrierungsnummer'}
-                  value={user?.licenceNo34d || 'N/A'}
+                  title={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.REGISTRATION_NUMBER" />
+                  }
+                  value={
+                    user?.licenceNo34d || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Aktivitätserlaubnis'}
-                  description="Welche Erlaubnis der Tätigkeit nach §34d GewO haben Sie"
-                  value={user?.ihk34d || 'N/A'}
+                  title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.ACTIVITY_LICENSE" />}
+                  description={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.ACTIVITY_LICENSE_DESCRIPTION" />
+                  }
+                  value={
+                    user?.ihk34d || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
             </Grid>
@@ -41,25 +54,40 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§ 34i GewO: Immobiliardarlehensvermittler"
-              description="  Bitte bestätige deine Gewerbeerlaubnis nach §34i Gewerbeordnung mit deiner
-              Registrierungsnummer"
+              title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34I_TITLE" />}
+              description={
+                <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34I_DESCRIPTION" />
+              }
             />
 
             <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Registrierungsnummer'}
-                  value={user?.licenceNo34i || 'N/A'}
+                  title={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.REGISTRATION_NUMBER" />
+                  }
+                  value={
+                    user?.licenceNo34i || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'34i (IHK)'}
-                  description="zuständige Aufsichtsbehörde"
-                  value={user?.addRegAuth34i || 'N/A'}
+                  title={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SUPERVISORY_AUTHORITY" />
+                  }
+                  description={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SUPERVISORY_AUTHORITY" />
+                  }
+                  value={
+                    user?.addRegAuth34i || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
             </Grid>
@@ -69,25 +97,40 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§ 34f GewO: Finanzanlagenvermittler / § 34h GewO: Honorar-Finanzanlagenberater"
-              description=" Bitte bestätige deine Gewerbeerlaubnis nach §34f Gewerbeordnung mit deiner
-              Registrierungsnummer"
+              title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34F_TITLE" />}
+              description={
+                <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34F_DESCRIPTION" />
+              }
             />
 
             <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Registrierungsnummer'}
-                  value={user?.licenceNo34f || 'N/A'}
+                  title={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.REGISTRATION_NUMBER" />
+                  }
+                  value={
+                    user?.licenceNo34f || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'34f  (IHK)'}
-                  description="zuständige Aufsichtsbehörde"
-                  value={user?.addRegAuth34f || 'N/A'}
+                  title={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SUPERVISORY_AUTHORITY" />
+                  }
+                  description={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SUPERVISORY_AUTHORITY" />
+                  }
+                  value={
+                    user?.addRegAuth34f || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
             </Grid>
@@ -97,39 +140,59 @@ const Qualification = ({ user, loading }) => {
         <Grid item xs={12}>
           <Box mb={4}>
             <CardTitle
-              title="§ 34c GewO: Darlehensvermittler"
-              description=" Bitte bestätige deine Gewerbeerlaubnis nach §34c Gewerbeordnung mit deiner
-              Registrierungsnummer"
+              title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34C_TITLE" />}
+              description={
+                <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34C_DESCRIPTION" />
+              }
             />
-
             <Grid container spacing={4}>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Aufsichtsbehörde'}
-                  value={user?.approvalAuth34c || 'N/A'}
+                  title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.AUTHORITY" />}
+                  value={
+                    user?.approvalAuth34c || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Adresse'}
-                  description="Adresse der Zulassungsbehörde für 34c"
-                  value={user?.addRegAuth34c || 'N/A'}
+                  title={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.AUTHORITY_ADDRESS" />
+                  }
+                  description={
+                    <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.AUTHORITY_ADDRESS_DESCRIPTION" />
+                  }
+                  value={
+                    user?.addRegAuth34c || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Steuernummer'}
-                  value={user?.taxId34c || 'N/A'}
+                  title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.TAX_NUMBER" />}
+                  value={
+                    user?.taxId34c || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
                 <InfoCard
                   loading={loading}
-                  title={'Umsatzsteuer-lD'}
-                  value={user?.vatId || 'N/A'}
+                  title={<Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.VAT_ID" />}
+                  value={
+                    user?.vatId || (
+                      <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.NOT_AVAILABLE" />
+                    )
+                  }
                 />
               </Grid>
             </Grid>

@@ -18,7 +18,7 @@ import Angesteller from './Employer/Angesteller';
 import Beamter from './Employer/Beamter';
 import Freelancer from './Employer/Freelancer';
 import Retner from './Employer/Retner';
-
+import Translations from '@/layouts/components/Translations';
 export default function Employment({ formik, fName }) {
   const tf = (name, label) => (
     <FormControl fullWidth sx={{ mb: 1 }}>
@@ -41,12 +41,12 @@ export default function Employment({ formik, fName }) {
   return (
     <Box sx={{ bgcolor: '#f5f5f5', p: 2 }}>
       <Typography fontWeight={600} variant="h6" mb={3}>
-        Beschäftigung & Einkommen
+        <Translations text="EASYCREDIT.EMPLOYMENT_AND_INCOME" />
       </Typography>
 
       <FormControl fullWidth sx={{ mb: 2 }}>
         <FormLabel className="form-label" sx={{ marginBottom: 0 }}>
-          Art der Beschäftigung
+          <Translations text="EASYCREDIT.EMPLOYMENT_TYPE" />
         </FormLabel>
 
         <Select
@@ -58,14 +58,38 @@ export default function Employment({ formik, fName }) {
           value={formik.values?.[fName]?.employment?.['@type']}
           onChange={formik.handleChange}
           sx={{ mb: 2 }}>
-          <option value="ANGESTELLTER">Angestellter</option>
-          <option value="ARBEITER">Arbeiter</option>
-          <option value="ARBEITSLOSER">Arbeitsloser</option>
-          <option value="BEAMTER">Beamter</option>
-          <option value="FREIBERUFLER">Freiberufler</option>
-          <option value="HAUSFRAU">Hausfrau/Hausmann</option>
-          <option value="RENTNER">Rentner</option>
-          <option value="SELBSTSTAENDIGER">Selbstständig</option>
+          <option value="ANGESTELLTER">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_EMPLOYEE" />
+          </option>
+          <option value="ARBEITER">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_WORKER" />
+          </option>
+          <option value="ARBEITSLOSER">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_UNEMPLOYED" />
+          </option>
+          <option value="BEAMTER">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_CIVIL_SERVANT" />
+          </option>
+          <option value="FREIBERUFLER">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_FREELANCER" />
+          </option>
+          <option value="HAUSFRAU">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_HOMEMAKER" />
+          </option>
+          <option value="RENTNER">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_RETIRED" />
+          </option>
+          <option value="SELBSTSTAENDIGER">
+            {' '}
+            <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_SELF_EMPLOYED" />
+          </option>
         </Select>
       </FormControl>
 

@@ -337,7 +337,6 @@ function applicant2({ collectData, LoanCustmerId }) {
     fetchRelatedCustomer();
   }, []);
   useEffect(() => {
-
     setFormDirty(!!formik.dirty);
     if (formik.dirty && !formik.values?.referenceId) {
       createRefrenceId();
@@ -2094,7 +2093,7 @@ function applicant2({ collectData, LoanCustmerId }) {
                     d="M16 3C8.832 3 3 8.832 3 16s5.832 13 13 13s13-5.832 13-13S23.168 3 16 3m0 2c6.087 0 11 4.913 11 11s-4.913 11-11 11S5 22.087 5 16S9.913 5 16 5m-1 5v5h-5v2h5v5h2v-5h5v-2h-5v-5z"></path>
                 </svg>
                 <Typography as="h5" variant="h5" sx={{ marginLeft: '8px' }}>
-                  Antragsteller 2
+                  <Translations text="APPLICANT2" />
                 </Typography>
               </Box>
             </Box>
@@ -2110,7 +2109,7 @@ function applicant2({ collectData, LoanCustmerId }) {
             }}>
             <Stack direction="row" alignItems={'center'} gap={3} mb={8}>
               <Typography as="p" variant="h5">
-                Antragsteller 2
+                <Translations text="APPLICANT2" />
               </Typography>
               <IconButton
                 onClick={() => {
@@ -2158,17 +2157,16 @@ function applicant2({ collectData, LoanCustmerId }) {
                             mb={1}
                             fontWeight={600}
                             color={'rgb(1, 67, 97)'}>
-                            Hinweis:
+                            <Translations text="EASYBAUFI.NOTE" />
                           </Typography>
                           <Typography as="p" color={'rgb(1, 67, 97)'} fontSize={'14px'}>
-                            Sie können einen bestehenden Kunden auswählen oder einen neuen Kunden
-                            anlegen, um ihn als Antragsteller hinzuzufügen
+                            <Translations text="EASYBAUFI.APPLICANT_NOTE_DESCRIPTION" />
                           </Typography>
                         </Box>
                       </Stack>
                       <FormControl fullWidth>
                         <Typography as="p" variant="label3" mb={1}>
-                          Kunde auswählen
+                          <Translations text="EASYBAUFI.SELECT_CUSTOMER" />
                         </Typography>
                         <Autocomplete
                           size="small"
@@ -2190,12 +2188,12 @@ function applicant2({ collectData, LoanCustmerId }) {
                     </Button>
                     <Box ml="auto">
                       <Typography as="p" variant="h6">
-                        Oder
+                        <Translations text="EASYBAUFI.OR" />
                       </Typography>
                     </Box>
                     <Box>
                       <Button variant="outlined" onClick={() => setOpenGeneralCustomer(true)}>
-                        Neuen Kunden anlegen
+                        <Translations text="EASYBAUFI.CREATE_NEW_CUSTOMER" />
                       </Button>
                     </Box>
                   </Stack>

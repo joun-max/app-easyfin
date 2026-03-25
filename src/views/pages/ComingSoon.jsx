@@ -12,7 +12,7 @@ const ComingSoon = () => {
         justifyContent: 'center',
         alignItems: 'center'
       }}>
-      Coming Soon
+      <Translations text="COMMON.COMING_SOON" />
     </div>
   );
 };

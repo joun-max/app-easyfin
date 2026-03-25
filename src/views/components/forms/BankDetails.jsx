@@ -65,10 +65,6 @@ function BankDetails({ submitForms, setSubmitForms }) {
     setOwners(owr);
   }, []);
 
-  useEffect(() => {
-    setFormDirty(!!formik.dirty);
-  }, [formik.dirty]);
-
   React.useEffect(() => {
     if (submitForms) {
       submit();
@@ -87,7 +83,6 @@ function BankDetails({ submitForms, setSubmitForms }) {
   };
   return (
     <form>
-   
       <Grid container spacing={4}>
         <Grid item xs={12} sm={5}>
           <Typography as="label" variant="label1" mb={1}>

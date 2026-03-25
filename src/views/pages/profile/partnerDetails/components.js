@@ -1,7 +1,7 @@
 import { Box, Button, Grid, Stack, Tooltip, Typography, useTheme, Skeleton } from '@mui/material';
 import { Icon } from '@iconify/react';
 import Link from 'next/link';
-
+import Translations from '@/layouts/components/Translations';
 export const InfoCard = ({ title, value, description = undefined, link = false, loading }) => {
   return (
     <div className={`PP-card-container ${value !== 'N/A' ? '' : ''}`}>
@@ -81,9 +81,10 @@ export const CardTitle = ({ title, description }) => {
         {description && (
           <Tooltip
             placement="top"
-            title="Bitte bestätige deine Gewerbeerlaubnis nach §34d Gewerbeordnung mit deiner
-              Registrierungsnummer">
-            <Icon icon="material-symbols:info-outline-rounded" width="20" height="20" />
+            title={
+              <Translations text="ACTIVELIST.OVERVIEW.QUALIFICATION.SECTION_34D_DESCRIPTION" />
+            }>
+            <Icon icon="material-symbols:info-outline-rounded" width={20} height={20} />
           </Tooltip>
         )}
       </Box>
@@ -165,7 +166,7 @@ export const DocumentCard = ({ name, fileName, fileType, fileSize, link, loading
                     strokeWidth={1.1}
                     d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5l5-5m-5-7v12"></path>
                 </svg>
-                Datei anzeigen
+                <Translations text="ACTIVELIST.OVERVIEW.DOCUMENTS.VIEW_FILE" />
               </Button>
             </Link>
           )}

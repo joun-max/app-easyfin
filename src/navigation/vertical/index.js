@@ -3,6 +3,7 @@ import { subject } from '@casl/ability';
 import { sub } from 'date-fns';
 
 const navigation = () => {
+  
   return [
     {
       title: 'MENU.HOME',
@@ -57,7 +58,6 @@ const navigation = () => {
       view: 'ALL',
       subject: AclSubjectEnum.CUSTOMERS
     },
-
     {
       title: 'MENU.BANKS',
       path: '/intermediaries',

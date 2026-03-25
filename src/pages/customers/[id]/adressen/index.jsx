@@ -3,6 +3,7 @@ import { formatAddress, formatAddress2 } from '@/utils/hepler';
 import AddNewAddress from '@/views/components/forms/AddNewAddress';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import Documnet from '@/views/pages/customers/Documnet';
+import Translations from '@/layouts/components/Translations';
 
 import { Icon } from '@iconify/react';
 import {
@@ -103,10 +104,11 @@ function Adressen(props) {
       <CustomerLayout id={props.id}>
         <Stack direction="row" justifyContent="space-between" alignItems="center">
           <Typography as="h5" variant="h5">
-            Adressen
+            <Translations text="CUSTOMERS.ADDRESSES.TITLE" />
           </Typography>
           <Button variant="contained" onClick={handleOpen}>
-            <Icon icon="ic:round-plus" width={25} /> Adresse hinzufügen
+            <Icon icon="ic:round-plus" width={25} />{' '}
+            <Translations text="CUSTOMERS.ADDRESSES.ADD_ADDRESS" />
           </Button>
         </Stack>
 
@@ -147,7 +149,7 @@ function Adressen(props) {
               <Box>
                 <Typography as="p" variant="body1">
                   {' '}
-                  Hauptwohnsitz
+                  <Translations text="CUSTOMERS.ADDRESSES.PRIMARY_RESIDENCE" />
                 </Typography>
               </Box>
             </Stack>
@@ -155,7 +157,7 @@ function Adressen(props) {
             <Typography mb={8}>{formatAddress2(mainAddress)}</Typography>
 
             <Button variant="outlined" onClick={handleOpen}>
-              Bearbeiten{' '}
+              <Translations text="CUSTOMERS.ADDRESSES.EDIT" />
             </Button>
           </Box>
           {addresses &&
@@ -186,7 +188,7 @@ function Adressen(props) {
                       onClick={() => {
                         EditAddress(address);
                       }}>
-                      ändern
+                      <Translations text="CUSTOMERS.ADDRESSES.CHANGE" />
                     </Button>
                   </Box>
                   <IconButton onClick={() => openDeleteAlert(address)}>
@@ -228,8 +230,8 @@ function Adressen(props) {
           save={removeAddress}
           open={deleteAlert}
           close={closeDeleteAlert}
-          title="Sind Sie sicher, dass Sie löschen wollen?"
-          content="Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+          title={<Translations text="CUSTOMERS.ADDRESSES.DELETE_CONFIRM_TITLE" />}
+          content={<Translations text="CUSTOMERS.ADDRESSES.DELETE_CONFIRM_CONTENT" />}
         />
       </CustomerLayout>
       <ToastContainer position="bottom-left" autoClose={5000} />

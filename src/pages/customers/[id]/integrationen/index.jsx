@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import BlauDirect from '@/images/Logo-Ameise-Star.svg';
 import { toast, ToastContainer } from 'react-toastify';
 import { BlauDirektExport } from '@/services/api/private/Intigrations';
+import Translations from '@/layouts/components/Translations';
 
 function Index(props) {
   const [loading, setLoading] = useState(false);
@@ -15,7 +16,6 @@ function Index(props) {
       if (res && res.success) {
         toast.success('Successfully exported the customer data');
       } else {
-        
         if (res && res.data?.error) {
           if (Array.isArray(res?.data?.error?.message)) {
             toast.error(res?.data?.error?.message.join(', '));
@@ -38,7 +38,7 @@ function Index(props) {
       <CustomerLayout id={props.id}>
         <Stack direction="row" justifyContent="space-between" alignItems="center" mb={'2rem'}>
           <Typography as="h5" variant="h5">
-            Integrationen
+            <Translations text="INTEGRATION.TITLE" />
           </Typography>
         </Stack>
         <Grid container spacing={4}>
@@ -64,7 +64,8 @@ function Index(props) {
               </Box>
               <Box>
                 <Button variant="outlined" fullWidth disabled={loading} onClick={exportCustomer}>
-                  Export {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
+                  <Translations text="INTEGRATION.EXPORT" />{' '}
+                  {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
                 </Button>
               </Box>
             </Box>
