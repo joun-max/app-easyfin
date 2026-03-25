@@ -269,7 +269,7 @@ const ClearanceAssign = () => {
         <form onSubmit={formik.handleSubmit}>
           <Box mt={10}>
             <Typography as="h4" variant="h4" mb={8}>
-              Zuweisen{' '}
+              <Translations text="ACTIVELIST.OVERVIEW.CLEARANCE.TITLE" />
             </Typography>
             <FormControl
               sx={{ minWidth: '450px', marginBottom: '1.5rem' }}
@@ -304,7 +304,7 @@ const ClearanceAssign = () => {
               sx={{ minWidth: '450px', marginBottom: '1.5rem' }}
               error={formik.touched.sectionAssigned && Boolean(formik.errors.sectionAssigned)}>
               <Typography as="p" variant="label1" fontWeight={500} mb={1}>
-                What need to be send for clearance?
+                <Translations text="ACTIVELIST.OVERVIEW.CLEARANCE.WHAT_TO_SEND" />
               </Typography>
 
               <FormControlLabel
@@ -315,7 +315,7 @@ const ClearanceAssign = () => {
                     value="DOCUMENT"
                   />
                 }
-                label="Dokumente"
+                label={<Translations text="ACTIVELIST.OVERVIEW.CLEARANCE.DOCUMENTS" />}
               />
               <FormControlLabel
                 control={
@@ -325,7 +325,7 @@ const ClearanceAssign = () => {
                     value="COMPANY"
                   />
                 }
-                label="Unternehmen"
+                label={<Translations text="ACTIVELIST.OVERVIEW.CLEARANCE.COMPANY" />}
               />
 
               <FormHelperText error>
@@ -336,7 +336,7 @@ const ClearanceAssign = () => {
           <Box mb={5}>
             <FormControl fullWidth>
               <Typography as="p" variant="label1" fontWeight={500} mb={1}>
-                Hinweis für den geschäftsführenden Gesellschafter
+                <Translations text="ACTIVELIST.OVERVIEW.CLEARANCE.NOTE_FOR_MANAGER" />
               </Typography>
               <TextField
                 name="message"

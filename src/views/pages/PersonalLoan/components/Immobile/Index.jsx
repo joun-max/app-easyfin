@@ -2,6 +2,7 @@ import { childrenBelongTo } from '@/utils/LoanAppEnums';
 import DatePickerField from '@/views/components/atom/DatePickerField';
 import { AreaField, EuroField } from '@/views/components/atom/Fields';
 import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
+import Translations from '@/layouts/components/Translations';
 import {
   Box,
   Button,
@@ -97,14 +98,16 @@ function Immobile({ formik }) {
         }}>
         <Stack spacing={1.5}>
           <Typography fontWeight={600} variant="h6">
-            Immobilienvermögen
+            <Translations text="EASYCREDIT.REAL_ESTATE_ASSETS" />
           </Typography>
 
-          <Typography variant="body1">Sind eigene Immobilien vorhanden?</Typography>
+          <Typography variant="body1">
+            <Translations text="EASYCREDIT.HAS_REAL_ESTATE" />
+          </Typography>
 
           <Stack direction="row" spacing={2} alignItems="center">
             <Button variant="contained" size="small" onClick={addNewProperty}>
-              Immobilie erfassen
+              <Translations text="EASYCREDIT.ADD_REAL_ESTATE" />
             </Button>
 
             <Link
@@ -115,7 +118,7 @@ function Immobile({ formik }) {
                 color: 'primary.main'
               }}
               onClick={removeAllProperty}>
-              Keine Immobilien vorhanden
+              <Translations text="EASYCREDIT.NO_REAL_ESTATE" />
             </Link>
           </Stack>
         </Stack>
@@ -136,10 +139,13 @@ function Immobile({ formik }) {
                   }}>
                   <Stack spacing={1.5}>
                     <Typography fontWeight={600} variant="h6">
-                      Darlehen
+                      <Translations text="EASYCREDIT.LOANS" />
                     </Typography>
 
-                    <Typography variant="body1">Existieren Immobilienfinanzierungen?</Typography>
+                    <Typography variant="body1">
+                      {' '}
+                      <Translations text="EASYCREDIT.HAS_PROPERTY_LOANS" />
+                    </Typography>
 
                     <Stack direction="row" spacing={2} alignItems="center">
                       <Button
@@ -156,7 +162,7 @@ function Immobile({ formik }) {
                             fill="currentColor"
                             d="M18 12.998h-5v5a1 1 0 0 1-2 0v-5H6a1 1 0 0 1 0-2h5v-5a1 1 0 0 1 2 0v5h5a1 1 0 0 1 0 2"></path>
                         </svg>
-                        Darlehen
+                        <Translations text="EASYCREDIT.ADD_LOAN" />
                       </Button>
 
                       <Link
@@ -167,7 +173,7 @@ function Immobile({ formik }) {
                           color: 'primary.main'
                         }}
                         onClick={() => removeAllLoans(i)}>
-                        Keine Darlehen vorhanden
+                        <Translations text="EASYCREDIT.NO_LOANS" />
                       </Link>
                     </Stack>
                   </Stack>
@@ -216,7 +222,9 @@ const Property = ({ deleteProperty, formik, i }) => {
       <Box>
         <Stack direction={'row'} justifyContent={'space-between'}>
           <Box>
-            <Typography variant="label1">Immobile</Typography>
+            <Typography variant="label1">
+              <Translations text="EASYCREDIT.PROPERTY" />
+            </Typography>
           </Box>
           <Box>
             <IconButton size="small" onClick={deleteProperty}>
@@ -237,23 +245,37 @@ const Property = ({ deleteProperty, formik, i }) => {
         <Stack direction="row" gap={2}>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Art der Immobilie</FormLabel>
+              <FormLabel className="form-label">
+                {' '}
+                <Translations text="EASYCREDIT.PROPERTY_TYPE" />
+              </FormLabel>
               <Select
                 size="small"
                 name={propertyType}
                 value={getIn(formik.values, propertyType)}
                 onChange={formik.handleChange}>
-                <MenuItem value="EIGENTUMSWOHNUNG">Eigentumswohnung</MenuItem>
-                <MenuItem value="EINFAMILIENHAUS">Einfamilienhaus</MenuItem>
-                <MenuItem value="MEHRFAMILIENHAUS">Mehrfamilienhaus</MenuItem>
-                <MenuItem value="BUEROGEBAEUDE">Bürogebäude</MenuItem>
+                <MenuItem value="EIGENTUMSWOHNUNG">
+                  <Translations text="EASYCREDIT.PROPERTY_TYPE_CONDO" />
+                </MenuItem>
+
+                <MenuItem value="EINFAMILIENHAUS">
+                  <Translations text="EASYCREDIT.PROPERTY_TYPE_SINGLE_FAMILY" />
+                </MenuItem>
+
+                <MenuItem value="MEHRFAMILIENHAUS">
+                  <Translations text="EASYCREDIT.PROPERTY_TYPE_MULTI_FAMILY" />
+                </MenuItem>
+
+                <MenuItem value="BUEROGEBAEUDE">
+                  <Translations text="EASYCREDIT.PROPERTY_TYPE_OFFICE" />
+                </MenuItem>
               </Select>
             </FormControl>
           </Box>
           <Box>
             <FormControl>
               <FormLabel className="form-label">
-                Bezeichnung zur Identifikation (z.B. Straße)
+                <Translations text="EASYCREDIT.PROPERTY_DESIGNATION" />
               </FormLabel>
               <TextField
                 size="small"
@@ -265,7 +287,9 @@ const Property = ({ deleteProperty, formik, i }) => {
           </Box>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Wert der Immobilie</FormLabel>
+              <FormLabel className="form-label">
+                <Translations text="EASYCREDIT.PROPERTY_VALUE" />
+              </FormLabel>
               <EuroField
                 name={value}
                 value={getIn(formik.values, value)}
@@ -276,14 +300,20 @@ const Property = ({ deleteProperty, formik, i }) => {
           <Box sx={{ marginLeft: 'auto' }}>
             {formik.values?.isSecondApplicant !== false && (
               <FormControl>
-                <FormLabel className="form-label">Antragsteller</FormLabel>
+                <FormLabel className="form-label">
+                  {' '}
+                  <Translations text="EASYCREDIT.APPLICANT" />
+                </FormLabel>
                 <MuiToggleButton
                   value={getIn(formik.values, belongsToApplicant)}
                   onChange={(e) => formik.setFieldValue(belongsToApplicant, e)}
                   options={[
                     { value: childrenBelongTo?.FIRST_APPLICANT?.value, label: '1' },
                     { value: childrenBelongTo?.SECOND_APPLICANT?.value, label: '2' },
-                    { value: childrenBelongTo?.BOTH?.value, label: 'Beide' }
+                    {
+                      value: childrenBelongTo?.BOTH?.value,
+                      label: <Translations text="EASYCREDIT.BOTH" />
+                    }
                   ]}
                 />
               </FormControl>
@@ -295,7 +325,9 @@ const Property = ({ deleteProperty, formik, i }) => {
         <Stack direction="row" gap={2}>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Nebenkosten</FormLabel>
+              <FormLabel className="form-label">
+                <Translations text="EASYCREDIT.ADDITIONAL_COSTS" />
+              </FormLabel>
               <EuroField
                 name={monthlyAdditionalCosts}
                 value={getIn(formik.values, monthlyAdditionalCosts)}
@@ -305,7 +337,10 @@ const Property = ({ deleteProperty, formik, i }) => {
           </Box>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Gesamte Wohnfläche</FormLabel>
+              <FormLabel className="form-label">
+                {' '}
+                <Translations text="EASYCREDIT.TOTAL_LIVING_AREA" />
+              </FormLabel>
               <AreaField
                 name={livingArea}
                 value={getIn(formik.values, livingArea)}
@@ -315,7 +350,10 @@ const Property = ({ deleteProperty, formik, i }) => {
           </Box>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Wie wird die Immobilie genutzt?</FormLabel>
+              <FormLabel className="form-label">
+                {' '}
+                <Translations text="EASYCREDIT.PROPERTY_USAGE" />
+              </FormLabel>
               <RadioGroup
                 row
                 aria-labelledby="demo-radio-buttons-group-label"
@@ -323,12 +361,20 @@ const Property = ({ deleteProperty, formik, i }) => {
                 name={usageType}
                 value={getIn(formik.values, usageType)}
                 onChange={formik.handleChange}>
-                <FormControlLabel value="EIGENGENUTZT" control={<Radio />} label=" Eigengenutzt " />
-                <FormControlLabel value="VERMIETET" control={<Radio />} label=" Vermietet " />
+                <FormControlLabel
+                  value="EIGENGENUTZT"
+                  control={<Radio />}
+                  label={<Translations text="EASYCREDIT.USAGE_SELF" />}
+                />
+                <FormControlLabel
+                  value="VERMIETET"
+                  control={<Radio />}
+                  label={<Translations text="EASYCREDIT.USAGE_RENTED" />}
+                />
                 <FormControlLabel
                   value="EIGENGENUTZT_UND_VERMIETET"
                   control={<Radio />}
-                  label="Beides"
+                  label={<Translations text="EASYCREDIT.USAGE_BOTH" />}
                 />
               </RadioGroup>
             </FormControl>
@@ -338,7 +384,9 @@ const Property = ({ deleteProperty, formik, i }) => {
             <>
               <Box ml={'auto'}>
                 <FormControl>
-                  <FormLabel className="form-label">Mieteinnahmen (kalt)</FormLabel>
+                  <FormLabel className="form-label">
+                    <Translations text="EASYCREDIT.COLD_RENT_INCOME" />
+                  </FormLabel>
                   <EuroField
                     name={coldRentMonthly}
                     value={getIn(formik.values, coldRentMonthly)}
@@ -348,8 +396,11 @@ const Property = ({ deleteProperty, formik, i }) => {
               </Box>
               <Box>
                 <FormControl>
-                  <Tooltip title="Bezeichnet die Mieteinnahmen laut Mietvertrag">
-                    <FormLabel className="form-label">Gesamtmieteinnahmen </FormLabel>
+                  <Tooltip title={<Translations text="EASYCREDIT.RENT_TOOLTIP" />}>
+                    <FormLabel className="form-label">
+                      {' '}
+                      <Translations text="EASYCREDIT.TOTAL_RENT_INCOME" />{' '}
+                    </FormLabel>
                   </Tooltip>
                   <EuroField
                     name={warmRentMonthly}
@@ -363,7 +414,10 @@ const Property = ({ deleteProperty, formik, i }) => {
           {getIn(formik.values, usageType) === 'EIGENGENUTZT_UND_VERMIETET' && (
             <Box>
               <FormControl>
-                <FormLabel className="form-label">Vermietete Wohnfläche</FormLabel>
+                <FormLabel className="form-label">
+                  {' '}
+                  <Translations text="EASYCREDIT.RENTED_LIVING_AREA" />
+                </FormLabel>
                 <AreaField
                   name={rentedLivingArea}
                   value={getIn(formik.values, rentedLivingArea)}
@@ -389,7 +443,9 @@ const Loan = ({ formik, i, pi, deleteLoan }) => {
       <Box>
         <Stack direction={'row'} justifyContent={'space-between'}>
           <Box>
-            <Typography variant="label1">Darlehen {i + 1}</Typography>
+            <Typography variant="label1">
+              <Translations text="EASYCREDIT.LOAN" /> {i + 1}
+            </Typography>
           </Box>
           <Box>
             <IconButton size="small" onClick={deleteLoan}>
@@ -410,7 +466,10 @@ const Loan = ({ formik, i, pi, deleteLoan }) => {
         <Stack direction={'row'} gap={2}>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Rate</FormLabel>
+              <FormLabel className="form-label">
+                {' '}
+                <Translations text="EASYCREDIT.INSTALLMENT" />
+              </FormLabel>
               <EuroField
                 name={monthlyRate}
                 value={getIn(formik.values, monthlyRate)}
@@ -420,7 +479,9 @@ const Loan = ({ formik, i, pi, deleteLoan }) => {
           </Box>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Restschuld</FormLabel>
+              <FormLabel className="form-label">
+                <Translations text="EASYCREDIT.REMAINING_DEBT" />
+              </FormLabel>
               <EuroField
                 name={remainingDebt}
                 value={getIn(formik.values, remainingDebt)}
@@ -430,7 +491,9 @@ const Loan = ({ formik, i, pi, deleteLoan }) => {
           </Box>
           <Box>
             <FormControl>
-              <FormLabel className="form-label">Zinsbindung bis</FormLabel>
+              <FormLabel className="form-label">
+                <Translations text="EASYCREDIT.FIXED_INTEREST_UNTIL" />
+              </FormLabel>
               <DatePickerField
                 name={interestFixedUntil}
                 value={getIn(formik.values, interestFixedUntil)}

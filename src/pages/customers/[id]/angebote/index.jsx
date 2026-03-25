@@ -116,19 +116,23 @@ function index(props) {
           <CustomerLayout id={props.id}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" mb={4}>
               <Typography as="h5" variant="h5">
-                Angebote
+                <Translations text="OFFERS.TITLE" />
               </Typography>
               <Button variant="contained" onClick={() => setShow(true)}>
                 <Icon icon="ic:round-plus" width={25} />
-                Neue Berechnung starten
+                <Translations text="OFFERS.START_NEW_CALCULATION" />
               </Button>
             </Stack>
             <TableContainer component={Paper} sx={{ minHeight: '40vh' }}>
               <Table sx={{ minWidth: 650 }} aria-label="simple table">
                 <TableHead>
                   <TableRow>
-                    <TableCell>CaseId</TableCell>
-                    <TableCell>NAME</TableCell>
+                    <TableCell>
+                      <Translations text="OFFERS.START_NEW_CALCULATION" />
+                    </TableCell>
+                    <TableCell>
+                      <Translations text="OFFERS.NAME" />
+                    </TableCell>
                     <TableCell>
                       <Translations text="COMMON.PURPOSE" />
                     </TableCell>
@@ -216,7 +220,7 @@ function index(props) {
             <Box sx={{ backgroundColor: '#eee', padding: '10px' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="center">
                 <Typography as="h5" variant="h5">
-                  Angebote
+                  <Translations text="OFFERS.TITLE" />
                 </Typography>
                 <Button variant="outlined" onClick={() => setShow(false)}>
                   <Translations text="COMMON.BACK" />
@@ -411,13 +415,11 @@ function index(props) {
         </>
       )}
       <DialogAlert
-        title="Sind Sie sicher, dass Sie dies löschen wollen?"
-        subtitle={
-          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
-        }
+        title={<Translations text="OFFERS.DELETE_TITLE" />}
+        subtitle={<Translations text="OFFERS.DELETE_SUBTITLE" />}
         open={deleteConfermation}
         close={() => handleOpenDeleteConfirmation(false)}
-        primaryBtnText={'WEITER'}
+        primaryBtnText={<Translations text="OFFERS.CONTINUE" />}
         action={() => deleteApp(activeRow.id)}
       />
       <ToastContainer position="bottom-left" />

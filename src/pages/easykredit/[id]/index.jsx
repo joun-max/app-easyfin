@@ -123,7 +123,10 @@ function Index() {
                 'aria-labelledby': 'basic-button'
               }
             }}>
-            <MenuItem onClick={exportToEuropace}>Export to Europace</MenuItem>
+            <MenuItem onClick={exportToEuropace}>
+              {' '}
+              <Translations text="LOAN_APPLICATION.EXPORT_TO_EUROPACE" />
+            </MenuItem>
 
             <Link href={`/easybaufi/${id}/export/list`} style={{ display: 'block' }}>
               <MenuItem
@@ -223,7 +226,7 @@ function Index() {
                 height="18px"
                 style={{ marginRight: '8px' }}
               />{' '}
-              <Translations text="ARCHIVE" />
+              <Translations text="LOAN_APPLICATION.ARCHIVE" />
             </MenuItem>
             <MenuItem
               sx={{ color: '#f00', paddingLeft: '0.6rem' }}
@@ -232,7 +235,7 @@ function Index() {
                 handleClose();
               }}>
               <Icon icon="tabler:trash" width="18px" height="18px" style={{ marginRight: '8px' }} />{' '}
-              <Translations text="DELETE" />
+              <Translations text="LOAN_APPLICATION.DELETE" />
             </MenuItem>
           </Menu>
         </Box>

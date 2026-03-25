@@ -21,7 +21,7 @@ import { FormatNumber } from '@/utils/Formator';
 import { finPurposeTypeMap, formatPhoneNumber, propertyTypeMap } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
-
+import Translations from '@/layouts/components/Translations';
 const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
   let rawData = details?.rawLead;
@@ -63,7 +63,7 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
       if (rawData?.personData?.address?.ort && rawData?.personData?.address?.plz) {
         sentData?.data?.addresses.push({
           type: 'SONSTIGES',
-          street:'',
+          street: '',
           city: rawData?.city,
           zipCode: rawData?.plz,
           country: 'DE',
@@ -139,7 +139,10 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
           </Typography>
         </Box>
         <Box ml="auto">
-          <Typography as="p">Source</Typography>
+          <Typography as="p">
+            {' '}
+            <Translations text="LEADS.HAUSKAUF_DETAILS.SOURCE" />
+          </Typography>
           <Typography as="p" variant="label1">
             {details?.source}
           </Typography>
@@ -149,20 +152,24 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
         {!details?.customerId && (
           <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
-            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} />{' '}
+            <Translations text="LEADS.HAUSKAUF_DETAILS.CREATE_CUSTOMER" />{' '}
             {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
           </Button>
         )}
 
         <Button variant="contained" size="small" onClick={createApplication}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
+          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} />{' '}
+          <Translations text="LEADS.HAUSKAUF_DETAILS.CREATE_APPLICATION" />
         </Button>
       </Stack>
 
       <Grid container spacing={4} component={Paper}>
         <Grid item xs={12} sm={6}>
           <Card sx={{ background: 'transaparent', boxShadow: 'unset' }}>
-            <CardHeader title="Personen- und Kontaktdaten" />
+            <CardHeader
+              title={<Translations text="LEADS.HAUSKAUF_DETAILS.PERSON_CONTACT_DATA" />}
+            />
             <CardContent>
               <TableContainer
                 component={Paper}
@@ -172,12 +179,15 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
                 }}>
                 <Table size="small">
                   <RowData
-                    label="Name"
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.NAME" />}
                     value={`${salutation(rawData?.personData?.salutation)} ${rawData?.personData?.firstName} ${rawData?.personData?.lastName}`}
                   />
-                  <RowData label="E-mail" value={`${rawData?.personData?.email}`} />
                   <RowData
-                    label="Telefonnummer"
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.EMAIL" />}
+                    value={`${rawData?.personData?.email}`}
+                  />
+                  <RowData
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.PHONE" />}
                     value={formatPhoneNumber(rawData?.personData?.phone)}
                   />
                   {/* <RowData
@@ -187,9 +197,18 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
 
                   {/* <RowData label="Address" value={``} /> */}
                   {/* <RowData label="Hausnummer" value={rawData?.personData?.address?.houseNo} /> */}
-                  <RowData label="Ort" value={rawData?.city} />
-                  <RowData label="Staat" value={rawData?.state} />
-                  <RowData label="Postleitzahl" value={rawData?.plz} />
+                  <RowData
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.CITY" />}
+                    value={rawData?.city}
+                  />
+                  <RowData
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.STATE" />}
+                    value={rawData?.state}
+                  />
+                  <RowData
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.POSTAL_CODE" />}
+                    value={rawData?.plz}
+                  />
                 </Table>
               </TableContainer>
             </CardContent>
@@ -197,7 +216,7 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Card sx={{ background: 'transaparent', boxShadow: 'unset' }}>
-            <CardHeader title="Objekt" />
+            <CardHeader title={<Translations text="LEADS.HAUSKAUF_DETAILS.OBJECT" />} />
             <CardContent>
               <TableContainer
                 component={Paper}
@@ -207,28 +226,28 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
                 }}>
                 <Table size="small">
                   <RowData
-                    label={'Verwendungszweck'}
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.PURPOSE" />}
                     value={rawData?.finPurpose ? finPurposeTypeMap(rawData?.finPurpose) : ''}
                   />
                   <RowData
-                    label={'Art der Immobilie'}
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.PROPERTY_TYPE" />}
                     value={rawData?.objectType ? propertyTypeMap(rawData?.objectType) : ''}
                   />
                   {/* <RowData label={'Art der Nutzung'} value={rawData?.typeOfUse} /> */}
                   <RowData
-                    label={'Kaufpreis des Objekts'}
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.PURCHASE_PRICE" />}
                     value={
                       rawData?.purchasePrice ? `${FormatNumber(rawData?.purchasePrice)} €` : ''
                     }
                   />
                   <RowData
-                    label={'Eigenkapital'}
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.EQUITY" />}
                     value={
                       rawData?.equityCapital ? `${FormatNumber(rawData?.equityCapital)} €` : ''
                     }
                   />
                   <RowData
-                    label={'Mit Modernisierungskosten'}
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.MODERNIZATION_COST" />}
                     value={
                       rawData?.equityCapital ? `${FormatNumber(rawData?.modernizationCost)} €` : ''
                     }
@@ -241,7 +260,7 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
 
         <Grid item xs={12} sm={6}>
           <Card sx={{ background: 'transaparent', boxShadow: 'unset' }}>
-            <CardHeader title="Einkommen" />
+            <CardHeader title={<Translations text="LEADS.HAUSKAUF_DETAILS.INCOME" />} />
             <CardContent>
               <TableContainer
                 component={Paper}
@@ -250,17 +269,23 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
                     '0px 0px 5px 2px rgba(51, 48, 60, 0.03),0px 3px 4px 0px rgba(51, 48, 60, 0.02),0px 1px 3px 2px rgba(51, 48, 60, 0.01) !important'
                 }}>
                 <Table size="small">
-                  <RowData label="Berufsgruppe" value={rawData?.employment} />
                   <RowData
-                    label="Netto-Einkommen"
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.EMPLOYMENT_GROUP" />}
+                    value={rawData?.employment}
+                  />
+                  <RowData
+                    label={<Translations text="LEADS.HAUSKAUF_DETAILS.NET_INCOME" />}
                     value={rawData?.netIncome ? `${FormatNumber(rawData?.netIncome)} €` : ''}
                   />
 
                   {rawData?.numberOfhousehold > 1 && (
                     <>
-                      <RowData label="Berufsgruppe Partner" value={rawData?.partnerProfessiom} />
                       <RowData
-                        label="Netto-Einkommen Partner"
+                        label={<Translations text="LEADS.HAUSKAUF_DETAILS.PARTNER_EMPLOYMENT" />}
+                        value={rawData?.partnerProfessiom}
+                      />
+                      <RowData
+                        label={<Translations text="LEADS.HAUSKAUF_DETAILS.PARTNER_NET_INCOME" />}
                         value={
                           rawData?.partnerNetIncome
                             ? `${FormatNumber(rawData?.partnerNetIncome)} €`

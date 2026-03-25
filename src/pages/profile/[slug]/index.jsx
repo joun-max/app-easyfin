@@ -144,7 +144,7 @@ function Profile({ role }) {
                   header="Provision"
                   expanded={expanded}
                   handleChange={handleAccordianChange}>
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={3}>
@@ -153,7 +153,7 @@ function Profile({ role }) {
                   header="Rechte"
                   expanded={expanded}
                   handleChange={handleAccordianChange}>
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={4}>
@@ -162,7 +162,7 @@ function Profile({ role }) {
                   header="Handel"
                   expanded={expanded}
                   handleChange={handleAccordianChange}>
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel>
               <CustomTabPanel value={value} index={5}>
@@ -171,7 +171,7 @@ function Profile({ role }) {
                   header="Informationen"
                   expanded={expanded}
                   handleChange={handleAccordianChange}>
-                  <Typography variant="h4">Coming soon</Typography>
+                  <Typography variant="h4"><Translations text="COMMON.COMING_SOON" /></Typography>
                 </AccordianComp>
               </CustomTabPanel> */}
               {/* <CustomTabPanel value={value} index={1}>

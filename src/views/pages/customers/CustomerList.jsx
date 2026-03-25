@@ -1470,7 +1470,7 @@ const headCells = [
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: 'Kunde Type',
+    label: <Translations text="COMMON.TYPE" />,
     width: '120px',
     position: {}
   },

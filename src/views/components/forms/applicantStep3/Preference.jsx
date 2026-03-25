@@ -47,7 +47,6 @@ function Preference({ submitForms, setSubmitForms }) {
       ? applicantData?.financeRequirement?.preferences
       : initialState,
     onSubmit: (values) => {
-    
       if (submitForms) {
         setApplicantData((prevState) => ({
           ...prevState,
@@ -313,7 +312,7 @@ function Preference({ submitForms, setSubmitForms }) {
             <Translations text="PREFERENCE.RATE_AMOUNT_DETAILS" />
           </Typography>
           <Typography as="p" variant="label3" my={2}>
-            <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.QUESTION" />
+            <Translations text="PREFERENCE.RATE_AMOUNT_QUESTION.QUESTION" />
           </Typography>
           <RadioGroup
             value={formik.values?.financingDetailsReferences?.installmentAmount?.['@type']}
@@ -328,7 +327,7 @@ function Preference({ submitForms, setSubmitForms }) {
                   sx={{ padding: '0px' }}
                 />
                 <Typography as="span" variant="subtitle2">
-                  <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.RADIO1" />
+                  <Translations text="PREFERENCE.RATE_AMOUNT_QUESTION.RADIO1" />
 
                   <CsTextFieldXS
                     type="number"
@@ -374,7 +373,7 @@ function Preference({ submitForms, setSubmitForms }) {
                   sx={{ padding: '0px' }}
                 />
                 <Typography as="span" variant="subtitle2">
-                  <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.RADIO2" />
+                  <Translations text="PREFERENCE.RATE_AMOUNT_QUESTION.RADIO2" />
                 </Typography>
               </Typography>
               <Typography as="label">
@@ -384,7 +383,7 @@ function Preference({ submitForms, setSubmitForms }) {
                   sx={{ padding: '0px' }}
                 />
                 <Typography as="span" variant="subtitle2">
-                  <Translations text="PREFERENCE.RATE__AMOUNT_QUESTION.RADIO3" />
+                  <Translations text="PREFERENCE.RATE_AMOUNT_QUESTION.RADIO3" />
                 </Typography>
               </Typography>
               <Typography as="label">
@@ -894,7 +893,7 @@ function Preference({ submitForms, setSubmitForms }) {
         </Grid>
         <Grid item xs={12} sm={6}>
           <Typography as="p" variant="body1" mb={2}>
-            <Translations text="PREFERENCE.OTHER_PREFENCE" />
+            <Translations text="PREFERENCE.OTHER_PREFERENCE" />
           </Typography>
           <CsTextAreaSM
             fullWidth

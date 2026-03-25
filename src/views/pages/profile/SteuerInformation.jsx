@@ -108,7 +108,7 @@ const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext
       <Grid container spacing={4}>
         <Grid item xs={12} sm={12} md={6}>
           <Typography as="label" display="block">
-            Steuer ID
+            <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.TAX_ID" />
           </Typography>
           <FormControl fullWidth>
             <CsTextField
@@ -124,7 +124,7 @@ const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext
         </Grid>
         <Grid item xs={12} sm={12} md={6}>
           <Typography as="label" display="block">
-            Unternehmensform
+            <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.COMPANY_TYPE" />
           </Typography>
           <FormControl size="small" fullWidth>
             <Select
@@ -181,7 +181,7 @@ const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext
         </Grid>
         <Grid item xs={12} sm={12} md={6}>
           <Typography as="label" display="block">
-            Empfehlung von
+            <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.RECOMMENDED_BY" />
           </Typography>
           <FormControl fullWidth>
             <CsTextField
@@ -197,7 +197,7 @@ const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext
         </Grid>
         <Grid item xs={12}>
           <Typography as="label" display="block">
-            Gibt es Beteiligungen von Versicherungen von mehr als 10% an deinem Unternehmen?
+            <Translations text="ACTIVELIST.OVERVIEW.COMPANY_INFO.INSURANCE_INVOLVEMENT" />
           </Typography>
           <FormControl fullWidth>
             <RadioGroup

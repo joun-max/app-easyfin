@@ -459,7 +459,7 @@ function Overview(props) {
           </Stack>
         </Box>
         <Typography as="h4" variant="h4" my={8}>
-          Übersicht
+          <Translations text="CUSTOMERS.OVERVIEW.TITLE" />
         </Typography>
         <Box sx={{ border: '1px solid #ccc', borderRadius: '4px' }}>
           <ErrorBoundary>
@@ -527,9 +527,11 @@ function Overview(props) {
                   )}
                 </ErrorBoundary>
               </Typography>
-              <Typography my={6}>Hauptwohnsitz:</Typography>
+              <Typography my={6}>
+                <Translations text="CUSTOMERS.OVERVIEW.MAIN_RESIDENCE" />:
+              </Typography>
               <Typography mb={2} variant="label1">
-                {!isMainaddress && 'Kein Hauptwohnsitz'}
+                {!isMainaddress && <Translations text="CUSTOMERS.OVERVIEW.NO_MAIN_RESIDENCE" />}
                 {isMainaddress?.street} {isMainaddress?.address1}
               </Typography>
               <Typography mb={2} variant="label1">
@@ -550,7 +552,10 @@ function Overview(props) {
                     gap: '10px'
                   }}>
                   <Icon icon="raphael:chat" width={25} />
-                  <Typography>per Sie</Typography>
+                  <Typography>
+                    {' '}
+                    <Translations text="CUSTOMERS.OVERVIEW.PER_YOU" />
+                  </Typography>
                 </Box>
                 {overview?.data?.dob && (
                   <Box
@@ -571,7 +576,9 @@ function Overview(props) {
                   </Box>
                 )}
               </Stack>
-              <Typography mt={8}>Verträge:</Typography>
+              <Typography mt={8}>
+                <Translations text="CUSTOMERS.OVERVIEW.CONTRACTS_COUNT" />:
+              </Typography>
               <Stack
                 direction="row"
                 justifyContent="space-between"
@@ -595,7 +602,9 @@ function Overview(props) {
             </Grid>
             <Grid item xs={12} sm={6}>
               <Box mb={6}>
-                <Typography>Vermittler:</Typography>
+                <Typography>
+                  <Translations text="CUSTOMERS.OVERVIEW.BROKER" />:
+                </Typography>
                 {overview?.data?.mediator ? (
                   <Typography variant="h6">
                     {overview?.data?.mediator?.profileId?.profileId}{' '}
@@ -608,36 +617,53 @@ function Overview(props) {
                     <Chip label="Betreuer" color="primary" sx={{ marginLeft: '.85rem' }} />
                   </Typography>
                 ) : (
-                  'Kein Vermittler'
+                  <Translations text="CUSTOMERS.OVERVIEW.NO_BROKER" />
                 )}
               </Box>
               <Box mb={6}>
                 <Typography>
-                  {overview?.data?.['@type'] === 'GENERAL' ? 'Geburtsdatum' : 'Ursprungsdatum'}:
+                  {overview?.data?.['@type'] === 'GENERAL' ? (
+                    <Translations text="CUSTOMERS.OVERVIEW.DATE_OF_BIRTH" />
+                  ) : (
+                    'Ursprungsdatum'
+                  )}
+                  :
                 </Typography>
                 {overview?.data?.['@type'] === 'GENERAL' && (
                   <Typography variant="h6">
-                    {overview?.data?.dob
-                      ? moment(overview?.data?.dob).format('DD.MM.YYYY')
-                      : 'Kein Geburtsdatum'}
+                    {overview?.data?.dob ? (
+                      moment(overview?.data?.dob).format('DD.MM.YYYY')
+                    ) : (
+                      <Translations text="CUSTOMERS.OVERVIEW.NO_DATE_OF_BIRTH" />
+                    )}
                   </Typography>
                 )}
                 {overview?.data?.['@type'] === 'BUSINESS' && (
                   <Typography variant="h6">
-                    {overview?.data?.origin
-                      ? moment(overview?.data?.origin).format('DD.MM.YYYY')
-                      : 'Kein Geburtsdatum'}
+                    {overview?.data?.origin ? (
+                      moment(overview?.data?.origin).format('DD.MM.YYYY')
+                    ) : (
+                      <Translations text="CUSTOMERS.OVERVIEW.NO_DATE_OF_BIRTH" />
+                    )}
                   </Typography>
                 )}
               </Box>
               <Box mb={6}>
-                <Typography>Beruf:</Typography>
+                <Typography>
+                  <Translations text="CUSTOMERS.OVERVIEW.PROFESSION" />:
+                </Typography>
                 <Typography variant="h6">
-                  {overview?.data?.profession ? overview?.data?.profession : 'Kein beruf'}
+                  {overview?.data?.profession ? (
+                    overview?.data?.profession
+                  ) : (
+                    <Translations text="CUSTOMERS.OVERVIEW.NO_PROFESSION" />
+                  )}
                 </Typography>
               </Box>
               <Box mb={6}>
-                <Typography>Staatsangehörigkeit:</Typography>
+                <Typography>
+                  <Translations text="CUSTOMERS.OVERVIEW.NATIONALITY" />:
+                </Typography>
                 <Typography variant="h6">
                   {overview?.data?.nationality && getCountryName(overview?.data?.nationality, 2)}
                 </Typography>
@@ -646,7 +672,7 @@ function Overview(props) {
                 <Box sx={{ display: 'flex', justifyContent: 'end' }}>
                   <Button variant="outlined" onClick={handleEditOpen}>
                     <Icon icon="tabler:edit" width={20} style={{ marginRight: '8px' }} />
-                    Bearbeiten
+                    <Translations text="CUSTOMERS.OVERVIEW.EDIT" />
                   </Button>
                 </Box>
               </Box>
@@ -656,9 +682,12 @@ function Overview(props) {
 
         <Box>
           <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
-            <Typography variant="h5">Beziehung</Typography>
+            <Typography variant="h5">
+              <Translations text="CUSTOMERS.OVERVIEW.RELATIONSHIP" />
+            </Typography>
             <Button variant="contained" onClick={openRelationShip}>
-              <Icon icon="ic:round-plus" width={25} /> Neues Beziehung
+              <Icon icon="ic:round-plus" width={25} />{' '}
+              <Translations text="CUSTOMERS.OVERVIEW.NEW_RELATIONSHIP" />
             </Button>
           </Stack>
           {((overview?.data?.relationships && overview?.data?.relationships.length === 0) ||
@@ -673,7 +702,9 @@ function Overview(props) {
                 justifyContent: 'center',
                 alignItems: 'center'
               }}>
-              <Typography>Diesem Kunden wurde keine Beziehung hinzugefügt</Typography>
+              <Typography>
+                <Translations text="CUSTOMERS.OVERVIEW.NO_RELATIONSHIP" />
+              </Typography>
             </Box>
           )}
           {overview?.data?.relationships && overview?.data?.relationships.length > 0 && (
@@ -743,9 +774,13 @@ function Overview(props) {
 
         <Box>
           <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
-            <Typography variant="h5">Tag</Typography>
+            <Typography variant="h5">
+              {' '}
+              <Translations text="CUSTOMERS.OVERVIEW.TAG" />
+            </Typography>
             <Button variant="contained">
-              <Icon icon="ic:round-plus" width={25} /> Neues Tag hinzufügen
+              <Icon icon="ic:round-plus" width={25} />{' '}
+              <Translations text="CUSTOMERS.OVERVIEW.ADD_NEW_TAG" />
             </Button>
           </Stack>
           <Box
@@ -758,15 +793,21 @@ function Overview(props) {
               justifyContent: 'center',
               alignItems: 'center'
             }}>
-            <Typography>Für diesen Kunden wurden noch keine Tags erstellt.</Typography>
+            <Typography>
+              <Translations text="CUSTOMERS.OVERVIEW.NO_TAG" />
+            </Typography>
           </Box>
         </Box>
 
         <Box>
           <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
-            <Typography variant="h5">Notizen</Typography>
+            <Typography variant="h5">
+              {' '}
+              <Translations text="CUSTOMERS.OVERVIEW.NOTES" />
+            </Typography>
             <Button variant="contained">
-              <Icon icon="ic:round-plus" width={25} /> Notiz hinzufügen
+              <Icon icon="ic:round-plus" width={25} />{' '}
+              <Translations text="CUSTOMERS.OVERVIEW.ADD_NOTE" />
             </Button>
           </Stack>
           <Box
@@ -779,7 +820,9 @@ function Overview(props) {
               justifyContent: 'center',
               alignItems: 'center'
             }}>
-            <Typography>Für diesen Kunden wurden noch keine Notizen erstellt.</Typography>
+            <Typography>
+              <Translations text="CUSTOMERS.OVERVIEW.NO_NOTES" />
+            </Typography>
           </Box>
         </Box>
       </CustomerLayout>

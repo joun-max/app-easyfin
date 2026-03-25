@@ -1,10 +1,10 @@
 import { Stack, Box, Typography, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-
+import Translations from '@/layouts/components/Translations';
 const incomeItems = [
   {
     name: 'secondaryActivityIncome',
-    label: 'Einkünfte aus Nebentätigkeit',
+    label: <Translations text="EASYCREDIT.SIDE_INCOME" />,
     initialState: {
       activityStartDate: '',
       monthlyAmount: '',
@@ -13,7 +13,7 @@ const incomeItems = [
   },
   {
     name: 'permanentAdditionalPensions',
-    label: 'Unbefristete Zusatzrente',
+    label: <Translations text="EASYCREDIT.PERMANENT_PENSION" />,
     initialState: {
       monthlyAmount: '',
       belongsToApplicant: ''
@@ -21,7 +21,7 @@ const incomeItems = [
   },
   {
     name: 'spousalMaintenance',
-    label: 'Ehegattenunterhalt',
+    label: <Translations text="EASYCREDIT.SPOUSAL_SUPPORT" />,
     initialState: {
       monthlyAmount: '',
       belongsToApplicant: ''
@@ -29,7 +29,7 @@ const incomeItems = [
   },
   {
     name: 'otherIncome',
-    label: 'Sonstige Einnahmen',
+    label: <Translations text="EASYCREDIT.OTHER_INCOME" />,
     initialState: {
       monthlyAmount: '',
       belongsToApplicant: ''
