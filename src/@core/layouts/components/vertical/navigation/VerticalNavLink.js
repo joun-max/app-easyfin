@@ -103,11 +103,13 @@ const VerticalNavLink = ({
   };
 
   const isNavLinkActive = () => {
-    if (router.pathname === item.path || handleURLQueries(router, item.path)) {
-      return true;
-    } else {
-      return false;
+    const currentPath = router.asPath;
+
+    if (item.exact) {
+      return currentPath === item.path;
     }
+
+    return currentPath.startsWith(item.path);
   };
 
   return (

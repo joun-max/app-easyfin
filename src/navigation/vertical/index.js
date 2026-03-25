@@ -1,7 +1,7 @@
 import { AclSubjectEnum } from '@/configs/acl';
 import { subject } from '@casl/ability';
 import { sub } from 'date-fns';
-
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 const navigation = () => {
   return [
     {
@@ -201,10 +201,51 @@ const navigation = () => {
     },
     {
       title: 'MENU.SETTINGS',
-      path: '/settings',
       icon: 'ant-design:setting-filled',
       view: 'ALL',
-      subject: AclSubjectEnum.SETTINGS
+      subject: AclSubjectEnum.SETTINGS,
+      children: [
+        {
+          title: 'Integrations',
+          path: '/settings/integrations',
+          exact: true
+        },
+        {
+          title: 'Europace',
+          path: '/settings/integrations/europace'
+        },
+        {
+          title: 'Procheck24',
+          path: '/settings/integrations/procheck24'
+        },
+        {
+          title: 'Activity',
+          path: '/settings/activity'
+        },
+        {
+          title: 'Company',
+          path: '/settings/company',
+          exact: true
+        },
+        {
+          title: 'Email inbox',
+          path: '/settings/smtp'
+        },
+        {
+          title: 'Widgets',
+          path: '/settings/widgets',
+          view: 'ALL',
+          subject: AclSubjectEnum.SETTINGS,
+
+          action: (user) => user?.role === UserRoleEnum.MAKLER
+        },
+        {
+          title: 'Company Tree',
+          path: '/settings/company-tree',
+
+          action: (user) => user?.role === UserRoleEnum.OWNER
+        }
+      ]
     },
     {
       title: 'MENU.LEADS',

@@ -1,4 +1,3 @@
-import Layout from '@/views/pages/settings/Layout';
 import {
   Button,
   Card,
@@ -74,6 +73,7 @@ const Europace = () => {
   const [activeIntegration, setActiveIntegration] = useState(null);
 
   const router = useRouter();
+
   const [envState, setEnvState] = useState({});
   const schema = yup.object({
     name: yup.string().required('Feild is required')
@@ -252,7 +252,7 @@ const Europace = () => {
     }
   };
   return (
-    <Layout>
+    <>
       <Stack direction={'row'} alignItems={'center'}>
         <Stack direction={'row'} alignItems={'center'} gap={3}>
           <Image
@@ -511,7 +511,7 @@ const Europace = () => {
         pauseOnFocusLoss
         pauseOnHover
       />
-    </Layout>
+    </>
   );
 };
 

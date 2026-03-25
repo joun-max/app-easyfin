@@ -12,10 +12,14 @@ const resolveNavItemComponent = (item) => {
 
 const VerticalNavItems = (props) => {
   const { isOwner, user } = useAuth();
-  // ** Props
+
   const { verticalNavItems } = props;
 
   const RenderMenuItems = verticalNavItems?.map((item, index) => {
+    if (item.action && !item.action(user)) {
+      return null;
+    }
+
     if (
       item.path === '/easykredit' &&
       ![
@@ -24,12 +28,12 @@ const VerticalNavItems = (props) => {
         '65ca44bbdb63cde73ba4c9f2'
       ].includes(user?.roleData?.companyId)
     ) {
-      return <></>;
+      return null;
     }
 
     const TagName = resolveNavItemComponent(item);
 
-    if (item.view === 'OWNER' && !isOwner()) return <></>;
+    if (item.view === 'OWNER' && !isOwner()) return null;
 
     return <TagName {...props} key={index} item={item} />;
   });
