@@ -3,7 +3,6 @@ import { subject } from '@casl/ability';
 import { sub } from 'date-fns';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 const navigation = () => {
-  
   return [
     {
       title: 'MENU.HOME',
@@ -213,10 +212,6 @@ const navigation = () => {
         {
           title: 'Europace',
           path: '/settings/integrations/europace'
-        },
-        {
-          title: 'Procheck24',
-          path: '/settings/integrations/procheck24'
         },
         {
           title: 'Activity',
