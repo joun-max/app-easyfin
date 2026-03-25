@@ -24,6 +24,7 @@ this file.
 - Easycredit fetch offer option filter added to offer ui
 - Leads pagination issue fix
 - Lead type project details not shown bug fix
+- Easybaufi offer status added
 
 ---
 
