@@ -21,10 +21,14 @@ import { FormatNumber } from '@/utils/Formator';
 import { formatPhoneNumber } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
 import { it } from 'date-fns/locale';
+import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 
-const Neubau = ({ details, convertCustomer }) => {
+const Neubau = ({ details, convertCustomer, addLoanapp }) => {
   let rawData = details?.rawLead;
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [createAppLoading, setCreateAppLoading] = useState(false);
   const [customerId, setCustomerId] = useState(null);
 
   const createCustomer = async (res) => {
@@ -85,7 +89,9 @@ const Neubau = ({ details, convertCustomer }) => {
   };
 
   const createApplication = async () => {
+    debugger;
     try {
+      setCreateAppLoading(true);
       let sentData = {
         advisorId: user.roleId,
         address: {
@@ -118,7 +124,7 @@ const Neubau = ({ details, convertCustomer }) => {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setCreateAppLoading(false);
     }
   };
 
@@ -131,7 +137,7 @@ const Neubau = ({ details, convertCustomer }) => {
               Lead type :
             </Typography> */}
             <Typography as="span" variant="h6">
-              Neubau
+              <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.NEW_CONSTRUCTION" />
             </Typography>
           </Typography>
           <Typography as="p" variant="label4">
@@ -139,44 +145,34 @@ const Neubau = ({ details, convertCustomer }) => {
           </Typography>
         </Box>
         <Box ml="auto">
-          <Typography as="p">Source</Typography>
+          <Typography as="p">
+            <Translations text="LEADS.HAUSKAUF_DETAILS.SOURCE" />
+          </Typography>
           <Typography as="p" variant="label1">
             {details?.source}
           </Typography>
         </Box>
       </Stack>
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-          {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-        </Button>
-        <Button variant="contained" size="small" onCanPlay={createApplication}>
+        {!details?.customerId && (
+          <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
+            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+            {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+          </Button>
+        )}
+        <Button
+          variant="contained"
+          size="small"
+          onClick={createApplication}
+          disabled={loading || createAppLoading}>
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
+          {createAppLoading && <CircularProgress size={16} sx={{ marginLeft: '8px' }} />}
         </Button>
       </Stack>
       <Grid container spacing={4} component={Paper}>
         <Grid item xs={12} sm={6}>
           <Card sx={{ background: 'transaparent', boxShadow: 'unset' }}>
-            <CardHeader
-              title="Personen- und Kontaktdaten"
-              action={
-                details?.customerId || customerId ? (
-                  <Button variant="contained" size="small">
-                    <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} />{' '}
-                    Kreditantrag
-                  </Button>
-                ) : (
-                  <Button
-                    variant="contained"
-                    size="small"
-                    onClick={createCustomer}
-                    disabled={loading}>
-                    <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                    {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-                  </Button>
-                )
-              }
-            />
+            <CardHeader title="Personen- und Kontaktdaten" />
             <CardContent>
               <TableContainer
                 component={Paper}

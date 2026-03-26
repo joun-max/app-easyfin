@@ -32,7 +32,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Link from 'next/link';
 import EnhanchedTableHeader from '../table/EnhanchedTableHeader';
 import configs from '@/configs/config';
-import { getTitle } from '@/utils/hepler';
+import { getTitle, isPastDate } from '@/utils/hepler';
 import OfferDetails from '@/views/components/offer/OfferDetails';
 import Translations from '@/layouts/components/Translations';
 
@@ -596,8 +596,14 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
           <Typography variant="label1">{FormatNumber(row?.darlehensSumme)} €</Typography>
         </TableCell>
         <TableCell>
-          {' '}
-          <Typography variant="label1">{moment(row?.annahmeFrist).format('DD.MM.YYYY')}</Typography>
+          <Typography variant="label1" sx={isPastDate(row?.annahmeFrist) ? { color: '#f00' } : {}}>
+            {moment(row?.annahmeFrist).format('DD.MM.YYYY')}
+          </Typography>
+          {isPastDate(row?.annahmeFrist) && (
+            <Typography as="p" variant="label4" color={'#f00'}>
+              <Translations text="COMMON.EXPIRED" />
+            </Typography>
+          )}
         </TableCell>
         <TableCell>
           <Stack direction="row" gap={3} alignItems={'center'}>

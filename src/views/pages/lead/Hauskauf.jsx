@@ -21,6 +21,7 @@ import { FormatNumber } from '@/utils/Formator';
 import { formatPhoneNumber } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 
 const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
@@ -132,7 +133,7 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
               Lead type :
             </Typography> */}
             <Typography as="span" variant="h6">
-              Hauskauf
+              <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.HOUSE_PURCHASE" />
             </Typography>
           </Typography>
           <Typography as="p" variant="label4">
@@ -140,7 +141,9 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
           </Typography>
         </Box>
         <Box ml="auto">
-          <Typography as="p">Source</Typography>
+          <Typography as="p">
+            <Translations text="LEADS.HAUSKAUF_DETAILS.SOURCE" />
+          </Typography>
           <Typography as="p" variant="label1">
             {details?.source}
           </Typography>
