@@ -118,7 +118,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
       }
 
       if (cid || details?.customerId)
-        await addLoanapp(sentData, details?.customerId || cid, rawData);
+        await addLoanapp(sentData, details?.customerId || cid, { data: rawData });
     } catch (error) {
       console.log(error);
     } finally {

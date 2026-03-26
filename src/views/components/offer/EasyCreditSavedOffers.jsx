@@ -468,11 +468,7 @@ const Row = ({ row, index, applicationId, handleOpen, loading }) => {
           </Stack>
         </TableCell>
         <TableCell>
-          {console.log(
-            row?.machbarkeit?.messages &&
-              Array.isArray(row?.machbarkeit?.messages) &&
-              row?.machbarkeit?.messages.length === 0
-          )}
+          
           <Stack direction={'row'} alignItems={'center'}>
             {row?.machbarkeit?.messages &&
               Array.isArray(row?.machbarkeit?.messages) &&

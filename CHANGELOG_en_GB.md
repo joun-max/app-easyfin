@@ -15,6 +15,17 @@ this file.
 
 ---
 
+## \[1.0.8\] - 2026-03-26
+
+### Fixed
+
+- Easycredit offer expired flag added on saved offers list
+- Lead list customer name column added to table.
+- Easycreadit lead convertion to application data missing fix
+- Hauskauf lead convertion to loan application bug fix(reason-Gender enum not correct)
+
+---
+
 ## \[1.0.7\] - 2026-03-25
 
 ### Fixed
