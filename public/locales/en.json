@@ -1323,7 +1323,8 @@
         "NEW_CONSTRUCTION": "New construction",
         "REFINANCING": "Refinancing",
         "BAUFISMART": "BaufiSmart",
-        "SELF_DISCLOSURE": "Self-disclosure"
+        "SELF_DISCLOSURE": "Self-disclosure",
+        "EASYCREDIT": "EasyCredit"
       }
     }
   },

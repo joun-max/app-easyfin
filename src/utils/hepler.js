@@ -52,7 +52,8 @@ import {
   ExistingImmobilienUseEnum,
   FinancePurposeEnum,
   FinancingModulesEnum,
-  ImmobilientypEnum
+  ImmobilientypEnum,
+  leadEnum
 } from './LoanAppEnums';
 import Translations from '@/layouts/components/Translations';
 
@@ -240,6 +241,25 @@ export const propertyTypeMap = (type) => {
       return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />;
     case ImmobilientypEnum.ZWEIFAMILIENHAUS:
       return <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />;
+  }
+};
+
+export const widgetTypeRender = (type) => {
+  switch (type) {
+    case leadEnum.BAUFISMART:
+      return <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.BAUFISMART" />;
+    case leadEnum.HAUSKAUF:
+      return <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.HOUSE_PURCHASE" />;
+    case leadEnum.NEUBAU:
+      return <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.NEW_CONSTRUCTION" />;
+    case leadEnum.UMSCHULDUNG:
+      return <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.REFINANCING" />;
+    case leadEnum.PROJECT:
+      return <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.SELF_DISCLOSURE" />;
+    case leadEnum.EASYCREDIT:
+      return <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.EASYCREDIT" />;
+    default:
+      return 'Unkown';
   }
 };
 
