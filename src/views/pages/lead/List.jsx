@@ -16,10 +16,11 @@ import {
 import { Icon } from '@iconify/react';
 import { toast } from 'react-toastify';
 import { getLeads } from '@/services/api/private/leads';
-import { dateFormat } from '@/utils/hepler';
+import { dateFormat, widgetTypeRender } from '@/utils/hepler';
 import moment from '@/utils/momentWithLocale';
 import Link from 'next/link';
 import Translations from '@/layouts/components/Translations';
+import { leadEnum } from '@/utils/LoanAppEnums';
 
 const columns = ['Sno', 'type', 'partnerId', 'status', 'createdAt', 'action'];
 
@@ -42,7 +43,6 @@ const List = () => {
   const [totalRow, setTotalRow] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
 
-  // ✅ Fetch Leads
   const fetchLeads = async (pageNo = page, limit = rowsPerPage) => {
     try {
       setLoading(true);
@@ -67,7 +67,6 @@ const List = () => {
     fetchLeads();
   }, [page, rowsPerPage]);
 
-  // ✅ Page change
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
 
@@ -76,7 +75,6 @@ const List = () => {
     }
   };
 
-  // ✅ Rows per page
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
@@ -106,7 +104,7 @@ const List = () => {
                     </TableCell>
 
                     <TableCell>
-                      <Typography component="p">{row.type}</Typography>
+                      <Typography component="p">{widgetTypeRender(row.type)}</Typography>
                     </TableCell>
 
                     <TableCell>

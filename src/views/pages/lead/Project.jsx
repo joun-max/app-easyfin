@@ -24,6 +24,7 @@ import { useAuth } from '@/hooks/useAuth';
 import Applicant from './ProjectComponents/Applicant';
 import Kinder from './ProjectComponents/Kinder';
 import Object from './ProjectComponents/Object';
+import Translations from '@/layouts/components/Translations';
 
 const Project = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
@@ -148,7 +149,7 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
               Lead type :
             </Typography> */}
             <Typography as="span" variant="h6">
-              Project
+              <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.SELF_DISCLOSURE" />
             </Typography>
           </Typography>
           <Typography as="p" variant="label4">

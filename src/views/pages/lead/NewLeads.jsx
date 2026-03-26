@@ -4,6 +4,7 @@ import {
   Autocomplete,
   Box,
   Button,
+  Card,
   FormControl,
   Stack,
   TextField,
@@ -82,7 +83,9 @@ const NewLeads = () => {
       </Stack>
 
       <ErrorBoundary>
-        <List />
+        <Card>
+          <List />
+        </Card>
       </ErrorBoundary>
 
       <MuiDrawer open={openProjectLead}>
