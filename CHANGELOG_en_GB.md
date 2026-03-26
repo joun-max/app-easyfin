@@ -15,7 +15,7 @@ this file.
 
 ---
 
-## \[1.0.6\] - 2026-03-25
+## \[1.0.7\] - 2026-03-25
 
 ### Fixed
 
@@ -24,6 +24,7 @@ this file.
 - Easycredit fetch offer option filter added to offer ui
 - Leads pagination issue fix
 - Lead type project details not shown bug fix
+- Easycredit offer status added to ui
 
 ---
 

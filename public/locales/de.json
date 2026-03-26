@@ -1242,7 +1242,7 @@
   },
   "ACTIVELIST": {
     "REQUESTED": "Partner angefordert",
-    "OVERVIEW": {
+    "ACTIVELIST": {
       "QUALIFICATION": {
         "TITLE": "Qualifikation",
         "SECTION_34D_TITLE": "§ 34d Abs. 1 GewO: Makler / Vertreter / § 34d Abs. 2 GewO: Berater:",
@@ -1312,7 +1312,8 @@
         "NEW_CONSTRUCTION": "Neubau",
         "REFINANCING": "Umschuldung",
         "BAUFISMART": "BaufiSmart",
-        "SELF_DISCLOSURE": "Selbstauskunft"
+        "SELF_DISCLOSURE": "Selbstauskunft",
+        "EASYCREDIT": "EasyKredit"
       }
     }
   },

@@ -22,6 +22,7 @@ import { finPurposeTypeMap, formatPhoneNumber, propertyTypeMap } from '@/utils/h
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import Applicant from './EasyCreditComponent/Applicant';
+import Translations from '@/layouts/components/Translations';
 
 const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
@@ -134,7 +135,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
               Lead type :
             </Typography> */}
             <Typography as="span" variant="h6">
-              EasyCredit
+              <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.EASYCREDIT" />
             </Typography>
           </Typography>
           <Typography as="p" variant="label4">
