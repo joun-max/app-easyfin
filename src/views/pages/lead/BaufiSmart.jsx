@@ -26,6 +26,7 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
   let rawData = details?.rawLead;
   const [loading, setLoading] = useState(false);
+  const [createApploading, setCreateAppLoading] = useState(false);
   const [customerId, setCustomerId] = useState(null);
 
   const createCustomer = async (ress) => {
@@ -86,6 +87,7 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
 
   const createApplication = async () => {
     try {
+      setCreateAppLoading(true);
       let sentData = {
         advisorId: user.roleId,
         address: {
@@ -118,7 +120,7 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setCreateAppLoading(false);
     }
   };
 
@@ -131,7 +133,7 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
               Lead type :
             </Typography> */}
             <Typography as="span" variant="h6">
-              Baufismart
+              <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.BAUFISMART" />
             </Typography>
           </Typography>
           <Typography as="p" variant="label4">
@@ -158,9 +160,14 @@ const BaufiSmart = ({ details, convertCustomer, addLoanapp }) => {
           </Button>
         )}
 
-        <Button variant="contained" size="small" onClick={createApplication}>
+        <Button
+          variant="contained"
+          size="small"
+          onClick={createApplication}
+          disabled={loading || createApploading}>
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} />{' '}
           <Translations text="LEADS.HAUSKAUF_DETAILS.CREATE_APPLICATION" />
+          {createApplication && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
         </Button>
       </Stack>
 

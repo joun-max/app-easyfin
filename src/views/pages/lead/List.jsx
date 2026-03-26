@@ -22,7 +22,7 @@ import Link from 'next/link';
 import Translations from '@/layouts/components/Translations';
 import { leadEnum } from '@/utils/LoanAppEnums';
 
-const columns = ['Sno', 'type', 'partnerId', 'status', 'createdAt', 'action'];
+const columns = ['Sno', 'type', 'Customer name', 'partner', 'status', 'createdAt', 'action'];
 
 const SkeletonRow = ({ columnCount }) => (
   <TableRow>
@@ -105,6 +105,9 @@ const List = () => {
 
                     <TableCell>
                       <Typography component="p">{widgetTypeRender(row.type)}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography component="p">{row?.personData?.firstApplicant?.name}</Typography>
                     </TableCell>
 
                     <TableCell>

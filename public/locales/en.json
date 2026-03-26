@@ -172,6 +172,7 @@
     "PREV": "",
     "NEXT": "",
     "TYPE": "Customer Type",
+    "EXPIRED": "Expired",
     "LOGOUT": "Log out",
     "COMING_SOON": "Coming soon",
     "HERR": "Mr.",
@@ -980,7 +981,6 @@
   "KREDITSMART": {
     "PERSONAL_DATA": "Personal Data",
     "FINANCIAL_SITUATION": " Financial Situation",
-    "FINANCIAL_NEED": " Financial requirements",
     "FINANCIAL_NEED": " Financial requirements",
     "COMPLETNESS": "Completeness",
     "FEASIBILITY": "Feasibility",

@@ -171,6 +171,7 @@
     "PREV": "",
     "NEXT": "",
     "TYPE": "Kundentyp",
+    "EXPIRED": "Abgelaufen",
     "LOGOUT": "Ausloggen",
     "COMING_SOON": "Coming soon",
     "HERR": "Herr",
@@ -1242,7 +1243,7 @@
   },
   "ACTIVELIST": {
     "REQUESTED": "Partner angefordert",
-    "ACTIVELIST": {
+    "OVERVIEW": {
       "QUALIFICATION": {
         "TITLE": "Qualifikation",
         "SECTION_34D_TITLE": "§ 34d Abs. 1 GewO: Makler / Vertreter / § 34d Abs. 2 GewO: Berater:",

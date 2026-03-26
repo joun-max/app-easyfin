@@ -20,10 +20,14 @@ import { FinancePurposeEnum, MarriageStatusName } from '@/utils/LoanAppEnums';
 import { FormatNumber } from '@/utils/Formator';
 import { formatPhoneNumber } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
+import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
 
-const Umschuldung = ({ details, convertCustomer }) => {
+const Umschuldung = ({ details, convertCustomer, addLoanapp }) => {
   let rawData = details?.rawLead;
+  const { user } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [createAppLoading, setCreateAppLoading] = useState(false);
   const [customerId, setCustomerId] = useState(null);
 
   const createCustomer = async (res) => {
@@ -85,6 +89,7 @@ const Umschuldung = ({ details, convertCustomer }) => {
 
   const createApplication = async () => {
     try {
+      setCreateAppLoading(true);
       let sentData = {
         advisorId: user.roleId,
         address: {
@@ -117,7 +122,7 @@ const Umschuldung = ({ details, convertCustomer }) => {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setCreateAppLoading(false);
     }
   };
   return (
@@ -129,7 +134,7 @@ const Umschuldung = ({ details, convertCustomer }) => {
               Lead type :
             </Typography> */}
             <Typography as="span" variant="h6">
-              Umschuldung
+              <Translations text="ACTIVELIST.OVERVIEW.WIDGETS.REFINANCING" />
             </Typography>
           </Typography>
           <Typography as="p" variant="label4">
@@ -137,19 +142,24 @@ const Umschuldung = ({ details, convertCustomer }) => {
           </Typography>
         </Box>
         <Box ml="auto">
-          <Typography as="p">Source</Typography>
+          <Typography as="p">
+            <Translations text="LEADS.HAUSKAUF_DETAILS.SOURCE" />
+          </Typography>
           <Typography as="p" variant="label1">
             {details?.source}
           </Typography>
         </Box>
       </Stack>
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-          {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-        </Button>
+        {!details?.customerId && (
+          <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
+            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+            {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+          </Button>
+        )}
         <Button variant="contained" size="small" onClick={createApplication}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
+          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag{' '}
+          {loading && <CircularProgress size={16} sx={{ marginLeft: '8px' }} />}
         </Button>
       </Stack>
       <Grid container spacing={4} component={Paper}>
