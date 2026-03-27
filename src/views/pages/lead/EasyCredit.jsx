@@ -151,8 +151,9 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
       </Stack>
 
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        <Button variant="contained" size="small" onClick={createApplication}>
+        <Button variant="contained" size="small" onClick={createApplication} disabled={loading}>
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
+          {loading && <CircularProgress size={16} />}
         </Button>
       </Stack>
 
@@ -167,9 +168,9 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
                 variant="contained"
                 size="small"
                 onClick={() => createCustomer(rawData?.firstApplicant, 1)}
-                disabled={loading}>
+                disabled={loading1}>
                 <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                {loading1 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
               </Button>
             )}
           </Stack>
@@ -185,9 +186,9 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
                 variant="contained"
                 size="small"
                 onClick={() => createCustomer(rawData?.secondApplicant, 2)}
-                disabled={loading}>
+                disabled={loading2}>
                 <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                {loading2 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
               </Button>
             )}
           </Stack>
