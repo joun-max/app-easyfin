@@ -197,19 +197,17 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 2
             </Typography>
-            {rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email &&
-              !details?.customerId && (
-                <Button
-                  variant="contained"
-                  size="small"
-                  onClick={() =>
-                    createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
-                  }
-                  disabled={loading}>
-                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                  {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-                </Button>
-              )}
+
+            <Button
+              variant="contained"
+              size="small"
+              onClick={() =>
+                createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
+              }
+              disabled={loading}>
+              <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+              {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+            </Button>
           </Stack>
 
           {rawData?.households?.[0]?.applicants?.secondApplicant && (

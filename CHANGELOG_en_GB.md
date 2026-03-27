@@ -15,6 +15,14 @@ this file.
 
 ---
 
+## \[1.0.9\] - 2026-03-27
+
+### Fixed
+
+- Lead second applicant customer convertion manual convertion after loan creation getting removed
+
+---
+
 ## \[1.0.8\] - 2026-03-26
 
 ### Fixed

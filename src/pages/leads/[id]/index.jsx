@@ -111,10 +111,16 @@ const LeadDetails = () => {
             let loanAppid = res?.data?.id;
             if (loanAppid && rawData) {
               let update = await saveEasyCreditLoanApi(loanAppid, rawData);
+              if (update && update.success) {
+                toast.success('Loan application created successfully', {
+                  position: toast.POSITION.BOTTOM_LEFT
+                });
+              } else {
+                toast.error('Die Erstellung eines Darlehensantrags ist fehlgeschlagen.', {
+                  position: toast.POSITION.BOTTOM_LEFT
+                });
+              }
             }
-            toast.success('Loan application created successfully', {
-              position: toast.POSITION.BOTTOM_LEFT
-            });
           } else {
             toast.error('Die Erstellung eines Darlehensantrags ist fehlgeschlagen.', {
               position: toast.POSITION.BOTTOM_LEFT

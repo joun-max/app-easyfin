@@ -181,7 +181,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 2
             </Typography>
-            {rawData?.secondApplicant?.personalData?.email && !details?.customerId && (
+            {rawData?.secondApplicant?.personalData?.email && (
               <Button
                 variant="contained"
                 size="small"
