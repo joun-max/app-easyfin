@@ -15,6 +15,14 @@ this file.
 
 ---
 
+## \[1.0.10\] - 2026-03-30
+
+### Fixed
+
+- Lead type PROJECT and EASYCREDIT loan app convertion bug fix
+
+---
+
 ## \[1.0.9\] - 2026-03-27
 
 ### Fixed

@@ -46,7 +46,23 @@ export default function Applicant({ data = {} }) {
       </Typography>
       <Grid container spacing={2}>
         <LabelValue label="Anrede" value={salutation(personalData?.salutation)} />
-        <LabelValue label="Titel" value={personalData?.titles} />
+        <Grid item xs={12} sm={6} md={4}>
+          <Typography variant="caption" color="text.secondary">
+            Titel
+          </Typography>
+
+          {personalData?.titles && Array.isArray(personalData?.titles) && (
+            <Typography variant="body1">
+              {personalData?.titles
+                .map((item) => {
+                  if (item === 'DOKTOR') return 'Dr.';
+                  if (item === 'PROFESSOR') return 'Prof.';
+                })
+                .join(', ')}
+            </Typography>
+          )}
+        </Grid>
+        {/* <LabelValue label="Titel" value={personalData?.titles} /> */}
         <LabelValue label="Vorname" value={personalData?.firstName} />
         <LabelValue label="Nachname" value={personalData?.lastName} />
         <LabelValue label="Geburtsdatum" value={formatDate(personalData?.birthDate)} />

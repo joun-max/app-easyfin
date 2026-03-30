@@ -31,6 +31,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
   const [loading1, setLoading1] = useState(false);
   const [loading2, setLoading2] = useState(false);
   const [customerId, setCustomerId] = useState(null);
+  const [secondCustomerId, setSecondCustomerId] = useState(null);
 
   const createCustomer = async (data, key) => {
     try {
@@ -85,10 +86,14 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
         });
       }
 
-      let res = await convertCustomer(sentData);
+      let res = await convertCustomer(sentData, key);
       if (res && res.success) {
         let id = res.data?.customer?._id;
-        if (id) setCustomerId(id);
+        if (key === 1) {
+          if (id) setCustomerId(id);
+        } else {
+          if (id) setSecondCustomerId(id);
+        }
         if (res) return id;
       }
     } catch (error) {
@@ -103,6 +108,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
   };
 
   const createApplication = async () => {
+    setLoading(true);
     try {
       let sentData = {
         advisorId: user.roleId,
@@ -110,13 +116,17 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
         loanAmount: rawData?.financingRequirement?.financingRequest?.loanAmount
       };
       let cid = null;
-
+      let sid = secondCustomerId || null;
       if (!details?.customerId) {
         let res = await createCustomer(rawData?.firstApplicant, 1);
 
         cid = res;
       }
+      if (!details?.secondCustomerId) {
+        let res = await createCustomer(rawData?.secondApplicant, 2);
 
+        sid = res;
+      }
       if (cid || details?.customerId)
         await addLoanapp(sentData, details?.customerId || cid, { data: rawData });
     } catch (error) {
@@ -181,7 +191,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 2
             </Typography>
-            {rawData?.secondApplicant?.personalData?.email && (
+            {rawData?.secondApplicant?.personalData?.email && !details?.secondCustomerId && (
               <Button
                 variant="contained"
                 size="small"

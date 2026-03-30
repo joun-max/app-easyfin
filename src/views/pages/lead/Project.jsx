@@ -33,6 +33,7 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
   const [loading1, setLoading1] = useState(false);
   const [loading2, setLoading2] = useState(false);
   const [customerId, setCustomerId] = useState(null);
+  const [secondCustomerId, setSecondCustomerId] = useState(null);
 
   const createCustomer = async (data, key) => {
     try {
@@ -84,10 +85,14 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
         });
       }
 
-      let res = await convertCustomer(sentData);
+      let res = await convertCustomer(sentData, key);
       if (res && res.success) {
         let id = res.data?.customer?._id;
-        if (id) setCustomerId(id);
+        if (key === 1) {
+          if (id) setCustomerId(id);
+        } else {
+          if (id) setSecondCustomerId(id);
+        }
         if (res) return id;
       }
     } catch (error) {
@@ -102,6 +107,7 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
   };
 
   const createApplication = async () => {
+    setLoading(true);
     try {
       let sentData = {
         advisorId: user.roleId,
@@ -123,16 +129,30 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
           '@type': rawData?.financeRequirement?.finPurpose?.['@type']
         }
       };
-      let cid = null;
-
+      let cid = customerId || null;
+      let sid = secondCustomerId || null;
       if (!details?.customerId) {
         let res = await createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1);
 
         cid = res;
       }
+      if (
+        !secondCustomerId &&
+        rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email
+      ) {
+        let res = await createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2);
 
+        sid = res;
+      }
       if (cid || details?.customerId)
-        await addLoanapp(sentData, details?.customerId || cid, rawData);
+        rawData.households[0].applicants.firstApplicant.externalId = cid || details?.customerId;
+      rawData.households[0].applicants.firstApplicant.refrenceId = '#Ref1';
+      if ((sid || details?.secondCustomerId) && rawData.households[0].applicants.secondApplicant) {
+        rawData.households[0].applicants.secondApplicant.externalId =
+          sid || details?.secondCustomerId;
+        rawData.households[0].applicants.secondApplicant.refrenceId = '#Ref2';
+      }
+      await addLoanapp(sentData, details?.customerId || cid, rawData);
     } catch (error) {
       console.log(error);
     } finally {
@@ -165,8 +185,9 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
       </Stack>
 
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        <Button variant="contained" size="small" onClick={createApplication}>
+        <Button variant="contained" size="small" onClick={createApplication} disabled={loading}>
           <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
+          {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
         </Button>
       </Stack>
 
@@ -184,9 +205,9 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
                   onClick={() =>
                     createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1)
                   }
-                  disabled={loading}>
+                  disabled={loading1}>
                   <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                  {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                  {loading1 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
                 </Button>
               )}
           </Stack>
@@ -197,17 +218,19 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
             <Typography as="p" variant="h6">
               Antragsteller 2
             </Typography>
-
-            <Button
-              variant="contained"
-              size="small"
-              onClick={() =>
-                createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
-              }
-              disabled={loading}>
-              <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-              {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-            </Button>
+            {rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email &&
+              !details?.secondCustomerId && (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() =>
+                    createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
+                  }
+                  disabled={loading2}>
+                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+                  {loading2 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                </Button>
+              )}
           </Stack>
 
           {rawData?.households?.[0]?.applicants?.secondApplicant && (

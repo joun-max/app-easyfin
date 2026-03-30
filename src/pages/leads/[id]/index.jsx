@@ -46,11 +46,15 @@ const LeadDetails = () => {
     }
   };
 
-  const convertCustomer = async (data) => {
+  const convertCustomer = async (data, applicant) => {
     try {
-      let res = await createNewCustomer({ ...data, leadId: id });
+      let res = await createNewCustomer({ ...data, leadId: id, key: applicant });
       if (res && res.success) {
-        setDetails((prev) => ({ ...prev, customerId: res?.data?.customer?._id }));
+        if (applicant === 1) {
+          setDetails((prev) => ({ ...prev, customerId: res?.data?.customer?._id }));
+        } else {
+          setDetails((prev) => ({ ...prev, secondCustomerId: res?.data?.customer?._id }));
+        }
         toast.success('Customer created successfully');
         return res;
       } else {
