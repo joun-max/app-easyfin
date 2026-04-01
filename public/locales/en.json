@@ -1515,6 +1515,9 @@
       "NEW_PROJECT": "New Project",
       "DELETE_CONFIRM_TITLE": "Are you sure you want to delete?",
       "DELETE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?"
+    },
+    "DETAILS": {
+      "DETAIL": "Einzelheiten"
     }
   },
   "LEADS": {

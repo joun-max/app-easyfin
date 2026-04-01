@@ -15,6 +15,20 @@ this file.
 
 ---
 
+## \[1.0.11\] - 2026-04-01
+
+### Fixed
+
+- Widget generation and list api doc added.
+- Lead create doc id in params missing fixed.
+- Export EP2 case bug fixed on addition field of applicants
+
+### Added
+
+- Customer details fetch api added and edit api too.
+
+---
+
 ## \[1.0.10\] - 2026-03-30
 
 ### Fixed

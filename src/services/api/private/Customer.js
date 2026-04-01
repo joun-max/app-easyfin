@@ -45,6 +45,20 @@ export const CustomerOverview = (id) => {
       return err;
     });
 };
+export const CustomerDetails = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/customers/details/${id}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const CustomerGetAddresses = (id) => {
   const options = {

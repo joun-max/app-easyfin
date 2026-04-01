@@ -1514,6 +1514,9 @@
       "NEW_PROJECT": "Neues Projekt",
       "DELETE_CONFIRM_TITLE": "Sind Sie sicher, dass Sie löschen wollen?",
       "DELETE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+    },
+    "DETAILS":{
+      "DETAIL":"Einzelheiten"
     }
   },
   "LEADS": {
