@@ -504,142 +504,110 @@ function FinancialGroups() {
       }));
     }
   };
+  const linkStyle = {
+    cursor: 'pointer',
+    color: '#1A83CB',
+    fontSize: 14,
+    '&:hover': {
+      textDecoration: 'underline'
+    }
+  };
 
   return (
     <>
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="start"
-        gap={5}
-        className="bg_main"
-        flexWrap="wrap">
-        <>
-          <Box mb={1} flexBasis={'33%'}>
-            {actions
-              .filter((act) => act.group === 'assets')
-              .map((item) => {
-                return (
-                  <Stack
-                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
-                    direction="row"
-                    alignItems="center"
-                    gap={2}
-                    sx={{ cursor: 'pointer' }}
-                    onClick={() => showComponent(item)}
-                    key={item?.key}
-                    mb={1}>
-                    <Box>
-                      <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
-                    </Box>
-                    <Box>
-                      <Typography as="p" color="primary.main" variant="body1">
-                        {item?.name}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                );
-              })}
-          </Box>
+      <Grid container spacing={4} className="bg_main">
+        {/* LEFT COLUMN */}
+        <Grid item xs={12} md={6}>
+          <Stack spacing={{ xs: 2, lg: 10 }}>
+            {/* Assets */}
+            <Stack direction="row" flexWrap="wrap" gap={3}>
+              {actions
+                .filter((a) => a.group === 'assets')
+                .map((item) => (
+                  <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
+                    + {item.name}
+                  </Typography>
+                ))}
+            </Stack>
 
-          <Box mb={1} flexBasis={'33%'}>
-            {actions
-              .filter((act) => act.group === 'income')
-              .map((item) => {
-                return (
-                  <Stack
-                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
-                    direction="row"
-                    alignItems="center"
-                    gap={2}
-                    sx={{ cursor: 'pointer' }}
-                    onClick={() => showComponent(item)}
-                    key={item?.key}
-                    mb={1}>
-                    <Box>
-                      <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
-                    </Box>
-                    <Box>
-                      <Typography as="p" color="primary.main" variant="body1">
-                        {item?.name}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                );
-              })}
-          </Box>
+            {/* Expenses */}
+            <Box>
+              <Typography fontWeight={600} mb={1}>
+                Ausgaben
+              </Typography>
 
-          <Box mb={1} flexBasis={'33%'}>
-            {actions
-              .filter((act) => act.group === 'expence')
-              .map((item) => {
-                return (
-                  <Stack
-                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
-                    direction="row"
-                    alignItems="center"
-                    gap={2}
-                    sx={{ cursor: 'pointer' }}
-                    onClick={() => showComponent(item)}
-                    key={item?.key}
-                    mb={1}>
-                    <Box>
-                      <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
-                    </Box>
-                    <Box>
-                      <Typography as="p" color="primary.main" variant="body1">
-                        {item?.name}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                );
-              })}
-          </Box>
+              <Stack direction="row" flexWrap="wrap" gap={3}>
+                {actions
+                  .filter((a) => a.group === 'expence')
+                  .map((item) => (
+                    <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
+                      + {item.name}
+                    </Typography>
+                  ))}
+              </Stack>
+            </Box>
+          </Stack>
+        </Grid>
 
-          <Box mb={1} flexBasis={'33%'}>
-            {actions
-              .filter((act) => act.group === 'liability')
-              .map((item) => {
-                return (
-                  <Stack
-                    className={`${item.isDiffrence ? 'diffrence' : ''}`}
-                    direction="row"
-                    alignItems="center"
-                    gap={2}
-                    sx={{ cursor: 'pointer' }}
-                    onClick={() => showComponent(item)}
-                    key={item?.key}
-                    mb={1}>
-                    <Box>
-                      <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
-                    </Box>
-                    <Box>
-                      <Typography as="p" color="primary.main" variant="body1">
-                        {item?.name}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                );
-              })}
-          </Box>
-        </>
-      </Stack>
+        {/* RIGHT COLUMN */}
+        <Grid item xs={12} md={6}>
+          <Stack spacing={2}>
+            {/* Income */}
+            <Stack direction="row" flexWrap="wrap" gap={3}>
+              {actions
+                .filter((a) => a.group === 'income')
+                .map((item) => (
+                  <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
+                    + {item.name}
+                  </Typography>
+                ))}
+            </Stack>
+
+            {/* Liabilities */}
+            <Box>
+              <Typography fontWeight={600} mb={1}>
+                Verbindlichkeiten
+              </Typography>
+
+              <Stack direction="row" flexWrap="wrap" gap={3}>
+                {actions
+                  .filter((a) => a.group === 'liability')
+                  .map((item) => (
+                    <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
+                      + {item.name}
+                    </Typography>
+                  ))}
+              </Stack>
+            </Box>
+          </Stack>
+        </Grid>
+      </Grid>
 
       {/* Data visiblity after save area */}
 
       <Box>
-        <Grid container spacing={2}>
+        <Grid container spacing={2} alignItems="stretch">
           {applicantData.households?.['0']?.financialSituation?.assets
             ?.totalBankAndSavingsBalance && (
-            <Grid item xs={12} sm={6}>
-              <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+            <Grid item xs={12} sm={6} sx={{ display: 'flex' }}>
+              <Box
+                className="finance_grid_bg"
+                sx={{
+                  flex: 1,
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.ASSETS.BANKING_AND_SAVINGS" />
                 </Typography>
 
-                <Stack direction="row" justifyContent="space-between" alignItems="start">
+                <Stack
+                  direction="row"
+                  justifyContent="space-between"
+                  alignItems="flex-start"
+                  sx={{ flexGrow: 1 }}>
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CREDIT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -651,7 +619,7 @@ function FinancialGroups() {
                     </Typography>
                   </Box>
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.INTEREST_INCOME" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -680,13 +648,13 @@ function FinancialGroups() {
           {applicantData.households?.['0']?.financialSituation?.assets?.totalPortfolioAssets && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.ASSETS.SECURITY_STOCKS" />
                 </Typography>
 
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.MARKET_VALUE" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -728,13 +696,13 @@ function FinancialGroups() {
                 return (
                   <Grid item xs={12} sm={6} key={index}>
                     <Box className="finance_grid_bg">
-                      <Typography as="p" mb={2}>
+                      <Typography as="p" variant="label1" mb={2}>
                         <Translations text="HOUSEHOLD.ASSETS.BUILDING_SAVINGS_CONTRACT" />
                       </Typography>
 
                       <Stack direction="row" justifyContent="space-between" alignItems="start">
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="p" variant="label2" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT_SAVED" />
                           </Typography>
                           <Typography as="p" variant="label2">
@@ -742,7 +710,7 @@ function FinancialGroups() {
                           </Typography>
                         </Box>
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="p" variant="label2" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.SAVINGS_CONTRIBUTION" />
                           </Typography>
                           <Typography as="p" variant="label2">
@@ -778,12 +746,12 @@ function FinancialGroups() {
                 return (
                   <Grid item xs={12} sm={6} key={index}>
                     <Box className="finance_grid_bg">
-                      <Typography as="p" mb={2}>
+                      <Typography as="p" variant="label1" mb={2}>
                         <Translations text="HOUSEHOLD.ASSETS.LIFE_INSURANCE" />
                       </Typography>
                       <Stack direction="row" justifyContent="space-between" alignItems="start">
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="p" variant="label2" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.REDEMPTION_VALUE" />
                           </Typography>
                           <Typography as="p" variant="label2" mb={1}>
@@ -792,7 +760,7 @@ function FinancialGroups() {
                           </Typography>
                         </Box>
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="p" variant="label2" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.BONUS" />
                           </Typography>
                           <Typography as="p" variant="label2" mb={1}>
@@ -822,12 +790,12 @@ function FinancialGroups() {
           {applicantData.households?.['0']?.financialSituation?.assets?.totalSavingsPlans && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.ASSETS.SAVINGS_PLANS" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -839,7 +807,7 @@ function FinancialGroups() {
                     </Typography>
                   </Box>
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CONTRIBUTION" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -868,12 +836,12 @@ function FinancialGroups() {
           {applicantData.households?.['0']?.financialSituation?.assets?.totalOtherAssets && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.ASSETS.OTHER_ASSETS" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_VALUE" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -909,12 +877,12 @@ function FinancialGroups() {
                 return (
                   <Grid item xs={12} sm={6} key={index}>
                     <Box className="finance_grid_bg">
-                      <Typography as="p" mb={2}>
+                      <Typography as="p" variant="label1" mb={2}>
                         <Translations text="HOUSEHOLD.INCOME.INCOME_FROM_SECONDARY_EMPLOYMENT" />
                       </Typography>
                       <Stack direction="row" justifyContent="space-between" alignItems="start">
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="p" variant="label2" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                           </Typography>
                           <Typography as="p" variant="label2">
@@ -922,7 +890,7 @@ function FinancialGroups() {
                           </Typography>
                         </Box>
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="p" variant="label2" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.START_OF_SECONDARY_ACTIVITY" />
                           </Typography>
                           <Typography as="p" variant="label2">
@@ -952,12 +920,12 @@ function FinancialGroups() {
             ?.totalUnlimitedSupplementaryPensionsMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.INCOME.PERMANENT_PENSION" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -987,12 +955,12 @@ function FinancialGroups() {
           {applicantData.households?.['0']?.financialSituation?.incomes?.totalSpousalSupport && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.INCOME.SPOUSAL_SUPPORT" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1023,12 +991,12 @@ function FinancialGroups() {
             ?.totalVariableIncomeMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.INCOME.VAIABLE_INCOME" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1059,12 +1027,12 @@ function FinancialGroups() {
             ?.totalOtherIncomeMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.INCOME.OTHER_REVENUE" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1094,12 +1062,12 @@ function FinancialGroups() {
           {applicantData.households?.['0']?.financialSituation?.expenses?.totalRentalExpenses && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.EXPENSE.RENT_EXPENSE" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1111,7 +1079,7 @@ function FinancialGroups() {
                     </Typography>
                   </Box>
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.ELIMINATED_WITH_FINANCING" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1146,12 +1114,12 @@ function FinancialGroups() {
                 return (
                   <Grid item xs={12} sm={6} key={index}>
                     <Box className="finance_grid_bg">
-                      <Typography as="p" mb={2}>
+                      <Typography as="p" variant="label1" mb={2}>
                         <Translations text="HOUSEHOLD.EXPENSE.MAINTENANCE_OBLIGATION" />
                       </Typography>
                       <Stack direction="row" justifyContent="space-between" alignItems="start">
                         <Box>
-                          <Typography as="p" variant="label1" mb={1}>
+                          <Typography as="p" variant="label2" mb={1}>
                             <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                           </Typography>
                           <Typography as="p" variant="label2">
@@ -1182,12 +1150,12 @@ function FinancialGroups() {
             ?.totalPrivateHealthInsurancesMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.EXPENSE.PRIVATE_HEALTH_INSURANCE" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1218,12 +1186,12 @@ function FinancialGroups() {
             ?.totalOtherExpensesMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.EXPENSE.OTHER_EXPENSES" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1254,12 +1222,12 @@ function FinancialGroups() {
             ?.totalOtherInsuranceExpensesMonthly && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.EXPENSE.OTHER_INSURANCE_EXPENSE" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box>
-                    <Typography as="p" variant="label1" mb={1}>
+                    <Typography as="p" variant="label2" mb={1}>
                       <Translations text="HOUSEHOLD.FORM_FIELDS.AMOUNT" />
                     </Typography>
                     <Typography as="p" variant="label2">
@@ -1294,14 +1262,14 @@ function FinancialGroups() {
                 return (
                   <Grid item xs={12} sm={6} key={index}>
                     <Box className="finance_grid_bg">
-                      <Typography as="p" mb={2}>
+                      <Typography as="p" variant="label1" mb={2}>
                         <Translations text="HOUSEHOLD.LIABILITIES.INSTALLMENT_LOAN_LEASING" />
                       </Typography>
                       <Stack direction="row" justifyContent="space-between" alignItems="start">
                         <Box flex={1}>
                           <Grid container spacing={1}>
                             <Grid item xs={12} sm={6}>
-                              <Typography as="p" variant="label1" mb={1}>
+                              <Typography as="p" variant="label2" mb={1}>
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
@@ -1309,7 +1277,7 @@ function FinancialGroups() {
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
-                              <Typography as="p" variant="label1" mb={1}>
+                              <Typography as="p" variant="label2" mb={1}>
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
@@ -1317,7 +1285,7 @@ function FinancialGroups() {
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
-                              <Typography as="p" variant="label1" mb={1}>
+                              <Typography as="p" variant="label2" mb={1}>
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
@@ -1325,7 +1293,7 @@ function FinancialGroups() {
                               </Typography>
                             </Grid>
                             <Grid item xs={12} sm={6}>
-                              <Typography as="p" variant="label1" mb={1}>
+                              <Typography as="p" variant="label2" mb={1}>
                                 <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                               </Typography>
                               <Typography as="p" variant="label2" mb={1}>
@@ -1360,14 +1328,14 @@ function FinancialGroups() {
                   return (
                     <Grid item xs={12} sm={6} key={index}>
                       <Box className="finance_grid_bg">
-                        <Typography as="p" mb={2}>
+                        <Typography as="p" variant="label1" mb={2}>
                           <Translations text="HOUSEHOLD.LIABILITIES.PRIVATE_LOAN" />
                         </Typography>
                         <Stack direction="row" justifyContent="space-between" alignItems="start">
                           <Box flex={1}>
                             <Grid container spacing={1}>
                               <Grid item xs={12} sm={6}>
-                                <Typography as="p" variant="label1" mb={1}>
+                                <Typography as="p" variant="label2" mb={1}>
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                                 </Typography>
                                 <Typography as="p" variant="label2" mb={1}>
@@ -1375,7 +1343,7 @@ function FinancialGroups() {
                                 </Typography>
                               </Grid>
                               <Grid item xs={12} sm={6}>
-                                <Typography as="p" variant="label1" mb={1}>
+                                <Typography as="p" variant="label2" mb={1}>
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
                                 </Typography>
                                 <Typography as="p" variant="label2" mb={1}>
@@ -1383,7 +1351,7 @@ function FinancialGroups() {
                                 </Typography>
                               </Grid>
                               <Grid item xs={12} sm={6}>
-                                <Typography as="p" variant="label1" mb={1}>
+                                <Typography as="p" variant="label2" mb={1}>
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                                 </Typography>
                                 <Typography as="p" variant="label2" mb={1}>
@@ -1391,7 +1359,7 @@ function FinancialGroups() {
                                 </Typography>
                               </Grid>
                               <Grid item xs={12} sm={6}>
-                                <Typography as="p" variant="label1" mb={1}>
+                                <Typography as="p" variant="label2" mb={1}>
                                   <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                                 </Typography>
                                 <Typography as="p" variant="label2" mb={1}>
@@ -1424,14 +1392,14 @@ function FinancialGroups() {
           {applicantData.households?.['0']?.financialSituation?.liabilities?.otherLiabilities && (
             <Grid item xs={12} sm={6}>
               <Box className="finance_grid_bg">
-                <Typography as="p" mb={2}>
+                <Typography as="p" variant="label1" mb={2}>
                   <Translations text="HOUSEHOLD.LIABILITIES.OTHER_LIABILITIES" />
                 </Typography>
                 <Stack direction="row" justifyContent="space-between" alignItems="start">
                   <Box flex={1}>
                     <Grid container spacing={1}>
                       <Grid item xs={12} sm={6}>
-                        <Typography as="p" variant="label1" mb={1}>
+                        <Typography as="p" variant="label2" mb={1}>
                           <Translations text="HOUSEHOLD.FORM_FIELDS.RATE" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
@@ -1443,7 +1411,7 @@ function FinancialGroups() {
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <Typography as="p" variant="label1" mb={1}>
+                        <Typography as="p" variant="label2" mb={1}>
                           <Translations text="HOUSEHOLD.FORM_FIELDS.CREDITOR" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
@@ -1454,7 +1422,7 @@ function FinancialGroups() {
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <Typography as="p" variant="label1" mb={1}>
+                        <Typography as="p" variant="label2" mb={1}>
                           <Translations text="HOUSEHOLD.FORM_FIELDS.CURRENT_REMAINING_DEBT" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
@@ -1466,7 +1434,7 @@ function FinancialGroups() {
                         </Typography>
                       </Grid>
                       <Grid item xs={12} sm={6}>
-                        <Typography as="p" variant="label1" mb={1}>
+                        <Typography as="p" variant="label2" mb={1}>
                           <Translations text="HOUSEHOLD.FORM_FIELDS.END_OF_TERM" />
                         </Typography>
                         <Typography as="p" variant="label2" mb={1}>
@@ -1548,10 +1516,10 @@ function ActionBUtton({
         </Button>
       )}
       <IconButton onClick={() => showComponent(actions.find((item) => item?.key === Akey, index))}>
-        <Icon icon="carbon:edit" />
+        <Icon icon="carbon:edit" style={{ fontSize: '1.2rem', cursor: 'pointer' }} />
       </IconButton>
       <IconButton onClick={() => removeFinanceData(group, keyId, index)}>
-        <Icon icon="carbon:trash-can" />
+        <Icon icon="carbon:trash-can" style={{ fontSize: '1.2rem', cursor: 'pointer' }} />
       </IconButton>
     </>
   );

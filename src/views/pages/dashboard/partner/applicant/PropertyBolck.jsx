@@ -187,7 +187,6 @@ function PropertyBlock({ submitForms, collectData }) {
     setEditIndex(i);
   };
   const handleNoLoans = (i) => {
-  
     setLoanCapture((prev) => ({ ...prev, [i]: !prev[i] }));
     setEditIndex(null);
   };
@@ -206,6 +205,15 @@ function PropertyBlock({ submitForms, collectData }) {
     value: key
   }));
 
+  const linkStyle = {
+    cursor: 'pointer',
+    color: '#1A83CB',
+    fontSize: 14,
+    '&:hover': {
+      textDecoration: 'underline'
+    }
+  };
+
   return (
     <>
       <Box mt={2}>
@@ -218,39 +226,39 @@ function PropertyBlock({ submitForms, collectData }) {
           </Typography>
         </Typography>
       </Box>
-      <Box className="" sx={{ cursor: 'pointer' }} mb={3}>
-        <Stack direction="row" gap={2}>
-          <Box
-            sx={{ display: 'flex', flexDirection: 'row', gap: 2, alignItems: 'center' }}
-            onClick={() => {
-              handleHaveProperty(true);
-              handleSideBar('add');
-            }}>
-            <Box>
-              <Icon icon="typcn:plus" className="plus_icon" width={18} height={18} />
-            </Box>
-            <Box>
-              <Typography as="p" color="primary.main">
-                <Translations text="HOUSEHOLD.PROPERTY.RECORD_PROPERTY" />
-              </Typography>
-            </Box>
-          </Box>
-          <Box marginLeft="auto">
-            {haveProperty && (
-              <Button
-                variant="contained"
-                size="small"
-                sx={{ textTransform: 'initial' }}
+      <Grid container alignItems="center" mb={3}>
+        {/* LEFT */}
+        <Grid item xs={12} md={6}>
+          <Stack spacing={{ xs: 2, lg: 4 }}>
+            <Stack direction="row" flexWrap="wrap" gap={3}>
+              <Typography
+                sx={linkStyle}
                 onClick={() => {
-                  handleHaveProperty(false);
-                  clearProperty();
+                  handleHaveProperty(true);
+                  handleSideBar('add');
                 }}>
-                <Translations text="HOUSEHOLD.PROPERTY.NO_PROPERTY_AVAILABLE" />
-              </Button>
-            )}
-          </Box>
-        </Stack>
-      </Box>
+                + <Translations text="HOUSEHOLD.PROPERTY.RECORD_PROPERTY" />
+              </Typography>
+            </Stack>
+          </Stack>
+        </Grid>
+
+        {/* RIGHT */}
+        <Grid item xs={12} md={6} display="flex" justifyContent="flex-end">
+          {haveProperty && (
+            <Button
+              variant="contained"
+              size="small"
+              sx={{ textTransform: 'initial' }}
+              onClick={() => {
+                handleHaveProperty(false);
+                clearProperty();
+              }}>
+              <Translations text="HOUSEHOLD.PROPERTY.NO_PROPERTY_AVAILABLE" />
+            </Button>
+          )}
+        </Grid>
+      </Grid>
 
       {applicantData.households?.['0']?.financialSituation?.existingImmobilienCapture
         ?.existingImmobilien && (

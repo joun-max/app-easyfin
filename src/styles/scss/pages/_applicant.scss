@@ -1,89 +1,91 @@
-.applicant_form{
-    // background-color: #f7f7f7;
-    padding: 1rem;
+.applicant_form {
+  // background-color: #f7f7f7;
+  padding: 1rem;
 }
-.f15w400{
-    font-size: 11px;
-    font-weight: 400;
-    margin-bottom: 1px;
+.f15w400 {
+  font-size: 11px;
+  font-weight: 400;
+  margin-bottom: 1px;
 }
-.saving_assets .f15w400{
-    font-size: 14px;
-    margin-bottom: 3px;
+.saving_assets .f15w400 {
+  font-size: 14px;
+  margin-bottom: 3px;
 }
-.f15w600{
-    font-size: 12px;
-    font-weight: 600;
+.f15w600 {
+  font-size: 12px;
+  font-weight: 600;
 }
-.label_block{
-    display: block;
+.label_block {
+  display: block;
 }
-.border_0{
-    border: 0;
-    outline: 0;
-}
-
-.applicant_form input.c_input,select.c_input{
-    height: 24px;
-    width: 100%;
-    padding: 2px;
+.border_0 {
+  border: 0;
+  outline: 0;
 }
 
-.applicant_form textarea.c_input{
-    width: 100%;
-    padding: 2px;
+.applicant_form input.c_input,
+select.c_input {
+  height: 24px;
+  width: 100%;
+  padding: 2px;
 }
 
-.applicant_form select.c_input{
-    background-color: #fff;
-}
-.bg_main{
-    background-color: #f7f7f773;
-    padding: .5rem;
+.applicant_form textarea.c_input {
+  width: 100%;
+  padding: 2px;
 }
 
-.plus_icon{
-    border: 1px solid grey;
+.applicant_form select.c_input {
+  background-color: #fff;
+}
+.bg_main {
+  background-color: #f7f7f773;
+  padding: 0.5rem;
 }
 
-.w-100{
-    width: 100%;
-}
-.w_100{
-    width: 100%;
+.plus_icon {
+  border: 1px solid grey;
 }
 
-.finance_grid_bg{
-    background-color: #fff;
-    padding: 10px;
-    margin-top: 10px;   
+.w-100 {
+  width: 100%;
+}
+.w_100 {
+  width: 100%;
 }
 
-.input-props{
-        position: absolute;
-        right: 4px;
-        top: 3px;
-        color: #8b8989;
-        font-size: 12px;
-    
-}
-.input-props.basis{
-        position: absolute;
-        right: 4px;
-        top: 0;
-        color: #8b8989;
-        font-size: 12px;
-    
+.finance_grid_bg {
+  // background-color: #fff;
+  // padding: 10px;
+  // margin-top: 10px;
+  background: #f8f9fb;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  padding: 12px 16px;
 }
 
-
-.border_light{
-    border:1px solid #a9a9a9de;
+.input-props {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  color: #8b8989;
+  font-size: 12px;
+}
+.input-props.basis {
+  position: absolute;
+  right: 4px;
+  top: 0;
+  color: #8b8989;
+  font-size: 12px;
 }
 
-.flex_label{
-    display: flex;
-    flex-direction: row;
-    gap: 5px;
-    align-items: center;
+.border_light {
+  border: 1px solid #a9a9a9de;
+}
+
+.flex_label {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
 }
