@@ -1,12 +1,31 @@
+import { useFormik } from 'formik';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 
-import { Card, CardContent, Typography, Grid, Avatar, Box, Divider, Chip } from '@mui/material';
+import {
+  Card,
+  CardContent,
+  Typography,
+  Grid,
+  Avatar,
+  Box,
+  Divider,
+  TextField,
+  MenuItem,
+  Button,
+  Skeleton,
+  CircularProgress,
+  FormControl,
+  Select,
+  FormLabel
+} from '@mui/material';
 
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import Translations from '@/layouts/components/Translations';
-import { CustomerDetails } from '@/services/api/private/Customer';
+import { CustomerDetails, updateDetailsApi } from '@/services/api/private/Customer';
 import { toast, ToastContainer } from 'react-toastify';
+import { NoOfSalariesPerYearEnum, OccupationEnum } from '@/utils/LoanAppEnums';
+import { EuroField } from '@/views/components/atom/Fields';
 
 function index(props) {
   let customerId = props?.id;
@@ -30,6 +49,23 @@ function index(props) {
     }
   };
 
+  const updateDetails = async (details) => {
+    try {
+      setLoading(true);
+      let res = await updateDetailsApi(customerId, details);
+      if (res && res.success) {
+        toast.success('Details updated successfully');
+      } else {
+        toast.error('Failed to update');
+      }
+    } catch (error) {
+      toast.error(JSON.stringify(error));
+      console.log(JSON.stringify(error));
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     getCustomerDetails();
   }, []);
@@ -43,6 +79,7 @@ function index(props) {
           </Typography>
 
           <UserOverview
+            loading={loading}
             user={{
               name: customerDetails?.data?.firstName + ' ' + customerDetails?.data?.lastName,
               email: customerDetails?.email,
@@ -52,7 +89,11 @@ function index(props) {
             }}
           />
 
-          <UserFinancialOverview user={customerDetails} />
+          <UserFinancialOverview
+            user={customerDetails}
+            onSubmit={updateDetails}
+            loading={loading}
+          />
         </Box>
         <ToastContainer position="bottom-left" />
       </CustomerLayout>
@@ -66,7 +107,7 @@ export async function getServerSideProps(context) {
   return { props: { id: context.query.id } };
 }
 
-const UserOverview = ({ user }) => {
+const UserOverview = ({ user, loading }) => {
   return (
     <Card
       sx={{
@@ -77,47 +118,27 @@ const UserOverview = ({ user }) => {
       <CardContent>
         {/* Header */}
         <Box display="flex" alignItems="center" gap={2} mb={2}>
-          <Avatar sx={{ width: 56, height: 56 }}>{user?.name?.charAt(0)}</Avatar>
+          {loading ? (
+            <Skeleton width={60} height={60} animation variant="circular" />
+          ) : (
+            <Avatar sx={{ width: 56, height: 56 }}>{user?.name?.charAt(0)}</Avatar>
+          )}
           <Box>
-            <Typography variant="h6">{user?.name}</Typography>
-            <Typography variant="body2" color="text.secondary">
-              {user?.profession}
-            </Typography>
+            {loading ? (
+              <>
+                <Skeleton width={225} height={15} animation />
+                <Skeleton width={225} height={15} animation />
+              </>
+            ) : (
+              <>
+                <Typography variant="h6">{user?.name}</Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {user?.profession}
+                </Typography>
+              </>
+            )}
           </Box>
         </Box>
-
-        <Divider sx={{ mb: 2 }} />
-
-        {/* Details */}
-        <Grid container spacing={2}>
-          <Grid item xs={6}>
-            <Typography variant="caption" color="text.secondary">
-              Email
-            </Typography>
-            <Typography variant="body1">{user?.email}</Typography>
-          </Grid>
-
-          <Grid item xs={6}>
-            <Typography variant="caption" color="text.secondary">
-              Date of Birth
-            </Typography>
-            <Typography variant="body1">{user?.dob}</Typography>
-          </Grid>
-
-          <Grid item xs={6}>
-            <Typography variant="caption" color="text.secondary">
-              User ID
-            </Typography>
-            <Typography variant="body1">{user?.id}</Typography>
-          </Grid>
-
-          <Grid item xs={6}>
-            <Typography variant="caption" color="text.secondary">
-              Profession
-            </Typography>
-            <Typography variant="body1">{user?.profession}</Typography>
-          </Grid>
-        </Grid>
       </CardContent>
     </Card>
   );
@@ -133,90 +154,289 @@ const Section = ({ title, children }) => (
   </Box>
 );
 
-const Item = ({ label, value }) => (
-  <Grid item xs={12} sm={6}>
-    <Typography variant="caption" color="text.secondary">
-      {label}
-    </Typography>
-    <Typography variant="body1">{value || '-'}</Typography>
-  </Grid>
-);
-
-const UserFinancialOverview = ({ user }) => {
-  const data = user?.data || {};
-  const bank = data?.bankDetails || {};
-  const marital = data?.maritalStatus || {};
-  const financial = data?.financialData || {};
+const UserFinancialOverview = ({ user, onSubmit, loading }) => {
+  const formik = useFormik({
+    enableReinitialize: true,
+    initialValues: {
+      monthlyIncome: user?.data?.monthlyIncome || '',
+      iban: user?.data?.bankDetails?.iban || '',
+      bic: user?.data?.bankDetails?.bic || '',
+      maritalStatus: user?.data?.maritalStatus?.['@type'] || '',
+      separateGoodAgreed: user?.data?.maritalStatus?.separateGoodAgreed || false,
+      employmentType: user?.data?.financialData?.occupation?.['@type'],
+      taxId: user?.data?.financialData?.taxId || '',
+      financialIncome: user?.data?.financialData?.monthlyIncome || '',
+      profession: user?.data?.financialData?.occupation?.profession || '',
+      employmentStatus: user?.data?.financialData?.occupation?.employmentStatus || '',
+      employer: user?.data?.financialData?.occupation?.employmentType?.employer?.name || '',
+      employmentSince:
+        user?.data?.financialData?.occupation?.employmentType?.employmentSince?.split('T')[0] || '',
+      salariesPerYear:
+        user?.data?.financialData?.occupation?.employmentType?.noOfSalriesPerYear || '',
+      prevGrossAnnualIncome: user?.data?.financialData?.otherInfo?.prevGrossAnnualIncome,
+      socialSecurityNumber: user?.data?.financialData?.otherInfo?.socialSecurityNumber,
+      secondaryIncome: user?.data?.secondaryIncome,
+      otherIncome: user?.data?.otherIncome,
+      incomeCapitalAsset: user?.data?.incomeCapitalAsset
+    },
+    onSubmit: (values) => {
+      let sentData = {
+        data: {
+          monthlyIncome: values?.monthlyIncome,
+          bankDetails: {
+            iban: values?.iban,
+            bic: values?.bic
+          },
+          maritalStatus: {
+            '@type': values?.maritalStatus,
+            separateGoodAgreed: values?.separateGoodAgreed
+          },
+          financialData: {
+            taxId: values?.taxId,
+            otherInfo: {
+              socialSecurityNumber: values?.socialSecurityNumber,
+              prevGrossAnnualIncome: values?.prevGrossAnnualIncome
+            },
+            occupation: {
+              '@type': values?.employmentType,
+              profession: values?.profession,
+              employmentType: {
+                employer: {
+                  name: values?.employer
+                },
+                noOfSalriesPerYear: values?.salariesPerYear,
+                employmentSince: values?.employmentSince
+              }
+            }
+          },
+          secondaryIncome: values?.secondaryIncome,
+          otherIncome: values?.otherIncome,
+          incomeCapitalAsset: values?.incomeCapitalAsset
+        }
+      };
+      onSubmit(sentData);
+    }
+  });
 
   return (
-    <Card
-      sx={{
-        maxWidth: 800,
-        margin: 'auto',
-        mt: 4,
-        borderRadius: 3,
-        boxShadow: 3
-      }}>
-      <CardContent>
-        {/* Monthly Income */}
-        <Section title="Monthly Income">
-          <Grid container spacing={2}>
-            <Item label="Monthly Income" value={`€ ${data?.monthlyIncome || '-'}`} />
-          </Grid>
-        </Section>
+    <form onSubmit={formik.handleSubmit}>
+      <Card sx={{ mt: 4, borderRadius: 3 }}>
+        <CardContent>
+          {/* Monthly Income */}
+          <Section title="Income">
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Income from dependent employment</FormLabel>
+                <EuroField
+                  name="monthlyIncome"
+                  value={formik.values.monthlyIncome}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Income from self-employment</FormLabel>
+                <EuroField
+                  name="secondaryIncome"
+                  value={formik.values.secondaryIncome}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Income from capital assets</FormLabel>
+                <EuroField
+                  name="incomeCapitalAsset"
+                  value={formik.values.incomeCapitalAsset}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Income from other work</FormLabel>
+                <EuroField
+                  name="otherIncome"
+                  value={formik.values.otherIncome}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Income previous year</FormLabel>
+                <EuroField
+                  name="prevGrossAnnualIncome"
+                  value={formik.values.prevGrossAnnualIncome}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+            </Grid>
+          </Section>
 
-        {/* Bank Details */}
-        <Section title="Bank Details">
-          <Grid container spacing={2}>
-            <Item label="IBAN" value={bank?.iban} />
-            <Item label="BIC" value={bank?.bic} />
-          </Grid>
-        </Section>
+          {/* Bank Details */}
+          <Section title="Bank Details">
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">IBAN</FormLabel>
+                <TextField
+                  fullWidth
+                  size="small"
+                  name="iban"
+                  value={formik.values.iban}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">BIC</FormLabel>
+                <TextField
+                  fullWidth
+                  size="small"
+                  name="bic"
+                  value={formik.values.bic}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+            </Grid>
+          </Section>
 
-        {/* Marital Status */}
-        <Section title="Marital Status">
-          <Grid container spacing={2}>
-            <Item label="Status" value={marital?.['@type']} />
-            <Item
-              label="Separate Goods Agreed"
-              value={marital?.separateGoodAgreed ? 'Yes' : 'No'}
-            />
-          </Grid>
-        </Section>
+          {/* Marital Status */}
+          <Section title="Marital Status">
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Marital Status</FormLabel>
+                <Select
+                  native
+                  fullWidth
+                  size="small"
+                  name="maritalStatus"
+                  value={formik.values.maritalStatus}
+                  onChange={formik.handleChange}>
+                  <option value="LEDIG">Single</option>
+                  <option value="VERHEIRATET">Married</option>
+                </Select>
+              </Grid>
 
-        {/* Financial Data */}
-        <Section title="Financial Data">
-          <Grid container spacing={2}>
-            <Item label="Tax ID" value={financial?.taxId} />
-            <Item label="Monthly Income" value={`€ ${financial?.monthlyIncome || '-'}`} />
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Separate Goods Agreed</FormLabel>
+                <Select
+                  native
+                  fullWidth
+                  size="small"
+                  name="separateGoodAgreed"
+                  value={formik.values.separateGoodAgreed}
+                  onChange={formik.handleChange}>
+                  <option value={true}>Yes</option>
+                  <option value={false}>No</option>
+                </Select>
+              </Grid>
+            </Grid>
+          </Section>
 
-            <Item label="Employment Status" value={financial?.occupation?.employmentStatus} />
-            <Item label="Profession" value={financial?.occupation?.profession} />
+          {/* Financial Data */}
+          <Section title="Financial Data">
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+                <FormControl fullWidth size="small">
+                  <FormLabel className="form-label">
+                    <Translations text="HOUSEHOLD.TYPE_OF_EMPLOYMENT" />
+                  </FormLabel>
 
-            <Item label="Employer" value={financial?.occupation?.employmentType?.employer?.name} />
-            <Item
-              label="Employment Since"
-              value={
-                financial?.occupation?.employmentType?.employmentSince
-                  ? new Date(
-                      financial.occupation.employmentType.employmentSince
-                    ).toLocaleDateString()
-                  : '-'
-              }
-            />
+                  <Select
+                    native
+                    size="small"
+                    name="employmentType"
+                    value={formik.values.employmentType}
+                    onChange={formik.handleChange}>
+                    {OccupationEnum &&
+                      Object.keys(OccupationEnum).map((item) => {
+                        return <option value={item}>{OccupationEnum[item]}</option>;
+                      })}
+                  </Select>
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Tax ID</FormLabel>
+                <TextField
+                  fullWidth
+                  size="small"
+                  name="taxId"
+                  value={formik.values.taxId}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
 
-            <Item
-              label="Probationary Period"
-              value={financial?.occupation?.employmentType?.probationaryPeriod ? 'Yes' : 'No'}
-            />
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Profession</FormLabel>
+                <TextField
+                  fullWidth
+                  size="small"
+                  name="profession"
+                  value={formik.values.profession}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
 
-            <Item
-              label="Salaries per Year"
-              value={financial?.occupation?.employmentType?.noOfSalriesPerYear}
-            />
-          </Grid>
-        </Section>
-      </CardContent>
-    </Card>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Employer</FormLabel>
+                <TextField
+                  fullWidth
+                  size="small"
+                  name="employer"
+                  value={formik.values.employer}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Employment Since</FormLabel>
+                <TextField
+                  type="date"
+                  fullWidth
+                  size="small"
+                  name="employmentSince"
+                  InputLabelProps={{ shrink: true }}
+                  value={formik.values.employmentSince}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+
+              <Grid item xs={12} sm={6}>
+                <FormControl fullWidth size="small">
+                  <FormLabel className="form-label">
+                    <Translations text="HOUSEHOLD.NO_SALRIES_PER_YEAR" />
+                  </FormLabel>
+                  <Select
+                    native
+                    name="salariesPerYear"
+                    value={formik.values.salariesPerYear}
+                    onChange={formik.handleChange}>
+                    <option value={NoOfSalariesPerYearEnum.ZWOELF}>12</option>
+                    <option value={NoOfSalariesPerYearEnum.ZWOELF_EINHALB}>12,5</option>
+                    <option value={NoOfSalariesPerYearEnum.DREIZEHN}>13</option>
+                    <option value={NoOfSalariesPerYearEnum.DREIZEHN_EINHALB}>13,5</option>
+                    <option value={NoOfSalariesPerYearEnum.VIERZEHN}>14</option>
+                    <option value={NoOfSalariesPerYearEnum.VIERZEHN_EINHALB}>14,5</option>
+                    <option value={NoOfSalariesPerYearEnum.FUENFZEHN}>15</option>
+                  </Select>
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormLabel className="form-label">Social Security Number</FormLabel>
+                <TextField
+                  fullWidth
+                  size="small"
+                  name="socialSecurityNumber"
+                  InputLabelProps={{ shrink: true }}
+                  value={formik.values.socialSecurityNumber}
+                  onChange={formik.handleChange}
+                />
+              </Grid>
+            </Grid>
+          </Section>
+
+          {/* Submit */}
+          <Box textAlign="left" mt={8}>
+            <Button variant="contained" type="submit" disabled={loading}>
+              Save {loading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
+            </Button>
+          </Box>
+        </CardContent>
+      </Card>
+    </form>
   );
 };

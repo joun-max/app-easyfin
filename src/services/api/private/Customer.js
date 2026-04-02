@@ -59,6 +59,20 @@ export const CustomerDetails = (id) => {
       return err;
     });
 };
+export const updateDetailsApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/customers/details/${id}/edit`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const CustomerGetAddresses = (id) => {
   const options = {

@@ -19,13 +19,8 @@ this file.
 
 ### Fixed
 
-- Widget generation and list api doc added.
-- Lead create doc id in params missing fixed.
-- Export EP2 case bug fixed on addition field of applicants
-
-### Added
-
-- Customer details fetch api added and edit api too.
+- Customer details page added
+- Loan application re-assign send mail switch added.
 
 ---
 
