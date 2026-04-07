@@ -85,7 +85,7 @@ const EasyCreditReCalculatedOffer = ({
   };
 
   const combinedOffers = offers.map((offer) => {
-    let newOffer = offer.data.angebote.map((item, index) => {
+    let newOffer = offer?.data?.angebote.map((item, index) => {
       ((item['pool'] = offer?.pool),
         (item['ergebnislisteId'] = offer?.id),
         (item['offerNumber'] = index));

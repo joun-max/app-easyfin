@@ -9,16 +9,20 @@ import {
   FormHelperText,
   MenuItem,
   Select,
+  Stack,
+  Switch,
   Typography
 } from '@mui/material';
 import LocalServices from '@/services/LocalServices';
 import Translations from '@/layouts/components/Translations';
 import { reAssignAgent } from '@/services/api/private';
+import { AntSwitch } from '@/@core/components/styledComponents';
 
 const ReAssignAgent = ({ application, close, reload, partners }) => {
   const [loading, setLoading] = useState(false);
   const initialValue = {
-    advisoryid: ''
+    advisoryid: '',
+    sendEmail: true
   };
 
   const schema = yup.object().shape({
@@ -68,34 +72,50 @@ const ReAssignAgent = ({ application, close, reload, partners }) => {
         error={formik.touched.advisoryid && Boolean(formik.errors.advisoryid)}>
         <Typography as="p">Berater</Typography>
         <Select
+          native
           size="small"
           name="advisoryid"
           value={formik.values.advisoryid}
           onChange={formik.handleChange}>
-          <MenuItem value={''}>Wählen Sie</MenuItem>
-          <MenuItem value={LocalServices.getServices('user').id}>
+          <option value={''}>Wählen Sie</option>
+          <option value={LocalServices.getServices('user').id}>
             {LocalServices.getServices('user').name}
-          </MenuItem>
+          </option>
           {partners &&
             partners.map((partner) => {
               return (
-                <MenuItem value={partner.id} key={partner?.id}>
+                <option value={partner.id} key={partner?.id}>
                   {partner.name}
-                </MenuItem>
+                </option>
               );
             })}
         </Select>
         <FormHelperText error>
           {formik.touched.advisoryid && formik.errors.advisoryid}
         </FormHelperText>
+        <Typography as="p" variant="label2" mt={2}>
+          Aktuell Berater {application?.advisorFirstName} {application?.advisorLastName}
+        </Typography>
       </FormControl>
       <Box
-        textAlign="right"
+        // textAlign="right"
         mt={8}
-        sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography as="p" variant="label2">
-          Current Berater {application?.advisorFirstName} {application?.advisorLastName}
-        </Typography>
+        sx={{ display: 'flex', justifyContent: 'end', alignItems: 'center', gap: 4 }}>
+        <Box>
+          <Stack direction="row" sx={{ alignItems: 'center' }}>
+            <Switch
+              inputProps={{ 'aria-label': 'ant design' }}
+              name="sendEmail"
+              checked={formik.values?.sendEmail}
+              onChange={(e) => {
+                formik.setFieldValue('sendEmail', e.target.checked);
+              }}
+            />{' '}
+            <Typography as="p" variant="label4">
+              E-Mail an Berater senden
+            </Typography>
+          </Stack>
+        </Box>
         <Button variant="contained" disabled={loading} type="submit">
           <Translations text="COMMON.SAVE" />{' '}
           {loading && <CircularProgress size={20} sx={{ marginLeft: '5px' }} />}

@@ -45,6 +45,77 @@ export const CustomerOverview = (id) => {
       return err;
     });
 };
+export const CustomerDetails = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/customers/details/${id}`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const updateDetailsApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/customers/details/${id}/edit`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+
+export const saveCustomerDocument = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/customers/${id}/saveDocument`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const getCustomerDocument = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/customers/${id}/documents`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const deleteCustomerDocument = (id, documentId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/customers/${id}/document/${documentId}/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const CustomerGetAddresses = (id) => {
   const options = {
