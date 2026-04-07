@@ -14,6 +14,7 @@ import { Grid, Stack, Tooltip, Typography } from '@mui/material';
 import Image from 'next/image';
 import { FormatNumber } from '@/utils/Formator';
 import configs from '@/configs/config';
+import Translations from '@/layouts/components/Translations';
 
 function EasyCreditOfferDetails({ activeRow, applicationId, savedOffers }) {
   const [value, setValue] = React.useState(0);
@@ -52,11 +53,14 @@ function EasyCreditOfferDetails({ activeRow, applicationId, savedOffers }) {
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
         <RowDeatils activeRow={activeRow} />
-        <DocumentsTab
+        <Typography variant="h6" sx={{ mb: 2 }}>
+          <Translations text="COMMON.COMING_SOON" />
+        </Typography>
+        {/* <DocumentsTab
           activeOffer={activeRow}
           applicationId={applicationId}
           savedOffers={savedOffers}
-        />
+        /> */}
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
         <RowDeatils activeRow={activeRow} />

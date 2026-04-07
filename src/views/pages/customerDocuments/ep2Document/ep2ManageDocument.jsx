@@ -109,7 +109,9 @@ const Ep2ManageDocument = () => {
 
   // Utility: Find target by nested slot id
   const findTargetBySlotId = (slotId) => {
-    return customerDocumentList.find((t) => t.documentSlots.find((s) => s.id === slotId));
+    return customerDocumentList.find(
+      (t) => t?.documentSlots && t?.documentSlots.find((s) => s.id === slotId)
+    );
   };
 
   const clickAwayHandler = React.useCallback(() => {
@@ -602,7 +604,6 @@ const Ep2ManageDocument = () => {
           window.URL.revokeObjectURL(url);
         }
       } else if (activeCustomerSlotItem) {
-       
         res = await downloadDocumentSlotApi(
           params?.id,
           activeCustomerSlotItem?.id,
