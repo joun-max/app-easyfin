@@ -1451,11 +1451,12 @@
       "NO_RELATIONSHIP": "No relationship has been added to this customer",
       "TAG": "Tag",
       "ADD_NEW_TAG": "Add new tag",
-      "NO_TAG": "No tags have been created for this customer yet.",
+      "NO_TAG": "No documents have been created for this customer yet.",
       "NOTES": "Notes",
       "ADD_NOTE": "Add note",
       "NO_NOTES": "No notes have been created for this customer yet.",
-      "PER_YOU": "formal address"
+      "PER_YOU": "formal address",
+      "ADD_NEW_DOCUMENT": "Add new document"
     },
     "CONTACT_DATA": {
       "TITLE": "Contact Data",

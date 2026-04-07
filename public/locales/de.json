@@ -1450,11 +1450,12 @@
       "NO_RELATIONSHIP": "Diesem Kunden wurde keine Beziehung hinzugefügt",
       "TAG": "Tag",
       "ADD_NEW_TAG": "Neues Tag hinzufügen",
-      "NO_TAG": "Für diesen Kunden wurden noch keine Tags erstellt.",
+      "NO_TAG": "Für diesen Kunden wurden noch keine Dokument erstellt.",
       "NOTES": "Notizen",
       "ADD_NOTE": "Notiz hinzufügen",
       "NO_NOTES": "Für diesen Kunden wurden noch keine Notizen erstellt.",
-      "PER_YOU": "per Sie"
+      "PER_YOU": "per Sie",
+      "ADD_NEW_DOCUMENT": "Neues Dokument hinzufügen"
     },
     "CONTACT_DATA": {
       "TITLE": "Kontaktdaten",
@@ -1515,8 +1516,8 @@
       "DELETE_CONFIRM_TITLE": "Sind Sie sicher, dass Sie löschen wollen?",
       "DELETE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
     },
-    "DETAILS":{
-      "DETAIL":"Einzelheiten"
+    "DETAILS": {
+      "DETAIL": "Einzelheiten"
     }
   },
   "LEADS": {

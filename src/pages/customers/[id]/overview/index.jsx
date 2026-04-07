@@ -1,10 +1,13 @@
 import { useAuth } from '@/hooks/useAuth';
 import { setSingleCustomer, setLoading } from '@/redux/slices/customerSlice';
-import { allCustomerApi } from '@/services/api/private';
+import { allCustomerApi, generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 import {
   CustomerOverview,
   CustomerRelationshipApi,
-  RemoveRelationship
+  deleteCustomerDocument,
+  getCustomerDocument,
+  RemoveRelationship,
+  saveCustomerDocument
 } from '@/services/api/private/Customer';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import { formatPhoneNumber, getCountryName, groupByType } from '@/utils/hepler';
@@ -44,6 +47,8 @@ import moment from '@/utils/momentWithLocale';
 import GerneralCustomer from '@/views/pages/customers/GerneralCustomer';
 import BusinesCustomer from '@/views/pages/customers/BusinesCustomer';
 import EditOverview from '@/views/pages/customers/EditOverview';
+import configs from '@/configs/config';
+import { set } from 'lodash';
 
 function Overview(props) {
   const dispatch = useDispatch();
@@ -51,11 +56,14 @@ function Overview(props) {
   const loading = useSelector((state) => state.customer.loading);
   const [contactsGroup, setContactsGroup] = useState([]);
   const [relationShipEl, setRelationShipEl] = useState(false);
-  const { customers, addAllCustomer } = useAuth();
+  const { customers, addAllCustomer, user } = useAuth();
   const [reload, setReload] = useState(false);
   const [isMainaddress, setIsMainAddress] = useState(false);
   const [editOverview, setEditOverview] = useState(false);
-
+  const [customerDocuments, setCustomerDocuments] = useState([]);
+  const [documentLoading, setDocumentLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [removing, setRemoving] = useState({});
   const initialValues = {
     customer: '',
     relationshipType: '',
@@ -188,6 +196,115 @@ function Overview(props) {
       setReload((prev) => !prev);
     }
   };
+
+  const getDocuments = async () => {
+    try {
+      let res = await getCustomerDocument(props?.id);
+      if (res && res.success) {
+        setCustomerDocuments(res?.data);
+      } else {
+        toast.error('Failed to fetch documents');
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error(JSON.stringify(error));
+    }
+  };
+
+  const removeDocumnet = async (documentId) => {
+    try {
+      setRemoving({ documentId: true });
+      let res = await deleteCustomerDocument(props?.id, documentId);
+      if (res && res.success) {
+        let remainingDocuments = customerDocuments.filter((doc) => doc._id !== documentId);
+        setCustomerDocuments(remainingDocuments);
+        toast.success('Document removed successfully');
+      } else {
+        toast.error('Failed to remove document');
+      }
+    } catch (error) {
+      toast.error('Failed to remove document');
+    } finally {
+      setRemoving({ documentId: false });
+    }
+  };
+
+  const uploadDocument = async (data) => {
+    try {
+      setUploading(true);
+
+      if (
+        data?.file?.type !== 'image/png' &&
+        data?.file?.type !== 'image/jpeg' &&
+        data?.file?.type !== 'image/jpg' &&
+        data?.file?.type !== 'application/pdf'
+      ) {
+        toast.error('Incorrect file type(accepts PNG,JPEG,JPG,PDF)');
+        return false;
+      }
+
+      if (data?.file?.size > configs.maxFileSizeInKB) {
+        toast.error('File size is too large. max size 25MB');
+        return false;
+      }
+
+      const exists =
+        customerDocuments && customerDocuments.some((doc) => doc['@type'] === data['@type']);
+
+      if (exists) {
+        toast.error('Document of this type already exists');
+        return false;
+      }
+
+      let key = `media/cutomer/${props.id}/document/${Date.now().toString()}`;
+      let contentType = data?.file?.type;
+      let type = 'BANK_DOCUMENT';
+
+      let resUrl = await generateSignedUrl({
+        key,
+        contentType,
+        type
+      });
+
+      if (resUrl && resUrl.success && resUrl?.data) {
+        let upload = await uploadViaSignedUrl({
+          file: data?.file,
+          contentType: contentType,
+          url: resUrl?.data?.signedUrl
+        });
+
+        if (upload && upload?.status === 200) {
+          let sendData = {
+            path: key,
+            title: data?.documentName,
+            fileSize: data?.file?.size,
+            fileType: data?.file?.type,
+            fileName: data?.file?.name,
+            category: data?.documentCategory,
+            visibleToCustomer: data?.visibleToCustomer,
+            type: data?.['@type']
+          };
+          let res = await saveCustomerDocument(props?.id, sendData);
+          if (res && res.success) {
+            toast.success('Document uploaded successfully');
+            getDocuments();
+          } else {
+            toast.error('Failed to save document');
+          }
+        } else {
+          toast.error('Failed to upload document');
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  useEffect(() => {
+    getDocuments();
+  }, []);
 
   useEffect(() => {
     if (props.id) {
@@ -771,62 +888,15 @@ function Overview(props) {
             </Box>
           )}
         </Box>
-
-        <Box>
-          <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
-            <Typography variant="h5">
-              {' '}
-              <Translations text="CUSTOMERS.OVERVIEW.TAG" />
-            </Typography>
-            <Button variant="contained">
-              <Icon icon="ic:round-plus" width={25} />{' '}
-              <Translations text="CUSTOMERS.OVERVIEW.ADD_NEW_TAG" />
-            </Button>
-          </Stack>
-          <Box
-            mt={3}
-            sx={{
-              border: '1px solid #ccc',
-              padding: '2.5rem 1rem',
-              display: 'flex',
-              borderRadius: '4px',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}>
-            <Typography>
-              <Translations text="CUSTOMERS.OVERVIEW.NO_TAG" />
-            </Typography>
-          </Box>
-        </Box>
-
-        <Box>
-          <Stack direction={'row'} alignItems="center" mt={8} justifyContent="space-between">
-            <Typography variant="h5">
-              {' '}
-              <Translations text="CUSTOMERS.OVERVIEW.NOTES" />
-            </Typography>
-            <Button variant="contained">
-              <Icon icon="ic:round-plus" width={25} />{' '}
-              <Translations text="CUSTOMERS.OVERVIEW.ADD_NOTE" />
-            </Button>
-          </Stack>
-          <Box
-            mt={3}
-            sx={{
-              border: '1px solid #ccc',
-              padding: '1rem',
-              display: 'flex',
-              borderRadius: '4px',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}>
-            <Typography>
-              <Translations text="CUSTOMERS.OVERVIEW.NO_NOTES" />
-            </Typography>
-          </Box>
-        </Box>
       </CustomerLayout>
 
+      <Documnet
+        onSubmit={uploadDocument}
+        loading={uploading}
+        customerDocuments={customerDocuments}
+        deleteDocument={removeDocumnet}
+        removeLoading={removing}
+      />
       <Drawer
         anchor="right"
         open={editOverview}
@@ -993,7 +1063,6 @@ function Overview(props) {
         </Box>
       </Drawer>
       <ToastContainer position="bottom-left" autoClose={5000} />
-      {/* <Documnet /> */}
       <Backdrop open={loading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>

@@ -15,6 +15,14 @@ this file.
 
 ---
 
+## \[1.0.12\] - 2026-04-07
+
+### Added
+
+- Customer documents upload on customer overview page.
+
+---
+
 ## \[1.0.11\] - 2026-04-01
 
 ### Fixed
