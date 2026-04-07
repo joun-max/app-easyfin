@@ -97,25 +97,26 @@ const ReAssignAgent = ({ application, close, reload, partners }) => {
           Aktuell Berater {application?.advisorFirstName} {application?.advisorLastName}
         </Typography>
       </FormControl>
+      <Box mt={4}>
+        <Stack direction="row" sx={{ alignItems: 'center' }}>
+          <Switch
+            inputProps={{ 'aria-label': 'ant design' }}
+            name="sendEmail"
+            checked={formik.values?.sendEmail}
+            onChange={(e) => {
+              formik.setFieldValue('sendEmail', e.target.checked);
+            }}
+          />{' '}
+          <Typography as="p" variant="label4">
+            E-Mail an Berater senden
+          </Typography>
+        </Stack>
+      </Box>
       <Box
         // textAlign="right"
-        mt={8}
-        sx={{ display: 'flex', justifyContent: 'end', alignItems: 'center', gap: 4 }}>
-        <Box>
-          <Stack direction="row" sx={{ alignItems: 'center' }}>
-            <Switch
-              inputProps={{ 'aria-label': 'ant design' }}
-              name="sendEmail"
-              checked={formik.values?.sendEmail}
-              onChange={(e) => {
-                formik.setFieldValue('sendEmail', e.target.checked);
-              }}
-            />{' '}
-            <Typography as="p" variant="label4">
-              E-Mail an Berater senden
-            </Typography>
-          </Stack>
-        </Box>
+        mt={5}
+        sx={{ display: 'flex', justifyContent: 'start', alignItems: 'center' }}>
+        <Box></Box>
         <Button variant="contained" disabled={loading} type="submit">
           <Translations text="COMMON.SAVE" />{' '}
           {loading && <CircularProgress size={20} sx={{ marginLeft: '5px' }} />}
