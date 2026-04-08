@@ -1456,7 +1456,13 @@
       "ADD_NOTE": "Add note",
       "NO_NOTES": "No notes have been created for this customer yet.",
       "PER_YOU": "formal address",
-      "ADD_NEW_DOCUMENT": "Add new document"
+      "ADD_NEW_DOCUMENT": "Add new document",
+      "DOCUMENT_OPEN": "Ope document",
+      "NO_DOCUMENTS": "No documents have been created for this customer yet.",
+      "DOCUMENT_TYPE": "Document type",
+      "DOCUMENT_NAME": "Document name",
+      "DOCUMENT_CATEGORY": "Document category",
+      "SELECT_FILE": "Select file"
     },
     "CONTACT_DATA": {
       "TITLE": "Contact Data",
@@ -1518,7 +1524,29 @@
       "DELETE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?"
     },
     "DETAILS": {
-      "DETAIL": "Einzelheiten"
+      "DETAIL": "Einzelheiten",
+      "INCOME": "Income",
+      "INCOME_FROM_DEPENDENT_EMPLOYMENT": "Income from dependent employment",
+      "INCOME_FROM_SELF_EMPLOYMENT": "Income from self-employment",
+      "INCOME_FROM_CAPITAL_ASSETS": "Income from capital assets",
+      "INCOME_FROM_OTHER_WORK": "Income from other work",
+      "INCOME_PREVIOUS_YEAR": "Income previous year",
+      "BANK_DETAILS": "Bank Details",
+      "IBAN": "IBAN",
+      "BIC": "BIC",
+      "MARITAL_STATUS": "Marital Status",
+      "SEPARATE_GOODS_AGREED": "Separate Goods Agreed",
+      "FINANCIAL_DATA": "Financial Data",
+      "TYPE_OF_EMPLOYMENT": "Type of employment",
+      "TAX_ID": "Tax ID",
+      "PROFESSION": "Profession",
+      "EMPLOYER": "Employer",
+      "EMPLOYMENT_SINCE": "Employment Since",
+      "NUMBER_OF_SALARIES_PER_YEAR": "Number of salaries per year",
+      "SOCIAL_SECURITY_NUMBER": "Social Security Number",
+      "SINGLE": "Single",
+      "NO": "No",
+      "UNEMPLOYED": "Unemployed"
     }
   },
   "LEADS": {

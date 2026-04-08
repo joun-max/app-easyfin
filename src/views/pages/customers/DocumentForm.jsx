@@ -11,20 +11,23 @@ import {
   FormControl,
   FormLabel,
   Select,
-  CircularProgress
+  CircularProgress,
+  FormHelperText
 } from '@mui/material';
-import { useFormik } from 'formik';
+import { Form, useFormik } from 'formik';
 import * as Yup from 'yup';
 import Translations from '@/layouts/components/Translations';
 import { CustomerDocumentType, documentCategoy } from '@/data/catalog';
+import { Trans } from 'react-i18next';
+import { Help } from '@mui/icons-material';
 
 const DocumentForm = ({ onSubmit, close, loading }) => {
   const fileInputRef = useRef(null);
 
   const schema = Yup.object({
-    '@type': Yup.string().required('Document type is required'),
-    documentName: Yup.string().required('Document name is required'),
-    file: Yup.mixed().required('File is required')
+    '@type': Yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    documentName: Yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    file: Yup.mixed().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
   });
 
   const formik = useFormik({
@@ -70,11 +73,12 @@ const DocumentForm = ({ onSubmit, close, loading }) => {
       onSubmit={formik.handleSubmit}
       display="flex"
       flexDirection="column"
-      gap={2}
-      maxWidth={500}>
+      gap={2}>
       {/* Document Type */}
-      <FormControl fullWidth>
-        <FormLabel className="form-label">Document Type</FormLabel>
+      <FormControl fullWidth error={formik.touched['@type'] && Boolean(formik.errors['@type'])}>
+        <FormLabel className="form-label">
+          <Translations text="CUSTOMERS.OVERVIEW.DOCUMENT_TYPE" />
+        </FormLabel>
         <Select
           size="small"
           native
@@ -92,30 +96,39 @@ const DocumentForm = ({ onSubmit, close, loading }) => {
               </option>
             ))}
         </Select>
+        {formik.touched['@type'] && formik.errors['@type'] && (
+          <FormHelperText error>{formik.errors['@type']}</FormHelperText>
+        )}
       </FormControl>
 
       {/* Document Name */}
       <FormControl fullWidth>
-        <FormLabel className="form-label">Document Name</FormLabel>
+        <FormLabel className="form-label">
+          <Translations text="CUSTOMERS.OVERVIEW.DOCUMENT_NAME" />
+        </FormLabel>
         <TextField
+          fullWidth
           size="small"
           name="documentName"
           value={formik.values.documentName}
           onChange={formik.handleChange}
-          fullWidth
+          error={formik.touched.documentName && Boolean(formik.errors.documentName)}
+          helperText={formik.touched.documentName && formik.errors.documentName}
         />
       </FormControl>
 
       {/* Category */}
       <FormControl fullWidth>
-        <FormLabel className="form-label">Document Category</FormLabel>
+        <FormLabel className="form-label">
+          <Translations text="CUSTOMERS.OVERVIEW.DOCUMENT_CATEGORY" />
+        </FormLabel>
         <Select
+          fullWidth
           native
           size="small"
           name="documentCategory"
           value={formik.values.documentCategory}
-          onChange={formik.handleChange}
-          fullWidth>
+          onChange={formik.handleChange}>
           <option value={''}>
             <Translations text="COMMON.SELECT" />
           </option>
@@ -132,31 +145,21 @@ const DocumentForm = ({ onSubmit, close, loading }) => {
         <input type="file" hidden ref={fileInputRef} onChange={handleFileChange} />
 
         <Button variant="outlined" onClick={() => fileInputRef.current.click()}>
-          Select File
+          <Translations text="CUSTOMERS.OVERVIEW.SELECT_FILE" />
         </Button>
 
         {formik.values.file && (
           <Typography variant="body2" mt={1}>
-            Selected: {formik.values.file.name}
+            {formik.values.file.name}
           </Typography>
         )}
       </Box>
 
-      {/* Visible Switch */}
-      <FormControlLabel
-        control={
-          <Switch
-            checked={formik.values.visibleToCustomer}
-            onChange={(e) => formik.setFieldValue('visibleToCustomer', e.target.checked)}
-          />
-        }
-        label="Visible To Customer"
-      />
-
       {/* Submit */}
-      <Box>
+      <Box mt={8}>
         <Button type="submit" variant="contained" disabled={loading}>
-          Submit {loading && <CircularProgress size={18} sx={{ ml: 1 }} />}
+          <Translations text="COMMON.SUBMIT" />{' '}
+          {loading && <CircularProgress size={18} sx={{ ml: 1 }} />}
         </Button>
       </Box>
     </Box>

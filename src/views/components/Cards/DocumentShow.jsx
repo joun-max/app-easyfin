@@ -4,6 +4,7 @@ import React from 'react';
 import Dcard from './Dcard';
 import Link from 'next/link';
 import MuiModal from '../molecules/MuiModal';
+import Translations from '@/layouts/components/Translations';
 
 function DocumentShow({
   type,
@@ -54,7 +55,7 @@ function DocumentShow({
 
           <Box mt={4} sx={{ display: 'flex', justifyContent: 'start' }}>
             <Box onClick={handleOpenModal} sx={{ cursor: 'pointer' }}>
-              <Dcard text="Dokument öffnen"></Dcard>
+              <Dcard text={<Translations text="CUSTOMERS.OVERVIEW.DOCUMENT_OPEN" />}></Dcard>
             </Box>
           </Box>
         </Box>

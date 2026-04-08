@@ -26,6 +26,7 @@ import { CustomerDetails, updateDetailsApi } from '@/services/api/private/Custom
 import { toast, ToastContainer } from 'react-toastify';
 import { NoOfSalariesPerYearEnum, OccupationEnum } from '@/utils/LoanAppEnums';
 import { EuroField } from '@/views/components/atom/Fields';
+import { Trans } from 'react-i18next';
 
 function index(props) {
   let customerId = props?.id;
@@ -223,10 +224,12 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
       <Card sx={{ mt: 4, borderRadius: 3 }}>
         <CardContent>
           {/* Monthly Income */}
-          <Section title="Income">
+          <Section title={<Translations text="CUSTOMERS.DETAILS.INCOME" />}>
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Income from dependent employment</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.INCOME_FROM_DEPENDENT_EMPLOYMENT" />
+                </FormLabel>
                 <EuroField
                   name="monthlyIncome"
                   value={formik.values.monthlyIncome}
@@ -235,7 +238,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Income from self-employment</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.INCOME_FROM_SELF_EMPLOYMENT" />
+                </FormLabel>
                 <EuroField
                   name="secondaryIncome"
                   value={formik.values.secondaryIncome}
@@ -244,7 +249,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Income from capital assets</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.INCOME_FROM_CAPITAL_ASSETS" />
+                </FormLabel>
                 <EuroField
                   name="incomeCapitalAsset"
                   value={formik.values.incomeCapitalAsset}
@@ -253,7 +260,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Income from other work</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.INCOME_FROM_OTHER_WORK" />
+                </FormLabel>
                 <EuroField
                   name="otherIncome"
                   value={formik.values.otherIncome}
@@ -262,7 +271,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Income previous year</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.INCOME_PREVIOUS_YEAR" />
+                </FormLabel>
                 <EuroField
                   name="prevGrossAnnualIncome"
                   value={formik.values.prevGrossAnnualIncome}
@@ -274,7 +285,7 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
           </Section>
 
           {/* Bank Details */}
-          <Section title="Bank Details">
+          <Section title={<Translations text="CUSTOMERS.DETAILS.BANK_DETAILS" />}>
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
                 <FormLabel className="form-label">IBAN</FormLabel>
@@ -300,10 +311,12 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
           </Section>
 
           {/* Marital Status */}
-          <Section title="Marital Status">
+          <Section title={<Translations text="CUSTOMERS.DETAILS.MARITAL_STATUS" />}>
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Marital Status</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.MARITAL_STATUS" />
+                </FormLabel>
                 <Select
                   native
                   fullWidth
@@ -311,13 +324,19 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                   name="maritalStatus"
                   value={formik.values.maritalStatus}
                   onChange={formik.handleChange}>
-                  <option value="LEDIG">Single</option>
-                  <option value="VERHEIRATET">Married</option>
+                  <option value="LEDIG">
+                    <Translations text="CUSTOMERS.DETAILS.SINGLE" />
+                  </option>
+                  <option value="VERHEIRATET">
+                    <Translations text="CUSTOMERS.DETAILS.MARRIED" />
+                  </option>
                 </Select>
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Separate Goods Agreed</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.SEPARATE_GOODS_AGREED" />
+                </FormLabel>
                 <Select
                   native
                   fullWidth
@@ -325,15 +344,19 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                   name="separateGoodAgreed"
                   value={formik.values.separateGoodAgreed}
                   onChange={formik.handleChange}>
-                  <option value={true}>Yes</option>
-                  <option value={false}>No</option>
+                  <option value={true}>
+                    <Translations text="COMMON.YES" />
+                  </option>
+                  <option value={false}>
+                    <Translations text="COMMON.NO" />
+                  </option>
                 </Select>
               </Grid>
             </Grid>
           </Section>
 
           {/* Financial Data */}
-          <Section title="Financial Data">
+          <Section title={<Translations text="CUSTOMERS.DETAILS.FINANCIAL_DATA" />}>
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
                 <FormControl fullWidth size="small">
@@ -355,7 +378,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 </FormControl>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Tax ID</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.TAX_ID" />
+                </FormLabel>
                 <TextField
                   fullWidth
                   size="small"
@@ -366,7 +391,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Profession</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.PROFESSION" />
+                </FormLabel>
                 <TextField
                   fullWidth
                   size="small"
@@ -377,7 +404,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Employer</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.EMPLOYER" />
+                </FormLabel>
                 <TextField
                   fullWidth
                   size="small"
@@ -388,7 +417,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
               </Grid>
 
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Employment Since</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.EMPLOYMENT_SINCE" />
+                </FormLabel>
                 <TextField
                   type="date"
                   fullWidth
@@ -421,7 +452,9 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 </FormControl>
               </Grid>
               <Grid item xs={12} sm={6}>
-                <FormLabel className="form-label">Social Security Number</FormLabel>
+                <FormLabel className="form-label">
+                  <Translations text="CUSTOMERS.DETAILS.SOCIAL_SECURITY_NUMBER" />
+                </FormLabel>
                 <TextField
                   fullWidth
                   size="small"
@@ -437,7 +470,8 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
           {/* Submit */}
           <Box textAlign="left" mt={8}>
             <Button variant="contained" type="submit" disabled={loading}>
-              Save {loading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
+              <Translations text="COMMON.SAVE" />{' '}
+              {loading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
             </Button>
           </Box>
         </CardContent>
