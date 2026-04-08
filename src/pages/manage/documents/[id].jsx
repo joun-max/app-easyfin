@@ -535,12 +535,17 @@ const DocumentManagement = () => {
           {offerId || (integrationId && caseId && offerNumber && offerListId) ? (
             <Ep2ManageDocument />
           ) : (
-            // <NoOfferUI
-            //   id={id}
-            //   setActiveOfferDetails={setActiveOfferDetails}
-            //   savedOffers={savedOffers}
-            // />
-            <Ep2ManageDocument />
+            <>
+              {savedOffers && Array.isArray(savedOffers) && savedOffers.length > 0 ? (
+                <NoOfferUI
+                  id={id}
+                  setActiveOfferDetails={setActiveOfferDetails}
+                  savedOffers={savedOffers}
+                />
+              ) : (
+                <Ep2ManageDocument />
+              )}
+            </>
           )}
         </Flex>
       </Container>
