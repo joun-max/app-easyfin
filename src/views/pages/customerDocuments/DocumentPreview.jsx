@@ -102,7 +102,7 @@ const DocumentPreview = ({
       setIsDraggingFile(true);
     }
     const files = Array.from(e.dataTransfer.files);
- 
+
     if (!['image/jpg', 'image/jpeg', 'image/png', 'application/pdf'].includes(files[0].type)) {
       toast.error("Unsupported file (only accepts 'jpg','jpeg','png','pdf')");
     }
@@ -118,6 +118,7 @@ const DocumentPreview = ({
   };
 
   const uploadSlotDocument = async (formData) => {
+   
     dispatch(setUploadLoading(true));
     try {
       setLoading(true);
@@ -241,7 +242,7 @@ const DocumentPreview = ({
   }, [callRotation]);
 
   const updateRotationHandler = async (rotateAng) => {
-     setSingleLoading(activeDocument?.id);
+    setSingleLoading(activeDocument?.id);
     try {
       let res = await rotateDocumentPage(activeDocument?.id, {
         rotation: rotateAng
@@ -266,7 +267,6 @@ const DocumentPreview = ({
       toast.error(error?.message || 'An error occurred while fetching catalog');
     } finally {
       setSingleLoading(null);
-      
     }
   };
 
@@ -318,13 +318,12 @@ const DocumentPreview = ({
                 className={Styles.doc_pages_view}
                 style={{
                   gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
-                  gap: '1.5vw 0.5vw',
+                  gap: '1.5vw 0.5vw'
                 }}>
                 {isDocument &&
                   documents &&
                   Array.isArray(documents) &&
                   documents.map((doc, index) => {
-                    
                     return (
                       <GridList
                         key={doc?.mediaId?.id}

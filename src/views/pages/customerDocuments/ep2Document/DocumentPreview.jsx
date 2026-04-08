@@ -144,7 +144,7 @@ const DocumentPreview = ({
       } else {
         let formData = new FormData();
         formData.append('documentCaseId', files[0]);
-        uploadSlotDocument(formData);
+        uploadSlotDocument(files[0]);
       }
     }
     e.target.value = null; // Reset the input value to allow re-uploading the same
