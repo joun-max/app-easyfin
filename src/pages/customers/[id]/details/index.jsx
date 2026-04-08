@@ -230,7 +230,8 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 <EuroField
                   name="monthlyIncome"
                   value={formik.values.monthlyIncome}
-                  onChange={formik.handleChange}
+                  // onChange={formik.handleChange}
+                  setFieldValue={formik.setFieldValue}
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
@@ -238,7 +239,8 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 <EuroField
                   name="secondaryIncome"
                   value={formik.values.secondaryIncome}
-                  onChange={formik.handleChange}
+                  // onChange={formik.handleChange}
+                  setFieldValue={formik.setFieldValue}
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
@@ -246,7 +248,8 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 <EuroField
                   name="incomeCapitalAsset"
                   value={formik.values.incomeCapitalAsset}
-                  onChange={formik.handleChange}
+                  // onChange={formik.handleChange}
+                  setFieldValue={formik.setFieldValue}
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
@@ -254,7 +257,8 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 <EuroField
                   name="otherIncome"
                   value={formik.values.otherIncome}
-                  onChange={formik.handleChange}
+                  // onChange={formik.handleChange}
+                  setFieldValue={formik.setFieldValue}
                 />
               </Grid>
               <Grid item xs={12} sm={6}>
@@ -262,7 +266,8 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                 <EuroField
                   name="prevGrossAnnualIncome"
                   value={formik.values.prevGrossAnnualIncome}
-                  onChange={formik.handleChange}
+                  // onChange={formik.handleChange}
+                  setFieldValue={formik.setFieldValue}
                 />
               </Grid>
             </Grid>
