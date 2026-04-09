@@ -481,7 +481,7 @@ export default function PersonalInfo({ formik, fName }) {
               value={getIn(formik.values, `${fName}.origin.taxID`) ?? ''}
               onChange={formik.handleChange}
               onBlur={(e) => {
-                debugger;
+                // debugger;
                 let val = e.target.value.replace(/\s+/g, '');
 
                 if (!isSteuerIdValid(val)) {
@@ -494,7 +494,7 @@ export default function PersonalInfo({ formik, fName }) {
               }}
               error={Boolean(
                 getIn(formik.touched, `${fName}.origin.taxID`) &&
-                  getIn(formik.errors, `${fName}.origin.taxID`)
+                getIn(formik.errors, `${fName}.origin.taxID`)
               )}
               helperText={
                 getIn(formik.touched, `${fName}.origin.taxID`) &&

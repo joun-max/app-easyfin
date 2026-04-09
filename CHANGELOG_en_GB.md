@@ -13,13 +13,16 @@ this file.
 
 ## \### Fixed
 
----
+
 
 ## \[1.0.13\] - 2026-04-09
 
-### Added
+### Fixed
 
 - Mass import activated for martin only. #65ca44bbdb63cde73ba4c9f4
+- customer overview date of birth valid check added
+- Translation import missing fixed
+- Leads raw structure on view added.
 
 ---
 

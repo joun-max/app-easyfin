@@ -25,6 +25,7 @@ import Applicant from './ProjectComponents/Applicant';
 import Kinder from './ProjectComponents/Kinder';
 import Object from './ProjectComponents/Object';
 import Translations from '@/layouts/components/Translations';
+import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 
 const Project = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
@@ -34,6 +35,7 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
   const [loading2, setLoading2] = useState(false);
   const [customerId, setCustomerId] = useState(null);
   const [secondCustomerId, setSecondCustomerId] = useState(null);
+  let [switchUI, setSwitchUI] = useState('UI');
 
   const createCustomer = async (data, key) => {
     try {
@@ -185,69 +187,35 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
       </Stack>
 
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        <Button variant="contained" size="small" onClick={createApplication} disabled={loading}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
-          {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-        </Button>
+        <Box>
+          <MuiToggleButton
+            value={switchUI}
+            onChange={(e) => setSwitchUI(e)}
+            options={[
+              { value: 'UI', label: 'UI' },
+              { value: 'RAW', label: 'RAW' }
+            ]}
+          />
+        </Box>
+        <Box ml={'auto'} display={'flex'} gap={2} flexDirection={'row'}>
+          <Button variant="contained" size="small" onClick={createApplication} disabled={loading}>
+            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
+            {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+          </Button>
+        </Box>
       </Stack>
 
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
-          <Stack direction={'row'} gap={5}>
-            <Typography as="p" variant="h6">
-              Antragsteller 1
-            </Typography>
-            {rawData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email &&
-              !details?.customerId && (
-                <Button
-                  variant="contained"
-                  size="small"
-                  onClick={() =>
-                    createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1)
-                  }
-                  disabled={loading1}>
-                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                  {loading1 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-                </Button>
-              )}
-          </Stack>
-          <Applicant data={rawData?.households?.[0]?.applicants?.firstApplicant} />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Stack direction={'row'} gap={5}>
-            <Typography as="p" variant="h6">
-              Antragsteller 2
-            </Typography>
-            {rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email &&
-              !details?.secondCustomerId && (
-                <Button
-                  variant="contained"
-                  size="small"
-                  onClick={() =>
-                    createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
-                  }
-                  disabled={loading2}>
-                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                  {loading2 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-                </Button>
-              )}
-          </Stack>
-
-          {rawData?.households?.[0]?.applicants?.secondApplicant && (
-            <Applicant data={rawData?.households?.[0]?.applicants?.secondApplicant} />
-          )}
-        </Grid>
-        {rawData?.households?.[0]?.childCapture?.children &&
-          Array.isArray(rawData?.households?.[0]?.childCapture?.children) &&
-          rawData?.households?.[0]?.childCapture?.children.length > 0 && (
-            <Grid item xs={12}>
-              <Kinder data={rawData?.households?.[0]?.childCapture?.children} />
-            </Grid>
-          )}
-        <Grid item xs={12}>
-          <Object data={rawData?.financeObject?.immobilie} />
-        </Grid>
-      </Grid>
+      {switchUI === 'UI' ? (
+        <UIComponent
+          rawData={rawData}
+          loading1={loading1}
+          loading2={loading2}
+          createCustomer={createCustomer}
+          details={details}
+        />
+      ) : (
+        <RAWComponent rawData={rawData} />
+      )}
     </>
   );
 };
@@ -272,3 +240,91 @@ function salutation(item) {
 }
 
 export default Project;
+
+const UIComponent = ({ rawData, createCustomer, loading1, loading2, details }) => {
+  return (
+    <Card>
+      <CardContent>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6}>
+            <Stack direction={'row'} gap={5}>
+              <Typography as="p" variant="h6">
+                Antragsteller 1
+              </Typography>
+              {rawData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email &&
+                !details?.customerId && (
+                  <Button
+                    variant="contained"
+                    size="small"
+                    onClick={() =>
+                      createCustomer(rawData?.households?.[0]?.applicants?.firstApplicant, 1)
+                    }
+                    disabled={loading1}>
+                    <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+                    {loading1 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                  </Button>
+                )}
+            </Stack>
+            <Applicant data={rawData?.households?.[0]?.applicants?.firstApplicant} />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <Stack direction={'row'} gap={5}>
+              <Typography as="p" variant="h6">
+                Antragsteller 2
+              </Typography>
+              {rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email &&
+                !details?.secondCustomerId && (
+                  <Button
+                    variant="contained"
+                    size="small"
+                    onClick={() =>
+                      createCustomer(rawData?.households?.[0]?.applicants?.secondApplicant, 2)
+                    }
+                    disabled={loading2}>
+                    <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+                    {loading2 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                  </Button>
+                )}
+            </Stack>
+
+            {rawData?.households?.[0]?.applicants?.secondApplicant && (
+              <Applicant data={rawData?.households?.[0]?.applicants?.secondApplicant} />
+            )}
+          </Grid>
+          {rawData?.households?.[0]?.childCapture?.children &&
+            Array.isArray(rawData?.households?.[0]?.childCapture?.children) &&
+            rawData?.households?.[0]?.childCapture?.children.length > 0 && (
+              <Grid item xs={12}>
+                <Kinder data={rawData?.households?.[0]?.childCapture?.children} />
+              </Grid>
+            )}
+          <Grid item xs={12}>
+            <Object data={rawData?.financeObject?.immobilie} />
+          </Grid>
+        </Grid>
+      </CardContent>
+    </Card>
+  );
+};
+
+const RAWComponent = ({ rawData }) => {
+  return (
+    <Card>
+      <CardContent sx={{ height: '60vh', overflow: 'auto' }}>
+        <pre
+          style={{
+            margin: 0
+          }}>
+          <Box
+            component="span"
+            sx={{
+              whiteSpace: 'pre-wrap',
+              wordBreak: 'break-word'
+            }}>
+            {JSON.stringify(rawData, null, 2)}
+          </Box>
+        </pre>
+      </CardContent>
+    </Card>
+  );
+};

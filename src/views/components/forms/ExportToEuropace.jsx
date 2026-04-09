@@ -97,7 +97,7 @@ function ExportToEuropace({ application, close, seriveType = 'BAUFI_SMART' }) {
         account: item
       }))
     );
-    debugger;
+    // debugger;
     // Initialize check state for all accounts
     const initialCheckState = accounts.map(() => false);
     setCheckState(initialCheckState); // Set initial check state for each account

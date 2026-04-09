@@ -177,7 +177,7 @@ const Documents = ({
   };
 
   const saveProfile = async (values) => {
-    debugger;
+    // debugger;
     try {
       if (!validateDocuments()) return;
       let sentData = {

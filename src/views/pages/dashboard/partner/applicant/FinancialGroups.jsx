@@ -518,22 +518,26 @@ function FinancialGroups() {
       <Grid container spacing={4} className="bg_main">
         {/* LEFT COLUMN */}
         <Grid item xs={12} md={6}>
-          <Stack spacing={{ xs: 2, lg: 10 }}>
-            {/* Assets */}
-            <Stack direction="row" flexWrap="wrap" gap={3}>
-              {actions
-                .filter((a) => a.group === 'assets')
-                .map((item) => (
-                  <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
-                    + {item.name}
-                  </Typography>
-                ))}
-            </Stack>
-
+          <Stack gap={4}>
+            <Box>
+              <Typography fontWeight={600} mb={1}>
+                <Translations text="HOUSEHOLD.ASSETS.ASSETS" />
+              </Typography>
+              {/* Assets */}
+              <Stack direction="row" flexWrap="wrap" gap={3}>
+                {actions
+                  .filter((a) => a.group === 'assets')
+                  .map((item) => (
+                    <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
+                      + {item.name}
+                    </Typography>
+                  ))}
+              </Stack>
+            </Box>
             {/* Expenses */}
             <Box>
               <Typography fontWeight={600} mb={1}>
-                Ausgaben
+                <Translations text="HOUSEHOLD.EXPENSE.EXPENSE" />
               </Typography>
 
               <Stack direction="row" flexWrap="wrap" gap={3}>
@@ -551,22 +555,27 @@ function FinancialGroups() {
 
         {/* RIGHT COLUMN */}
         <Grid item xs={12} md={6}>
-          <Stack spacing={2}>
-            {/* Income */}
-            <Stack direction="row" flexWrap="wrap" gap={3}>
-              {actions
-                .filter((a) => a.group === 'income')
-                .map((item) => (
-                  <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
-                    + {item.name}
-                  </Typography>
-                ))}
-            </Stack>
+          <Stack gap={4}>
+            <Box>
+              {/* Income */}
+              <Typography fontWeight={600} mb={1}>
+                <Translations text="HOUSEHOLD.INCOME.INCOME" />
+              </Typography>
+              <Stack direction="row" flexWrap="wrap" gap={3}>
+                {actions
+                  .filter((a) => a.group === 'income')
+                  .map((item) => (
+                    <Typography key={item.key} onClick={() => showComponent(item)} sx={linkStyle}>
+                      + {item.name}
+                    </Typography>
+                  ))}
+              </Stack>
+            </Box>
 
             {/* Liabilities */}
             <Box>
               <Typography fontWeight={600} mb={1}>
-                Verbindlichkeiten
+                <Translations text="HOUSEHOLD.LIABILITIES.LIABILITIES" />
               </Typography>
 
               <Stack direction="row" flexWrap="wrap" gap={3}>
@@ -1512,7 +1521,7 @@ function ActionBUtton({
         <Button
           variant="text"
           onClick={() => showComponent(actions.find((item) => item?.key === Akey, index))}>
-          Details
+          <Translations text="CUSTOMERS.OVERVIEW.DETAILS" />
         </Button>
       )}
       <IconButton onClick={() => showComponent(actions.find((item) => item?.key === Akey, index))}>

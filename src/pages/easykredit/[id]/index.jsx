@@ -75,7 +75,7 @@ function Index() {
     try {
       let res = await deleteLoanApp(id);
       if (res && res.success) {
-        debugger;
+        // debugger;
         setDeleteConfermation(false);
         setLoading(false);
         router.push('/easykredit');

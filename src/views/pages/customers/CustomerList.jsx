@@ -1034,7 +1034,7 @@ const CustomerList = () => {
                             </Box>
                           )}
                         </TableCell>
-                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                        <TableCell align="left" sx={{ padding: '8px 12px', width: '130px' }}>
                           {row?.profileId?.data?.['@type'] ? (
                             <Typography
                               as="p"
@@ -1471,7 +1471,7 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: <Translations text="COMMON.TYPE" />,
-    width: '120px',
+    width: '130px',
     position: {}
   },
   {

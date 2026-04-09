@@ -57,147 +57,147 @@ const navigation = () => {
       view: 'ALL',
       subject: AclSubjectEnum.CUSTOMERS
     },
-    {
-      title: 'MENU.BANKS',
-      path: '/intermediaries',
-      icon: 'heroicons:building-office-2-solid',
-      view: 'ALL',
-      subject: AclSubjectEnum.BANKS,
-      children: [
-        {
-          title: 'MENU.BANKS_MENU.BANKS',
-          path: '/bank',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.BANKS_MENU.INTERMEDITARY',
-          path: '/bank/building-society',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.BANKS_MENU.COMPANIES',
-          path: '/bank/insurance',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.BANKS_MENU.INVESTMENT',
-          path: '/bank/investment-company',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.BANKS_MENU.OTHER',
-          path: '/bank/other-lenders',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        }
-      ]
-    },
-    {
-      title: 'MENU.REPORTS',
-      path: '/reports',
-      icon: 'ri:pie-chart-fill',
-      view: 'ALL',
-      children: [
-        {
-          title: 'MENU.REPORTS_MENU.PRODUCTIVITY',
-          path: '/reports/productivity',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.COMMISSION',
-          path: '/reports/commissions',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.PROLONGATION',
-          path: '/reports/prolongation',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.PAYOUT',
-          path: '/reports/disbursements',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.RANKING',
-          path: '/reports/ranking',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.PLAN',
-          path: '/reports/purposes',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.SALES_SIMPLE',
-          path: '/reports/sales',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.TURNOVER_COMPANY',
-          path: '/reports/profit',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.TURNOVER_BANK',
-          path: '/reports/sales/banking',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.SALES_CROSSTAB',
-          path: '/reports/sales/contingency-table',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.REPORTS_MENU.SALES_BY_TEAM',
-          path: '/reports/ranking/teams',
-          // icon: 'ant-design:setting-filled',
-          view: 'ALL'
-        }
-      ]
-    },
-    {
-      title: 'MENU.INVOICE',
-      path: '/invoice',
-      icon: 'ph:invoice-bold',
-      view: 'ALL',
-      children: [
-        {
-          title: 'MENU.INVOICE_MENU.BILLING',
-          path: '/invoice',
-          view: 'ALL'
-        },
-        {
-          title: 'MENU.INVOICE_MENU.BILLING_ITEMS',
-          path: '/invoice-items',
-          view: 'ALL'
-        }
-        // {
-        //   title: 'MENU.INVOICE_MENU.RECURRING_ITEMS',
-        //   path: '/recurring-costs',
-        //   view: 'ALL'
-        // },
-        // {
-        //   title: 'MENU.INVOICE_MENU.PAYMENTS',
-        //   path: '/accounting/payments',
-        //   view: 'ALL'
-        // }
-      ]
-    },
+    // {
+    //   title: 'MENU.BANKS',
+    //   path: '/intermediaries',
+    //   icon: 'heroicons:building-office-2-solid',
+    //   view: 'ALL',
+    //   subject: AclSubjectEnum.BANKS,
+    //   children: [
+    //     {
+    //       title: 'MENU.BANKS_MENU.BANKS',
+    //       path: '/bank',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.BANKS_MENU.INTERMEDITARY',
+    //       path: '/bank/building-society',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.BANKS_MENU.COMPANIES',
+    //       path: '/bank/insurance',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.BANKS_MENU.INVESTMENT',
+    //       path: '/bank/investment-company',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.BANKS_MENU.OTHER',
+    //       path: '/bank/other-lenders',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     }
+    //   ]
+    // },
+    // {
+    //   title: 'MENU.REPORTS',
+    //   path: '/reports',
+    //   icon: 'ri:pie-chart-fill',
+    //   view: 'ALL',
+    //   children: [
+    //     {
+    //       title: 'MENU.REPORTS_MENU.PRODUCTIVITY',
+    //       path: '/reports/productivity',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.COMMISSION',
+    //       path: '/reports/commissions',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.PROLONGATION',
+    //       path: '/reports/prolongation',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.PAYOUT',
+    //       path: '/reports/disbursements',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.RANKING',
+    //       path: '/reports/ranking',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.PLAN',
+    //       path: '/reports/purposes',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.SALES_SIMPLE',
+    //       path: '/reports/sales',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.TURNOVER_COMPANY',
+    //       path: '/reports/profit',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.TURNOVER_BANK',
+    //       path: '/reports/sales/banking',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.SALES_CROSSTAB',
+    //       path: '/reports/sales/contingency-table',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.REPORTS_MENU.SALES_BY_TEAM',
+    //       path: '/reports/ranking/teams',
+    //       // icon: 'ant-design:setting-filled',
+    //       view: 'ALL'
+    //     }
+    //   ]
+    // },
+    // {
+    //   title: 'MENU.INVOICE',
+    //   path: '/invoice',
+    //   icon: 'ph:invoice-bold',
+    //   view: 'ALL',
+    //   children: [
+    //     {
+    //       title: 'MENU.INVOICE_MENU.BILLING',
+    //       path: '/invoice',
+    //       view: 'ALL'
+    //     },
+    //     {
+    //       title: 'MENU.INVOICE_MENU.BILLING_ITEMS',
+    //       path: '/invoice-items',
+    //       view: 'ALL'
+    //     }
+    //     // {
+    //     //   title: 'MENU.INVOICE_MENU.RECURRING_ITEMS',
+    //     //   path: '/recurring-costs',
+    //     //   view: 'ALL'
+    //     // },
+    //     // {
+    //     //   title: 'MENU.INVOICE_MENU.PAYMENTS',
+    //     //   path: '/accounting/payments',
+    //     //   view: 'ALL'
+    //     // }
+    //   ]
+    // },
     {
       title: 'MENU.SETTINGS',
       icon: 'ant-design:setting-filled',

@@ -344,13 +344,7 @@ const Europace = () => {
                                   </Typography>
                                 )}
                               </Box>
-                              {console.log(
-                                !item?.shared,
-                                user?.roleId,
-                                user?.roleId === '65ca240bdb63cde73ba4c8af' ||
-                                  user?.roleId === '65a7aabe399494fc3edd320c' ||
-                                  user?.roleId === '65ca44bbdb63cde73ba4c9f4'
-                              )}
+
                               <Box ml="auto">
                                 {!item?.shared &&
                                   (user?.roleId === '65ca240bdb63cde73ba4c8af' ||

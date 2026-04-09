@@ -23,6 +23,7 @@ import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import Applicant from './EasyCreditComponent/Applicant';
 import Translations from '@/layouts/components/Translations';
+import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 
 const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
@@ -32,6 +33,7 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
   const [loading2, setLoading2] = useState(false);
   const [customerId, setCustomerId] = useState(null);
   const [secondCustomerId, setSecondCustomerId] = useState(null);
+  let [switchUI, setSwitchUI] = useState('UI');
 
   const createCustomer = async (data, key) => {
     try {
@@ -161,51 +163,35 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
       </Stack>
 
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        <Button variant="contained" size="small" onClick={createApplication} disabled={loading}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
-          {loading && <CircularProgress size={16} />}
-        </Button>
+        <Box>
+          <MuiToggleButton
+            value={switchUI}
+            onChange={(e) => setSwitchUI(e)}
+            options={[
+              { value: 'UI', label: 'UI' },
+              { value: 'RAW', label: 'RAW' }
+            ]}
+          />
+        </Box>
+        <Box ml={'auto'} display={'flex'} gap={2} flexDirection={'row'}>
+          <Button variant="contained" size="small" onClick={createApplication} disabled={loading}>
+            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
+            {loading && <CircularProgress size={16} />}
+          </Button>
+        </Box>
       </Stack>
 
-      <Grid container spacing={2}>
-        <Grid item xs={12} sm={6}>
-          <Stack direction={'row'} gap={5}>
-            <Typography as="p" variant="h6">
-              Antragsteller 1
-            </Typography>
-            {rawData?.firstApplicant?.personalData?.email && !details?.customerId && (
-              <Button
-                variant="contained"
-                size="small"
-                onClick={() => createCustomer(rawData?.firstApplicant, 1)}
-                disabled={loading1}>
-                <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                {loading1 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-              </Button>
-            )}
-          </Stack>
-          <Applicant data={rawData?.firstApplicant} />
-        </Grid>
-        <Grid item xs={12} sm={6}>
-          <Stack direction={'row'} gap={5}>
-            <Typography as="p" variant="h6">
-              Antragsteller 2
-            </Typography>
-            {rawData?.secondApplicant?.personalData?.email && !details?.secondCustomerId && (
-              <Button
-                variant="contained"
-                size="small"
-                onClick={() => createCustomer(rawData?.secondApplicant, 2)}
-                disabled={loading2}>
-                <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-                {loading2 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
-              </Button>
-            )}
-          </Stack>
-
-          {rawData?.secondApplicant && <Applicant data={rawData?.secondApplicant} />}
-        </Grid>
-      </Grid>
+      {switchUI === 'UI' ? (
+        <UIComponent
+          rawData={rawData}
+          loading1={loading1}
+          loading2={loading2}
+          createCustomer={createCustomer}
+          details={details}
+        />
+      ) : (
+        <RAWComponent rawData={rawData} />
+      )}
     </>
   );
 };
@@ -229,3 +215,73 @@ function salutation(item) {
 }
 
 export default EasyCredit;
+
+const UIComponent = ({ rawData, createCustomer, loading1, loading2, details }) => {
+  return (
+    <Card>
+      <CardContent>
+        <Grid container spacing={2}>
+          <Grid item xs={12} sm={6}>
+            <Stack direction={'row'} gap={5}>
+              <Typography as="p" variant="h6">
+                Antragsteller 1
+              </Typography>
+              {rawData?.firstApplicant?.personalData?.email && !details?.customerId && (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => createCustomer(rawData?.firstApplicant, 1)}
+                  disabled={loading1}>
+                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+                  {loading1 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                </Button>
+              )}
+            </Stack>
+            <Applicant data={rawData?.firstApplicant} />
+          </Grid>
+          <Grid item xs={12} sm={6}>
+            <Stack direction={'row'} gap={5}>
+              <Typography as="p" variant="h6">
+                Antragsteller 2
+              </Typography>
+              {rawData?.secondApplicant?.personalData?.email && !details?.secondCustomerId && (
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => createCustomer(rawData?.secondApplicant, 2)}
+                  disabled={loading2}>
+                  <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+                  {loading2 && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+                </Button>
+              )}
+            </Stack>
+
+            {rawData?.secondApplicant && <Applicant data={rawData?.secondApplicant} />}
+          </Grid>
+        </Grid>
+      </CardContent>
+    </Card>
+  );
+};
+
+const RAWComponent = ({ rawData }) => {
+  return (
+    <Card>
+      <CardContent sx={{ height: '60vh', overflow: 'auto' }}>
+        <pre
+          style={{
+            margin: 0
+          }}>
+          <Box
+            component="span"
+            sx={{
+              whiteSpace: 'pre-wrap',
+              wordBreak: 'break-word'
+            }}>
+            {JSON.stringify(rawData, null, 2)}
+          </Box>
+        </pre>
+      </CardContent>
+    </Card>
+  );
+};

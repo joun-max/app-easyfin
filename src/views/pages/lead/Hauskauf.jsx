@@ -22,10 +22,12 @@ import { formatPhoneNumber } from '@/utils/hepler';
 import { Icon } from '@iconify/react';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 
 const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
   let rawData = details?.rawLead;
+  let [switchUI, setSwitchUI] = useState('UI');
   const [loading, setLoading] = useState(false);
   const [customerId, setCustomerId] = useState(null);
 
@@ -151,18 +153,39 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
       </Stack>
 
       <Stack direction="row" alignItems={'center'} gap={4} mt={6} mb={8} justifyContent={'end'}>
-        {!details?.customerId && (
-          <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
-            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
-            {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+        <Box>
+          <MuiToggleButton
+            value={switchUI}
+            onChange={(e) => setSwitchUI(e)}
+            options={[
+              { value: 'UI', label: 'UI' },
+              { value: 'RAW', label: 'RAW' }
+            ]}
+          />
+        </Box>
+        <Box ml={'auto'} display={'flex'} gap={2} flexDirection={'row'}>
+          {!details?.customerId && (
+            <Button variant="contained" size="small" onClick={createCustomer} disabled={loading}>
+              <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kunden{' '}
+              {loading && <CircularProgress size={20} sx={{ marginLeft: '8px' }} />}
+            </Button>
+          )}
+
+          <Button variant="contained" size="small" onClick={createApplication}>
+            <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
           </Button>
-        )}
-
-        <Button variant="contained" size="small" onClick={createApplication}>
-          <Icon icon="tdesign:plus" width={25} style={{ marginRight: '8px' }} /> Kreditantrag
-        </Button>
+        </Box>
       </Stack>
+      {switchUI === 'UI' ? <UIComponent rawData={rawData} /> : <RAWComponent rawData={rawData} />}
+    </>
+  );
+};
 
+export default Hauskauf;
+
+const UIComponent = ({ rawData }) => {
+  return (
+    <Card>
       <Grid container spacing={4} component={Paper}>
         <Grid item xs={12} sm={6}>
           <Card sx={{ background: 'transaparent', boxShadow: 'unset' }}>
@@ -418,11 +441,31 @@ const Hauskauf = ({ details, convertCustomer, addLoanapp }) => {
           </Card>
         </Grid>
       </Grid>
-    </>
+    </Card>
   );
 };
 
-export default Hauskauf;
+const RAWComponent = ({ rawData }) => {
+  return (
+    <Card>
+      <CardContent sx={{ height: '60vh', overflow: 'auto' }}>
+        <pre
+          style={{
+            margin: 0
+          }}>
+          <Box
+            component="span"
+            sx={{
+              whiteSpace: 'pre-wrap',
+              wordBreak: 'break-word'
+            }}>
+            {JSON.stringify(rawData, null, 2)}
+          </Box>
+        </pre>
+      </CardContent>
+    </Card>
+  );
+};
 
 function salutation(item) {
   if (!item) return '';

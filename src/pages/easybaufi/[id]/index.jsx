@@ -202,7 +202,7 @@ function LoanApplication({ id }) {
     }
   };
   const getSavedOffers = async () => {
-    debugger;
+    // debugger;
     // setOfferLoading(true);
     try {
       let offers = await savedOffer(id);
@@ -911,11 +911,11 @@ function LoanApplication({ id }) {
                         </Grid>
                         <Grid item xs={12}>
                           <Box mt={2}>
-                            <Typography as="h4" fontSize={'15px'}>
+                            {/* <Typography as="h4" fontSize={'15px'}>
                               <span style={{ fontWeight: 600 }}>
                                 <Translations text="HOUSEHOLD.ASSETS_INCOME_EXPENCE_LIABILITIES" />:
                               </span>
-                            </Typography>
+                            </Typography> */}
                             <Box>
                               <ErrorBoundary>
                                 <FinancialGroups />

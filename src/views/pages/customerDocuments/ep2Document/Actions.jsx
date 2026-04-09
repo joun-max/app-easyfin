@@ -429,7 +429,7 @@ const ActionInformation = ({ activeDocumetSlot }) => {
     updateSlotDocument(data);
   };
   const bankNoteHandle = () => {
-    debugger;
+    // debugger;
     let data = {
       externalNote: noteActionValue?.bankNote
     };
@@ -901,7 +901,7 @@ const MoveAllDocument = ({
   };
 
   const createNmoveSlotDocument = async () => {
-    debugger;
+    // debugger;
     try {
       setLoading(true);
 
@@ -1341,7 +1341,7 @@ const MoveSingleDocument = ({
   };
 
   const createNmoveSlotDocument = async () => {
-    debugger;
+    // debugger;
     try {
       setLoading(true);
 

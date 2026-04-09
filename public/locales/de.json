@@ -452,7 +452,6 @@
     "CHILD_ALLOWNACE": "Kinderzulage für Riester?",
     "EXPERIENCE": "Erfahrung",
     "HAVE_ANY_APPLICANT_ALREADY_FINANCED": "Hat einer der Antragsteller bereits eine Immobilie finanziert?",
-    "ASSETS_INCOME_EXPENCE_LIABILITIES": "Vermögen, Einkommen, Ausgaben, Verbindlichkeiten",
     "MARITAL_STATUS_OPTIONS": {
       "OPTION_1": "Verheiratet",
       "OPTION_2": "Ledig",
@@ -462,6 +461,7 @@
       "OPTION_6": "Verwitwet"
     },
     "ASSETS": {
+      "ASSETS": "Vermögen",
       "BANKING_AND_SAVINGS": "Bank- und Sparkontostand",
       "SECURITY_STOCKS": "Wertpapiere/Aktien",
       "BUILDING_SAVINGS_CONTRACT": "Bausparvertrag",
@@ -471,6 +471,7 @@
       "DETAILS_ERFRASSEN": "Details erfassen"
     },
     "INCOME": {
+      "INCOME": "Einkommen",
       "INCOME_FROM_SECONDARY_EMPLOYMENT": "Einkommen aus Nebenbeschäftigung",
       "PERMANENT_PENSION": "Dauerhafte Zusatzrente",
       "SPOUSAL_SUPPORT": "Ehegattenunterhalt",
@@ -478,6 +479,7 @@
       "OTHER_REVENUE": "Andere Einnahmen"
     },
     "EXPENSE": {
+      "EXPENSE": "Ausgaben",
       "RENT_EXPENSE": "Mietausgaben",
       "MAINTENANCE_OBLIGATION": "Unterhaltsverpflichtungen",
       "PRIVATE_HEALTH_INSURANCE": "Private Krankenversicherung",
@@ -485,6 +487,7 @@
       "OTHER_INSURANCE_EXPENSE": "Andere Versicherungsausgaben"
     },
     "LIABILITIES": {
+      "LIABILITIES": "Verbindlichkeiten",
       "INSTALLMENT_LOAN_LEASING": "Ratenkredit/Leasing",
       "PRIVATE_LOAN": "Privatkredit",
       "OTHER_LIABILITIES": "Andere Verbindlichkeiten"
@@ -1424,7 +1427,7 @@
       "ADDRESSES": "Adressen",
       "PROJECTS": "Projekte",
       "BANK_ACCOUNTS": "Bankkonten / Bank API",
-      "DETAILS": "Details",
+      "DETAILS": "Einzelheiten",
       "CONTRACTS": "Verträge",
       "OFFERS": "Angebote",
       "REQUESTS": "Anfragen",

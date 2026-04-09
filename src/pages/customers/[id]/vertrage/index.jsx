@@ -1,3 +1,4 @@
+import Translations from '@/layouts/components/Translations';
 import CustomerLayout from '@/views/layouts/CustomerLayout';
 import { Box, Typography } from '@mui/material';
 import Image from 'next/image';

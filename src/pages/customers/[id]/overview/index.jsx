@@ -686,8 +686,11 @@ function Overview(props) {
                     }}>
                     <Icon icon="majesticons:cake-line" width={25} />
                     <Typography>
-                      {overview?.data?.dob
+                      {/* {overview?.data?.dob
                         ? moment().diff(overview?.data?.dob, 'years', false)
+                        : ''} */}
+                      {moment(overview?.data?.dob, moment.ISO_8601, true).isValid()
+                        ? moment().diff(moment(overview?.data?.dob), 'years')
                         : ''}
                     </Typography>
                   </Box>
@@ -749,7 +752,11 @@ function Overview(props) {
                 {overview?.data?.['@type'] === 'GENERAL' && (
                   <Typography variant="h6">
                     {overview?.data?.dob ? (
-                      moment(overview?.data?.dob).format('DD.MM.YYYY')
+                      <>
+                        {moment(overview?.data?.dob, moment.ISO_8601, true).isValid()
+                          ? moment(overview?.data?.dob).format('DD.MM.YYYY')
+                          : ''}
+                      </>
                     ) : (
                       <Translations text="CUSTOMERS.OVERVIEW.NO_DATE_OF_BIRTH" />
                     )}

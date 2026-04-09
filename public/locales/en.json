@@ -463,6 +463,7 @@
     "HAVE_ANY_APPLICANT_ALREADY_FINANCED": "Has any of the applicant already financed a property?",
     "ASSETS_INCOME_EXPENCE_LIABILITIES": "Assets, income, expenses, liabilities",
     "ASSETS": {
+      "ASSETS": "Assets",
       "BANKING_AND_SAVINGS": "Bank and savings balance",
       "SECURITY_STOCKS": "Securities/stocks",
       "BUILDING_SAVINGS_CONTRACT": "Building savings contract",
@@ -472,6 +473,7 @@
       "DETAILS_ERFRASSEN": "Capture details"
     },
     "INCOME": {
+      "INCOME": "Income",
       "INCOME_FROM_SECONDARY_EMPLOYMENT": "Income from secondary employment",
       "PERMANENT_PENSION": "Permanent supplementary pension",
       "SPOUSAL_SUPPORT": "Spousal support",
@@ -479,6 +481,7 @@
       "OTHER_REVENUE": "Other revenue"
     },
     "EXPENSE": {
+      "EXPENSE": "Expenses",
       "RENT_EXPENSE": "Rent Expenses",
       "MAINTENANCE_OBLIGATION": "Maintenance obligations",
       "PRIVATE_HEALTH_INSURANCE": "Private health insurance",
@@ -486,6 +489,7 @@
       "OTHER_INSURANCE_EXPENSE": "Other insurance expenses"
     },
     "LIABILITIES": {
+      "LIABILITIES": "Liabilities",
       "INSTALLMENT_LOAN_LEASING": "Insatallment loan/leasing",
       "PRIVATE_LOAN": "Private loan",
       "OTHER_LIABILITIES": "Other liabilities"
@@ -1457,7 +1461,7 @@
       "NO_NOTES": "No notes have been created for this customer yet.",
       "PER_YOU": "formal address",
       "ADD_NEW_DOCUMENT": "Add new document",
-      "DOCUMENT_OPEN": "Ope document",
+      "DOCUMENT_OPEN": "Open document",
       "NO_DOCUMENTS": "No documents have been created for this customer yet.",
       "DOCUMENT_TYPE": "Document type",
       "DOCUMENT_NAME": "Document name",
