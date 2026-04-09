@@ -191,7 +191,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
 
   useEffect(() => {
     if (add === 'application') setSideDrawer(true);
-  }, []);
+  }, [route.query]);
 
   const getApplications = async (p) => {
     //mock.restore()
