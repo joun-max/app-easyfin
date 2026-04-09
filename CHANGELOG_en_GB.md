@@ -15,6 +15,14 @@ this file.
 
 ---
 
+## \[1.0.13\] - 2026-04-09
+
+### Added
+
+- Mass import activated for martin only. #65ca44bbdb63cde73ba4c9f4
+
+---
+
 ## \[1.0.12\] - 2026-04-07
 
 ### Added
