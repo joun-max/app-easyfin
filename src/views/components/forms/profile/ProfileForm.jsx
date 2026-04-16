@@ -674,6 +674,26 @@ function ProfileForm({
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormGroup>
+                <CsFormLabel className="required">Straße</CsFormLabel>
+                <Controller
+                  name="street"
+                  control={control}
+                  render={({ field: { value, onChange, onBlur } }) => (
+                    <CsTextField
+                      disabled={disabled}
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
+                  )}
+                />
+              </FormGroup>
+              <FormError errors={errors} name="street" />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormGroup>
                 <CsFormLabel className="required">Hausnummer</CsFormLabel>
                 <Controller
                   name="building"
@@ -694,6 +714,26 @@ function ProfileForm({
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormGroup>
+                <CsFormLabel className="required">PLZ/Postleitzahl</CsFormLabel>
+                <Controller
+                  name="zipCode"
+                  control={control}
+                  render={({ field: { value, onChange, onBlur } }) => (
+                    <CsTextField
+                      disabled={disabled}
+                      type="text"
+                      value={value}
+                      onChange={onChange}
+                      onBlur={onBlur}
+                      fullWidth
+                    />
+                  )}
+                />
+              </FormGroup>
+              <FormError errors={errors} name="zipCode" />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormGroup>
                 <CsFormLabel className="required">Stadt</CsFormLabel>
                 <Controller
                   name="city"
@@ -711,26 +751,6 @@ function ProfileForm({
                 />
               </FormGroup>
               <FormError errors={errors} name="city" />
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <FormGroup>
-                <CsFormLabel className="required">Straße</CsFormLabel>
-                <Controller
-                  name="street"
-                  control={control}
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField
-                      disabled={disabled}
-                      type="text"
-                      value={value}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                      fullWidth
-                    />
-                  )}
-                />
-              </FormGroup>
-              <FormError errors={errors} name="street" />
             </Grid>
 
             <Grid item xs={12} sm={6}>
@@ -753,26 +773,7 @@ function ProfileForm({
               </FormGroup>
               <FormError errors={errors} name="state" />
             </Grid>
-            <Grid item xs={12} sm={6}>
-              <FormGroup>
-                <CsFormLabel className="required">PLZ/Postleitzahl</CsFormLabel>
-                <Controller
-                  name="zipCode"
-                  control={control}
-                  render={({ field: { value, onChange, onBlur } }) => (
-                    <CsTextField
-                      disabled={disabled}
-                      type="text"
-                      value={value}
-                      onChange={onChange}
-                      onBlur={onBlur}
-                      fullWidth
-                    />
-                  )}
-                />
-              </FormGroup>
-              <FormError errors={errors} name="zipCode" />
-            </Grid>
+
             <Grid item xs={12} sm={6}>
               <FormControl fullWidth>
                 <CsFormLabel className="required">

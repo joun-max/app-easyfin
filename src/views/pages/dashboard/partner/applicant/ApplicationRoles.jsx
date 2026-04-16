@@ -1,3 +1,4 @@
+import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { partnerAllActiveApi } from '@/services/api/private';
 import LocalServices from '@/services/LocalServices';
@@ -33,6 +34,7 @@ import { toast } from 'react-toastify';
 
 function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
   let { t } = useTranslation();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [advisorOpen, setAdvisorOpen] = useState(false);
   const [roleOpen, setRoleOpen] = useState(false);
@@ -108,7 +110,7 @@ function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
               <Typography>:</Typography>
             </Box>
             <Box>
-              {data?.advisorId?._id === LocalServices.getServices('user')?.roleId ? (
+              {data?.advisorId?._id === user?.roleId ? (
                 <Link
                   href={`/profile`}
                   target="_blank"
@@ -130,8 +132,7 @@ function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
                 </Link>
               )}
             </Box>
-            {(data?.advisorId?._id === LocalServices.getServices('user')?.roleId ||
-              LocalServices.getServices('user')?.role === 'OWNER') && (
+            {(data?.advisorId?._id === user?.roleId || user.role === UserRoleEnum.OWNER) && (
               <Box>
                 <IconButton size="small" onClick={() => setAdvisorOpen(true)}>
                   <svg
@@ -165,7 +166,7 @@ function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
               <Typography>:</Typography>
             </Box>
             <Box>
-              {data?.editorId === LocalServices.getServices('user')?.roleId ? (
+              {data?.editorId === user?.roleId ? (
                 <Link
                   href={`/profile`}
                   target="_blank"
@@ -211,8 +212,7 @@ function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
                 </Link>
               )}
             </Box>
-            {(data?.advisorId?._id === LocalServices.getServices('user')?.roleId ||
-              LocalServices.getServices('user')?.role === 'OWNER') && (
+            {(data?.advisorId?._id === user?.roleId || user.role === UserRoleEnum.OWNER) && (
               <Box>
                 <IconButton size="small" onClick={() => handleRoleChange('EDITOR')}>
                   <svg
@@ -246,7 +246,7 @@ function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
               <Typography>:</Typography>
             </Box>
             <Box>
-              {data?.tipgiverId === LocalServices.getServices('user')?.roleId ? (
+              {data?.tipgiverId === user?.roleId ? (
                 <>
                   {data?.tipgiver === undefined ? (
                     <Skeleton animation="wave" height={15} width={60} />
@@ -296,8 +296,7 @@ function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
                 </>
               )}
             </Box>
-            {(data?.advisorId?._id === LocalServices.getServices('user')?.roleId ||
-              LocalServices.getServices('user')?.role === 'OWNER') && (
+            {(data?.advisorId?._id === user?.roleId || user.role === UserRoleEnum.OWNER) && (
               <Box>
                 <IconButton size="small" onClick={() => handleRoleChange('TIPGIVER')}>
                   <svg

@@ -17,6 +17,7 @@ import LocalServices from '@/services/LocalServices';
 import Translations from '@/layouts/components/Translations';
 import { assignRoleToApplication, reAssignAgent } from '@/services/api/private';
 import { AntSwitch } from '@/@core/components/styledComponents';
+import PartnerListAutocomplete from '../molecules/PartnerListAutocomplete';
 
 const ApplicationRoleChange = ({
   application,
@@ -77,7 +78,8 @@ const ApplicationRoleChange = ({
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      <FormControl
+      <PartnerListAutocomplete formik={formik} label={title} name="advisoryid" />
+      {/* <FormControl
         size="small"
         fullWidth
         error={formik.touched.advisoryid && Boolean(formik.errors.advisoryid)}>
@@ -104,7 +106,7 @@ const ApplicationRoleChange = ({
         <FormHelperText error>
           {formik.touched.advisoryid && formik.errors.advisoryid}
         </FormHelperText>
-      </FormControl>
+      </FormControl> */}
       {/* <Box mt={4}>
         <Stack direction="row" sx={{ alignItems: 'center' }}>
           <Switch
