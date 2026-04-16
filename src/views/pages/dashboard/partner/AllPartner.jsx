@@ -44,6 +44,7 @@ import LocalServices from '@/services/LocalServices';
 import DialogAlert from '@/views/components/DialogAlert';
 import { UserProfileStatusEnum } from '@/utils/LoanAppEnums';
 import InvitePartner from '@/views/components/forms/InvitePartner';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -563,6 +564,8 @@ const AllPartners = () => {
       renderCell: ({ row }) => {
         if (row?.role === 'MANAGEMENT') {
           return <Typography>Management</Typography>;
+        } else if (row?.role === UserRoleEnum.TIPGIVER) {
+          return <Typography>Affiliate</Typography>;
         } else {
           return <Typography>Makler</Typography>;
         }

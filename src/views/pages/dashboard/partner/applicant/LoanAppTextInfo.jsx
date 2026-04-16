@@ -30,7 +30,7 @@ import { toast } from 'react-toastify';
 
 function LoanAppTextInfo({ loanAppId, data }) {
   const [saveLoading, setSaveLoading] = useState(false);
-  const [expanded, setExpanded] = React.useState('panel1');
+  const [expanded, setExpanded] = React.useState(false);
   const [content, setContent] = useState(null);
   const handleChange = (panel) => (event, isExpanded) => {
     setExpanded(isExpanded ? panel : false);
@@ -81,9 +81,12 @@ function LoanAppTextInfo({ loanAppId, data }) {
           </Typography>
         </AccordionSummary>
         <AccordionDetails>
-          <Box paddingBlock={'1rem'}>
-            <BasicTextEditor value={content} onChange={setContent} />
-          </Box>
+          {expanded && (
+            <Box paddingBlock={'1rem'}>
+              <BasicTextEditor value={content} onChange={setContent} />
+            </Box>
+          )}
+
           <Box>
             <Button variant="contained" size="small" onClick={saveNote} disabled={saveLoading}>
               <Translations text="COMMON.SAVE" />

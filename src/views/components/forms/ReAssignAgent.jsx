@@ -17,6 +17,7 @@ import LocalServices from '@/services/LocalServices';
 import Translations from '@/layouts/components/Translations';
 import { reAssignAgent } from '@/services/api/private';
 import { AntSwitch } from '@/@core/components/styledComponents';
+import { toast } from 'react-toastify';
 
 const ReAssignAgent = ({ application, close, reload, partners }) => {
   const [loading, setLoading] = useState(false);

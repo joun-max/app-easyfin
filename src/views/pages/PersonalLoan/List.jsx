@@ -73,7 +73,7 @@ import moment from '@/utils/momentWithLocale';
 // import LoanListHeader from './LoanListHeader';
 // import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
-import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
+import { financinfNeedEnumName, LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 import CreateEasyCredit from '@/views/components/forms/CreateEasyCredit';
 import FilterHeader from './FilterHeader';
@@ -646,7 +646,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                         {!row?.purpose ? (
                           '-'
                         ) : (
-                          <Tooltip title={finPurposeTypeMap(row?.purpose)} placement="top">
+                          <Tooltip title={financinfNeedEnumName[row?.purpose]} placement="top">
                             <Typography
                               as="p"
                               variant="label2"
@@ -657,7 +657,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis'
                               }}>
-                              {row?.purpose}{' '}
+                              {financinfNeedEnumName[row?.purpose]}
                             </Typography>
                           </Tooltip>
                         )}

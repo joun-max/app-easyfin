@@ -168,6 +168,7 @@
     }
   },
   "COMMON": {
+    "ADD":"Hinzufügen",
     "PREV": "",
     "NEXT": "",
     "TYPE": "Kundentyp",
@@ -349,7 +350,9 @@
     "DO_FILL_LOAN_APPLICATION": "Antrag hinzufügen",
     "LOAN_APPLICATION_DETAILS": "Kreditantragsdetails",
     "APPLYING_ALONE": "Alleine bewerben",
-    "ADVISOR": "Bearbeiter",
+    "ADVISOR": "Kundenbetreuer",
+    "EDITOR": "Bearbeiter",
+    "TIPGIVER": "Tipgiver",
     "EXTERNAL_ID": "Externe ID",
     "PROPERTY_FOUND": "Gefundene Immobilien",
     "PROPERTY_TYPE": "Art der Immobilie",

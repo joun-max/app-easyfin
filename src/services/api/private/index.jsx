@@ -622,6 +622,24 @@ export const reAssignAgent = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+/*
+ *
+ *
+ * Re-assign roles for application
+ *
+ */
+export const assignRoleToApplication = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/${id}/add-roles`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 /*
  *

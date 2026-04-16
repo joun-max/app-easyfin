@@ -12,7 +12,7 @@ const defineRulesFor = (role, subject) => {
   const { can, cannot, rules } = new AbilityBuilder(AppAbility);
   if (role === UserRoleEnum.OWNER || role === UserRoleEnum.ADMIN) {
     can('manage', 'all');
-  } else if (role === UserRoleEnum.MANAGEMENT) {
+  } else if (role === UserRoleEnum.MANAGEMENT || role === UserRoleEnum.TIPGIVER) {
     can('manage', AclSubjectEnum.DASHBOARD);
     can('manage', AclSubjectEnum.CLEARANCE);
   } else if (role === UserRoleEnum.MAKLER || role === UserRoleEnum.MAKLER) {
