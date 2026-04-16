@@ -27,6 +27,13 @@ const navigation = () => {
       subject: AclSubjectEnum.LOAN_APPLICATIONS
     },
     {
+      title: 'Easydocs',
+      path: '/easydocs',
+      icon: 'material-symbols:docs',
+      view: 'ALL',
+      subject: AclSubjectEnum.LOAN_APPLICATIONS
+    },
+    {
       title: 'MENU.PARTNER',
       path: '/partner',
       icon: 'fa6-solid:handshake',
