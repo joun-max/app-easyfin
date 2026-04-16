@@ -21,7 +21,10 @@ const LayoutWrapper = ({ children, contentHeightFixed = false, loading = false }
       const user = auth.user;
 
       if (user?.roleData?.role) {
-        if (user.roleData.role === UserRoleEnum.MANAGEMENT) {
+        if (
+          user.roleData.role === UserRoleEnum.MANAGEMENT ||
+          user.roleData?.role === UserRoleEnum.TIPGIVER
+        ) {
           setIsManagement(true);
         }
         setRole(user.roleData.role);

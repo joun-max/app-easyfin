@@ -13,7 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.14\] - 2026-04-15
 
+### Fixed
+
+- Multiple roles added on esyBaufi/easycredit services
+- tipgiver role user direct entry to platform added
+- tipgiver dashboard with coming soon tag added
+
+---
 
 ## \[1.0.13\] - 2026-04-09
 

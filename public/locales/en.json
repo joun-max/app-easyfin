@@ -169,6 +169,7 @@
     }
   },
   "COMMON": {
+    "ADD": "Add",
     "PREV": "",
     "NEXT": "",
     "TYPE": "Customer Type",
@@ -351,6 +352,8 @@
     "LOAN_APPLICATION_DETAILS": "Loan apllication details",
     "APPLYING_ALONE": "Applying alone",
     "ADVISOR": "Advisor",
+    "EDITOR": "Editor",
+    "TIPGIVER": "Affililate",
     "EXTERNAL_ID": "External id",
     "PROPERTY_FOUND": "Property found",
     "PROPERTY_TYPE": "Property type",

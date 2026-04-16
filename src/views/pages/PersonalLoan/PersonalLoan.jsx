@@ -29,7 +29,7 @@ import { trackDiffCredit } from '@/utils/hepler';
 
 import EasyCreditApplicant2 from './EasyCreditApplicant2';
 import Translations from '@/layouts/components/Translations';
-function PersonalLoan({ setCustomer, customer }) {
+function PersonalLoan({ setCustomer, customer, setLoanBasicInfo, reload }) {
   const route = useRouter();
   const [loading, setLoading] = useState(true);
   const [saveLoading, setSaveLoading] = useState(false);
@@ -159,6 +159,7 @@ function PersonalLoan({ setCustomer, customer }) {
         if (res && res.success) {
           setEasyCreditData(res?.data?.application);
           setCustomer(res?.data?.customer);
+          setLoanBasicInfo(res?.data?.basicInfo);
           setFormData(res?.data?.application);
         } else {
           toast.error('Failed to get information');
@@ -187,7 +188,7 @@ function PersonalLoan({ setCustomer, customer }) {
 
   useEffect(() => {
     getApplicationInfo();
-  }, []);
+  }, [reload]);
 
   const saveApplication = async (values) => {
     setSaveLoading(true);
@@ -497,9 +498,11 @@ function PersonalLoan({ setCustomer, customer }) {
         <Typography as="h4" color="inherit">
           <Translations text="KREDITSMART.FINANCIAL_NEED" />
 
-          {formik.values?.financingRequirement?.financingPurpose
-            ? `: ${financinfNeedEnumName[formik.values?.financingRequirement?.financingPurpose]}`
-            : ''}
+          {formik.values?.financingRequirement?.financingPurpose ? (
+            <>: {financinfNeedEnumName[formik.values?.financingRequirement?.financingPurpose]}</>
+          ) : (
+            ''
+          )}
         </Typography>
       </Stack>
       {accordian?.financialNeed && (

@@ -3,11 +3,13 @@ import { UserRoleEnum } from '@/utils/LoanAppEnums';
 import ManagementDashboard from './ManagementDashboard';
 import MaklerDashboard from './MaklerDashboard';
 import { AclSubjectEnum } from '@/configs/acl';
+import TipgiverDashboard from './TipgiverDashboard';
 
 const Dashboard = ({ role }) => {
   if (!role) {
     return (
       <ErrorBoundary>
+        {console.log('DDDASSSSSSHHHBBBBBBOOOOOAAAAAAARRRRRDDDDDDDD')}
         <Error statusCode={403} title="Forbidden" />
       </ErrorBoundary>
     );
@@ -24,6 +26,13 @@ const Dashboard = ({ role }) => {
     return (
       <ErrorBoundary>
         <ManagementDashboard />
+      </ErrorBoundary>
+    );
+  }
+  if (role === UserRoleEnum.TIPGIVER) {
+    return (
+      <ErrorBoundary>
+        <TipgiverDashboard />
       </ErrorBoundary>
     );
   }

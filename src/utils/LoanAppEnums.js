@@ -8,7 +8,8 @@ export const UserRoleEnum = {
   ADMIN: 'ADMIN',
   MANAGEMENT: 'MANAGEMENT',
   PARTNER: 'PARTNER',
-  CUSTOMER: 'CUSTOMER'
+  CUSTOMER: 'CUSTOMER',
+  TIPGIVER: 'TIPGIVER'
 };
 
 /**
@@ -29,7 +30,8 @@ export const GenderEnum = {
 
 export const PartnerProfileTypeEnum = {
   MAKLER: 'Makler',
-  MANAGEMENT: 'Management'
+  MANAGEMENT: 'Management',
+  TIPGIVER: 'Tipgiver'
 };
 
 /**
@@ -4451,8 +4453,8 @@ export const childrenBelongTo = {
 };
 
 export const financinfNeedEnumName = {
-  UMSCHULDUNG: 'Umschuldung',
-  FAHRZEUGKAUF: 'Fahrzeugkauf',
-  MODERNISIEREN: 'Modernisieren',
-  FREIE_VERWENDUNG: 'Freie Verwendung'
+  UMSCHULDUNG: <Translations text="EASYCREDIT.PURPOSE_REFINANCING" />,
+  FAHRZEUGKAUF: <Translations text="EASYCREDIT.PURPOSE_VEHICLE_PURCHASE_DISABLED" />,
+  MODERNISIEREN: <Translations text="EASYCREDIT.PURPOSE_MODERNIZATION" />,
+  FREIE_VERWENDUNG: <Translations text="EASYCREDIT.PURPOSE_FREE_USE" />
 };

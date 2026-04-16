@@ -77,6 +77,7 @@ import LoanAppMoreInfo from '@/views/pages/dashboard/partner/applicant/LoanAppMo
 import MuiModal from '@/views/components/molecules/MuiModal';
 import ApplicationOffers from '@/views/components/templates/ApplicationOffers';
 import LoanAppTextInfo from '@/views/pages/dashboard/partner/applicant/LoanAppTextInfo';
+import ApplicationRoles from '@/views/pages/dashboard/partner/applicant/ApplicationRoles';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -97,6 +98,7 @@ function LoanApplication({ id }) {
   const [offerModal, setOfferModal] = useState(false);
   const handleOfferModalOpen = () => setOfferModal(true);
   const handleOfferModalClose = () => setOfferModal(false);
+  const [reload, setReload] = useState(false);
   const {
     applicantData,
     setApplicantData,
@@ -163,7 +165,7 @@ function LoanApplication({ id }) {
     if (caseid && integrationid) {
       getDiffrence();
     }
-  }, []);
+  }, [reload]);
   const selectOffer = async (row) => {
     let offerLinkArray = row?._links?._self?.href.split('/');
     let offerNo = offerLinkArray[offerLinkArray.length - 1];
@@ -1213,10 +1215,27 @@ function LoanApplication({ id }) {
           justifySelf={'end'}
           margin="0 auto"
           sx={{ display: { xs: 'none', sm: 'none', md: 'none', lg: 'block' } }}>
-          <Typography as="h4" variant="h6">
-            <Translations text="MORE_INFO" />
-          </Typography>
-          <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} />
+          <Stack
+            direction={'row'}
+            gap={2}
+            alignItems={'center'}
+            // mb={1}
+            sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 1 }}>
+            <Typography as="h4" variant="h6">
+              <Translations text="MORE_INFO" />
+            </Typography>
+            <Box ml="auto">
+              <IconButton sx={{ opacity: 0 }}>
+                <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
+                  <path
+                    fill="currentColor"
+                    d="M14 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0m0-6a2 2 0 1 1-4 0a2 2 0 0 1 4 0m-2-4a2 2 0 1 0 0-4a2 2 0 0 0 0 4"></path>
+                </svg>
+              </IconButton>
+            </Box>
+          </Stack>
+          <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
+          
           <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
         </Grid>
       </Grid>
