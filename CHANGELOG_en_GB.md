@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.15\] - 2026-04-17
+
+### Fixed
+
+- Partner active List, request list and invite list after pagination , if same navigation hit than table rows disappears bug fixed
+
+---
+
 ## \[1.0.14\] - 2026-04-15
 
 ### Fixed

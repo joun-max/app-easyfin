@@ -132,7 +132,7 @@ const List = () => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
-    getRequestList(0, q ? q : '', limit);
+    getRequestList(page, q ? q : '', limit);
   }, [router.query, filters, reload]);
 
   // useEffect(() => {
@@ -140,7 +140,7 @@ const List = () => {
   // }, []);
 
   const getRequestList = (p, q, limit) => {
-    setLoading(false);
+    setLoading(true);
     partnerRequestApi(p + 1, q, filters, limit ?? rowsPerPage)
       .then((res) => {
         if (res && res.success) {
@@ -157,7 +157,7 @@ const List = () => {
       .catch(() => setLoading(false));
   };
   const fetchRequestList = (p, q, limit) => {
-    setLoading(false);
+    setLoading(true);
     partnerRequestApi(p + 1, q, filters, limit ?? rowsPerPage)
       .then((res) => {
         if (res && res.success) {
@@ -193,7 +193,12 @@ const List = () => {
       width: 80,
       disableColumnMenu: true,
       sortable: false,
-      renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
+      renderCell: (params) => {
+        const p = page; // current page (0-based)
+        const pageSize = rowsPerPage;
+
+        return p * pageSize + params.api.getRowIndex(params.id) + 1;
+      }
     },
     {
       field: 'name',
@@ -346,6 +351,7 @@ const List = () => {
     setPage(params);
     // if (params > lastpage) {
     setLastPage(params);
+    setRows([]);
     fetchRequestList(params, q, rowsPerPage);
     // }
   };
@@ -501,6 +507,7 @@ const List = () => {
             columns={columns}
             rowCount={totalRow}
             pagination
+            paginationMode="server"
             onPageChange={handlePageChange}
             pageSize={parseInt(rowsPerPage)}
             disableSelectionOnClick
@@ -541,9 +548,9 @@ const List = () => {
           setFilterSideBar={setFilterSideBar}
         />
       </MuiDrawer>
-      <Backdrop open={loading} sx={{ zIndex: 9999 }}>
+      {/* <Backdrop open={loading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
-      </Backdrop>
+      </Backdrop> */}
     </>
   );
 };

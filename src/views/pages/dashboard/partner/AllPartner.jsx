@@ -80,6 +80,10 @@ const AllPartners = () => {
     setDeleteConfermation(v);
   };
 
+  const handleFilter = (filters) => {
+    setFilters(filters);
+  };
+
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
       navigator.clipboard.writeText(row?.email);
@@ -132,7 +136,7 @@ const AllPartners = () => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
-    getActiveList(0, q ? q : '', rowsPerPage);
+    getActiveList(page || 0, q ? q : '', rowsPerPage);
   }, [router.query, filters, reload]);
 
   const handleActionClose = (id) => {
@@ -161,6 +165,7 @@ const AllPartners = () => {
       .catch(() => setLoading(false));
   };
   const fetchNextActiveList = (p, q, limit) => {
+    console.log('FREVIOUS CALLING');
     setLoading(true);
     partnerActiveApi(p + 1, q, filters, limit)
       .then((res) => {
@@ -314,6 +319,7 @@ const AllPartners = () => {
           return obj;
         }, {});
       setFilters((prev) => ({ ...thisIsObject }));
+
       window.localStorage.setItem('partnerListFilters', JSON.stringify(thisIsObject));
     }
   };
@@ -873,6 +879,7 @@ const AllPartners = () => {
     setPage(params);
     // if (params > lastpage) {
     setLastPage(params);
+    setRows([]);
     fetchNextActiveList(params, q, rowsPerPage);
     // }
   };
@@ -1056,6 +1063,7 @@ const AllPartners = () => {
             columns={columns}
             rowCount={totalRow}
             pagination
+            paginationMode="server"
             onPageChange={handlePageChange}
             pageSize={parseInt(rowsPerPage)}
             disableSelectionOnClick
@@ -1111,7 +1119,7 @@ const AllPartners = () => {
           </Box>
         </Stack>
         <PartnerFilter
-          setFilters={setFilters}
+          setFilters={handleFilter}
           close={closeFilterSideBAr}
           filters={filters}
           setFilterSideBar={setFilterSideBar}

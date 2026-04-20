@@ -18,6 +18,7 @@ import Translations from '@/layouts/components/Translations';
 import { reAssignAgent } from '@/services/api/private';
 import { AntSwitch } from '@/@core/components/styledComponents';
 import { toast } from 'react-toastify';
+import PartnerListAutocomplete from '../molecules/PartnerListAutocomplete';
 
 const ReAssignAgent = ({ application, close, reload, partners }) => {
   const [loading, setLoading] = useState(false);
@@ -67,37 +68,8 @@ const ReAssignAgent = ({ application, close, reload, partners }) => {
 
   return (
     <form onSubmit={formik.handleSubmit}>
-      <FormControl
-        size="small"
-        fullWidth
-        error={formik.touched.advisoryid && Boolean(formik.errors.advisoryid)}>
-        <Typography as="p">Berater</Typography>
-        <Select
-          native
-          size="small"
-          name="advisoryid"
-          value={formik.values.advisoryid}
-          onChange={formik.handleChange}>
-          <option value={''}>Wählen Sie</option>
-          <option value={LocalServices.getServices('user').id}>
-            {LocalServices.getServices('user').name}
-          </option>
-          {partners &&
-            partners.map((partner) => {
-              return (
-                <option value={partner.id} key={partner?.id}>
-                  {partner.name}
-                </option>
-              );
-            })}
-        </Select>
-        <FormHelperText error>
-          {formik.touched.advisoryid && formik.errors.advisoryid}
-        </FormHelperText>
-        <Typography as="p" variant="label2" mt={2}>
-          Aktuell Berater {application?.advisorFirstName} {application?.advisorLastName}
-        </Typography>
-      </FormControl>
+      <PartnerListAutocomplete label="Berater" name="advisoryid" formik={formik} />
+
       <Box mt={4}>
         <Stack direction="row" sx={{ alignItems: 'center' }}>
           <Switch

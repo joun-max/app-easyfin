@@ -88,7 +88,7 @@ const List = () => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
-    getInvitesListList(0, q ? q : '', limit);
+    getInvitesListList(page, q ? q : '', limit);
   }, [reload, route.query]);
 
   const handleSearchFilter = (e) => {
@@ -310,7 +310,12 @@ const List = () => {
       disableColumnMenu: true,
       sortable: false,
       width: 80,
-      renderCell: (index) => index.api.getRowIndex(index.row.id) + 1
+      renderCell: (params) => {
+        const p = page; // current page (0-based)
+        const pageSize = rowsPerPage;
+
+        return p * pageSize + params.api.getRowIndex(params.id) + 1;
+      }
     },
     {
       field: 'email',
@@ -518,6 +523,7 @@ const List = () => {
   const handlePageChange = (params) => {
     setPage(params);
     if (params > lastpage) {
+      setRows([]);
       setLastPage(params);
       fetchInvitesListList(params + 1);
     }
@@ -607,6 +613,7 @@ const List = () => {
             columns={columns}
             rowCount={totalRow}
             pagination
+            paginationMode="server"
             onPageChange={handlePageChange}
             pageSize={rowsPerPage}
             disableSelectionOnClick
