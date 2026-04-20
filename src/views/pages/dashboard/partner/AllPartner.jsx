@@ -165,7 +165,7 @@ const AllPartners = () => {
       .catch(() => setLoading(false));
   };
   const fetchNextActiveList = (p, q, limit) => {
-    console.log('FREVIOUS CALLING');
+   
     setLoading(true);
     partnerActiveApi(p + 1, q, filters, limit)
       .then((res) => {
@@ -1204,6 +1204,16 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                           <Translations text="HOUSEHOLD.COMPANY" />
                         </>
                       )
+                    ) : filter === 'role' ? (
+                      filters.role === 'TIPGIVER' ? (
+                        'Tippgeber'
+                      ) : filters.role === 'MAKLER' ? (
+                        'Makler'
+                      ) : filters.role === 'MANAGEMENT' ? (
+                        'Management'
+                      ) : (
+                        ''
+                      )
                     ) : (
                       filters[filter]
                     )
@@ -1236,6 +1246,16 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                           <Translations text="COMMON.NO" />{' '}
                           <Translations text="HOUSEHOLD.COMPANY" />
                         </>
+                      )
+                    ) : filter === 'role' ? (
+                      filters.role === 'TIPGIVER' ? (
+                        'Tippgeber'
+                      ) : filters.role === 'MAKLER' ? (
+                        'Makler'
+                      ) : filters.role === 'MANAGEMENT' ? (
+                        'Management'
+                      ) : (
+                        ''
                       )
                     ) : (
                       filters[filter]
@@ -1297,6 +1317,16 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                           <Translations text="HOUSEHOLD.COMPANY" />
                         </>
                       )
+                    ) : filter === 'role' ? (
+                      filters.role === 'TIPGIVER' ? (
+                        'Tippgeber'
+                      ) : filters.role === 'MAKLER' ? (
+                        'Makler'
+                      ) : filters.role === 'MANAGEMENT' ? (
+                        'Management'
+                      ) : (
+                        ''
+                      )
                     ) : (
                       filters[filter]
                     )
@@ -1328,6 +1358,16 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                           <Translations text="COMMON.NO" />{' '}
                           <Translations text="HOUSEHOLD.COMPANY" />
                         </>
+                      )
+                    ) : filter === 'role' ? (
+                      filters.role === 'TIPGIVER' ? (
+                        'Tippgeber'
+                      ) : filters.role === 'MAKLER' ? (
+                        'Makler'
+                      ) : filters.role === 'MANAGEMENT' ? (
+                        'Management'
+                      ) : (
+                        ''
                       )
                     ) : (
                       filters[filter]

@@ -1426,6 +1426,9 @@
     "NO": "No"
   },
   "CUSTOMERS": {
+    "CUSTOMER_TYPE": "Customer type",
+    "PRIVATE_CUSTOMER": "Residential customer",
+    "BUSINSS_CUSTOMER": "Business customer",
     "OVERVIEW": {
       "TITLE": "Overview",
       "CONTACT_DATA": "Contact data",

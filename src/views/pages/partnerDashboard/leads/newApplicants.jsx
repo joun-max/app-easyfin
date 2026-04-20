@@ -22,7 +22,8 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   CircularProgress,
-  Backdrop
+  Backdrop,
+  Skeleton
 } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -195,7 +196,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
 
   const getApplications = async (p) => {
     //mock.restore()
-    // setLoading(true);
+    setLoading(true);
 
     try {
       const sentFilters =
@@ -502,20 +503,23 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                 rowCount={rows.length}
               />
               <TableBody>
-                {rows.map((row, index) => {
-                  const isItemSelected = selected.includes(row.id);
-                  const labelId = `enhanced-table-checkbox-${index}`;
+                {loading ? (
+                  <Loader />
+                ) : (
+                  rows.map((row, index) => {
+                    const isItemSelected = selected.includes(row.id);
+                    const labelId = `enhanced-table-checkbox-${index}`;
 
-                  return (
-                    <TableRow
-                      // hover
-                      // onClick={(event) => handleClick(event, row.id)}
-                      // role="checkbox"
-                      aria-checked={isItemSelected}
-                      tabIndex={-1}
-                      key={row.id}
-                      selected={isItemSelected}>
-                      {/* <TableCell padding="checkbox">
+                    return (
+                      <TableRow
+                        // hover
+                        // onClick={(event) => handleClick(event, row.id)}
+                        // role="checkbox"
+                        aria-checked={isItemSelected}
+                        tabIndex={-1}
+                        key={row.id}
+                        selected={isItemSelected}>
+                        {/* <TableCell padding="checkbox">
                       <Checkbox
                         color="primary"
                         checked={isItemSelected}
@@ -525,646 +529,648 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                       />
                     </TableCell> */}
 
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        <Typography
-                          as="p"
-                          variant="label2"
-                          color={'primary.main'}
-                          sx={{ position: 'relative', width: 'fit-content' }}>
-                          <Link href={`/easybaufi/${row.id}`}>
-                            {row.caseId}
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
-                              <path
-                                fill="currentColor"
-                                d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
-                              />
-                            </svg>
-                          </Link>
-                        </Typography>
-                      </TableCell>
-                      <TableCell
-                        align="left"
-                        sx={{
-                          padding: '8px 12px',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis'
-                        }}>
-                        {/* <Box sx={{ width: '200px', overflow: 'hidden' }}> */}
-                        {/* <Box> */}
-                        <Tooltip
-                          title={
-                            <Box>
-                              <Typography color={'#fff'} as="p" variant="label3">
-                                1<sup>st</sup> <Translations text="APPLICANT" /> :{' '}
-                                {row?.firstName && (
-                                  <Typography
-                                    color={'#fff'}
-                                    as="span"
-                                    variant="label3"
-                                    sx={{ display: 'inline !important' }}>
-                                    {row?.firstName + ' ' + row?.lastName}
-                                  </Typography>
-                                )}
-                              </Typography>
-                              {row?.secondApplicant.trim() && (
-                                <>
-                                  <Typography color="#fff" as="p" variant="label3" mt={2}>
-                                    2<sup>st</sup> <Translations text="APPLICANT" /> :
-                                    {row?.secondApplicant.trim() && (
-                                      <Typography
-                                        color={'#fff'}
-                                        as="span"
-                                        variant="label3"
-                                        sx={{ display: 'inline !important' }}>
-                                        <Typography
-                                          as="span"
-                                          variant="label3"
-                                          sx={{
-                                            display: 'inline !important',
-                                            fontWeight: 600,
-                                            margin: '0 5px 0 0'
-                                          }}></Typography>
-                                        {row?.secondApplicant}
-                                      </Typography>
-                                    )}
-                                  </Typography>
-                                </>
-                              )}
-                            </Box>
-                          }
-                          placement="top">
-                          {row?.firstName && (
-                            <Typography
-                              as="span"
-                              variant="label2"
-                              sx={{ display: 'inline !important' }}>
-                              {row?.firstName + ' ' + row?.lastName}
-                            </Typography>
-                          )}
-                          {/* </Box>
-                          <Box> */}
-                          {row?.secondApplicant.trim() && (
-                            <Typography
-                              as="span"
-                              variant="label2"
-                              sx={{ display: 'inline !important' }}>
-                              <Typography
-                                as="span"
-                                variant="label2"
-                                sx={{
-                                  display: 'inline !important',
-                                  fontWeight: 600,
-                                  margin: '0 5px 0 0'
-                                }}>
-                                ,
-                              </Typography>
-                              {row?.secondApplicant}
-                            </Typography>
-                          )}
-                          {/* </Box> */}
-                          {/* </Box> */}
-                        </Tooltip>
-                      </TableCell>
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        <Stack
-                          onClick={(e) => handleContactClick(row.id, e)}
-                          direction={'row'}
-                          alignItems={'center'}
-                          gap={2}
+                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                          <Typography
+                            as="p"
+                            variant="label2"
+                            color={'primary.main'}
+                            sx={{ position: 'relative', width: 'fit-content' }}>
+                            <Link href={`/easybaufi/${row.id}`}>
+                              {row.caseId}
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="12"
+                                height="12"
+                                viewBox="0 0 24 24"
+                                style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
+                                <path
+                                  fill="currentColor"
+                                  d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
+                                />
+                              </svg>
+                            </Link>
+                          </Typography>
+                        </TableCell>
+                        <TableCell
+                          align="left"
                           sx={{
-                            cursor: 'pointer',
-                            '&:hover': { color: theme.palette.primary.main }
-                          }}>
-                          {row?.email && (
-                            <Typography
-                              as="p"
-                              // href={`mailto:${row.email}`}
-                              variant="label2"
-                              sx={{
-                                cursor: 'pointer',
-                                color: 'inherit'
-                                // '&:hover': { color: theme.palette.primary.main }
-                              }}>
-                              <Icon icon="line-md:email" width="25" height="25" />
-                            </Typography>
-                          )}
-                          {row?.phone && row?.phone.trim() !== '' && (
-                            <Typography
-                              as="p"
-                              // href={`tel:${row.phone}`}
-                              variant="label2"
-                              sx={{
-                                cursor: 'pointer',
-                                color: 'inherit'
-                                // '&:hover': { color: theme.palette.primary.main }
-                              }}>
-                              <Icon icon="line-md:phone" width="25" height="25" />
-                            </Typography>
-                          )}
-                        </Stack>
-                        {(row?.email || row?.phone) && (
-                          <Box>
-                            <Menu
-                              id={`b-${row.id}`}
-                              anchorEl={anchorElContact[row.id]}
-                              open={Boolean(anchorElContact[row.id])}
-                              onClose={(e) => handleContactClose(row.id, e)}
-                              MenuListProps={{
-                                'aria-labelledby': 'basic-button'
-                              }}>
-                              {row?.email && (
-                                <MenuItem
-                                  sx={{ display: 'flex', justifyContent: 'space-between' }}
-                                  onClick={(e) => {
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
-                                    <Icon
-                                      icon="line-md:email"
-                                      width="18"
-                                      height="18"
-                                      style={{ marginRight: '5px' }}
-                                    />
-                                    {row?.email}
-                                  </Link>
-                                  <IconButton
-                                    onClick={() => handleCopy(row, 'email')}
-                                    size="small"
-                                    style={{ marginLeft: '15px' }}>
-                                    <Icon
-                                      icon={copied ? 'mdi:check' : 'mdi:content-copy'}
-                                      width="18"
-                                      height="18"
-                                    />
-                                  </IconButton>{' '}
-                                </MenuItem>
-                              )}
-                              {row?.phone && row?.phone.trim() !== '' && (
-                                <MenuItem
-                                  sx={{ display: 'flex', justifyContent: 'space-between' }}
-                                  onClick={(e) => {
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Link href={`tel:${row.phone}`} style={{ display: 'block' }}>
-                                    <Icon
-                                      icon="line-md:phone"
-                                      width="18"
-                                      height="18"
-                                      style={{ marginRight: '5px' }}
-                                    />
-                                    {row?.phone ? formatPhoneNumber(row?.phone) : ''}
-                                  </Link>
-                                  <IconButton
-                                    onClick={() => handleCopy(row, 'phone')}
-                                    size="small"
-                                    style={{ marginLeft: '15px' }}>
-                                    <Icon
-                                      icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
-                                      width="18"
-                                      height="18"
-                                    />
-                                  </IconButton>
-                                </MenuItem>
-                              )}
-                            </Menu>
-                          </Box>
-                        )}
-                      </TableCell>
-
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        {!row?.purpose ? (
-                          '-'
-                        ) : (
-                          <Tooltip title={finPurposeTypeMap(row?.purpose)} placement="top">
-                            <Typography
-                              as="p"
-                              variant="label2"
-                              sx={{
-                                width: 'fit-content',
-                                maxWidth: '150px',
-                                whiteSpace: 'nowrap',
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis'
-                              }}>
-                              {finPurposeTypeMap(row?.purpose)}{' '}
-                            </Typography>
-                          </Tooltip>
-                        )}
-                      </TableCell>
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        <Typography
-                          as="p"
-                          variant="label2"
-                          textTransform={'capitalize'}
-                          sx={{
-                            background: `rgba(${colorCode[row?.stage]},.1)`,
-                            color: `rgb(${colorCode[row?.stage]})`,
-                            padding: '6px 8px',
-                            borderRadius: '8px',
-                            width: 'min-content',
+                            padding: '8px 12px',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
                           }}>
-                          {row?.stage ? LoanAppStagesEnum[row?.stage] : '-'}
-                        </Typography>
-                      </TableCell>
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        {row?.advId === LocalServices.getServices('user').id ? (
-                          <Link href="/profile" target="_blank" rel="noopener noreferrer">
-                            <Typography
-                              as="p"
-                              variant="label2"
-                              color={'primary'}
-                              sx={{ '&:hover': { textDecoration: 'underline' } }}>
-                              {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
-                              {row?.advisorLastName ? row?.advisorLastName : ''}
-                            </Typography>
-                          </Link>
-                        ) : (
-                          <Link
-                            href={`/partner/${row?.advisorId}/details`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            sx={{ '&:hover': { textDecoration: 'underline' } }}>
-                            <Typography as="p" variant="label2" color="primary">
-                              {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
-                              {row?.advisorLastName ? row?.advisorLastName : ''}
-                            </Typography>
-                          </Link>
-                        )}
-                      </TableCell>
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        <Stack direction="row" alignItems={'center'} gap={1}>
-                          {!row?.address?.plz ? (
+                          {/* <Box sx={{ width: '200px', overflow: 'hidden' }}> */}
+                          {/* <Box> */}
+                          <Tooltip
+                            title={
+                              <Box>
+                                <Typography color={'#fff'} as="p" variant="label3">
+                                  1<sup>st</sup> <Translations text="APPLICANT" /> :{' '}
+                                  {row?.firstName && (
+                                    <Typography
+                                      color={'#fff'}
+                                      as="span"
+                                      variant="label3"
+                                      sx={{ display: 'inline !important' }}>
+                                      {row?.firstName + ' ' + row?.lastName}
+                                    </Typography>
+                                  )}
+                                </Typography>
+                                {row?.secondApplicant.trim() && (
+                                  <>
+                                    <Typography color="#fff" as="p" variant="label3" mt={2}>
+                                      2<sup>st</sup> <Translations text="APPLICANT" /> :
+                                      {row?.secondApplicant.trim() && (
+                                        <Typography
+                                          color={'#fff'}
+                                          as="span"
+                                          variant="label3"
+                                          sx={{ display: 'inline !important' }}>
+                                          <Typography
+                                            as="span"
+                                            variant="label3"
+                                            sx={{
+                                              display: 'inline !important',
+                                              fontWeight: 600,
+                                              margin: '0 5px 0 0'
+                                            }}></Typography>
+                                          {row?.secondApplicant}
+                                        </Typography>
+                                      )}
+                                    </Typography>
+                                  </>
+                                )}
+                              </Box>
+                            }
+                            placement="top">
+                            {row?.firstName && (
+                              <Typography
+                                as="span"
+                                variant="label2"
+                                sx={{ display: 'inline !important' }}>
+                                {row?.firstName + ' ' + row?.lastName}
+                              </Typography>
+                            )}
+                            {/* </Box>
+                          <Box> */}
+                            {row?.secondApplicant.trim() && (
+                              <Typography
+                                as="span"
+                                variant="label2"
+                                sx={{ display: 'inline !important' }}>
+                                <Typography
+                                  as="span"
+                                  variant="label2"
+                                  sx={{
+                                    display: 'inline !important',
+                                    fontWeight: 600,
+                                    margin: '0 5px 0 0'
+                                  }}>
+                                  ,
+                                </Typography>
+                                {row?.secondApplicant}
+                              </Typography>
+                            )}
+                            {/* </Box> */}
+                            {/* </Box> */}
+                          </Tooltip>
+                        </TableCell>
+                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                          <Stack
+                            onClick={(e) => handleContactClick(row.id, e)}
+                            direction={'row'}
+                            alignItems={'center'}
+                            gap={2}
+                            sx={{
+                              cursor: 'pointer',
+                              '&:hover': { color: theme.palette.primary.main }
+                            }}>
+                            {row?.email && (
+                              <Typography
+                                as="p"
+                                // href={`mailto:${row.email}`}
+                                variant="label2"
+                                sx={{
+                                  cursor: 'pointer',
+                                  color: 'inherit'
+                                  // '&:hover': { color: theme.palette.primary.main }
+                                }}>
+                                <Icon icon="line-md:email" width="25" height="25" />
+                              </Typography>
+                            )}
+                            {row?.phone && row?.phone.trim() !== '' && (
+                              <Typography
+                                as="p"
+                                // href={`tel:${row.phone}`}
+                                variant="label2"
+                                sx={{
+                                  cursor: 'pointer',
+                                  color: 'inherit'
+                                  // '&:hover': { color: theme.palette.primary.main }
+                                }}>
+                                <Icon icon="line-md:phone" width="25" height="25" />
+                              </Typography>
+                            )}
+                          </Stack>
+                          {(row?.email || row?.phone) && (
+                            <Box>
+                              <Menu
+                                id={`b-${row.id}`}
+                                anchorEl={anchorElContact[row.id]}
+                                open={Boolean(anchorElContact[row.id])}
+                                onClose={(e) => handleContactClose(row.id, e)}
+                                MenuListProps={{
+                                  'aria-labelledby': 'basic-button'
+                                }}>
+                                {row?.email && (
+                                  <MenuItem
+                                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                                    onClick={(e) => {
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Link href={`mailto:${row.email}`} style={{ display: 'block' }}>
+                                      <Icon
+                                        icon="line-md:email"
+                                        width="18"
+                                        height="18"
+                                        style={{ marginRight: '5px' }}
+                                      />
+                                      {row?.email}
+                                    </Link>
+                                    <IconButton
+                                      onClick={() => handleCopy(row, 'email')}
+                                      size="small"
+                                      style={{ marginLeft: '15px' }}>
+                                      <Icon
+                                        icon={copied ? 'mdi:check' : 'mdi:content-copy'}
+                                        width="18"
+                                        height="18"
+                                      />
+                                    </IconButton>{' '}
+                                  </MenuItem>
+                                )}
+                                {row?.phone && row?.phone.trim() !== '' && (
+                                  <MenuItem
+                                    sx={{ display: 'flex', justifyContent: 'space-between' }}
+                                    onClick={(e) => {
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Link href={`tel:${row.phone}`} style={{ display: 'block' }}>
+                                      <Icon
+                                        icon="line-md:phone"
+                                        width="18"
+                                        height="18"
+                                        style={{ marginRight: '5px' }}
+                                      />
+                                      {row?.phone ? formatPhoneNumber(row?.phone) : ''}
+                                    </Link>
+                                    <IconButton
+                                      onClick={() => handleCopy(row, 'phone')}
+                                      size="small"
+                                      style={{ marginLeft: '15px' }}>
+                                      <Icon
+                                        icon={copiedPhone ? 'mdi:check' : 'mdi:content-copy'}
+                                        width="18"
+                                        height="18"
+                                      />
+                                    </IconButton>
+                                  </MenuItem>
+                                )}
+                              </Menu>
+                            </Box>
+                          )}
+                        </TableCell>
+
+                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                          {!row?.purpose ? (
                             '-'
                           ) : (
-                            <Typography as="p" variant="label2">
-                              {row?.address?.plz}
-                            </Typography>
-                          )}
-                          {row?.address?.ort && (
-                            <Tooltip title={row?.address?.ort} placement="top">
+                            <Tooltip title={finPurposeTypeMap(row?.purpose)} placement="top">
                               <Typography
                                 as="p"
                                 variant="label2"
                                 sx={{
-                                  maxWidth: '100px',
+                                  width: 'fit-content',
+                                  maxWidth: '150px',
                                   whiteSpace: 'nowrap',
                                   overflow: 'hidden',
                                   textOverflow: 'ellipsis'
                                 }}>
-                                , {row?.address?.ort}
+                                {finPurposeTypeMap(row?.purpose)}{' '}
                               </Typography>
                             </Tooltip>
                           )}
-                        </Stack>
-                      </TableCell>
-
-                      <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                        {!row?.createdAt ? (
-                          '-'
-                        ) : (
-                          <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
-                            <Typography as="p" variant="label2">
-                              {dateFormat(row?.createdAt)}{' '}
-                            </Typography>
-                          </Tooltip>
-                        )}
-                      </TableCell>
-                      <TableCell
-                        align="left"
-                        sx={{
-                          position: 'sticky',
-                          right: 0,
-                          // zIndex: 88,
-                          backgroundColor: '#fff',
-                          padding: 0,
-                          paddingRight: '0 !important'
-                        }}>
-                        <>
-                          <Stack
-                            direction="row"
-                            alignItems="center"
-                            sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
-                            <Link href={`/easybaufi/${row.id}`} prefetch={true}>
-                              <IconButton>
-                                <Icon icon="tabler:edit" />
-                              </IconButton>
+                        </TableCell>
+                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                          <Typography
+                            as="p"
+                            variant="label2"
+                            textTransform={'capitalize'}
+                            sx={{
+                              background: `rgba(${colorCode[row?.stage]},.1)`,
+                              color: `rgb(${colorCode[row?.stage]})`,
+                              padding: '6px 8px',
+                              borderRadius: '8px',
+                              width: 'min-content',
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis'
+                            }}>
+                            {row?.stage ? LoanAppStagesEnum[row?.stage] : '-'}
+                          </Typography>
+                        </TableCell>
+                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                          {row?.advId === LocalServices.getServices('user').id ? (
+                            <Link href="/profile" target="_blank" rel="noopener noreferrer">
+                              <Typography
+                                as="p"
+                                variant="label2"
+                                color={'primary'}
+                                sx={{ '&:hover': { textDecoration: 'underline' } }}>
+                                {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
+                                {row?.advisorLastName ? row?.advisorLastName : ''}
+                              </Typography>
                             </Link>
-                            <Box>
-                              <IconButton
-                                id="basic-button"
-                                onClick={(e) => handleActionClick(row.id, e)}>
-                                <Icon icon="bi:three-dots-vertical" />
-                              </IconButton>
-                              <Menu
-                                id={`b-${row.id}`}
-                                anchorEl={anchorEl[row.id]}
-                                open={Boolean(anchorEl[row.id])}
-                                onClose={(e) => handleActionClose(row.id, e)}
-                                MenuListProps={{
-                                  'aria-labelledby': 'basic-button'
-                                }}>
-                                {row?.role === 'CUSTOMER' && row?.profileId ? (
+                          ) : (
+                            <Link
+                              href={`/partner/${row?.advisorId}/details`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              sx={{ '&:hover': { textDecoration: 'underline' } }}>
+                              <Typography as="p" variant="label2" color="primary">
+                                {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
+                                {row?.advisorLastName ? row?.advisorLastName : ''}
+                              </Typography>
+                            </Link>
+                          )}
+                        </TableCell>
+                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                          <Stack direction="row" alignItems={'center'} gap={1}>
+                            {!row?.address?.plz ? (
+                              '-'
+                            ) : (
+                              <Typography as="p" variant="label2">
+                                {row?.address?.plz}
+                              </Typography>
+                            )}
+                            {row?.address?.ort && (
+                              <Tooltip title={row?.address?.ort} placement="top">
+                                <Typography
+                                  as="p"
+                                  variant="label2"
+                                  sx={{
+                                    maxWidth: '100px',
+                                    whiteSpace: 'nowrap',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis'
+                                  }}>
+                                  , {row?.address?.ort}
+                                </Typography>
+                              </Tooltip>
+                            )}
+                          </Stack>
+                        </TableCell>
+
+                        <TableCell align="left" sx={{ padding: '8px 12px' }}>
+                          {!row?.createdAt ? (
+                            '-'
+                          ) : (
+                            <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
+                              <Typography as="p" variant="label2">
+                                {dateFormat(row?.createdAt)}{' '}
+                              </Typography>
+                            </Tooltip>
+                          )}
+                        </TableCell>
+                        <TableCell
+                          align="left"
+                          sx={{
+                            position: 'sticky',
+                            right: 0,
+                            // zIndex: 88,
+                            backgroundColor: '#fff',
+                            padding: 0,
+                            paddingRight: '0 !important'
+                          }}>
+                          <>
+                            <Stack
+                              direction="row"
+                              alignItems="center"
+                              sx={{ padding: '6px', boxShadow: '-4px 0px 6px rgba(0,0,0,0.2)' }}>
+                              <Link href={`/easybaufi/${row.id}`} prefetch={true}>
+                                <IconButton>
+                                  <Icon icon="tabler:edit" />
+                                </IconButton>
+                              </Link>
+                              <Box>
+                                <IconButton
+                                  id="basic-button"
+                                  onClick={(e) => handleActionClick(row.id, e)}>
+                                  <Icon icon="bi:three-dots-vertical" />
+                                </IconButton>
+                                <Menu
+                                  id={`b-${row.id}`}
+                                  anchorEl={anchorEl[row.id]}
+                                  open={Boolean(anchorEl[row.id])}
+                                  onClose={(e) => handleActionClose(row.id, e)}
+                                  MenuListProps={{
+                                    'aria-labelledby': 'basic-button'
+                                  }}>
+                                  {row?.role === 'CUSTOMER' && row?.profileId ? (
+                                    <Link
+                                      href={`/customers/${row?.profileId}/overview`}
+                                      style={{ display: 'block' }}>
+                                      <MenuItem
+                                        sx={{ paddingLeft: '0.6rem' }}
+                                        onClick={(e) => {
+                                          setActiveRow(row);
+                                          // setExportSideBar(true);
+                                          handleActionClose(row.id, e);
+                                        }}>
+                                        <Icon icon="carbon:view" style={{ marginRight: '8px' }} />{' '}
+                                        Ansehen
+                                      </MenuItem>
+                                    </Link>
+                                  ) : (
+                                    <MenuItem
+                                      sx={{ paddingLeft: '0.6rem' }}
+                                      onClick={(e) => {
+                                        setActiveRow(row);
+                                        createNewCustomer(row);
+                                        handleActionClose(row.id, e);
+                                      }}>
+                                      <Icon
+                                        icon="carbon:view"
+                                        width="26px"
+                                        height="26px"
+                                        style={{ marginRight: '8px' }}
+                                      />{' '}
+                                      Ansehen
+                                    </MenuItem>
+                                  )}
+
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      setExportSideBar(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      width="22px"
+                                      height="22px"
+                                      icon="carbon:document-export"
+                                      style={{ marginRight: '8px' }}
+                                    />{' '}
+                                    Export to europace
+                                  </MenuItem>
                                   <Link
-                                    href={`/customers/${row?.profileId}/overview`}
+                                    href={`/easybaufi/${row.id}/export/list`}
+                                    style={{ display: 'block' }}>
+                                    <MenuItem
+                                      sx={{ paddingLeft: '0.6rem' }}
+                                      onClick={(e) => {
+                                        handleActionClose(row.id, e);
+                                      }}>
+                                      <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="22"
+                                        height="22"
+                                        viewBox="0 0 24 24"
+                                        style={{ marginRight: '8px' }}>
+                                        <g
+                                          fill="none"
+                                          stroke="black"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={1.1}>
+                                          <path
+                                            strokeDasharray={2}
+                                            strokeDashoffset={2}
+                                            d="M4 5h0.01">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              dur="0.1s"
+                                              values="2;0"></animate>
+                                          </path>
+                                          <path
+                                            strokeDasharray={14}
+                                            strokeDashoffset={14}
+                                            d="M8 5h12">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              begin="0.1s"
+                                              dur="0.2s"
+                                              values="14;0"></animate>
+                                          </path>
+                                          <path
+                                            strokeDasharray={2}
+                                            strokeDashoffset={2}
+                                            d="M4 10h0.01">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              begin="0.3s"
+                                              dur="0.1s"
+                                              values="2;0"></animate>
+                                          </path>
+                                          <path
+                                            strokeDasharray={14}
+                                            strokeDashoffset={14}
+                                            d="M8 10h12">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              begin="0.4s"
+                                              dur="0.2s"
+                                              values="14;0"></animate>
+                                          </path>
+                                          <path
+                                            strokeDasharray={2}
+                                            strokeDashoffset={2}
+                                            d="M4 15h0.01">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              begin="0.6s"
+                                              dur="0.1s"
+                                              values="2;0"></animate>
+                                          </path>
+                                          <path
+                                            strokeDasharray={14}
+                                            strokeDashoffset={14}
+                                            d="M8 15h12">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              begin="0.7s"
+                                              dur="0.2s"
+                                              values="14;0"></animate>
+                                          </path>
+                                          <path
+                                            strokeDasharray={2}
+                                            strokeDashoffset={2}
+                                            d="M4 20h0.01">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              begin="0.9s"
+                                              dur="0.1s"
+                                              values="2;0"></animate>
+                                          </path>
+                                          <path
+                                            strokeDasharray={14}
+                                            strokeDashoffset={14}
+                                            d="M8 20h12">
+                                            <animate
+                                              fill="freeze"
+                                              attributeName="stroke-dashoffset"
+                                              begin="1s"
+                                              dur="0.2s"
+                                              values="14;0"></animate>
+                                          </path>
+                                        </g>
+                                      </svg>{' '}
+                                      <Translations text="EXPORT_LIST" />
+                                    </MenuItem>
+                                  </Link>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      handleVisibility(row);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    {row?.visibility === false ? (
+                                      <Icon
+                                        icon="tabler:eye"
+                                        width="22"
+                                        height="22"
+                                        style={{ marginRight: '8px' }}
+                                      />
+                                    ) : (
+                                      <Icon
+                                        icon="tabler:eye-off"
+                                        width="22"
+                                        height="22"
+                                        style={{ marginRight: '8px' }}
+                                      />
+                                    )}
+                                    {row?.visibility === false ? 'Show' : 'Hide'}
+                                  </MenuItem>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      setReassignAgent(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="hugeicons:user-switch"
+                                      width="22px"
+                                      height="22px"
+                                      style={{ marginRight: '8px' }}
+                                    />
+                                    <Translations text="REASSIGN_ADVISOR" />
+                                  </MenuItem>
+                                  <MenuItem
+                                    sx={{ paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      setStageChange(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="icon-park-outline:switch"
+                                      style={{ marginRight: '8px' }}
+                                    />
+                                    <Translations text="CHANGE_STAGE" />
+                                  </MenuItem>
+                                  <Link
+                                    href={`${configs.api}/customers/${row?.id}/generate-pdf`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                     style={{ display: 'block' }}>
                                     <MenuItem
                                       sx={{ paddingLeft: '0.6rem' }}
                                       onClick={(e) => {
                                         setActiveRow(row);
-                                        // setExportSideBar(true);
+
                                         handleActionClose(row.id, e);
                                       }}>
-                                      <Icon icon="carbon:view" style={{ marginRight: '8px' }} />{' '}
-                                      Ansehen
+                                      <Icon
+                                        icon="teenyicons:pdf-outline"
+                                        width="18px"
+                                        height="18px"
+                                        style={{ marginRight: '8px' }}
+                                      />
+                                      Neue Selbstauskunft
                                     </MenuItem>
                                   </Link>
-                                ) : (
+                                  <Link
+                                    href={`/manage/documents/${row?.id}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    style={{ display: 'block' }}>
+                                    <MenuItem
+                                      sx={{ paddingLeft: '0.6rem' }}
+                                      onClick={(e) => {
+                                        setActiveRow(row);
+
+                                        handleActionClose(row.id, e);
+                                      }}>
+                                      <Icon
+                                        icon="fluent-mdl2:clipboard-list"
+                                        width="18px"
+                                        height="18px"
+                                        style={{ marginRight: '8px' }}
+                                      />{' '}
+                                      Unterlagenliste
+                                    </MenuItem>
+                                  </Link>
+
                                   <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
+                                    sx={{ color: '#f00', paddingLeft: '0.6rem' }}
                                     onClick={(e) => {
                                       setActiveRow(row);
-                                      createNewCustomer(row);
+                                      archiveApp(row.id);
                                       handleActionClose(row.id, e);
                                     }}>
                                     <Icon
-                                      icon="carbon:view"
-                                      width="26px"
-                                      height="26px"
-                                      style={{ marginRight: '8px' }}
-                                    />{' '}
-                                    Ansehen
-                                  </MenuItem>
-                                )}
-
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    setExportSideBar(true);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    width="22px"
-                                    height="22px"
-                                    icon="carbon:document-export"
-                                    style={{ marginRight: '8px' }}
-                                  />{' '}
-                                  Export to europace
-                                </MenuItem>
-                                <Link
-                                  href={`/easybaufi/${row.id}/export/list`}
-                                  style={{ display: 'block' }}>
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <svg
-                                      xmlns="http://www.w3.org/2000/svg"
-                                      width="22"
-                                      height="22"
-                                      viewBox="0 0 24 24"
-                                      style={{ marginRight: '8px' }}>
-                                      <g
-                                        fill="none"
-                                        stroke="black"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={1.1}>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 5h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 5h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.1s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 10h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.3s"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 10h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.4s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 15h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.6s"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 15h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.7s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={2}
-                                          strokeDashoffset={2}
-                                          d="M4 20h0.01">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="0.9s"
-                                            dur="0.1s"
-                                            values="2;0"></animate>
-                                        </path>
-                                        <path
-                                          strokeDasharray={14}
-                                          strokeDashoffset={14}
-                                          d="M8 20h12">
-                                          <animate
-                                            fill="freeze"
-                                            attributeName="stroke-dashoffset"
-                                            begin="1s"
-                                            dur="0.2s"
-                                            values="14;0"></animate>
-                                        </path>
-                                      </g>
-                                    </svg>{' '}
-                                    <Translations text="EXPORT_LIST" />
-                                  </MenuItem>
-                                </Link>
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    handleVisibility(row);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  {row?.visibility === false ? (
-                                    <Icon
-                                      icon="tabler:eye"
-                                      width="22"
-                                      height="22"
-                                      style={{ marginRight: '8px' }}
-                                    />
-                                  ) : (
-                                    <Icon
-                                      icon="tabler:eye-off"
-                                      width="22"
-                                      height="22"
-                                      style={{ marginRight: '8px' }}
-                                    />
-                                  )}
-                                  {row?.visibility === false ? 'Show' : 'Hide'}
-                                </MenuItem>
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    setReassignAgent(true);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    icon="hugeicons:user-switch"
-                                    width="22px"
-                                    height="22px"
-                                    style={{ marginRight: '8px' }}
-                                  />
-                                  <Translations text="REASSIGN_ADVISOR" />
-                                </MenuItem>
-                                <MenuItem
-                                  sx={{ paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    setStageChange(true);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    icon="icon-park-outline:switch"
-                                    style={{ marginRight: '8px' }}
-                                  />
-                                  <Translations text="CHANGE_STAGE" />
-                                </MenuItem>
-                                <Link
-                                  href={`${configs.api}/customers/${row?.id}/generate-pdf`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  style={{ display: 'block' }}>
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      setActiveRow(row);
-
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <Icon
-                                      icon="teenyicons:pdf-outline"
-                                      width="18px"
-                                      height="18px"
-                                      style={{ marginRight: '8px' }}
-                                    />
-                                    Neue Selbstauskunft
-                                  </MenuItem>
-                                </Link>
-                                <Link
-                                  href={`/manage/documents/${row?.id}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  style={{ display: 'block' }}>
-                                  <MenuItem
-                                    sx={{ paddingLeft: '0.6rem' }}
-                                    onClick={(e) => {
-                                      setActiveRow(row);
-
-                                      handleActionClose(row.id, e);
-                                    }}>
-                                    <Icon
-                                      icon="fluent-mdl2:clipboard-list"
+                                      icon="tabler:archive"
                                       width="18px"
                                       height="18px"
                                       style={{ marginRight: '8px' }}
                                     />{' '}
-                                    Unterlagenliste
+                                    <Translations text="ARCHIVE" />
                                   </MenuItem>
-                                </Link>
+                                  <MenuItem
+                                    sx={{ color: '#f00', paddingLeft: '0.6rem' }}
+                                    onClick={(e) => {
+                                      setActiveRow(row);
+                                      handleOpenDeleteConfirmation(true);
+                                      handleActionClose(row.id, e);
+                                    }}>
+                                    <Icon
+                                      icon="tabler:trash"
+                                      width="18px"
+                                      height="18px"
+                                      style={{ marginRight: '8px' }}
+                                    />{' '}
+                                    <Translations text="DELETE" />
+                                  </MenuItem>
+                                </Menu>
+                              </Box>
+                            </Stack>
+                          </>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
+                )}
 
-                                <MenuItem
-                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    archiveApp(row.id);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    icon="tabler:archive"
-                                    width="18px"
-                                    height="18px"
-                                    style={{ marginRight: '8px' }}
-                                  />{' '}
-                                  <Translations text="ARCHIVE" />
-                                </MenuItem>
-                                <MenuItem
-                                  sx={{ color: '#f00', paddingLeft: '0.6rem' }}
-                                  onClick={(e) => {
-                                    setActiveRow(row);
-                                    handleOpenDeleteConfirmation(true);
-                                    handleActionClose(row.id, e);
-                                  }}>
-                                  <Icon
-                                    icon="tabler:trash"
-                                    width="18px"
-                                    height="18px"
-                                    style={{ marginRight: '8px' }}
-                                  />{' '}
-                                  <Translations text="DELETE" />
-                                </MenuItem>
-                              </Menu>
-                            </Box>
-                          </Stack>
-                        </>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
                 {/* {emptyRows > 0 && (
                   <TableRow
                     style={{
@@ -1512,3 +1518,21 @@ function getComparator(order, orderBy) {
     ? (a, b) => descendingComparator(a, b, orderBy)
     : (a, b) => -descendingComparator(a, b, orderBy);
 }
+
+const Loader = ({ index }) => {
+  return (
+    <TableRow>
+      <TableCell colSpan={8}>
+        <Box
+          sx={{
+            height: '600px', // control vertical space
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}>
+          <CircularProgress size={40} />
+        </Box>
+      </TableCell>
+    </TableRow>
+  );
+};

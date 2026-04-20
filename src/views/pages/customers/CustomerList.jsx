@@ -35,7 +35,8 @@ import {
   Modal,
   FormControl,
   Select,
-  FormHelperText
+  FormHelperText,
+  useMediaQuery
 } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 
@@ -65,6 +66,8 @@ import Image from 'next/image';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import CloseBtn from '@/views/components/atom/CloseBtn';
 import CustomerImported from './CustomerImported';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
+import CustomerFilters from '@/views/components/CustomerFilters';
 
 const options = [
   {
@@ -110,6 +113,7 @@ const CustomerList = () => {
   const [reload, setReload] = useState(false);
   const [activeRow, setActiveRow] = useState(null);
   const [sideDrawer, setSideDrawer] = useState(false);
+  const [anchorEl, setAnchorEl] = React.useState({});
   const [anchorElMenu, setAnchorElMenu] = React.useState({});
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [pc24Modal, setPc24Modal] = useState(false);
@@ -130,6 +134,11 @@ const CustomerList = () => {
   const [selectedType, setSelectedType] = React.useState({});
   const [integrationInputValue, setIntegrationInputValue] = React.useState('');
   const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const [filterSideBar, setFilterSideBar] = React.useState(false);
+  const mediaBTWSmMd = useMediaQuery((theme) => theme.breakpoints.between('sm', 'md'));
+  const mediaDownXS = useMediaQuery((theme) => theme.breakpoints.down('sm'));
+  const mediaDownMD = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+  const mediaUpLG = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   const handleToggle = () => {
     setOpen((prevOpen) => !prevOpen);
   };
@@ -253,6 +262,20 @@ const CustomerList = () => {
     setFormLoading(false);
   };
 
+  const closeFilterSideBAr = () => {
+    setFilterSideBar(false);
+  };
+
+  const openFilterSideBar = () => {
+    setFilterSideBar(true);
+  };
+    useEffect(() => {
+      if (window.localStorage.getItem('customerListFilters')) {
+        let filter = JSON.parse(window.localStorage.getItem('partnerListFilters'));
+        setFilters((prev) => ({ ...prev, ...filter }));
+      }
+    }, [reload]);
+
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
     if (cachedPages[newPage]) {
@@ -330,6 +353,24 @@ const CustomerList = () => {
       setSearchQuery(val);
       setClearSearch(false);
       removeSearchParam();
+    }
+  };
+
+  const handleFilter = (filters) => {
+    setFilters(filters);
+  };
+  const removeFilter = (k) => {
+    if (k && filters.hasOwnProperty(k)) {
+      let fill = filters;
+      let thisIsObject = Object.keys(fill)
+        .filter((key) => key !== k)
+        .reduce((obj, key) => {
+          obj[key] = fill[key];
+          return obj;
+        }, {});
+      setFilters((prev) => ({ ...thisIsObject }));
+
+      window.localStorage.setItem('partnerListFilters', JSON.stringify(thisIsObject));
     }
   };
 
@@ -477,92 +518,6 @@ const CustomerList = () => {
               <CustomerImported reload={setReload} />
             </Box>
           </MuiDrawer>
-          {/* <ButtonGroup
-            variant="contained"
-            ref={anchorRef}
-            aria-label="Button group with a nested menu">
-            <Button
-              variant="contained"
-              onClick={newApplicantForm}
-              sx={{ textTransform: 'initial' }}>
-              <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
-              <Translations text="COMMON.ADD_NEW" />
-            </Button>
-            {true && (
-              <Button
-                size="small"
-                aria-controls={open ? 'split-button-menu' : undefined}
-                aria-expanded={open ? 'true' : undefined}
-                aria-label="select merge strategy"
-                aria-haspopup="menu"
-                onClick={handleToggle}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
-                  <path
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="m19 9l-7 7l-7-7"></path>
-                </svg>
-              </Button>
-            )}
-          </ButtonGroup>
-          <Popper
-            sx={{ zIndex: 99, minWidth: '280px' }}
-            open={open}
-            anchorEl={anchorRef.current}
-            role={undefined}
-            transition
-            disablePortal
-            placement="bottom-end">
-            {({ TransitionProps, placement }) => (
-              <Grow {...TransitionProps}>
-                <Paper>
-                  <ClickAwayListener onClickAway={handleClose}>
-                    <MenuList id="split-button-menu" autoFocusItem>
-                      {options.map((option, index) => {
-                        if (
-                          integrations &&
-                          Array.isArray(integrations) &&
-                          integrations.length === 0 &&
-                          option?.id == 'PC24'
-                        )
-                          return null;
-                        return (
-                          <MenuItem
-                            key={option?.id}
-                            onClick={(event) => handlePc24Open(event, option)}>
-                            <Stack direction={'row'} gap={2} alignItems={'center'}>
-                              <Box
-                                sx={{
-                                  padding: '5px',
-                                  boxShadow: '0 0 11px 0 #ccc',
-                                  borderRadius: '6px'
-                                }}>
-                                <Image
-                                  src={option?.icon}
-                                  width={30}
-                                  height={30}
-                                  alt={`${option?.id_icon}`}
-                                  style={{ width: '30px' }}
-                                />
-                              </Box>
-                              <Box>
-                                <Typography as="p" variant="label1">
-                                  {option?.menuTitle}
-                                </Typography>
-                              </Box>
-                            </Stack>
-                          </MenuItem>
-                        );
-                      })}
-                    </MenuList>
-                  </ClickAwayListener>
-                </Paper>
-              </Grow>
-            )}
-          </Popper> */}
         </Box>
       </Stack>
 
@@ -614,22 +569,111 @@ const CustomerList = () => {
           />
         </Box>
         <Box ml="auto">
-          <Button variant="outlined" onClick={handleopendSideBar}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={20}
-              height={20}
-              viewBox="0 0 16 16"
-              style={{ marginRight: '5px' }}>
-              <path
-                fill="none"
-                stroke="currentColor"
-                strokeLinejoin="round"
-                d="M13 11H7.5M9 9l-2 2l2 2m.5 1.5h-6v-13H9m0 0V5h3.5M9 1.5L12.5 5m0 0v2.5"
-                strokeWidth={1}></path>
-            </svg>
-            <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
-          </Button>
+          <Stack direction={'row'} alignItems={'center'} gap={3}>
+            <Box>
+              {Object.keys(filters).length > 0 && (
+                <Stack direction="row" alignItems="center" gap={3}>
+                  <ShowFilters
+                    show={
+                      mediaUpLG
+                        ? 3
+                        : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                          ? 2
+                          : mediaBTWSmMd
+                            ? 0
+                            : 0
+                    }
+                    filters={filters}
+                    removeFilter={removeFilter}
+                  />
+                  {Object.keys(filters).length > 3 && (
+                    <>
+                      <Box
+                        onClick={handleFilterPoperClick}
+                        sx={{
+                          background: '#d1d1d1',
+                          borderRadius: '3px',
+                          padding: '0px 5px',
+                          width: '35px',
+                          height: '25px',
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          cursor: 'pointer'
+                        }}>
+                        <Typography as="span" fontSize="12px">
+                          +
+                          {mediaUpLG
+                            ? Object.keys(filters).length - 3
+                            : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                              ? Object.keys(filters).length - 2
+                              : mediaBTWSmMd
+                                ? Object.keys(filters).length - 0
+                                : Object.keys(filters).length - 0}
+                        </Typography>
+                      </Box>
+                      <Popper
+                        id={id}
+                        open={openExtraFilter}
+                        anchorEl={anchorEl}
+                        transition
+                        placement="bottom-end"
+                        sx={{ zIndex: 999 }}>
+                        {({ TransitionProps }) => (
+                          <Fade {...TransitionProps} timeout={350}>
+                            <Stack direction="column" alignItems="center" gap={3}>
+                              <Box sx={{ mb: 2, p: 1, bgcolor: 'background.paper' }}>
+                                <ShowFilters
+                                  popup={true}
+                                  show={
+                                    mediaUpLG
+                                      ? Object.keys(filters).length - 3
+                                      : mediaDownMD && !mediaBTWSmMd && !mediaDownXS
+                                        ? Object.keys(filters).length - 2
+                                        : mediaBTWSmMd
+                                          ? Object.keys(filters).length - 0
+                                          : Object.keys(filters).length - 0
+                                  }
+                                  filters={filters}
+                                  removeFilter={removeFilter}
+                                  mb={2}
+                                />
+                              </Box>
+                            </Stack>
+                          </Fade>
+                        )}
+                      </Popper>
+                    </>
+                  )}
+                </Stack>
+              )}
+            </Box>
+            <Box>
+              <Button variant="outlined" onClick={openFilterSideBar}>
+                <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
+                Filters{' '}
+                {Object.values(filters).length > 0 ? `(${Object.values(filters).length})` : ''}
+              </Button>
+            </Box>
+            <Box>
+              <Button variant="outlined" onClick={handleopendSideBar}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={20}
+                  height={20}
+                  viewBox="0 0 16 16"
+                  style={{ marginRight: '5px' }}>
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinejoin="round"
+                    d="M13 11H7.5M9 9l-2 2l2 2m.5 1.5h-6v-13H9m0 0V5h3.5M9 1.5L12.5 5m0 0v2.5"
+                    strokeWidth={1}></path>
+                </svg>
+                <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
+              </Button>
+            </Box>
+          </Stack>
         </Box>
       </Stack>
 
@@ -1225,6 +1269,19 @@ const CustomerList = () => {
           }}
         />
       </Paper>
+
+      <MuiDrawer open={filterSideBar} onClose={closeFilterSideBAr}>
+        <ModalHeader title="Filters" close={closeFilterSideBAr} />
+        <Box>
+          <CustomerFilters
+            setFilters={handleFilter}
+            close={closeFilterSideBAr}
+            filters={filters}
+            setFilterSideBar={setFilterSideBar}
+          />
+        </Box>
+      </MuiDrawer>
+
       <Drawer
         anchor="right"
         open={sideDrawer}
@@ -1546,3 +1603,151 @@ function EnhancedTableHead(props) {
     </TableHead>
   );
 }
+
+const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, popup = false }) => {
+  const [iteration, setIteration] = useState(show);
+
+  useEffect(() => {
+    setIteration(show);
+  }, [show]);
+
+  if (popup) {
+    return (
+      <>
+        {Object.keys(filters)
+          .reverse()
+          .map((filter, index) => {
+            if (index + 1 > show) return <></>;
+            return (
+              <Box
+                key={filter}
+                sx={{
+                  background: '#d1d1d1',
+                  borderRadius: '3px',
+                  padding: '0px 5px',
+                  marginBottom: mb,
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  zIndex: '999 !important'
+                }}>
+                <Tooltip
+                  position="top"
+                  arrow
+                  sx={{ zIndex: '999 !important' }}
+                  title={
+                    filter === 'type' ? (
+                      filters.type === 'GENERAL' ? (
+                        <Translations text="CUSTOMERS.PRIVATE_CUSTOMER" />
+                      ) : (
+                        <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
+                      )
+                    ) : (
+                      filters[filter]
+                    )
+                  }>
+                  <Typography
+                    as="span"
+                    fontSize="12px"
+                    mr={2}
+                    sx={{
+                      maxWidth: '100px',
+                      overflow: 'hidden',
+                      whiteSpace: 'nowrap',
+                      textOverflow: 'ellipsis',
+                      zIndex: 999999
+                    }}>
+                    {filter === 'type' ? (
+                      filters.type === 'GENERAL' ? (
+                        <Translations text="CUSTOMERS.PRIVATE_CUSTOMER" />
+                      ) : (
+                        <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
+                      )
+                    ) : (
+                      filters[filter]
+                    )}
+                  </Typography>
+                </Tooltip>
+
+                <Typography
+                  as="span"
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => removeFilter(filter)}>
+                  <Icon icon="bytesize:close" width={12} />
+                </Typography>
+              </Box>
+            );
+          })}
+      </>
+    );
+  }
+
+  return (
+    <>
+      {Object.keys(filters).map((filter, index) => {
+        if (index + 1 > show) return <></>;
+
+        return (
+          <>
+            {filters[filter] && (
+              <Box
+                key={filter}
+                sx={{
+                  background: '#d1d1d1',
+                  borderRadius: '3px',
+                  padding: '0px 5px',
+                  marginBottom: mb,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center'
+                }}>
+                <Tooltip
+                  position="top"
+                  arrow
+                  title={
+                    filter === 'type' ? (
+                      filters.type === 'GENERAL' ? (
+                        <Translations text="CUSTOMERS.PRIVATE_CUSTOMER" />
+                      ) : (
+                        <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
+                      )
+                    ) : (
+                      filters[filter]
+                    )
+                  }>
+                  <Typography
+                    as="span"
+                    fontSize="12px"
+                    mr={2}
+                    sx={{
+                      maxWidth: '100px',
+                      overflow: 'hidden',
+                      whiteSpace: 'nowrap',
+                      textOverflow: 'ellipsis'
+                    }}>
+                    {filter === 'type' ? (
+                      filters.type === 'GENERAL' ? (
+                        <Translations text="CUSTOMERS.PRIVATE_CUSTOMER" />
+                      ) : (
+                        <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
+                      )
+                    ) : (
+                      filters[filter]
+                    )}
+                  </Typography>
+                </Tooltip>
+
+                <Typography
+                  as="span"
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => removeFilter(filter)}>
+                  <Icon icon="bytesize:close" width={12} />
+                </Typography>
+              </Box>
+            )}
+          </>
+        );
+      })}
+    </>
+  );
+};

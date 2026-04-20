@@ -58,12 +58,12 @@ function NewCustomer() {
                 variant={alignment === 'Private' ? 'contained' : 'outlined'}
                 onClick={() => setAlignment('Private')}>
                 {' '}
-                Privatkunde
+                <Translations text="CUSTOMERS.PRIVATE_CUSTOMER" />
               </Button>
               <Button
                 variant={alignment !== 'Private' ? 'contained' : 'outlined'}
                 onClick={() => setAlignment('Guest')}>
-                Geschäftskunde
+                <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
               </Button>
             </ButtonGroup>
           </Grid>

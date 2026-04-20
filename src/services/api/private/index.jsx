@@ -748,7 +748,11 @@ export const customersListApi = (page, q, filters, limit) => {
     }
   };
   return api
-    .get(`${configs.api}/customers/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`, options)
+    .post(
+      `${configs.api}/customers/list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      { filters },
+      options
+    )
     .then((res) => res.data)
     .catch((err) => err.response);
 };

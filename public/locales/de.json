@@ -168,7 +168,7 @@
     }
   },
   "COMMON": {
-    "ADD":"Hinzufügen",
+    "ADD": "Hinzufügen",
     "PREV": "",
     "NEXT": "",
     "TYPE": "Kundentyp",
@@ -1424,6 +1424,9 @@
     "NO": "Nein"
   },
   "CUSTOMERS": {
+    "CUSTOMER_TYPE": "Kundentyp",
+    "PRIVATE_CUSTOMER": "Privatkunde",
+    "BUSINSS_CUSTOMER": "Geschäftskunde",
     "OVERVIEW": {
       "TITLE": "Übersicht",
       "CONTACT_DATA": "Kontaktdaten",
