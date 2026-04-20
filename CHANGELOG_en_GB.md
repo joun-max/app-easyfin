@@ -13,6 +13,16 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.16\] - 2026-04-20
+
+### Fixed
+
+- Partner Active list filter by role added.
+- customer filters by type,city,zip added .
+- EasyBaufi & easycredit list table loader issue fixed.
+
+---
+
 ## \[1.0.15\] - 2026-04-17
 
 ### Fixed

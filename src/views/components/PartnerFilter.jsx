@@ -10,7 +10,9 @@ import {
   Checkbox,
   Button,
   ToggleButtonGroup,
-  ToggleButton
+  ToggleButton,
+  Select,
+  MenuItem
 } from '@mui/material';
 import React, { useState, useEffect } from 'react';
 import { useFormik } from 'formik';
@@ -18,6 +20,7 @@ const PartnerFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
   const filter = {
     status: '',
     company: '',
+    role: '',
     zipCode: ''
   };
 
@@ -82,8 +85,7 @@ const PartnerFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
                       textTransform: 'initial',
                       border: '1px solid rgb(34 34 34 / 37%)'
                     }
-              }
-              >
+              }>
               Active
             </ToggleButton>
             <ToggleButton
@@ -103,8 +105,7 @@ const PartnerFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
                       textTransform: 'initial',
                       border: '1px solid rgb(34 34 34 / 37%)'
                     }
-              }
-              >
+              }>
               Non-Active
             </ToggleButton>
           </ToggleButtonGroup>
@@ -171,6 +172,20 @@ const PartnerFilter = ({ setFilters, close, filters, setFilterSideBar }) => {
               <Translations text="COMMON.NO" /> <Translations text="HOUSEHOLD.COMPANY" />
             </ToggleButton>
           </ToggleButtonGroup>
+        </FormControl>
+        <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
+          <Typography as="label" variant="label3" mb={1}>
+            Role
+          </Typography>
+          <Select
+            size="small"
+            name="role"
+            value={formik.values.role}
+            onChange={formik.handleChange}>
+            <MenuItem value="MAKLER">Makler</MenuItem>
+            <MenuItem value="MANAGEMENT">Management</MenuItem>
+            <MenuItem value="TIPGIVER">Tippgeber</MenuItem>
+          </Select>
         </FormControl>
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>
           <Typography as="label" variant="label3" mb={1}>
