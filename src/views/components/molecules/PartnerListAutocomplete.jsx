@@ -15,6 +15,7 @@ import { UserRoleEnum } from '@/utils/userRoleEnum';
 const PartnerListAutocomplete = ({ formik, name = 'advisoryid', label = 'Berater' }) => {
   const [partners, setPartners] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [inputValue, setInputValue] = useState('');
   const { user } = useAuth();
 
   const fetchPartners = async () => {
@@ -53,6 +54,10 @@ const PartnerListAutocomplete = ({ formik, name = 'advisoryid', label = 'Berater
         size="small"
         options={partners}
         loading={loading}
+        inputValue={inputValue}
+        onInputChange={(event, newInputValue) => {
+          setInputValue(newInputValue);
+        }}
         value={selectedPartner}
         onChange={(e, newValue) => {
           formik.setFieldValue(name, newValue?.id || '');
