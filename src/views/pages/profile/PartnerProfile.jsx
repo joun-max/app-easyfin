@@ -32,6 +32,7 @@ import Logo from '@/views/pages/profile/Logo';
 import { AclSubjectEnum } from '@/configs/acl';
 import Widget from './Widget';
 import PreferenceSettings from '../settings/PreferenceSettings';
+import SocialLinks from '../settings/SocialLinks';
 
 function PartnerProfile({ role }) {
   const [loading, setLoading] = useState(false);
@@ -43,6 +44,7 @@ function PartnerProfile({ role }) {
     // 'rechte',
     // 'handel',
     // 'informationen',
+    'social-links',
     'preferences'
   ];
   const router = useRouter();
@@ -73,27 +75,15 @@ function PartnerProfile({ role }) {
                   <Link href="/profile/personendaten">
                     <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
                   </Link>
-                  {/* 
-                  <Link href="/profile/vorlagen">
-                    <Tab sx={{ height: '60px' }} label="Vorlagen" {...a11yProps(1)} />
+
+                  <Link href="/profile/social-links">
+                    <Tab sx={{ height: '60px' }} label="Social links" {...a11yProps(1)} />
                   </Link>
-                  <Link href="/profile/provision">
-                    <Tab sx={{ height: '60px' }} label="Provision" {...a11yProps(2)} />
-                  </Link>
-                  <Link href="/profile/rechte">
-                    <Tab sx={{ height: '60px' }} label="Rechte" {...a11yProps(3)} />
-                  </Link>
-                  <Link href="/profile/handel">
-                    <Tab sx={{ height: '60px' }} label="Handel" {...a11yProps(4)} />
-                  </Link>
-                  <Link href="/profile/informationen">
-                    <Tab sx={{ height: '60px' }} label="Informationen" {...a11yProps(5)} />
-                  </Link> */}
                   <Link href="/profile/preferences">
                     <Tab
                       sx={{ height: '60px' }}
                       label={<Translations text="MENU.PREFERENCES" />}
-                      {...a11yProps(1)}
+                      {...a11yProps(2)}
                     />
                   </Link>
                 </Tabs>
@@ -128,6 +118,9 @@ function PartnerProfile({ role }) {
                 </AccordianComp>
               </CustomTabPanel> */}
               <CustomTabPanel value={value} index={1}>
+                <SocialLinks />
+              </CustomTabPanel>
+              <CustomTabPanel value={value} index={2}>
                 <PreferenceSettings />
               </CustomTabPanel>
             </Box>

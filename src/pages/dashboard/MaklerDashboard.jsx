@@ -47,6 +47,7 @@ const MaklerDashboard = ({ role }) => {
   });
   const [integrations, seIntegrations] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [statLoading, setStatLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
   const newApplicantForm = () => {
     setSideDrawer((prevState) => !prevState);
@@ -56,27 +57,27 @@ const MaklerDashboard = ({ role }) => {
 
   const statsHorizontal = [
     {
-      stats: '0',
+      stats: '-',
       icon: 'icon-park-outline:customer',
       type: 'CUSTOMER',
       title: <Translations text="MENU.CUSTOMERS" />
     },
     {
-      stats: '0',
+      stats: '-',
       icon: 'carbon:user',
       type: 'PARTNER',
       title: <Translations text="MENU.PARTNER" />,
       avatarColor: 'success'
     },
     {
-      stats: '0',
+      stats: '-',
       avatarColor: 'error',
       type: 'LOAN_APPLICATION',
       title: <Translations text="MENU.LOAN_APPLICATION" />,
       icon: 'tabler:clipboard-list'
     },
     {
-      stats: '0',
+      stats: '-',
       avatarColor: 'error',
       type: 'EASY_CREDIT',
       title: <Translations text="MENU.PERSONAL_LOAN" />,
@@ -110,6 +111,8 @@ const MaklerDashboard = ({ role }) => {
       }
     } catch (error) {
       console.log(error);
+    } finally {
+      setStatLoading(false);
     }
   };
 
@@ -222,7 +225,7 @@ const MaklerDashboard = ({ role }) => {
               return (
                 <Grid item xs={12} sm={6} md={3} key={`${index}_cards`}>
                   <ErrorBoundary>
-                    <CardStatsHorizontal data={item} />
+                    <CardStatsHorizontal data={item} loading={statLoading} />
                   </ErrorBoundary>
                 </Grid>
               );
