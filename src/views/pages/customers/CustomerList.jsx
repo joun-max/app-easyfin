@@ -68,6 +68,8 @@ import CloseBtn from '@/views/components/atom/CloseBtn';
 import CustomerImported from './CustomerImported';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import CustomerFilters from '@/views/components/CustomerFilters';
+import { FormatNumber } from '@/utils/Formator';
+import configs from '@/configs/config';
 
 const options = [
   {
@@ -269,12 +271,12 @@ const CustomerList = () => {
   const openFilterSideBar = () => {
     setFilterSideBar(true);
   };
-    useEffect(() => {
-      if (window.localStorage.getItem('customerListFilters')) {
-        let filter = JSON.parse(window.localStorage.getItem('partnerListFilters'));
-        setFilters((prev) => ({ ...prev, ...filter }));
-      }
-    }, [reload]);
+  useEffect(() => {
+    if (window.localStorage.getItem('customerListFilters')) {
+      let filter = JSON.parse(window.localStorage.getItem('partnerListFilters'));
+      setFilters((prev) => ({ ...prev, ...filter }));
+    }
+  }, [reload]);
 
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
@@ -1149,6 +1151,18 @@ const CustomerList = () => {
                           )}
                         </TableCell>
 
+                        <TableCell align="center" sx={{ padding: '8px 12px' }}>
+                          <Typography as="p" variant="label2" width={'fit-content'}>
+                            {row?.profileId?.data?.monthlyIncome ? (
+                              <>
+                                {FormatNumber(row?.profileId?.data?.monthlyIncome)}{' '}
+                                {configs.currency}
+                              </>
+                            ) : (
+                              '-'
+                            )}
+                          </Typography>
+                        </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
                           {!row?.createdAt ? (
                             '-'
@@ -1538,6 +1552,15 @@ const headCells = [
     disablePadding: false,
     label: <Translations text="COMMON.ADDRESS.ADDRESS" />,
     width: '180px',
+    position: {}
+  },
+  {
+    id: 'monthlyIncome',
+    numeric: false,
+    sorting: false,
+    disablePadding: false,
+    label: <Translations text="APPLICANT_FORM.MONTHLY_INCOME" />,
+    width: '280px',
     position: {}
   },
 

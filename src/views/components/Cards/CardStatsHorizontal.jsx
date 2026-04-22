@@ -7,6 +7,7 @@ import CardContent from '@mui/material/CardContent';
 // ** Custom Component Import
 import Icon from 'src/@core/components/icon';
 import CustomAvatar from 'src/@core/components/mui/avatar';
+import { Skeleton } from '@mui/material';
 
 const CardStatsHorizontal = (props) => {
   // ** Props
@@ -23,9 +24,14 @@ const CardStatsHorizontal = (props) => {
           padding: '1rem !important'
         }}>
         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-          <Typography as="h6" variant="h4" mb={2}>
-            {stats}
-          </Typography>
+          {props.loading ? (
+            <Skeleton height={40} width={50} animation="wave" sx={{ marginBottom: 2 }} />
+          ) : (
+            <Typography as="h6" variant="h4" mb={2}>
+              {stats}
+            </Typography>
+          )}
+
           <Typography as="p" variant="body2">
             {title}
           </Typography>
