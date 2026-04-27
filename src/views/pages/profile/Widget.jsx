@@ -178,7 +178,7 @@ function Widget() {
             <Box component={Paper} p={4} my={4} key={item?.name} width={'100%'}>
               <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
                 <Typography as="p" variant="label1">
-                  {item?.name}
+                  {item?.label}
                 </Typography>
                 {script[item.name] && script[item.name]?.status && !loading ? (
                   <Stack direction="row" gap={4}>

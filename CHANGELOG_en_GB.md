@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.17\] - 2026-04-27
+
+### Fixed
+
+- Widget on partner account translation missing
+
+
+---
 ## \[1.0.16\] - 2026-04-20
 
 ### Fixed
