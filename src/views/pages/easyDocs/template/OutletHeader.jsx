@@ -1,5 +1,6 @@
 import { Box, Typography, Stack } from '@mui/material';
 import React from 'react';
+import OfferBox from './OfferBox';
 
 function OutletHeader() {
   return (
@@ -27,7 +28,9 @@ function OutletHeader() {
               </Typography>
             </Stack>
           </Box>
-          <Box></Box>
+          <Box>
+            <OfferBox />
+          </Box>
           <Box></Box>
         </Box>
         <Box className="header_actions"></Box>

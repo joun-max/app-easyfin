@@ -1,5 +1,7 @@
 import Translations from '@/layouts/components/Translations';
 import { easyCreditListApi, loanApplicationApi } from '@/services/api/private';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
 import {
   Box,
   Button,
@@ -20,10 +22,18 @@ import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
 function Easydocs() {
   const [activeSerive, setActiveService] = useState(null);
   const [step, setStep] = useState(1);
+  const [sideDrawer, setSideDrawer] = useState(false);
+
+  const openSideDrawer = () => {
+    setSideDrawer(true);
+  };
+  const closeSideDrawer = () => {
+    setSideDrawer(false);
+  };
 
   const handleSeriveSelection = (s) => {
     setActiveService(s);
-    setStep(2);
+    openSideDrawer();
   };
 
   const handleStep = (t) => {
@@ -43,9 +53,13 @@ function Easydocs() {
           alignItems: 'center',
           height: '40vh'
         }}>
-        {step === 1 && <Services selection={handleSeriveSelection} />}
-        {step === 2 && <ActiveService service={activeSerive} back={() => setStep(1)} />}
+        <Services selection={handleSeriveSelection} />
       </Box>
+
+      <MuiDrawer open={sideDrawer} onClose={closeSideDrawer}>
+        <ModalHeader title={activeSerive} close={closeSideDrawer} />
+        <ActiveService service={activeSerive} back={() => setStep(1)} />
+      </MuiDrawer>
 
       <ToastContainer position="bottom-left" />
     </>
@@ -210,19 +224,6 @@ const EasyBaufi = ({ back }) => {
 
   return (
     <>
-      <Stack direction={'row'} justifyContent={'space-between'} width={'100%'}>
-        <Box>
-          <Typography variant="h5" as="h5">
-            Select Easybaufi case
-          </Typography>
-        </Box>
-        <Box>
-          <Button variant="outlined" color="secondary" onClick={back}>
-            Back
-          </Button>
-        </Box>
-      </Stack>
-
       <Box
         position={'relative'}
         sx={{ width: { xs: '100%', sm: '100%', md: '450px' }, alignSelf: 'flex-start' }}>
@@ -260,7 +261,7 @@ const EasyBaufi = ({ back }) => {
             open={open}
             anchorEl={anchorEl}
             placement="bottom-start"
-            sx={{ width: { xs: '90%', sm: '90%', md: '450px' } }}>
+            sx={{ width: { xs: '90%', sm: '90%', md: '450px' }, zIndex: 1111 }}>
             <Box
               sx={{
                 border: '1px solid #c1c1c1',
@@ -386,19 +387,6 @@ const EasyCredit = ({ back }) => {
 
   return (
     <>
-      <Stack direction={'row'} justifyContent={'space-between'} width={'100%'}>
-        <Box>
-          <Typography variant="h5" as="h5">
-            Select Easycredit case
-          </Typography>
-        </Box>
-        <Box>
-          <Button variant="outlined" color="secondary" onClick={back}>
-            Back
-          </Button>
-        </Box>
-      </Stack>
-
       <Box
         position={'relative'}
         sx={{ width: { xs: '100%', sm: '100%', md: '450px' }, alignSelf: 'flex-start' }}>
@@ -436,7 +424,7 @@ const EasyCredit = ({ back }) => {
             open={open}
             anchorEl={anchorEl}
             placement="bottom-start"
-            sx={{ width: { xs: '90%', sm: '90%', md: '450px' } }}>
+            sx={{ width: { xs: '90%', sm: '90%', md: '450px' }, zIndex: 1111 }}>
             <Box
               sx={{
                 border: '1px solid #c1c1c1',

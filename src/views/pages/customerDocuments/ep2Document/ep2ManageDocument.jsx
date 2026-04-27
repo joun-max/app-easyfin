@@ -398,6 +398,7 @@ const Ep2ManageDocument = () => {
 
   const handleDragStart = (event) => {
     const { active } = event;
+    console.log('DRAG START', active);
     setActiveDragItemData(active.data.current);
     setActiveDragItem(active.id); // e.g., catalog:categoryId:presetId
     setDragType(active.data.current?.data?.type);

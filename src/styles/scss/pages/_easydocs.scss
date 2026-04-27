@@ -1,15 +1,177 @@
 .main_outlet {
   border-radius: 0.5rem;
   border: 1px solid #e0e0e0;
-  height: 100%;
+  height: 86dvh;
   width: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 
   .outlet_body {
     border-top: 1px solid #e0e0e0;
     height: 100%;
+
+    .catelog_icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: rgba(0, 107, 110, 0.133);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .category_main {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-width: medium medium 1px;
+      border-style: none none solid;
+      border-image: initial;
+      cursor: pointer;
+      text-align: left;
+      border-color: currentcolor currentcolor rgb(245, 245, 245);
+    }
+    .antragsteller {
+      background: rgba(0, 107, 110, 0.082);
+    }
+    .immobile {
+      background: rgba(21, 101, 192, 0.082);
+    }
+    .vorhaben {
+      background: rgba(46, 125, 50, 0.082);
+    }
+
+    .category_slot {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 5px;
+
+      padding: 5px 12px 5px 24px;
+      border-bottom: 1px solid rgb(250, 250, 250);
+      cursor: grab;
+      user-select: none;
+      background: none;
+      opacity: 1;
+      &:hover {
+        background-color: rgb(250, 250, 250);
+      }
+
+      .icon {
+        flex-shrink: 0;
+      }
+    }
+
+    .bank_category {
+      width: 100%;
+      background: rgb(245, 245, 245);
+      border: 1px solid rgb(224, 224, 224);
+      border-radius: 7px;
+      padding: 7px 10px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .bank_cat_doc {
+      display: flex;
+      gap: 9px;
+      padding: 7px 9px;
+      margin-bottom: 3px;
+      background: rgb(232, 245, 233);
+      border: 1px solid rgba(46, 125, 50, 0.25);
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .document_group {
+      margin-bottom: 12x;
+      .group_header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: none;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: initial;
+        border-radius: 0px;
+        cursor: pointer;
+        padding: 5px 0px;
+        margin-bottom: 4px;
+      }
+      .empty_document_slot {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .document_slot_items {
+        border: 1px dotted #e0e0e0;
+        border-radius: 4px;
+        padding: 8px 16px;
+
+        border: 2px dashed rgb(224, 224, 224);
+        border-radius: 8px;
+        min-height: 40px;
+        margin-top: 4px;
+        margin-bottom: 8px;
+        padding: 6px;
+        background: transparent;
+        transition: 0.15s;
+      }
+    }
+    .customer_doc_main_box {
+      border: 1px solid rgb(224, 224, 224);
+      border-radius: 7px;
+      margin-bottom: 5px;
+      background: rgb(255, 255, 255);
+      cursor: grab;
+
+      .box_items {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px 9px;
+      }
+      .comment {
+        margin-left: auto;
+      }
+      .upload_btn {
+        display: flex;
+        flex-direction: row;
+        gap: 6px;
+        align-items: center;
+        background-color: #1a83cb;
+        padding: 4px 10px;
+        color: #fff;
+        border-radius: 4px;
+
+        color: rgb(255, 255, 255);
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: initial;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        opacity: 1;
+        font-family: inherit;
+      }
+    }
   }
 
   .header_main-flex {
@@ -25,5 +187,30 @@
       flex-direction: row;
       gap: 12px;
     }
+
+    .offer_alert {
+      margin-left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgb(255, 240, 240);
+      border: 1px solid rgb(255, 204, 204);
+      border-radius: 8px;
+      padding: 4px 12px;
+    }
+    .border_right {
+      border-right: 1px solid #e0e0e0;
+    }
   }
+}
+
+.catelog_slot {
+  padding: 5px 12px 5px 24px;
+  border-bottom: 1px solid rgb(250, 250, 250);
+  cursor: grab;
+  user-select: none;
+  background: none;
+  opacity: 1;
+  display: flex;
+  flex-direction: row;
 }

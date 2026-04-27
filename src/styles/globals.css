@@ -229,3 +229,7 @@ label.required::after {
   font-weight: 500 !important;
   margin: 0 !important;
 }
+
+.border_right {
+  border-right: 1px solid #e0e0e0;
+}
