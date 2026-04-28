@@ -38,7 +38,15 @@ import Advanced from './Advanced';
 import CloseBtn from '@/views/components/atom/CloseBtn';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 
-const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
+const NewDetails = ({
+  user,
+  slug,
+  loading,
+  role,
+  clearance = false,
+  setUserRoleDetails,
+  reload
+}) => {
   const [declineNote, setDecLineNote] = React.useState('');
   const [actionLoading, setActionLoading] = React.useState(false);
   const [dactionLoading, setDActionLoading] = React.useState(false);
@@ -89,6 +97,7 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
         { shallow: true }
       );
     }
+    reload((prev) => !prev);
   };
 
   useEffect(() => {
@@ -175,6 +184,8 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
                 userAuth?.role !== UserRoleEnum.OWNER
               )
                 return null;
+              if (tab.id === 'advanced' && userAuth?.role !== UserRoleEnum.OWNER) return null;
+
               if (
                 (tab.id === 'permissions' || tab.id === 'widget') &&
                 role?.role !== UserRoleEnum.MAKLER
@@ -285,7 +296,12 @@ const NewDetails = ({ user, slug, loading, role, clearance = false }) => {
             )}
             {currentTab === 'widget' && userAuth?.role === 'OWNER' && (
               <ErrorBoundary>
-                <WidgetSettings permissions={role?.permission} />
+                <WidgetSettings
+                  permissions={role?.permission}
+                  role={role}
+                  setUserRoleDetails={setUserRoleDetails}
+                  reload={reload}
+                />
               </ErrorBoundary>
             )}
             {currentTab === 'advanced' && userAuth?.role === 'OWNER' && (
