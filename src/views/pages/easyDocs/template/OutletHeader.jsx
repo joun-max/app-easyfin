@@ -1,8 +1,34 @@
-import { Box, Typography, Stack } from '@mui/material';
-import React from 'react';
+import { Box, Typography, Stack, Skeleton } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import OfferBox from './OfferBox';
+import { getCustomerData } from '@/services/api';
+import { useAuth } from '@/hooks/useAuth';
+import { useRouter } from 'next/router';
+import { toast } from 'react-toastify';
 
-function OutletHeader() {
+function OutletHeader({ offerLoading, offers, activeOffer }) {
+  const { user } = useAuth();
+  const router = useRouter();
+  const { id } = router.query;
+  const [customerDetails, setCustomerDetails] = useState(null);
+  const fetchCustomerDetails = async (formData) => {
+    try {
+      let res = await getCustomerData(id);
+      if (res && res?.data?.success && !res?.data?.error) {
+        setCustomerDetails(res?.data?.data);
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to upload files');
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+    }
+  };
+
+  useEffect(() => {
+    fetchCustomerDetails();
+  }, [router]);
+
   return (
     <Box>
       <Box className="header_main-flex">
@@ -24,12 +50,14 @@ function OutletHeader() {
                 </svg>
               </Typography>
               <Typography as="p" variant="label3">
-                Omid Mirani
+                {customerDetails?.profileId?.data?.firstName || ''}{' '}
+                {customerDetails?.profileId?.data?.lastName || ''}
               </Typography>
             </Stack>
           </Box>
           <Box>
-            <OfferBox />
+            {offerLoading && <Skeleton animation="wave" width={200} height={40} />}
+            {!offerLoading && activeOffer && <OfferBox activeOffer={activeOffer} offers={offers} />}
           </Box>
           <Box></Box>
         </Box>

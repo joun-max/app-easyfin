@@ -1,6 +1,6 @@
 .floating_menu_wrapper {
   position: sticky;
-  bottom: 3.875rem;
+  bottom: 2.875rem;
   z-index: 10;
   height: 2.75rem;
   width: 100%;

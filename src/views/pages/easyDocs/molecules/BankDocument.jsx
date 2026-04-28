@@ -21,22 +21,22 @@ function BankDocument() {
           <Box>
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width={11}
-              height={11}
+              width={10}
+              height={10}
               viewBox="0 0 24 24"
               style={activeCategory['firstApplicant'] ? { transform: 'rotate(90deg)' } : {}}>
               <path
-                fill="currentColor"
+                fill="rgb(189, 189, 189)"
                 d="M4.8 21.57L7.222 24L19.2 12L7.222 0L4.8 2.43L14.347 12z"></path>
             </svg>
           </Box>
           <Box>
-            <Typography as="p" variant="label3">
+            <Typography as="p" className="bank_cat_group">
               Persönliche Unterlagen zu Omid Mirani
             </Typography>
           </Box>
           <Box ml="auto">
-            <Typography as="p" variant="subtitle1">
+            <Typography as="p" className="category_text_count">
               0/5
             </Typography>
           </Box>
@@ -46,10 +46,13 @@ function BankDocument() {
         <Stack direction={'column'} gap={2}>
           <Box className="bank_cat_doc">
             <Box>
-              <Checkbox size="small" />
+              <Checkbox size="small" sx={{ padding: '0px' }} />
             </Box>
             <Box>
-              <Typography as="p" variant="label5" sx={{ hyphens: 'auto', wordBreak: 'break-all' }}>
+              <Typography
+                as="p"
+                className="bank_cat_title"
+                sx={{ hyphens: 'auto', wordBreak: 'break-all' }}>
                 letzte Einkommensteuererklärung (wenn Gesamtengagement 750T€ oder ESt-B 24 Monate)
               </Typography>
             </Box>

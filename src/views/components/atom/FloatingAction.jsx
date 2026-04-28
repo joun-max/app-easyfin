@@ -1,6 +1,6 @@
 import React from 'react';
 import StylesAction from '@/styles/components/FloatingAction.module.css';
-import { Button, Flex } from '@mantine/core';
+import { Button } from '@mui/material';
 
 const FloatingAction = ({
   handleIncreament,

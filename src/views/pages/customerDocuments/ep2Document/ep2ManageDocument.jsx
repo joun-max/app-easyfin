@@ -843,6 +843,7 @@ const Ep2ManageDocument = () => {
                     ? `${styles.body_open} `
                     : styles.body_closed
                 }`}>
+                {console.log('documentById', documentById)}
                 <DocumentPreview
                   documents={documentById}
                   activeDocument={activeDocument}

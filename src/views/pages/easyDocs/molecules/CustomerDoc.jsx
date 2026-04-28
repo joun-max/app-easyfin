@@ -6,8 +6,10 @@ import {
   Box,
   Button,
   CircularProgress,
+  Collapse,
   IconButton,
   Stack,
+  TextareaAutosize,
   TextField,
   Typography
 } from '@mui/material';
@@ -43,6 +45,13 @@ const CustomerDoc = ({
   const documents = useSelector((state) => state.document.pageDocuments);
   const uploadLoading = useSelector((state) => state.document.loading.upload);
   const [loading, setLoading] = useState(false);
+  const [showCommnet, setShowComment] = useState(false);
+  const [currentStatus, setCurrentStatus] = useState(status || '');
+
+  const commentHandler = (e) => {
+    e.stopPropagation();
+    setShowComment((prev) => !prev);
+  };
 
   const slotEdithandler = (slotId, value) => {
     if (slotId) {
@@ -171,8 +180,46 @@ const CustomerDoc = ({
     }
   };
 
+  const documentSlotStatusHandler = (e, status) => {
+    debugger;
+    e.stopPropagation();
+    // if (actionLoading) return;
+    if (
+      data?.documentPages &&
+      Array.isArray(data?.documentPages) &&
+      data?.documentPages.length > 0 &&
+      status === 'APPROVED'
+    ) {
+      setCurrentStatus(status);
+      updateSlotDocument({ status });
+    } else {
+      if (status === 'REJECTED') {
+        setCurrentStatus(status);
+        updateSlotDocument({ status });
+      }
+    }
+  };
+
+  const updateSlotDocument = async (sentData) => {
+    try {
+      setLoading(true);
+      let res = await editDocumentSlot(data?.id, sentData); // TODO: dynamic companyid from user logging details
+
+      if (res && res?.data?.success && !res?.data?.error) {
+        toast.success('Updated successfully');
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <Box className="customer_doc_main_box">
+    <Box className={border ? 'customer_doc_main_box active' : 'customer_doc_main_box'}>
+      {console.log(data)}
       <Box className="box_items">
         <Box className="drag_handler">
           <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 48 48">
@@ -184,23 +231,31 @@ const CustomerDoc = ({
           </svg>
         </Box>
         <Box className="status_box">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width={18}
-            height={18}
-            viewBox="0 0 24 24"
-            style={{ flexShrink: 0 }}>
-            <g
-              fill={
-                status === 'APPROVED' ? '#29d429' : status === 'REJECTED' ? '#f00' : 'currentColor'
-              }>
+          {currentStatus === 'APPROVED' ? (
+            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
               <path
+                fill="#006b6e"
                 fillRule="evenodd"
-                d="M5.625 1.5H9a3.75 3.75 0 0 1 3.75 3.75v1.875c0 1.036.84 1.875 1.875 1.875H16.5a3.75 3.75 0 0 1 3.75 3.75v7.875c0 1.035-.84 1.875-1.875 1.875H5.625a1.875 1.875 0 0 1-1.875-1.875V3.375c0-1.036.84-1.875 1.875-1.875M12.75 12a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25V18a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25z"
+                d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18m-.232-5.36l5-6l-1.536-1.28l-4.3 5.159l-2.225-2.226l-1.414 1.414l3 3l.774.774z"
                 clipRule="evenodd"></path>
-              <path d="M14.25 5.25a5.23 5.23 0 0 0-1.279-3.434a9.77 9.77 0 0 1 6.963 6.963A5.23 5.23 0 0 0 16.5 7.5h-1.875a.375.375 0 0 1-.375-.375z"></path>
-            </g>
-          </svg>
+            </svg>
+          ) : (
+            <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 512 512">
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeLinejoin="round"
+                strokeWidth={32}
+                d="M416 221.25V416a48 48 0 0 1-48 48H144a48 48 0 0 1-48-48V96a48 48 0 0 1 48-48h98.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62Z"></path>
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={32}
+                d="M256 56v120a32 32 0 0 0 32 32h120"></path>
+            </svg>
+          )}
         </Box>
         <Box className="doc_name">
           <Typography as="p" variant="label4">
@@ -213,7 +268,8 @@ const CustomerDoc = ({
             width={14}
             height={14}
             viewBox="0 0 24 24"
-            style={{ cursor: 'pointer' }}>
+            style={{ cursor: 'pointer' }}
+            onClick={commentHandler}>
             <path
               fill="none"
               stroke="currentColor"
@@ -229,11 +285,12 @@ const CustomerDoc = ({
             width={14}
             height={14}
             viewBox="0 0 24 24"
-            style={{ cursor: 'pointer' }}>
+            style={{ cursor: 'pointer' }}
+            onClick={(e) => documentSlotStatusHandler(e, 'APPROVED')}>
             <g fill="none" fillRule="evenodd">
               <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
               <path
-                fill="#58ee81"
+                fill={currentStatus === 'APPROVED' ? '#006b6e' : 'currentColor'}
                 d="M21.192 5.465a1 1 0 0 1 0 1.414L9.95 18.122a1.1 1.1 0 0 1-1.556 0l-5.586-5.586a1 1 0 1 1 1.415-1.415l4.95 4.95L19.777 5.465a1 1 0 0 1 1.414 0Z"></path>
             </g>
           </svg>
@@ -241,13 +298,14 @@ const CustomerDoc = ({
         <Box className="decline">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            width={14}
-            height={14}
+            width={12}
+            height={12}
             viewBox="0 0 24 24"
-            style={{ cursor: 'pointer' }}>
+            style={{ cursor: 'pointer' }}
+            onClick={(e) => documentSlotStatusHandler(e, 'REJECTED')}>
             <path
               fill="none"
-              stroke="#ee5858"
+              stroke={currentStatus === 'REJECTED' ? 'rgb(198,40,40)' : 'currentColor'}
               strokeLinecap="round"
               strokeWidth={2}
               d="M20 20L4 4m16 0L4 20"></path>
@@ -304,8 +362,183 @@ const CustomerDoc = ({
           </svg>
         </Box>
       </Box>
+      <Collapse in={showCommnet}>
+        <Box className="comment_box">
+          <CommentBox
+            commentHandler={commentHandler}
+            active={active}
+            data={data}
+            updateSlotDocument={updateSlotDocument}
+          />
+        </Box>
+      </Collapse>
     </Box>
   );
 };
 
 export default CustomerDoc;
+
+const CommentBox = ({ commentHandler, active, data, updateSlotDocument }) => {
+  const [loading, setLoading] = useState(false);
+  const [activeComment, setActiveComment] = useState('internal');
+  const [comment, setComment] = useState({
+    internal: data?.internalNote,
+    customer: ''
+  });
+
+  const commentActiveHandler = (e, t) => {
+    e.stopPropagation();
+    setActiveComment(t);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault(); // stop newline
+      switch (activeComment) {
+        case 'internal':
+          internalNoteHandle(comment);
+          break;
+        case 'customer':
+          customerHandle(comment);
+          break;
+
+        default:
+          break;
+      }
+    }
+  };
+
+  const customerHandle = (value) => {
+    if (!value.customer.trim()) return;
+    let data = {
+      clientInformation: value.customer
+    };
+    updateSlotDocument(data);
+  };
+
+  const internalNoteHandle = (value) => {
+    if (!value.internal.trim()) return;
+
+    let data = {
+      internalNote: value.internal
+    };
+    updateSlotDocument(data);
+  };
+
+  const internalClass = () => {
+    switch (activeComment) {
+      case 'internal':
+        return 'comment_area internal';
+      case 'customer':
+        return 'comment_area customer';
+
+      default:
+        return 'comment_area internal';
+        break;
+    }
+  };
+
+  return (
+    <>
+      <Stack direction={'column'} gap={2}>
+        <Stack direction={'row'} alignItems={'center'} gap={2}>
+          <Box>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={14}
+              height={14}
+              viewBox="0 0 24 24"
+              style={{ cursor: 'pointer' }}
+              onClick={commentHandler}>
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 4H5a2 2 0 0 0-2 2v15l3.467-2.6a2 2 0 0 1 1.2-.4H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"></path>
+            </svg>
+          </Box>
+          <Box>
+            <Typography as="p" className="comment_title">
+              Kommentar
+            </Typography>
+          </Box>
+          <Box ml="auto">
+            <button
+              className={activeComment === 'internal' ? 'comment_btn internal' : 'comment_btn'}
+              onClick={(e) => commentActiveHandler(e, 'internal')}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 48 48">
+                <path
+                  fill="#424242"
+                  d="M24 4c-5.5 0-10 4.5-10 10v4h4v-4c0-3.3 2.7-6 6-6s6 2.7 6 6v4h4v-4c0-5.5-4.5-10-10-10"></path>
+                <path
+                  fill="#fb8c00"
+                  d="M36 44H12c-2.2 0-4-1.8-4-4V22c0-2.2 1.8-4 4-4h24c2.2 0 4 1.8 4 4v18c0 2.2-1.8 4-4 4"></path>
+                <circle cx={24} cy={31} r={3} fill="#c76e00"></circle>
+              </svg>
+              <Typography as="p" fontSize={'inherit'}>
+                Intern
+              </Typography>
+              {activeComment === 'internal' && (
+                <Box className="active">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={14}
+                    height={14}
+                    viewBox="0 0 24 24"
+                    style={{ cursor: 'pointer' }}>
+                    <g fill="none" fillRule="evenodd">
+                      <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+                      <path
+                        fill={'currentColor'}
+                        d="M21.192 5.465a1 1 0 0 1 0 1.414L9.95 18.122a1.1 1.1 0 0 1-1.556 0l-5.586-5.586a1 1 0 1 1 1.415-1.415l4.95 4.95L19.777 5.465a1 1 0 0 1 1.414 0Z"></path>
+                    </g>
+                  </svg>
+                </Box>
+              )}
+            </button>
+          </Box>
+          <Box>
+            <button
+              className={activeComment === 'customer' ? 'comment_btn customer' : 'comment_btn'}
+              onClick={(e) => commentActiveHandler(e, 'customer')}>
+              <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 32 32">
+                <path
+                  fill="currentColor"
+                  d="M20.77 12.364s.85-3.51 0-4.7c-.85-1.188-1.188-1.98-3.057-2.547s-1.188-.454-2.547-.396s-2.492.793-2.492 1.19c0 0-.85.056-1.188.396c-.34.34-.906 1.924-.906 2.32s.283 3.06.566 3.625l-.337.114c-.284 3.283 1.13 3.68 1.13 3.68c.51 3.058 1.02 1.756 1.02 2.548s-.51.51-.51.51s-.452 1.245-1.584 1.698s-7.416 2.886-7.927 3.396c-.512.51-.454 2.888-.454 2.888h26.947s.06-2.377-.452-2.888c-.51-.51-6.795-2.944-7.927-3.396c-1.132-.453-1.584-1.698-1.584-1.698s-.51.282-.51-.51s.51.51 1.02-2.548c0 0 1.413-.397 1.13-3.68h-.34z"></path>
+              </svg>
+              Kunde
+              {activeComment === 'customer' && (
+                <Box className="active">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={14}
+                    height={14}
+                    viewBox="0 0 24 24"
+                    style={{ cursor: 'pointer' }}>
+                    <g fill="none" fillRule="evenodd">
+                      <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+                      <path
+                        fill={'currentColor'}
+                        d="M21.192 5.465a1 1 0 0 1 0 1.414L9.95 18.122a1.1 1.1 0 0 1-1.556 0l-5.586-5.586a1 1 0 1 1 1.415-1.415l4.95 4.95L19.777 5.465a1 1 0 0 1 1.414 0Z"></path>
+                    </g>
+                  </svg>
+                </Box>
+              )}
+            </button>
+          </Box>
+          <Box></Box>
+        </Stack>
+        <Box>
+          <textarea
+            placeholder="Kommentar eingeben…"
+            className={internalClass()}
+            value={comment[activeComment]}
+            onChange={(e) => setComment((prev) => ({ ...prev, [activeComment]: e.target.value }))}
+            onKeyDown={handleKeyDown}></textarea>
+        </Box>
+      </Stack>
+    </>
+  );
+};

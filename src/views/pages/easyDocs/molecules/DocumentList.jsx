@@ -122,11 +122,12 @@ export default function DocumentList({
   };
 
   const fetchDocument = async (data) => {
+    debugger;
     try {
       let response = await getDocumentById(data?.id, id);
 
       if (response && response?.data?.success) {
-        dispath(setPageDocuments(response?.data?.data?.documentByIds));
+        dispatch(setPageDocuments(response?.data?.data?.documentByIds));
 
         // setDocumentById(response?.data?.data?.documentByIds);
       } else {

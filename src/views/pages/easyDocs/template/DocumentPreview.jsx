@@ -28,8 +28,9 @@ import { useRouter } from 'next/router';
 import configs from '@/configs/config';
 import { useAuth } from '@/hooks/useAuth';
 import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
-import SideList from '../../customerDocuments/documetPreview/SideList';
-import GridList from '../../customerDocuments/documetPreview/GridList';
+
+import SideList from '../molecules/SideList';
+import GridList from '../molecules/GridList';
 
 const DocumentPreview = ({
   // documents,
@@ -66,6 +67,7 @@ const DocumentPreview = ({
   };
 
   useEffect(() => {
+    debugger;
     if (documents && Array.isArray(documents)) {
       documents.map((document) => {
         setRotateAngle((prev) => ({ ...prev, [document?.id]: document?.rotation }));
@@ -389,6 +391,7 @@ const DocumentPreview = ({
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}>
+      {console.log(555555555555555555555, isDocument, activeCustomerSlotItem)}
       {isDraggingFile && (
         <div className={Styles.overlay}>
           <div className={Styles.drop_button}>

@@ -73,7 +73,7 @@ function Katalogs() {
     <>
       {categories.map((category, index) => {
         return (
-          <Box key={category?.type}>
+          <Box key={category?.type} sx={{ width: '100%', overflowX: 'hidden' }}>
             <Stack
               direction={'row'}
               alignItems={'center'}
@@ -87,24 +87,24 @@ function Katalogs() {
                 <Box className="catelog_icon">{categoryIcon(category?.type)}</Box>
               </Box>
               <Box>
-                <Typography as="p" variant="label3">
+                <Typography as="p" className="category_text">
                   {category?.name}
                 </Typography>
               </Box>
               <Box ml="auto">
-                <Typography as="p" variant="subtitle1">
+                <Typography as="p" className="category_text_count">
                   {category.presets.length}
                 </Typography>
               </Box>
               <Box>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width={11}
-                  height={11}
+                  width={10}
+                  height={10}
                   viewBox="0 0 24 24"
                   style={activeCategory[category?.type] ? { transform: 'rotate(90deg)' } : {}}>
                   <path
-                    fill="currentColor"
+                    fill="rgb(189, 189, 189)"
                     d="M4.8 21.57L7.222 24L19.2 12L7.222 0L4.8 2.43L14.347 12z"></path>
                 </svg>
               </Box>

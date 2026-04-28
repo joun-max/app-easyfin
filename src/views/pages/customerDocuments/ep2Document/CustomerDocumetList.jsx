@@ -77,6 +77,7 @@ const CustomerDocumetList = ({
   }, [fileUploaded, activeCustomerSlotItem]);
 
   const clickHandler = (id, catId, data, itemName, roleTyp) => {
+    debugger;
     let fileName;
     if (roleTyp) {
       fileName = `${data?.key}_(${roleTyp}_${itemName})`;

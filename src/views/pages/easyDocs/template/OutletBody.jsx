@@ -32,7 +32,7 @@ import { useParams, useSearchParams } from 'next/navigation';
 import DocumentPreview from './DocumentPreview';
 import CustomerDoc from '../molecules/CustomerDoc';
 
-function OutletBody() {
+function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer }) {
   const params = useParams();
   const searchParams = useSearchParams();
   const [activeDragItem, setActiveDragItem] = React.useState(null);
@@ -371,7 +371,7 @@ function OutletBody() {
         </Panel>
         <Separator />
         <Panel defaultSize="30%" className="border_right">
-          <Stack direction={'column'}>
+          <Stack direction={'column'} sx={{ height: '100%' }}>
             <Box p={3}>
               <Box>
                 <Typography as="p" variant="label3">
@@ -402,13 +402,31 @@ function OutletBody() {
         </Panel>
         <Separator />
         <Panel defaultSize="45%">
-          <DocumentPreview
-            documents={documentById}
-            activeDocument={activeDocument}
-            setActiveDocument={setActiveDocument}
-            activeCustomerSlotItem={activeCustomerSlotItem}
-            setCustomerDocumentList={setCustomerDocumentList}
-          />
+          <Stack direction={'column'} sx={{ height: '100%' }}>
+            <Box p={3}>
+              <Box>
+                <Typography as="p" variant="label3">
+                  Dokumenteneditor
+                </Typography>
+              </Box>
+              <Box></Box>
+            </Box>
+            <Box
+              borderTop={'1px solid #e0e0e0'}
+              sx={{
+                overflowY: 'auto',
+                flex: '1 1 0%',
+                padding: '8px 12px'
+              }}>
+              <DocumentPreview
+                documents={documentById}
+                activeDocument={activeDocument}
+                setActiveDocument={setActiveDocument}
+                activeCustomerSlotItem={activeCustomerSlotItem}
+                setCustomerDocumentList={setCustomerDocumentList}
+              />
+            </Box>
+          </Stack>
         </Panel>
       </Group>
       {createPortal(

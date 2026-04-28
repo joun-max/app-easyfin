@@ -115,11 +115,7 @@ const CustomerSlotSortable = ({
           pages={data?.documentPages}
           contextMenu={contextMenu}
           setContextMenu={setContextMenu}
-          border={
-            isHighlighted || isDragging
-              ? '2px solid var(--mantine-color-brand-5)'
-              : '2px solid transparent'
-          }
+          border={isHighlighted || isDragging}
         />
       </div>
     </div>
