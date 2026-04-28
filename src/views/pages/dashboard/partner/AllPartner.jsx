@@ -74,6 +74,7 @@ const AllPartners = () => {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedFax, setCopiedFax] = useState(false);
   const theme = useTheme();
+  const [isFilterReady, setIsFilterReady] = useState(false);
   const [deleteConfermation, setDeleteConfermation] = useState(false);
 
   const handleOpenDeleteConfirmation = (v) => {
@@ -126,18 +127,23 @@ const AllPartners = () => {
   // }, []);
 
   useEffect(() => {
-    if (window.localStorage.getItem('partnerListFilters')) {
-      let filter = JSON.parse(window.localStorage.getItem('partnerListFilters'));
+    const stored = window.localStorage.getItem('partnerListFilters');
+
+    if (stored) {
+      let filter = JSON.parse(stored);
       setFilters((prev) => ({ ...prev, ...filter }));
     }
+
+    setIsFilterReady(true);
   }, [reload]);
 
   useEffect(() => {
+    if (!isFilterReady) return;
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
     getActiveList(page || 0, q ? q : '', rowsPerPage);
-  }, [router.query, filters, reload]);
+  }, [router.query, filters, reload, isFilterReady]);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -165,7 +171,6 @@ const AllPartners = () => {
       .catch(() => setLoading(false));
   };
   const fetchNextActiveList = (p, q, limit) => {
-   
     setLoading(true);
     partnerActiveApi(p + 1, q, filters, limit)
       .then((res) => {

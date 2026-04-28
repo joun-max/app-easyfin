@@ -9,7 +9,8 @@ import {
   Button,
   Divider,
   CircularProgress,
-  Backdrop
+  Backdrop,
+  Skeleton
 } from '@mui/material';
 import { useRouter } from 'next/router';
 import React, { useState } from 'react';
@@ -17,9 +18,9 @@ import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import WidgetGeneration from './WidgetGeneration';
 
-function WidgetSettings({ permissions }) {
+function WidgetSettings({ permissions, role }) {
   const [widgetPermission, setWidgetPermission] = React.useState(
-    permissions?.enableInvitePartner || false
+    permissions?.enableInvitePartner || null
   );
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
@@ -76,61 +77,65 @@ function WidgetSettings({ permissions }) {
             <Translations text="PARTNER.WIDGET_PERMISSION" />
           </Typography>
           <Box>
-            <ToggleButtonGroup
-              size="small"
-              value={widgetPermission}
-              exclusive
-              onChange={handleWidgetPermission}
-              aria-label="text widgetPermission">
-              <ToggleButton
-                value={true}
-                aria-label="left aligned"
-                sx={
-                  widgetPermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.YES" />
-              </ToggleButton>
-              <ToggleButton
-                value={false}
-                aria-label="centered"
-                sx={
-                  !widgetPermission
-                    ? {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        background: '#1A83CB !important',
-                        color: '#fff !important',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                    : {
-                        padding: '3px 10px',
-                        textTransform: 'initial',
-                        border: '1px solid rgb(34 34 34 / 37%)',
-                        minWidth: '75px'
-                      }
-                }
-                // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
-              >
-                <Translations text="COMMON.NO" />
-              </ToggleButton>
-            </ToggleButtonGroup>
+            {widgetPermission !== null ? (
+              <ToggleButtonGroup
+                size="small"
+                value={widgetPermission}
+                exclusive
+                onChange={handleWidgetPermission}
+                aria-label="text widgetPermission">
+                <ToggleButton
+                  value={true}
+                  aria-label="left aligned"
+                  sx={
+                    widgetPermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.YES" />
+                </ToggleButton>
+                <ToggleButton
+                  value={false}
+                  aria-label="centered"
+                  sx={
+                    !widgetPermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.NO" />
+                </ToggleButton>
+              </ToggleButtonGroup>
+            ) : (
+              <Skeleton animation="wave" width={'100px'} height={'50px'} />
+            )}
           </Box>
         </Stack>
       </Box>
