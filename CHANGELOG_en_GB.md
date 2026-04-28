@@ -13,14 +13,23 @@ this file.
 
 ## \### Fixed
 
-## \[1.0.17\] - 2026-04-27
+## \[1.0.18\] - 2026-04-28
+
+### Changes
+
+- Partner widget permission toggle button wrong info show on tab switch after saving-fixed
+- Customer list salutation added and broker name added to whome customer belong to.
+- Partner filter applied list fluctuates on reload - fixed
+- Customer lastName with default name Doe been removed.
+
+---
 
 ### Fixed
 
 - Widget on partner account translation missing
 
-
 ---
+
 ## \[1.0.16\] - 2026-04-20
 
 ### Fixed

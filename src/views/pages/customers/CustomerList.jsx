@@ -70,6 +70,7 @@ import ModalHeader from '@/views/components/molecules/ModalHeader';
 import CustomerFilters from '@/views/components/CustomerFilters';
 import { FormatNumber } from '@/utils/Formator';
 import configs from '@/configs/config';
+import { useAuth } from '@/hooks/useAuth';
 
 const options = [
   {
@@ -100,6 +101,7 @@ const modalStyle = {
 
 const CustomerList = () => {
   const theme = useTheme();
+  const { user } = useAuth();
   const [rows, setRows] = useState([]);
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('_id');
@@ -776,6 +778,17 @@ const CustomerList = () => {
                                     as="span"
                                     variant="label2"
                                     sx={{ display: 'inline !important' }}>
+                                    {row?.profileId?.data?.salutation ? (
+                                      row?.profileId?.data?.salutation === 'HERR' ? (
+                                        <Translations text="COMMON.HERR" />
+                                      ) : row?.profileId?.data?.salutation === 'FRAU' ? (
+                                        <Translations text="COMMON.FRAU" />
+                                      ) : (
+                                        ''
+                                      )
+                                    ) : (
+                                      ''
+                                    )}{' '}
                                     {row?.profileId?.data?.firstName +
                                       ' ' +
                                       row?.profileId?.data?.lastName}
@@ -1164,14 +1177,24 @@ const CustomerList = () => {
                           </Typography>
                         </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
-                          {!row?.createdAt ? (
+                          {!row?.profileId?.data?.mediator ? (
                             '-'
                           ) : (
-                            <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
-                              <Typography as="p" variant="label2" width={'fit-content'}>
-                                {dateFormat(row?.createdAt)}{' '}
+                            <Link
+                              style={{ color: theme?.palette?.primary?.main }}
+                              href={
+                                user.roleId === row?.profileId?.data?.mediator
+                                  ? `/profile`
+                                  : `/partner/${row?.profileId?.data?.mediator}/details`
+                              }>
+                              <Typography
+                                as="p"
+                                variant="label3"
+                                color={'inherit'}
+                                width={'fit-content'}>
+                                {row?.mediatorFirstName || ''} {row?.mediatorLastName || ''}
                               </Typography>
-                            </Tooltip>
+                            </Link>
                           )}
                         </TableCell>
                         <TableCell align="left" sx={{ padding: '8px 12px' }}>
@@ -1560,16 +1583,16 @@ const headCells = [
     sorting: false,
     disablePadding: false,
     label: <Translations text="APPLICANT_FORM.MONTHLY_INCOME" />,
-    width: '280px',
+    width: '230px',
     position: {}
   },
 
   {
-    id: 'createdAt',
+    id: 'mediator',
     numeric: false,
     sorting: false,
     disablePadding: false,
-    label: <Translations text="COMMON.CREATED_AT" />,
+    label: <Translations text="CUSTOMERS.OVERVIEW.BROKER" />,
     width: '100px',
     position: {}
   },
