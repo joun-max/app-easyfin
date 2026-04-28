@@ -636,11 +636,11 @@ function Overview(props) {
                       ) : (
                         ''
                       )}
-                      {overview?.data?.firstName ? overview?.data?.firstName : 'John'}{' '}
-                      {overview?.data?.lastName ? overview?.data?.lastName : 'doe'}
+                      {overview?.data?.firstName ? overview?.data?.firstName : ''}{' '}
+                      {overview?.data?.lastName ? overview?.data?.lastName : ''}
                     </>
                   ) : (
-                    <>{overview?.data?.company ? overview?.data?.company : 'Compnay name'}</>
+                    <>{overview?.data?.company ? overview?.data?.company : ''}</>
                   )}
                 </ErrorBoundary>
               </Typography>
