@@ -1,9 +1,8 @@
-import { categories } from '@/data/catalog';
 import { Box, Collapse, Stack, Typography } from '@mui/material';
 import React, { useState } from 'react';
 import KatalogSortableSlot from './KatalogSortableSlot';
 
-function Katalogs() {
+function Katalogs({ categories }) {
   const [categoryClicked, setCategoryClicked] = useState(null);
   const [activeCategory, setActiveCategory] = useState({
     immobile: false,

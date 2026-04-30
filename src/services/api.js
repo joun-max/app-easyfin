@@ -851,6 +851,38 @@ export const fetchBankDocumentsList = async (caseid, data) => {
   }
 };
 
+// Fetch bank document status change
+export const postBankDocumentsStatus = async (offerId, data) => {
+  let url;
+
+  url = `/documents/${offerId}/bank-documents/status`;
+
+  try {
+    const response = await api.post(url, data, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
 // Mover uploaded documents to diffrent slots
 export const moveDocument = async (type, data) => {
   let url;

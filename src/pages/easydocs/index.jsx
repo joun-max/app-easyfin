@@ -2,10 +2,13 @@ import Translations from '@/layouts/components/Translations';
 import { easyCreditListApi, loanApplicationApi } from '@/services/api/private';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
+import BottomScrollListener from 'react-bottom-scroll-listener';
+import InfiniteScroll from 'react-infinite-scroll-component';
 import {
   Box,
   Button,
   Card,
+  CircularProgress,
   Divider,
   Popper,
   Radio,
@@ -179,6 +182,8 @@ const EasyBaufi = ({ back }) => {
   const [page, setPage] = useState(1);
   const [selectedCase, setSelectedCase] = useState(null);
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [totalDoc, setTotaldoc] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
 
   const handlePopover = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -188,12 +193,44 @@ const EasyBaufi = ({ back }) => {
   const id = open ? 'simple-popper' : undefined;
 
   const getApplications = async (p) => {
+    if (loading || !hasMore) return;
     setLoading(true);
     try {
       let res = await loanApplicationApi(p, searchTerm, {});
 
       if (res && res.success) {
+        if (res?.data?.applications?.docs.length === 0) {
+          setHasMore(false);
+          return;
+        }
+        setEasyBaufiData((prev) => [...prev, ...res?.data?.applications?.docs]);
+        // setTotaldoc(res?.data?.applications?.totalDocs);
+      } else {
+        toast.error('Failed to fetch application data');
+      }
+    } catch (error) {
+      console.log(error);
+
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    } finally {
+      setLoading(false);
+      setLoadMore(false);
+    }
+  };
+  const getApplicationsSearch = async (p) => {
+    setLoading(true);
+    try {
+      let res = await loanApplicationApi(p, searchTerm, {});
+
+      if (res && res.success) {
+        if (res?.data?.applications?.docs.length === 0) {
+          setHasMore(false);
+          return;
+        }
         setEasyBaufiData(res?.data?.applications?.docs);
+        // setTotaldoc(res?.data?.applications?.totalDocs);
       } else {
         toast.error('Failed to fetch application data');
       }
@@ -210,12 +247,29 @@ const EasyBaufi = ({ back }) => {
   };
 
   useEffect(() => {
+    const delayDebounce = setTimeout(() => {
+      if (!searchTerm || searchTerm.trim() === '') {
+        getApplicationsSearch(1);
+        return;
+      }
+
+      //  Only search when length >= 3
+      if (searchTerm.trim().length >= 3) {
+        getApplicationsSearch(1);
+      }
+    }, 400);
+
+    return () => clearTimeout(delayDebounce);
+  }, [searchTerm]);
+
+  useEffect(() => {
     getApplications(page);
   }, []);
 
   const handleLoadMore = () => {
     let p = page;
-    getApplications(P + 1);
+    setPage(p + 1);
+    getApplications(p + 1);
   };
 
   const handleSelection = (id) => {
@@ -271,60 +325,69 @@ const EasyBaufi = ({ back }) => {
                 borderRadius: 2,
                 bgcolor: 'background.paper'
               }}>
-              <Stack direction={'column'} height={'450px'}>
+              <Stack id="scrollableDiv" direction={'column'} height={'450px'}>
                 <Box>
-                  <TextField size="small" placeholder="Search" fullWidth />
+                  <TextField
+                    size="small"
+                    placeholder="Search by Case ID or Name"
+                    fullWidth
+                    value={searchTerm || ''}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    helperText={
+                      searchTerm && searchTerm.length > 0 && searchTerm.length < 3
+                        ? 'Type at least 3 characters'
+                        : ''
+                    }
+                  />
                 </Box>
                 <Box sx={{ height: '100%', overflow: 'auto' }}>
-                  {easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length > 0 ? (
-                    <>
-                      {easyBaufiData.map((item, index) => {
-                        return (
-                          <Box
-                            key={item?._id}
-                            onClick={() => handleSelection(item?._id)}
-                            p={2}
-                            sx={{
-                              border: '2px solid #e7e7e7',
-                              borderRadius: 2,
-                              cursor: 'pointer',
-                              my: 2,
-                              p: 2,
-                              '&:hover': {
-                                borderWidth: '2px',
-                                borderColor: '#1A83CB'
-                              }
-                            }}>
-                            <CaseDetails data={item} />
-                          </Box>
-                        );
-                      })}
-                    </>
-                  ) : (
-                    'No Record found'
-                  )}
+                  <InfiniteScroll
+                    dataLength={
+                      easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length
+                    }
+                    next={handleLoadMore}
+                    hasMore={hasMore}
+                    loader={
+                      <Stack
+                        direction={'roe'}
+                        justifyContent={'center'}
+                        alignItems={'center'}
+                        p={2}>
+                        <CircularProgress size={16} />
+                      </Stack>
+                    }
+                    scrollableTarget="scrollableDiv">
+                    {easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length > 0 ? (
+                      <>
+                        {easyBaufiData.map((item, index) => {
+                          return (
+                            <Box
+                              key={item?._id}
+                              onClick={() => handleSelection(item?._id)}
+                              p={2}
+                              sx={{
+                                border: '2px solid #e7e7e7',
+                                borderRadius: 2,
+                                cursor: 'pointer',
+                                my: 2,
+                                p: 2,
+                                '&:hover': {
+                                  borderWidth: '2px',
+                                  borderColor: '#1A83CB'
+                                }
+                              }}>
+                              <CaseDetails data={item} />
+                            </Box>
+                          );
+                        })}
+                      </>
+                    ) : null}
+                  </InfiniteScroll>
                 </Box>
                 <Box mt="auto" alignSelf={'center'}>
-                  <Button variant="outlined">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={16}
-                      height={16}
-                      viewBox="0 0 24 24"
-                      style={{ marginRight: '8px' }}>
-                      <g
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}>
-                        <path d="M19.933 13.041a8 8 0 1 1-9.925-8.788c3.899-1 7.935 1.007 9.425 4.747"></path>
-                        <path d="M20 4v5h-5"></path>
-                      </g>
-                    </svg>
-                    Load more
-                  </Button>
+                  {/* {loading && <CircularProgress size={16} />} */}
                 </Box>
+                {/* <BottomScrollListener onBottom={handleLoadMore} /> */}
               </Stack>
             </Box>
           </Popper>
@@ -342,6 +405,7 @@ const EasyCredit = ({ back }) => {
   const [page, setPage] = useState(1);
   const [selectedCase, setSelectedCase] = useState(null);
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [hasMore, setHasMore] = useState(true);
 
   const handlePopover = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -351,11 +415,16 @@ const EasyCredit = ({ back }) => {
   const id = open ? 'simple-popper' : undefined;
 
   const getApplications = async (p) => {
+    if (loading || !hasMore) return;
     setLoading(true);
     try {
       let res = await easyCreditListApi(p, searchTerm, {});
 
       if (res && res.success) {
+        if (res?.data?.applications?.docs.length === 0) {
+          setHasMore(false);
+          return;
+        }
         setEasyBaufiData(res?.data?.applications?.docs);
       } else {
         toast.error('Failed to fetch application data');
@@ -372,14 +441,58 @@ const EasyCredit = ({ back }) => {
     }
   };
 
+  const getApplicationsSearch = async (p) => {
+    setLoading(true);
+    try {
+      let res = await easyCreditListApi(p, searchTerm, {});
+
+      if (res && res.success) {
+        if (res?.data?.applications?.docs.length === 0) {
+          setHasMore(false);
+          return;
+        }
+        setEasyBaufiData(res?.data?.applications?.docs);
+        // setTotaldoc(res?.data?.applications?.totalDocs);
+      } else {
+        toast.error('Failed to fetch application data');
+      }
+    } catch (error) {
+      console.log(error);
+
+      toast.error('Somthing went wrong', {
+        position: toast.POSITION.BOTTOM_LEFT
+      });
+    } finally {
+      setLoading(false);
+      setLoadMore(false);
+    }
+  };
+
   useEffect(() => {
-    getApplications(page);
-  }, []);
+    const delayDebounce = setTimeout(() => {
+      if (!searchTerm || searchTerm.trim() === '') {
+        getApplicationsSearch(1);
+        return;
+      }
+
+      //  Only search when length >= 3
+      if (searchTerm.trim().length >= 3) {
+        getApplicationsSearch(1);
+      }
+    }, 400);
+
+    return () => clearTimeout(delayDebounce);
+  }, [searchTerm]);
 
   const handleLoadMore = () => {
     let p = page;
-    getApplications(P + 1);
+    setPage(p + 1);
+    getApplications(p + 1);
   };
+
+  useEffect(() => {
+    getApplications(page);
+  }, []);
 
   const handleSelection = (id) => {
     router.push(`/easydocs/${id}`);
@@ -434,59 +547,64 @@ const EasyCredit = ({ back }) => {
                 borderRadius: 2,
                 bgcolor: 'background.paper'
               }}>
-              <Stack direction={'column'} height={'450px'}>
+              <Stack id="scrollableDCredit9" direction={'column'} height={'450px'}>
                 <Box>
-                  <TextField size="small" placeholder="Search" fullWidth />
+                  <TextField
+                    size="small"
+                    placeholder="Search by Case ID or Name"
+                    fullWidth
+                    value={searchTerm || ''}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    helperText={
+                      searchTerm && searchTerm.length > 0 && searchTerm.length < 3
+                        ? 'Type at least 3 characters'
+                        : ''
+                    }
+                  />
                 </Box>
                 <Box sx={{ height: '100%', overflow: 'auto' }}>
-                  {easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length > 0 ? (
-                    <>
-                      {easyBaufiData.map((item, index) => {
-                        return (
-                          <Box
-                            key={item?._id}
-                            onClick={() => handleSelection(item?._id)}
-                            p={2}
-                            sx={{
-                              border: '2px solid #e7e7e7',
-                              borderRadius: 2,
-                              cursor: 'pointer',
-                              my: 2,
-                              p: 2,
-                              '&:hover': {
-                                borderWidth: '2px',
-                                borderColor: '#1A83CB'
-                              }
-                            }}>
-                            <CaseDetails data={item} />
-                          </Box>
-                        );
-                      })}
-                    </>
-                  ) : (
-                    'No Record found'
-                  )}
-                </Box>
-                <Box mt="auto" alignSelf={'center'}>
-                  <Button variant="outlined">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width={16}
-                      height={16}
-                      viewBox="0 0 24 24"
-                      style={{ marginRight: '8px' }}>
-                      <g
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}>
-                        <path d="M19.933 13.041a8 8 0 1 1-9.925-8.788c3.899-1 7.935 1.007 9.425 4.747"></path>
-                        <path d="M20 4v5h-5"></path>
-                      </g>
-                    </svg>
-                    Load more
-                  </Button>
+                  <InfiniteScroll
+                    dataLength={
+                      easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length
+                    }
+                    next={handleLoadMore}
+                    hasMore={hasMore}
+                    loader={
+                      <Stack
+                        direction={'roe'}
+                        justifyContent={'center'}
+                        alignItems={'center'}
+                        p={2}>
+                        <CircularProgress size={16} />
+                      </Stack>
+                    }
+                    scrollableTarget="scrollableDCredit">
+                    {easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length > 0 ? (
+                      <>
+                        {easyBaufiData.map((item, index) => {
+                          return (
+                            <Box
+                              key={item?._id}
+                              onClick={() => handleSelection(item?._id)}
+                              p={2}
+                              sx={{
+                                border: '2px solid #e7e7e7',
+                                borderRadius: 2,
+                                cursor: 'pointer',
+                                my: 2,
+                                p: 2,
+                                '&:hover': {
+                                  borderWidth: '2px',
+                                  borderColor: '#1A83CB'
+                                }
+                              }}>
+                              <CaseDetails data={item} />
+                            </Box>
+                          );
+                        })}
+                      </>
+                    ) : null}
+                  </InfiniteScroll>
                 </Box>
               </Stack>
             </Box>

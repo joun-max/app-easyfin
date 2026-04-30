@@ -8280,6 +8280,13 @@ react-bootstrap@^2.9.1:
     uncontrollable "^7.2.1"
     warning "^4.0.3"
 
+react-bottom-scroll-listener@^5.2.0:
+  version "5.2.0"
+  resolved "https://registry.yarnpkg.com/react-bottom-scroll-listener/-/react-bottom-scroll-listener-5.2.0.tgz#cadb396b17ed7b3285de02031c4dfa9bffaac210"
+  integrity sha512-CdOdhEmFSZVjOZ9Zp4TW3J7wNyJOQkkWNhCsV2+bgNaoHXuv7Lc83nLFlsTAOkcvE8hr+cnM50fWaa7Ksp0mPA==
+  dependencies:
+    lodash.debounce "^4.0.8"
+
 react-chartjs-2@5.1.0:
   version "5.1.0"
   resolved "https://registry.yarnpkg.com/react-chartjs-2/-/react-chartjs-2-5.1.0.tgz#8179f8120518c86c644f9d46aee537de7ac3449a"
@@ -8347,6 +8354,11 @@ react-i18next@12.1.4:
   dependencies:
     "@babel/runtime" "^7.20.6"
     html-parse-stringify "^3.0.1"
+
+react-infinite-scroll-component@^7.2.0:
+  version "7.2.0"
+  resolved "https://registry.yarnpkg.com/react-infinite-scroll-component/-/react-infinite-scroll-component-7.2.0.tgz#cac2729faa51982bb2c26ea734ea98569024cdd4"
+  integrity sha512-oX0jgsm5wM2tT8sIxGUDZIBloXinfHmjWRduPk5AVTQ4KC7FW75wyp03VCUBDT8f9ousFK3vLiIcWoA5y+siOA==
 
 react-is@^16.10.2, react-is@^16.13.1, react-is@^16.3.2, react-is@^16.7.0, react-is@^16.8.1:
   version "16.13.1"

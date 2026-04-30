@@ -87,7 +87,7 @@ export default function DocumentList({
 
       if (response && response?.data?.success) {
         if (activeCustomerSlotItem) {
-          if (!prevLoading) {
+          if (!previousLoading) {
             let dat = {
               id: activeCustomerSlotItem?.id,
               categoryId: activeCustomerSlotItem?.categoryId
@@ -122,7 +122,6 @@ export default function DocumentList({
   };
 
   const fetchDocument = async (data) => {
-    debugger;
     try {
       let response = await getDocumentById(data?.id, id);
 
@@ -137,9 +136,14 @@ export default function DocumentList({
       toast.error(error?.message || error);
     }
   };
-  useEffect(() => {
-    fetchDocumentGroups();
-  }, []);
+
+  React.useEffect(() => {
+    if (!previousLoading) {
+      setTimeout(() => {
+        fetchDocumentGroups();
+      }, 1000);
+    }
+  }, [params, fetchLoading]);
 
   useEffect(() => {
     if (
@@ -321,62 +325,72 @@ export default function DocumentList({
 
   return (
     <>
-      {Object.entries(grouped).map(([groupKey, items], i) => (
-        <Box key={`${groupKey}_${i}`} className="document_group">
-          <Box
-            className="group_header"
-            onClick={() => {
-              groupAccrodianHandle(groupKey);
-            }}>
-            <Box>{categoryIcon(groupKey)}</Box>
-            <Box>
-              <Typography as="p" variant="label3">
-                {groupName(groupKey)}
-              </Typography>
-            </Box>
-            <Box ml="auto">
-              <Typography as="p" variant="subtitle1">
-                0/5
-              </Typography>
-            </Box>
-            <Box>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width={10}
-                height={10}
-                viewBox="0 0 24 24"
-                style={docGroupOpen[groupKey] ? { transform: 'rotate(90deg)' } : {}}>
-                <path
-                  fill="currentColor"
-                  d="M4.8 21.57L7.222 24L19.2 12L7.222 0L4.8 2.43L14.347 12z"></path>
-              </svg>
-            </Box>
-          </Box>
+      {Object.entries(grouped).map(([groupKey, items], i) => {
+        const total = items.reduce((sum, item) => sum + (item.documentSlots?.length || 0), 0);
 
-          <Collapse in={docGroupOpen[groupKey]}>
-            {items && Array.isArray(items) && items.length === 0 && (
-              <Box className="document_slot_items empty_document_slot">
-                <Typography as="p" variant="label2">
-                  Kein Dokument gefunden
+        const approved = items.reduce(
+          (sum, item) =>
+            sum + (item.documentSlots?.filter((d) => d.status === 'APPROVED').length || 0),
+          0
+        );
+
+        return (
+          <Box key={`${groupKey}_${i}`} className="document_group">
+            <Box
+              className="group_header"
+              onClick={() => {
+                groupAccrodianHandle(groupKey);
+              }}>
+              <Box>{categoryIcon(groupKey)}</Box>
+              <Box>
+                <Typography as="p" variant="label3">
+                  {groupName(groupKey)}
                 </Typography>
               </Box>
-            )}
-            {items && Array.isArray(items) && items.length > 0 && (
-              <Box className="document_slot_items">
-                <DocumentRow
-                  groupItem={items}
-                  clickHandler={clickHandler}
-                  active={activeCustomerSlotItem}
-                  activeDragItem={activeDragItem}
-                  removeSlotItem={removeSlotItem}
-                  type={groupKey}
-                  overId={overId}
-                />
+              <Box ml="auto">
+                <Typography as="p" variant="subtitle1">
+                  {approved}/{total}
+                </Typography>
               </Box>
-            )}
-          </Collapse>
-        </Box>
-      ))}
+              <Box>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={10}
+                  height={10}
+                  viewBox="0 0 24 24"
+                  style={docGroupOpen[groupKey] ? { transform: 'rotate(90deg)' } : {}}>
+                  <path
+                    fill="currentColor"
+                    d="M4.8 21.57L7.222 24L19.2 12L7.222 0L4.8 2.43L14.347 12z"></path>
+                </svg>
+              </Box>
+            </Box>
+
+            <Collapse in={docGroupOpen[groupKey]}>
+              {items && Array.isArray(items) && items.length === 0 && (
+                <Box className="document_slot_items empty_document_slot">
+                  <Typography as="p" variant="label2">
+                    Kein Dokument gefunden
+                  </Typography>
+                </Box>
+              )}
+              {items && Array.isArray(items) && items.length > 0 && (
+                <Box className="document_slot_items">
+                  <DocumentRow
+                    groupItem={items}
+                    clickHandler={clickHandler}
+                    active={activeCustomerSlotItem}
+                    activeDragItem={activeDragItem}
+                    removeSlotItem={removeSlotItem}
+                    type={groupKey}
+                    overId={overId}
+                  />
+                </Box>
+              )}
+            </Collapse>
+          </Box>
+        );
+      })}
     </>
   );
 }

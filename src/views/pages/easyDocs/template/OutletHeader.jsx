@@ -6,7 +6,14 @@ import { useAuth } from '@/hooks/useAuth';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 
-function OutletHeader({ offerLoading, offers, activeOffer }) {
+function OutletHeader({
+  offerLoading,
+  offers,
+  activeOfferDetails,
+  activeOffer,
+  setActiveOffer,
+  setActiveOfferDetails
+}) {
   const { user } = useAuth();
   const router = useRouter();
   const { id } = router.query;
@@ -57,7 +64,15 @@ function OutletHeader({ offerLoading, offers, activeOffer }) {
           </Box>
           <Box>
             {offerLoading && <Skeleton animation="wave" width={200} height={40} />}
-            {!offerLoading && activeOffer && <OfferBox activeOffer={activeOffer} offers={offers} />}
+            {!offerLoading && activeOffer && (
+              <OfferBox
+                activeOffer={activeOffer}
+                activeOfferDetails={activeOfferDetails}
+                offers={offers}
+                setActiveOffer={setActiveOffer}
+                setActiveOfferDetails={setActiveOfferDetails}
+              />
+            )}
           </Box>
           <Box></Box>
         </Box>

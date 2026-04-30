@@ -7,48 +7,19 @@ import { ToastContainer } from 'react-toastify';
 import { savedOffer } from '@/services/api/private';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
+import { fetchBankDocumentsList } from '@/services/api';
 
 function MainOutlet() {
   const router = useRouter();
-  const { id } = router.query;
   const params = useParams();
   const searchParams = useSearchParams();
+  const { id, offerId, integrationId, caseId, offerNumber, offerListId } = router.query;
   const [bankDocLoading, setBankdocLoading] = useState(true);
+  const [activeOffer, setActiveOffer] = useState(null);
   const [activeOfferDetails, setActiveOfferDetails] = useState(null);
   const [savedOffers, setSavedOffers] = useState(null);
   const [bankDocuments, setBankDocuments] = useState(null);
   const [offerLoading, setOfferLoading] = useState(false);
-
-  const getBankDocumentsList = async () => {
-    try {
-      setBankdocLoading(true);
-      let data = {
-        integrationId: searchParams.get('integrationId'),
-        caseId: searchParams.get('caseId'),
-        offerListId: searchParams.get('offerListId'),
-        offerNumber: searchParams.get('offerNumber'),
-        offerId: searchParams.get('offerId')
-      };
-
-      if (data && Array.isArray(data) && data.length > 0) {
-        let res = await fetchBankDocumentsList(params?.id, data);
-        if (res && res.data?.success) {
-          setBankDocuments(res?.data?.data?.bankDocumentList);
-          // toast.success('Bank Documents successfully fetched');
-
-          return true;
-        } else {
-          toast.error(res?.data?.error?.message || 'Failed to get bank document list');
-        }
-      }
-    } catch (error) {
-      toast.error(error?.message || 'An error occurred while updating document slot ');
-    } finally {
-      setBankdocLoading(false);
-    }
-
-    return false;
-  };
 
   const getSavedOffers = async () => {
     try {
@@ -58,9 +29,10 @@ function MainOutlet() {
         if (offerId) {
           const activeOfferData = offers.data.offers.find((offer) => offer.id === offerId);
           setActiveOfferDetails(activeOfferData);
-          getBankDocumentsList();
+          // getBankDocumentsList(offerId);
         } else {
           setActiveOfferDetails(offers.data.offers[0]);
+          // getBankDocumentsList(offers.data.offers[0] && offers.data.offers[0]?.id);
         }
         setActiveOffer(offerId || (offers.data.offers[0] && offers.data.offers[0]?.id));
         setSavedOffers(offers.data.offers);
@@ -83,15 +55,19 @@ function MainOutlet() {
         <Box className="outlet_header">
           <OutletHeader
             offerLoading={offerLoading}
-            offers={savedOffer}
-            activeOffer={activeOfferDetails}
+            offers={savedOffers}
+            activeOfferDetails={activeOfferDetails}
+            activeOffer={activeOffer}
+            setActiveOffer={setActiveOffer}
+            setActiveOfferDetails={setActiveOfferDetails}
           />
         </Box>
         <Box className="outlet_body">
           <OutletBody
             bankDocLoading={bankDocLoading}
             bankDocuments={bankDocuments}
-            activeOffer={activeOfferDetails}
+            activeOfferDetails={activeOfferDetails}
+            activeOffer={activeOffer}
           />
         </Box>
       </Box>

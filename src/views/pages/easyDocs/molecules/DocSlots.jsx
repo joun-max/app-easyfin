@@ -144,7 +144,6 @@ const DocSlots = ({
                   onDragOver={(e) => handleDragOver(e, slotItem.id)}
                   onDragLeave={handleDragLeave}
                   onDrop={(e) => handleDrop(e, slotItem, slotItem?.preset?.categoryId)}>
-                  {console.log('SLOT', slot, slotItem)}
                   <CustomerSlotSortable
                     name={slotItem?.name}
                     id={slotItem?.id}

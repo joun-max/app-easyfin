@@ -67,7 +67,7 @@ const DocumentPreview = ({
   };
 
   useEffect(() => {
-    debugger;
+    
     if (documents && Array.isArray(documents)) {
       documents.map((document) => {
         setRotateAngle((prev) => ({ ...prev, [document?.id]: document?.rotation }));
