@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.19\] - 2026-04-30
+
+### Changes
+
+- Partner widget setting button toggle loader added
+
+---
+
 ## \[1.0.18\] - 2026-04-28
 
 ### Changes
@@ -23,6 +31,8 @@ this file.
 - Customer lastName with default name Doe been removed.
 
 ---
+
+## \[1.0.17\] - 2026-04-26
 
 ### Fixed
 
