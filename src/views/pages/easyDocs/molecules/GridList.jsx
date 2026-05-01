@@ -3,7 +3,7 @@ import Styles from '../../../../styles/pages/main.module.css';
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Stack, Typography } from '@mui/material';
+import { ClickAwayListener, Stack, Typography } from '@mui/material';
 // import { useClickOutside } from '@mantine/hooks';
 
 const GridList = ({
@@ -11,6 +11,7 @@ const GridList = ({
   loading,
   singleLoading,
   activeDocument,
+  setActiveDocument,
   documentSeclectionHandler,
   rotateAngle,
   pageWidth,
@@ -85,10 +86,10 @@ const GridList = ({
                     ? { display: 'none' }
                     : rotateAngle[doc?.id]
                       ? {
-                          display: 'Stack'
+                          display: 'flex'
                           // transform: `rotate(${rotateAngle[doc?.id] ? rotateAngle[doc?.id] : 0}deg)`
                         }
-                      : { display: 'Stack' }
+                      : { display: 'flex' }
                 }
                 className={
                   activeDocument?.id === doc?.id && !imageLoading

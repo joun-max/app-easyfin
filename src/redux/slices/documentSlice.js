@@ -13,6 +13,15 @@ const documentSlice = createSlice({
       upload: false,
       fetch: false
     },
+    bankReqiredCount: {
+      confirmed: 0,
+      total: 0
+    },
+    docListCount: {
+      total: 0,
+      approved: 0,
+      rejected: 0
+    },
     editSlot: null,
     addNewSlot: null
   },
@@ -22,6 +31,36 @@ const documentSlice = createSlice({
     },
     setFetchLoading: (state, action) => {
       state.loading.fetch = action.payload;
+    },
+    incrementConfirmBank: (state, action) => {
+      state.bankReqiredCount.confirmed += action.payload;
+    },
+    decrementConfirmBank: (state, action) => {
+      state.bankReqiredCount.confirmed -= action.payload;
+    },
+    setBankReqiredCount: (state, action) => {
+      state.bankReqiredCount = action.payload;
+    },
+    setDocListCount: (state, action) => {
+      state.docListCount = action.payload;
+    },
+    incrementTotalDocCount: (state, action) => {
+      state.docListCount.total += action.payload;
+    },
+    decrementTotalDocCount: (state, action) => {
+      state.docListCount.total -= action.payload;
+    },
+    incrementApprovedDocCount: (state, action) => {
+      state.docListCount.approved += action.payload;
+    },
+    decrementApprovedDocCount: (state, action) => {
+      state.docListCount.approved -= action.payload;
+    },
+    incrementRejectedDocCount: (state, action) => {
+      state.docListCount.rejected += action.payload;
+    },
+    decrementRejectedDocCount: (state, action) => {
+      state.docListCount.rejected -= action.payload;
     },
     setUploadedDocument: (state, action) => {
       state.uploadedDocument = action.payload;
@@ -56,6 +95,16 @@ export const {
   setEditSlot,
   setAddNewSlot,
   setDocumentListLoading,
-  setArchievDocuments
+  setArchievDocuments,
+  setBankReqiredCount,
+  incrementConfirmBank,
+  decrementConfirmBank,
+  setDocListCount,
+  incrementTotalDocCount,
+  decrementTotalDocCount,
+  incrementApprovedDocCount,
+  decrementApprovedDocCount,
+  incrementRejectedDocCount,
+  decrementRejectedDocCount
 } = documentSlice.actions;
 export default documentSlice.reducer;

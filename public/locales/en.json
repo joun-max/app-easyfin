@@ -1650,5 +1650,9 @@
     "DOCUMENT_LIST": "Document list",
     "ARCHIVE": "Archive",
     "DELETE": "Delete"
+  },
+  "EASY_DOCS": {
+    "PLACEHOLDER": "Search by case ID or name",
+    "REQUESTED": "requested"
   }
 }

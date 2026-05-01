@@ -42,7 +42,10 @@ function OutletHeader({
         <Box className="header_info">
           <Box>
             <Stack direction="row" gap={2} alignItems={'center'}>
-              <Typography as="p" variant="label3">
+              <Typography
+                as="p"
+                variant="label3"
+                sx={{ color: 'rgb(0, 107, 110)', fontSize: '13px' }}>
                 Fallübersicht
               </Typography>
               <Typography as="p">
@@ -56,7 +59,7 @@ function OutletHeader({
                     d="m9 18l6-6l-6-6"></path>
                 </svg>
               </Typography>
-              <Typography as="p" variant="label3">
+              <Typography as="p" variant="label3" sx={{ fontSize: '13px' }}>
                 {customerDetails?.profileId?.data?.firstName || ''}{' '}
                 {customerDetails?.profileId?.data?.lastName || ''}
               </Typography>

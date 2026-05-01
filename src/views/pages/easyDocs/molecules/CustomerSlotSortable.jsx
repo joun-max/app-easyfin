@@ -87,7 +87,6 @@ const CustomerSlotSortable = ({
       {...attributes}
       {...listeners}
       onClick={() => {
-        console.log('CLICK_HANDLER', id, categoryId, data, itemName, roleTyp);
         clickHandler(id, categoryId, data, itemName, roleTyp);
       }}>
       <div ref={setDropableRef}>

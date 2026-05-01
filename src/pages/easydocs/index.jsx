@@ -1,5 +1,5 @@
 import Translations from '@/layouts/components/Translations';
-import { easyCreditListApi, loanApplicationApi } from '@/services/api/private';
+import { easyCreditListApi, loanApplicationShortApi } from '@/services/api/private';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import BottomScrollListener from 'react-bottom-scroll-listener';
@@ -21,6 +21,8 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
+import { finPurposeTypeMap } from '@/utils/hepler';
+import { useTranslation } from 'react-i18next';
 
 function Easydocs() {
   const [activeSerive, setActiveService] = useState(null);
@@ -184,7 +186,7 @@ const EasyBaufi = ({ back }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [totalDoc, setTotaldoc] = useState(null);
   const [hasMore, setHasMore] = useState(true);
-
+  const { t } = useTranslation();
   const handlePopover = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
@@ -196,7 +198,7 @@ const EasyBaufi = ({ back }) => {
     if (loading || !hasMore) return;
     setLoading(true);
     try {
-      let res = await loanApplicationApi(p, searchTerm, {});
+      let res = await loanApplicationShortApi(p, searchTerm, {});
 
       if (res && res.success) {
         if (res?.data?.applications?.docs.length === 0) {
@@ -222,7 +224,7 @@ const EasyBaufi = ({ back }) => {
   const getApplicationsSearch = async (p) => {
     setLoading(true);
     try {
-      let res = await loanApplicationApi(p, searchTerm, {});
+      let res = await loanApplicationShortApi(p, searchTerm, {});
 
       if (res && res.success) {
         if (res?.data?.applications?.docs.length === 0) {
@@ -284,7 +286,7 @@ const EasyBaufi = ({ back }) => {
         <Box
           sx={{
             border: '1px solid #c1c1c1',
-            borderRadius: 2,
+            borderRadius: '3px',
             cursor: 'pointer',
             p: 2,
             '&:hover': {
@@ -301,7 +303,7 @@ const EasyBaufi = ({ back }) => {
                 <Translations text="COMMON.SELECT" />
               </Typography>
               <Box>
-                <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24">
+                <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 24 24">
                   <path fill="#6f6f6f" d="M1 3h22L12 22"></path>
                 </svg>
               </Box>
@@ -315,21 +317,20 @@ const EasyBaufi = ({ back }) => {
             open={open}
             anchorEl={anchorEl}
             placement="bottom-start"
-            sx={{ width: { xs: '90%', sm: '90%', md: '450px' }, zIndex: 1111 }}>
+            sx={{ width: { xs: '90%', sm: '90%', md: '442px' }, zIndex: 1111 }}>
             <Box
               sx={{
-                border: '1px solid #c1c1c1',
-                p: 1,
-                mt: 2,
-                ml: '-10px',
-                borderRadius: 2,
-                bgcolor: 'background.paper'
+                mt: 3,
+                ml: '-9px',
+                borderRadius: '3px',
+                bgcolor: 'background.paper',
+                boxShadow: '0 6px 12px 0 #d7d7d7'
               }}>
-              <Stack id="scrollableDiv" direction={'column'} height={'450px'}>
-                <Box>
+              <Stack id="scrollableDiv" direction={'column'} height={'65vh'}>
+                <Box padding="10px" sx={{ boxShadow: '0 0 8px 0 #d7d7d7' }}>
                   <TextField
                     size="small"
-                    placeholder="Search by Case ID or Name"
+                    placeholder={t('EASY_DOCS.PLACEHOLDER')}
                     fullWidth
                     value={searchTerm || ''}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -340,7 +341,8 @@ const EasyBaufi = ({ back }) => {
                     }
                   />
                 </Box>
-                <Box sx={{ height: '100%', overflow: 'auto' }}>
+                <Box
+                  sx={{ height: '100%', overflow: 'auto', padding: '10px', marginBottom: '1rem' }}>
                   <InfiniteScroll
                     dataLength={
                       easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length
@@ -364,13 +366,12 @@ const EasyBaufi = ({ back }) => {
                             <Box
                               key={item?._id}
                               onClick={() => handleSelection(item?._id)}
-                              p={2}
                               sx={{
                                 border: '2px solid #e7e7e7',
                                 borderRadius: 2,
                                 cursor: 'pointer',
                                 my: 2,
-                                p: 2,
+                                p: 3,
                                 '&:hover': {
                                   borderWidth: '2px',
                                   borderColor: '#1A83CB'
@@ -406,6 +407,7 @@ const EasyCredit = ({ back }) => {
   const [selectedCase, setSelectedCase] = useState(null);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [hasMore, setHasMore] = useState(true);
+  const { t } = useTranslation();
 
   const handlePopover = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -506,7 +508,7 @@ const EasyCredit = ({ back }) => {
         <Box
           sx={{
             border: '1px solid #c1c1c1',
-            borderRadius: 2,
+            borderRadius: '3px',
             cursor: 'pointer',
             p: 2,
             '&:hover': {
@@ -523,7 +525,7 @@ const EasyCredit = ({ back }) => {
                 <Translations text="COMMON.SELECT" />
               </Typography>
               <Box>
-                <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24">
+                <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 24 24">
                   <path fill="#6f6f6f" d="M1 3h22L12 22"></path>
                 </svg>
               </Box>
@@ -537,21 +539,20 @@ const EasyCredit = ({ back }) => {
             open={open}
             anchorEl={anchorEl}
             placement="bottom-start"
-            sx={{ width: { xs: '90%', sm: '90%', md: '450px' }, zIndex: 1111 }}>
+            sx={{ width: { xs: '90%', sm: '90%', md: '442px' }, zIndex: 1111 }}>
             <Box
               sx={{
-                border: '1px solid #c1c1c1',
-                p: 1,
-                mt: 2,
-                ml: '-10px',
-                borderRadius: 2,
-                bgcolor: 'background.paper'
+                mt: 3,
+                ml: '-9px',
+                borderRadius: '3px',
+                bgcolor: 'background.paper',
+                boxShadow: '0 6px 12px 0 #d7d7d7'
               }}>
-              <Stack id="scrollableDCredit9" direction={'column'} height={'450px'}>
-                <Box>
+              <Stack id="scrollableDCredit" direction={'column'} height={'65vh'}>
+                <Box padding="10px" sx={{ boxShadow: '0 0 8px 0 #d7d7d7' }}>
                   <TextField
                     size="small"
-                    placeholder="Search by Case ID or Name"
+                    placeholder={t('EASY_DOCS.PLACEHOLDER')}
                     fullWidth
                     value={searchTerm || ''}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -562,7 +563,8 @@ const EasyCredit = ({ back }) => {
                     }
                   />
                 </Box>
-                <Box sx={{ height: '100%', overflow: 'auto' }}>
+                <Box
+                  sx={{ height: '100%', overflow: 'auto', padding: '10px', marginBottom: '1rem' }}>
                   <InfiniteScroll
                     dataLength={
                       easyBaufiData && Array.isArray(easyBaufiData) && easyBaufiData.length
@@ -592,7 +594,7 @@ const EasyCredit = ({ back }) => {
                                 borderRadius: 2,
                                 cursor: 'pointer',
                                 my: 2,
-                                p: 2,
+                                p: 4,
                                 '&:hover': {
                                   borderWidth: '2px',
                                   borderColor: '#1A83CB'
@@ -620,11 +622,13 @@ const CaseDetails = ({ data }) => {
     <>
       <Box mb={2}>
         <Stack direction={'row'} gap={2} alignItems={'center'}>
-          <Typography as="h4" variant="label1" mb={1} color={'primary'}>
+          <Typography as="p" variant="body2" mb={1} color={'primary'}>
             {data?.caseId}
           </Typography>
-          <Typography color={'primary'}>-</Typography>
-          <Typography as="h5" variant="body1" color={'primary'}>
+          <Typography color={'primary'} as="p">
+            -
+          </Typography>
+          <Typography as="p" variant="body2" color={'primary'}>
             {data?.firstName} {data?.lastName}
           </Typography>
         </Stack>
@@ -632,10 +636,10 @@ const CaseDetails = ({ data }) => {
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Box>
           <Typography as="p" variant="label4" mb={1}>
-            Purpose
+            <Translations text="COMMON.PURPOSE" />
           </Typography>
           <Typography as="p" variant="label2">
-            {data?.purpose}
+            {data?.purpose ? finPurposeTypeMap(data?.purpose) : ''}
           </Typography>
         </Box>
         {/* <Box>
@@ -648,7 +652,7 @@ const CaseDetails = ({ data }) => {
         </Box> */}
         <Box>
           <Typography as="p" variant="label4" mb={1}>
-            Agent
+            <Translations text="APPLICANT_FORM.ADVISOR" />
           </Typography>
           <Typography as="p" variant="label2">
             {data?.advisorFirstName} {data?.advisorLastName}

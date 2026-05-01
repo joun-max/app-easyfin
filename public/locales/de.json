@@ -1427,7 +1427,6 @@
     "CUSTOMER_TYPE": "Kundentyp",
     "PRIVATE_CUSTOMER": "Privatkunde",
     "BUSINSS_CUSTOMER": "Geschäftskunde",
-    
     "OVERVIEW": {
       "TITLE": "Übersicht",
       "CONTACT_DATA": "Kontaktdaten",
@@ -1650,5 +1649,9 @@
     "DOCUMENT_LIST": "Unterlagenliste",
     "ARCHIVE": "Archivieren",
     "DELETE": "Löschen"
+  },
+  "EASY_DOCS": {
+    "PLACEHOLDER": "Suche nach Fall-ID oder Name",
+    "REQUESTED": "angeforderte"
   }
 }

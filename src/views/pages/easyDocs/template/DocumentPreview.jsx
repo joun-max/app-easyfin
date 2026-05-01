@@ -15,13 +15,21 @@ import {
 import { useDroppable } from '@dnd-kit/core';
 import {
   deleteSlotDocumentPage,
+  downloadPageApi,
   rotateDocumentPage,
   uploadFileToCaseId,
   uploadRotatedImage,
   uploadSlotDocumentApi
 } from '@/services/api';
 import { toast } from 'react-toastify';
-import { Backdrop, CircularProgress, Stack, Typography } from '@mui/material';
+import {
+  Backdrop,
+  Box,
+  CircularProgress,
+  ClickAwayListener,
+  Stack,
+  Typography
+} from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { setFetchLoading, setPageDocuments, setUploadLoading } from '@/redux/slices/documentSlice';
 import { useRouter } from 'next/router';
@@ -56,6 +64,7 @@ const DocumentPreview = ({
   const dispatch = useDispatch();
   const documents = useSelector((state) => state.document.pageDocuments);
   const uploadLoading = useSelector((state) => state.document.loading.upload);
+  const [downloadLoading, setDownloadLoading] = useState(false);
   const handleDragOver = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -67,7 +76,6 @@ const DocumentPreview = ({
   };
 
   useEffect(() => {
-    
     if (documents && Array.isArray(documents)) {
       documents.map((document) => {
         setRotateAngle((prev) => ({ ...prev, [document?.id]: document?.rotation }));
@@ -274,6 +282,44 @@ const DocumentPreview = ({
   const documentSeclectionHandler = (doc) => {
     setActiveDocument(doc);
   };
+  const handleClickAway = () => {
+    setActiveDocument(null);
+  };
+
+  const downloadDocuments = async (e) => {
+    setDownloadLoading(true);
+    try {
+      let res;
+
+      if (activeDocument) {
+        res = await downloadPageApi(activeDocument?.id);
+        if (res?.data) {
+          const blob = new Blob([res.data], { type: 'application/pdf' });
+          const url = window.URL.createObjectURL(blob);
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = res.fileName || 'download.pdf';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          window.URL.revokeObjectURL(url);
+        }
+      } else {
+        toast.error('Nothing to download');
+        return;
+      }
+
+      if (!res?.data) {
+        toast.error(res?.error?.message || 'Failed to fetch document');
+      }
+    } catch (error) {
+      toast.error(error?.message || 'An error occurred');
+    } finally {
+      setDownloadLoading(false);
+    }
+  };
 
   const handleIncreament = () => {
     if (gridColumns !== 1) {
@@ -391,7 +437,6 @@ const DocumentPreview = ({
       onDragOver={handleDragOver}
       onDragEnter={handleDragEnter}
       onDragLeave={handleDragLeave}>
-      {console.log(555555555555555555555, isDocument, activeCustomerSlotItem)}
       {isDraggingFile && (
         <div className={Styles.overlay}>
           <div className={Styles.drop_button}>
@@ -401,104 +446,112 @@ const DocumentPreview = ({
           </div>
         </div>
       )}
-
-      {!isDocument && activeCustomerSlotItem && (
-        <Stack style={{ justifyContent: 'center', height: '100%' }} align="center">
-          <label htmlFor="inputFileUpload">
-            <div className={Styles.drop_button_visible} style={{ cursor: 'pointer', zIndex: 1000 }}>
-              <Typography as="p" color="#fff" variant="subtitle1">
-                Datei hochladen{' '}
-                {uploadLoading && (
-                  <CircularProgress size={17} sx={{ color: '#fff', marginLeft: '10px' }} />
-                )}
-              </Typography>
-            </div>
-            <input
-              type="file"
-              id="inputFileUpload"
-              style={{ display: 'none' }}
-              {...getInputProps()}
-              onChange={handleUploadDocumentOnSlot}
-            />
-          </label>
-        </Stack>
-      )}
-
-      {isDocument && (
-        <>
-          <Stack direction="row" className={Styles.document_preview_container}>
-            <div className={Styles.doc_pages_of_view}>
-              <SortableContext
-                items={documents && Array.isArray(documents) && documents.map((doc) => doc?.id)}
-                strategy={verticalListSortingStrategy}>
-                {isDocument &&
-                  documents &&
-                  Array.isArray(documents) &&
-                  documents.map((doc, index) => {
-                    return (
-                      <SideList
-                        key={doc?.id}
-                        doc={doc}
-                        loading={loading}
-                        isDocument={isDocument}
-                        index={index}
-                        totalDoc={documents.length}
-                      />
-                    );
-                  })}
-              </SortableContext>
-            </div>
-
-            <SortableContext
-              items={documents && Array.isArray(documents) && documents.map((doc) => doc.id)}
-              strategy={rectSortingStrategy}>
-              <div
-                className={Styles.doc_pages_view}
-                style={{
-                  gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
-                  gap: '1.5vw 0.5vw'
-                }}>
-                {isDocument &&
-                  documents &&
-                  Array.isArray(documents) &&
-                  documents.map((doc, index) => {
-                    return (
-                      <GridList
-                        key={doc?.mediaId?.id}
-                        doc={doc}
-                        loading={loading}
-                        singleLoading={singleLoading}
-                        activeDocument={activeDocument}
-                        rotateAngle={rotateAngle}
-                        pageWidth={pageWidth}
-                        gridColumns={gridColumns}
-                        isDocument={isDocument}
-                        index={index}
-                        documentSeclectionHandler={documentSeclectionHandler}
-                      />
-                    );
-                  })}
-              </div>
-            </SortableContext>
-          </Stack>
-          {isDocument && documents && Array.isArray(documents) && documents.length > 0 && (
-            <FloatingAction
-              handleIncreament={handleIncreament}
-              handleDecrement={handleDecrement}
-              handleRotateToLeft={handleRotateToLeft}
-              handleRotateToRight={handleRotateToRight}
-              activeDocument={activeDocument}
-              pageWidth={pageWidth}
-              gridColumns={gridColumns}
-              rotateAngle={rotateAngle}
-              deleteAction={removePage}
-            />
+      <ClickAwayListener onClickAway={handleClickAway}>
+        <Box>
+          {!isDocument && activeCustomerSlotItem && (
+            <Stack style={{ justifyContent: 'center', height: '100%' }} align="center">
+              <label htmlFor="inputFileUpload">
+                <div
+                  className={Styles.drop_button_visible}
+                  style={{ cursor: 'pointer', zIndex: 1000 }}>
+                  <Typography as="p" color="#fff" variant="subtitle1">
+                    Datei hochladen{' '}
+                    {uploadLoading && (
+                      <CircularProgress size={17} sx={{ color: '#fff', marginLeft: '10px' }} />
+                    )}
+                  </Typography>
+                </div>
+                <input
+                  type="file"
+                  id="inputFileUpload"
+                  style={{ display: 'none' }}
+                  {...getInputProps()}
+                  onChange={handleUploadDocumentOnSlot}
+                />
+              </label>
+            </Stack>
           )}
-        </>
-      )}
-      {/* <Backdrop open={loading}>
+
+          {isDocument && (
+            <>
+              <Stack direction="row" className={Styles.document_preview_container}>
+                <div className={Styles.doc_pages_of_view}>
+                  <SortableContext
+                    items={documents && Array.isArray(documents) && documents.map((doc) => doc?.id)}
+                    strategy={verticalListSortingStrategy}>
+                    {isDocument &&
+                      documents &&
+                      Array.isArray(documents) &&
+                      documents.map((doc, index) => {
+                        return (
+                          <SideList
+                            key={doc?.id}
+                            doc={doc}
+                            loading={loading}
+                            isDocument={isDocument}
+                            index={index}
+                            totalDoc={documents.length}
+                          />
+                        );
+                      })}
+                  </SortableContext>
+                </div>
+
+                <SortableContext
+                  items={documents && Array.isArray(documents) && documents.map((doc) => doc.id)}
+                  strategy={rectSortingStrategy}>
+                  <div
+                    className={Styles.doc_pages_view}
+                    style={{
+                      gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
+                      gap: '1.5vw 0.5vw'
+                    }}>
+                    {isDocument &&
+                      documents &&
+                      Array.isArray(documents) &&
+                      documents.map((doc, index) => {
+                        return (
+                          <GridList
+                            key={doc?.mediaId?.id}
+                            doc={doc}
+                            loading={loading}
+                            singleLoading={singleLoading}
+                            activeDocument={activeDocument}
+                            setActiveDocument={setActiveDocument}
+                            rotateAngle={rotateAngle}
+                            pageWidth={pageWidth}
+                            gridColumns={gridColumns}
+                            isDocument={isDocument}
+                            index={index}
+                            documentSeclectionHandler={documentSeclectionHandler}
+                          />
+                        );
+                      })}
+                  </div>
+                </SortableContext>
+              </Stack>
+              {isDocument && documents && Array.isArray(documents) && documents.length > 0 && (
+                <FloatingAction
+                  handleIncreament={handleIncreament}
+                  handleDecrement={handleDecrement}
+                  handleRotateToLeft={handleRotateToLeft}
+                  handleRotateToRight={handleRotateToRight}
+                  activeDocument={activeDocument}
+                  pageWidth={pageWidth}
+                  gridColumns={gridColumns}
+                  rotateAngle={rotateAngle}
+                  deleteAction={removePage}
+                  downloadLoading={downloadLoading}
+                  downloadPage={downloadDocuments}
+                />
+              )}
+            </>
+          )}
+          {/* <Backdrop open={loading}>
         <CircularProgress />
       </Backdrop> */}
+        </Box>
+      </ClickAwayListener>
     </Stack>
   );
 };

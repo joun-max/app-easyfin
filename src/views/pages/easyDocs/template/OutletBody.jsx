@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { categories } from '@/data/catalog';
+import { arrayMove } from '@dnd-kit/sortable';
 import configs from '@/configs/config';
 import {
   Box,
@@ -33,17 +34,21 @@ import {
   createEp2DocumentSlot,
   downloadDocumentSlotApi,
   downloadPageApi,
-  sendEmail
+  sendEmail,
+  setSortingOfDocSlots
 } from '@/services/api';
 import { toast } from 'react-toastify';
 import { setActionLoading } from '@/redux/slices/settingSlice';
 import { useParams, useSearchParams } from 'next/navigation';
 import DocumentPreview from './DocumentPreview';
 import CustomerDoc from '../molecules/CustomerDoc';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { navigator } from '@/utils/hepler';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import BankCountDocument from '../molecules/bankCountDocument';
+import DocListCount from '../molecules/DocListCount';
+import { incrementTotalDocCount } from '@/redux/slices/documentSlice';
 
 function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, activeOfferDetails }) {
   const router = useRouter();
@@ -57,6 +62,11 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
   const [filteredCategories, setFilteredCategories] = React.useState(categories);
   const [downloadLoading, setDownloadLoading] = React.useState(false);
   const pageDocument = useSelector((state) => state.document.pageDocuments);
+  const dispatch = useDispatch();
+  const [bankDocCount, setBankDockCount] = useState({
+    total: 0,
+    confirmed: 0
+  });
 
   // Selected document slot or preset from customer document list
   const [activeCustomerSlotItem, setActiveCustomerSlotItem] = React.useState(null);
@@ -182,6 +192,7 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
         list: SlotList
       });
       if (res && res.data?.success) {
+        dispatch(incrementTotalDocCount(1));
         // toast.success('Updated sorting of slots');
         return true;
       } else {
@@ -251,7 +262,7 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
           }
         };
         let newItem = await dropDocumentSlot(sentData);
-        console.log('new ITEM', newItem);
+
         if (newItem) {
           const newSlot =
             overIndex !== -1
@@ -411,7 +422,10 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
       onDragEnd={handleDragEnd}
       onDragOver={handleDragOver}>
       <Group>
-        <Panel defaultSize="15%" className="border_right">
+        <Panel
+          defaultSize="15%"
+          className="border_right"
+          style={{ background: 'rgb(255,255,255)' }}>
           <Stack direction={'column'} height={'92%'}>
             <Box p={3}>
               <Box>
@@ -462,10 +476,13 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
             </Box>
           </Stack>
         </Panel>
-        <Separator />
+        <Separator className="seperator" />
         {activeOffer && (
           <>
-            <Panel defaultSize="15%" className="border_right">
+            <Panel
+              defaultSize="15%"
+              className="border_right"
+              style={{ background: 'rgb(255,255,255)' }}>
               <Stack direction={'column'} height={'92%'}>
                 <Box p={3}>
                   <Box>
@@ -473,7 +490,9 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                       Benötigte Unterlagen
                     </Typography>
                   </Box>
-                  <Box></Box>
+                  <Box>
+                    <BankCountDocument />
+                  </Box>
                 </Box>
                 <Box
                   borderTop={'1px solid #e0e0e0'}
@@ -482,15 +501,23 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                     flex: '1 1 0%',
                     padding: '8px 12px'
                   }}>
-                  <BankDocument bankDocuments={bankDocuments} activeOffer={activeOffer} />
+                  <BankDocument
+                    bankDocuments={bankDocuments}
+                    activeOffer={activeOffer}
+                    bankDocCount={bankDocCount}
+                    setBankDockCount={setBankDockCount}
+                  />
                 </Box>
               </Stack>
             </Panel>
-            <Separator />
+            <Separator className="seperator" />
           </>
         )}
 
-        <Panel defaultSize="30%" className="border_right">
+        <Panel
+          defaultSize="30%"
+          className="border_right"
+          style={{ background: 'rgb(255,255,255)' }}>
           <Stack direction={'column'} sx={{ height: '100%' }}>
             <Box p={3}>
               <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
@@ -537,6 +564,9 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                   </Stack>
                 </Box>
               </Stack>
+              <Box>
+                <DocListCount customerDocumentList={customerDocumentList} />
+              </Box>
             </Box>
             <Box
               borderTop={'1px solid #e0e0e0'}
@@ -558,8 +588,8 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
             </Box>
           </Stack>
         </Panel>
-        <Separator />
-        <Panel defaultSize="45%">
+        <Separator className="seperator" />
+        <Panel defaultSize="45%" style={{ background: 'rgb(255,255,255)' }}>
           <Stack direction={'column'} sx={{ height: '100%' }}>
             <Box p={3}>
               <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
@@ -611,13 +641,15 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                 flex: '1 1 0%',
                 padding: '8px 12px'
               }}>
-              <DocumentPreview
-                documents={documentById}
-                activeDocument={activeDocument}
-                setActiveDocument={setActiveDocument}
-                activeCustomerSlotItem={activeCustomerSlotItem}
-                setCustomerDocumentList={setCustomerDocumentList}
-              />
+              {activeCustomerSlotItem && (
+                <DocumentPreview
+                  documents={documentById}
+                  activeDocument={activeDocument}
+                  setActiveDocument={setActiveDocument}
+                  activeCustomerSlotItem={activeCustomerSlotItem}
+                  setCustomerDocumentList={setCustomerDocumentList}
+                />
+              )}
             </Box>
           </Stack>
         </Panel>
@@ -645,11 +677,11 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
             </Stack>
           ) : null}
 
-          {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
+          {/* {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
             <>
               <CustomerDoc name={activeDragItemData?.name} />
             </>
-          ) : null}
+          ) : null} */}
           {activeDragItemData && activeDragItemData.type === 'documentPreviewSortingGrid' ? (
             <>
               <div style={{ width: '40px', height: '40px' }}>

@@ -3,7 +3,7 @@ import { Box, Popper, Stack, Tooltip, Typography } from '@mui/material';
 import moment from 'moment';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 function OfferBox({
   activeOffer,
@@ -14,6 +14,7 @@ function OfferBox({
 }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const route = useRouter();
+  const [updatedOffers, setUpdatedOffer] = useState([]);
 
   const changeOffer = (row) => {
     setAnchorEl(null);
@@ -27,6 +28,25 @@ function OfferBox({
 
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popper' : undefined;
+
+  const moveActiveToTop = (arr, activeId) => {
+    if (!arr || !activeId) return arr;
+
+    const index = arr.findIndex((item) => item.id === activeId);
+
+    if (index === -1) return arr; // not found
+
+    const updated = [...arr];
+    const [selected] = updated.splice(index, 1);
+    updated.unshift(selected);
+
+    return updated;
+  };
+
+  useEffect(() => {
+    let update = moveActiveToTop(offers, activeOffer);
+    setUpdatedOffer(update);
+  }, [activeOffer]);
   return (
     <>
       <Box
@@ -35,12 +55,13 @@ function OfferBox({
         id={activeOffer ? activeOffer : 'no_active_offer'}>
         <OfferDetails details={activeOfferDetails} />
       </Box>
+
       <Popper id={id} open={open} anchorEl={anchorEl} placement="bottom-start">
         <Box className="offer_poper">
-          {offers &&
-            Array.isArray(offers) &&
-            offers.length > 0 &&
-            offers.map((row, i) => {
+          {updatedOffers &&
+            Array.isArray(updatedOffers) &&
+            updatedOffers.length > 0 &&
+            updatedOffers.map((row, i) => {
               return (
                 <Box
                   className={
@@ -48,7 +69,7 @@ function OfferBox({
                   }
                   onClick={() => changeOffer(row)}>
                   <Stack direction={'column'} gap={4}>
-                    <Stack direction={'row'} justify={'space-between'}>
+                    <Stack direction={'row'} justifyContent={'space-between'}>
                       <Box>
                         <Stack
                           direction={'row'}
@@ -96,7 +117,6 @@ function OfferBox({
                         <Typography
                           fontWeight={400}
                           fontSize={'11px'}
-                          mb={2}
                           style={{
                             color: 'var(--mantine-color-grey-3)'
                           }}>
@@ -141,7 +161,6 @@ function OfferBox({
                         <Typography
                           fontWeight={400}
                           fontSize={'11px'}
-                          mb={2}
                           style={{
                             color: 'var(--mantine-color-grey-3)'
                           }}>
@@ -155,7 +174,6 @@ function OfferBox({
                         <Typography
                           fontWeight={400}
                           fontSize={'11px'}
-                          mb={2}
                           style={{
                             color: 'var(--mantine-color-grey-3)'
                           }}>
@@ -169,7 +187,6 @@ function OfferBox({
                         <Typography
                           fontWeight={400}
                           fontSize={'11px'}
-                          mb={2}
                           style={{
                             color: 'var(--mantine-color-grey-3)'
                           }}>

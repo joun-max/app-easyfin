@@ -7,10 +7,30 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background: rgb(245, 245, 245);
 
   .outlet_body {
     border-top: 1px solid #e0e0e0;
     height: 100%;
+
+    .seperator:focus-visible {
+      outline: unset !important;
+      // background: rgba(0, 107, 110, 0.25);
+    }
+    .seperator:hover {
+      outline: unset !important;
+      background: rgba(0, 107, 110, 0.25);
+    }
+    .seperator {
+      width: 5px;
+      flex-shrink: 0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      background: transparent;
+    }
 
     .catelog_icon {
       width: 22px;
@@ -147,10 +167,6 @@
         align-items: center;
       }
       .document_slot_items {
-        border: 1px dotted #e0e0e0;
-        border-radius: 4px;
-        padding: 8px 16px;
-
         border: 2px dashed rgb(224, 224, 224);
         border-radius: 8px;
         min-height: 40px;
@@ -290,6 +306,10 @@
     }
   }
 
+  .outlet_header {
+    background: rgb(255, 255, 255);
+  }
+
   .header_main-flex {
     display: flex;
     flex-direction: row;
@@ -359,5 +379,26 @@
       background: rgb(255, 195, 195);
       border: 1px solid rgb(250, 90, 90);
     }
+  }
+  .customer_doc_main_box {
+    border: 1px solid rgb(224, 224, 224);
+    border-radius: 7px;
+    margin-bottom: 5px;
+    background: rgb(255, 255, 255);
+    cursor: grab;
+  }
+  .customer_doc_main_box.active {
+    border: 1px solid rgb(0, 107, 110);
+    border-radius: 7px;
+    margin-bottom: 5px;
+    background: rgb(230, 242, 242);
+    cursor: grab;
+  }
+  .box_items {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 9px;
   }
 }

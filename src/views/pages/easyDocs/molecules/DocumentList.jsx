@@ -27,7 +27,8 @@ import { usePrevious } from '@/hooks/usePrevious';
 import {
   setPageDocuments,
   setDocumentListLoading,
-  setFetchLoading
+  setFetchLoading,
+  decrementTotalDocCount
 } from '@/redux/slices/documentSlice';
 import DocumentRow from './DocumentRow';
 // import {
@@ -197,6 +198,7 @@ export default function DocumentList({
             return category;
           })
         );
+        dispatch(decrementTotalDocCount(1));
         setActiveCustomerSlotItem(null);
       } else {
         toast.error(res?.data?.error?.message || 'Failed to delete document slot');
@@ -375,17 +377,15 @@ export default function DocumentList({
                 </Box>
               )}
               {items && Array.isArray(items) && items.length > 0 && (
-                <Box className="document_slot_items">
-                  <DocumentRow
-                    groupItem={items}
-                    clickHandler={clickHandler}
-                    active={activeCustomerSlotItem}
-                    activeDragItem={activeDragItem}
-                    removeSlotItem={removeSlotItem}
-                    type={groupKey}
-                    overId={overId}
-                  />
-                </Box>
+                <DocumentRow
+                  groupItem={items}
+                  clickHandler={clickHandler}
+                  active={activeCustomerSlotItem}
+                  activeDragItem={activeDragItem}
+                  removeSlotItem={removeSlotItem}
+                  type={groupKey}
+                  overId={overId}
+                />
               )}
             </Collapse>
           </Box>

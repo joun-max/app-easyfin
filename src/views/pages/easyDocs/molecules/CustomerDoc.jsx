@@ -19,7 +19,13 @@ import { editDocumentSlot, uploadSlotDocumentApi } from '@/services/api';
 
 import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 import { useDispatch, useSelector } from 'react-redux';
-import { setFetchLoading } from '@/redux/slices/documentSlice';
+import {
+  decrementApprovedDocCount,
+  decrementRejectedDocCount,
+  incrementApprovedDocCount,
+  incrementRejectedDocCount,
+  setFetchLoading
+} from '@/redux/slices/documentSlice';
 import { useAuth } from '@/hooks/useAuth';
 
 const CustomerDoc = ({
@@ -189,9 +195,15 @@ const CustomerDoc = ({
       setCurrentStatus(status);
       updateSlotDocument({ status });
     } else {
-      if (status === 'REJECTED' && data?.status !== 'REJECTED') {
-        setCurrentStatus(status);
-        updateSlotDocument({ status });
+      if (
+        data?.documentPages &&
+        Array.isArray(data?.documentPages) &&
+        data?.documentPages.length > 0
+      ) {
+        if (status === 'REJECTED' && data?.status !== 'REJECTED') {
+          setCurrentStatus(status);
+          updateSlotDocument({ status });
+        }
       }
     }
   };
@@ -202,6 +214,19 @@ const CustomerDoc = ({
       let res = await editDocumentSlot(data?.id, sentData); // TODO: dynamic companyid from user logging details
 
       if (res && res?.data?.success && !res?.data?.error) {
+        if (sentData?.status === 'APPROVED') {
+          dispatch(incrementApprovedDocCount(1));
+
+          if (data.status === 'REJECTED') {
+            dispatch(decrementRejectedDocCount(1));
+          }
+        }
+        if (sentData?.status === 'REJECTED') {
+          dispatch(incrementRejectedDocCount(1));
+          if (data.status === 'APPROVED') {
+            dispatch(decrementApprovedDocCount(1));
+          }
+        }
         toast.success('Updated successfully');
       } else {
         toast.error(res?.data?.error?.message || 'Failed to fetch catalog');
@@ -219,7 +244,7 @@ const CustomerDoc = ({
         <Box className="drag_handler">
           <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 48 48">
             <path
-              fill="currentColor"
+              fill="#bdbdbd"
               fillRule="evenodd"
               d="M19 10a4 4 0 1 1-8 0a4 4 0 0 1 8 0m-4 18a4 4 0 1 0 0-8a4 4 0 0 0 0 8m0 14a4 4 0 1 0 0-8a4 4 0 0 0 0 8m22-32a4 4 0 1 1-8 0a4 4 0 0 1 8 0m-4 18a4 4 0 1 0 0-8a4 4 0 0 0 0 8m0 14a4 4 0 1 0 0-8a4 4 0 0 0 0 8"
               clipRule="evenodd"></path>
@@ -238,21 +263,21 @@ const CustomerDoc = ({
             <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 512 512">
               <path
                 fill="none"
-                stroke="currentColor"
+                stroke="#006B6E"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={32}
                 d="M208 64h66.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62V432a48 48 0 0 1-48 48H192a48 48 0 0 1-48-48V304"></path>
               <path
                 fill="none"
-                stroke="currentColor"
+                stroke="#006B6E"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={32}
                 d="M288 72v120a32 32 0 0 0 32 32h120"></path>
               <path
                 fill="none"
-                stroke="currentColor"
+                stroke="#006B6E"
                 strokeLinecap="round"
                 strokeMiterlimit={10}
                 strokeWidth={32}
@@ -262,13 +287,13 @@ const CustomerDoc = ({
             <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 512 512">
               <path
                 fill="none"
-                stroke="currentColor"
+                stroke="#006B6E"
                 strokeLinejoin="round"
                 strokeWidth={32}
                 d="M416 221.25V416a48 48 0 0 1-48 48H144a48 48 0 0 1-48-48V96a48 48 0 0 1 48-48h98.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62Z"></path>
               <path
                 fill="none"
-                stroke="currentColor"
+                stroke="#006B6E"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={32}

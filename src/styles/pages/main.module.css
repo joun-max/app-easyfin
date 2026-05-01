@@ -213,10 +213,10 @@
       padding: 5px;
     }
     img.shadow {
-      box-shadow: 0 0px 5px 1px var(--mantine-color-grey-2);
+      box-shadow: 0 0px 5px 1px #e5e7eb;
     }
     img.selected {
-      box-shadow: 0 0px 3px 2px var(--mantine-color-brand-3);
+      box-shadow: 0 0px 3px 2px #66b2e8;
     }
   }
 }

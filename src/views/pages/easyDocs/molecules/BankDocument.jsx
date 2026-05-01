@@ -5,6 +5,14 @@ import { fetchBankDocumentsList, postBankDocumentsStatus } from '@/services/api'
 import { useRouter } from 'next/router';
 import { useParams, useSearchParams } from 'next/navigation';
 import { toast } from 'react-toastify';
+import { useDispatch } from 'react-redux';
+import {
+  decrementConfirmBank,
+  incrementConfirmBank,
+  setBankReqiredCount,
+  totalConfirmCountBank,
+  totalCountBank
+} from '@/redux/slices/documentSlice';
 
 const options = {
   attributes: {
@@ -24,6 +32,7 @@ function BankDocument({ activeOffer }) {
   const [loadingMap, setLoadingMap] = useState({});
   const [documents, setDocuments] = useState(null);
   const [bankloading, setBankdocLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const handleSelectCategory = (type) => {
     setActiveCategory((prev) => ({ ...prev, [type]: !prev[type] }));
@@ -43,6 +52,22 @@ function BankDocument({ activeOffer }) {
       let res = await fetchBankDocumentsList(params?.id, data);
       if (res && res.data?.success) {
         setDocuments(res?.data?.data?.bankDocumentList);
+        const values = Object.values(res?.data?.data?.bankDocumentList);
+
+        const totalItems = values.reduce((acc, v) => acc + (v.data?.length || 0), 0);
+
+        const totalApproved = values.reduce(
+          (acc, v) => acc + (v.data?.filter((d) => d.status === true).length || 0),
+          0
+        );
+
+        dispatch(
+          setBankReqiredCount({
+            confirmed: totalApproved,
+            total: totalItems
+          })
+        );
+
         // toast.success('Bank Documents successfully fetched');
 
         return true;
@@ -75,6 +100,11 @@ function BankDocument({ activeOffer }) {
       if (res && res.data?.success) {
         setDocuments((prev) => {
           const updated = { ...prev };
+          if (newStatus) {
+            dispatch(incrementConfirmBank(1));
+          } else {
+            dispatch(decrementConfirmBank(1));
+          }
 
           updated[ids].data = updated[ids].data.map((doc) =>
             doc.code === item.code ? { ...doc, status: newStatus } : doc
