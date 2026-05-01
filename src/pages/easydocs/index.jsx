@@ -282,7 +282,7 @@ const EasyBaufi = ({ back }) => {
     <>
       <Box
         position={'relative'}
-        sx={{ width: { xs: '100%', sm: '100%', md: '450px' }, alignSelf: 'flex-start' }}>
+        sx={{ width: { xs: '100%', sm: '100%', md: '100%' }, alignSelf: 'flex-start' }}>
         <Box
           sx={{
             border: '1px solid #c1c1c1',
@@ -317,11 +317,12 @@ const EasyBaufi = ({ back }) => {
             open={open}
             anchorEl={anchorEl}
             placement="bottom-start"
-            sx={{ width: { xs: '90%', sm: '90%', md: '442px' }, zIndex: 1111 }}>
+            disablePortal
+            sx={{ width: { xs: '98%', sm: '98%', md: '98%' }, zIndex: 1111 }}>
             <Box
               sx={{
-                mt: 3,
-                ml: '-9px',
+                mt: '10px',
+                ml: '-8px',
                 borderRadius: '3px',
                 bgcolor: 'background.paper',
                 boxShadow: '0 6px 12px 0 #d7d7d7'
@@ -504,7 +505,7 @@ const EasyCredit = ({ back }) => {
     <>
       <Box
         position={'relative'}
-        sx={{ width: { xs: '100%', sm: '100%', md: '450px' }, alignSelf: 'flex-start' }}>
+        sx={{ width: { xs: '100%', sm: '100%', md: '100%' }, alignSelf: 'flex-start' }}>
         <Box
           sx={{
             border: '1px solid #c1c1c1',
@@ -539,11 +540,12 @@ const EasyCredit = ({ back }) => {
             open={open}
             anchorEl={anchorEl}
             placement="bottom-start"
-            sx={{ width: { xs: '90%', sm: '90%', md: '442px' }, zIndex: 1111 }}>
+            disablePortal
+            sx={{ width: { xs: '98%', sm: '98%', md: '98%' }, zIndex: 1111 }}>
             <Box
               sx={{
-                mt: 3,
-                ml: '-9px',
+                mt: '10px',
+                ml: '-8px',
                 borderRadius: '3px',
                 bgcolor: 'background.paper',
                 boxShadow: '0 6px 12px 0 #d7d7d7'
