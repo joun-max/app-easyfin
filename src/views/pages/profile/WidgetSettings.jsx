@@ -18,7 +18,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
 import WidgetGeneration from './WidgetGeneration';
 
-function WidgetSettings({ permissions, role }) {
+function WidgetSettings({ permissions }) {
   const [widgetPermission, setWidgetPermission] = React.useState(
     permissions?.enableInvitePartner || null
   );
@@ -26,7 +26,7 @@ function WidgetSettings({ permissions, role }) {
   const [saveLoading, setSaveLoading] = useState(false);
   const [widgts, setWidgets] = useState(permissions?.widgets || []);
   React.useEffect(() => {
-    setWidgetPermission(permissions?.enableWidget || false);
+    setWidgetPermission(permissions?.enableWidget);
     setWidgets(permissions?.widgets || false);
   }, [permissions]);
 
@@ -77,7 +77,7 @@ function WidgetSettings({ permissions, role }) {
             <Translations text="PARTNER.WIDGET_PERMISSION" />
           </Typography>
           <Box>
-            {widgetPermission !== null ? (
+            {widgetPermission !== null && widgetPermission !== undefined ? (
               <ToggleButtonGroup
                 size="small"
                 value={widgetPermission}

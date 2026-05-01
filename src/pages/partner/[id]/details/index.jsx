@@ -44,6 +44,7 @@ function Index({ role }) {
   const divRef = useRef();
   const [anchorEl, setAnchorEl] = React.useState({});
   const [ProfileNotFound, setProfileNotFound] = useState(false);
+  const [reload, setReload] = useState(false);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -347,7 +348,13 @@ function Index({ role }) {
         </Stack>
 
         <ErrorBoundary>
-          <NewDetails user={userData} loading={loading} role={userRoleDetails} />
+          <NewDetails
+            user={userData}
+            loading={loading}
+            role={userRoleDetails}
+            setUserRoleDetails={setUserRoleDetails}
+            reload={setReload}
+          />
         </ErrorBoundary>
         <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
           <CircularProgress />
