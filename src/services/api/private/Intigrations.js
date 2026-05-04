@@ -371,3 +371,31 @@ export const massImportApi = (id, data) => {
       return err.response;
     });
 };
+export const blaudirektAccountAdd = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/blaudirect/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
+export const ValidateblaudirektJSON = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/blaudirekt/vadidate`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
