@@ -399,3 +399,31 @@ export const ValidateblaudirektJSON = (data) => {
       return err.response;
     });
 };
+export const blauDirektAccountList = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/blaudirekt/list`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
+export const removeIntegrationApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/integrations/${id}/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err.response;
+    });
+};
