@@ -127,6 +127,7 @@ function LoanApplication({ id }) {
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
   const [loanBasicInfo, setLoanBasicInfo] = useState({});
   const [notes, setNotes] = useState(null);
+  const [appError, setAppError] = useState(false);
 
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
@@ -256,6 +257,12 @@ function LoanApplication({ id }) {
             setLoading(false);
           }, 1500);
         } else {
+          console.log('FAILED TO FETCH APPLICATION DATA', res);
+          if (res && !res.success && res?.data?.error?.code) {
+            if (res?.data?.error?.code === 'INVALID_ID') {
+              setAppError(true);
+            }
+          }
           setLoading(false);
 
           toast.error('Somthing went wrong', {
@@ -583,7 +590,32 @@ function LoanApplication({ id }) {
       toast.error(error);
     }
   };
+  console.log('LOAGIND', loading, appError);
+  if (loading) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center">
+        <CircularProgress />
+      </Stack>
+    );
+  }
 
+  if (!loading && appError) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center">
+        <Typography variant="h6">
+          <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+        </Typography>
+      </Stack>
+    );
+  }
   return (
     <>
       <Grid container spacing={4}>
@@ -1235,7 +1267,7 @@ function LoanApplication({ id }) {
             </Box>
           </Stack>
           <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
-          
+
           <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
         </Grid>
       </Grid>

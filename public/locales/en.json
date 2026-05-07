@@ -338,6 +338,7 @@
     "PARTNER_STATUS_FAILED": "Failed to change partner status"
   },
   "APPLICANT_FORM": {
+    "INVALID_ID_PAGE": "The requested application could not be found",
     "BASIC_INFORMATION": "Basic information",
     "SALUTATION": "Salutation",
     "FIRST_NAME": "First name",
@@ -911,6 +912,7 @@
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Permission for partner to register their company",
     "PARTNER_INVITE_PERMISSION": "Permission for partner to invite it's own partners",
+    "PARTNER_SWITCH_ACCOIUNT_PERMISSION": "Permission for partner to switch to their sub-partner account",
     "SSO_PERMISSION": "Permission for partner to use integration SSO service",
     "WIDGET_PERMISSION": "Enable widget generation for partner",
     "BALUDIRKET_PERMISSION": "Enable blaudirket permission"
@@ -1451,6 +1453,8 @@
       "NO_MAIN_RESIDENCE": "No main residence",
       "DATE_OF_BIRTH": "Date of birth",
       "NO_DATE_OF_BIRTH": "No date of birth",
+      "NO_DATE_OF_ORIGIN": "No date of origin",
+      "LEGAL_FORM": "Legal form",
       "PROFESSION": "Profession",
       "NO_PROFESSION": "No profession",
       "NATIONALITY": "Nationality",
