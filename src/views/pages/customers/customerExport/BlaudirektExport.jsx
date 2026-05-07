@@ -1,9 +1,28 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { blauDirektAccountList, BlauDirektExport } from '@/services/api/private/Intigrations';
+import { FormControl, MenuItem, Select, Skeleton, Typography } from '@mui/material';
+import { toast } from 'react-toastify';
+import * as yup from 'yup';
+import { useFormik } from 'formik';
+import Translations from '@/layouts/components/Translations';
 
 function BlaudirektExport({ customerId }) {
   const [loading, setLoading] = useState(true);
   const [intigrationAccounts, setIntigrationAccounts] = useState([]);
+
+  const validateShema = yup.object().shape({
+    integration: yup.string().required(<Translations text="ERRORS.REQUIRED_FIELD" />)
+  });
+
+  const formik = useFormik({
+    initialValues: {
+      integration: ''
+    },
+    validationSchema: validateShema,
+    onSubmit: (values) => {
+      exportCustomer(values?.integration);
+    }
+  });
 
   const getAccounts = async () => {
     try {
@@ -20,10 +39,14 @@ function BlaudirektExport({ customerId }) {
       setLoading(false);
     }
   };
-  const exportCustomer = async () => {
+
+  useEffect(() => {
+    getAccounts();
+  }, []);
+  const exportCustomer = async (integrationId) => {
     try {
       setLoading(true);
-      let res = await BlauDirektExport(props.id);
+      let res = await BlauDirektExport(integrationId, customerId);
       if (res && res.success) {
         toast.success('Successfully exported the customer data');
       } else {
@@ -44,7 +67,28 @@ function BlaudirektExport({ customerId }) {
     }
   };
 
-  return <div>BlaudirektExport</div>;
+  return (
+    <>
+      <form>
+        <FormControl fullWidth>
+          <Typography as="label" className="form-label">
+            Integrations
+          </Typography>
+          {loading ? (
+            <Skeleton variant="rectangular" width="100%" height={40} animation="wave" />
+          ) : (
+            <Select name="integration">
+              {intigrationAccounts.map((account) => (
+                <MenuItem key={account.id} value={account.id}>
+                  {account.name}
+                </MenuItem>
+              ))}
+            </Select>
+          )}
+        </FormControl>
+      </form>
+    </>
+  );
 }
 
 export default BlaudirektExport;
