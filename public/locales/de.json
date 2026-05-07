@@ -338,6 +338,7 @@
     "PARTNER_STATUS_FAILED": "Änderung des Partnerstatus fehlgeschlagen"
   },
   "APPLICANT_FORM": {
+    "INVALID_ID_PAGE": "Die angeforderte Bewerbung wurde nicht gefunden",
     "BASIC_INFORMATION": "Basis Informationen",
     "SALUTATION": "Anrede",
     "FIRST_NAME": "Vorname",
@@ -910,6 +911,7 @@
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
     "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen",
+    "PARTNER_SWITCH_ACCOIUNT_PERMISSION": "Berechtigung für Partner, auf ihr Unterpartnerkonto zu wechseln",
     "SSO_PERMISSION": "Erlaubnis für Partner zur Nutzung des Integrations-SSO-Dienstes",
     "WIDGET_PERMISSION": "Widget-Generierung für Partner aktivieren",
     "BALUDIRKET_PERMISSION": "blaudirket-Berechtigung aktivieren"
@@ -1466,6 +1468,8 @@
       "NO_MAIN_RESIDENCE": "Kein Hauptwohnsitz",
       "DATE_OF_BIRTH": "Geburtsdatum",
       "NO_DATE_OF_BIRTH": "Kein Geburtsdatum",
+      "NO_DATE_OF_ORIGIN": "Kein Entstehungsdatum",
+      "LEGAL_FORM": "Rechtsform",
       "PROFESSION": "Beruf",
       "NO_PROFESSION": "Kein Beruf",
       "NATIONALITY": "Staatsangehörigkeit",

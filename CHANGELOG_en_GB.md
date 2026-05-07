@@ -13,6 +13,20 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.20\] - 2026-05-07
+
+### Changes
+
+- Partner filter added on customer list
+- Impersonation permission setting on partner added
+
+### Fixed
+
+- Customer overview for business type
+- Cstomer loan application id undefined fixed
+
+---
+
 ## \[1.0.19\] - 2026-04-30
 
 ### Changes
