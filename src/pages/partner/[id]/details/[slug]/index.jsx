@@ -33,7 +33,7 @@ import { AclSubjectEnum } from '@/configs/acl';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 function Index() {
-  const { setUser, setImpersonated } = useAuth();
+  const { user, setUser, setImpersonated } = useAuth();
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
   const [userData, setUserData] = useState(null);
