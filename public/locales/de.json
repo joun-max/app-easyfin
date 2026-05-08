@@ -997,7 +997,7 @@
     "SCOPE_MUST_ARRAY": "scope muss ein Array sein",
     "CREATE_AT_VALID": "create_at muss ein gültiges Datum sein",
     "EXPIRE_AT_VALID": "expires_at muss ein gültiges Datum sein",
-    "JSON_VALIDATION_ERROR":"JSON-Validierungsfehler"
+    "JSON_VALIDATION_ERROR": "JSON-Validierungsfehler"
   },
   "LEAD": {
     "LEAD_TYPE": "Bleiart",
@@ -1660,7 +1660,10 @@
   },
   "INTEGRATION": {
     "TITLE": "Integrationen",
-    "EXPORT": "Export"
+    "EXPORT": "Exportieren",
+    "SELECT_INTEGRATION": "Integrationen auswählen",
+    "COMPANY": "Firma",
+    "LEGAL_FORM": "Rechtsform"
   },
   "LOAN_APPLICATION": {
     "EXPORT_TO_EUROPACE": "Zu Europace exportieren",

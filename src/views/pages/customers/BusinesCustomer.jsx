@@ -124,7 +124,7 @@ const BusinesCustomer = ({ partners, tree }) => {
       <Grid container spacing={4}>
         <Grid item xs={12} sm={6}>
           <Typography as="label" variant="label2">
-            Rechtsform
+            <Translations text="INTEGRATION.LEGAL_FORM" />
           </Typography>
           <FormControl
             fullWidth

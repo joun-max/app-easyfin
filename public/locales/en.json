@@ -1661,7 +1661,10 @@
   },
   "INTEGRATION": {
     "TITLE": "Integrations",
-    "EXPORT": "Export"
+    "EXPORT": "Export",
+    "SELECT_INTEGRATION": "Select integration",
+    "COMPANY": "Company",
+    "LEGAL_FORM": "Legal form"
   },
   "LOAN_APPLICATION": {
     "EXPORT_TO_EUROPACE": "Export to Europace",

@@ -225,7 +225,7 @@ export const EuropaceLogin = (id) => {
     .catch((err) => err.response);
 };
 
-export const BlauDirektExport = (id) => {
+export const BlauDirektExport = (integrationId, customerId) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -233,7 +233,11 @@ export const BlauDirektExport = (id) => {
     }
   };
   return api
-    .post(`${configs.api}/integrations/blaudirekt/customer/${id}/export`, {}, options)
+    .post(
+      `${configs.api}/integrations/${integrationId}/blaudirekt/customer/${customerId}/export`,
+      {},
+      options
+    )
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -295,7 +299,7 @@ export const PC24ImportCustomer = (id, data) => {
       return err;
     });
 };
-export const BDImportCustomer = (id, customerId) => {
+export const BDImportCustomer = (integrationId, customerId) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -303,14 +307,14 @@ export const BDImportCustomer = (id, customerId) => {
     }
   };
   return api
-    .get(`${configs.api}/integrations/blaudirekt/${customerId}/import`, options)
+    .get(`${configs.api}/integrations/${integrationId}/blaudirekt/${customerId}/import`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
     });
 };
 
-export const BdSearchCustomer = (text) => {
+export const BdSearchCustomer = (integrationId, text) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -318,7 +322,10 @@ export const BdSearchCustomer = (text) => {
     }
   };
   return api
-    .get(`${configs.api}/integrations/blaudirekt/customer/search?text=${text}`, options)
+    .get(
+      `${configs.api}/integrations/${integrationId}/blaudirekt/customer/search?text=${text}`,
+      options
+    )
     .then((res) => res.data)
     .catch((err) => {
       return err;
