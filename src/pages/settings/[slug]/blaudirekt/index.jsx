@@ -156,9 +156,9 @@ function Index() {
           </Typography>
         </Stack>
       ) : (
-        <Grid container spacing={2} mt={1}>
+        <Stack direction={'row'} alignItems={'center'} gap={4} flexWrap={'wrap'}>
           {intigrationAccounts.map((account) => (
-            <Grid item xs={12} md={6} lg={4} key={account.id}>
+            <Box key={account.id}>
               <TokenInfo
                 id={account?._id}
                 data={account.serviceJson}
@@ -167,9 +167,9 @@ function Index() {
                 edit={editIntegration}
                 removeLoading={removeLoading}
               />
-            </Grid>
+            </Box>
           ))}
-        </Grid>
+        </Stack>
       )}
 
       <MuiDrawer open={accountModal} onClose={handleModalClose}>
@@ -353,6 +353,12 @@ const BlauDirektForm = ({ close, setReload, activeIntegration }) => {
             onChange={formik.handleChange}
             error={formik.touched.json && Boolean(formik.errors.json)}
             helperText={formik.errors.json || t('SETTINGS.PASTE_JSON-HERE')}
+            placeholder='{
+    "version": "**",
+    "id": "**************",
+    "issuer": "**************",
+    "token_endpoint": "**************",
+    "audience": "**************"}'
             sx={{
               '& .MuiInputBase-root.Mui-disabled': {
                 backgroundColor: '#f5f5f5', // light grey background
@@ -423,19 +429,16 @@ function validateBlauDirektPayload(body) {
     errors.push({ field, message });
   };
 
-  // ✅ Top-level required
   requiredFields.forEach((field) => {
     if (body[field] === undefined || body[field] === null) {
       addError(field, `${field} ${t('SETTINGS.IS_REQUIRED')}`);
     }
   });
 
-  // ✅ scope validation
   if (body.scope && !Array.isArray(body.scope)) {
     addError('scope', t('SETTINGS.SCOPE_MUST_ARRAY'));
   }
 
-  // ✅ JWK validation
   const jwkFields = ['kid', 'kty', 'crv', 'd', 'x', 'y'];
   if (body.jwk) {
     jwkFields.forEach((f) => {
@@ -445,7 +448,6 @@ function validateBlauDirektPayload(body) {
     });
   }
 
-  // ✅ Broker validation
   const brokerFields = ['id', 'parent_id', 'root_id', 'is_root'];
   if (body.broker) {
     brokerFields.forEach((f) => {
@@ -455,12 +457,10 @@ function validateBlauDirektPayload(body) {
     });
   }
 
-  // ✅ Client validation
   if (!body.client?.id) {
     addError('client.id', `client.id ${t('SETTINGS.IS_REQUIRED')}`);
   }
 
-  // ✅ Date validation
   if (body.create_at && isNaN(Date.parse(body.create_at))) {
     addError('create_at', t('SETTINGS.CREATE_AT_VALID'));
   }
@@ -484,121 +484,116 @@ function TokenInfo({ id, data, name, remove, removeLoading, edit }) {
   return (
     <Card
       sx={{
-        p: 2.5,
         borderRadius: 3,
         boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
-        maxWidth: 420
+        width: 400,
+        height: '260px'
       }}>
-      <Stack spacing={2}>
+      <Stack
+        spacing={2}
+        sx={{
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          height: 'inherit',
+          p: 2.5
+        }}>
         {/* Header */}
-        <Stack
-          direction={'row'}
-          justifyContent="space-between"
-          alignItems="center"
-          sx={{ marginBottom: '.75rem !important' }}>
-          <Typography fontWeight={600} fontSize={16}>
-            {name}
-          </Typography>
-          <Stack direction={'row'} justifyContent="space-between" alignItems="center">
-            <IconButton color="primary" onClick={() => edit(id)}>
-              <svg xmlns="http://www.w3.org/2000/svg" width={15} height={15} viewBox="0 0 24 24">
-                <g
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}>
-                  <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
-                  <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
-                </g>
-              </svg>
-            </IconButton>
-            <IconButton color="error" onClick={() => remove(id)} disabled={removeLoading}>
-              {removeLoading ? (
-                <CircularProgress size={14} />
-              ) : (
+        <Box>
+          <Stack
+            direction={'row'}
+            justifyContent="space-between"
+            alignItems="center"
+            sx={{ marginBottom: '.75rem !important' }}>
+            <Typography fontWeight={600} fontSize={16}>
+              {name}
+            </Typography>
+            <Stack direction={'row'} justifyContent="space-between" alignItems="center">
+              <IconButton color="primary" onClick={() => edit(id)}>
                 <svg xmlns="http://www.w3.org/2000/svg" width={15} height={15} viewBox="0 0 24 24">
-                  <path
+                  <g
                     fill="none"
                     stroke="currentColor"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                    strokeWidth={2}>
+                    <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"></path>
+                    <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3"></path>
+                  </g>
                 </svg>
-              )}
-            </IconButton>
+              </IconButton>
+              <IconButton color="error" onClick={() => remove(id)} disabled={removeLoading}>
+                {removeLoading ? (
+                  <CircularProgress size={14} />
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={15}
+                    height={15}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                  </svg>
+                )}
+              </IconButton>
+            </Stack>
           </Stack>
-        </Stack>
 
-        {/* Version */}
-        <Stack direction="row" justifyContent="space-between">
-          <Typography color="text.secondary" variant="label2">
-            Version
-          </Typography>
-          <Chip label={data.version} size="small" />
-        </Stack>
+          {/* Version */}
+          <Stack direction="row" justifyContent="space-between" mb={3}>
+            <Typography color="text.secondary" variant="label2">
+              Version
+            </Typography>
+            <Chip label={data.version} size="small" />
+          </Stack>
 
-        {/* Issuer */}
-        {/* <Box>
-          <Typography color="text.secondary" mb={0.5}>
-            Issuer
-          </Typography>
+          {/* Sub */}
+          <Stack direction="row" justifyContent="space-between" mb={3}>
+            <Typography color="text.secondary" variant="label2">
+              Broker id
+            </Typography>
+            <Typography fontWeight={500}>{data?.broker?.id}</Typography>
+          </Stack>
 
-          <Stack direction="row" alignItems="center" spacing={1}>
-            <Typography
-              variant="body2"
-              sx={{
-                wordBreak: 'break-all',
-                fontFamily: 'monospace',
-                fontSize: 12
-              }}>
-              {data.issuer}
+          {/* Scope */}
+          <Box>
+            <Typography color="text.secondary" mb={1} variant="label2">
+              Scope
+            </Typography>
+
+            <Stack direction="row" flexWrap="wrap" gap={1}>
+              {visibleScopes.map((item, i) => (
+                <Chip key={i} label={item} size="small" variant="outlined" />
+              ))}
+            </Stack>
+
+            {data.scope.length > 2 && (
+              <Button
+                size="small"
+                onClick={() => setShowAll(!showAll)}
+                sx={{ textTransform: 'none', mt: 1 }}>
+                {showAll ? 'Show Less' : 'Show More'}
+              </Button>
+            )}
+          </Box>
+        </Box>
+        <Box>
+          <Divider sx={{ borderColor: '#9f9e9e' }} />
+
+          {/* Expiry */}
+          <Stack direction="row" justifyContent="space-between">
+            <Typography color="text.secondary" variant="label2">
+              Expires
+            </Typography>
+            <Typography fontWeight={500} variant="label4">
+              {new Date(data.expires_at).toLocaleString()}
             </Typography>
           </Stack>
-        </Box> */}
-
-        {/* Sub */}
-        <Stack direction="row" justifyContent="space-between">
-          <Typography color="text.secondary" variant="label2">
-            Broker id
-          </Typography>
-          <Typography fontWeight={500}>{data?.broker?.id}</Typography>
-        </Stack>
-
-        {/* Scope */}
-        <Box>
-          <Typography color="text.secondary" mb={1} variant="label2">
-            Scope
-          </Typography>
-
-          <Stack direction="row" flexWrap="wrap" gap={1}>
-            {visibleScopes.map((item, i) => (
-              <Chip key={i} label={item} size="small" variant="outlined" />
-            ))}
-          </Stack>
-
-          {data.scope.length > 2 && (
-            <Button
-              size="small"
-              onClick={() => setShowAll(!showAll)}
-              sx={{ textTransform: 'none', mt: 1 }}>
-              {showAll ? 'Show Less' : 'Show More'}
-            </Button>
-          )}
         </Box>
-
-        <Divider sx={{ borderColor: '#9f9e9e' }} />
-
-        {/* Expiry */}
-        <Stack direction="row" justifyContent="space-between">
-          <Typography color="text.secondary" variant="label2">
-            Expires
-          </Typography>
-          <Typography fontWeight={500} variant="label4">
-            {new Date(data.expires_at).toLocaleString()}
-          </Typography>
-        </Stack>
       </Stack>
     </Card>
   );
