@@ -157,14 +157,7 @@ function BusinessCustomerOverview({ overview, isMainaddress, handleEditOpen }) {
               {overview?.data?.legalForm ? overview?.data?.legalForm : '-'}
             </Typography>
           </Box>
-          <Box mb={6}>
-            <Typography>
-              <Translations text="CUSTOMERS.OVERVIEW.NATIONALITY" />:
-            </Typography>
-            <Typography variant="h6">
-              {overview?.data?.nationality && getCountryName(overview?.data?.nationality, 2)}
-            </Typography>
-          </Box>
+
           <Box>
             <Box sx={{ display: 'flex', justifyContent: 'end' }}>
               <Button variant="outlined" onClick={handleEditOpen}>

@@ -11,7 +11,8 @@ export default function CustomerAutoComplete({
   handleSelect,
   customerSearchShow,
   selectedBDCustomer,
-  isSubmitted
+  isSubmitted,
+  integrationId
 }) {
   const [open, setOpen] = useState(false);
   const [options, setOptions] = useState([]);
@@ -30,7 +31,7 @@ export default function CustomerAutoComplete({
 
         setLoading(true);
         try {
-          let res = await BdSearchCustomer(value);
+          let res = await BdSearchCustomer(integrationId, value);
           if (res && res.success) {
             if (res?.data?.data && Array.isArray(res?.data?.data)) {
               setOptions(res?.data?.data || []);

@@ -48,6 +48,7 @@ import configs from '@/configs/config';
 import GernalCustomerOverview from '@/views/pages/customers/GernalCustomerOverview';
 import BusinessCustomerOverview from '@/views/pages/customers/BusinessCustomerOverview';
 import OverViewSkeleton from '@/views/pages/customers/OverViewSkeleton';
+import BusinerCustomerEdit from '@/views/pages/customers/BusinerCustomerEdit';
 
 function Overview(props) {
   const dispatch = useDispatch();
@@ -578,7 +579,6 @@ function Overview(props) {
           <Translations text="CUSTOMERS.OVERVIEW.TITLE" />
         </Typography>
         <Box sx={{ border: '1px solid #ccc', borderRadius: '4px' }}>
-          {console.log('OVERVIEW', overview)}
           {(!overview || Object.keys(overview).length === 0) && <OverViewSkeleton />}
           {overview?.data?.['@type'] === 'GENERAL' && (
             <GernalCustomerOverview
@@ -728,7 +728,7 @@ function Overview(props) {
             close={handleEdiClose}
           />
         ) : (
-          <EditOverview
+          <BusinerCustomerEdit
             type="BUSINESS"
             data={overview}
             address={isMainaddress}

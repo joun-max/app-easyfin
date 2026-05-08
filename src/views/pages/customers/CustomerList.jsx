@@ -508,22 +508,6 @@ const CustomerList = () => {
             <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
             <Translations text="COMMON.ADD_NEW" />
           </Button>
-
-          <MuiDrawer open={opendSideBar} onClose={handleClosedSideBar}>
-            <Stack direction={'row'} alignItems={'center'}>
-              <Box>
-                <Typography as="p" variant="h6">
-                  <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
-                </Typography>
-              </Box>
-              <Box ml="auto">
-                <CloseBtn close={handleClosedSideBar} />
-              </Box>
-            </Stack>
-            <Box mt={10}>
-              <CustomerImported reload={setReload} />
-            </Box>
-          </MuiDrawer>
         </Box>
       </Stack>
 
@@ -1361,7 +1345,21 @@ const CustomerList = () => {
         primaryBtnText={'WEITER'}
         action={() => deleteCustomer(activeRow?._id)}
       />
-
+      <MuiDrawer open={opendSideBar} onClose={handleClosedSideBar}>
+        <Stack direction={'row'} alignItems={'center'}>
+          <Box>
+            <Typography as="p" variant="h6">
+              <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
+            </Typography>
+          </Box>
+          <Box ml="auto">
+            <CloseBtn close={handleClosedSideBar} />
+          </Box>
+        </Stack>
+        <Box mt={10}>
+          <CustomerImported reload={setReload} close={handleClosedSideBar} />
+        </Box>
+      </MuiDrawer>
       <Modal open={pc24Modal} onClose={handlePc24Close} size="large">
         <Box sx={modalStyle}>
           <Stack

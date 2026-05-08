@@ -7,6 +7,10 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 
+.layout-page-content {
+  background: #f7f7f7;
+}
+
 .ml-auto {
   margin-left: auto;
 }
