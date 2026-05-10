@@ -320,7 +320,8 @@
     "PROVIDE_FILE": "Sie müssen eine Datei bereitstellen",
     "UPLOAD_FILE": "Bitte laden Sie die Datei hoch",
     "ONLY_0_TO_100": "muss zwischen 0 und 100 liegen",
-    "BANK_UNNIQUE": "Banken sollten eindeutig sein"
+    "BANK_UNNIQUE": "Banken sollten eindeutig sein",
+    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "E-Mail erfolgreich gesendet",
@@ -337,6 +338,7 @@
     "PARTNER_STATUS_FAILED": "Änderung des Partnerstatus fehlgeschlagen"
   },
   "APPLICANT_FORM": {
+    "INVALID_ID_PAGE": "Die angeforderte Bewerbung wurde nicht gefunden",
     "BASIC_INFORMATION": "Basis Informationen",
     "SALUTATION": "Anrede",
     "FIRST_NAME": "Vorname",
@@ -909,6 +911,7 @@
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
     "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen",
+    "PARTNER_SWITCH_ACCOIUNT_PERMISSION": "Berechtigung für Partner, auf ihr Unterpartnerkonto zu wechseln",
     "SSO_PERMISSION": "Erlaubnis für Partner zur Nutzung des Integrations-SSO-Dienstes",
     "WIDGET_PERMISSION": "Widget-Generierung für Partner aktivieren",
     "BALUDIRKET_PERMISSION": "blaudirket-Berechtigung aktivieren"
@@ -978,7 +981,23 @@
     "CHOOSE_SMTP_TYPE": "Wählen Sie die SMTP-Dienste aus, die Sie verwenden möchten",
     "EASYFIN_SMTP_SERVICE": "Easyfin SMTP-Dienst",
     "POOL_SMTP_SERVICE": "Ihr SMTP-Dienst für Pools",
-    "OWN_SMTP": "Fügen Sie Ihre eigenen SMTP-Dienstdaten hinzu"
+    "OWN_SMTP": "Fügen Sie Ihre eigenen SMTP-Dienstdaten hinzu",
+    "NO_ACCOUNT_FOUND": "Es wurden keine Konten gefunden. Bitte fügen Sie ein Konto hinzu.",
+    "VALIDATING": "Überprüfen",
+    "PASTE_JSON-HERE": "Fügen Sie hier den vollständigen JSON-Code ein",
+    "SERVICE_ACCOUNT_JSON": "JSON-Datei für das Dienstkonto",
+    "INTEGRATION_NAME": "Name der Integration",
+    "VALIDATION_FAILED": "Die Validierung ist fehlgeschlagen. Bitte überprüfe deine JSON-Datei und versuche es erneut.",
+    "ACOUNT_ADDED_SUCCESSFULLY": "Konto erfolgreich hinzugefügt",
+    "FAILEDTO_ADD_ACOUNT": "Das Hinzufügen des Kontos ist fehlgeschlagen. Bitte überprüfe deine JSON-Datei und versuche es erneut.",
+    "BLAUDIREKT_INTEGRATION_ACCOUNT": "Blau Direkt-Integrationskonten",
+    "ADD_NEW_ACCOUNT": "Neues Konto hinzufügen",
+    "FAILED_TO_EDIT": "Die Bearbeitung der Integration ist fehlgeschlagen",
+    "IS_REQUIRED": "ist erforderlich",
+    "SCOPE_MUST_ARRAY": "scope muss ein Array sein",
+    "CREATE_AT_VALID": "create_at muss ein gültiges Datum sein",
+    "EXPIRE_AT_VALID": "expires_at muss ein gültiges Datum sein",
+    "JSON_VALIDATION_ERROR": "JSON-Validierungsfehler"
   },
   "LEAD": {
     "LEAD_TYPE": "Bleiart",
@@ -1449,6 +1468,8 @@
       "NO_MAIN_RESIDENCE": "Kein Hauptwohnsitz",
       "DATE_OF_BIRTH": "Geburtsdatum",
       "NO_DATE_OF_BIRTH": "Kein Geburtsdatum",
+      "NO_DATE_OF_ORIGIN": "Kein Entstehungsdatum",
+      "LEGAL_FORM": "Rechtsform",
       "PROFESSION": "Beruf",
       "NO_PROFESSION": "Kein Beruf",
       "NATIONALITY": "Staatsangehörigkeit",
@@ -1639,7 +1660,10 @@
   },
   "INTEGRATION": {
     "TITLE": "Integrationen",
-    "EXPORT": "Export"
+    "EXPORT": "Exportieren",
+    "SELECT_INTEGRATION": "Integrationen auswählen",
+    "COMPANY": "Firma",
+    "LEGAL_FORM": "Rechtsform"
   },
   "LOAN_APPLICATION": {
     "EXPORT_TO_EUROPACE": "Zu Europace exportieren",

@@ -321,7 +321,8 @@
     "PROVIDE_FILE": "You need to provide a file",
     "UPLOAD_FILE": "please upload the file",
     "ONLY_0_TO_100": "must be between 0 to 100",
-    "BANK_UNNIQUE": "Banks should be unique"
+    "BANK_UNNIQUE": "Banks should be unique",
+    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "Mail sent successfully",
@@ -338,6 +339,7 @@
     "PARTNER_STATUS_FAILED": "Failed to change partner status"
   },
   "APPLICANT_FORM": {
+    "INVALID_ID_PAGE": "The requested application could not be found",
     "BASIC_INFORMATION": "Basic information",
     "SALUTATION": "Salutation",
     "FIRST_NAME": "First name",
@@ -911,6 +913,7 @@
   "PARTNER": {
     "COMPANY_PERMISSIONS": "Permission for partner to register their company",
     "PARTNER_INVITE_PERMISSION": "Permission for partner to invite it's own partners",
+    "PARTNER_SWITCH_ACCOIUNT_PERMISSION": "Permission for partner to switch to their sub-partner account",
     "SSO_PERMISSION": "Permission for partner to use integration SSO service",
     "WIDGET_PERMISSION": "Enable widget generation for partner",
     "BALUDIRKET_PERMISSION": "Enable blaudirket permission"
@@ -980,7 +983,23 @@
     "CHOOSE_SMTP_TYPE": "Choose smtp services you want to use",
     "EASYFIN_SMTP_SERVICE": "Easyfin SMTP service",
     "POOL_SMTP_SERVICE": "Your pools SMTP service",
-    "OWN_SMTP": "Add your own SMTP serive details"
+    "OWN_SMTP": "Add your own SMTP serive details",
+    "NO_ACCOUNT_FOUND": "No accounts found. Please add an account.",
+    "VALIDATING": "Validating",
+    "PASTE_JSON-HERE": "Paste full JSON here",
+    "SERVICE_ACCOUNT_JSON": "Service account JSON",
+    "INTEGRATION_NAME": "Integration name",
+    "VALIDATION_FAILED": "Validation failed. Please check your JSON and try again.",
+    "ACOUNT_ADDED_SUCCESSFULLY": "Account added successfully!",
+    "FAILEDTO_ADD_ACOUNT": "Failed to add account. Please check your JSON and try again.",
+    "BLAUDIREKT_INTEGRATION_ACCOUNT": "Blau Direkt integration accounts",
+    "ADD_NEW_ACCOUNT": "Add new account",
+    "FAILED_TO_EDIT": "Failed to edit integration",
+    "IS_REQUIRED": "is required",
+    "SCOPE_MUST_ARRAY": "scope must be an array",
+    "CREATE_AT_VALID": "create_at must be valid date",
+    "EXPIRE_AT_VALID": "expires_at must be valid date",
+    "JSON_VALIDATION_ERROR": "JSON Validation Errors"
   },
   "LEAD": {
     "LEAD_TYPE": "Lead Type",
@@ -1451,6 +1470,8 @@
       "NO_MAIN_RESIDENCE": "No main residence",
       "DATE_OF_BIRTH": "Date of birth",
       "NO_DATE_OF_BIRTH": "No date of birth",
+      "NO_DATE_OF_ORIGIN": "No date of origin",
+      "LEGAL_FORM": "Legal form",
       "PROFESSION": "Profession",
       "NO_PROFESSION": "No profession",
       "NATIONALITY": "Nationality",
@@ -1640,7 +1661,10 @@
   },
   "INTEGRATION": {
     "TITLE": "Integrations",
-    "EXPORT": "Export"
+    "EXPORT": "Export",
+    "SELECT_INTEGRATION": "Select integration",
+    "COMPANY": "Company",
+    "LEGAL_FORM": "Legal form"
   },
   "LOAN_APPLICATION": {
     "EXPORT_TO_EUROPACE": "Export to Europace",

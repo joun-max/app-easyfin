@@ -19,7 +19,7 @@ function Intigrations({ loading, integrations }) {
         <EuropaceIntigrations loading={loading?.europace} integrations={integrations} />
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
-        <BlauDirectIntigrations />
+        <BlauDirectIntigrations loading={loading?.blauDirekt} integrations={integrations} />
       </Grid>
       <Grid item xs={12} sm={6} md={6} lg={4}>
         <ProcheckIntigrations loading={loading?.pc24} integrations={integrations} />

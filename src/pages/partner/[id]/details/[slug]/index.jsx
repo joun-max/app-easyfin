@@ -30,9 +30,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
 import { AclSubjectEnum } from '@/configs/acl';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 function Index() {
-  const { setUser, setImpersonated } = useAuth();
+  const { user, setUser, setImpersonated } = useAuth();
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
   const [userData, setUserData] = useState(null);
@@ -218,26 +219,29 @@ function Index() {
               MenuListProps={{
                 'aria-labelledby': 'basic-button'
               }}>
-              <MenuItem
-                sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
-                onClick={(e) => {
-                  switchAccount(id, userData?.id);
-                  handleActionClose(id, e);
-                }}>
-                <Typography>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width={25}
-                    height={25}
-                    style={{ marginRight: '8px' }}
-                    viewBox="0 0 256 256">
-                    <path
-                      fill="currentColor"
-                      d="m252.24 132.24l-24 24a6 6 0 0 1-8.48 0l-24-24a6 6 0 1 1 8.48-8.48L218 137.51V128A90 90 0 0 0 54.87 75.5a6 6 0 1 1-9.74-7A102 102 0 0 1 230 128v9.51l13.76-13.75a6 6 0 1 1 8.48 8.48m-41.39 55.26A102 102 0 0 1 26 128v-9.51l-13.76 13.75a6 6 0 0 1-8.48-8.48l24-24a6 6 0 0 1 8.48 0l24 24a6 6 0 1 1-8.48 8.48L38 118.49V128a89.65 89.65 0 0 0 24.49 61.64a77.53 77.53 0 0 1 40-31.38a46 46 0 1 1 51 0a77.5 77.5 0 0 1 40 31.41a89 89 0 0 0 7.58-9.17a6 6 0 1 1 9.74 7ZM128 154a34 34 0 1 0-34-34a34 34 0 0 0 34 34m0 64a90.24 90.24 0 0 0 56.57-20a66 66 0 0 0-113.13 0A89.58 89.58 0 0 0 128 218"></path>
-                  </svg>
-                  Switch account
-                </Typography>
-              </MenuItem>
+              {(user.role === UserRoleEnum.OWNER || user.role.enableImpersonation) && (
+                <MenuItem
+                  sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}
+                  onClick={(e) => {
+                    switchAccount(id, userData?.id);
+                    handleActionClose(id, e);
+                  }}>
+                  <Typography>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={25}
+                      height={25}
+                      style={{ marginRight: '8px' }}
+                      viewBox="0 0 256 256">
+                      <path
+                        fill="currentColor"
+                        d="m252.24 132.24l-24 24a6 6 0 0 1-8.48 0l-24-24a6 6 0 1 1 8.48-8.48L218 137.51V128A90 90 0 0 0 54.87 75.5a6 6 0 1 1-9.74-7A102 102 0 0 1 230 128v9.51l13.76-13.75a6 6 0 1 1 8.48 8.48m-41.39 55.26A102 102 0 0 1 26 128v-9.51l-13.76 13.75a6 6 0 0 1-8.48-8.48l24-24a6 6 0 0 1 8.48 0l24 24a6 6 0 1 1-8.48 8.48L38 118.49V128a89.65 89.65 0 0 0 24.49 61.64a77.53 77.53 0 0 1 40-31.38a46 46 0 1 1 51 0a77.5 77.5 0 0 1 40 31.41a89 89 0 0 0 7.58-9.17a6 6 0 1 1 9.74 7ZM128 154a34 34 0 1 0-34-34a34 34 0 0 0 34 34m0 64a90.24 90.24 0 0 0 56.57-20a66 66 0 0 0-113.13 0A89.58 89.58 0 0 0 128 218"></path>
+                    </svg>
+                    <Translations text="SWITCH_ACCOUNT" />
+                  </Typography>
+                </MenuItem>
+              )}
+
               <MenuItem sx={{ margin: '0rem 0.2rem 0rem', padding: '0.4375rem .541rem' }}>
                 {userRoleDetails?.active ? (
                   <Typography

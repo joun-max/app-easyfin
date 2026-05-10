@@ -71,6 +71,7 @@ import CustomerFilters from '@/views/components/CustomerFilters';
 import { FormatNumber } from '@/utils/Formator';
 import configs from '@/configs/config';
 import { useAuth } from '@/hooks/useAuth';
+import LocalServices from '@/services/LocalServices';
 
 const options = [
   {
@@ -114,6 +115,7 @@ const CustomerList = () => {
   const route = useRouter();
   const { q, limit } = route.query;
   const [rowsPerPage, setRowsPerPage] = React.useState(limit || 10);
+  const [partners, setPartners] = useState([]);
   const [reload, setReload] = useState(false);
   const [activeRow, setActiveRow] = useState(null);
   const [sideDrawer, setSideDrawer] = useState(false);
@@ -374,7 +376,7 @@ const CustomerList = () => {
         }, {});
       setFilters((prev) => ({ ...thisIsObject }));
 
-      window.localStorage.setItem('partnerListFilters', JSON.stringify(thisIsObject));
+      window.localStorage.setItem('customerListFilters', JSON.stringify(thisIsObject));
     }
   };
 
@@ -506,22 +508,6 @@ const CustomerList = () => {
             <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
             <Translations text="COMMON.ADD_NEW" />
           </Button>
-
-          <MuiDrawer open={opendSideBar} onClose={handleClosedSideBar}>
-            <Stack direction={'row'} alignItems={'center'}>
-              <Box>
-                <Typography as="p" variant="h6">
-                  <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
-                </Typography>
-              </Box>
-              <Box ml="auto">
-                <CloseBtn close={handleClosedSideBar} />
-              </Box>
-            </Stack>
-            <Box mt={10}>
-              <CustomerImported reload={setReload} />
-            </Box>
-          </MuiDrawer>
         </Box>
       </Stack>
 
@@ -578,6 +564,7 @@ const CustomerList = () => {
               {Object.keys(filters).length > 0 && (
                 <Stack direction="row" alignItems="center" gap={3}>
                   <ShowFilters
+                    partners={partners}
                     show={
                       mediaUpLG
                         ? 3
@@ -628,6 +615,7 @@ const CustomerList = () => {
                             <Stack direction="column" alignItems="center" gap={3}>
                               <Box sx={{ mb: 2, p: 1, bgcolor: 'background.paper' }}>
                                 <ShowFilters
+                                  partners={partners}
                                   popup={true}
                                   show={
                                     mediaUpLG
@@ -1315,6 +1303,8 @@ const CustomerList = () => {
             close={closeFilterSideBAr}
             filters={filters}
             setFilterSideBar={setFilterSideBar}
+            partners={partners}
+            setPartners={setPartners}
           />
         </Box>
       </MuiDrawer>
@@ -1355,7 +1345,21 @@ const CustomerList = () => {
         primaryBtnText={'WEITER'}
         action={() => deleteCustomer(activeRow?._id)}
       />
-
+      <MuiDrawer open={opendSideBar} onClose={handleClosedSideBar}>
+        <Stack direction={'row'} alignItems={'center'}>
+          <Box>
+            <Typography as="p" variant="h6">
+              <Translations text="IMPORT" /> <Translations text="MENU.CUSTOMERS" />
+            </Typography>
+          </Box>
+          <Box ml="auto">
+            <CloseBtn close={handleClosedSideBar} />
+          </Box>
+        </Stack>
+        <Box mt={10}>
+          <CustomerImported reload={setReload} close={handleClosedSideBar} />
+        </Box>
+      </MuiDrawer>
       <Modal open={pc24Modal} onClose={handlePc24Close} size="large">
         <Box sx={modalStyle}>
           <Stack
@@ -1650,8 +1654,39 @@ function EnhancedTableHead(props) {
   );
 }
 
-const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, popup = false }) => {
+const ShowFilters = ({
+  filters,
+  finPurposeTypeMap,
+  removeFilter,
+  show,
+  mb = 0,
+  popup = false,
+  partners = []
+}) => {
   const [iteration, setIteration] = useState(show);
+
+  const getAdvisorName = (roleIds) => {
+    if (!Array.isArray(roleIds)) {
+      roleIds = [roleIds]; // Ensure it's always an array
+    }
+
+    let advisorNames = roleIds
+      .map((roleId) => {
+        let match = partners.find((partner) => partner?.id === roleId);
+        if (match) {
+          return match?.name;
+        }
+        if (roleId === LocalServices.getServices('user').roleId) {
+          return LocalServices.getServices('user').name;
+        }
+        if (roleId === 'All') return 'All Bearbeiter';
+        return '';
+      })
+      .filter(Boolean) // Remove empty values
+      .join(', ');
+
+    return advisorNames || ''; // Return empty string if no match
+  };
 
   useEffect(() => {
     setIteration(show);
@@ -1688,6 +1723,8 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       ) : (
                         <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
                       )
+                    ) : filter === 'mediator' ? (
+                      getAdvisorName(filters[filter])
                     ) : (
                       filters[filter]
                     )
@@ -1709,6 +1746,8 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       ) : (
                         <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
                       )
+                    ) : filter === 'mediator' ? (
+                      getAdvisorName(filters[filter])
                     ) : (
                       filters[filter]
                     )}
@@ -1757,6 +1796,8 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       ) : (
                         <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
                       )
+                    ) : filter === 'mediator' ? (
+                      getAdvisorName(filters[filter])
                     ) : (
                       filters[filter]
                     )
@@ -1777,6 +1818,8 @@ const ShowFilters = ({ filters, finPurposeTypeMap, removeFilter, show, mb = 0, p
                       ) : (
                         <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
                       )
+                    ) : filter === 'mediator' ? (
+                      getAdvisorName(filters[filter])
                     ) : (
                       filters[filter]
                     )}

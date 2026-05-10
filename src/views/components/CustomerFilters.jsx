@@ -12,15 +12,59 @@ import {
   ToggleButtonGroup,
   ToggleButton,
   Select,
-  MenuItem
+  MenuItem,
+  Autocomplete,
+  CircularProgress
 } from '@mui/material';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, use, useMemo } from 'react';
 import { useFormik } from 'formik';
-const CustomerFilters = ({ setFilters, close, filters, setFilterSideBar }) => {
+import { toast } from 'react-toastify';
+import { partnerAllActiveApi } from '@/services/api/private';
+import LocalServices from '@/services/LocalServices';
+const CustomerFilters = ({
+  setFilters,
+  close,
+  filters,
+  setFilterSideBar,
+  partners,
+  setPartners
+}) => {
+  const [loading, setLoading] = useState(true);
+
+  const getAllPartners = async () => {
+    try {
+      let res = await partnerAllActiveApi();
+      if (res && res.success) {
+        setPartners(res.data.partners || []);
+      } else {
+        toast.error('Es konnten nicht alle Partner abgerufen werden');
+      }
+    } catch (error) {
+      toast.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getAllPartners();
+  }, []);
+
+  const userOption = {
+    id: LocalServices.getServices('user').roleId,
+    name: `${LocalServices.getServices('user').name} ${LocalServices.getServices('user')?.roleData?.role === 'OWNER' && '(Owner)'}`
+  };
+
+  const allOptions = useMemo(
+    () => [{ id: 'All', name: 'All' }, userOption, ...(partners || [])],
+    [partners]
+  );
+
   const filter = {
     type: '',
     city: '',
-    zipCode: ''
+    zipCode: '',
+    mediator: []
   };
 
   const formik = useFormik({
@@ -42,6 +86,13 @@ const CustomerFilters = ({ setFilters, close, filters, setFilterSideBar }) => {
       formik.setFieldValue('city', filters.city || '');
       formik.setFieldValue('type', filters.type || '');
       formik.setFieldValue('zipCode', filters.zipCode || '');
+
+      formik.setFieldValue(
+        'mediator',
+        Array.isArray(filters.mediator) && filters.mediator.length
+          ? [...new Set([...filters.mediator])] // Ensure default is always present
+          : []
+      );
     }
   }, []);
 
@@ -73,6 +124,53 @@ const CustomerFilters = ({ setFilters, close, filters, setFilterSideBar }) => {
               <Translations text="CUSTOMERS.BUSINSS_CUSTOMER" />
             </MenuItem>
           </Select>
+        </FormControl>
+        <FormControl fullWidth size="small" sx={{ marginBottom: '1.5rem' }}>
+          <Typography as="label" variant="label3" mb={1}>
+            <Translations text="CUSTOMERS.OVERVIEW.BROKER" />
+          </Typography>
+          <Autocomplete
+            size="small"
+            multiple
+            options={allOptions}
+            loading={loading}
+            disabled={loading}
+            getOptionLabel={(option) => option.name}
+            value={formik.values.mediator
+              .map((id) => allOptions.find((opt) => opt.id === id))
+              .filter(Boolean)}
+            onChange={(_, newValue) => {
+              const hasAll = newValue.some((item) => item.id === 'All');
+
+              if (hasAll) {
+                formik.setFieldValue('mediator', ['All']);
+              } else {
+                const cleaned = newValue.filter((item) => item.id !== 'All');
+                formik.setFieldValue(
+                  'mediator',
+                  cleaned.map((item) => item.id)
+                );
+              }
+            }}
+            isOptionEqualToValue={(option, value) => option.id === value.id}
+            clearOnEscape
+            loadingText="Loading mediators..."
+            noOptionsText={loading ? 'Loading...' : 'No options'}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                InputProps={{
+                  ...params.InputProps,
+                  endAdornment: (
+                    <>
+                      {loading ? <CircularProgress color="inherit" size={18} /> : null}
+                      {params.InputProps.endAdornment}
+                    </>
+                  )
+                }}
+              />
+            )}
+          />
         </FormControl>
 
         <FormControl fullWidth sx={{ marginBottom: '1.5rem' }}>

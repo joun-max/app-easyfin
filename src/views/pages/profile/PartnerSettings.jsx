@@ -29,6 +29,9 @@ function PartnerSettings({ permissions }) {
   const [sendInvitePermission, setSendInvitePermission] = React.useState(
     permissions?.enableInvitePartner || false
   );
+  const [accountSwitchPermission, setAccountSwitchPermission] = React.useState(
+    permissions?.enableImpersonation || false
+  );
   const [widgetPermission, setWidgetPermission] = React.useState(
     permissions?.enableInvitePartner || false
   );
@@ -44,6 +47,7 @@ function PartnerSettings({ permissions }) {
   React.useEffect(() => {
     setAddCompanyPermission(permissions?.enableCompany || false);
     setSendInvitePermission(permissions?.enableInvitePartner || false);
+    setAccountSwitchPermission(permissions?.enableImpersonation || false);
     setWidgetPermission(permissions?.enableWidget || false);
     setSSOPermission(permissions?.enableSSO || false);
     setIntegrationPermission({
@@ -59,6 +63,9 @@ function PartnerSettings({ permissions }) {
   };
   const handleSendInvitePermission = (event, newAlignment) => {
     setSendInvitePermission(newAlignment);
+  };
+  const handleAccountSwitchPermission = (event, newAlignment) => {
+    setAccountSwitchPermission(newAlignment);
   };
   const handleWidgetPermission = (event, newAlignment) => {
     setWidgetPermission(newAlignment);
@@ -181,6 +188,7 @@ function PartnerSettings({ permissions }) {
       let sentData = {
         enableCompany: addCompanyPermission,
         enableInvitePartner: sendInvitePermission,
+        enableImpersonation: accountSwitchPermission,
         enableWidget: widgetPermission,
         enableSSO: SSOPermission,
         ep2: integrationPermission?.ep2,
@@ -327,6 +335,75 @@ function PartnerSettings({ permissions }) {
                   aria-label="centered"
                   sx={
                     !sendInvitePermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.NO" />
+                </ToggleButton>
+              </ToggleButtonGroup>
+            ) : (
+              <Skeleton animation width={150} height={60} />
+            )}
+          </Box>
+        </Stack>
+      </Box>
+      <Divider my={4} />
+      <Box py={4}>
+        <Stack direction={'column'} alignItems={'start'} justifyContent={'flex-start'} gap={3}>
+          <Typography as="p" variant="label2">
+            <Translations text="PARTNER.PARTNER_SWITCH_ACCOIUNT_PERMISSION" />
+          </Typography>
+          <Box>
+            {permissions ? (
+              <ToggleButtonGroup
+                size="small"
+                value={accountSwitchPermission}
+                exclusive
+                onChange={handleAccountSwitchPermission}
+                aria-label="text accountSwitchPermission">
+                <ToggleButton
+                  value={true}
+                  aria-label="left aligned"
+                  sx={
+                    accountSwitchPermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.YES" />
+                </ToggleButton>
+                <ToggleButton
+                  value={false}
+                  aria-label="centered"
+                  sx={
+                    !accountSwitchPermission
                       ? {
                           padding: '3px 10px',
                           textTransform: 'initial',

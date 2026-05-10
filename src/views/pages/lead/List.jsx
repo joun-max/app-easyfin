@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useMemo, use } from 'react';
 import {
   Table,
   TableBody,
@@ -13,6 +13,7 @@ import {
   Tooltip,
   TablePagination
 } from '@mui/material';
+import { debounce } from 'lodash';
 import { Icon } from '@iconify/react';
 import { toast } from 'react-toastify';
 import { getLeads } from '@/services/api/private/leads';
@@ -21,22 +22,25 @@ import moment from '@/utils/momentWithLocale';
 import Link from 'next/link';
 import Translations from '@/layouts/components/Translations';
 import { leadEnum } from '@/utils/LoanAppEnums';
+import LocalServices from '@/services/LocalServices';
+import { useRouter } from 'next/router';
 
-const columns = ['Sno', 'type', 'Customer name', 'partner', 'status', 'createdAt', 'action'];
+const columns = ['Sno', 'type', 'Customer name', 'partner', 'createdAt', 'action'];
 
 const SkeletonRow = ({ columnCount }) => (
   <TableRow>
     {Array.from({ length: columnCount }).map((_, i) => (
       <TableCell key={i}>
-        <Skeleton variant="text" height={24} />
+        <Skeleton variant="text" height={24} width={i === 0 ? 20 : 100} />
       </TableCell>
     ))}
   </TableRow>
 );
 
-const List = () => {
+const List = ({ filters, reload, setReload }) => {
   const tableRef = useRef(null);
-
+  const route = useRouter();
+  const { q, limit } = route.query;
   const [loading, setLoading] = useState(false);
   const [rows, setRows] = useState([]);
   const [page, setPage] = useState(0);
@@ -47,7 +51,7 @@ const List = () => {
     try {
       setLoading(true);
 
-      const res = await getLeads(pageNo + 1, limit);
+      const res = await getLeads(pageNo + 1, q, filters, rowsPerPage); //customersListApi(p + 1, q, filters, rowsPerPage)
 
       if (res?.success) {
         setRows(res?.data?.leads || []);
@@ -63,11 +67,25 @@ const List = () => {
     }
   };
 
+  const debouncedGetLeads = useMemo(() => debounce(fetchLeads, 300), [fetchLeads]);
+  const memoizedFilters = useMemo(() => filters, [filters]);
+
   useEffect(() => {
-    fetchLeads();
-  }, [page, rowsPerPage]);
+    if (limit) setRowsPerPage(limit);
+
+    debouncedGetLeads(page);
+
+    return () => {
+      debouncedGetLeads.cancel();
+    };
+  }, [q, page, memoizedFilters, limit, route.query]);
+
+  useEffect(() => {
+    setPage(0);
+  }, [q, memoizedFilters]);
 
   const handleChangePage = (event, newPage) => {
+    setLoading(true);
     setPage(newPage);
 
     if (tableRef.current) {
@@ -75,9 +93,18 @@ const List = () => {
     }
   };
 
+  // const handleChangeRowsPerPage = (event) => {
+  //   setRowsPerPage(parseInt(event.target.value, 10));
+  //   setPage(0);
+  // };
   const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
+    // setCachedPages({});
+    setRowsPerPage(parseInt(event.target.value));
     setPage(0);
+
+    let path = route.pathname;
+    let query = route.query;
+    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
   };
 
   return (
@@ -100,29 +127,79 @@ const List = () => {
               : rows.map((row, idx) => (
                   <TableRow key={row._id || idx}>
                     <TableCell>
-                      <Typography component="p">{page * rowsPerPage + idx + 1}</Typography>
-                    </TableCell>
-
-                    <TableCell>
-                      <Typography component="p">{widgetTypeRender(row.type)}</Typography>
-                    </TableCell>
-                    <TableCell>
-                      <Typography component="p">{row?.personData?.firstApplicant?.name}</Typography>
-                    </TableCell>
-
-                    <TableCell>
-                      <Typography component="p">
-                        {row?.user?.firstName} {row?.user?.lastName}
+                      <Typography as="p" variant="label2">
+                        {page * rowsPerPage + idx + 1}
                       </Typography>
                     </TableCell>
 
                     <TableCell>
-                      <Chip label={row.status || 'NEW'} color="primary" size="small" />
+                      <Typography as="p" variant="label2">
+                        {widgetTypeRender(row.type)}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      {row?.customerId ? (
+                        <Link
+                          href={`/customers/${row?.customerId}/overview`}
+                          className="hover-link">
+                          <Typography
+                            as="p"
+                            variant="label2"
+                            color={'primary'}
+                            textTransform={'capitalize'}>
+                            {row?.personData?.firstApplicant?.name}
+                          </Typography>
+                        </Link>
+                      ) : (
+                        <Typography as="p" variant="label2" textTransform={'capitalize'}>
+                          {row?.personData?.firstApplicant?.name}
+                        </Typography>
+                      )}
                     </TableCell>
 
                     <TableCell>
+                      <Typography as="p" variant="label2">
+                        {row?.user?.id === LocalServices.getServices('user').id ? (
+                          <Link
+                            href="/profile"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover-link">
+                            <Typography
+                              as="p"
+                              variant="label2"
+                              color={'primary'}
+                              textTransform={'capitalize'}>
+                              {row?.user?.firstName} {row?.user?.lastName}
+                            </Typography>
+                          </Link>
+                        ) : (
+                          <Link
+                            href={`/partner/${row?.user?.id}/details`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover-link">
+                            <Typography
+                              as="p"
+                              variant="label2"
+                              color="primary"
+                              textTransform={'capitalize'}>
+                              {row?.user?.firstName} {row?.user?.lastName}
+                            </Typography>
+                          </Link>
+                        )}
+                      </Typography>
+                    </TableCell>
+
+                    {/* <TableCell>
+                      <Chip label={row.status || 'NEW'} color="primary" size="small" />
+                    </TableCell> */}
+
+                    <TableCell>
                       <Tooltip title={moment(row?.createdAt).format('LLLL')}>
-                        <Typography component="p">{dateFormat(row.createdAt)}</Typography>
+                        <Typography as="p" variant="label2">
+                          {dateFormat(row.createdAt)}
+                        </Typography>
                       </Tooltip>
                     </TableCell>
 

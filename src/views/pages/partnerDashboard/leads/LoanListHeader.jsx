@@ -421,11 +421,7 @@ const LoanAppFilter = ({ close, setFilters, filters, customers, partners, setFil
       close();
     }
   });
-  const filterOptions = (options, { inputValue }) => {
-    const search = inputValue.toLowerCase();
 
-    return options.filter((option) => option.name?.toLowerCase().includes(search));
-  };
   const filteredCustomers = useMemo(() => {
     const search = customerInputValue.toLowerCase();
 

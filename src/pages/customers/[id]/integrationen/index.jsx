@@ -6,9 +6,23 @@ import BlauDirect from '@/images/Logo-Ameise-Star.svg';
 import { toast, ToastContainer } from 'react-toastify';
 import { BlauDirektExport } from '@/services/api/private/Intigrations';
 import Translations from '@/layouts/components/Translations';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
+import BlaudirektExport from '@/views/pages/customers/customerExport/BlaudirektExport';
 
 function Index(props) {
   const [loading, setLoading] = useState(false);
+  const [openSideBar, setOpenSidebar] = useState(false);
+  const [activeIntegration, setActiveIntegration] = useState(null);
+
+  const handleSidebarOpen = (t) => {
+    setOpenSidebar(true);
+    setActiveIntegration(t);
+  };
+  const handleSideBarClose = () => {
+    setOpenSidebar(false);
+    setActiveIntegration(null);
+  };
   const exportCustomer = async () => {
     try {
       setLoading(true);
@@ -30,6 +44,16 @@ function Index(props) {
       toast.error(error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const sideBarTitle = () => {
+    switch (activeIntegration) {
+      case 'BD':
+        return 'Blau Direkt Export';
+
+      default:
+        return '';
     }
   };
 
@@ -63,7 +87,12 @@ function Index(props) {
                 <Image src={BlauDirect} width={120} height={120} alt="baludirekt" />
               </Box>
               <Box>
-                <Button variant="outlined" fullWidth disabled={loading} onClick={exportCustomer}>
+                <Button
+                  variant="outlined"
+                  fullWidth
+                  disabled={loading}
+                  // onClick={exportCustomer}
+                  onClick={() => handleSidebarOpen('BD')}>
                   <Translations text="INTEGRATION.EXPORT" />{' '}
                   {loading && <CircularProgress size={20} sx={{ marginLeft: '10px' }} />}
                 </Button>
@@ -73,6 +102,10 @@ function Index(props) {
         </Grid>
         <ToastContainer position="bottom-left" />
       </CustomerLayout>
+      <MuiDrawer open={openSideBar} onClose={handleSideBarClose}>
+        <ModalHeader title={sideBarTitle()} close={handleSideBarClose} />
+        {activeIntegration === 'BD' && <BlaudirektExport customerId={props.id} />}
+      </MuiDrawer>
     </>
   );
 }

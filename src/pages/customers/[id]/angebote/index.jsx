@@ -29,7 +29,7 @@ import Translations from '@/layouts/components/Translations';
 import { useRouter } from 'next/router';
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 
-import { countries, finPurposeTypeMap, formatDate } from '@/utils/hepler';
+import { countries, finPurposeTypeMap, formatDate, salutation } from '@/utils/hepler';
 import ProjectForm from '@/views/components/forms/ProjectForm';
 import { toast, ToastContainer } from 'react-toastify';
 import { loanApplications } from '@/services/api/private/Customer';
@@ -155,7 +155,13 @@ function index(props) {
                             color={'primary.main'}
                             sx={{ position: 'relative', width: 'fit-content' }}>
                             <Link
-                              href={`/easybaufi/${row.id}`}
+                              href={
+                                row?.['@type'] === 'REAL_ESTATE'
+                                  ? `/easybaufi/${row._id}`
+                                  : row?.['@type'] === 'PERSONAL'
+                                    ? `/easykredit/${row._id}`
+                                    : '#'
+                              }
                               target="_blank"
                               rel="noopener noreferrer">
                               {row.caseId}
@@ -173,14 +179,18 @@ function index(props) {
                             </Link>
                           </Typography>
                         </TableCell>
-                        <TableCell>{row?.name}</TableCell>
-                        <TableCell>{finPurposeTypeMap(row?.purpose)} </TableCell>
-                        <TableCell>{formatDate(row?.updatedAt)}</TableCell>
                         <TableCell>
+                          {salutation(row?.salutation)} {row?.name}
+                        </TableCell>
+                        <TableCell>
+                          {row?.purpose ? finPurposeTypeMap(row?.purpose) : '-'}{' '}
+                        </TableCell>
+                        <TableCell>{formatDate(row?.updatedAt)}</TableCell>
+                        {/* <TableCell>
                           <IconButton>
                             <Icon icon="tabler:trash" color="#f00" style={{ color: '#f00' }} />
                           </IconButton>
-                        </TableCell>
+                        </TableCell> */}
                       </TableRow>
                     ))}
                   {loading && (

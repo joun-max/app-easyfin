@@ -29,7 +29,7 @@ export const addLeads = (page, type) => {
  *
  */
 
-export const getLeads = (page) => {
+export const getLeads = (page, searchParam, filters, limit) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -37,7 +37,11 @@ export const getLeads = (page) => {
     }
   };
   return api
-    .get(`${configs.api}/leads/list?page=${page}`, options)
+    .post(
+      `${configs.api}/leads/list?page=${page}${searchParam ? '&q=' + searchParam : ''}&limit=${limit}`,
+      { filters },
+      options
+    )
     .then((res) => res.data)
     .catch((err) => err.response);
 };

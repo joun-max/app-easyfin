@@ -330,6 +330,7 @@ label.form-label {
 
 .hover-link:hover p {
   color: var(--kh-primary) !important;
+  text-decoration: underline;
 }
 .hover-link:hover {
   color: var(--kh-primary);
