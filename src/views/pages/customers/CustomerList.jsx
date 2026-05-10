@@ -376,7 +376,7 @@ const CustomerList = () => {
         }, {});
       setFilters((prev) => ({ ...thisIsObject }));
 
-      window.localStorage.setItem('partnerListFilters', JSON.stringify(thisIsObject));
+      window.localStorage.setItem('customerListFilters', JSON.stringify(thisIsObject));
     }
   };
 
