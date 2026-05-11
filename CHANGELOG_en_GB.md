@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.22\] - 2026-05-11
+
+### Changes
+
+- Invite list role,onboarding and createdAt field added.
+
+---
+
 ## \[1.0.21\] - 2026-05-10
 
 ### Changes

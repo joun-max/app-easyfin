@@ -17,7 +17,8 @@ import {
   Menu,
   InputAdornment,
   FormControl,
-  useTheme
+  useTheme,
+  Tooltip
 } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react';
@@ -36,8 +37,10 @@ import * as yup from 'yup';
 import { useRouter } from 'next/router';
 import configs from '@/configs/config';
 import Translations from '@/layouts/components/Translations';
-import { formatPhoneNumber } from '@/utils/hepler';
+import { dateFormat, formatPhoneNumber } from '@/utils/hepler';
 import InvitePartner from '@/views/components/forms/InvitePartner';
+import { UserRoleEnum } from '@/utils/userRoleEnum';
+import moment from 'moment';
 
 const List = () => {
   const theme = useTheme();
@@ -405,7 +408,23 @@ const List = () => {
       headerName: <Translations text="COMMON.INVITED_BY" />,
       disableColumnMenu: true,
       sortable: false,
-      width: 300
+      width: 200
+    },
+    {
+      field: 'Role',
+      headerName: 'Role',
+      disableColumnMenu: true,
+      sortable: false,
+      width: 200,
+      renderCell: ({ row }) => {
+        if (row?.role === UserRoleEnum.MANAGEMENT) {
+          return <Typography>Management</Typography>;
+        } else if (row?.role === UserRoleEnum.TIPGIVER) {
+          return <Typography>Tippgeber</Typography>;
+        } else {
+          return <Typography>Finanzmakler</Typography>;
+        }
+      }
     },
     {
       field: 'active',
@@ -420,6 +439,44 @@ const List = () => {
             {!row.accepted && <Chip label="Pending" color="warning" sx={{ borderRadius: '6px' }} />}
             {row.declined && <Chip label="Declined" color="error" sx={{ borderRadius: '6px' }} />}
           </>
+        );
+      }
+    },
+    {
+      field: 'skipOnboarding',
+      headerName: 'Onboarding',
+      disableColumnMenu: true,
+      sortable: false,
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <>
+            {row?.skipOnboarding !== null || row?.skipOnboarding !== undefined ? (
+              row?.skipOnboarding === true ? (
+                <Chip label="Ausführlich" color="success" sx={{ borderRadius: '6px' }} />
+              ) : row.skipOnboarding === false ? (
+                <Chip label="Kurz" color="warning" sx={{ borderRadius: '6px' }} />
+              ) : (
+                '-'
+              )
+            ) : (
+              '-'
+            )}
+          </>
+        );
+      }
+    },
+    {
+      field: 'crdeatedAt',
+      headerName: <Translations text="COMMON.CREATED_AT" />,
+      disableColumnMenu: true,
+      sortable: false,
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
+            <Typography as="span">{dateFormat(row.createdAt)}</Typography>
+          </Tooltip>
         );
       }
     },
