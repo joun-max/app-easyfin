@@ -13,6 +13,22 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.22\] - 2026-05-11
+
+### Changes
+
+- Invite list role,onboarding and createdAt field added.
+
+---
+
+## \[1.0.21\] - 2026-05-10
+
+### Changes
+
+- Lead list Filter with type, partner and search for customer name added. also rowPer page dynamic added
+
+---
+
 ## \[1.0.20\] - 2026-05-07
 
 ### Changes

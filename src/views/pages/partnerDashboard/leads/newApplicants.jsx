@@ -795,9 +795,12 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                             <Link
                               href={`/partner/${row?.advisorId}/details`}
                               target="_blank"
-                              rel="noopener noreferrer"
-                              sx={{ '&:hover': { textDecoration: 'underline' } }}>
-                              <Typography as="p" variant="label2" color="primary">
+                              rel="noopener noreferrer">
+                              <Typography
+                                as="p"
+                                variant="label2"
+                                color="primary"
+                                sx={{ '&:hover': { textDecoration: 'underline' } }}>
                                 {row?.advisorFirstName ? row?.advisorFirstName : ''}{' '}
                                 {row?.advisorLastName ? row?.advisorLastName : ''}
                               </Typography>
