@@ -47,7 +47,7 @@ import Translations from '@/layouts/components/Translations';
 import EuropaseImport from '@/views/components/Intigrations/europace/import';
 import Pc24Image from '@/images/pc24.png';
 import AlertDialog from '@/views/components/AlertDialog';
-import { navigator } from '@/utils/hepler';
+import { navigatorCheck } from '@/utils/hepler';
 
 const style = {
   position: 'absolute',
@@ -270,7 +270,7 @@ const ProCheck24 = () => {
         let url = res.data.url;
 
         if (url) {
-          navigator(url);
+          navigatorCheck(url);
         } else {
           toast.error(
             'Der Procheck24-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'

@@ -18,6 +18,7 @@ this file.
 ### Changes
 
 - Invite list role,onboarding and createdAt field added.
+- Safari browser target blank url helper function change
 
 ---
 

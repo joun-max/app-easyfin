@@ -38,7 +38,7 @@ import Link from 'next/link';
 import { toast } from 'react-toastify';
 import { statsDashboard } from '@/services/api/private';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
-import { navigator } from '@/utils/hepler';
+import { navigatorCheck } from '@/utils/hepler';
 
 const MaklerDashboard = ({ role }) => {
   const [collaped, setCollaped] = useState({
@@ -379,7 +379,7 @@ const EuropaceQuickLink = ({ integration, setBLoading }) => {
         if (otp) {
           let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
 
-          navigator(url);
+          navigatorCheck(url);
         }
       } else {
         toast.error(<Translations text="DASHBOARD.EUROPACE_LOGIN_SERVICE_UNAVAILABLE" />);
@@ -559,7 +559,7 @@ const ProCheck24QuickLink = ({ integration, setBLoading }) => {
         let url = res.data.url;
 
         if (url) {
-          navigator(url);
+          navigatorCheck(url);
         } else {
           toast.error(
             'Der Procheck-Anmeldeservice ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.'
