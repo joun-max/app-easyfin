@@ -403,11 +403,41 @@
   }
 }
 
+.move_document_modal_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgb(224, 224, 224);
+  flex-shrink: 0;
+  .title {
+    margin: 0px 0px 2px;
+    font-size: 16px;
+    font-weight: 700;
+    color: rgb(33, 33, 33);
+  }
+  .subtitle {
+    font-size: 11px;
+    color: rgb(158, 158, 158);
+  }
+  .close_btn {
+    background: none;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(224, 224, 224);
+  }
+}
 .move_document_modal {
   display: grid;
   grid-template-columns: 360px 1fr;
   flex: 1 1 0%;
   min-height: 0px;
+
   .left_panel {
     border-right: 1px solid rgb(224, 224, 224);
     display: flex;
@@ -508,6 +538,93 @@
         flex: 1 1 0%;
         font-size: 12px;
         color: rgb(66, 66, 66);
+      }
+      .selected_doc {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding: 12px 14px;
+        background: rgb(230, 242, 242);
+        border: 1.5px solid rgba(0, 107, 110, 0.314);
+        border-radius: 9px;
+        .selected_doc {
+          font-size: 13px;
+          font-weight: 700;
+          color: rgb(0, 107, 110);
+        }
+        .cat {
+          font-size: 10px;
+          color: rgb(117, 117, 117);
+          margin-top: 1px;
+        }
+        .cancel {
+          background: rgb(255, 255, 255);
+          border: 1px solid rgb(224, 224, 224);
+          border-radius: 6px;
+          width: 30px;
+          height: 30px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+        }
+      }
+      .question {
+        font-size: 11px;
+        font-weight: 700;
+        color: rgb(117, 117, 117);
+        margin-bottom: 8px;
+      }
+      .cate_to_move {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        margin-bottom: 6px;
+        border-radius: 9px;
+        cursor: pointer;
+        border: 2px solid rgb(224, 224, 224);
+        background: rgb(255, 255, 255);
+        transition: 0.12s;
+        &.active {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 11px 14px;
+          margin-bottom: 6px;
+          border-radius: 9px;
+          cursor: pointer;
+          border: 2px solid rgb(0, 107, 110);
+          background: rgb(230, 242, 242);
+          transition: 0.12s;
+        }
+        .active_radio {
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          border: 2px solid rgb(0, 107, 110);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgb(0, 107, 110);
+          }
+        }
+        .radio {
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          border: 2px solid rgb(224, 224, 224);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
       }
     }
     .right_footer {

@@ -11,6 +11,7 @@ import {
   IconButton,
   Menu,
   MenuItem,
+  Modal,
   Stack,
   TextareaAutosize,
   TextField,
@@ -34,6 +35,26 @@ import Translations from '@/layouts/components/Translations';
 import MuiModal from '@/views/components/molecules/MuiModal';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import MoveAllDocument from './MoveAllDocument';
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  // p: '1.5rem',
+  borderRadius: '4px',
+  background: 'rgb(255, 255, 255)',
+  borderRadius: '14px',
+  width: '82vw',
+  maxWidth: '980px',
+  height: '82vh',
+  display: 'flex',
+  flexDirection: 'column',
+  boxShadow: 'rgba(0, 0, 0, 0.28) 0px 24px 70px',
+  overflow: 'hidden'
+};
 
 const CustomerDoc = ({
   id,
@@ -266,174 +287,176 @@ const CustomerDoc = ({
 
   return (
     <Box className={border ? 'customer_doc_main_box active' : 'customer_doc_main_box'}>
-      <Box className="box_items">
-        <Box className="drag_handler">
-          <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 48 48">
-            <path
-              fill="#bdbdbd"
-              fillRule="evenodd"
-              d="M19 10a4 4 0 1 1-8 0a4 4 0 0 1 8 0m-4 18a4 4 0 1 0 0-8a4 4 0 0 0 0 8m0 14a4 4 0 1 0 0-8a4 4 0 0 0 0 8m22-32a4 4 0 1 1-8 0a4 4 0 0 1 8 0m-4 18a4 4 0 1 0 0-8a4 4 0 0 0 0 8m0 14a4 4 0 1 0 0-8a4 4 0 0 0 0 8"
-              clipRule="evenodd"></path>
-          </svg>
-        </Box>
-        <Box className="status_box">
-          {currentStatus === 'APPROVED' ? (
-            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
+      <Box className="box_items" sx={{ flexWrap: 'nowrap !important' }}>
+        <Box className="box_items" sx={{ padding: 'unset !important', flex: '1 1 0%' }}>
+          <Box className="drag_handler">
+            <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 48 48">
               <path
-                fill="#006b6e"
+                fill="#bdbdbd"
                 fillRule="evenodd"
-                d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18m-.232-5.36l5-6l-1.536-1.28l-4.3 5.159l-2.225-2.226l-1.414 1.414l3 3l.774.774z"
+                d="M19 10a4 4 0 1 1-8 0a4 4 0 0 1 8 0m-4 18a4 4 0 1 0 0-8a4 4 0 0 0 0 8m0 14a4 4 0 1 0 0-8a4 4 0 0 0 0 8m22-32a4 4 0 1 1-8 0a4 4 0 0 1 8 0m-4 18a4 4 0 1 0 0-8a4 4 0 0 0 0 8m0 14a4 4 0 1 0 0-8a4 4 0 0 0 0 8"
                 clipRule="evenodd"></path>
             </svg>
-          ) : Array.isArray(data?.documentPages) && data?.documentPages.length > 0 ? (
-            <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 512 512">
-              <path
-                fill="none"
-                stroke="#006B6E"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={32}
-                d="M208 64h66.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62V432a48 48 0 0 1-48 48H192a48 48 0 0 1-48-48V304"></path>
-              <path
-                fill="none"
-                stroke="#006B6E"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={32}
-                d="M288 72v120a32 32 0 0 0 32 32h120"></path>
-              <path
-                fill="none"
-                stroke="#006B6E"
-                strokeLinecap="round"
-                strokeMiterlimit={10}
-                strokeWidth={32}
-                d="M160 80v152a23.69 23.69 0 0 1-24 24c-12 0-24-9.1-24-24V88c0-30.59 16.57-56 48-56s48 24.8 48 55.38v138.75c0 43-27.82 77.87-72 77.87s-72-34.86-72-77.87V144"></path>
-            </svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 512 512">
-              <path
-                fill="none"
-                stroke="#006B6E"
-                strokeLinejoin="round"
-                strokeWidth={32}
-                d="M416 221.25V416a48 48 0 0 1-48 48H144a48 48 0 0 1-48-48V96a48 48 0 0 1 48-48h98.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62Z"></path>
-              <path
-                fill="none"
-                stroke="#006B6E"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={32}
-                d="M256 56v120a32 32 0 0 0 32 32h120"></path>
-            </svg>
-          )}
-        </Box>
-        <Box className="doc_name">
-          <Typography as="p" variant="label4">
-            {name}
-          </Typography>
-        </Box>
-        <Box className="comment">
-          <Tooltip title="Comment" placement="top" arrow>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={14}
-              height={14}
-              viewBox="0 0 24 24"
-              style={{ cursor: 'pointer' }}
-              onClick={commentHandler}>
-              <path
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 4H5a2 2 0 0 0-2 2v15l3.467-2.6a2 2 0 0 1 1.2-.4H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"></path>
-            </svg>
-          </Tooltip>
-        </Box>
-        <Box className="approve">
-          <Tooltip title="Approve" placement="top" arrow>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={14}
-              height={14}
-              viewBox="0 0 24 24"
-              style={{ cursor: 'pointer' }}
-              onClick={(e) => documentSlotStatusHandler(e, 'APPROVED')}>
-              <g fill="none" fillRule="evenodd">
-                <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+          </Box>
+          <Box className="status_box">
+            {currentStatus === 'APPROVED' ? (
+              <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24">
                 <path
-                  fill={
-                    currentStatus === 'APPROVED'
-                      ? '#006b6e'
+                  fill="#006b6e"
+                  fillRule="evenodd"
+                  d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18m-.232-5.36l5-6l-1.536-1.28l-4.3 5.159l-2.225-2.226l-1.414 1.414l3 3l.774.774z"
+                  clipRule="evenodd"></path>
+              </svg>
+            ) : Array.isArray(data?.documentPages) && data?.documentPages.length > 0 ? (
+              <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 512 512">
+                <path
+                  fill="none"
+                  stroke="#006B6E"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={32}
+                  d="M208 64h66.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62V432a48 48 0 0 1-48 48H192a48 48 0 0 1-48-48V304"></path>
+                <path
+                  fill="none"
+                  stroke="#006B6E"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={32}
+                  d="M288 72v120a32 32 0 0 0 32 32h120"></path>
+                <path
+                  fill="none"
+                  stroke="#006B6E"
+                  strokeLinecap="round"
+                  strokeMiterlimit={10}
+                  strokeWidth={32}
+                  d="M160 80v152a23.69 23.69 0 0 1-24 24c-12 0-24-9.1-24-24V88c0-30.59 16.57-56 48-56s48 24.8 48 55.38v138.75c0 43-27.82 77.87-72 77.87s-72-34.86-72-77.87V144"></path>
+              </svg>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 512 512">
+                <path
+                  fill="none"
+                  stroke="#006B6E"
+                  strokeLinejoin="round"
+                  strokeWidth={32}
+                  d="M416 221.25V416a48 48 0 0 1-48 48H144a48 48 0 0 1-48-48V96a48 48 0 0 1 48-48h98.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62Z"></path>
+                <path
+                  fill="none"
+                  stroke="#006B6E"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={32}
+                  d="M256 56v120a32 32 0 0 0 32 32h120"></path>
+              </svg>
+            )}
+          </Box>
+          <Box className="doc_name">
+            <Typography as="p" variant="label4">
+              {name}
+            </Typography>
+          </Box>
+          <Box className="comment" ml="auto">
+            <Tooltip title="Comment" placement="top" arrow>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={14}
+                height={14}
+                viewBox="0 0 24 24"
+                style={{ cursor: 'pointer' }}
+                onClick={commentHandler}>
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 4H5a2 2 0 0 0-2 2v15l3.467-2.6a2 2 0 0 1 1.2-.4H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"></path>
+              </svg>
+            </Tooltip>
+          </Box>
+          <Box className="approve">
+            <Tooltip title="Approve" placement="top" arrow>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={14}
+                height={14}
+                viewBox="0 0 24 24"
+                style={{ cursor: 'pointer' }}
+                onClick={(e) => documentSlotStatusHandler(e, 'APPROVED')}>
+                <g fill="none" fillRule="evenodd">
+                  <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+                  <path
+                    fill={
+                      currentStatus === 'APPROVED'
+                        ? '#006b6e'
+                        : Array.isArray(data?.documentPages) && data?.documentPages.length > 0
+                          ? 'currentColor'
+                          : '#bdbdbd'
+                    }
+                    d="M21.192 5.465a1 1 0 0 1 0 1.414L9.95 18.122a1.1 1.1 0 0 1-1.556 0l-5.586-5.586a1 1 0 1 1 1.415-1.415l4.95 4.95L19.777 5.465a1 1 0 0 1 1.414 0Z"></path>
+                </g>
+              </svg>
+            </Tooltip>
+          </Box>
+          <Box className="decline">
+            <Tooltip title="Reject" placement="top" arrow>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={12}
+                height={12}
+                viewBox="0 0 24 24"
+                style={{ cursor: 'pointer' }}
+                onClick={(e) => documentSlotStatusHandler(e, 'REJECTED')}>
+                <path
+                  fill="none"
+                  stroke={
+                    currentStatus === 'REJECTED'
+                      ? 'rgb(198,40,40)'
                       : Array.isArray(data?.documentPages) && data?.documentPages.length > 0
                         ? 'currentColor'
                         : '#bdbdbd'
                   }
-                  d="M21.192 5.465a1 1 0 0 1 0 1.414L9.95 18.122a1.1 1.1 0 0 1-1.556 0l-5.586-5.586a1 1 0 1 1 1.415-1.415l4.95 4.95L19.777 5.465a1 1 0 0 1 1.414 0Z"></path>
-              </g>
-            </svg>
-          </Tooltip>
-        </Box>
-        <Box className="decline">
-          <Tooltip title="Reject" placement="top" arrow>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={12}
-              height={12}
-              viewBox="0 0 24 24"
-              style={{ cursor: 'pointer' }}
-              onClick={(e) => documentSlotStatusHandler(e, 'REJECTED')}>
-              <path
-                fill="none"
-                stroke={
-                  currentStatus === 'REJECTED'
-                    ? 'rgb(198,40,40)'
-                    : Array.isArray(data?.documentPages) && data?.documentPages.length > 0
-                      ? 'currentColor'
-                      : '#bdbdbd'
-                }
-                strokeLinecap="round"
-                strokeWidth={2}
-                d="M20 20L4 4m16 0L4 20"></path>
-            </svg>
-          </Tooltip>
-        </Box>
-        <Box className="upload">
-          <Stack style={{ justifyContent: 'center', height: '100%' }} align="center">
-            <label htmlFor={`inputFileUpload_${data?.id}`}>
-              <div className={'upload_btn'} style={{ cursor: 'pointer', zIndex: 1000 }}>
-                {loading[data?.id] ? (
-                  <CircularProgress size={12} sx={{ color: '#fff', marginRight: '4px' }} />
-                ) : (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width={14}
-                    height={14}
-                    viewBox="0 0 24 24"
-                    style={{ marginRight: '4px' }}>
-                    <g fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth={1.5}>
-                      <path d="M17 9.002c2.175.012 3.353.109 4.121.877C22 10.758 22 12.172 22 15v1c0 2.829 0 4.243-.879 5.122C20.243 22 18.828 22 16 22H8c-2.828 0-4.243 0-5.121-.878C2 20.242 2 18.829 2 16v-1c0-2.828 0-4.242.879-5.121c.768-.768 1.946-.865 4.121-.877"></path>
-                      <path strokeLinejoin="round" d="M12 15V2m0 0l3 3.5M12 2L9 5.5"></path>
-                    </g>
-                  </svg>
-                )}
+                  strokeLinecap="round"
+                  strokeWidth={2}
+                  d="M20 20L4 4m16 0L4 20"></path>
+              </svg>
+            </Tooltip>
+          </Box>
+          {/* <Box className="upload">
+            <Stack style={{ justifyContent: 'center', height: '100%' }} align="center">
+              <label htmlFor={`inputFileUpload_${data?.id}`}>
+                <div className={'upload_btn'} style={{ cursor: 'pointer', zIndex: 1000 }}>
+                  {loading[data?.id] ? (
+                    <CircularProgress size={12} sx={{ color: '#fff', marginRight: '4px' }} />
+                  ) : (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={14}
+                      height={14}
+                      viewBox="0 0 24 24"
+                      style={{ marginRight: '4px' }}>
+                      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth={1.5}>
+                        <path d="M17 9.002c2.175.012 3.353.109 4.121.877C22 10.758 22 12.172 22 15v1c0 2.829 0 4.243-.879 5.122C20.243 22 18.828 22 16 22H8c-2.828 0-4.243 0-5.121-.878C2 20.242 2 18.829 2 16v-1c0-2.828 0-4.242.879-5.121c.768-.768 1.946-.865 4.121-.877"></path>
+                        <path strokeLinejoin="round" d="M12 15V2m0 0l3 3.5M12 2L9 5.5"></path>
+                      </g>
+                    </svg>
+                  )}
 
-                <Typography variant="label4" color={'inherit'}>
-                  Hochladen
-                </Typography>
-              </div>
-              <input
-                type="file"
-                id={`inputFileUpload_${data?.id}`}
-                style={{ display: 'none' }}
-                // {...getInputProps()}
-                onChange={(e) => handleUploadDocumentOnSlot(e)}
-              />
-            </label>
-          </Stack>
+                  <Typography variant="label4" color={'inherit'}>
+                    Hochladen
+                  </Typography>
+                </div>
+                <input
+                  type="file"
+                  id={`inputFileUpload_${data?.id}`}
+                  style={{ display: 'none' }}
+                  // {...getInputProps()}
+                  onChange={(e) => handleUploadDocumentOnSlot(e)}
+                />
+              </label>
+            </Stack>
+          </Box> */}
         </Box>
-        <Box>
+        <Box ml={'auto'}>
           <IconButton
             size="small"
             id={buttonId}
@@ -474,6 +497,54 @@ const CustomerDoc = ({
             }}>
             <MenuItem
               onClick={() => {
+                handleMenuClose();
+              }}
+              sx={{ margin: 0, padding: '5px 10px' }}>
+              <Stack
+                style={{ justifyContent: 'center', height: '100%', flexDirection: 'row' }}
+                align="center">
+                <label htmlFor={`inputFileUpload_${data?.id}`}>
+                  <Stack
+                    direction={'row'}
+                    gap={1}
+                    className={'upload_btn'}
+                    style={{ cursor: 'pointer', zIndex: 1000 }}>
+                    {loading[data?.id] ? (
+                      <CircularProgress size={12} sx={{ color: '#fff', marginRight: '4px' }} />
+                    ) : (
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={14}
+                        height={14}
+                        viewBox="0 0 24 24"
+                        style={{ marginRight: '4px' }}>
+                        <g
+                          fill="none"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeWidth={1.5}>
+                          <path d="M17 9.002c2.175.012 3.353.109 4.121.877C22 10.758 22 12.172 22 15v1c0 2.829 0 4.243-.879 5.122C20.243 22 18.828 22 16 22H8c-2.828 0-4.243 0-5.121-.878C2 20.242 2 18.829 2 16v-1c0-2.828 0-4.242.879-5.121c.768-.768 1.946-.865 4.121-.877"></path>
+                          <path strokeLinejoin="round" d="M12 15V2m0 0l3 3.5M12 2L9 5.5"></path>
+                        </g>
+                      </svg>
+                    )}
+
+                    <Typography variant="label4" color={'inherit'}>
+                      Hochladen
+                    </Typography>
+                  </Stack>
+                  <input
+                    type="file"
+                    id={`inputFileUpload_${data?.id}`}
+                    style={{ display: 'none' }}
+                    // {...getInputProps()}
+                    onChange={(e) => handleUploadDocumentOnSlot(e)}
+                  />
+                </label>
+              </Stack>
+            </MenuItem>
+            <MenuItem
+              onClick={() => {
                 openMoveDocument(data);
                 handleMenuClose();
               }}
@@ -492,7 +563,7 @@ const CustomerDoc = ({
                   </svg>
                 </Box>
                 <Box>
-                  <Typography as="p" variant="label5">
+                  <Typography variant="label4" color={'inherit'}>
                     Zuordnung
                   </Typography>
                 </Box>
@@ -522,7 +593,7 @@ const CustomerDoc = ({
                   </svg>
                 </Box>
                 <Box>
-                  <Typography as="p" variant="label5">
+                  <Typography variant="label4" color={'inherit'}>
                     <Translations text="DELETE" />
                   </Typography>
                 </Box>
@@ -541,29 +612,45 @@ const CustomerDoc = ({
           />
         </Box>
       </Collapse>
-      <MuiModal
-        open={moveDocumentModal}
-        close={closeMoveDocument}
-        title={'Dokument verschieben'}
-        styleProps={{
-          background: 'rgb(255, 255, 255)',
-          borderRadius: '14px',
-          width: '82vw',
-          maxWidth: '980px',
-          height: '82vh',
-          display: 'flex',
-          flexDirection: 'column',
-          boxShadow: 'rgba(0, 0, 0, 0.28) 0px 24px 70px',
-          overflow: 'hidden'
-        }}>
-        <Divider sx={{ borderColor: 'rgb(224, 224, 224)' }} />
 
-        <MoveAllDocument
-          activeDocumetSlot={activeDoc}
-          close={closeMoveDocument}
-          customerDocumentList={customerDocumentList}
-        />
-      </MuiModal>
+      <Modal
+        open={moveDocumentModal}
+        onClose={closeMoveDocument}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description">
+        <Box sx={style}>
+          <Box className="move_document_modal_header">
+            <Box>
+              <Typography className="title" as="h3">
+                Dokument verschieben
+              </Typography>
+              <Typography as="p" className="subtitle">
+                Ausgewählte Dokumentseite
+              </Typography>
+            </Box>
+            <button className="close_btn" onClick={closeMoveDocument}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#757575"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </Box>
+
+          <MoveAllDocument
+            activeDocumetSlot={activeDoc}
+            close={closeMoveDocument}
+            customerDocumentList={customerDocumentList}
+          />
+        </Box>
+      </Modal>
     </Box>
   );
 };

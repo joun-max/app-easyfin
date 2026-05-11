@@ -3,8 +3,10 @@ import { categories } from '@/data/catalog';
 import { useDispatch, useSelector } from 'react-redux';
 import { createEp2DocumentSlot, moveDocument } from '@/services/api';
 import { useRouter } from 'next/router';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, CircularProgress, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
+import { setFetchLoading } from '@/redux/slices/documentSlice';
+import { toast } from 'react-toastify';
 
 const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => {
   const [search, setSearch] = React.useState('');
@@ -20,7 +22,7 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
   const { id } = router.query;
   const dispatch = useDispatch();
   const [showFirst, setShowFirst] = useState(true);
-  const [documentToDrop, setDocumentToDrop] = useState({});
+  const [documentToDrop, setDocumentToDrop] = useState(null);
   const documents = useSelector((state) => state.document.pageDocuments);
   const moveSlotDocument = async () => {
     if (!moveInto) {
@@ -31,9 +33,15 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
       // API call
       setLoading(true);
 
+      console.log('payload', {
+        loanAppId: id,
+        slotMoveFromId: activeDocumetSlot?.id,
+        slotToMoveId: moveInto
+      });
+
       let res = await moveDocument('slot', {
         loanAppId: id,
-        slotMoveFromId: activeDocumetSlot?.documentSlot?.id,
+        slotMoveFromId: activeDocumetSlot?.id,
         slotToMoveId: moveInto
       });
 
@@ -55,8 +63,8 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
     }
   };
 
-  const handleCtaegorySelect = (e) => {
-    let value = JSON.parse(e.target.value);
+  const handleCtaegorySelect = (c) => {
+    let value = c;
 
     let sentData = {
       categoryId: value?.type,
@@ -80,7 +88,7 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
       if (res && res.data.success) {
         let resp = await moveDocument('slot', {
           loanAppId: id,
-          slotMoveFromId: activeDocumetSlot?.documentSlot?.id,
+          slotMoveFromId: activeDocumetSlot?.id,
           slotToMoveId: res.data?.data?.id
         });
         5;
@@ -132,9 +140,17 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
     setFilteredCategories(filtered);
   }, [search]);
 
+  const slotSelectionHandler = (doc, type) => {
+    setSelectedDoc({ ...doc, type });
+  };
+
+  const deSelectSlotHandler = () => {
+    setSelectedDoc(null);
+    setDocumentToDrop(null);
+  };
+
   return (
     <>
-      {console.log('documentes', documents)}
       <Box className="move_document_modal">
         <Box className="left_panel">
           <Box className="left_header">
@@ -196,7 +212,7 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                                 d="M5 12h7m7 0h-7m0 0V5m0 7v7"></path>
                             </svg>{' '}
                             <Text size="sm" c={'var(--mantine-color-brand-5)'}>
-                              More
+                              Mehr
                             </Text>
                           </Stack>
                         </Box>
@@ -241,7 +257,6 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
             {/* // Dokumentenliste */}
             {tab === 'DOC' && (
               <Box>
-                {console.log('moveinto', moveInto)}
                 {customerDocumentList &&
                   customerDocumentList.map((slot) => {
                     // filter out activeDocumetSlot
@@ -268,7 +283,6 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                                   moveInto === doc?.id ? 'active_slot active' : 'active_slot'
                                 }
                                 onClick={() => {
-                                  console.log('CLICKED');
                                   setMoveInto(doc?.id);
                                 }}>
                                 <svg
@@ -290,8 +304,8 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                                   <Box ml="auto">
                                     <svg
                                       xmlns="http://www.w3.org/2000/svg"
-                                      width={20}
-                                      height={20}
+                                      width={25}
+                                      height={25}
                                       viewBox="0 0 24 24">
                                       <path
                                         fill="rgb(0, 107, 110)"
@@ -312,68 +326,159 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
 
             {tab === 'KAT' && (
               <>
-                <Box position={'relative'} marginBottom={'12px'}>
-                  <Box className="icon_box">
-                    <svg
-                      width={13}
-                      height={13}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#BDBDBD"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                    </svg>
-                  </Box>
-                  <input
-                    placeholder="Dokumenttyp suchen…"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="cat_search_box"></input>
-                </Box>
+                {selectedDoc ? (
+                  <>
+                    <div className="selected_doc">
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#006B6E"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                      </svg>
+                      <div style={{ flex: '1 1 0%' }}>
+                        <div className="selected_slot">{selectedDoc?.name}</div>
+                        <div className="cat">Kategorie: {selectedDoc?.type}</div>
+                      </div>
+                      <button
+                        title="Zurück zur Auswahl"
+                        className="cancel"
+                        onClick={deSelectSlotHandler}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={15}
+                          height={15}
+                          viewBox="0 0 1024 1024">
+                          <path
+                            fill="currentColor"
+                            d="M195.2 195.2a64 64 0 0 1 90.5 0L512 421.5l226.3-226.3a64 64 0 0 1 90.5 90.5L602.5 512l226.3 226.3a64 64 0 0 1-90.5 90.5L512 602.5L285.7 828.8a64 64 0 0 1-90.5-90.5L421.5 512L195.2 285.7a64 64 0 0 1 0-90.5"></path>
+                        </svg>
+                      </button>
+                    </div>
+                    <Typography as="p" className="question">
+                      In welche Sektion erstellen und verschieben?
+                    </Typography>
 
-                {filteredCategories.map((category, index) => {
-                  return (
-                    <Box key={category?.type} sx={{ width: '100%', overflowX: 'hidden' }}>
-                      <Typography as="p" className="category_text">
-                        {category?.name}
-                      </Typography>
+                    {customerDocumentList &&
+                      customerDocumentList.map((cat, index) => {
+                        let match = cat?.type === selectedDoc?.type;
 
-                      {category?.presets.map((preset, index) => (
-                        <>
-                          <div className="cat_slot">
-                            <svg
-                              width={12}
-                              height={12}
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="#9E9E9E"
-                              strokeWidth={2}
-                              strokeLinecap="round"
-                              strokeLinejoin="round">
-                              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                              <polyline points="14 2 14 8 20 8" />
-                            </svg>
-                            <span className="slot_title">{preset?.name}</span>
-                            <svg
-                              width={12}
-                              height={12}
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="#BDBDBD"
-                              strokeWidth={2}
-                              strokeLinecap="round"
-                              strokeLinejoin="round">
-                              <polyline points="9 18 15 12 9 6" />
-                            </svg>
+                        if (!match) return null;
+                        return (
+                          <div
+                            className={
+                              documentToDrop && documentToDrop?.customerSlotGroupId === cat.id
+                                ? 'cate_to_move active'
+                                : 'cate_to_move'
+                            }
+                            key={`${cat?.name}_${index}`}
+                            onClick={() => handleCtaegorySelect(cat)}>
+                            {documentToDrop && documentToDrop?.customerSlotGroupId === cat.id ? (
+                              <div className="active_radio">
+                                <div className="dot"></div>
+                              </div>
+                            ) : (
+                              <div className="radio"></div>
+                            )}
+
+                            <div style={{ flex: '1 1 0%' }}>
+                              <Typography
+                                as="p"
+                                sx={{
+                                  fontSize: '13px',
+                                  fontWeight: 700,
+                                  color: 'rgb(66, 66, 66)'
+                                }}>
+                                {cat?.name}
+                              </Typography>
+                              <Typography
+                                as="p"
+                                sx={{
+                                  fontSize: '11px',
+                                  color: 'rgb(158, 158, 158)',
+                                  marginTop: '1px'
+                                }}>
+                                {cat?.type}
+                              </Typography>
+                            </div>
                           </div>
-                        </>
-                      ))}
+                        );
+                      })}
+                  </>
+                ) : (
+                  <>
+                    <Box position={'relative'} marginBottom={'12px'}>
+                      <Box className="icon_box">
+                        <svg
+                          width={13}
+                          height={13}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#BDBDBD"
+                          strokeWidth={2}
+                          strokeLinecap="round"
+                          strokeLinejoin="round">
+                          <circle cx="11" cy="11" r="8" />
+                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                      </Box>
+                      <input
+                        placeholder="Dokumenttyp suchen…"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        className="cat_search_box"></input>
                     </Box>
-                  );
-                })}
+
+                    {filteredCategories.map((category, index) => {
+                      return (
+                        <Box key={category?.type} sx={{ width: '100%', overflowX: 'hidden' }}>
+                          <Typography as="p" className="category_text">
+                            {category?.name}
+                          </Typography>
+
+                          {category?.presets.map((preset, index) => (
+                            <>
+                              <div
+                                className="cat_slot"
+                                key={preset?.name}
+                                onClick={() => slotSelectionHandler(preset, category?.type)}>
+                                <svg
+                                  width={12}
+                                  height={12}
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="#9E9E9E"
+                                  strokeWidth={2}
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round">
+                                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                  <polyline points="14 2 14 8 20 8" />
+                                </svg>
+                                <span className="slot_title">{preset?.name}</span>
+                                <svg
+                                  width={12}
+                                  height={12}
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="#BDBDBD"
+                                  strokeWidth={2}
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round">
+                                  <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                              </div>
+                            </>
+                          ))}
+                        </Box>
+                      );
+                    })}
+                  </>
+                )}
               </>
             )}
           </Box>
@@ -383,13 +488,20 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
             </button>
             {tab === 'DOC' && (
               <button
-                disabled={!moveInto}
-                className={!moveInto ? 'btn_move disabled' : 'btn_move'}
+                disabled={!moveInto || loading}
+                className={!moveInto || loading ? 'btn_move disabled' : 'btn_move'}
                 onClick={moveSlotDocument}>
-                Verschieben
+                Verschieben {loading && <CircularProgress size={15} />}
               </button>
             )}
-            {tab === 'KAT' && <button className="btn_move">Erstellen & Verschieben</button>}
+            {tab === 'KAT' && (
+              <button
+                className={!documentToDrop || loading ? 'btn_move disabled' : 'btn_move'}
+                disabled={!documentToDrop || loading}
+                onClick={createNmoveSlotDocument}>
+                Erstellen & Verschieben {loading && <CircularProgress size={15} />}
+              </button>
+            )}
           </Box>
         </Box>
       </Box>
