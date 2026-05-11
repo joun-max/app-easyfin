@@ -385,6 +385,7 @@ export default function DocumentList({
                   removeSlotItem={removeSlotItem}
                   type={groupKey}
                   overId={overId}
+                  customerDocumentList={customerDocumentList}
                 />
               )}
             </Collapse>

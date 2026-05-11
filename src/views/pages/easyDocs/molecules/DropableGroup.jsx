@@ -14,7 +14,8 @@ function DropableGroup({
   activeDragItem,
   removeSlotItem,
   type,
-  overId
+  overId,
+  customerDocumentList
 }) {
   const { setNodeRef: setDropableRef, isOver } = useDroppable({
     id: slt.id,
@@ -76,6 +77,7 @@ function DropableGroup({
               removeSlotItem={removeSlotItem}
               overId={overId}
               type={type}
+              customerDocumentList={customerDocumentList}
             />
           )}
       </Box>

@@ -7,7 +7,10 @@ import {
   Button,
   CircularProgress,
   Collapse,
+  Divider,
   IconButton,
+  Menu,
+  MenuItem,
   Stack,
   TextareaAutosize,
   TextField,
@@ -27,6 +30,10 @@ import {
   setFetchLoading
 } from '@/redux/slices/documentSlice';
 import { useAuth } from '@/hooks/useAuth';
+import Translations from '@/layouts/components/Translations';
+import MuiModal from '@/views/components/molecules/MuiModal';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
+import MoveAllDocument from './MoveAllDocument';
 
 const CustomerDoc = ({
   id,
@@ -41,23 +48,42 @@ const CustomerDoc = ({
   contextMenu,
   setContextMenu,
   border,
-  pages
+  pages,
+  customerDocumentList
 }) => {
   const { user } = useAuth();
   const containerRef = React.useRef(null);
   const [editSlot, setEditSlot] = useState(null);
   const [editSlotValue, setEditSlotValue] = useState(name);
   const dispatch = useDispatch();
-
+  const [activeDoc, setActiveDoc] = useState(null);
   const [loading, setLoading] = useState(false);
   const [showCommnet, setShowComment] = useState(false);
   const [currentStatus, setCurrentStatus] = useState(status || '');
+  const [moveDocumentModal, setMoveDocumentModal] = useState(false);
+  const bid = React.useId();
+  const buttonId = `${bid}-button`;
+  const menuId = `${bid}-menu`;
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleMenuClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+  };
 
   const commentHandler = (e) => {
     e.stopPropagation();
     setShowComment((prev) => !prev);
   };
-
+  const openMoveDocument = (d) => {
+    setActiveDoc(d);
+    setMoveDocumentModal(true);
+  };
+  const closeMoveDocument = () => {
+    setMoveDocumentModal(false);
+  };
   const slotEdithandler = (slotId, value) => {
     if (slotId) {
       setEditSlot(slotId);
@@ -408,21 +434,101 @@ const CustomerDoc = ({
           </Stack>
         </Box>
         <Box>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width={14}
-            height={14}
-            viewBox="0 0 24 24"
-            style={{ cursor: 'pointer' }}
-            onClick={() => removeSlotItem(categoryId, presetId)}>
-            <path
-              fill="none"
-              stroke="#f96b6d"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
-          </svg>
+          <IconButton
+            size="small"
+            id={buttonId}
+            aria-controls={open ? menuId : undefined}
+            aria-haspopup="true"
+            aria-expanded={open}
+            onClick={handleMenuClick}>
+            <svg xmlns="http://www.w3.org/2000/svg" width={15} height={15} viewBox="0 0 16 16">
+              <g
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}>
+                <circle cx={8} cy={2.5} r={0.75}></circle>
+                <circle cx={8} cy={8} r={0.75}></circle>
+                <circle cx={8} cy={13.5} r={0.75}></circle>
+              </g>
+            </svg>
+          </IconButton>
+          <Menu
+            id={menuId}
+            anchorEl={anchorEl}
+            open={open}
+            onClose={handleMenuClose}
+            slotProps={{
+              list: {
+                'aria-labelledby': buttonId
+              }
+            }}
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'right'
+            }}
+            transformOrigin={{
+              vertical: 'top',
+              horizontal: 'right'
+            }}>
+            <MenuItem
+              onClick={() => {
+                openMoveDocument(data);
+                handleMenuClose();
+              }}
+              sx={{ margin: 0, padding: '5px 10px' }}>
+              <Stack direction={'row'} alignItems={'center'} gap={1}>
+                <Box>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={15}
+                    height={15}
+                    viewBox="0 0 24 24"
+                    style={{ cursor: 'pointer', marginTop: '-5px' }}>
+                    <path
+                      fill="currentColor"
+                      d="M3 11c0 2.45 1.76 4.47 4.08 4.91l-1.49-1.49L7 13l4 4.01L7 21l-1.41-1.41l1.58-1.58v-.06A7.007 7.007 0 0 1 1 11c0-3.87 3.13-7 7-7h3v2H8c-2.76 0-5 2.24-5 5m19 0V4h-9v7zm-2-2h-5V6h5zm-7 4h9v7h-9z"></path>
+                  </svg>
+                </Box>
+                <Box>
+                  <Typography as="p" variant="label5">
+                    Zuordnung
+                  </Typography>
+                </Box>
+              </Stack>
+            </MenuItem>
+            <MenuItem
+              onClick={() => {
+                removeSlotItem(categoryId, presetId);
+                handleMenuClose();
+              }}
+              sx={{ margin: 0, padding: '5px 10px' }}>
+              <Stack direction={'row'} alignItems={'center'} gap={1}>
+                <Box>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={14}
+                    height={14}
+                    viewBox="0 0 24 24"
+                    style={{ cursor: 'pointer', marginTop: '-5px' }}>
+                    <path
+                      fill="none"
+                      stroke="#f96b6d"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"></path>
+                  </svg>
+                </Box>
+                <Box>
+                  <Typography as="p" variant="label5">
+                    <Translations text="DELETE" />
+                  </Typography>
+                </Box>
+              </Stack>
+            </MenuItem>
+          </Menu>
         </Box>
       </Box>
       <Collapse in={showCommnet}>
@@ -435,6 +541,29 @@ const CustomerDoc = ({
           />
         </Box>
       </Collapse>
+      <MuiModal
+        open={moveDocumentModal}
+        close={closeMoveDocument}
+        title={'Dokument verschieben'}
+        styleProps={{
+          background: 'rgb(255, 255, 255)',
+          borderRadius: '14px',
+          width: '82vw',
+          maxWidth: '980px',
+          height: '82vh',
+          display: 'flex',
+          flexDirection: 'column',
+          boxShadow: 'rgba(0, 0, 0, 0.28) 0px 24px 70px',
+          overflow: 'hidden'
+        }}>
+        <Divider sx={{ borderColor: 'rgb(224, 224, 224)' }} />
+
+        <MoveAllDocument
+          activeDocumetSlot={activeDoc}
+          close={closeMoveDocument}
+          customerDocumentList={customerDocumentList}
+        />
+      </MuiModal>
     </Box>
   );
 };
