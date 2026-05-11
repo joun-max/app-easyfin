@@ -38,7 +38,7 @@ import { useRouter } from 'next/router';
 import Translations from '@/layouts/components/Translations';
 import EuropaseImport from '@/views/components/Intigrations/europace/import';
 import EuropaceImage from '@/images/europace.png';
-import { navigator } from '@/utils/hepler';
+import { navigatorCheck } from '@/utils/hepler';
 import { useAuth } from '@/hooks/useAuth';
 
 const style = {
@@ -246,7 +246,7 @@ const Europace = () => {
         if (otp) {
           let url = `https://www.europace2.de/authorize/silent-sign-in?subject=${data?.settings?.partnerId}&otp=${otp}`;
 
-          navigator(url);
+          navigatorCheck(url);
         }
         setBLoading(false);
       } else {

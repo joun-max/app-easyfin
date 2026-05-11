@@ -39,7 +39,7 @@ import { generateSignedUrl, savedOffer, uploadViaSignedUrl } from '@/services/ap
 import SavedOfferPopover from '@/views/components/offer/SavedOfferPopover';
 import { sub } from 'date-fns';
 import { AclSubjectEnum } from '@/configs/acl';
-import { navigator } from '@/utils/hepler';
+import { navigatorCheck } from '@/utils/hepler';
 import { useAuth } from '@/hooks/useAuth';
 
 const DocumentManagement = () => {
@@ -91,7 +91,7 @@ const DocumentManagement = () => {
 
       if (res?.data && res?.data?.success) {
         if (res?.data?.data?.url) {
-          navigator(res?.data?.data?.url);
+          navigatorCheck(res?.data?.data?.url);
         } else {
           toast.error('Download url missing');
         }

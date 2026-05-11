@@ -54,7 +54,7 @@ import { usePrevious } from '@/hooks/usePrevious';
 import { useClickOutside } from '@mantine/hooks';
 import { categories } from '@/data/catalog';
 import Archive from './Archive';
-import { navigator } from '@/utils/hepler';
+import { navigatorCheck } from '@/utils/hepler';
 
 const Ep2ManageDocument = () => {
   const params = useParams();
@@ -612,7 +612,7 @@ const Ep2ManageDocument = () => {
 
         if (res?.data) {
           if (res?.data?.data?.url) {
-            navigator(res?.data?.data?.url);
+            navigatorCheck(res?.data?.data?.url);
           } else {
             toast.error('Download url missing');
           }

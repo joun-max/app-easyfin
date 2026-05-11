@@ -46,7 +46,7 @@ import { CircularProgress } from '@mui/material';
 import Presents from '@/views/components/atom/Presents';
 import { usePrevious } from '@/hooks/usePrevious';
 import { useClickOutside } from '@mantine/hooks';
-import { navigator } from '@/utils/hepler';
+import { navigatorCheck } from '@/utils/hepler';
 
 const ManageDocument = () => {
   const params = useParams();
@@ -499,7 +499,7 @@ const ManageDocument = () => {
 
         if (res?.data) {
           if (res?.data?.data?.url) {
-            navigator(res?.data?.data?.url);
+            navigatorCheck(res?.data?.data?.url);
           } else {
             toast.error('Download-URL fehlt');
           }

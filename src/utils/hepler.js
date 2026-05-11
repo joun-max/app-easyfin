@@ -2016,7 +2016,7 @@ export function calculateTotals(array) {
   }, {});
 }
 
-export const navigator = (url) => {
+export const navigatorCheck = (url) => {
   const ua = navigator.userAgent;
   const isSafari = /^((?!chrome|crios|fxios|edgios|android).)*safari/i.test(ua);
 
