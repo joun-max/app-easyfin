@@ -176,7 +176,7 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
             </Box>
           </Box>
           <Box className="left_body">
-            <Stack direction={'row'} alignItems={'center'} gap={3}>
+            <Stack direction={'row'} alignItems={'center'} gap={3} flexWrap={'wrap'}>
               {documents &&
                 Array.isArray(documents) &&
                 documents.map((document, index) => {
@@ -197,23 +197,23 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                             alignItems: 'center'
                           }}>
                           <Stack direction={'row'} align={'center'}>
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              width={15}
-                              height={15}
-                              viewBox="0 0 24 24"
-                              style={{ color: 'var(--mantine-color-brand-5)' }}>
-                              <path
-                                fill="none"
-                                stroke="currentColor"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M5 12h7m7 0h-7m0 0V5m0 7v7"></path>
-                            </svg>{' '}
-                            <Text size="sm" c={'var(--mantine-color-brand-5)'}>
+                            <Typography fontSize={'12px'} sx={{ width: '130px' }}>
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width={15}
+                                height={15}
+                                viewBox="0 0 24 24"
+                                style={{ color: 'var(--mantine-color-brand-5)' }}>
+                                <path
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M5 12h7m7 0h-7m0 0V5m0 7v7"></path>
+                              </svg>{' '}
                               Mehr
-                            </Text>
+                            </Typography>
                           </Stack>
                         </Box>
                       </Box>
@@ -308,7 +308,7 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                                       height={25}
                                       viewBox="0 0 24 24">
                                       <path
-                                        fill="rgb(0, 107, 110)"
+                                        fill="#1a83cb"
                                         fillRule="evenodd"
                                         d="M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18m-.232-5.36l5-6l-1.536-1.28l-4.3 5.159l-2.225-2.226l-1.414 1.414l3 3l.774.774z"
                                         clipRule="evenodd"></path>

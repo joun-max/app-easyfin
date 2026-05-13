@@ -5,6 +5,9 @@ import { getCustomerData } from '@/services/api';
 import { useAuth } from '@/hooks/useAuth';
 import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
+import ToggleTabs from '../molecules/ToggleTabs';
+import { useDispatch, useSelector } from 'react-redux';
+import { setCustomerDetails } from '@/redux/slices/documentSlice';
 
 function OutletHeader({
   offerLoading,
@@ -12,17 +15,22 @@ function OutletHeader({
   activeOfferDetails,
   activeOffer,
   setActiveOffer,
-  setActiveOfferDetails
+  setActiveOfferDetails,
+  viewSwitch,
+  handleViewSwitch
 }) {
   const { user } = useAuth();
   const router = useRouter();
   const { id } = router.query;
-  const [customerDetails, setCustomerDetails] = useState(null);
+  const customerDetails = useSelector((state) => state.document.customerDetails);
+  const dispatch = useDispatch();
+
   const fetchCustomerDetails = async (formData) => {
     try {
       let res = await getCustomerData(id);
       if (res && res?.data?.success && !res?.data?.error) {
-        setCustomerDetails(res?.data?.data);
+        // setCustomerDetails(res?.data?.data);
+        dispatch(setCustomerDetails(res?.data?.data));
       } else {
         toast.error(res?.data?.error?.message || 'Failed to upload files');
       }
@@ -79,7 +87,9 @@ function OutletHeader({
           </Box>
           <Box></Box>
         </Box>
-        <Box className="header_actions"></Box>
+        <Box className="header_actions">
+          <ToggleTabs activeTab={viewSwitch} onChange={handleViewSwitch} />
+        </Box>
       </Box>
     </Box>
   );

@@ -57,7 +57,7 @@ export default function DocListCount({ customerDocumentList }) {
           <Skeleton animation="wave" width={'100px'} height={'20px'} />
         ) : (
           <Typography color="text.secondary" fontSize={'12px'}>
-            {DocListCount.approved}/{DocListCount.total} vollständig
+            {DocListCount?.approved}/{DocListCount?.total} vollständig
           </Typography>
         )}
       </Stack>
@@ -66,7 +66,7 @@ export default function DocListCount({ customerDocumentList }) {
       <Box mt={1}>
         <LinearProgress
           variant="determinate"
-          value={(DocListCount.approved / DocListCount.total) * 100 || 0}
+          value={(DocListCount?.approved / DocListCount?.total) * 100 || 0}
           sx={{
             height: 6,
             borderRadius: 5,
@@ -86,7 +86,7 @@ export default function DocListCount({ customerDocumentList }) {
         <Typography
           as="p"
           sx={{ mt: 0.5, display: 'block', fontSize: '10px', color: 'rgb(189, 189, 189)' }}>
-          {DocListCount.rejected} fehlende
+          {DocListCount?.rejected} fehlende
         </Typography>
       )}
     </Box>

@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 
 export default function BankCountDocument() {
   const bankReqiredCount = useSelector((state) => state.document.bankReqiredCount);
-  const progress = (bankReqiredCount.confirmed / bankReqiredCount.total) * 100;
+  const progress = (bankReqiredCount?.confirmed / bankReqiredCount?.total) * 100;
 
   return (
     <Box mt={2}>
@@ -22,11 +22,10 @@ export default function BankCountDocument() {
         <Chip
           label="INFO"
           size="small"
+          color="primary"
           sx={{
             height: 18,
             fontSize: 10,
-            backgroundColor: '#E0F2FE',
-            color: '#0369A1',
             fontWeight: 600
           }}
         />
@@ -40,11 +39,11 @@ export default function BankCountDocument() {
           sx={{
             height: 6,
             borderRadius: 5,
-            backgroundColor: '#E5E7EB',
-            '& .MuiLinearProgress-bar': {
-              backgroundColor: '#0F766E',
-              borderRadius: 5
-            }
+            backgroundColor: '#E5E7EB'
+            // '& .MuiLinearProgress-bar': {
+            //   backgroundColor: '#0F766E',
+            //   borderRadius: 5
+            // }
           }}
         />
       </Box>

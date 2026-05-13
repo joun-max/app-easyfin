@@ -311,21 +311,21 @@ const CustomerDoc = ({
               <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 512 512">
                 <path
                   fill="none"
-                  stroke="#006B6E"
+                  stroke="#1a83cb"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={32}
                   d="M208 64h66.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62V432a48 48 0 0 1-48 48H192a48 48 0 0 1-48-48V304"></path>
                 <path
                   fill="none"
-                  stroke="#006B6E"
+                  stroke="#1a83cb"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={32}
                   d="M288 72v120a32 32 0 0 0 32 32h120"></path>
                 <path
                   fill="none"
-                  stroke="#006B6E"
+                  stroke="#1a83cb"
                   strokeLinecap="round"
                   strokeMiterlimit={10}
                   strokeWidth={32}
@@ -335,13 +335,13 @@ const CustomerDoc = ({
               <svg xmlns="http://www.w3.org/2000/svg" width={14} height={14} viewBox="0 0 512 512">
                 <path
                   fill="none"
-                  stroke="#006B6E"
+                  stroke="#bbb"
                   strokeLinejoin="round"
                   strokeWidth={32}
                   d="M416 221.25V416a48 48 0 0 1-48 48H144a48 48 0 0 1-48-48V96a48 48 0 0 1 48-48h98.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62Z"></path>
                 <path
                   fill="none"
-                  stroke="#006B6E"
+                  stroke="#bbb"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={32}
@@ -421,7 +421,7 @@ const CustomerDoc = ({
               </svg>
             </Tooltip>
           </Box>
-          {/* <Box className="upload">
+          <Box className="upload">
             <Stack style={{ justifyContent: 'center', height: '100%' }} align="center">
               <label htmlFor={`inputFileUpload_${data?.id}`}>
                 <div className={'upload_btn'} style={{ cursor: 'pointer', zIndex: 1000 }}>
@@ -454,7 +454,7 @@ const CustomerDoc = ({
                 />
               </label>
             </Stack>
-          </Box> */}
+          </Box>
         </Box>
         <Box ml={'auto'}>
           <IconButton
@@ -495,7 +495,7 @@ const CustomerDoc = ({
               vertical: 'top',
               horizontal: 'right'
             }}>
-            <MenuItem
+            {/* <MenuItem
               onClick={() => {
                 handleMenuClose();
               }}
@@ -542,7 +542,7 @@ const CustomerDoc = ({
                   />
                 </label>
               </Stack>
-            </MenuItem>
+            </MenuItem> */}
             <MenuItem
               onClick={() => {
                 openMoveDocument(data);

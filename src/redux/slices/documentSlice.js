@@ -9,6 +9,8 @@ const documentSlice = createSlice({
     archiveDocuments: [],
     fileUploaded: false,
     documentListLoading: true,
+    customerDetails: null,
+    activeCustomerDocument: null,
     loading: {
       upload: false,
       fetch: false
@@ -26,6 +28,12 @@ const documentSlice = createSlice({
     addNewSlot: null
   },
   reducers: {
+    setCustomerDetails: (state, action) => {
+      state.customerDetails = action.payload;
+    },
+    setActiveCustomerDocument: (state, action) => {
+      state.activeCustomerDocument = action.payload;
+    },
     setUploadLoading: (state, action) => {
       state.loading.upload = action.payload;
     },
@@ -105,6 +113,8 @@ export const {
   incrementApprovedDocCount,
   decrementApprovedDocCount,
   incrementRejectedDocCount,
-  decrementRejectedDocCount
+  decrementRejectedDocCount,
+  setCustomerDetails,
+  setActiveCustomerDocument
 } = documentSlice.actions;
 export default documentSlice.reducer;

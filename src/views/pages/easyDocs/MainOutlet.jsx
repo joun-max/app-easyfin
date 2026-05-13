@@ -1,5 +1,5 @@
 'use client';
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import OutletHeader from './template/OutletHeader';
 import OutletBody from './template/OutletBody';
@@ -8,6 +8,8 @@ import { savedOffer } from '@/services/api/private';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 import { fetchBankDocumentsList } from '@/services/api';
+import { useDispatch } from 'react-redux';
+import { setActiveCustomerDocument } from '@/redux/slices/documentSlice';
 
 function MainOutlet() {
   const router = useRouter();
@@ -20,6 +22,13 @@ function MainOutlet() {
   const [savedOffers, setSavedOffers] = useState(null);
   const [bankDocuments, setBankDocuments] = useState(null);
   const [offerLoading, setOfferLoading] = useState(false);
+  const [viewSwitch, setViewSwitch] = useState('easyDocs'); // [easyDocs,archive]
+  const dispatch = useDispatch();
+
+  const handleViewSwitch = (t) => {
+    dispatch(setActiveCustomerDocument(null));
+    setViewSwitch(t);
+  };
 
   const getSavedOffers = async () => {
     try {
@@ -60,6 +69,8 @@ function MainOutlet() {
             activeOffer={activeOffer}
             setActiveOffer={setActiveOffer}
             setActiveOfferDetails={setActiveOfferDetails}
+            viewSwitch={viewSwitch}
+            handleViewSwitch={handleViewSwitch}
           />
         </Box>
         <Box className="outlet_body">
@@ -68,10 +79,14 @@ function MainOutlet() {
             bankDocuments={bankDocuments}
             activeOfferDetails={activeOfferDetails}
             activeOffer={activeOffer}
+            viewSwitch={viewSwitch}
           />
         </Box>
       </Box>
       <ToastContainer position="bottom-left" />
+      <Typography sx={{ fontSize: '11px', position: 'fixed', bottom: '5px', right: '8px' }}>
+        EasyDocs - v1
+      </Typography>
     </>
   );
 }

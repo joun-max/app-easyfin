@@ -214,10 +214,7 @@ function BankDocument({ activeOffer }) {
                                 onChange={() => handleCheckboxChange(ids, list)}
                                 sx={{
                                   padding: '0px',
-                                  color: '#bbb', // unchecked
-                                  '&.Mui-checked': {
-                                    color: '#006b6e' // checked
-                                  }
+                                  color: '#bbb' // unchecked
                                 }}
                               />
                             )}
