@@ -1,5 +1,6 @@
 import configs from '@/configs/config';
 import api from '@/libs/axios';
+import { toast } from 'react-toastify';
 
 export const login = (data) => {
   const options = {
@@ -11,11 +12,14 @@ export const login = (data) => {
     .post(`${configs.api}/auth/signin`, data, options)
     .then((res) => res.data)
     .catch((err) => {
-      console.log(err.response);
-      if (err.response) {
-        return err.response.data;
+      if (err.status === 429) {
+        toast.error(`Zu viele Anmeldeversuche. Bitte versuche es in einer Minute erneut.`, {
+          position: 'bottom-left'
+        });
       } else {
-        return { code: 500 };
+        toast.error(err?.message, {
+          position: 'bottom-left'
+        });
       }
     });
 };

@@ -101,7 +101,7 @@ function Recommendation() {
           </Grid>
         </CardContent>
       </Card>
-      <ToastContainer />
+      <ToastContainer position="bottom-left" />
     </>
   );
 }

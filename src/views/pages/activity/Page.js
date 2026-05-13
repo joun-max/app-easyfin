@@ -517,7 +517,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
           </Button>
         )}
       </Stack>
-      <ToastContainer />
+      <ToastContainer position="bottom-left" />
     </>
   );
 };

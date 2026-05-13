@@ -183,7 +183,8 @@ const LoginNew = () => {
           });
         }
       })
-      .catch(() => {
+      .catch((err) => {
+        console.log('FAILED', err);
         setLoging(false);
 
         toast.error(<Translations text="TOAST_MSG.LOGIN_FALIED" />, {
