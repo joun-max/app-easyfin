@@ -8,6 +8,9 @@ const formatDate = (date) => (date ? dayjs(date).format('DD.MM.YYYY') : '-');
 
 const LabelValue = ({ label, value }) => (
   <Grid item xs={12} sm={6} md={4}>
+    {label === 'Telefon geschäftlich'
+      ? console.log('Telefon geschäftlich', value, typeof value, value !== 'undefined')
+      : ''}
     <Typography variant="caption" color="text.secondary">
       {label}
     </Typography>
@@ -82,8 +85,8 @@ export default function Applicant({ data = {} }) {
         Weitere Angaben
       </Typography>
       <Grid container spacing={2}>
-        <LabelValue label="Telefon privat" value={`${personalData?.phonePrivate}`} />
-        <LabelValue label="Telefon geschäftlich" value={`${personalData?.phoneBusiness}`} />
+        <LabelValue label="Telefon privat" value={personalData?.phonePrivate} />
+        <LabelValue label="Telefon geschäftlich" value={personalData?.phoneBusiness} />
         <LabelValue label="E-Mail" value={personalData?.email} />
       </Grid>
       <Divider sx={{ my: 3 }} />

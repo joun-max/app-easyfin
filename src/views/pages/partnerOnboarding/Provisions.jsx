@@ -135,12 +135,7 @@ function Provisions({
 
           <FormControl
             fullWidth
-            error={
-              errors &&
-              errors.workingFinAgent &&
-              errors.workingFinAgent[index]?.providerName
-            }
-          >
+            error={errors && errors.workingFinAgent && errors.workingFinAgent[index]?.providerName}>
             <Controller
               name={`workingFinAgent.${index}.providerName`}
               control={control}
@@ -153,7 +148,7 @@ function Provisions({
                   }}
                   value={value}
                   renderValue={(selected) => {
-                    if (selected === "") {
+                    if (selected === '') {
                       return (
                         <>
                           <Translations text="select_bank" />
@@ -162,8 +157,7 @@ function Provisions({
                     }
 
                     return selected;
-                  }}
-                >
+                  }}>
                   <MenuItem value="DSL Bank">DSL Bank</MenuItem>
                   <MenuItem value="ING">ING</MenuItem>
                   <MenuItem value="Commerzbank">Commerzbank</MenuItem>
@@ -182,13 +176,9 @@ function Provisions({
                 </CsSelect>
               )}
             />
-            {errors &&
-              errors.workingFinAgent &&
-              errors.workingFinAgent[index]?.providerName && (
-                <FormHelperText>
-                  {errors.workingFinAgent[index]?.providerName.message}
-                </FormHelperText>
-              )}
+            {errors && errors.workingFinAgent && errors.workingFinAgent[index]?.providerName && (
+              <FormHelperText>{errors.workingFinAgent[index]?.providerName.message}</FormHelperText>
+            )}
           </FormControl>
         </Grid>
         <Grid item xs={12} sm={2}>
@@ -220,10 +210,7 @@ function Provisions({
               )}
             />
           </FormGroup>
-          <FormError
-            errors={errors}
-            name={`workingFinAgent.${index}.currentProvision`}
-          />
+          <FormError errors={errors} name={`workingFinAgent.${index}.currentProvision`} />
         </Grid>
         <Grid item xs={12} sm={2}>
           <FormControl fullWidth>
@@ -240,9 +227,7 @@ function Provisions({
                   onChange={onChange}
                   onBlur={onBlur}
                   error={
-                    errors &&
-                    errors.workingFinAgent &&
-                    errors.workingFinAgent[index]?.expectations
+                    errors && errors.workingFinAgent && errors.workingFinAgent[index]?.expectations
                   }
                   helperText={
                     errors &&
@@ -258,10 +243,7 @@ function Provisions({
         <Grid item xs={12} sm={4}>
           <CsFormLabel className="required">
             Provision document
-            <Tooltip
-              title={<Translations text="Current_situation_in_tooltip" />}
-              placement="top"
-            >
+            <Tooltip title={<Translations text="Current_situation_in_tooltip" />} placement="top">
               <Box as="label" ml={1} alignSelf="center">
                 <Icon icon="fluent:info-16-regular" color="blue" />
               </Box>
@@ -273,8 +255,7 @@ function Provisions({
               errors &&
               errors.workingFinAgent &&
               errors.workingFinAgent[index]?.currentProvisionProof
-            }
-          >
+            }>
             <Controller
               name={`workingFinAgent.${index}.currentProvisionProof`}
               control={control}
@@ -288,48 +269,42 @@ function Provisions({
                       </Typography>
                     </Stack>
                   ) : provisionImage[index]?.viewUrl ||
-                    partnerOnboarding.workingFinAgent[index]
-                      ?.currentProvisionProof?.viewUrl ? (
+                    partnerOnboarding.workingFinAgent[index]?.currentProvisionProof?.viewUrl ? (
                     <Stack
                       direction="row"
                       alignItems="center"
                       sx={{
-                        position: "relative",
-                        border: "1px solid #222",
-                        padding: "7px 14px",
-                        borderRadius: "4px",
-                      }}
-                    >
-                      <Box width={"100%"}>
+                        position: 'relative',
+                        border: '1px solid #222',
+                        padding: '7px 14px',
+                        borderRadius: '4px'
+                      }}>
+                      <Box width={'100%'}>
                         <Link
                           href={
                             provisionImage[index]?.viewUrl ||
-                            partnerOnboarding.workingFinAgent[index]
-                              ?.currentProvisionProof?.viewUrl
+                            partnerOnboarding.workingFinAgent[index]?.currentProvisionProof?.viewUrl
                           }
                           target="_blank"
                           style={{
-                            color: "#1C84CA",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "10px",
-                            textDecoration: "none",
-                            fontSize: "1.125rem",
-                          }}
-                        >
+                            color: '#1C84CA',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px',
+                            textDecoration: 'none',
+                            fontSize: '1.125rem'
+                          }}>
                           <Typography
                             as="span"
                             sx={{
-                              width: "80%",
-                              whiteSpace: "nowrap",
-                              overflow: "hidden",
-                              textOverflow: "ellipsis",
-                              fontSize: "15px",
-                            }}
-                          >
+                              width: '80%',
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis',
+                              fontSize: '15px'
+                            }}>
                             {provisionImage[index]?.name ||
-                              partnerOnboarding.workingFinAgent[index]
-                                ?.currentProvisionProof?.name}
+                              partnerOnboarding.workingFinAgent[index]?.currentProvisionProof?.name}
                           </Typography>
                           <Icon icon="tabler:external-link" />
                         </Link>
@@ -337,20 +312,13 @@ function Provisions({
 
                       <Box
                         sx={{
-                          position: "absolute",
-                          right: "-17px",
-                          top: "-17px",
-                          zIndex: 1,
-                        }}
-                      >
-                        <Tooltip
-                          title="Remove uploaded document"
-                          placement="top"
-                        >
-                          <IconButton
-                            size="small"
-                            onClick={() => removeProvisionImage(index)}
-                          >
+                          position: 'absolute',
+                          right: '-17px',
+                          top: '-17px',
+                          zIndex: 1
+                        }}>
+                        <Tooltip title="Remove uploaded document" placement="top">
+                          <IconButton size="small" onClick={() => removeProvisionImage(index)}>
                             <Icon icon="carbon:close-filled" color="#f00" />
                           </IconButton>
                         </Tooltip>
@@ -360,15 +328,14 @@ function Provisions({
                     <CsFormLabel
                       htmlFor={`currentProvisionProof-${index}`}
                       sx={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        border: "2px dashed rgba(47, 43, 61, 0.16) ",
-                        padding: "5px",
-                        borderRadius: "5px",
-                        textAlign: "center",
-                      }}
-                    >
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        border: '2px dashed rgba(47, 43, 61, 0.16) ',
+                        padding: '5px',
+                        borderRadius: '5px',
+                        textAlign: 'center'
+                      }}>
                       <Icon icon="carbon:cloud-upload" width={25} />
                       <Typography as="p" ml={3}>
                         <Translations text="click to upload" />
@@ -381,7 +348,7 @@ function Provisions({
                           onChange(e);
                           uploadProvisionFile(index, e);
                         }}
-                        style={{ display: "none" }}
+                        style={{ display: 'none' }}
                         id={`currentProvisionProof-${index}`}
                       />
                     </CsFormLabel>
@@ -399,18 +366,15 @@ function Provisions({
               )}
           </FormControl>
         </Grid>
-        <Grid item xs={12} sm={1} alignSelf={"center"}>
+        <Grid item xs={12} sm={1} alignSelf={'center'}>
           {index > 0 && (
-            <IconButton
-              onClick={() => remove(index)}
-              sx={{ marginTop: "20px" }}
-            >
+            <IconButton onClick={() => remove(index)} sx={{ marginTop: '20px' }}>
               <Icon icon="carbon:trash-can" color="#f00" width={15} />
             </IconButton>
           )}
         </Grid>
       </Grid>
-      <ToastContainer />
+      <ToastContainer position="bottom-left" />
     </>
   );
 }

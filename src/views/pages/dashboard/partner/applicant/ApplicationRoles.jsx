@@ -167,49 +167,53 @@ function ApplicationRoles({ loanAppId, data, setLoanBasicInfo, setReload }) {
             </Box>
             <Box>
               {data?.editorId === user?.roleId ? (
-                <Link
-                  href={`/profile`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{ '&:hover': { textDecoration: 'underline' } }}>
-                  <Typography as="p" variant="label2" color="primary">
-                    {data?.editor === undefined ? (
-                      <Skeleton animation="wave" height={15} width={60} />
-                    ) : data.editor ? (
-                      data.editor
-                    ) : (
-                      <Typography
-                        as="p"
-                        variant="label4"
-                        sx={{ cursor: 'pointer' }}
-                        onClick={() => handleRoleChange('EDITOR')}>
-                        <Translations text="COMMON.ADD" />
+                <>
+                  {data?.editor === undefined ? (
+                    <Skeleton animation="wave" height={15} width={60} />
+                  ) : data?.editor ? (
+                    <Link
+                      href={`/profile`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{ '&:hover': { textDecoration: 'underline' } }}>
+                      <Typography as="p" variant="label2" color="primary">
+                        {data.editor}
                       </Typography>
-                    )}
-                  </Typography>
-                </Link>
+                    </Link>
+                  ) : (
+                    <Typography
+                      as="p"
+                      variant="label4"
+                      sx={{ cursor: 'pointer' }}
+                      onClick={() => handleRoleChange('EDITOR')}>
+                      <Translations text="COMMON.ADD" />
+                    </Typography>
+                  )}
+                </>
               ) : (
-                <Link
-                  href={`/partner/${data?.editorId}/details`}
-                  target="data?.editor_blank"
-                  rel="noopener noreferrer"
-                  sx={{ '&:hover': { textDecoration: 'underline' } }}>
-                  <Typography as="p" variant="label2" color="primary">
-                    {data?.editor === undefined ? (
-                      <Skeleton animation="wave" height={15} width={60} />
-                    ) : data.editor ? (
-                      data.editor
-                    ) : (
-                      <Typography
-                        as="p"
-                        variant="label4"
-                        sx={{ cursor: 'pointer' }}
-                        onClick={() => handleRoleChange('EDITOR')}>
-                        <Translations text="COMMON.ADD" />
+                <>
+                  {data?.editor === undefined ? (
+                    <Skeleton animation="wave" height={15} width={60} />
+                  ) : data?.editor ? (
+                    <Link
+                      href={`/partner/${data?.editorId}/details`}
+                      target="data?.editor_blank"
+                      rel="noopener noreferrer"
+                      sx={{ '&:hover': { textDecoration: 'underline' } }}>
+                      <Typography as="p" variant="label2" color="primary">
+                        {data.editor}
                       </Typography>
-                    )}
-                  </Typography>
-                </Link>
+                    </Link>
+                  ) : (
+                    <Typography
+                      as="p"
+                      variant="label4"
+                      sx={{ cursor: 'pointer' }}
+                      onClick={() => handleRoleChange('EDITOR')}>
+                      <Translations text="COMMON.ADD" />
+                    </Typography>
+                  )}
+                </>
               )}
             </Box>
             {(data?.advisorId?._id === user?.roleId || user.role === UserRoleEnum.OWNER) && (

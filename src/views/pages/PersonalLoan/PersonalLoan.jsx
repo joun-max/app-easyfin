@@ -29,12 +29,19 @@ import { trackDiffCredit } from '@/utils/hepler';
 
 import EasyCreditApplicant2 from './EasyCreditApplicant2';
 import Translations from '@/layouts/components/Translations';
-function PersonalLoan({ setCustomer, customer, setLoanBasicInfo, reload }) {
+function PersonalLoan({
+  setCustomer,
+  customer,
+  setLoanBasicInfo,
+  reload,
+  loading,
+  formData,
+  easyCreditData
+}) {
   const route = useRouter();
-  const [loading, setLoading] = useState(true);
+
   const [saveLoading, setSaveLoading] = useState(false);
-  const [easyCreditData, setEasyCreditData] = useState(null);
-  const [formData, setFormData] = useState(null);
+
   const { id } = route?.query;
   const [accordian, setAccordian] = useState({
     firstApplicant: true,
@@ -152,26 +159,6 @@ function PersonalLoan({ setCustomer, customer, setLoanBasicInfo, reload }) {
     }
   };
 
-  const getApplicationInfo = async () => {
-    try {
-      if (id) {
-        let res = await getEasyCreditLoanApi(id);
-        if (res && res.success) {
-          setEasyCreditData(res?.data?.application);
-          setCustomer(res?.data?.customer);
-          setLoanBasicInfo(res?.data?.basicInfo);
-          setFormData(res?.data?.application);
-        } else {
-          toast.error('Failed to get information');
-        }
-      }
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
     if (formData) {
       let firstApplicant = formData?.firstApplicant;
@@ -185,10 +172,6 @@ function PersonalLoan({ setCustomer, customer, setLoanBasicInfo, reload }) {
       }
     }
   }, [formData]);
-
-  useEffect(() => {
-    getApplicationInfo();
-  }, [reload]);
 
   const saveApplication = async (values) => {
     setSaveLoading(true);

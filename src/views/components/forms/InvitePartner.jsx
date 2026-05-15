@@ -1,8 +1,10 @@
 import { sendPartnerInviteApi } from '@/services/api/private';
 import {
+  Autocomplete,
   Box,
   Button,
   Checkbox,
+  Chip,
   CircularProgress,
   FormControl,
   FormControlLabel,
@@ -21,36 +23,81 @@ import Translations from '@/layouts/components/Translations';
 import { Icon } from '@iconify/react';
 import { toast } from 'react-toastify';
 
+const emailRegex = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+
 function InvitePartner({ close, reload }) {
   const [loading, setLoading] = useState(false);
+  const [inputValue, setInputValue] = useState('');
+
   const Schema = yup.object({
-    partnerEmail: yup
-      .string()
-      .email(<Translations text="ERRORS.INVALID_EMAIL" />)
-      .required(<Translations text="ERRORS.FEILD_REQUIRED" />)
-      .typeError(<Translations text="ERRORS.INVALID_EMAIL" />),
-    partnerPhoneNumber: yup
-      .string()
-      .min(9, 'muss mindestens 9 Zeichen lang sein')
-      .max(11, 'darf höchstens 11 Zeichen lang sein')
+    partnerEmails: yup
+      .array()
+      .of(yup.string().matches(emailRegex, 'Ungültige E-Mail-Adresse'))
+      .min(1, 'Mindestens eine E-Mail erforderlich')
+      .max(5, 'Maximal 5 E-Mail-Adressen erlaubt'),
+    // partnerEmail: yup
+    //   .string()
+    //   .email(<Translations text="ERRORS.INVALID_EMAIL" />)
+    //   .required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+    //   .typeError(<Translations text="ERRORS.INVALID_EMAIL" />),
+    partnerPhoneNumber: yup.string()
   });
 
   const formik = useFormik({
-    initialValues: { partnerEmail: '', partnerPhoneNumber: '', role: '', skipOnBoarding: false },
+    initialValues: { partnerEmails: [], partnerPhoneNumber: '', role: '', skipOnBoarding: false },
     validationSchema: Schema,
     onSubmit: (values) => {
       sendInvite(values);
     }
   });
 
+  const addEmails = (value) => {
+    if (!value) return;
+
+    const emails = value
+      .split(/[\s,]+/)
+      .map((e) => e.trim())
+      .filter(Boolean);
+
+    // validate emails
+    const validEmails = emails.filter((email) => emailRegex.test(email));
+
+    // invalid emails
+    const invalidEmails = emails.filter((email) => !emailRegex.test(email));
+
+    // merge with existing
+    const uniqueEmails = [...new Set([...formik.values.partnerEmails, ...validEmails])];
+
+    // max 5 emails
+    const limitedEmails = uniqueEmails.slice(0, 5);
+
+    formik.setFieldValue('partnerEmails', limitedEmails);
+
+    // validation messages
+    if (invalidEmails.length > 0) {
+      formik.setFieldError('partnerEmails', `Ungültige E-Mail: ${invalidEmails.join(', ')}`);
+
+      return;
+    }
+
+    if (uniqueEmails.length > 5) {
+      formik.setFieldError('partnerEmails', 'Maximal 5 E-Mail-Adressen erlaubt');
+
+      return;
+    }
+
+    // clear error
+    formik.setFieldError('partnerEmails', '');
+  };
+
   const sendInvite = (data) => {
     try {
-      const email = data?.partnerEmail;
+      const emails = data?.partnerEmails;
       const phone = data?.partnerPhoneNumber;
       const role = data?.role;
       const skipOnBoarding = data?.skipOnBoarding;
       setLoading(true);
-      sendPartnerInviteApi({ email, phone, role, skipOnBoarding })
+      sendPartnerInviteApi({ emails, phone, role, skipOnBoarding })
         .then((res) => {
           if (res && res.success) {
             toast.success('Invite been sent successfully', {
@@ -113,14 +160,77 @@ function InvitePartner({ close, reload }) {
               Partner E-mail
             </Typography>
 
-            <TextField
-              name="partnerEmail"
-              type="email"
-              fullWidth
-              size="small"
-              onChange={formik.handleChange}
-              error={formik.touched.partnerEmail && Boolean(formik.errors.partnerEmail)}
-              helperText={formik.touched.partnerEmail && formik.errors.partnerEmail}
+            <Autocomplete
+              multiple
+              freeSolo
+              options={[]}
+              value={formik.values.partnerEmails}
+              inputValue={inputValue}
+              onInputChange={(event, newInputValue) => {
+                setInputValue(newInputValue);
+
+                // detect comma or space
+                if (newInputValue.includes(',') || newInputValue.includes(' ')) {
+                  addEmails(newInputValue);
+                  setInputValue('');
+                }
+              }}
+              onChange={(event, newValue) => {
+                const validEmails = newValue.filter((email) => emailRegex.test(email));
+
+                // detect invalid emails
+                const invalidEmails = newValue.filter((email) => !emailRegex.test(email));
+
+                if (invalidEmails.length > 0) {
+                  formik.setFieldError('partnerEmails', `Ungültige E-Mail: ${invalidEmails[0]}`);
+                } else {
+                  formik.setFieldError('partnerEmails', '');
+                }
+
+                // remove duplicates
+                const uniqueEmails = [...new Set(validEmails)];
+
+                // max 5
+                formik.setFieldValue('partnerEmails', uniqueEmails.slice(0, 5));
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+
+                  addEmails(inputValue);
+                  setInputValue('');
+                }
+              }}
+              renderTags={(value, getTagProps) =>
+                value.map((option, index) => (
+                  <Chip
+                    variant="contained"
+                    color="primary"
+                    label={option}
+                    {...getTagProps({ index })}
+                    key={option}
+                  />
+                ))
+              }
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  size="small"
+                  sx={{
+                    '& input::placeholder': {
+                      fontSize: '12px'
+                    }
+                  }}
+                  placeholder="E-Mail eingeben und mit Leerzeichen oder Komma trennen"
+                  error={formik.touched.partnerEmails && Boolean(formik.errors.partnerEmails)}
+                  helperText={formik.touched.partnerEmails && formik.errors.partnerEmails}
+                  onBlur={() => {
+                    addEmails(inputValue);
+                    setInputValue('');
+                    formik.setFieldTouched('partnerEmails', true);
+                  }}
+                />
+              )}
             />
           </FormControl>
           <FormControl sx={{ marginBottom: '1rem' }} fullWidth>
