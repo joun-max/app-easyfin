@@ -507,7 +507,8 @@ const DocumentManagement = () => {
                 <Box>
                   {/* All document download */}
                   {!downloadLoader ? (
-                    <Button variant="transparent" size="xs" p={0} onClick={downloadDocuments}>
+                    <Button variant="transparent" size="xs" p={0} disabled>
+                      {/* //onClick={downloadDocuments} */}
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width={22}

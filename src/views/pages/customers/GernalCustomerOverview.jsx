@@ -143,10 +143,10 @@ function GernalCustomerOverview({ overview, isMainaddress, handleEditOpen }) {
             }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
               <Icon icon="bitcoin-icons:copy-filled" width={30} />
-              <Typography>3</Typography>
+              <Typography>0</Typography>
             </Box>
             <Box sx={{ width: '100%' }}>
-              <LinearProgress sx={{ height: '20px' }} variant="determinate" value={80} />
+              <LinearProgress sx={{ height: '20px' }} variant="determinate" value={0} />
             </Box>
           </Stack>
         </Grid>
