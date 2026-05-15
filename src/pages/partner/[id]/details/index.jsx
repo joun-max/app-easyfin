@@ -107,7 +107,11 @@ function Index({ role }) {
         setProfileNotFound(false);
         setLoading(false);
       } else {
-        if (res && !res.success && res?.error?.code === 'NOT_FOUND') {
+        if (
+          res &&
+          !res.success &&
+          (res?.error?.code === 'NOT_FOUND' || res?.error?.code === 'INVALID_ROLE_ID')
+        ) {
           setProfileNotFound(true);
           toast.error('Profile not found');
         } else {
@@ -367,15 +371,18 @@ function Index({ role }) {
     );
   } else {
     return (
-      <Stack direction={'column'} justifyContent={'center'} alignItems={'center'} gap={'1.5rem'}>
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
         <Box>
-          <Image src={NotFound} width={200} height={200} alt="Not-Found" />
+          <Image src={NotFound} alt="no-record" width="200" height="200" />
         </Box>
-        <Box>
-          <Typography as="p" variant="label1">
-            Not found
-          </Typography>
-        </Box>
+        <Typography variant="h6">
+          <Translations text="APPLICANT_FORM.INVALID_ID_PARTNER" />
+        </Typography>
       </Stack>
     );
   }

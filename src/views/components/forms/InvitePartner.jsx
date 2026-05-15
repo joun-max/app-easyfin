@@ -59,27 +59,45 @@ function InvitePartner({ close, reload }) {
       .map((e) => e.trim())
       .filter(Boolean);
 
-    const uniqueEmails = [...new Set([...formik.values.partnerEmails, ...emails])];
+    // validate emails
+    const validEmails = emails.filter((email) => emailRegex.test(email));
 
-    // allow only first 5
+    // invalid emails
+    const invalidEmails = emails.filter((email) => !emailRegex.test(email));
+
+    // merge with existing
+    const uniqueEmails = [...new Set([...formik.values.partnerEmails, ...validEmails])];
+
+    // max 5 emails
     const limitedEmails = uniqueEmails.slice(0, 5);
 
     formik.setFieldValue('partnerEmails', limitedEmails);
 
-    // optional immediate error
+    // validation messages
+    if (invalidEmails.length > 0) {
+      formik.setFieldError('partnerEmails', `Ungültige E-Mail: ${invalidEmails.join(', ')}`);
+
+      return;
+    }
+
     if (uniqueEmails.length > 5) {
       formik.setFieldError('partnerEmails', 'Maximal 5 E-Mail-Adressen erlaubt');
+
+      return;
     }
+
+    // clear error
+    formik.setFieldError('partnerEmails', '');
   };
 
   const sendInvite = (data) => {
     try {
-      const email = data?.partnerEmails;
+      const emails = data?.partnerEmails;
       const phone = data?.partnerPhoneNumber;
       const role = data?.role;
       const skipOnBoarding = data?.skipOnBoarding;
       setLoading(true);
-      sendPartnerInviteApi({ email, phone, role, skipOnBoarding })
+      sendPartnerInviteApi({ emails, phone, role, skipOnBoarding })
         .then((res) => {
           if (res && res.success) {
             toast.success('Invite been sent successfully', {
@@ -158,12 +176,36 @@ function InvitePartner({ close, reload }) {
                 }
               }}
               onChange={(event, newValue) => {
-                formik.setFieldValue('partnerEmails', newValue);
+                const validEmails = newValue.filter((email) => emailRegex.test(email));
+
+                // detect invalid emails
+                const invalidEmails = newValue.filter((email) => !emailRegex.test(email));
+
+                if (invalidEmails.length > 0) {
+                  formik.setFieldError('partnerEmails', `Ungültige E-Mail: ${invalidEmails[0]}`);
+                } else {
+                  formik.setFieldError('partnerEmails', '');
+                }
+
+                // remove duplicates
+                const uniqueEmails = [...new Set(validEmails)];
+
+                // max 5
+                formik.setFieldValue('partnerEmails', uniqueEmails.slice(0, 5));
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+
+                  addEmails(inputValue);
+                  setInputValue('');
+                }
               }}
               renderTags={(value, getTagProps) =>
                 value.map((option, index) => (
                   <Chip
-                    variant="outlined"
+                    variant="contained"
+                    color="primary"
                     label={option}
                     {...getTagProps({ index })}
                     key={option}

@@ -24,6 +24,7 @@ import { Icon } from '@iconify/react';
 import Applicant1 from '@/views/components/forms/Applicant1';
 import Applicant2 from '@/views/components/forms/Applicant2';
 import { CsSelectSM } from '@/@core/components/styledComponents';
+import NoRecord from '@/images/NoRecord.jpg';
 
 import ChildrenBlock from '@/views/pages/dashboard/partner/applicant/ChildrenBlock';
 import FinancialGroups from '@/views/pages/dashboard/partner/applicant/FinancialGroups';
@@ -78,6 +79,7 @@ import MuiModal from '@/views/components/molecules/MuiModal';
 import ApplicationOffers from '@/views/components/templates/ApplicationOffers';
 import LoanAppTextInfo from '@/views/pages/dashboard/partner/applicant/LoanAppTextInfo';
 import ApplicationRoles from '@/views/pages/dashboard/partner/applicant/ApplicationRoles';
+import Image from 'next/image';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -590,7 +592,7 @@ function LoanApplication({ id }) {
       toast.error(error);
     }
   };
-  console.log('LOAGIND', loading, appError);
+
   if (loading) {
     return (
       <Stack
@@ -609,7 +611,11 @@ function LoanApplication({ id }) {
         direction="column"
         sx={{ height: '80vh' }}
         justifyContent={'center'}
-        alignItems="center">
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
         <Typography variant="h6">
           <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
         </Typography>

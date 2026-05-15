@@ -1,5 +1,5 @@
 import Translations from '@/layouts/components/Translations';
-import { archiveLoanApp, deleteLoanApp } from '@/services/api/private';
+import { archiveLoanApp, deleteLoanApp, getEasyCreditLoanApi } from '@/services/api/private';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import DialogAlert from '@/views/components/DialogAlert';
 import ExportToEuropace from '@/views/components/forms/ExportToEuropace';
@@ -8,6 +8,7 @@ import EasyCreditOffers from '@/views/components/templates/EasyCreditOffers';
 import ApplicationRoles from '@/views/pages/dashboard/partner/applicant/ApplicationRoles';
 import LoanAppMoreInfo from '@/views/pages/dashboard/partner/applicant/LoanAppMoreInfo';
 import LoanAppTextInfo from '@/views/pages/dashboard/partner/applicant/LoanAppTextInfo';
+import NoRecord from '@/images/NoRecord.jpg';
 
 import PersonalLoan from '@/views/pages/PersonalLoan/PersonalLoan';
 import { Icon } from '@iconify/react';
@@ -27,6 +28,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React from 'react';
 import { toast, ToastContainer } from 'react-toastify';
+import Image from 'next/image';
 
 function Index() {
   const [loading, setLoading] = React.useState(false);
@@ -45,7 +47,9 @@ function Index() {
   const handleOfferModalOpen = () => setOfferModal(true);
   const handleOfferModalClose = () => setOfferModal(false);
   const [reload, setReload] = React.useState(false);
-
+  const [easyCreditData, setEasyCreditData] = React.useState(null);
+  const [formData, setFormData] = React.useState(null);
+  const [appError, setAppError] = React.useState(false);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -101,6 +105,71 @@ function Index() {
   const handleOpenDeleteConfirmation = (v) => {
     setDeleteConfermation(v);
   };
+
+  const getApplicationInfo = async () => {
+    try {
+      if (id) {
+        let res = await getEasyCreditLoanApi(id);
+        if (res && res.success) {
+          setEasyCreditData(res?.data?.application);
+          setCustomer(res?.data?.customer);
+          setLoanBasicInfo(res?.data?.basicInfo);
+          setFormData(res?.data?.application);
+        } else {
+          console.log('FAILED TO FETCH APPLICATION DATA', res);
+          if (res && !res.success && res?.data?.error?.code) {
+            if (res?.data?.error?.code === 'INVALID_ID') {
+              setAppError(true);
+            }
+          }
+          setLoading(false);
+
+          toast.error('Somthing went wrong', {
+            position: toast.POSITION.BOTTOM_LEFT
+          });
+          toast.error('Failed to get information');
+        }
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  React.useEffect(() => {
+    getApplicationInfo();
+  }, [reload]);
+
+  if (loading) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center">
+        <CircularProgress />
+      </Stack>
+    );
+  }
+
+  if (!loading && appError) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Typography variant="h6">
+          <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+        </Typography>
+      </Stack>
+    );
+  }
 
   return (
     <>
@@ -266,6 +335,9 @@ function Index() {
               customer={customer}
               setLoanBasicInfo={setLoanBasicInfo}
               reload={reload}
+              easyCreditData={easyCreditData}
+              formData={formData}
+              loading={loading}
             />
 
             <Box sx={{ textAlign: 'right' }}>
@@ -310,7 +382,7 @@ function Index() {
             </Box>
           </Stack>
           <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} />
-          
+
           <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
         </Grid>
       </Grid>

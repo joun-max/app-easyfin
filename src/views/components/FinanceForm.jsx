@@ -1,16 +1,16 @@
-import React from "react";
-import Form from "react-bootstrap/Form";
-import InputGroup from "react-bootstrap/InputGroup";
-import { useForm, Controller } from "react-hook-form";
-import * as Yup from "yup";
-import { yupResolver } from "@hookform/resolvers/yup";
-import translations from "@/translations";
-import axios from "axios";
+import React from 'react';
+import Form from 'react-bootstrap/Form';
+import InputGroup from 'react-bootstrap/InputGroup';
+import { useForm, Controller } from 'react-hook-form';
+import * as Yup from 'yup';
+import { yupResolver } from '@hookform/resolvers/yup';
+import translations from '@/translations';
+import axios from 'axios';
 
 function FinanceForm() {
   const [success, setSuccess] = React.useState(false);
-  const [commWay, setCommWay] = React.useState("Videochat");
-  const [gender, setGender] = React.useState("Frau");
+  const [commWay, setCommWay] = React.useState('Videochat');
+  const [gender, setGender] = React.useState('Frau');
   const validationSchema = Yup.object({
     financed: Yup.string().required(translations.errors.required),
     equity_capital: Yup.string().required(translations.errors.required),
@@ -27,61 +27,57 @@ function FinanceForm() {
     phone: Yup.number()
       .typeError(translations.errors.number)
       .required(translations.errors.required),
-    agree: Yup.boolean().oneOf([true], translations.errors.required),
+    agree: Yup.boolean().oneOf([true], translations.errors.required)
   });
   const {
     control,
     handleSubmit,
     formState: { errors },
-    reset,
+    reset
   } = useForm({
-    mode: "all",
+    mode: 'all',
     resolver: yupResolver(validationSchema),
     defaultValues: {
-      financed: "Ein-/Zweifamilienhaus",
-      equity_capital: "",
-      net_income: "",
-      loan_amount: "",
-      time: "ganztags",
-      firstName: "",
-      lastName: "",
-      house_number: "",
-      postal_code: "",
-      residence: "",
-      email: "",
-      phone: "",
-      agree: false,
-    },
+      financed: 'Ein-/Zweifamilienhaus',
+      equity_capital: '',
+      net_income: '',
+      loan_amount: '',
+      time: 'ganztags',
+      firstName: '',
+      lastName: '',
+      house_number: '',
+      postal_code: '',
+      residence: '',
+      email: '',
+      phone: '',
+      agree: false
+    }
   });
-
-
 
   const handleGenderChange = (event, newAlignment) => {
     setGender(newAlignment);
   };
 
   const submit = (data) => {
-    
     const sendLead = {
-      leadType:"finanzierungszertifikat",
-      source:"kh24",
-      referrer:"/finanzierungszertifikat",
-      leadData:{
-        ...data,gender:gender
+      leadType: 'finanzierungszertifikat',
+      source: 'kh24',
+      referrer: '/finanzierungszertifikat',
+      leadData: {
+        ...data,
+        gender: gender
       }
-    }
-    
-      axios
-        .post(`${process.env.API_URL}/send-lead`, sendLead, {
-          headers: { "Content-Type": "application/json" },
-        })
-        .then((res) => {
-          
-          setSuccess(true);
-          reset();
-        })
-        .catch((err) => console.error(err));
-   
+    };
+
+    axios
+      .post(`${process.env.NEXT_PUBLIC_API_URL}/send-lead`, sendLead, {
+        headers: { 'Content-Type': 'application/json' }
+      })
+      .then((res) => {
+        setSuccess(true);
+        reset();
+      })
+      .catch((err) => console.error(err));
   };
 
   return (
@@ -96,9 +92,7 @@ function FinanceForm() {
               rules={{ required: true }}
               render={({ field }) => (
                 <Form.Select size="lg" {...field}>
-                  <option value="Ein-/Zweifamilienhaus">
-                    Ein-/Zweifamilienhaus
-                  </option>
+                  <option value="Ein-/Zweifamilienhaus">Ein-/Zweifamilienhaus</option>
                   <option value="Doppelhaushälfte">Doppelhaushälfte</option>
                   <option value="Mehrfamilienhaus">Mehrfamilienhaus</option>
                   <option value="Reihenhaus">Reihenhaus</option>
@@ -137,7 +131,7 @@ function FinanceForm() {
               control={control}
               rules={{ required: true }}
               render={({ field }) => (
-                <InputGroup size="lg" className={errors.net_income ? "invalid" : ""}>
+                <InputGroup size="lg" className={errors.net_income ? 'invalid' : ''}>
                   <Form.Control
                     aria-label="Haushalts-Nettoeinkommen"
                     aria-describedby="basic-addon2"
@@ -151,9 +145,7 @@ function FinanceForm() {
                 </InputGroup>
               )}
             />
-            {errors.net_income && (
-              <p className="error">{errors.net_income.message}</p>
-            )}
+            {errors.net_income && <p className="error">{errors.net_income.message}</p>}
           </div>
           <div className="col-md-6 mb-4">
             <label className="mb-1">Darlehenssumme*</label>
@@ -162,7 +154,7 @@ function FinanceForm() {
               name="loan_amount"
               control={control}
               render={({ field }) => (
-                <InputGroup size="lg" className={errors.loan_amount ? "invalid" : ""}>
+                <InputGroup size="lg" className={errors.loan_amount ? 'invalid' : ''}>
                   <Form.Control
                     aria-label="Darlehenssumme"
                     aria-describedby="basic-addon2"
@@ -176,9 +168,7 @@ function FinanceForm() {
                 </InputGroup>
               )}
             />
-            {errors.loan_amount && (
-              <p className="error">{errors.loan_amount.message}</p>
-            )}
+            {errors.loan_amount && <p className="error">{errors.loan_amount.message}</p>}
           </div>
 
           <div className="col-xs-12 my-4">
@@ -192,7 +182,7 @@ function FinanceForm() {
               name="gender"
               type="radio"
               id={`inline-frau`}
-              checked={gender === "Frau"}
+              checked={gender === 'Frau'}
               value={gender}
               onChange={handleGenderChange}
             />
@@ -202,7 +192,7 @@ function FinanceForm() {
               name="gender"
               type="radio"
               id={`inline-herr`}
-              checked={gender === "Herr"}
+              checked={gender === 'Herr'}
               value={gender}
               onChange={handleGenderChange}
             />
@@ -212,7 +202,7 @@ function FinanceForm() {
               name="gender"
               type="radio"
               id={`inline-divers`}
-              checked={gender === "Divers"}
+              checked={gender === 'Divers'}
               value={gender}
               onChange={handleGenderChange}
             />
@@ -224,12 +214,10 @@ function FinanceForm() {
               name="firstName"
               control={control}
               render={({ field }) => (
-                <Form.Control type="text" size="lg" {...field}  isInvalid={!!errors.firstName}/>
+                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.firstName} />
               )}
             />
-            {errors.firstName && (
-              <p className="error">{errors.firstName.message}</p>
-            )}
+            {errors.firstName && <p className="error">{errors.firstName.message}</p>}
           </div>
           <div className="col-sm-6 col-xs-12 mb-4">
             <label className="mb-1">Nachname*</label>
@@ -238,12 +226,10 @@ function FinanceForm() {
               name="lastName"
               control={control}
               render={({ field }) => (
-                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.lastName}/>
+                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.lastName} />
               )}
             />
-            {errors.lastName && (
-              <p className="error">{errors.lastName.message}</p>
-            )}
+            {errors.lastName && <p className="error">{errors.lastName.message}</p>}
           </div>
           <div className="col-sm-6 col-xs-12 mb-4">
             <label className="mb-1">Straße u. Hausnummer*</label>
@@ -252,12 +238,10 @@ function FinanceForm() {
               name="house_number"
               control={control}
               render={({ field }) => (
-                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.house_number}/>
+                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.house_number} />
               )}
             />
-            {errors.house_number && (
-              <p className="error">{errors.house_number.message}</p>
-            )}
+            {errors.house_number && <p className="error">{errors.house_number.message}</p>}
           </div>
           <div className="col-sm-6 col-xs-12 mb-4">
             <label className="mb-1">Postleitzahl*</label>
@@ -266,12 +250,10 @@ function FinanceForm() {
               name="postal_code"
               control={control}
               render={({ field }) => (
-                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.postal_code}/>
+                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.postal_code} />
               )}
             />
-            {errors.postal_code && (
-              <p className="error">{errors.postal_code.message}</p>
-            )}
+            {errors.postal_code && <p className="error">{errors.postal_code.message}</p>}
           </div>
           <div className="col-sm-6 col-xs-12 mb-4">
             <label className="mb-1">Wohnort*</label>
@@ -280,12 +262,10 @@ function FinanceForm() {
               name="residence"
               control={control}
               render={({ field }) => (
-                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.residence}/>
+                <Form.Control type="text" size="lg" {...field} isInvalid={!!errors.residence} />
               )}
             />
-            {errors.residence && (
-              <p className="error">{errors.residence.message}</p>
-            )}
+            {errors.residence && <p className="error">{errors.residence.message}</p>}
           </div>
           <div className="col-sm-6 col-xs-12 mb-4">
             <label className="mb-1">E-mail*</label>
@@ -294,7 +274,7 @@ function FinanceForm() {
               name="email"
               control={control}
               render={({ field }) => (
-                <Form.Control type="email" size="lg" {...field} isInvalid={!!errors.email}/>
+                <Form.Control type="email" size="lg" {...field} isInvalid={!!errors.email} />
               )}
             />
             {errors.email && <p className="error">{errors.email.message}</p>}
@@ -306,7 +286,13 @@ function FinanceForm() {
               name="phone"
               control={control}
               render={({ field }) => (
-                <Form.Control type="number" size="lg" min="0" {...field} isInvalid={!!errors.phone}/>
+                <Form.Control
+                  type="number"
+                  size="lg"
+                  min="0"
+                  {...field}
+                  isInvalid={!!errors.phone}
+                />
               )}
             />
             {errors.phone && <p className="error">{errors.phone.message}</p>}

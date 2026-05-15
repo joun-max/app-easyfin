@@ -6,17 +6,8 @@ import { useAuth } from '@/hooks/useAuth';
 
 export default function Footer() {
   const [partner, setPartner] = useState([]);
-  useEffect(() => {
-    // getPartner();
-  }, []);
+
   const { logout } = useAuth();
-  const getPartner = async () => {
-    //mock.restore();
-    const partner = await axios.get(`${process.env.API_URL}/partner`);
-    if (partner) {
-      setPartner(partner.data.data);
-    }
-  };
 
   const handleLogout = () => {
     logout();

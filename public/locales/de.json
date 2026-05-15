@@ -339,6 +339,7 @@
   },
   "APPLICANT_FORM": {
     "INVALID_ID_PAGE": "Die angeforderte Bewerbung wurde nicht gefunden",
+    "INVALID_ID_PARTNER": "Der angeforderte Partner konnte nicht gefunden werden.",
     "BASIC_INFORMATION": "Basis Informationen",
     "SALUTATION": "Anrede",
     "FIRST_NAME": "Vorname",

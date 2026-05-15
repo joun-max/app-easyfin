@@ -277,7 +277,7 @@ const CustomerList = () => {
   };
   useEffect(() => {
     if (window.localStorage.getItem('customerListFilters')) {
-      let filter = JSON.parse(window.localStorage.getItem('partnerListFilters'));
+      let filter = JSON.parse(window.localStorage.getItem('customerListFilters'));
       setFilters((prev) => ({ ...prev, ...filter }));
     }
   }, [reload]);

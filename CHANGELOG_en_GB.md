@@ -15,6 +15,18 @@ this file.
 
 ## \[1.0.22\] - 2026-05-11
 
+### fixed
+
+- Rate limit on signin error message added.
+- Partner invite- multiple invitem(max-5) can be send.
+- Customer filter retention bug fixed.
+- invalid profile id, details page load fixed.
+- easybaufi advisor url undifined fixed.
+
+
+---
+## \[1.0.22\] - 2026-05-11
+
 ### Changes
 
 - Invite list role,onboarding and createdAt field added.
