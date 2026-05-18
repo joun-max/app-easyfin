@@ -19,15 +19,8 @@ function DocumentRow({
   return (
     <>
       <Box
-        className="document_slot_items"
-        sx={
-          isParentOver
-            ? {
-                border: '2px dashed rgb(0,107,110) !important',
-                background: 'rgb(230,242,242) !important'
-              }
-            : {}
-        }>
+        className=""
+        >
         {groupItem &&
           Array.isArray(groupItem) &&
           groupItem.length > 0 &&

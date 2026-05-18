@@ -41,9 +41,6 @@ import DocumentRow from './DocumentRow';
 // } from '@/redux/slices/documentSlice';
 
 export default function DocumentList({
-  slotCategories,
-  setDocumentById,
-  documentById,
   activeCustomerSlotItem,
   setActiveCustomerSlotItem,
   activeDragItem,
@@ -370,7 +367,7 @@ export default function DocumentList({
 
             <Collapse in={docGroupOpen[groupKey]}>
               {items && Array.isArray(items) && items.length === 0 && (
-                <Box className="document_slot_items empty_document_slot">
+                <Box className="empty_document_slot">
                   <Typography as="p" variant="label2">
                     Kein Dokument gefunden
                   </Typography>

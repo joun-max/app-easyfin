@@ -215,11 +215,14 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        border: 2px dashed rgb(224, 224, 224);
+        padding: 6px;
+        min-height: 80px;
       }
       .document_slot_items {
-        border: 2px dashed rgb(224, 224, 224);
+        border: 2px dotted rgb(224, 224, 224);
         border-radius: 8px;
-        min-height: 40px;
+        min-height: 80px;
         margin-top: 4px;
         margin-bottom: 8px;
         padding: 6px;

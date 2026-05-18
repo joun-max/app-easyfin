@@ -25,7 +25,8 @@ const CustomerSlotSortable = ({
   contextMenu,
   setContextMenu,
   type,
-  customerDocumentList
+  customerDocumentList,
+  index
 }) => {
   // Sortable behavior for the category
   const {
@@ -120,6 +121,7 @@ const CustomerSlotSortable = ({
           setContextMenu={setContextMenu}
           border={isHighlighted || isDragging}
           customerDocumentList={customerDocumentList}
+          
         />
       </div>
     </div>

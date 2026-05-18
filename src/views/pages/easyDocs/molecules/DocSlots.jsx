@@ -132,42 +132,46 @@ const DocSlots = ({
       <SortableContext items={items || []}>
         {slot &&
           Array.isArray(slot?.documentSlots) &&
-          slot?.documentSlots.map((slotItem) => {
-            return (
-              <React.Fragment key={slotItem.id}>
-                <div
-                  className=""
-                  style={{
-                    border: dragOverId === slotItem.id ? '2px dashed #1976d2' : 'transparent',
-                    background: dragOverId === slotItem.id ? '#f5faff' : 'transparent',
-                    position: 'relative'
-                  }}
-                  onDragOver={(e) => handleDragOver(e, slotItem.id)}
-                  onDragLeave={handleDragLeave}
-                  onDrop={(e) => handleDrop(e, slotItem, slotItem?.preset?.categoryId)}>
-                  <CustomerSlotSortable
-                    name={slotItem?.name}
-                    id={slotItem?.id}
-                    data={slotItem}
-                    key={slotItem?.id}
-                    categoryId={slotItem?.preset?.categoryId}
-                    itemName={itemName}
-                    roleTyp={roleTyp}
-                    clickHandler={clickHandler}
-                    active={active}
-                    removeSlotItem={removeSlotItem}
-                    activeDragItem={activeDragItem}
-                    overId={overId}
-                    contextMenu={contextMenu}
-                    setContextMenu={setContextMenu}
-                    type={type}
-                    customerDocumentList={customerDocumentList}
-                  />
-                  {uploadingId === slotItem.id && <LinearProgress sx={{ height: '3px' }} />}
-                </div>
-              </React.Fragment>
-            );
-          })}
+          slot?.documentSlots
+            ?.filter(Boolean)
+            ?.sort((a, b) => a.sortOrder - b.sortOrder)
+            .map((slotItem, index) => {
+              return (
+                <React.Fragment key={slotItem.id}>
+                  <div
+                    className=""
+                    style={{
+                      border: dragOverId === slotItem.id ? '2px dashed #1976d2' : 'transparent',
+                      background: dragOverId === slotItem.id ? '#f5faff' : 'transparent',
+                      position: 'relative'
+                    }}
+                    onDragOver={(e) => handleDragOver(e, slotItem.id)}
+                    onDragLeave={handleDragLeave}
+                    onDrop={(e) => handleDrop(e, slotItem, slotItem?.preset?.categoryId)}>
+                    <CustomerSlotSortable
+                      name={slotItem?.name}
+                      id={slotItem?.id}
+                      data={slotItem}
+                      key={slotItem?.id}
+                      categoryId={slotItem?.preset?.categoryId}
+                      itemName={itemName}
+                      roleTyp={roleTyp}
+                      clickHandler={clickHandler}
+                      active={active}
+                      removeSlotItem={removeSlotItem}
+                      activeDragItem={activeDragItem}
+                      overId={overId}
+                      contextMenu={contextMenu}
+                      setContextMenu={setContextMenu}
+                      type={type}
+                      customerDocumentList={customerDocumentList}
+                      lstItem={index}
+                    />
+                    {uploadingId === slotItem.id && <LinearProgress sx={{ height: '3px' }} />}
+                  </div>
+                </React.Fragment>
+              );
+            })}
       </SortableContext>
     </>
   );
