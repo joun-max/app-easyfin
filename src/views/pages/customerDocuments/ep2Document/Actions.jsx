@@ -936,6 +936,7 @@ const MoveAllDocument = ({
 
   return (
     <>
+      {console.log(selectedDoc, choosenDoc, documentToDrop)}
       <Grid gutter={{ base: 5, xs: 'md', md: 'xl', xl: 50 }} style={{ overflow: 'hidden' }}>
         <Grid.Col span={5}>
           <Text fs={'sm'} fw={500}>

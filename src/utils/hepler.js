@@ -203,6 +203,12 @@ export const finPurposeTypeMap = (key) => {
       return <Translations text="APPLICANT_FORM.FINANCING_TYPE_DATA.OWN_CONSTRUCTION_PROJECT" />;
     case 'UMSCHULDUNG':
       return <Translations text="EASYCREDIT.PURPOSE_REFINANCING" />;
+    case 'MODERNISIEREN':
+      return <Translations text="EASYCREDIT.PURPOSE_MODERNIZATION" />;
+    case 'FAHRZEUGKAUF':
+      return <Translations text="EASYCREDIT.PURPOSE_VEHICLE_PURCHASE_DISABLED" />;
+    case 'FREIE_VERWENDUNG':
+      return <Translations text="EASYCREDIT.PURPOSE_FREE_USE" />;
     case 'FAHRZEUGKAUF':
       return <Translations text="EASYCREDIT.PURPOSE_VEHICLE_PURCHASE_DISABLED" />;
     case 'MODERNISIEREN':

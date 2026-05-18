@@ -484,6 +484,28 @@ export const loanApplicationApi = (page, q, filters, limit = 25) => {
 /*
  *
  *
+ * Loan aplication list for limited data
+ *
+ */
+export const loanApplicationShortApi = (page, q, filters, limit = 25) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(
+      `${configs.api}/loan-applications/short-list?page=${page}${q ? '&q=' + q : ''}&limit=${limit}`,
+      { filters },
+      options
+    )
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
  * easyCredit Loan aplication list
  *
  */

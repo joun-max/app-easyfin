@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.23\] - 2026-05-18
+
+### fixed
+
+- Easydocs live for dmaxosUser only
+
+---
+
 ## \[1.0.22\] - 2026-05-11
 
 ### fixed
@@ -23,8 +31,8 @@ this file.
 - invalid profile id, details page load fixed.
 - easybaufi advisor url undifined fixed.
 
-
 ---
+
 ## \[1.0.22\] - 2026-05-11
 
 ### Changes
