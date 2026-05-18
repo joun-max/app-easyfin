@@ -33,7 +33,7 @@ import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
 
 function Index() {
-  const { setUser, setImpersonated } = useAuth();
+  const { setUser, setImpersonated, user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
   const [userData, setUserData] = useState(null);
@@ -207,7 +207,8 @@ function Index() {
             user={{
               ...userData,
               clearanceId: userClearanceId,
-              userClearanceStatus: userClearanceStatus
+              userClearanceStatus: userClearanceStatus,
+              webhook: userRoleDetails?.webhook
             }}
             slug={slug}
             loading={loading}

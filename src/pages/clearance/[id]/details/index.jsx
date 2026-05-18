@@ -21,7 +21,6 @@ import {
 } from '@mui/material';
 import { AclSubjectEnum } from '@/configs/acl';
 
-
 import { useRouter } from 'next/router';
 import ProfileDetails from '@/views/pages/profile/profileDetails';
 import { useAuth } from '@/hooks/useAuth';
@@ -201,10 +200,11 @@ function Index({ role }) {
 
         <ErrorBoundary>
           <NewDetails
-            user={{ ...userData, clearanceId: userClearanceId }}
+            user={{ ...userData, clearanceId: userClearanceId, webhook: userRoleDetails?.webhook }}
             loading={loading}
             role={role}
             clearance={true}
+            reload={() => console.log('reload')}
           />
         </ErrorBoundary>
         <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
