@@ -43,14 +43,23 @@ import { useParams, useSearchParams } from 'next/navigation';
 import DocumentPreview from './DocumentPreview';
 import CustomerDoc from '../molecules/CustomerDoc';
 import { useDispatch, useSelector } from 'react-redux';
-import { navigatorCheck } from '@/utils/hepler';
+import { navigator } from '@/utils/hepler';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import BankCountDocument from '../molecules/bankCountDocument';
 import DocListCount from '../molecules/DocListCount';
 import { incrementTotalDocCount } from '@/redux/slices/documentSlice';
+import CustomerArchive from './CustomerArchive';
+import CustomerDocumentPreview from './CustomerDocumentPreview';
 
-function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, activeOfferDetails }) {
+function OutletBody({
+  bankDocLoading,
+  offers,
+  bankDocuments,
+  activeOffer,
+  activeOfferDetails,
+  viewSwitch
+}) {
   const router = useRouter();
   const params = useParams();
   const searchParams = useSearchParams();
@@ -123,7 +132,7 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
 
         if (res?.data) {
           if (res?.data?.data?.url) {
-            navigatorCheck(res?.data?.data?.url);
+            navigator(res?.data?.data?.url);
           } else {
             toast.error('Download url missing');
           }
@@ -422,62 +431,7 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
       onDragEnd={handleDragEnd}
       onDragOver={handleDragOver}>
       <Group>
-        <Panel
-          defaultSize="15%"
-          className="border_right"
-          style={{ background: 'rgb(255,255,255)' }}>
-          <Stack direction={'column'} height={'92%'}>
-            <Box p={3}>
-              <Box>
-                <Typography as="p" variant="label3" mb="8px">
-                  Katalog
-                </Typography>
-              </Box>
-              <Box>
-                <FormControl fullWidth>
-                  <TextField
-                    size="small"
-                    placeholder="Suchen"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    sx={{
-                      height: '30px',
-                      '& .MuiInputBase-root': {
-                        height: '30px',
-                        fontSize: '13px'
-                      }
-                    }}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width={16}
-                            height={16}
-                            viewBox="0 0 24 24">
-                            <path
-                              fill="currentColor"
-                              d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5S14 7.01 14 9.5S11.99 14 9.5 14"></path>
-                          </svg>
-                        </InputAdornment>
-                      )
-                    }}
-                  />
-                </FormControl>
-              </Box>
-            </Box>
-            <Box
-              borderTop={'1px solid #e0e0e0'}
-              sx={{
-                overflowY: 'auto',
-                flex: '1 1 0%'
-              }}>
-              <Katalogs categories={filteredCategories} />
-            </Box>
-          </Stack>
-        </Panel>
-        <Separator className="seperator" />
-        {activeOffer && (
+        {viewSwitch === 'easyDocs' && (
           <>
             <Panel
               defaultSize="15%"
@@ -486,12 +440,143 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
               <Stack direction={'column'} height={'92%'}>
                 <Box p={3}>
                   <Box>
-                    <Typography as="p" variant="label3">
-                      Benötigte Unterlagen
+                    <Typography as="p" variant="label3" mb="8px">
+                      Katalog
                     </Typography>
                   </Box>
                   <Box>
-                    <BankCountDocument />
+                    <FormControl fullWidth>
+                      <TextField
+                        size="small"
+                        placeholder="Suchen"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        sx={{
+                          height: '30px',
+                          '& .MuiInputBase-root': {
+                            height: '30px',
+                            fontSize: '13px'
+                          }
+                        }}
+                        InputProps={{
+                          startAdornment: (
+                            <InputAdornment position="start">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width={16}
+                                height={16}
+                                viewBox="0 0 24 24">
+                                <path
+                                  fill="currentColor"
+                                  d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5S14 7.01 14 9.5S11.99 14 9.5 14"></path>
+                              </svg>
+                            </InputAdornment>
+                          )
+                        }}
+                      />
+                    </FormControl>
+                  </Box>
+                </Box>
+                <Box
+                  borderTop={'1px solid #e0e0e0'}
+                  sx={{
+                    overflowY: 'auto',
+                    flex: '1 1 0%'
+                  }}>
+                  <Katalogs categories={filteredCategories} />
+                </Box>
+              </Stack>
+            </Panel>
+            <Separator className="seperator" />
+            {activeOffer && (
+              <>
+                <Panel
+                  defaultSize="15%"
+                  className="border_right"
+                  style={{ background: 'rgb(255,255,255)' }}>
+                  <Stack direction={'column'} height={'92%'}>
+                    <Box p={3}>
+                      <Box>
+                        <Typography as="p" variant="label3">
+                          Benötigte Unterlagen
+                        </Typography>
+                      </Box>
+                      <Box>
+                        <BankCountDocument />
+                      </Box>
+                    </Box>
+                    <Box
+                      borderTop={'1px solid #e0e0e0'}
+                      sx={{
+                        overflowY: 'auto',
+                        flex: '1 1 0%',
+                        padding: '8px 12px'
+                      }}>
+                      <BankDocument
+                        bankDocuments={bankDocuments}
+                        activeOffer={activeOffer}
+                        bankDocCount={bankDocCount}
+                        setBankDockCount={setBankDockCount}
+                      />
+                    </Box>
+                  </Stack>
+                </Panel>
+                <Separator className="seperator" />
+              </>
+            )}
+
+            <Panel
+              defaultSize="30%"
+              className="border_right"
+              style={{ background: 'rgb(255,255,255)' }}>
+              <Stack direction={'column'} sx={{ height: '100%' }}>
+                <Box p={3}>
+                  <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                    <Box>
+                      <Typography as="p" variant="label3">
+                        Unterlagenliste
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Stack direction="row" align="center" gap="16px">
+                        <Box>
+                          <Tooltip title="Notify customer" placement="top" arrow>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={14}
+                              height={14}
+                              viewBox="0 0 1792 1792"
+                              style={{ cursor: 'pointer' }}
+                              onClick={sendLinkToCustomer}>
+                              <path
+                                fill="currentColor"
+                                d="M1764 11q33 24 27 64l-256 1536q-5 29-32 45q-14 8-31 8q-11 0-24-5l-453-185l-242 295q-18 23-49 23q-13 0-22-4q-19-7-30.5-23.5T640 1728v-349l864-1059l-1069 925l-395-162q-37-14-40-55q-2-40 32-59L1696 9q15-9 32-9q20 0 36 11"
+                                strokeWidth={45}
+                                stroke="currentColor"></path>
+                            </svg>
+                          </Tooltip>
+                        </Box>
+                        {/* CUSTOMER LINK */}
+                        <Tooltip title="Customer document upload link" placement="top" arrow>
+                          <Link href={customerUrl ?? '#'} target="_blank" rel="noopener noreferrer">
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={14}
+                              height={14}
+                              viewBox="0 0 512 512">
+                              <path
+                                fill="currentColor"
+                                d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113c-9.3-9.4-9.3-24.6 0-34s24.6-9.4 33.9 0L63 101.1l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L63 261.2l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m-64 160c0-17.7 14.3-32 32-32h288c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-17.7 0-32-14.3-32-32M48 368a48 48 0 1 1 0 96a48 48 0 1 1 0-96"
+                                strokeWidth={13}
+                                stroke="currentColor"></path>
+                            </svg>
+                          </Link>
+                        </Tooltip>
+                      </Stack>
+                    </Box>
+                  </Stack>
+                  <Box>
+                    <DocListCount customerDocumentList={customerDocumentList} />
                   </Box>
                 </Box>
                 <Box
@@ -499,95 +584,34 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                   sx={{
                     overflowY: 'auto',
                     flex: '1 1 0%',
-                    padding: '8px 12px'
+                    padding: '8px 12px',
+                    background: 'rgb(250, 250, 250)',
+                    height: '100%'
                   }}>
-                  <BankDocument
-                    bankDocuments={bankDocuments}
-                    activeOffer={activeOffer}
-                    bankDocCount={bankDocCount}
-                    setBankDockCount={setBankDockCount}
+                  <DocumentList
+                    activeCustomerSlotItem={activeCustomerSlotItem}
+                    setActiveCustomerSlotItem={setActiveCustomerSlotItem}
+                    activeDragItem={activeDragItemData}
+                    setCustomerDocumentList={setCustomerDocumentList}
+                    customerDocumentList={customerDocumentList}
+                    overId={overId}
                   />
                 </Box>
               </Stack>
             </Panel>
-            <Separator className="seperator" />
+          </>
+        )}
+        {viewSwitch === 'archive' && (
+          <>
+            <Panel
+              defaultSize="55%"
+              className="border_right"
+              style={{ background: 'rgb(255,255,255)' }}>
+              <CustomerArchive customerDocumentList={customerDocumentList} />
+            </Panel>
           </>
         )}
 
-        <Panel
-          defaultSize="30%"
-          className="border_right"
-          style={{ background: 'rgb(255,255,255)' }}>
-          <Stack direction={'column'} sx={{ height: '100%' }}>
-            <Box p={3}>
-              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-                <Box>
-                  <Typography as="p" variant="label3">
-                    Unterlagenliste
-                  </Typography>
-                </Box>
-                <Box>
-                  <Stack direction="row" align="center" gap="16px">
-                    <Box>
-                      <Tooltip title="Notify customer" placement="top" arrow>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width={14}
-                          height={14}
-                          viewBox="0 0 1792 1792"
-                          style={{ cursor: 'pointer' }}
-                          onClick={sendLinkToCustomer}>
-                          <path
-                            fill="currentColor"
-                            d="M1764 11q33 24 27 64l-256 1536q-5 29-32 45q-14 8-31 8q-11 0-24-5l-453-185l-242 295q-18 23-49 23q-13 0-22-4q-19-7-30.5-23.5T640 1728v-349l864-1059l-1069 925l-395-162q-37-14-40-55q-2-40 32-59L1696 9q15-9 32-9q20 0 36 11"
-                            strokeWidth={45}
-                            stroke="currentColor"></path>
-                        </svg>
-                      </Tooltip>
-                    </Box>
-                    {/* CUSTOMER LINK */}
-                    <Tooltip title="Customer document upload link" placement="top" arrow>
-                      <Link href={customerUrl ?? '#'} target="_blank" rel="noopener noreferrer">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width={14}
-                          height={14}
-                          viewBox="0 0 512 512">
-                          <path
-                            fill="currentColor"
-                            d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113c-9.3-9.4-9.3-24.6 0-34s24.6-9.4 33.9 0L63 101.1l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L63 261.2l55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m0 160c0-17.7 14.3-32 32-32h224c17.7 0 32 14.3 32 32s-14.3 32-32 32H256c-17.7 0-32-14.3-32-32m-64 160c0-17.7 14.3-32 32-32h288c17.7 0 32 14.3 32 32s-14.3 32-32 32H192c-17.7 0-32-14.3-32-32M48 368a48 48 0 1 1 0 96a48 48 0 1 1 0-96"
-                            strokeWidth={13}
-                            stroke="currentColor"></path>
-                        </svg>
-                      </Link>
-                    </Tooltip>
-                  </Stack>
-                </Box>
-              </Stack>
-              <Box>
-                <DocListCount customerDocumentList={customerDocumentList} />
-              </Box>
-            </Box>
-            <Box
-              borderTop={'1px solid #e0e0e0'}
-              sx={{
-                overflowY: 'auto',
-                flex: '1 1 0%',
-                padding: '8px 12px',
-                background: 'rgb(250, 250, 250)',
-                height: '100%'
-              }}>
-              <DocumentList
-                activeCustomerSlotItem={activeCustomerSlotItem}
-                setActiveCustomerSlotItem={setActiveCustomerSlotItem}
-                activeDragItem={activeDragItemData}
-                setCustomerDocumentList={setCustomerDocumentList}
-                customerDocumentList={customerDocumentList}
-                overId={overId}
-              />
-            </Box>
-          </Stack>
-        </Panel>
         <Separator className="seperator" />
         <Panel defaultSize="45%" style={{ background: 'rgb(255,255,255)' }}>
           <Stack direction={'column'} sx={{ height: '100%' }}>
@@ -598,40 +622,42 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                     Dokumenteneditor
                   </Typography>
                 </Box>
-                <Box>
-                  <Stack gap="4" align="center" direction="row">
-                    {!downloadLoading ? (
-                      <Button
-                        variant="text"
-                        size="xs"
-                        p={0}
-                        onClick={downloadDocuments}
-                        style={
-                          (activeDocument || activeCustomerSlotItem) &&
-                          pageDocument &&
-                          pageDocument.length > 0
-                            ? //   activeCustomerSlotItem?.documentSlot?.documentPages &&
-                              //   Array.isArray(activeCustomerSlotItem?.documentSlot?.documentPages) &&
-                              //   activeCustomerSlotItem?.documentSlot?.documentPages.length > 0
-                              { display: 'block' }
-                            : { display: 'none' }
-                        }>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width={22}
-                          height={22}
-                          viewBox="0 0 256 256"
-                          style={{ color: 'var(--mantine-color-grey-4)' }}>
-                          <path
-                            fill="currentColor"
-                            d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
-                        </svg>
-                      </Button>
-                    ) : (
-                      <CircularProgress size={17} />
-                    )}
-                  </Stack>
-                </Box>
+                {viewSwitch === 'easyDocs' && (
+                  <Box>
+                    <Stack gap="4" align="center" direction="row">
+                      {!downloadLoading ? (
+                        <Button
+                          variant="text"
+                          size="xs"
+                          p={0}
+                          onClick={downloadDocuments}
+                          style={
+                            (activeDocument || activeCustomerSlotItem) &&
+                            pageDocument &&
+                            pageDocument.length > 0
+                              ? //   activeCustomerSlotItem?.documentSlot?.documentPages &&
+                                //   Array.isArray(activeCustomerSlotItem?.documentSlot?.documentPages) &&
+                                //   activeCustomerSlotItem?.documentSlot?.documentPages.length > 0
+                                { display: 'block' }
+                              : { display: 'none' }
+                          }>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={22}
+                            height={22}
+                            viewBox="0 0 256 256"
+                            style={{ color: 'var(--mantine-color-grey-4)' }}>
+                            <path
+                              fill="currentColor"
+                              d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
+                          </svg>
+                        </Button>
+                      ) : (
+                        <CircularProgress size={17} />
+                      )}
+                    </Stack>
+                  </Box>
+                )}
               </Stack>
             </Box>
             <Box
@@ -641,7 +667,7 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                 flex: '1 1 0%',
                 padding: '8px 12px'
               }}>
-              {activeCustomerSlotItem && (
+              {activeCustomerSlotItem && viewSwitch === 'easyDocs' && (
                 <DocumentPreview
                   documents={documentById}
                   activeDocument={activeDocument}
@@ -650,6 +676,7 @@ function OutletBody({ bankDocLoading, offers, bankDocuments, activeOffer, active
                   setCustomerDocumentList={setCustomerDocumentList}
                 />
               )}
+              {viewSwitch === 'archive' && <CustomerDocumentPreview />}
             </Box>
           </Stack>
         </Panel>

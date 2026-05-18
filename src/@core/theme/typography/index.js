@@ -92,6 +92,13 @@ const Typography = (theme) => {
       lineHeight: '16px !important',
       display: 'block !important'
     },
+    label5: {
+      color: theme.palette.text.primary,
+      fontSize: '14px',
+      fontWeight: 400,
+      lineHeight: '16px !important',
+      display: 'block !important'
+    },
     button: {
       color: theme.palette.text.primary
     },

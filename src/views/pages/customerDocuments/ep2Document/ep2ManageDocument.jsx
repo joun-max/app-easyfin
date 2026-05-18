@@ -300,17 +300,17 @@ const Ep2ManageDocument = () => {
         offerId: searchParams.get('offerId')
       };
 
-      if (data && Array.isArray(data) && data.length > 0) {
-        let res = await fetchBankDocumentsList(params?.id, data);
-        if (res && res.data?.success) {
-          setBankDocuments(res?.data?.data?.bankDocumentList);
-          // toast.success('Bank Documents successfully fetched');
+      // if (data && Array.isArray(data) && data.length > 0) {
+      let res = await fetchBankDocumentsList(params?.id, data);
+      if (res && res.data?.success) {
+        setBankDocuments(res?.data?.data?.bankDocumentList);
+        // toast.success('Bank Documents successfully fetched');
 
-          return true;
-        } else {
-          toast.error(res?.data?.error?.message || 'Failed to get bank document list');
-        }
+        return true;
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to get bank document list');
       }
+      // }
     } catch (error) {
       toast.error(error?.message || 'An error occurred while updating document slot ');
     } finally {
@@ -398,6 +398,7 @@ const Ep2ManageDocument = () => {
 
   const handleDragStart = (event) => {
     const { active } = event;
+    console.log('DRAG START', active);
     setActiveDragItemData(active.data.current);
     setActiveDragItem(active.id); // e.g., catalog:categoryId:presetId
     setDragType(active.data.current?.data?.type);

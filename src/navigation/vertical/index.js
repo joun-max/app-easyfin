@@ -2,7 +2,9 @@ import { AclSubjectEnum } from '@/configs/acl';
 import { subject } from '@casl/ability';
 import { sub } from 'date-fns';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import { useAuth } from '@/hooks/useAuth';
 const navigation = () => {
+  const { user } = useAuth();
   return [
     {
       title: 'MENU.HOME',
@@ -23,6 +25,13 @@ const navigation = () => {
       title: 'MENU.PERSONAL_LOAN',
       path: '/easykredit',
       icon: 'streamline-freehand:money-bag-euro',
+      view: 'ALL',
+      subject: AclSubjectEnum.LOAN_APPLICATIONS
+    },
+    (user.roleId === '65ca240bdb63cde73ba4c8af' || user.roleId === '65a7aabe399494fc3edd320c') && {
+      title: 'Easydocs',
+      path: '/easydocs',
+      icon: 'material-symbols:docs',
       view: 'ALL',
       subject: AclSubjectEnum.LOAN_APPLICATIONS
     },
@@ -248,7 +257,7 @@ const navigation = () => {
       icon: 'mdi:leads-outline',
       view: 'ALL'
     }
-  ];
+  ].filter(Boolean);
 };
 
 export default navigation;

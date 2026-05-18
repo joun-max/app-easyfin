@@ -193,6 +193,7 @@ const CustomerDocumetList = ({
               </Text>
             )}
             {grouped[group].map((slt) => {
+              console.log('SSLLLLLLLLTT', slt);
               return (
                 // <Box style={{ border: '1px solid red' }}>
                 <CustomerSlotCategorySortable
