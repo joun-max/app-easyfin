@@ -46,13 +46,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { navigator } from '@/utils/hepler';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import BankCountDocument from '../molecules/bankCountDocument';
+import BankCountDocument from '../molecules/BankCountDocument';
 import DocListCount from '../molecules/DocListCount';
 import { incrementTotalDocCount } from '@/redux/slices/documentSlice';
 import CustomerArchive from './CustomerArchive';
 import CustomerDocumentPreview from './CustomerDocumentPreview';
 
-function OutletBody({
+function Ou0tletBody({
   bankDocLoading,
   offers,
   bankDocuments,
