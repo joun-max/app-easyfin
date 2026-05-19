@@ -292,3 +292,34 @@ export const uploadBusinessRegistrationDoc = (id, data) => {
       return handleError(err);
     });
 };
+
+export const addWebhookApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .post(`${configs.api}/partners/add-webhook`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};
+export const deleteWebhookApi = (webhookId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .delete(`${configs.api}/partners/${webhookId}/remove-webhook`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};

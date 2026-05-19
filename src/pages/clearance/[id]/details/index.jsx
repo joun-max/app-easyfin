@@ -45,6 +45,7 @@ function Index({ role }) {
   const divRef = useRef();
   const [anchorEl, setAnchorEl] = React.useState({});
   const [ProfileNotFound, setProfileNotFound] = useState(false);
+  const [reload, setReload] = useState(false);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -122,7 +123,7 @@ function Index({ role }) {
 
   useEffect(() => {
     getData();
-  }, [id]);
+  }, [id, reload]);
 
   const switchAccount = async (roleId, userId) => {
     setBLoading(true);
@@ -204,7 +205,7 @@ function Index({ role }) {
             loading={loading}
             role={role}
             clearance={true}
-            reload={() => console.log('reload')}
+            reload={setReload}
           />
         </ErrorBoundary>
         <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>

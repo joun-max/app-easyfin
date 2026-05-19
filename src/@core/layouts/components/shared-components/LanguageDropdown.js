@@ -29,7 +29,7 @@ const LanguageDropdown = ({ settings, saveSettings }) => {
             selected: i18n.language === 'de',
             onClick: () => {
               handleLangItemClick('de');
-              saveSettings({ ...settings, direction: 'ltr' });
+              saveSettings?.({ ...settings, direction: 'ltr' });
             }
           }
         },
@@ -40,7 +40,7 @@ const LanguageDropdown = ({ settings, saveSettings }) => {
             selected: i18n.language === 'en',
             onClick: () => {
               handleLangItemClick('en');
-              saveSettings({ ...settings, direction: 'ltr' });
+              saveSettings?.({ ...settings, direction: 'ltr' });
             }
           }
         }

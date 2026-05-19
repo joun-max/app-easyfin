@@ -9,12 +9,14 @@ export const AppAbility = Ability;
  * admin can manage everything and client can just visit ACL page
  */
 const defineRulesFor = (role, subject) => {
+  console.log(5555555555555, role, subject);
   const { can, cannot, rules } = new AbilityBuilder(AppAbility);
   if (role === UserRoleEnum.OWNER || role === UserRoleEnum.ADMIN) {
     can('manage', 'all');
   } else if (role === UserRoleEnum.MANAGEMENT || role === UserRoleEnum.TIPGIVER) {
     can('manage', AclSubjectEnum.DASHBOARD);
     can('manage', AclSubjectEnum.CLEARANCE);
+    can('manage', AclSubjectEnum.PROFILE);
   } else if (role === UserRoleEnum.MAKLER || role === UserRoleEnum.MAKLER) {
     can('manage', AclSubjectEnum.DASHBOARD);
     can('manage', AclSubjectEnum.LOAN_APPLICATIONS);
@@ -26,6 +28,7 @@ const defineRulesFor = (role, subject) => {
     can('manage', AclSubjectEnum.PARTNER_SHOW);
     can('manage', AclSubjectEnum.KANBAN);
     can('manage', AclSubjectEnum.LEAD);
+    can('manage', AclSubjectEnum.PROFILE);
     cannot('manage', AclSubjectEnum.BANKS);
   } else if (role === UserRoleEnum.CUSTOMER) {
     can(['read'], AclSubjectEnum.DASHBOARD);
@@ -61,7 +64,8 @@ export const AclSubjectEnum = {
   PARTNER_SHOW: 'Partner_show',
   KANBAN: 'Kanban',
   LEADS: 'Lead',
-  CLEARANCE: 'Clearance'
+  CLEARANCE: 'Clearance',
+  PROFILE: 'Profile'
 };
 
 export default defineRulesFor;

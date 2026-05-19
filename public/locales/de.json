@@ -913,6 +913,7 @@
     "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
     "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen",
     "PARTNER_SWITCH_ACCOIUNT_PERMISSION": "Berechtigung für Partner, auf ihr Unterpartnerkonto zu wechseln",
+    "MASS_IMPORT_PERMISSION": "Berechtigung für Partner zum Massenimport",
     "SSO_PERMISSION": "Erlaubnis für Partner zur Nutzung des Integrations-SSO-Dienstes",
     "WIDGET_PERMISSION": "Widget-Generierung für Partner aktivieren",
     "BALUDIRKET_PERMISSION": "blaudirket-Berechtigung aktivieren"

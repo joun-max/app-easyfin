@@ -915,6 +915,7 @@
     "COMPANY_PERMISSIONS": "Permission for partner to register their company",
     "PARTNER_INVITE_PERMISSION": "Permission for partner to invite it's own partners",
     "PARTNER_SWITCH_ACCOIUNT_PERMISSION": "Permission for partner to switch to their sub-partner account",
+    "MASS_IMPORT_PERMISSION": "Permission for partner to mass import",
     "SSO_PERMISSION": "Permission for partner to use integration SSO service",
     "WIDGET_PERMISSION": "Enable widget generation for partner",
     "BALUDIRKET_PERMISSION": "Enable blaudirket permission"
