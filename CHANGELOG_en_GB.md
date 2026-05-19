@@ -17,7 +17,7 @@ this file.
 
 ### fixed
 
-- Easydocs live for dmaxosUser only
+- Easydocs live for dmaxosUser only-RE
 
 ---
 
