@@ -2,7 +2,6 @@
 import { Box, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import OutletHeader from './template/OutletHeader';
-import OutletBody from './template/OutletBody';
 import { ToastContainer } from 'react-toastify';
 import { savedOffer } from '@/services/api/private';
 import { useParams, useSearchParams } from 'next/navigation';
@@ -10,6 +9,7 @@ import { useRouter } from 'next/router';
 import { fetchBankDocumentsList } from '@/services/api';
 import { useDispatch } from 'react-redux';
 import { setActiveCustomerDocument } from '@/redux/slices/documentSlice';
+import OutletBody from './template/OutletBody';
 
 function MainOutlet() {
   const router = useRouter();
