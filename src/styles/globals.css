@@ -237,3 +237,10 @@ label.required::after {
 .border_right {
   border-right: 1px solid #e0e0e0;
 }
+
+.acc_error {
+  box-shadow:
+    0px 3px 9px 1px rgb(248 153 121 / 66%),
+    0px 8px 9px 0px rgb(60 51 48 / 16%),
+    0px 1px 6px 4px rgb(255 202 185 / 47%) !important;
+}
