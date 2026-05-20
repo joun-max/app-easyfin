@@ -12,11 +12,12 @@ module.exports = {
     // API_URL: 'https://api.dev.easyfin.io/v1',
     // APP_URL: 'https://app.demo.easyfin.io',
     // PUBLIC_URL: 'https://www.easyfin.io',
-    APP_HOST: process.env.NODE_ENV === 'development' ? 'localhost:4000' : 'app.easyfin.io'
+    APP_HOST: process.env.NODE_ENV === 'development' ? 'localhost:4000' : 'api2.app.easyfin.io'
   },
   images: {
     domains: [
       'api.app.easyfin.io',
+      'api2.app.easyfin.io',
       'easyfin-staging.s3.eu-central-1.amazonaws.com',
       'easyfin-production.s3.eu-central-1.amazonaws.com'
     ],

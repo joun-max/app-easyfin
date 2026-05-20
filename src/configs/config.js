@@ -19,7 +19,7 @@ const configs = {
     maxFileSizeInKB: 25 * 1024 * 1024
   },
   production: {
-    api: 'https://api.app.easyfin.io/v1',
+    api: 'https://api2.app.easyfin.io/v1',
     appURL: 'https://app.easyfin.io',
     publicURL: 'https://www.easyfin.io',
     currency: '€',

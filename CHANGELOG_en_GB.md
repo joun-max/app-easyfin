@@ -21,6 +21,14 @@ this file.
 
 ---
 
+## \[1.0.23\] - 2026-05-20
+
+### changed
+
+- api base url changed
+
+---
+
 ## \[1.0.22\] - 2026-05-11
 
 ### fixed
