@@ -260,7 +260,9 @@
     "OF": "of",
     "ROW_PER_PAGE": "Rows per page",
     "DE_ACTIVATE": "De-activate",
-    "ACTIVATE": "Activate"
+    "ACTIVATE": "Activate",
+    "ADD_MORE_INVITES": "Add more invites",
+    "INVITE_PARTNER": "Invite Partner"
   },
   "EASY_BAUFI": {
     "UNBEARBEITETER_LEAD": "Unprocessed Lead",
@@ -271,6 +273,15 @@
     "TEILZAHLUNG_PROVISION": "Partial Commission Payment",
     "ERFOLGREICHER_ABSCHLUSS": "Successful Completion",
     "ANTRAG_ERFOLGLOS": "Application Unsuccessful"
+  },
+  "INVITES": {
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "RE_SEND": "Re-send",
+    "INVITE_LINK": "Invite link",
+    "PENDING": "Pending",
+    "ACCEPTED": "Accepted",
+    "DECLINED": "Declined"
   },
   "COMPANIES": {
     "VIEW_POOLS": "View Pools",
@@ -322,7 +333,8 @@
     "UPLOAD_FILE": "please upload the file",
     "ONLY_0_TO_100": "must be between 0 to 100",
     "BANK_UNNIQUE": "Banks should be unique",
-    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format"
+    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format",
+    "ATLEAT_ONE_INVITE": "At least one invite is required"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "Mail sent successfully",

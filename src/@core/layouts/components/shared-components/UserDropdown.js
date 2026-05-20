@@ -254,6 +254,19 @@ const UserDropdown = (props) => {
           </>
         )}
 
+        {user?.role === UserRoleEnum.MANAGEMENT && (
+          <MenuItemStyled
+            sx={{ p: 0 }}
+            onClick={() => {
+              handleDropdownClose('/webhook');
+            }}>
+            <Box sx={styles}>
+              <Icon icon="tabler:settings" />
+              Webhook
+            </Box>
+          </MenuItemStyled>
+        )}
+
         <MenuItemStyled
           sx={{ p: 0 }}
           onClick={() => {

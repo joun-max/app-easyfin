@@ -326,7 +326,12 @@ const NewDetails = ({
             )}
             {currentTab === 'webhook' && userAuth?.role === UserRoleEnum.MANAGEMENT && (
               <ErrorBoundary>
-                <ManagementWebhook webhook={user?.webhook} data={user} reload={reload} />
+                <ManagementWebhook
+                  webhook={user?.webhook}
+                  data={user}
+                  reload={reload}
+                  from={'profile'}
+                />
               </ErrorBoundary>
             )}
 

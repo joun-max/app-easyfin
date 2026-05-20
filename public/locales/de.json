@@ -259,7 +259,18 @@
     "OF": "von",
     "ROW_PER_PAGE": "Einträge pro Seite",
     "DE_ACTIVATE": "Deaktiviert",
-    "ACTIVATE": "Aktivieren"
+    "ACTIVATE": "Aktivieren",
+    "ADD_MORE_INVITES": " Weitere Einladungen hinzufügen",
+    "INVITE_PARTNER": "Partner einladen"
+  },
+  "INVITES": {
+    "EDIT": "Bearbeiten",
+    "DELETE": "Löschen",
+    "RE_SEND": "Erneut senden",
+    "INVITE_LINK": "Einladungslink",
+    "PENDING": "Ausstehend",
+    "ACCEPTED": "Angenommen",
+    "DECLINED":"Abgelehnt"
   },
   "COMPANIES": {
     "VIEW_POOLS": "Deine Pools",
@@ -321,7 +332,8 @@
     "UPLOAD_FILE": "Bitte laden Sie die Datei hoch",
     "ONLY_0_TO_100": "muss zwischen 0 und 100 liegen",
     "BANK_UNNIQUE": "Banken sollten eindeutig sein",
-    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format"
+    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format",
+    "ATLEAT_ONE_INVITE": "Es ist mindestens eine Einladung erforderlich"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "E-Mail erfolgreich gesendet",
