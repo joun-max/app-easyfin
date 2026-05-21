@@ -650,11 +650,11 @@ const List = () => {
 
   const handlePageChange = (params) => {
     setPage(params);
-    if (params > lastpage) {
-      setRows([]);
-      setLastPage(params);
-      fetchInvitesListList(params + 1);
-    }
+    // if (params > lastpage) {
+    setRows([]);
+    setLastPage(params);
+    fetchInvitesListList(params + 1);
+    // }
   };
 
   const handleRowChange = (e) => {

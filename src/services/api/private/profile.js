@@ -323,3 +323,18 @@ export const deleteWebhookApi = (webhookId) => {
       return handleError(err);
     });
 };
+export const sendDataWebhookApi = (partnerId, webhookId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  return api
+    .get(`${configs.api}/partners/${partnerId}/webhook/${webhookId}/sendData`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return handleError(err);
+    });
+};

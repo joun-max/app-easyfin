@@ -1,6 +1,10 @@
 import Translations from '@/layouts/components/Translations';
 import { getWebhookApi } from '@/services/api/private';
-import { addWebhookApi, deleteWebhookApi } from '@/services/api/private/profile';
+import {
+  addWebhookApi,
+  deleteWebhookApi,
+  sendDataWebhookApi
+} from '@/services/api/private/profile';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import {
@@ -24,6 +28,7 @@ import {
   IconButton
 } from '@mui/material';
 import { useFormik } from 'formik';
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
@@ -38,6 +43,7 @@ function ManagementWebhook({ from = '', data }) {
   const { t } = useTranslation();
   const [webhook, setWebhook] = useState([]);
   const [reload, setReload] = useState(false);
+  const router = useRouter();
 
   const getWebhook = async () => {
     try {
@@ -83,35 +89,17 @@ function ManagementWebhook({ from = '', data }) {
   });
 
   const handleSubmit = async (item) => {
-    const url = item?.url;
+    debugger;
     const id = item?._id;
 
     try {
       setLoading((prev) => ({ ...prev, [id]: true }));
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          ...data,
-          '@type': undefined,
-          organization: undefined,
-          webhook: undefined,
-          userClearanceStatus: undefined,
-          companyId: undefined,
-          clearanceId: undefined,
-          id: undefined
-        })
-      });
-
-      const result = await res.json();
-      if (result.status === 200) {
-        toast.success('Data successfully send to webhook');
+      let res = await sendDataWebhookApi(router?.query?.id, id);
+      if (res && res.success) {
+        toast.success('Data successfully sent to webhook');
       } else {
         toast.error('Failed to send data to webhook');
       }
-      console.log('Success:', result);
     } catch (error) {
       console.log('Error:', error);
     } finally {
@@ -203,6 +191,7 @@ function ManagementWebhook({ from = '', data }) {
                 <TableCell>S.No</TableCell>
                 <TableCell>Name</TableCell>
                 <TableCell>Url</TableCell>
+                <TableCell>Method</TableCell>
                 <TableCell>Action</TableCell>
               </TableRow>
             </TableHead>
@@ -225,6 +214,11 @@ function ManagementWebhook({ from = '', data }) {
                       <TableCell>
                         <Typography as="p" variant="label4">
                           {hook?.url}
+                        </Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Typography as="p" variant="label4">
+                          {hook?.method || '-'}
                         </Typography>
                       </TableCell>
                       <TableCell>
@@ -315,7 +309,8 @@ const AddWebHook = ({ reload, close }) => {
   const formik = useFormik({
     initialValues: {
       name: '',
-      url: ''
+      url: '',
+      method: ''
     },
     validate: (values) => {
       const errors = {};
@@ -338,7 +333,8 @@ const AddWebHook = ({ reload, close }) => {
     try {
       let res = await addWebhookApi({
         name: values?.name,
-        url: values?.url
+        url: values?.url,
+        method: values?.method
       });
       if (res && res.success) {
         close();
@@ -356,7 +352,7 @@ const AddWebHook = ({ reload, close }) => {
   return (
     <form onSubmit={formik.handleSubmit}>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
-        <Typography as="label" className="form-label">
+        <Typography as="label" className="form-label required">
           Name
         </Typography>
         <TextField
@@ -367,6 +363,19 @@ const AddWebHook = ({ reload, close }) => {
           error={formik.touched.name && Boolean(formik.errors.name)}
           helperText={formik.touched.name && formik.errors.name}
         />
+      </FormControl>
+      <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
+        <Typography as="label" className="form-label">
+          Method
+        </Typography>
+        <Select
+          size="small"
+          name="method"
+          value={formik.values.method}
+          onChange={formik.handleChange}>
+          <MenuItem value="POST">POST</MenuItem>
+          <MenuItem value="PUT">PUT</MenuItem>
+        </Select>
       </FormControl>
       <FormControl fullWidth sx={{ marginBottom: '1rem' }}>
         <Typography as="label" className="form-label">

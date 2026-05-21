@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.24\] - 2026-05-21
+
+### fixed
+
+- Partner multiple invite ui change
+- Webhook feature for management user created. 
+
+---
 ## \[1.0.23\] - 2026-05-18
 
 ### fixed
