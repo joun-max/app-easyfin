@@ -43,7 +43,7 @@ import { useParams, useSearchParams } from 'next/navigation';
 import DocumentPreview from './DocumentPreview';
 import CustomerDoc from '../molecules/CustomerDoc';
 import { useDispatch, useSelector } from 'react-redux';
-import { navigator } from '@/utils/hepler';
+import { navigatorCheck } from '@/utils/hepler';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import BankCountDocument from '../molecules/bankCountDocument';
@@ -132,7 +132,7 @@ function OutletBody({
 
         if (res?.data) {
           if (res?.data?.data?.url) {
-            navigator(res?.data?.data?.url);
+            navigatorCheck(res?.data?.data?.url);
           } else {
             toast.error('Download url missing');
           }
