@@ -259,7 +259,18 @@
     "OF": "von",
     "ROW_PER_PAGE": "Einträge pro Seite",
     "DE_ACTIVATE": "Deaktiviert",
-    "ACTIVATE": "Aktivieren"
+    "ACTIVATE": "Aktivieren",
+    "ADD_MORE_INVITES": " Weitere Einladungen hinzufügen",
+    "INVITE_PARTNER": "Partner einladen"
+  },
+  "INVITES": {
+    "EDIT": "Bearbeiten",
+    "DELETE": "Löschen",
+    "RE_SEND": "Erneut senden",
+    "INVITE_LINK": "Einladungslink",
+    "PENDING": "Ausstehend",
+    "ACCEPTED": "Angenommen",
+    "DECLINED":"Abgelehnt"
   },
   "COMPANIES": {
     "VIEW_POOLS": "Deine Pools",
@@ -321,7 +332,8 @@
     "UPLOAD_FILE": "Bitte laden Sie die Datei hoch",
     "ONLY_0_TO_100": "muss zwischen 0 und 100 liegen",
     "BANK_UNNIQUE": "Banken sollten eindeutig sein",
-    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format"
+    "INVALID_JSON_FORMAT": "Ungültiges JSON-Format",
+    "ATLEAT_ONE_INVITE": "Es ist mindestens eine Einladung erforderlich"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "E-Mail erfolgreich gesendet",
@@ -913,6 +925,7 @@
     "COMPANY_PERMISSIONS": "Erlaubnis für Partner, ihr Unternehmen zu registrieren",
     "PARTNER_INVITE_PERMISSION": "Erlaubnis für Partner, eigene Partner einzuladen",
     "PARTNER_SWITCH_ACCOIUNT_PERMISSION": "Berechtigung für Partner, auf ihr Unterpartnerkonto zu wechseln",
+    "MASS_IMPORT_PERMISSION": "Berechtigung für Partner zum Massenimport",
     "SSO_PERMISSION": "Erlaubnis für Partner zur Nutzung des Integrations-SSO-Dienstes",
     "WIDGET_PERMISSION": "Widget-Generierung für Partner aktivieren",
     "BALUDIRKET_PERMISSION": "blaudirket-Berechtigung aktivieren"

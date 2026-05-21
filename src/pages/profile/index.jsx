@@ -32,12 +32,17 @@ import Logo from '@/views/pages/profile/Logo';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 import PartnerProfile from '@/views/pages/profile/PartnerProfile';
 import CompanyUserProfile from '@/views/pages/profile/CompanyUserProfile';
+import { AclSubjectEnum } from '@/configs/acl';
+import ManagementProfile from '@/views/pages/profile/managementProfile';
 
 function Profile({ role }) {
   const [loading, setLoading] = useState(false);
 
   if (role === UserRoleEnum.OWNER) {
     return <CompanyUserProfile />;
+  }
+  if (role === UserRoleEnum.MANAGEMENT) {
+    return <ManagementProfile />;
   }
   if (role === UserRoleEnum.MAKLER || role === UserRoleEnum.MAKLER) {
     return (
@@ -55,7 +60,7 @@ function Profile({ role }) {
   );
 }
 
-Profile.acl = { action: 'manage', subject: 'all' };
+Profile.acl = { action: 'manage', subject: AclSubjectEnum.PROFILE };
 
 export default Profile;
 

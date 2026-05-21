@@ -15,6 +15,8 @@ const defineRulesFor = (role, subject) => {
   } else if (role === UserRoleEnum.MANAGEMENT || role === UserRoleEnum.TIPGIVER) {
     can('manage', AclSubjectEnum.DASHBOARD);
     can('manage', AclSubjectEnum.CLEARANCE);
+    can('manage', AclSubjectEnum.PROFILE);
+    can('manage', AclSubjectEnum.WEBHOOK);
   } else if (role === UserRoleEnum.MAKLER || role === UserRoleEnum.MAKLER) {
     can('manage', AclSubjectEnum.DASHBOARD);
     can('manage', AclSubjectEnum.LOAN_APPLICATIONS);
@@ -26,6 +28,7 @@ const defineRulesFor = (role, subject) => {
     can('manage', AclSubjectEnum.PARTNER_SHOW);
     can('manage', AclSubjectEnum.KANBAN);
     can('manage', AclSubjectEnum.LEAD);
+    can('manage', AclSubjectEnum.PROFILE);
     cannot('manage', AclSubjectEnum.BANKS);
   } else if (role === UserRoleEnum.CUSTOMER) {
     can(['read'], AclSubjectEnum.DASHBOARD);
@@ -61,7 +64,9 @@ export const AclSubjectEnum = {
   PARTNER_SHOW: 'Partner_show',
   KANBAN: 'Kanban',
   LEADS: 'Lead',
-  CLEARANCE: 'Clearance'
+  CLEARANCE: 'Clearance',
+  PROFILE: 'Profile',
+  WEBHOOK: 'Webhook'
 };
 
 export default defineRulesFor;

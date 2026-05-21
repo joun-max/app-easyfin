@@ -197,7 +197,7 @@ function Profile({ role }) {
   );
 }
 
-Profile.acl = { action: 'manage', subject: 'all' };
+Profile.acl = { action: 'manage', subject: AclSubjectEnum.PROFILE };
 
 export default Profile;
 

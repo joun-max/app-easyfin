@@ -41,6 +41,9 @@ import { dateFormat, formatPhoneNumber } from '@/utils/hepler';
 import InvitePartner from '@/views/components/forms/InvitePartner';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 import moment from 'moment';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
+import EditInvitePartner from '@/views/components/forms/EditInvitePartner';
 
 const List = () => {
   const theme = useTheme();
@@ -62,6 +65,8 @@ const List = () => {
   const [copied, setCopied] = React.useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [anchorElContact, setAnchorElContact] = React.useState({});
+  const [editSideBar, setEditSideBar] = useState(null);
+  const [activeRow, setActiveRow] = useState(null);
 
   const handleActionClick = (id, event) => {
     setAnchorEl((prev) => ({ ...prev, [id]: event.currentTarget }));
@@ -306,6 +311,11 @@ const List = () => {
     setAnchorElContact((prev) => ({ ...prev, [id]: null }));
   };
 
+  const handleEditClick = (row) => {
+    setActiveRow(row);
+    setEditSideBar(true);
+  };
+
   const columns = [
     {
       field: 'id',
@@ -420,9 +430,17 @@ const List = () => {
         if (row?.role === UserRoleEnum.MANAGEMENT) {
           return <Typography>Management</Typography>;
         } else if (row?.role === UserRoleEnum.TIPGIVER) {
-          return <Typography>Tippgeber</Typography>;
+          return (
+            <Typography>
+              <Translations text="APPLICANT_FORM.TIPGIVER" />
+            </Typography>
+          );
         } else {
-          return <Typography>Finanzmakler</Typography>;
+          return (
+            <Typography>
+              <Translations text="ACTIVELIST.OVERVIEW.COMPANY.FINANCIAL_BROKER" />{' '}
+            </Typography>
+          );
         }
       }
     },
@@ -435,9 +453,27 @@ const List = () => {
       renderCell: ({ row }) => {
         return (
           <>
-            {row.accepted && <Chip label="Accepted" color="success" sx={{ borderRadius: '6px' }} />}
-            {!row.accepted && <Chip label="Pending" color="warning" sx={{ borderRadius: '6px' }} />}
-            {row.declined && <Chip label="Declined" color="error" sx={{ borderRadius: '6px' }} />}
+            {row.accepted && (
+              <Chip
+                label={<Translations text="INVITES.ACCEPTED" />}
+                color="success"
+                sx={{ borderRadius: '6px' }}
+              />
+            )}
+            {!row.accepted && (
+              <Chip
+                label={<Translations text="INVITES.PENDING" />}
+                color="warning"
+                sx={{ borderRadius: '6px' }}
+              />
+            )}
+            {row.declined && (
+              <Chip
+                label={<Translations text="INVITES.DECLINED" />}
+                color="error"
+                sx={{ borderRadius: '6px' }}
+              />
+            )}
           </>
         );
       }
@@ -452,10 +488,18 @@ const List = () => {
         return (
           <>
             {row?.skipOnboarding !== null || row?.skipOnboarding !== undefined ? (
-              row?.skipOnboarding === true ? (
-                <Chip label="Ausführlich" color="success" sx={{ borderRadius: '6px' }} />
-              ) : row.skipOnboarding === false ? (
-                <Chip label="Kurz" color="warning" sx={{ borderRadius: '6px' }} />
+              row?.skipOnboarding === false ? (
+                <Chip
+                  label={<Translations text="COMMON.DETAILED" />}
+                  color="success"
+                  sx={{ borderRadius: '6px' }}
+                />
+              ) : row.skipOnboarding === true ? (
+                <Chip
+                  label={<Translations text="COMMON.SHORT" />}
+                  color="warning"
+                  sx={{ borderRadius: '6px' }}
+                />
               ) : (
                 '-'
               )
@@ -501,12 +545,39 @@ const List = () => {
               MenuListProps={{
                 'aria-labelledby': 'basic-button'
               }}>
+              {!row?.accepted && (
+                <MenuItem
+                  onClick={(e) => {
+                    handleEditClick(row);
+                    handleActionClose(row.id, e);
+                  }}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 24 24"
+                    style={{ marginRight: '8px' }}>
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2">
+                      <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1" />
+                      <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3" />
+                    </g>
+                  </svg>
+                  <Translations text="INVITES.EDIT" />
+                </MenuItem>
+              )}
               <MenuItem
                 onClick={(e) => {
                   removeInvites(row);
                   handleActionClose(row.id, e);
                 }}>
-                <Icon icon="tabler:trash" style={{ marginRight: '8px', color: '#f00' }} /> Delete
+                <Icon icon="tabler:trash" style={{ marginRight: '8px', color: '#f00' }} />{' '}
+                <Translations text="INVITES.DELETE" />
               </MenuItem>
               {!row.accepted && (
                 <MenuItem
@@ -524,7 +595,7 @@ const List = () => {
                       fill="currentColor"
                       d="M3 4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h10.5a6.5 6.5 0 0 1-.5-2H3V8l8 5l8-5v3a7 7 0 0 1 .5 0a6.5 6.5 0 0 1 1.5.18V6c0-1.1-.9-2-2-2zm0 2h16l-8 5zm16 6l-2.25 2.25L19 16.5V15a2.5 2.5 0 0 1 2.5 2.5c0 .4-.09.78-.26 1.12l1.09 1.09c.42-.63.67-1.39.67-2.21c0-2.21-1.79-4-4-4zm-3.33 3.29c-.42.63-.67 1.39-.67 2.21c0 2.21 1.79 4 4 4V23l2.25-2.25L19 18.5V20a2.5 2.5 0 0 1-2.5-2.5c0-.4.09-.78.26-1.12z"></path>
                   </svg>{' '}
-                  Re-send
+                  <Translations text="INVITES.RE_SEND" />
                 </MenuItem>
               )}
               {!row.accepted && (
@@ -558,7 +629,7 @@ const List = () => {
                         values="28;0"></animate>
                     </path>
                   </svg>
-                  Invite link
+                  <Translations text="INVITES.INVITE_LINK" />
                   <Typography
                     as="span"
                     style={
@@ -579,11 +650,11 @@ const List = () => {
 
   const handlePageChange = (params) => {
     setPage(params);
-    if (params > lastpage) {
-      setRows([]);
-      setLastPage(params);
-      fetchInvitesListList(params + 1);
-    }
+    // if (params > lastpage) {
+    setRows([]);
+    setLastPage(params);
+    fetchInvitesListList(params + 1);
+    // }
   };
 
   const handleRowChange = (e) => {
@@ -696,6 +767,21 @@ const List = () => {
         }}>
         <InvitePartner close={newPartner} reload={setReload} />
       </Drawer>
+      <MuiDrawer open={editSideBar} onClose={() => setEditSideBar(false)}>
+        <ModalHeader
+          title={
+            <>
+              <Translations text="INVITES.EDIT" /> <Translations text="COMMON.INVITE" />
+            </>
+          }
+          close={() => setEditSideBar(false)}
+        />
+        <EditInvitePartner
+          close={() => setEditSideBar(false)}
+          reload={setReload}
+          activeRow={activeRow}
+        />
+      </MuiDrawer>
       <Backdrop open={bloading} sx={{ zIndex: 9999 }}>
         <CircularProgress />
       </Backdrop>
