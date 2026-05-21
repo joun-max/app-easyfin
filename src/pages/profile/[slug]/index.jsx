@@ -33,6 +33,7 @@ import CompanyDetails from '@/views/pages/profile/CompanyDetails';
 import Widget from '@/views/pages/profile/Widget';
 import PreferenceSettings from '@/views/pages/settings/PreferenceSettings';
 import SocialLinks from '@/views/pages/settings/SocialLinks';
+import { AclSubjectEnum } from '@/configs/acl';
 
 function Profile({ role }) {
   const [loading, setLoading] = useState(false);
