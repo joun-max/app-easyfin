@@ -35,6 +35,9 @@ function PartnerSettings({ permissions }) {
   const [widgetPermission, setWidgetPermission] = React.useState(
     permissions?.enableInvitePartner || false
   );
+  const [massImportPermission, setMassImportPermission] = React.useState(
+    permissions?.enableMassImport || false
+  );
   const [SSOPermission, setSSOPermission] = React.useState(permissions?.enableSSO || false);
   const [ep2List, setEp2List] = React.useState([]);
   const [pc24List, setPc24List] = React.useState([]);
@@ -49,6 +52,7 @@ function PartnerSettings({ permissions }) {
     setSendInvitePermission(permissions?.enableInvitePartner || false);
     setAccountSwitchPermission(permissions?.enableImpersonation || false);
     setWidgetPermission(permissions?.enableWidget || false);
+    setMassImportPermission(permissions?.enableMassImport || false);
     setSSOPermission(permissions?.enableSSO || false);
     setIntegrationPermission({
       ep2: permissions?.ep2Integration || [],
@@ -66,6 +70,9 @@ function PartnerSettings({ permissions }) {
   };
   const handleAccountSwitchPermission = (event, newAlignment) => {
     setAccountSwitchPermission(newAlignment);
+  };
+  const handleMassImportPermission = (event, newAlignment) => {
+    setMassImportPermission(newAlignment);
   };
   const handleWidgetPermission = (event, newAlignment) => {
     setWidgetPermission(newAlignment);
@@ -190,6 +197,7 @@ function PartnerSettings({ permissions }) {
         enableInvitePartner: sendInvitePermission,
         enableImpersonation: accountSwitchPermission,
         enableWidget: widgetPermission,
+        enableMassImport: massImportPermission,
         enableSSO: SSOPermission,
         ep2: integrationPermission?.ep2,
         pc24: integrationPermission?.pc24
@@ -223,7 +231,7 @@ function PartnerSettings({ permissions }) {
           </Button>
         </Box>
       </Stack>
-      <Divider my={4} />
+      {/* <Divider my={4} /> */}
       <Box py={4}>
         <Stack direction={'column'} alignItems={'start'} justifyContent={'flex-start'} gap={3}>
           <Typography as="p" variant="label2">
@@ -292,7 +300,7 @@ function PartnerSettings({ permissions }) {
           </Box>
         </Stack>
       </Box>
-      <Divider my={4} />
+      {/* <Divider my={4} /> */}
       <Box py={4}>
         <Stack direction={'column'} alignItems={'start'} justifyContent={'flex-start'} gap={3}>
           <Typography as="p" variant="label2">
@@ -404,6 +412,74 @@ function PartnerSettings({ permissions }) {
                   aria-label="centered"
                   sx={
                     !accountSwitchPermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.NO" />
+                </ToggleButton>
+              </ToggleButtonGroup>
+            ) : (
+              <Skeleton animation width={150} height={60} />
+            )}
+          </Box>
+        </Stack>
+      </Box>
+      <Box py={4}>
+        <Stack direction={'column'} alignItems={'start'} justifyContent={'flex-start'} gap={3}>
+          <Typography as="p" variant="label2">
+            <Translations text="PARTNER.MASS_IMPORT_PERMISSION" />
+          </Typography>
+          <Box>
+            {permissions ? (
+              <ToggleButtonGroup
+                size="small"
+                value={massImportPermission}
+                exclusive
+                onChange={handleMassImportPermission}
+                aria-label="text massImportPermission">
+                <ToggleButton
+                  value={true}
+                  aria-label="left aligned"
+                  sx={
+                    massImportPermission
+                      ? {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          background: '#1A83CB !important',
+                          color: '#fff !important',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                      : {
+                          padding: '3px 10px',
+                          textTransform: 'initial',
+                          border: '1px solid rgb(34 34 34 / 37%)',
+                          minWidth: '75px'
+                        }
+                  }
+                  // sx={{ textTransform: 'initial', minWidth: '75px', padding: '4px' }}
+                >
+                  <Translations text="COMMON.YES" />
+                </ToggleButton>
+                <ToggleButton
+                  value={false}
+                  aria-label="centered"
+                  sx={
+                    !massImportPermission
                       ? {
                           padding: '3px 10px',
                           textTransform: 'initial',

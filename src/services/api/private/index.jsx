@@ -199,6 +199,34 @@ export const sendPartnerInviteApi = (data) => {
     })
     .catch((err) => err.response);
 };
+export const editPartnerInviteApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/partners/${id}/invite`, data, options)
+    .then((res) => {
+      return res.data;
+    })
+    .catch((err) => err.response);
+};
+export const getWebhookApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/partners/webhook`, options)
+    .then((res) => {
+      return res.data;
+    })
+    .catch((err) => err.response);
+};
 
 export const reSendPartnerInviteApi = (id) => {
   const options = {

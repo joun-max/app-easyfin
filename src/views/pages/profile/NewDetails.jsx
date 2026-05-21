@@ -37,6 +37,7 @@ import WidgetSettings from './WidgetSettings';
 import Advanced from './Advanced';
 import CloseBtn from '@/views/components/atom/CloseBtn';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import ManagementWebhook from './partnerDetails/ManagementWebhook';
 
 const NewDetails = ({
   user,
@@ -63,7 +64,8 @@ const NewDetails = ({
     { id: 'clearance', label: <Translations text="CLEARANCE" />, permission: 'MAKLER' },
     { id: 'permissions', label: <Translations text="PERMISSIONS" />, permission: 'ALL' },
     { id: 'widget', label: <Translations text="WIDGETS" />, permission: 'ALL' },
-    { id: 'advanced', label: <Translations text="ADVANCED" />, permission: 'MAKLER' }
+    { id: 'advanced', label: <Translations text="ADVANCED" />, permission: 'MAKLER' },
+    { id: 'webhook', label: 'Webhook', permission: 'MANAGEMENT' }
     // { id: 'role', label: 'Roles', permission: 'ALL' }
   ];
 
@@ -97,7 +99,7 @@ const NewDetails = ({
         { shallow: true }
       );
     }
-    reload((prev) => !prev);
+    // reload((prev) => !prev);
   };
 
   useEffect(() => {
@@ -185,6 +187,7 @@ const NewDetails = ({
               )
                 return null;
               if (tab.id === 'advanced' && userAuth?.role !== UserRoleEnum.OWNER) return null;
+              if (tab.id === 'webhook' && userAuth?.role !== UserRoleEnum.MANAGEMENT) return null;
 
               if (
                 (tab.id === 'permissions' || tab.id === 'widget') &&
@@ -193,7 +196,11 @@ const NewDetails = ({
                 return null;
               }
               if (clearance && tab.id === 'clearance') return null;
-              if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
+              if (
+                tab?.permission === user?.['@type'] ||
+                tab?.permission === 'ALL' ||
+                tab?.permission === userAuth.roleData?.role
+              ) {
                 return (
                   <Box
                     as="li"
@@ -242,7 +249,15 @@ const NewDetails = ({
                     return null;
                   }
                   if (clearance && tab.id === 'clearance') return null;
-                  if (tab?.permission === user?.['@type'] || tab?.permission === 'ALL') {
+                  if (tab.id === 'advanced' && userAuth?.role !== UserRoleEnum.OWNER) return null;
+                  if (tab.id === 'webhook' && userAuth?.role !== UserRoleEnum.MANAGEMENT)
+                    return null;
+
+                  if (
+                    tab?.permission === user?.['@type'] ||
+                    tab?.permission === 'ALL' ||
+                    tab?.permission === userAuth?.role
+                  ) {
                     return (
                       <Box
                         as="li"
@@ -307,6 +322,16 @@ const NewDetails = ({
             {currentTab === 'advanced' && userAuth?.role === 'OWNER' && (
               <ErrorBoundary>
                 <Advanced permissions={role?.permission} role={role} />
+              </ErrorBoundary>
+            )}
+            {currentTab === 'webhook' && userAuth?.role === UserRoleEnum.MANAGEMENT && (
+              <ErrorBoundary>
+                <ManagementWebhook
+                  webhook={user?.webhook}
+                  data={user}
+                  reload={reload}
+                  from={'profile'}
+                />
               </ErrorBoundary>
             )}
 

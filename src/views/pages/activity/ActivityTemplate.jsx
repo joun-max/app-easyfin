@@ -959,6 +959,8 @@ const ActivityTemplate = ({
     }
   }
 
+  return null;
+
   return (
     <>
       <Typography as="p" variant="label1">

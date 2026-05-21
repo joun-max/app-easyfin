@@ -33,7 +33,7 @@ import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
 
 function Index() {
-  const { setUser, setImpersonated } = useAuth();
+  const { setUser, setImpersonated, user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [bLoading, setBLoading] = useState(false);
   const [userData, setUserData] = useState(null);
@@ -48,6 +48,7 @@ function Index() {
   const divRef = useRef();
   const [anchorEl, setAnchorEl] = React.useState({});
   const [ProfileNotFound, setProfileNotFound] = useState(false);
+  const [reload, setReload] = useState(false);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -126,7 +127,7 @@ function Index() {
 
   useEffect(() => {
     getData();
-  }, [id]);
+  }, [id, reload]);
 
   const switchAccount = async (roleId, userId) => {
     setBLoading(true);
@@ -207,11 +208,13 @@ function Index() {
             user={{
               ...userData,
               clearanceId: userClearanceId,
-              userClearanceStatus: userClearanceStatus
+              userClearanceStatus: userClearanceStatus,
+              webhook: userRoleDetails?.webhook
             }}
             slug={slug}
             loading={loading}
             clearance={true}
+            reload={setReload}
           />
         </ErrorBoundary>
         <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>

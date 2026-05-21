@@ -21,7 +21,6 @@ import {
 } from '@mui/material';
 import { AclSubjectEnum } from '@/configs/acl';
 
-
 import { useRouter } from 'next/router';
 import ProfileDetails from '@/views/pages/profile/profileDetails';
 import { useAuth } from '@/hooks/useAuth';
@@ -46,6 +45,7 @@ function Index({ role }) {
   const divRef = useRef();
   const [anchorEl, setAnchorEl] = React.useState({});
   const [ProfileNotFound, setProfileNotFound] = useState(false);
+  const [reload, setReload] = useState(false);
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -123,7 +123,7 @@ function Index({ role }) {
 
   useEffect(() => {
     getData();
-  }, [id]);
+  }, [id, reload]);
 
   const switchAccount = async (roleId, userId) => {
     setBLoading(true);
@@ -201,10 +201,11 @@ function Index({ role }) {
 
         <ErrorBoundary>
           <NewDetails
-            user={{ ...userData, clearanceId: userClearanceId }}
+            user={{ ...userData, clearanceId: userClearanceId, webhook: userRoleDetails?.webhook }}
             loading={loading}
             role={role}
             clearance={true}
+            reload={setReload}
           />
         </ErrorBoundary>
         <Backdrop open={bLoading} sx={{ zIndex: 9999 }}>
