@@ -9,20 +9,20 @@ import Image from 'next/image';
 const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
   const [imageLoading, setImageLoading] = React.useState(true);
   // Sortable behavior for the category
-  const {
-    attributes,
-    listeners,
-    setNodeRef: setSortableRef,
-    transform,
-    transition,
-    isDragging
-  } = useSortable({
-    id: doc?.id,
-    data: {
-      type: 'documentPreviewSortingSide',
-      data: { doc }
-    }
-  });
+  // const {
+  //   attributes,
+  //   listeners,
+  //   setNodeRef: setSortableRef,
+  //   transform,
+  //   transition,
+  //   isDragging
+  // } = useSortable({
+  //   id: doc?.id,
+  //   data: {
+  //     type: 'documentPreviewSortingSide',
+  //     data: { doc }
+  //   }
+  // });
 
   //   const { setNodeRef: setDropableRef, isOver } = useDroppable({
   //     id: `customerSlotDocument:${id}`,
@@ -33,9 +33,9 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
   //   });
 
   const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.5 : 1,
+    // transform: CSS.Transform.toString(transform),
+    // transition,
+    // opacity: isDragging ? 0.5 : 1,
     cursor: 'grab'
   };
 
@@ -45,9 +45,9 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
 
   return (
     <div
-      ref={setSortableRef}
-      {...listeners}
-      {...attributes}
+      // ref={setSortableRef}
+      // {...listeners}
+      // {...attributes}
       style={style}
       className={Styles.doc_pages_of_view_thumbnail}>
       <div
