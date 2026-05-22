@@ -340,37 +340,39 @@ const NewDetails = ({
                 <Roles permissions={role?.permission} />
               </ErrorBoundary>
             )}
-
-            {clearance && user?.userClearanceStatus !== 'APPROVED' && (
-              <Box
-                position="fixed"
-                bottom={0}
-                left={0}
-                width="100%"
-                bgcolor="background.paper"
-                py={4}
-                px={4}
-                boxShadow="0 -2px 8px rgba(0,0,0,0.06)"
-                zIndex={1000}>
-                <Container maxWidth="lg">
-                  <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-                    <Box>
-                      <Button variant="contained" onClick={handleConfirmationOpen}>
-                        Approve
-                      </Button>
-                    </Box>
-                    <Box>
-                      <Button
-                        variant="contained"
-                        color="error"
-                        onClick={() => setDeclineState(true)}>
-                        Decline
-                      </Button>
-                    </Box>
-                  </Stack>
-                </Container>
-              </Box>
-            )}
+            {console.log(router.query.slug)}
+            {clearance &&
+              user?.userClearanceStatus !== 'APPROVED' &&
+              router.query.slug !== 'webhook' && (
+                <Box
+                  position="fixed"
+                  bottom={0}
+                  left={0}
+                  width="100%"
+                  bgcolor="background.paper"
+                  py={4}
+                  px={4}
+                  boxShadow="0 -2px 8px rgba(0,0,0,0.06)"
+                  zIndex={1000}>
+                  <Container maxWidth="lg">
+                    <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                      <Box>
+                        <Button variant="contained" onClick={handleConfirmationOpen}>
+                          Approve
+                        </Button>
+                      </Box>
+                      <Box>
+                        <Button
+                          variant="contained"
+                          color="error"
+                          onClick={() => setDeclineState(true)}>
+                          Decline
+                        </Button>
+                      </Box>
+                    </Stack>
+                  </Container>
+                </Box>
+              )}
           </Card>
         </Box>
         <AlertDialog

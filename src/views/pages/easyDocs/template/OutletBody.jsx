@@ -34,6 +34,7 @@ import {
   createEp2DocumentSlot,
   downloadDocumentSlotApi,
   downloadPageApi,
+  saveDropedDocument,
   sendEmail,
   setSortingOfDocSlots
 } from '@/services/api';
@@ -48,9 +49,17 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import BankCountDocument from '../molecules/bankCountDocument';
 import DocListCount from '../molecules/DocListCount';
-import { incrementTotalDocCount } from '@/redux/slices/documentSlice';
+import {
+  incrementTotalDocCount,
+  setFetchLoading,
+  setUploadedDocument
+} from '@/redux/slices/documentSlice';
 import CustomerArchive from './CustomerArchive';
 import CustomerDocumentPreview from './CustomerDocumentPreview';
+import AccordianComp from '@/views/components/AccordianComp';
+import ErrorBoundary from '@/services/ErrorBoundary';
+import UnCategoryDocs from './UnCategoryDocs';
+import Archive from './Archive';
 
 function OutletBody({
   bankDocLoading,
@@ -66,12 +75,18 @@ function OutletBody({
   const [activeDragItem, setActiveDragItem] = React.useState(null);
   const [activeDragItemData, setActiveDragItemData] = React.useState(null);
   const [customerDocumentList, setCustomerDocumentList] = React.useState([]);
+  const [expanded, setExpanded] = React.useState('Haushaltsrechnung');
+  const handleChange = (panel) => (event, newExpanded) => {
+    setExpanded(newExpanded ? panel : false);
+  };
+  const documents = useSelector((state) => state.document.uploadedDocument);
   const [documentById, setDocumentById] = React.useState([]);
   const [search, setSearch] = React.useState('');
   const [filteredCategories, setFilteredCategories] = React.useState(categories);
   const [downloadLoading, setDownloadLoading] = React.useState(false);
   const pageDocument = useSelector((state) => state.document.pageDocuments);
   const dispatch = useDispatch();
+  const [isArchiveActive, setIsArchiveActive] = useState(false);
   const [bankDocCount, setBankDockCount] = useState({
     total: 0,
     confirmed: 0
@@ -209,6 +224,27 @@ function OutletBody({
       }
     } catch (error) {
       toast.error(error?.message || 'An error occurred while updating ');
+    } finally {
+      setActionLoading(false);
+    }
+
+    return false;
+  };
+
+  const dropDocumentToSlot = async (data) => {
+    try {
+      setActionLoading(true);
+      let res = await saveDropedDocument(params?.id, data);
+      if (res && res.data?.success) {
+        toast.success('Document Moved successfully');
+
+        dispatch(setFetchLoading(true));
+        return true;
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to update document slot');
+      }
+    } catch (error) {
+      toast.error(error?.message || 'An error occurred while updating document slot ');
     } finally {
       setActionLoading(false);
     }
@@ -529,7 +565,9 @@ function OutletBody({
               defaultSize="30%"
               className="border_right"
               style={{ background: 'rgb(255,255,255)' }}>
-              <Stack direction={'column'} sx={{ height: '100%' }}>
+              <Stack
+                direction={'column'}
+                sx={{ height: 'calc(86dvh - 50px)', position: 'relative' }}>
                 <Box p={3}>
                   <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
                     <Box>
@@ -578,6 +616,19 @@ function OutletBody({
                   <Box>
                     <DocListCount customerDocumentList={customerDocumentList} />
                   </Box>
+                  <Box
+                    sx={{
+                      marginTop: '8px',
+                      borderTop: '1px solid rgb(245, 245, 245)',
+                      paddingTop: '6px',
+                      maxHeight: '180px',
+                      overflowY: 'auto',
+                      overflowX: 'hidden'
+                    }}>
+                    <ErrorBoundary>
+                      <UnCategoryDocs />
+                    </ErrorBoundary>
+                  </Box>
                 </Box>
                 <Box
                   borderTop={'1px solid #e0e0e0'}
@@ -597,6 +648,19 @@ function OutletBody({
                     overId={overId}
                   />
                 </Box>
+                <Box className="archive_btn" onClick={() => setIsArchiveActive((prev) => !prev)}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={14}
+                    height={14}
+                    viewBox="0 0 32 32">
+                    <path fill="#f73535" d="M12 12h2v12h-2zm6 0h2v12h-2z"></path>
+                    <path
+                      fill="#f73535"
+                      d="M4 6v2h2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8h2V6zm4 22V8h16v20zm4-26h8v2h-8z"></path>
+                  </svg>
+                  <Typography as="p">Archiv</Typography>
+                </Box>
               </Stack>
             </Panel>
           </>
@@ -613,73 +677,104 @@ function OutletBody({
         )}
 
         <Separator className="seperator" />
-        <Panel defaultSize="45%" style={{ background: 'rgb(255,255,255)' }}>
-          <Stack direction={'column'} sx={{ height: '100%' }}>
-            <Box p={3}>
-              <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
-                <Box>
-                  <Typography as="p" variant="label3">
-                    Dokumenteneditor
-                  </Typography>
-                </Box>
-                {viewSwitch === 'easyDocs' && (
+        {!isArchiveActive && (
+          <Panel defaultSize="45%" style={{ background: 'rgb(255,255,255)' }}>
+            <Stack direction={'column'} sx={{ height: '100%' }}>
+              <Box p={3}>
+                <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
                   <Box>
-                    <Stack gap="4" align="center" direction="row">
-                      {!downloadLoading ? (
-                        <Button
-                          variant="text"
-                          size="xs"
-                          p={0}
-                          onClick={downloadDocuments}
-                          style={
-                            (activeDocument || activeCustomerSlotItem) &&
-                            pageDocument &&
-                            pageDocument.length > 0
-                              ? //   activeCustomerSlotItem?.documentSlot?.documentPages &&
-                                //   Array.isArray(activeCustomerSlotItem?.documentSlot?.documentPages) &&
-                                //   activeCustomerSlotItem?.documentSlot?.documentPages.length > 0
-                                { display: 'block' }
-                              : { display: 'none' }
-                          }>
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width={22}
-                            height={22}
-                            viewBox="0 0 256 256"
-                            style={{ color: 'var(--mantine-color-grey-4)' }}>
-                            <path
-                              fill="currentColor"
-                              d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
-                          </svg>
-                        </Button>
-                      ) : (
-                        <CircularProgress size={17} />
-                      )}
-                    </Stack>
+                    <Typography as="p" variant="label3">
+                      Dokumenteneditor
+                    </Typography>
                   </Box>
+                  {viewSwitch === 'easyDocs' && (
+                    <Box>
+                      <Stack gap="4" align="center" direction="row">
+                        {!downloadLoading ? (
+                          <Button
+                            variant="text"
+                            size="xs"
+                            p={0}
+                            onClick={downloadDocuments}
+                            style={
+                              (activeDocument || activeCustomerSlotItem) &&
+                              pageDocument &&
+                              pageDocument.length > 0
+                                ? //   activeCustomerSlotItem?.documentSlot?.documentPages &&
+                                  //   Array.isArray(activeCustomerSlotItem?.documentSlot?.documentPages) &&
+                                  //   activeCustomerSlotItem?.documentSlot?.documentPages.length > 0
+                                  { display: 'block' }
+                                : { display: 'none' }
+                            }>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width={22}
+                              height={22}
+                              viewBox="0 0 256 256"
+                              style={{ color: 'var(--mantine-color-grey-4)' }}>
+                              <path
+                                fill="currentColor"
+                                d="M74.34 85.66a8 8 0 0 1 11.32-11.32L120 108.69V24a8 8 0 0 1 16 0v84.69l34.34-34.35a8 8 0 0 1 11.32 11.32l-48 48a8 8 0 0 1-11.32 0ZM240 136v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-64a16 16 0 0 1 16-16h52.4a4 4 0 0 1 2.83 1.17L111 145a24 24 0 0 0 34 0l23.8-23.8a4 4 0 0 1 2.8-1.2H224a16 16 0 0 1 16 16m-40 32a12 12 0 1 0-12 12a12 12 0 0 0 12-12"></path>
+                            </svg>
+                          </Button>
+                        ) : (
+                          <CircularProgress size={17} />
+                        )}
+                      </Stack>
+                    </Box>
+                  )}
+                </Stack>
+              </Box>
+              <Box
+                borderTop={'1px solid #e0e0e0'}
+                sx={{
+                  overflowY: 'auto',
+                  flex: '1 1 0%',
+                  padding: '8px 12px'
+                }}>
+                {activeCustomerSlotItem && viewSwitch === 'easyDocs' && (
+                  <DocumentPreview
+                    documents={documentById}
+                    activeDocument={activeDocument}
+                    setActiveDocument={setActiveDocument}
+                    activeCustomerSlotItem={activeCustomerSlotItem}
+                    setCustomerDocumentList={setCustomerDocumentList}
+                  />
                 )}
-              </Stack>
-            </Box>
-            <Box
-              borderTop={'1px solid #e0e0e0'}
-              sx={{
-                overflowY: 'auto',
-                flex: '1 1 0%',
-                padding: '8px 12px'
-              }}>
-              {activeCustomerSlotItem && viewSwitch === 'easyDocs' && (
-                <DocumentPreview
-                  documents={documentById}
+                {viewSwitch === 'archive' && <CustomerDocumentPreview />}
+              </Box>
+            </Stack>
+          </Panel>
+        )}
+        {isArchiveActive && (
+          <Panel defaultSize="45%" style={{ background: 'rgb(255,255,255)' }}>
+            <Stack direction={'column'} sx={{ height: '100%' }}>
+              <Box p={3}>
+                <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
+                  <Box>
+                    <Typography as="p" variant="label3">
+                      Archiv
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Box>
+              <Box
+                borderTop={'1px solid #e0e0e0'}
+                sx={{
+                  overflowY: 'auto',
+                  flex: '1 1 0%',
+                  padding: '8px 12px'
+                }}>
+                <Archive
                   activeDocument={activeDocument}
                   setActiveDocument={setActiveDocument}
                   activeCustomerSlotItem={activeCustomerSlotItem}
                   setCustomerDocumentList={setCustomerDocumentList}
                 />
-              )}
-              {viewSwitch === 'archive' && <CustomerDocumentPreview />}
-            </Box>
-          </Stack>
-        </Panel>
+              </Box>
+            </Stack>
+          </Panel>
+        )}
       </Group>
       {createPortal(
         <DragOverlay dropAnimation={null}>

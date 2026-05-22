@@ -270,7 +270,7 @@
     "INVITE_LINK": "Einladungslink",
     "PENDING": "Ausstehend",
     "ACCEPTED": "Angenommen",
-    "DECLINED":"Abgelehnt"
+    "DECLINED": "Abgelehnt"
   },
   "COMPANIES": {
     "VIEW_POOLS": "Deine Pools",
@@ -931,6 +931,11 @@
     "BALUDIRKET_PERMISSION": "blaudirket-Berechtigung aktivieren"
   },
   "ACTIVITY": {
+    "RECENT_ACTIVITY": " Letzte Aktivitäten",
+    "VIEW_MORE": "Mehr anzeigen",
+    "TODAY": "Heute",
+    "YESTERDAY": "Gestern",
+    "NO_ACTIVTY": "Keine Aktivität",
     "UPDATED_LOAN_APPLICATION": "aktualisierte kreditantrag",
     "DELETE_LOAN_APPLICATION": "gelöschter kreditantrag",
     "CREATED_LOAN_APPLICATION": "kreditantrag erstellt",
@@ -977,7 +982,12 @@
     "FAILED_EP2": "Versuchte Europace2-Integration namens",
     "FAILED": "gescheitert",
     "PC24_CREATED": "Hinzufügung der Procheck24-Integration mit dem Namen",
-    "PC24_FAILED": "Versuchte Procheck24-Integration namens"
+    "PC24_FAILED": "Versuchte Procheck24-Integration namens",
+    "WEBHOOK_CREATED": "Webhook erstellt",
+    "WEBHOOK_CREATED_FAILED": "Webhook konnte nicht erstellt werden",
+    "WEBHOOK_DELETED": " hat einen Webhook gelöscht",
+    "WEBHOOK_DELETED_FAILED": " konnte einen Webhook nicht löschen",
+    "SLOT_ADDED": " neuen Eintrag zur Dokumentenliste hinzufügen"
   },
   "NOT_EXPORTED_YET": "Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert.",
   "SETTINGS": {

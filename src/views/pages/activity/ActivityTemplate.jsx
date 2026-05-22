@@ -959,6 +959,183 @@ const ActivityTemplate = ({
     }
   }
 
+  if (modelType === 'EASY_DOCS') {
+    if (eventType === EventTypeEnum.SLOT_ADDED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}{' '}
+              {!metaData?.firstName && (metaData?.name || '')}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.SLOT_ADDED" />{' '}
+              {metaData?.documentName && (
+                <Typography as="span" fontSize={'12px'}>
+                  ({metaData?.documentName})
+                </Typography>
+              )}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    }
+  }
+  if (modelType === 'WEBHOOK') {
+    if (eventType === EventTypeEnum.WEBHOOK_ADDED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}{' '}
+              {!metaData?.firstName && (metaData?.name || '')}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.WEBHOOK_CREATED" />{' '}
+              {metaData?.webhook?.name && (
+                <Typography as="span" color={'primary'}>
+                  {metaData?.webhook?.name}{' '}
+                  <Typography as="span" fontSize={'11px'}>
+                    ({metaData?.webhook?.url})
+                  </Typography>
+                </Typography>
+              )}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.WEBHOOK_ADDED_FAILED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}{' '}
+              {!metaData?.firstName && (metaData?.name || '')}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.WEBHOOK_CREATED_FAILED" />{' '}
+              {metaData?.webhook?.name && (
+                <Typography as="span" color={'primary'}>
+                  {metaData?.webhook?.name}{' '}
+                  <Typography as="span" fontSize={'11px'}>
+                    ({metaData?.webhook?.url})
+                  </Typography>
+                </Typography>
+              )}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.WEBHOOK_DELETED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}{' '}
+              {!metaData?.firstName && (metaData?.name || '')}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.WEBHOOK_DELETED" />{' '}
+              {metaData?.webhook?.name && (
+                <Typography as="span" color={'primary'}>
+                  {metaData?.webhook?.name}{' '}
+                  <Typography as="span" fontSize={'11px'}>
+                    ({metaData?.webhook?.url})
+                  </Typography>
+                </Typography>
+              )}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.WEBHOOK_DELETED_FAILED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}{' '}
+              {!metaData?.firstName && (metaData?.name || '')}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.WEBHOOK_DELETED_FAILED" />{' '}
+              {metaData?.webhook?.name && (
+                <Typography as="span" color={'primary'}>
+                  {metaData?.webhook?.name}{' '}
+                  <Typography as="span" fontSize={'11px'}>
+                    ({metaData?.webhook?.url})
+                  </Typography>
+                </Typography>
+              )}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    }
+  }
+
   return null;
 
   return (

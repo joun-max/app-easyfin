@@ -933,6 +933,11 @@
     "BALUDIRKET_PERMISSION": "Enable blaudirket permission"
   },
   "ACTIVITY": {
+    "RECENT_ACTIVITY": "Recent Activity",
+    "VIEW_MORE": "View More",
+    "TODAY": "Today",
+    "YESTERDAY": "Yesterday",
+    "NO_ACTIVTY": "No Activity",
     "UPDATED_LOAN_APPLICATION": "updated loan application",
     "DELETE_LOAN_APPLICATION": "deleted loan application",
     "CREATED_LOAN_APPLICATION": "created loan application",
@@ -979,7 +984,11 @@
     "FAILED_EP2": "tried europace2 integration named",
     "FAILED": "failed",
     "PC24_CREATED": "added procheck24 integration named",
-    "PC24_FAILED": "tried procheck24 integration named"
+    "PC24_FAILED": "tried procheck24 integration named",
+    "WEBHOOK_CREATED_FAILED": "Failed to create webhook",
+    "WEBHOOK_DELETED": " has deleted a webhook",
+    "WEBHOOK_DELETED_FAILED": " failed to deleted a webhook",
+    "SLOT_ADDED": " add new slot to document list"
   },
   "NOT_EXPORTED_YET": "The loan application has not yet been exported to the Europace pools",
   "SETTINGS": {

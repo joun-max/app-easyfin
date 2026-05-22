@@ -16,6 +16,7 @@ import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
 import { useRouter } from 'next/router';
 import NoRecord from '@/images/NoRecord.jpg';
+import Translations from '@/layouts/components/Translations';
 
 const Page = ({ titleSection = true, more = true, company = false }) => {
   const router = useRouter();
@@ -129,7 +130,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
           {activities && activities?.today && activities?.today.length > 0 && (
             <>
               <Typography mb={3} variant="body2" paddingLeft={'1.2rem'}>
-                Today
+                <Translations text="ACTIVITY.TODAY" />
               </Typography>
               <Timeline
                 sx={{
@@ -249,7 +250,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
           {activities && activities?.yesterday && activities?.yesterday.length > 0 && (
             <>
               <Typography mb={3} variant="body2" paddingLeft={'1.2rem'}>
-                Yesterday
+                <Translations text="ACTIVITY.YESTERDAY" />
               </Typography>
               <Timeline
                 sx={{
@@ -506,7 +507,7 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
             />
           </Box>
           <Typography variant="h6" as="h6">
-            No activity
+            <Translations text="ACTIVITY.NO_ACTIVTY" />
           </Typography>
         </Stack>
       )}

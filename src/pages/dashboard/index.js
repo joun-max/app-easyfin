@@ -9,7 +9,6 @@ const Dashboard = ({ role }) => {
   if (!role) {
     return (
       <ErrorBoundary>
-        {console.log('DDDASSSSSSHHHBBBBBBOOOOOAAAAAAARRRRRDDDDDDDD')}
         <Error statusCode={403} title="Forbidden" />
       </ErrorBoundary>
     );

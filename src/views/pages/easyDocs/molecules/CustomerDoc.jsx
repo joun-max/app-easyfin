@@ -352,9 +352,11 @@ const CustomerDoc = ({
           <Box className="doc_name">
             <Stack direction={'row'} alignItems={'center'}>
               {!editSlot && (
-                <Typography as="p" variant="label4">
-                  {editSlotValue}
-                </Typography>
+                <Tooltip title={editSlotValue} placement="top" arrow>
+                  <Typography as="p" variant="label4">
+                    {editSlotValue}
+                  </Typography>
+                </Tooltip>
               )}
               {editSlot && (
                 <Stack direction={'row'} gap={1} alignItems={'center'}>
@@ -377,6 +379,17 @@ const CustomerDoc = ({
                   </div>
                   <div>
                     <Stack direction={'row'} alignItems={'center'}>
+                      <IconButton size="small" onClick={saveEditSlotValue}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width={16}
+                          height={16}
+                          viewBox="0 0 24 24">
+                          <path
+                            fill="#06d6a0"
+                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
+                        </svg>
+                      </IconButton>
                       <IconButton size="small" onClick={cancelSlotEditHandler}>
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -388,17 +401,6 @@ const CustomerDoc = ({
                             fillRule="evenodd"
                             d="M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0M7.293 16.707a1 1 0 0 1 0-1.414L10.586 12L7.293 8.707a1 1 0 0 1 1.414-1.414L12 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414L13.414 12l3.293 3.293a1 1 0 0 1-1.414 1.414L12 13.414l-3.293 3.293a1 1 0 0 1-1.414 0"
                             clipRule="evenodd"></path>
-                        </svg>
-                      </IconButton>
-                      <IconButton size="small" onClick={saveEditSlotValue}>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width={16}
-                          height={16}
-                          viewBox="0 0 24 24">
-                          <path
-                            fill="#06d6a0"
-                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"></path>
                         </svg>
                       </IconButton>
                     </Stack>
