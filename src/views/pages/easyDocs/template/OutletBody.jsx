@@ -37,6 +37,7 @@ import {
   removeArchives,
   saveDropedDocument,
   sendEmail,
+  setSortingOfDocPages,
   setSortingOfDocSlots
 } from '@/services/api';
 import { toast } from 'react-toastify';
@@ -54,6 +55,7 @@ import {
   incrementTotalDocCount,
   setArchievDocuments,
   setFetchLoading,
+  setPageDocuments,
   setUploadedDocument
 } from '@/redux/slices/documentSlice';
 import CustomerArchive from './CustomerArchive';
@@ -278,6 +280,28 @@ function OutletBody({
     return false;
   };
 
+  const updateSortOrderOfPages = async (pagesList) => {
+    try {
+      setActionLoading(true);
+      let res = await setSortingOfDocPages(params?.id, {
+        documentSlotId: activeCustomerSlotItem?.documentSlot?.id,
+        list: pagesList
+      });
+      if (res && res.data?.success) {
+        // toast.success('Updated sorting of pages');
+        return true;
+      } else {
+        toast.error(res?.data?.error?.message || 'Failed to update ');
+      }
+    } catch (error) {
+      toast.error(error?.message || 'An error occurred while updating ');
+    } finally {
+      setActionLoading(false);
+    }
+
+    return false;
+  };
+
   const handleDragEnd = async (event) => {
     const { active, over } = event;
 
@@ -292,7 +316,7 @@ function OutletBody({
     const overId = over.id;
     let owner = findTargetBySlotId(overId);
     if (!owner) {
-      owner = customerDocumentList.find((t) => t.id.toString() === overId.toString());
+      owner = customerDocumentList.find((t) => t?._id?.toString() === overId?.toString());
     }
 
     // Drag n drop of slot on customer slot groups

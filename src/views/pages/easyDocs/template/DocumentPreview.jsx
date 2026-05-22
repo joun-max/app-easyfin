@@ -433,11 +433,12 @@ const DocumentPreview = ({
     <Stack
       direction="column"
       className={Styles.file_drop_zone}
-      onDrop={handleDrop}
-      onDragOver={handleDragOver}
-      onDragEnter={handleDragEnter}
-      onDragLeave={handleDragLeave}>
-      {isDraggingFile && (
+      // onDrop={handleDrop}
+      // onDragOver={handleDragOver}
+      // onDragEnter={handleDragEnter}
+      // onDragLeave={handleDragLeave}
+      >
+      {/* {isDraggingFile && (
         <div className={Styles.overlay}>
           <div className={Styles.drop_button}>
             <Typography as="p" color="#fff" variant="subtitle1">
@@ -445,7 +446,7 @@ const DocumentPreview = ({
             </Typography>
           </div>
         </div>
-      )}
+      )} */}
       <ClickAwayListener onClickAway={handleClickAway}>
         <Box>
           {!isDocument && activeCustomerSlotItem && (
@@ -476,9 +477,9 @@ const DocumentPreview = ({
             <>
               <Stack direction="row" className={Styles.document_preview_container}>
                 <div className={Styles.doc_pages_of_view}>
-                  <SortableContext
+                  {/* <SortableContext
                     items={documents && Array.isArray(documents) && documents.map((doc) => doc?.id)}
-                    strategy={verticalListSortingStrategy}>
+                    strategy={verticalListSortingStrategy}> */}
                     {isDocument &&
                       documents &&
                       Array.isArray(documents) &&
@@ -494,7 +495,7 @@ const DocumentPreview = ({
                           />
                         );
                       })}
-                  </SortableContext>
+                  {/* </SortableContext> */}
                 </div>
 
                 <SortableContext
