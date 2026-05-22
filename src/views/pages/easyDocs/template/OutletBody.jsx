@@ -34,6 +34,7 @@ import {
   createEp2DocumentSlot,
   downloadDocumentSlotApi,
   downloadPageApi,
+  removeArchives,
   saveDropedDocument,
   sendEmail,
   setSortingOfDocSlots
@@ -51,6 +52,7 @@ import BankCountDocument from '../molecules/bankCountDocument';
 import DocListCount from '../molecules/DocListCount';
 import {
   incrementTotalDocCount,
+  setArchievDocuments,
   setFetchLoading,
   setUploadedDocument
 } from '@/redux/slices/documentSlice';
@@ -60,6 +62,8 @@ import AccordianComp from '@/views/components/AccordianComp';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import UnCategoryDocs from './UnCategoryDocs';
 import Archive from './Archive';
+import AlertDialog from '@/views/components/AlertDialog';
+import Translations from '@/layouts/components/Translations';
 
 function OutletBody({
   bankDocLoading,
@@ -79,6 +83,7 @@ function OutletBody({
   const handleChange = (panel) => (event, newExpanded) => {
     setExpanded(newExpanded ? panel : false);
   };
+  const [deleteAlert, setDeleteAlert] = useState(false);
   const documents = useSelector((state) => state.document.uploadedDocument);
   const [documentById, setDocumentById] = React.useState([]);
   const [search, setSearch] = React.useState('');
@@ -86,6 +91,8 @@ function OutletBody({
   const [downloadLoading, setDownloadLoading] = React.useState(false);
   const pageDocument = useSelector((state) => state.document.pageDocuments);
   const dispatch = useDispatch();
+  const archiveDocuments = useSelector((state) => state.document.archiveDocuments);
+  const [emptyLoading, setEmptyLoading] = useState(false);
   const [isArchiveActive, setIsArchiveActive] = useState(false);
   const [bankDocCount, setBankDockCount] = useState({
     total: 0,
@@ -115,6 +122,25 @@ function OutletBody({
     return customerDocumentList.find(
       (t) => t?.documentSlots && t?.documentSlots.find((s) => s.id === slotId)
     );
+  };
+
+  const emptyArchive = async (e) => {
+    e.stopPropagation();
+    try {
+      setEmptyLoading(true);
+      dispatch(setUploadedDocument(true));
+      let res = await removeArchives(params?.id);
+      if (res && res?.data?.success) {
+        dispatch(setArchievDocuments([]));
+      } else {
+        toast.error('Failed to empty trash');
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setEmptyLoading(false);
+      setDeleteAlert(false);
+    }
   };
 
   const downloadDocuments = async (e) => {
@@ -649,17 +675,39 @@ function OutletBody({
                   />
                 </Box>
                 <Box className="archive_btn" onClick={() => setIsArchiveActive((prev) => !prev)}>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width={14}
-                    height={14}
-                    viewBox="0 0 32 32">
-                    <path fill="#f73535" d="M12 12h2v12h-2zm6 0h2v12h-2z"></path>
-                    <path
-                      fill="#f73535"
-                      d="M4 6v2h2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8h2V6zm4 22V8h16v20zm4-26h8v2h-8z"></path>
-                  </svg>
-                  <Typography as="p">Archiv</Typography>
+                  {isArchiveActive ? (
+                    <>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14px"
+                        height="14px"
+                        viewBox="0 0 1024 1024">
+                        <path d="M0 0h1024v1024H0z" fill="none" />
+                        <path
+                          fill="currentColor"
+                          d="M704 192h160v736H160V192h160v64h384zM288 512h448v-64H288zm0 256h448v-64H288zm96-576V96h256v96z"
+                        />
+                      </svg>
+
+                      <Typography as="p">Dokumenteneditor</Typography>
+                    </>
+                  ) : (
+                    <>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="14px"
+                        height="14px"
+                        viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path
+                          fill="currentColor"
+                          d="m12 18l4-4l-1.4-1.4l-1.6 1.6V10h-2v4.2l-1.6-1.6L8 14zm-7 3q-.825 0-1.412-.587T3 19V6.525q0-.35.113-.675t.337-.6L4.7 3.725q.275-.35.687-.538T6.25 3h11.5q.45 0 .863.188t.687.537l1.25 1.525q.225.275.338.6t.112.675V19q0 .825-.587 1.413T19 21zm.4-15h13.2l-.85-1H6.25z"
+                        />
+                      </svg>
+
+                      <Typography as="p">Archiv</Typography>
+                    </>
+                  )}
                 </Box>
               </Stack>
             </Panel>
@@ -747,21 +795,36 @@ function OutletBody({
           </Panel>
         )}
         {isArchiveActive && (
-          <Panel defaultSize="45%" style={{ background: 'rgb(255,255,255)' }}>
+          <Panel defaultSize="45%" style={{ background: 'transparent' }}>
             <Stack direction={'column'} sx={{ height: '100%' }}>
-              <Box p={3}>
+              <Box p={3} sx={{ background: '#fff' }}>
                 <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'}>
                   <Box>
                     <Typography as="p" variant="label3">
                       Archiv
                     </Typography>
                   </Box>
+                  <Box ml="auto">
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      color="error"
+                      onClick={() => setDeleteAlert(true)}
+                      disabled={
+                        archiveDocuments &&
+                        Array.isArray(archiveDocuments) &&
+                        archiveDocuments.length === 0
+                      }>
+                      Leeres Archiv{' '}
+                      {emptyLoading && <CircularProgress size={15} sx={{ marginLeft: '5px' }} />}
+                    </Button>
+                  </Box>
                 </Stack>
               </Box>
               <Box
                 borderTop={'1px solid #e0e0e0'}
                 sx={{
-                  overflowY: 'auto',
+                  overflow: 'hidden',
                   flex: '1 1 0%',
                   padding: '8px 12px'
                 }}>
@@ -830,6 +893,13 @@ function OutletBody({
         </DragOverlay>,
         document.body
       )}
+      <AlertDialog
+        save={emptyArchive}
+        open={deleteAlert}
+        close={() => setDeleteAlert(false)}
+        title={<Translations text="EASY_DOCS.EMTY_ARCHIVE_CONFIRM_TITLE" />}
+        content={<Translations text="EASY_DOCS.EMTY_ARCHIVE_CONFIRM_CONTENT" />}
+      />
     </DndContext>
   );
 }

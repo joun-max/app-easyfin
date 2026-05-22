@@ -1208,7 +1208,7 @@
   gap: 6px;
   border-top: 1px solid #e7e7e7;
   background: #ffffff;
-  padding: 8px;
+  padding: 12px;
   cursor: pointer;
   & p {
     margin: 0;
@@ -1217,5 +1217,182 @@
     font-weight: 700;
     line-height: 16px !important;
     display: block !important;
+  }
+}
+
+// Share customer the doc list style
+.customer-portal-preview {
+  width: 100%;
+  max-width: 780px;
+  border-radius: 14px !important;
+  overflow: hidden;
+
+  &__header {
+    padding: 14px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(135deg, #e6f2f2, #ffffff);
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #006b6e;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__title {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #212121;
+  }
+
+  &__subtitle {
+    margin-top: 1px !important;
+    font-size: 11px !important;
+    color: #757575;
+  }
+
+  &__close-btn {
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 7px !important;
+    width: 30px;
+    height: 30px;
+    color: #9e9e9e !important;
+  }
+
+  &__body {
+    padding: 12px 20px;
+    background: #fafafa;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  &__label {
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    color: #9e9e9e;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px !important;
+  }
+
+  &__chip {
+    border-radius: 6px !important;
+    border: 1.5px solid #e0e0e0 !important;
+    background: #fff !important;
+    color: #616161 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+
+    .MuiChip-label {
+      display: flex;
+      align-items: center;
+    }
+
+    &.active {
+      background: #006b6e !important;
+      border-color: #006b6e !important;
+      color: #fff !important;
+    }
+  }
+
+  &__chip-role {
+    opacity: 0.7;
+    font-size: 9px;
+    margin-left: 4px;
+  }
+
+  &__link-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 11px;
+    border-radius: 7px;
+
+    background: #fff;
+    border: 1px solid #e0e0e0;
+  }
+
+  &__link {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: 11px !important;
+    color: #616161;
+    font-family: monospace !important;
+  }
+
+  &__copy-btn {
+    background: #e6f2f2 !important;
+    border: 1px solid rgba(0, 107, 110, 0.25) !important;
+
+    color: #006b6e !important;
+
+    text-transform: none !important;
+
+    font-size: 10px !important;
+    font-weight: 700 !important;
+
+    padding: 3px 9px !important;
+    border-radius: 5px !important;
+    min-width: unset !important;
+  }
+
+  &__footer {
+    padding: 10px 20px;
+    background: #fafafa;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__token {
+    flex: 1;
+    font-size: 10px !important;
+    color: #9e9e9e;
+
+    code {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 3px;
+
+      padding: 1px 5px;
+      margin-left: 4px;
+
+      font-size: 9px;
+    }
+  }
+
+  &__footer-btn {
+    border-width: 1.5px !important;
+    border-color: #1565c0 !important;
+
+    color: #1565c0 !important;
+
+    text-transform: none !important;
+
+    font-size: 13px !important;
+    font-weight: 600 !important;
+
+    border-radius: 6px !important;
+    padding: 6px 14px !important;
   }
 }
