@@ -26,8 +26,12 @@ const FloatingAction = ({
               size="small"
               variant="transparent"
               onClick={restoreHandler}
-              c={'#fff'}
-              style={!activeDocument ? { cursor: 'not-allowed' } : { cursor: 'pointer' }}>
+              // c={'#fff'}
+              sx={
+                activeDocument && Array.isArray(activeDocument) && activeDocument.length === 0
+                  ? { cursor: 'not-allowed' }
+                  : { cursor: 'pointer', color: '#fff' }
+              }>
               Restore
             </Button>
           </div>

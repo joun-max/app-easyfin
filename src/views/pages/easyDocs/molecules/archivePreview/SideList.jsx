@@ -23,8 +23,14 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
         <div className={Styles.loading_animation}></div>
       </div>
       {isDocument && !loading && (
-        <ScrollIntoView selector={`#doc_preview_${doc?.id}`}>
-          <div style={{ maxHeight: '150px', minHeight: '60px', position: 'relative' }}>
+        <ScrollIntoView selector={`#doc_preview_${doc?._id}`}>
+          <div
+            style={{
+              maxHeight: '150px',
+              minHeight: '60px',
+              position: 'relative',
+              cursor: 'pointer'
+            }}>
             <Image
               onLoad={() => setImageLoading(false)}
               src={doc?.rotationMedia[`_${doc?.rotation}`]?.mediaId?.url}

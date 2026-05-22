@@ -156,7 +156,12 @@ const Archive = () => {
           )}
 
           <Stack direction="row" className={Styles.document_preview_container}>
-            <div className={Styles.doc_pages_of_view}>
+            <div
+              className={Styles.doc_pages_of_view}
+              style={{
+                height: '65vh',
+                overflowY: 'auto'
+              }}>
               {isDocument &&
                 documents &&
                 Array.isArray(documents) &&

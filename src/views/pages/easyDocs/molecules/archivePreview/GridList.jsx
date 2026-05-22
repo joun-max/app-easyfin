@@ -70,7 +70,7 @@ const GridList = ({
             </Box>
             <div style={{ position: 'relative', minHeight: '60px' }}>
               <img
-                id={`doc_preview_${doc?.id}`}
+                id={`doc_preview_${doc?._id}`}
                 onLoad={() => setImageLoading(false)}
                 onClick={() => documentSeclectionHandler(doc)}
                 src={doc?.rotationMedia[`_${doc?.rotation}`]?.mediaId?.url}
