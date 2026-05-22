@@ -5,6 +5,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import ScrollIntoView from 'react-scroll-into-view';
 import Image from 'next/image';
+import { Typography } from '@mui/material';
 
 const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
   const [imageLoading, setImageLoading] = React.useState(true);
@@ -15,15 +16,21 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
   //   const isHighlighted = isOver || active === id;
 
   return (
-    <div className={Styles.doc_pages_of_view_thumbnail}>
+    <div className={Styles.doc_pages_of_view_thumbnail} style={{ padding: '0.35rem', margin: 0 }}>
       <div
         className={Styles.loading_image}
         style={loading || imageLoading ? { display: 'block' } : { display: 'none' }}>
         <div className={Styles.loading_animation}></div>
       </div>
       {isDocument && !loading && (
-        <ScrollIntoView selector={`#doc_preview_${doc?.id}`}>
-          <div style={{ maxHeight: '150px', minHeight: '60px', position: 'relative' }}>
+        <ScrollIntoView selector={`#doc_preview_${doc?._id}`}>
+          <div
+            style={{
+              maxHeight: '150px',
+              minHeight: '60px',
+              position: 'relative',
+              cursor: 'pointer'
+            }}>
             <Image
               onLoad={() => setImageLoading(false)}
               src={doc?.rotationMedia[`_${doc?.rotation}`]?.mediaId?.url}
@@ -33,7 +40,11 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
             />
           </div>
           <div className={Styles.prev_image_caption}>
-            {index + 1} von {totalDoc}
+            <Typography
+              className={Styles.prev_image_caption}
+              style={{ margin: 0, fontSize: '13px', fontWeight: 500 }}>
+              {index + 1} von {totalDoc}
+            </Typography>
           </div>
         </ScrollIntoView>
       )}

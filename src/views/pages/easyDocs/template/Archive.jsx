@@ -20,7 +20,7 @@ const Archive = () => {
   const [loading, setLoading] = useState(false);
   const [singleLoading, setSingleLoading] = useState(null);
   const [isDocument, setIsDocument] = useState(false);
-  const [gridColumns, setGridColumns] = useState(6);
+  const [gridColumns, setGridColumns] = useState(4);
   const [pageWidth, setPageWidth] = useState(100);
   const [rotateAngle, setRotateAngle] = useState({});
   const [documents, setDocuments] = useState([]);
@@ -156,7 +156,12 @@ const Archive = () => {
           )}
 
           <Stack direction="row" className={Styles.document_preview_container}>
-            <div className={Styles.doc_pages_of_view}>
+            <div
+              className={Styles.doc_pages_of_view}
+              style={{
+                height: '65vh',
+                overflowY: 'auto'
+              }}>
               {isDocument &&
                 documents &&
                 Array.isArray(documents) &&
@@ -178,7 +183,9 @@ const Archive = () => {
               className={Styles.doc_pages_view}
               style={{
                 gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
-                gap: '1.5vw 0.5vw'
+                gap: '.5vw 1vw',
+                height: '65vh',
+                overflowY: 'auto'
               }}>
               {isDocument &&
                 documents &&

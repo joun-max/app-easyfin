@@ -1700,6 +1700,8 @@
   },
   "EASY_DOCS": {
     "PLACEHOLDER": "Suche nach Fall-ID oder Name",
-    "REQUESTED": "angeforderte"
+    "REQUESTED": "angeforderte",
+    "EMTY_ARCHIVE_CONFIRM_TITLE": "Sind Sie sicher, dass Sie löschen wollen?",
+    "EMTY_ARCHIVE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
   }
 }
