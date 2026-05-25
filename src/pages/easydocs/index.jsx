@@ -136,7 +136,7 @@ const Services = ({ selection }) => {
             </Typography>
           </Box>
         </Box>
-        <Box
+        {/* <Box
           component={Card}
           padding={5}
           sx={(theme) => ({
@@ -170,7 +170,7 @@ const Services = ({ selection }) => {
               <Translations text="MENU.PERSONAL_LOAN" />
             </Typography>
           </Box>
-        </Box>
+        </Box> */}
       </Stack>
     </>
   );

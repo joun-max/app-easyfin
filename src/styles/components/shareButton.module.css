@@ -1,0 +1,127 @@
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 4px 10px;
+
+  border-radius: 6px;
+  border: 1.5px solid #e0e0e0;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+
+  color: #616161;
+
+  transition: all 0.12s ease;
+
+  /* &:hover {
+    border-color: #bdbdbd;
+    background: #fafafa;
+  } */
+}
+
+.shareIcon {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: none;
+
+  flex-shrink: 0;
+}
+
+.arrowIcon {
+  stroke: #bdbdbd;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: none;
+
+  transition: transform 0.15s ease;
+}
+
+.shareButton:hover .arrowIcon {
+  transform: rotate(180deg);
+}
+
+/* Active State */
+.active {
+  background: #e6f2f2;
+  border-color: #006b6e;
+  color: #006b6e;
+
+  .arrowIcon {
+    transform: rotate(180deg);
+  }
+}
+
+.popper_share {
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(224, 224, 224);
+  border-radius: 11px;
+  box-shadow: rgba(0, 0, 0, 0.14) 0px 8px 28px;
+  min-width: 200px;
+  overflow: hidden;
+
+  .title {
+    padding: 6px 12px 4px;
+    font-size: 9px;
+    font-weight: 800;
+    color: rgb(189, 189, 189);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+}
+
+.menuButton {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 12px;
+
+  background: #ffffff;
+
+  border: none;
+  border-bottom: 1px solid #fafafa;
+
+  cursor: pointer;
+
+  text-align: left;
+
+  font-family: inherit;
+
+  transition: background 0.1s ease;
+
+  &:hover {
+    background: #f8f9fb;
+  }
+}
+
+.icon {
+  stroke: #1565c0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: none;
+
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+
+  color: #424242;
+}

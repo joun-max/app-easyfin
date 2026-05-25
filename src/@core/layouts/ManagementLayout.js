@@ -16,13 +16,15 @@ import Customizer from 'src/@core/components/customizer';
 import Footer from './components/shared-components/footer';
 import Navigation from './components/horizontal/navigation';
 import ScrollToTop from 'src/@core/components/scroll-to-top';
-
+import styles from '@/styles/components/managementNav.module.css';
 // ** Util Import
 import { hexToRGBA } from '../utils/hex-to-rgba';
 import { Link, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
 import AppBarContent from '@/layouts/components/horizontal/AppBarContent';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import { usePathname } from 'next/navigation';
+import Translations from '@/layouts/components/Translations';
 
 const HorizontalLayoutWrapper = styled('div')({
   height: '100%',
@@ -93,6 +95,19 @@ const ManagementLayout = (props) => {
   const userAppBarProps = Object.assign({}, appBarProps);
   delete userAppBarProps.sx;
 
+  const pathname = usePathname();
+
+  const navItems = [
+    {
+      label: 'Dashboard',
+      href: '/dashboard'
+    },
+    {
+      label: <Translations text="MENU.SETTINGS" />,
+      href: '/webhook'
+    }
+  ];
+
   return (
     <HorizontalLayoutWrapper className="layout-wrapper">
       <MainContentWrapper
@@ -139,22 +154,41 @@ const ManagementLayout = (props) => {
                 }),
                 minHeight: (theme) => `${theme.mixins.toolbar.minHeight - 1}px !important`
               }}>
-              <Stack
-                direction="row"
-                alignItems="center"
-                gap={2}
-                padding="8px 16px"
-                sx={{ width: '100%' }}>
+              <Stack direction="row" alignItems="center" gap={2} sx={{ width: '100%' }}>
                 <Box flex={1}>
-                  <LinkStyled href="/dashboard">
-                    <Image
-                      src={EasyFinLogo}
-                      width={300}
-                      height={60}
-                      alt="logo"
-                      className="horizontal-nav-logo"
-                    />
-                  </LinkStyled>
+                  <Stack direction={'row'} alignItems={'center'} gap={4}>
+                    {' '}
+                    <Box padding={'8px 0'}>
+                      <LinkStyled href="/dashboard">
+                        <Image
+                          src={EasyFinLogo}
+                          width={300}
+                          height={60}
+                          alt="logo"
+                          className="horizontal-nav-logo"
+                        />
+                      </LinkStyled>
+                    </Box>
+                    <Stack direction="row" alignItems="center" className={styles.navContainer}>
+                      {navItems.map((item) => {
+                        const isActive = pathname === item.href;
+
+                        return (
+                          <Box key={item.href} className={styles.navItemWrapper}>
+                            <Link
+                              href={item.href}
+                              className={`${styles.navLink} ${
+                                isActive ? styles.activeNavLink : ''
+                              }`}>
+                              <Typography variant="body2" className={styles.navText}>
+                                {item.label}
+                              </Typography>
+                            </Link>
+                          </Box>
+                        );
+                      })}
+                    </Stack>
+                  </Stack>
                 </Box>
                 <Box ml="auto">
                   <ErrorBoundary>
@@ -166,18 +200,20 @@ const ManagementLayout = (props) => {
           </Box>
         </AppBar>
         {/* Content */}
-        <ContentWrapper
-          className="layout-page-content"
-          sx={{
-            ...(contentHeightFixed && { display: 'flex', overflow: 'hidden' }),
-            ...(contentWidth === 'boxed' && {
-              mx: 'auto',
-              '@media (min-width:1440px)': { maxWidth: 1440 },
-              '@media (min-width:1200px)': { maxWidth: '100%' }
-            })
-          }}>
-          {children}
+        <ContentWrapper className="layout-page-content">
+          <ContentWrapper
+            sx={{
+              ...(contentHeightFixed && { display: 'flex', overflow: 'hidden' }),
+              ...(contentWidth === 'boxed' && {
+                mx: 'auto',
+                '@media (min-width:1440px)': { maxWidth: 1440 },
+                '@media (min-width:1200px)': { maxWidth: '100%' }
+              })
+            }}>
+            {children}
+          </ContentWrapper>
         </ContentWrapper>
+
         {/* Footer */}
         <Footer {...props} footerStyles={footerProps?.sx} footerContent={footerProps?.content} />
         {/* Customizer */}

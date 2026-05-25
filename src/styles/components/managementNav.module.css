@@ -1,0 +1,49 @@
+.navContainer {
+  height: 75px;
+}
+
+.navItemWrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navLink {
+  height: inherit;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  margin: 0 8px !important;
+}
+
+.navLink:hover {
+  background: #ddedf7;
+  border-color: #1a83cb;
+}
+
+.navText {
+  color: inherit;
+}
+
+.navContainer {
+  height: 75px;
+}
+
+.navItemWrapper {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.activeNavLink {
+  background: #ddedf7;
+  border-color: #1a83cb;
+  color: #fff;
+}
+
+.navText {
+  color: inherit;
+}

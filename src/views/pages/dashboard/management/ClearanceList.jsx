@@ -5,11 +5,9 @@ import { Card } from '@mui/material';
 
 const ClearanceList = () => {
   return (
-    <Card>
-      <ErrorBoundary>
-        <ManagementClearanceList />
-      </ErrorBoundary>
-    </Card>
+    <ErrorBoundary>
+      <ManagementClearanceList />
+    </ErrorBoundary>
   );
 };
 
