@@ -430,6 +430,7 @@ const Ep2ManageDocument = () => {
     const activeItem = active.data.current;
     const overId = over.id;
     let owner = findTargetBySlotId(overId);
+    console.log('OWNER', owner);
     if (!owner) {
       owner = customerDocumentList.find((t) => t.id.toString() === overId.toString());
     }
@@ -462,6 +463,7 @@ const Ep2ManageDocument = () => {
         over?.data?.current?.type || over?.data?.current?.slotCategory?.categoryId;
 
       if (categoryId === overCategoryId) {
+        console.log('9876546', owner);
         const overIndex = owner.documentSlots.findIndex((s) => s.id === overId);
 
         let sentData = {

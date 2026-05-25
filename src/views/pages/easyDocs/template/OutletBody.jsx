@@ -195,27 +195,6 @@ function OutletBody({
     }
   };
 
-  const handleDragStart = (event) => {
-    const { active } = event;
-    console.log('DRAG START', active);
-    setActiveDragItemData(active.data.current);
-    setActiveDragItem(active.id); // e.g., catalog:categoryId:presetId
-    setDragType(active.data.current?.data?.type);
-  };
-
-  const handleDragOver = (event) => {
-    const { active, over } = event;
-    console.log('DRAG END', active, over);
-    if (!over) return;
-    let categoryId = active?.data?.current?.categoryId;
-    let overCategoryId = over?.data?.current?.type || over?.data?.current?.slotCategory?.categoryId;
-    setOverCategoryId(overCategoryId);
-
-    if (categoryId === overCategoryId) {
-      if (active?.data?.current?.type !== 'customerSlotSorting') setOverId(over.id);
-    }
-  };
-
   // Presets droping update document slot
   const dropDocumentSlot = async (data) => {
     try {
@@ -302,6 +281,27 @@ function OutletBody({
     return false;
   };
 
+  const handleDragStart = (event) => {
+    const { active } = event;
+    console.log('DRAG START', active);
+    setActiveDragItemData(active.data.current);
+    setActiveDragItem(active.id); // e.g., catalog:categoryId:presetId
+    setDragType(active.data.current?.data?.type);
+  };
+
+  const handleDragOver = (event) => {
+    const { active, over } = event;
+    console.log('DRAG END', active, over);
+    if (!over) return;
+    let categoryId = active?.data?.current?.categoryId;
+    let overCategoryId = over?.data?.current?.type || over?.data?.current?.slotCategory?.categoryId;
+    setOverCategoryId(overCategoryId);
+
+    if (categoryId === overCategoryId) {
+      if (active?.data?.current?.type !== 'customerSlotSorting') setOverId(over.id);
+    }
+  };
+
   const handleDragEnd = async (event) => {
     const { active, over } = event;
 
@@ -313,10 +313,14 @@ function OutletBody({
     // New code
 
     const activeItem = active.data.current;
+    console.log('activeItem', activeItem);
     const overId = over.id;
+    console.log('overId', overId);
     let owner = findTargetBySlotId(overId);
+    console.log('owener', owner);
     if (!owner) {
-      owner = customerDocumentList.find((t) => t?._id?.toString() === overId?.toString());
+      // owner = customerDocumentList.find((t) => t?._id?.toString() === overId?.toString());
+      owner = customerDocumentList.find((t) => t.id.toString() === overId.toString());
     }
 
     // Drag n drop of slot on customer slot groups
@@ -346,7 +350,8 @@ function OutletBody({
         over?.data?.current?.type || over?.data?.current?.slotCategory?.categoryId;
 
       if (categoryId === overCategoryId) {
-        const overIndex = owner.documentSlots.findIndex((s) => s.id === overId);
+        console.log('9876546', owner);
+        const overIndex = owner && owner.documentSlots.findIndex((s) => s.id === overId);
 
         let sentData = {
           categoryId: categoryId,
@@ -490,23 +495,11 @@ function OutletBody({
     setFilteredCategories(filtered);
   }, [search]);
 
-  const sendLinkToCustomer = async () => {
-    try {
-      let res = await sendEmail(router?.query?.id);
-      if (res && res?.data?.success && !res?.data?.error) {
-        toast.success('Email sent');
-      } else {
-        toast.error(res?.data?.error?.message || error);
-      }
-    } catch (error) {
-      toast.error(error);
-    } finally {
-    }
-  };
-
   let customerUrl;
 
-  customerUrl = `${configs.publicURL}/case-documents/${router?.query?.id}`;
+  customerUrl = `${configs.publicURL}/case-documents/${
+    router?.query?.id
+  }${activeOffer ? `?offerId=${encodeURIComponent(activeOffer)}` : ''}`;
 
   return (
     <DndContext
@@ -679,6 +672,7 @@ function OutletBody({
                     setCustomerDocumentList={setCustomerDocumentList}
                     customerDocumentList={customerDocumentList}
                     overId={overId}
+                    activeOffer={activeOffer}
                   />
                 </Box>
                 <Box className="archive_btn" onClick={() => setIsArchiveActive((prev) => !prev)}>

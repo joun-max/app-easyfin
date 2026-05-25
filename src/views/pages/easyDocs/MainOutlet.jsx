@@ -1,5 +1,5 @@
 'use client';
-import { Box, Typography } from '@mui/material';
+import { Box, Skeleton, Stack, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import OutletHeader from './template/OutletHeader';
 import OutletBody from './template/OutletBody';
@@ -74,13 +74,55 @@ function MainOutlet() {
           />
         </Box>
         <Box className="outlet_body">
-          <OutletBody
-            bankDocLoading={bankDocLoading}
-            bankDocuments={bankDocuments}
-            activeOfferDetails={activeOfferDetails}
-            activeOffer={activeOffer}
-            viewSwitch={viewSwitch}
-          />
+          {!offerLoading && (
+            <OutletBody
+              bankDocLoading={bankDocLoading}
+              bankDocuments={bankDocuments}
+              activeOfferDetails={activeOfferDetails}
+              activeOffer={activeOffer}
+              viewSwitch={viewSwitch}
+            />
+          )}
+          {offerLoading && (
+            <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} gap={3}>
+              <Box sx={{ flex: '1 1 0%' }}>
+                <Skeleton animation="wave" width={'100%'} height={'60px'} />
+                <Skeleton
+                  animation="wave"
+                  width={'100%'}
+                  height={'86vh'}
+                  sx={{ transform: 'unset' }}
+                />
+              </Box>
+              <Box sx={{ flex: '1 1 0%' }}>
+                <Skeleton animation="wave" width={'100%'} height={'60px'} />
+                <Skeleton
+                  animation="wave"
+                  width={'100%'}
+                  height={'86vh'}
+                  sx={{ transform: 'unset' }}
+                />
+              </Box>
+              <Box sx={{ flex: '1 1 0%' }}>
+                <Skeleton animation="wave" width={'100%'} height={'60px'} />
+                <Skeleton
+                  animation="wave"
+                  width={'100%'}
+                  height={'86vh'}
+                  sx={{ transform: 'unset' }}
+                />
+              </Box>
+              <Box sx={{ flex: '1 1 0%' }}>
+                <Skeleton animation="wave" width={'100%'} height={'60px'} />
+                <Skeleton
+                  animation="wave"
+                  width={'100%'}
+                  height={'86vh'}
+                  sx={{ transform: 'unset' }}
+                />
+              </Box>
+            </Stack>
+          )}
         </Box>
       </Box>
       <ToastContainer position="bottom-left" />
