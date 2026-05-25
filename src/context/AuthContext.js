@@ -85,7 +85,6 @@ const AuthProvider = ({ children }) => {
     let isMounted = true;
 
     const initAuth = async () => {
-      
       try {
         const rawToken = localStorage.getItem('accessToken');
 
@@ -404,37 +403,30 @@ const AuthProvider = ({ children }) => {
                   ?.modernizationCostsIncludingOwnServices
               )
             : 0;
-          let renovationCost = formik.values?.finPurpose?.modernizationCosts
-            ?.modernizationCostsIncludingOwnServices
-            ? parseFloat(
-                formik.values?.finPurpose?.modernizationCosts
-                  ?.modernizationCostsIncludingOwnServices
-              )
+          let renovationCost = formik.values?.finPurpose?.modernizationCosts?.renovationCosts
+            ? parseFloat(formik.values?.finPurpose?.modernizationCosts?.renovationCosts)
             : 0;
-          const realStateTax =
-            formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
-              ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
-              : getPrice('realEstateTransferTax_worthEuro', formik);
+          // const realStateTax =
+          //   formik.values?.finPurpose?.incidentalCosts?.realEstateTransferTax?.unit === 'EURO'
+          //     ? formik.values.finPurpose?.incidentalCosts?.realEstateTransferTax?.worth
+          //     : getPrice('realEstateTransferTax_worthEuro', formik);
 
-          const notaryFee =
-            formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
-              ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
-              : getPrice('notaryFee_euro', formik);
+          // const notaryFee =
+          //   formik.values?.finPurpose?.incidentalCosts?.notaryFee?.unit === 'EURO'
+          //     ? formik.values?.finPurpose?.incidentalCosts?.notaryFee?.worth
+          //     : getPrice('notaryFee_euro', formik);
 
-          const brokrageFee =
-            formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
-              ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
-              : getPrice('brokerageFee_EURO', formik);
+          // const brokrageFee =
+          //   formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.unit === 'EURO'
+          //     ? formik.values?.finPurpose?.incidentalCosts?.brokerageFee?.worth
+          //     : getPrice('brokerageFee_EURO', formik);
           const consultantFee = formik.values?.agentFee;
-          total =
-            purchasePrice +
-            furnitureCost +
-            morderizationCost +
-            renovationCost +
-            otherCosts +
-            Number(realStateTax) +
-            Number(notaryFee) +
-            Number(brokrageFee);
+
+          total = purchasePrice + furnitureCost + morderizationCost + renovationCost + otherCosts;
+
+          // Number(realStateTax) +
+          // Number(notaryFee) +
+          // Number(brokrageFee);
           cTotal = total - settledCosts;
           gTotal = Number(cTotal) + Number(consultantFee);
 
