@@ -19,6 +19,7 @@ this file.
 
 - Email notification ui created in easydocs
 - Easydocs service activated for martin, kiriakidis and jörg döll account
+- Active offer not passing to payload to api
 
 ---
 
