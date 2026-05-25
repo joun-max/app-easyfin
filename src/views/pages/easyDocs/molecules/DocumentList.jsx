@@ -46,7 +46,8 @@ export default function DocumentList({
   activeDragItem,
   overId,
   setCustomerDocumentList,
-  customerDocumentList
+  customerDocumentList,
+  activeOffer
 }) {
   const [loading, setLoading] = useState(false);
   const route = useParams();
@@ -78,7 +79,7 @@ export default function DocumentList({
         caseId: searchParams.get('caseId'),
         offerListId: searchParams.get('offerListId'),
         offerNumber: searchParams.get('offerNumber'),
-        offerId: searchParams.get('offerId')
+        offerId: activeOffer ? activeOffer : searchParams.get('offerId')
       };
 
       let response = await getCustomerDucumentList(params?.id, data);
@@ -136,12 +137,10 @@ export default function DocumentList({
   };
 
   React.useEffect(() => {
-    if (!previousLoading) {
-      setTimeout(() => {
-        fetchDocumentGroups();
-      }, 1000);
+    if (!previousLoading || activeOffer) {
+      fetchDocumentGroups();
     }
-  }, [params, fetchLoading]);
+  }, [params, activeOffer, fetchLoading]);
 
   useEffect(() => {
     if (
