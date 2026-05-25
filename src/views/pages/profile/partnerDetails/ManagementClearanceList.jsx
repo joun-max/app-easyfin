@@ -1,7 +1,7 @@
 import Translations from '@/layouts/components/Translations';
 import { listClearance } from '@/services/api/private';
 import { Icon } from '@iconify/react';
-import { Typography, Box, IconButton, Tooltip, Stack, Button, Chip } from '@mui/material';
+import { Typography, Box, IconButton, Tooltip, Stack, Button, Chip, Card } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
@@ -52,7 +52,7 @@ const ManagementClearanceList = () => {
 
   return (
     <>
-      <Stack direction={'row'} alignItems={'center'} mb={8} pt={8} pl={8} pr={8}>
+      <Stack direction={'row'} alignItems={'center'}>
         <Typography as="h4" variant="h4">
           Partners
         </Typography>
@@ -73,7 +73,9 @@ const ManagementClearanceList = () => {
       </Stack>
 
       <Box mt={10}>
-        {!activeRow && <TableList list={list} loading={loading} setActiveRow={setActiveRow} />}
+        <Card>
+          {!activeRow && <TableList list={list} loading={loading} setActiveRow={setActiveRow} />}
+        </Card>
       </Box>
 
       <ToastContainer position="bottom-left" />
@@ -90,7 +92,7 @@ const TableList = ({ list, loading, setActiveRow }) => {
   const [page, setPage] = useState(0);
   const [totalRow, setTotalRow] = useState(0);
   const [lastpage, setLastPage] = useState(0);
-  //   const [rowsPerPage, setRowsPerPage] = React.useState(25);
+    const [rowsPerPage, setRowsPerPage] = React.useState(25);
   const [rows, setRows] = useState([]);
 
   useEffect(() => {
@@ -227,7 +229,10 @@ const TableList = ({ list, loading, setActiveRow }) => {
         columns={columns}
         rowCount={totalRow}
         pagination
+        paginationMode="server"
         disableSelectionOnClick
+        // onPageChange={handlePageChange}
+        pageSize={parseInt(rowsPerPage)}
         loading={loading}
         hideFooterPagination
         hideFooter

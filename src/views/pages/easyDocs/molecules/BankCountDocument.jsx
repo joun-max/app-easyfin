@@ -37,7 +37,7 @@ export default function BankCountDocument() {
           variant="determinate"
           value={progress || 0}
           sx={{
-            height: 6,
+            height: 8,
             borderRadius: 5,
             backgroundColor: '#E5E7EB'
             // '& .MuiLinearProgress-bar': {

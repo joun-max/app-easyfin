@@ -81,7 +81,8 @@ const UnCategoryDocs = () => {
         direction={'row'}
         sx={{ cursor: 'pointer' }}
         onClick={() => setOpen((prev) => !prev)}
-        alignItems={'center'}>
+        alignItems={'center'}
+        pr={3}>
         <Box>
           <Stack direction={'row'} gap={2} alignItems={'center'}>
             <Box>
@@ -102,9 +103,13 @@ const UnCategoryDocs = () => {
           </Stack>
         </Box>
         <Box ml="auto">
-          {Array.isArray(documents) && documents.length === 0 && (
+          {Array.isArray(documents) && documents.length === 0 ? (
             <Typography className="uncta_title" sx={{ textTransform: 'lowercase !important' }}>
               Leer
+            </Typography>
+          ) : (
+            <Typography className="uncta_title" sx={{ textTransform: 'lowercase !important' }}>
+              {Array.isArray(documents) && documents.length}
             </Typography>
           )}
         </Box>

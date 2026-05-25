@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.26\] - 2026-05-25
+
+### fixed
+
+- Email notification ui created in easydocs
+- Easydocs service activated for martin, kiriakidis and jörg döll account
+
+---
+
 ## \[1.0.25\] - 2026-05-22
 
 ### fixed

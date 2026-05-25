@@ -3,6 +3,7 @@ import { Box, Typography, LinearProgress, Chip, Stack, Skeleton } from '@mui/mat
 import Translations from '@/layouts/components/Translations';
 import { useDispatch, useSelector } from 'react-redux';
 import { setDocListCount } from '@/redux/slices/documentSlice';
+import ShareButton from './ShareDoc';
 
 export default function DocListCount({ customerDocumentList }) {
   const [loading, setLoading] = useState(true);
@@ -56,9 +57,21 @@ export default function DocListCount({ customerDocumentList }) {
         {loading ? (
           <Skeleton animation="wave" width={'100px'} height={'20px'} />
         ) : (
-          <Typography color="text.secondary" fontSize={'12px'}>
-            {DocListCount?.approved}/{DocListCount?.total} vollständig
-          </Typography>
+          <Stack
+            direction={'row'}
+            justifyContent={'space-between'}
+            alignItems={'center'}
+            width={'100%'}
+            mb={2}>
+            <Box>
+              <Typography color="text.secondary" fontSize={'12px'}>
+                {DocListCount?.approved}/{DocListCount?.total} vollständig
+              </Typography>
+            </Box>
+            <Box>
+              <ShareButton customerDocumentList={customerDocumentList} />
+            </Box>
+          </Stack>
         )}
       </Stack>
 
@@ -68,7 +81,7 @@ export default function DocListCount({ customerDocumentList }) {
           variant="determinate"
           value={(DocListCount?.approved / DocListCount?.total) * 100 || 0}
           sx={{
-            height: 6,
+            height: 8,
             borderRadius: 5,
             backgroundColor: '#E5E7EB',
             '& .MuiLinearProgress-bar': {

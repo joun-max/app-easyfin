@@ -790,9 +790,9 @@ export const downloadEp2CaseDocumentApi = async (id, data) => {
 };
 
 // SEND EMAIL TO CUSTOMER
-export const sendEmail = async (caseid) => {
+export const sendEmail = async (caseid, data) => {
   try {
-    const response = await api.get(`/documents/${caseid}/sent-notification`, {
+    const response = await api.post(`/documents/${caseid}/sent-notification`, data, {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${LocalServices.getServices('token')}`

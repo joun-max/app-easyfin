@@ -32,8 +32,8 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
-
-const style = {};
+import styles from '@/styles/components/webhook.module.css';
+import WebhookEndpoints from './Webhookcard';
 
 function ManagementWebhook({ from = '', data }) {
   const [firstLoading, setFirstLoading] = useState(true);
@@ -70,40 +70,20 @@ function ManagementWebhook({ from = '', data }) {
   const handleClose = () => {
     setOpen(false);
   };
-  const formik = useFormik({
-    initialValues: {
-      webhook: ''
-    },
-    validate: (values) => {
-      const errors = {};
-
-      if (!values.webhook) {
-        errors.webhook = t('ERRORS.FEILD_REQUIRED');
-      }
-
-      return errors;
-    },
-    onSubmit: (values) => {
-      handleSubmit(values);
-    }
-  });
 
   const handleSubmit = async (item) => {
-    debugger;
     const id = item?._id;
 
     try {
-      setLoading((prev) => ({ ...prev, [id]: true }));
+      setDLoading((prev) => ({ ...prev, [id]: true }));
       let res = await sendDataWebhookApi(router?.query?.id, id);
       if (res && res.success) {
         toast.success('Data successfully sent to webhook');
-      } else {
-        toast.error('Failed to send data to webhook');
       }
     } catch (error) {
       console.log('Error:', error);
     } finally {
-      setLoading((prev) => ({ ...prev, [id]: false }));
+      setDLoading((prev) => ({ ...prev, [id]: false }));
     }
   };
 
@@ -112,6 +92,7 @@ function ManagementWebhook({ from = '', data }) {
       setDLoading((prev) => ({ ...prev, [id]: true }));
       let res = await deleteWebhookApi(id);
       if (res && res.success) {
+        setWebhook((prev) => prev.filter((item) => item?._id !== id));
         reload((prev) => !prev);
       }
     } catch (error) {
@@ -183,7 +164,18 @@ function ManagementWebhook({ from = '', data }) {
           </Box>
         )}
       </Stack>
-      <Card sx={{ width: { xs: '100%' }, padding: '1rem' }}>
+
+      {webhook && Array.isArray(webhook) && (
+        <WebhookEndpoints
+          webhooks={webhook}
+          deleteHook={deleteWebhook}
+          dloading={dloading}
+          from={from}
+          sendData={handleSubmit}
+        />
+      )}
+
+      {/* <Card sx={{ width: { xs: '100%' }, padding: '1rem' }}>
         <TableContainer>
           <Table>
             <TableHead>
@@ -289,7 +281,7 @@ function ManagementWebhook({ from = '', data }) {
             </TableBody>
           </Table>
         </TableContainer>
-      </Card>
+      </Card> */}
 
       <MuiDrawer open={open} onClose={handleClose}>
         <ModalHeader title={'Add Webhook'} close={handleClose} />

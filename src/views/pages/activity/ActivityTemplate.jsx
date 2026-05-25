@@ -1014,7 +1014,7 @@ const ActivityTemplate = ({
               {metaData?.webhook?.name && (
                 <Typography as="span" color={'primary'}>
                   {metaData?.webhook?.name}{' '}
-                  <Typography as="span" fontSize={'11px'}>
+                  <Typography as="span" fontSize={'11px'} sx={{ wordBreak: 'break-all' }}>
                     ({metaData?.webhook?.url})
                   </Typography>
                 </Typography>
@@ -1049,7 +1049,7 @@ const ActivityTemplate = ({
               {metaData?.webhook?.name && (
                 <Typography as="span" color={'primary'}>
                   {metaData?.webhook?.name}{' '}
-                  <Typography as="span" fontSize={'11px'}>
+                  <Typography as="span" fontSize={'11px'} sx={{ wordBreak: 'break-all' }}>
                     ({metaData?.webhook?.url})
                   </Typography>
                 </Typography>
@@ -1084,7 +1084,7 @@ const ActivityTemplate = ({
               {metaData?.webhook?.name && (
                 <Typography as="span" color={'primary'}>
                   {metaData?.webhook?.name}{' '}
-                  <Typography as="span" fontSize={'11px'}>
+                  <Typography as="span" fontSize={'11px'} sx={{ wordBreak: 'break-all' }}>
                     ({metaData?.webhook?.url})
                   </Typography>
                 </Typography>
@@ -1119,7 +1119,7 @@ const ActivityTemplate = ({
               {metaData?.webhook?.name && (
                 <Typography as="span" color={'primary'}>
                   {metaData?.webhook?.name}{' '}
-                  <Typography as="span" fontSize={'11px'}>
+                  <Typography as="span" fontSize={'11px'} sx={{ wordBreak: 'break-all' }}>
                     ({metaData?.webhook?.url})
                   </Typography>
                 </Typography>
