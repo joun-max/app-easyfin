@@ -16,7 +16,8 @@ function DropableGroup({
   removeSlotItem,
   type,
   overId,
-  customerDocumentList
+  customerDocumentList,
+  setCustomerDocumentList 
 }) {
   const { over } = useDndContext();
   const { setNodeRef: setDropableRef, isOver } = useDroppable({
@@ -86,6 +87,7 @@ function DropableGroup({
               overId={overId}
               type={type}
               customerDocumentList={customerDocumentList}
+              setCustomerDocumentList={setCustomerDocumentList}
             />
           )}
       </Box>

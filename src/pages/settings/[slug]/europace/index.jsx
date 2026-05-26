@@ -349,7 +349,8 @@ const Europace = () => {
                                 {!item?.shared &&
                                   (user?.roleId === '65ca240bdb63cde73ba4c8af' ||
                                     user?.roleId === '65a7aabe399494fc3edd320c' ||
-                                    user?.roleId === '65ca44bbdb63cde73ba4c9f4') && (
+                                    user?.roleId === '65ca44bbdb63cde73ba4c9f4' ||
+                                    user?.roleData?.enableMassImport) && (
                                     <IconButton size="small" onClick={() => viewHandler(item)}>
                                       <svg
                                         xmlns="http://www.w3.org/2000/svg"
