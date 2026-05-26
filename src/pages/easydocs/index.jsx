@@ -25,9 +25,9 @@ import { finPurposeTypeMap } from '@/utils/hepler';
 import { useTranslation } from 'react-i18next';
 
 function Easydocs() {
-  const [activeSerive, setActiveService] = useState(null);
+  const [activeSerive, setActiveService] = useState('easybaufi');
   const [step, setStep] = useState(1);
-  const [sideDrawer, setSideDrawer] = useState(false);
+  const [sideDrawer, setSideDrawer] = useState(true);
 
   const openSideDrawer = () => {
     setSideDrawer(true);
@@ -342,6 +342,7 @@ const EasyBaufi = ({ back }) => {
                     }
                   />
                 </Box>
+                {console.log('easyBaufiData', easyBaufiData)}
                 <Box
                   sx={{ height: '100%', overflow: 'auto', padding: '10px', marginBottom: '1rem' }}>
                   <InfiniteScroll

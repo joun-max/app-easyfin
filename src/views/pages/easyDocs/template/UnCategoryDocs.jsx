@@ -98,7 +98,7 @@ const UnCategoryDocs = () => {
               </svg>
             </Box>
             <Box>
-              <Typography className="uncta_title">Versandarchiv</Typography>
+              <Typography className="uncta_title">Nicht kategorisiert</Typography>
             </Box>
           </Stack>
         </Box>

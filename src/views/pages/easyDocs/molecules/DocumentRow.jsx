@@ -11,7 +11,8 @@ function DocumentRow({
   removeSlotItem,
   type,
   overId,
-  customerDocumentList
+  customerDocumentList,
+  setCustomerDocumentList
 }) {
   const { over } = useDndContext();
   const isParentOver = over?.data?.current.type === type;
@@ -38,6 +39,7 @@ function DocumentRow({
                 type={type}
                 overId={overId}
                 customerDocumentList={customerDocumentList}
+                setCustomerDocumentList={setCustomerDocumentList}
               />
             );
           })}

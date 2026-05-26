@@ -13,6 +13,16 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.27\] - 2026-05-26
+
+### fixed
+
+- Easydocs approved - reject counter bug fix
+- Uncategorised title change
+- EasyDocs easyBaufi default sidebar open
+
+---
+
 ## \[1.0.26\] - 2026-05-25
 
 ### fixed

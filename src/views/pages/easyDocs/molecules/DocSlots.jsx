@@ -21,7 +21,8 @@ const DocSlots = ({
   activeDragItem,
   overId,
   type,
-  customerDocumentList
+  customerDocumentList,
+  setCustomerDocumentList
 }) => {
   const { user } = useAuth();
   const router = useRouter();
@@ -166,6 +167,7 @@ const DocSlots = ({
                       type={type}
                       customerDocumentList={customerDocumentList}
                       lstItem={index}
+                      setCustomerDocumentList={setCustomerDocumentList}
                     />
                     {uploadingId === slotItem.id && <LinearProgress sx={{ height: '3px' }} />}
                   </div>

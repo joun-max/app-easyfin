@@ -70,7 +70,8 @@ const CustomerDoc = ({
   setContextMenu,
   border,
   pages,
-  customerDocumentList
+  customerDocumentList,
+  setCustomerDocumentList
 }) => {
   const { user } = useAuth();
   const containerRef = React.useRef(null);
@@ -128,6 +129,21 @@ const CustomerDoc = ({
       let res = await editDocumentSlot(editSlot, sentData);
 
       if (res && res?.data?.success) {
+        setCustomerDocumentList((prev) => {
+          return prev.map((group) => ({
+            ...group,
+            documentSlots: group.documentSlots.map((slot) => {
+              if (slot.id === data?.id) {
+                return {
+                  ...slot,
+                  name: editSlotValue
+                };
+              }
+
+              return slot;
+            })
+          }));
+        });
         setEditSlot(null);
       } else {
         toast.error('Failed to update name');
@@ -256,24 +272,41 @@ const CustomerDoc = ({
   };
 
   const updateSlotDocument = async (sentData) => {
+    console.log('customer', customerDocumentList);
     try {
       setLoading(true);
       let res = await editDocumentSlot(data?.id, sentData); // TODO: dynamic companyid from user logging details
 
       if (res && res?.data?.success && !res?.data?.error) {
-        if (sentData?.status === 'APPROVED') {
-          dispatch(incrementApprovedDocCount(1));
+        setCustomerDocumentList((prev) => {
+          return prev.map((group) => ({
+            ...group,
+            documentSlots: group.documentSlots.map((slot) => {
+              if (slot.id === data?.id) {
+                return {
+                  ...slot,
+                  status: sentData?.status
+                };
+              }
 
-          if (data.status === 'REJECTED') {
-            dispatch(decrementRejectedDocCount(1));
-          }
-        }
-        if (sentData?.status === 'REJECTED') {
-          dispatch(incrementRejectedDocCount(1));
-          if (data.status === 'APPROVED') {
-            dispatch(decrementApprovedDocCount(1));
-          }
-        }
+              return slot;
+            })
+          }));
+        });
+        // if (sentData?.status === 'APPROVED') {
+        //   dispatch(incrementApprovedDocCount(1));
+
+        //   if (data.status === 'REJECTED') {
+        //     dispatch(decrementRejectedDocCount(1));
+        //   }
+        // }
+        // if (sentData?.status === 'REJECTED') {
+        //   debugger;
+        //   dispatch(incrementRejectedDocCount(1));
+        //   if (data.status === 'APPROVED') {
+        //     dispatch(decrementApprovedDocCount(1));
+        //   }
+        // }
         toast.success('Updated successfully');
       } else {
         toast.error(res?.data?.error?.message || 'Failed to fetch catalog');

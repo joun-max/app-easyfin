@@ -382,6 +382,7 @@ export default function DocumentList({
                   type={groupKey}
                   overId={overId}
                   customerDocumentList={customerDocumentList}
+                  setCustomerDocumentList={setCustomerDocumentList}
                 />
               )}
             </Collapse>
