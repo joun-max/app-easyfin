@@ -130,7 +130,7 @@ function OutletHeader({
         </Box>
         <Box className="header_actions">
           <ToggleTabs activeTab={viewSwitch} onChange={handleViewSwitch} />
-          <button className="zip_btn" onClick={viewCustomeList}>
+          {/* <button className="zip_btn" onClick={viewCustomeList}>
             <svg
               width="14"
               height="14"
@@ -165,7 +165,7 @@ function OutletHeader({
               <path d="M16 3.13a4 4 0 010 7.75" />
             </svg>
             Beteiligte
-          </button>
+          </button> */}
           <button className="zip_btn" onClick={downloadDocuments}>
             {downloadLoader ? (
               <CircularProgress size={14} />
