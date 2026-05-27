@@ -14,7 +14,7 @@ import { usePrevious } from '@/hooks/usePrevious';
 import { useClickOutside } from '@mantine/hooks';
 import UncatUploadedFiles from '../molecules/UncatUploadedFiles';
 
-const UnCategoryDocs = () => {
+const UnCategoryDocs = ({ setActiveCustomerSlotItem }) => {
   // const [documents, setDocuments] = React.useState([]);
   const param = useParams();
 
@@ -49,12 +49,13 @@ const UnCategoryDocs = () => {
 
   const getDocumemtPage = async (id) => {
     let pages;
-    // dispath(setFetchLoading(true));
+    // dispatch(setFetchLoading(true));
     setActiveDoc(id);
     try {
       let response = await getUncategoryDocument(id, param?.id);
 
       if (response && response?.data?.success) {
+        setActiveCustomerSlotItem(null);
         dispatch(setPageDocuments(response?.data?.data?.documentByIds));
 
         // setDocumentById(response?.data?.data?.documentByIds);
@@ -115,7 +116,7 @@ const UnCategoryDocs = () => {
         </Box>
       </Stack>
       <Collapse in={open}>
-        <Stack gap={'2'} ref={ref}>
+        <Stack gap={'2'} ref={ref} px={2}>
           {Array.isArray(documents) &&
             documents.map((doc) => {
               return (

@@ -437,7 +437,7 @@ const DocumentPreview = ({
       // onDragOver={handleDragOver}
       // onDragEnter={handleDragEnter}
       // onDragLeave={handleDragLeave}
-      >
+    >
       {/* {isDraggingFile && (
         <div className={Styles.overlay}>
           <div className={Styles.drop_button}>
@@ -447,6 +447,7 @@ const DocumentPreview = ({
           </div>
         </div>
       )} */}
+
       <ClickAwayListener onClickAway={handleClickAway}>
         <Box>
           {!isDocument && activeCustomerSlotItem && (
@@ -476,25 +477,30 @@ const DocumentPreview = ({
           {isDocument && (
             <>
               <Stack direction="row" className={Styles.document_preview_container}>
-                <div className={Styles.doc_pages_of_view}>
+                <div
+                  className={Styles.doc_pages_of_view}
+                  style={{
+                    height: '65vh',
+                    overflowY: 'auto'
+                  }}>
                   {/* <SortableContext
                     items={documents && Array.isArray(documents) && documents.map((doc) => doc?.id)}
                     strategy={verticalListSortingStrategy}> */}
-                    {isDocument &&
-                      documents &&
-                      Array.isArray(documents) &&
-                      documents.map((doc, index) => {
-                        return (
-                          <SideList
-                            key={doc?.id}
-                            doc={doc}
-                            loading={loading}
-                            isDocument={isDocument}
-                            index={index}
-                            totalDoc={documents.length}
-                          />
-                        );
-                      })}
+                  {isDocument &&
+                    documents &&
+                    Array.isArray(documents) &&
+                    documents.map((doc, index) => {
+                      return (
+                        <SideList
+                          key={doc?.id}
+                          doc={doc}
+                          loading={loading}
+                          isDocument={isDocument}
+                          index={index}
+                          totalDoc={documents.length}
+                        />
+                      );
+                    })}
                   {/* </SortableContext> */}
                 </div>
 
@@ -505,7 +511,9 @@ const DocumentPreview = ({
                     className={Styles.doc_pages_view}
                     style={{
                       gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
-                      gap: '1.5vw 0.5vw'
+                      gap: '1.5vw 0.5vw',
+                      height: '65vh',
+                      overflowY: 'auto'
                     }}>
                     {isDocument &&
                       documents &&

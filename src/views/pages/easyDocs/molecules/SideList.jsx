@@ -5,6 +5,7 @@ import { useDraggable, useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import ScrollIntoView from 'react-scroll-into-view';
 import Image from 'next/image';
+import { Typography } from '@mui/material';
 
 const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
   const [imageLoading, setImageLoading] = React.useState(true);
@@ -67,7 +68,11 @@ const SideList = ({ doc, loading, isDocument, index, totalDoc }) => {
             />
           </div>
           <div className={Styles.prev_image_caption}>
-            {index + 1} von {totalDoc}
+            <Typography
+              className={Styles.prev_image_caption}
+              style={{ margin: 0, fontSize: '13px', fontWeight: 500 }}>
+              {index + 1} von {totalDoc}
+            </Typography>
           </div>
         </ScrollIntoView>
       )}

@@ -151,22 +151,24 @@ function OutletBody({
     try {
       let res;
 
-      if (activeDocument) {
-        res = await downloadPageApi(activeDocument?.id);
-        if (res?.data) {
-          const blob = new Blob([res.data], { type: 'application/pdf' });
-          const url = window.URL.createObjectURL(blob);
+      // if (activeDocument) {
+      //   res = await downloadPageApi(activeDocument?.id);
+      //   if (res?.data) {
+      //     const blob = new Blob([res.data], { type: 'application/pdf' });
+      //     const url = window.URL.createObjectURL(blob);
 
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = res.fileName || 'download.pdf';
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
+      //     const link = document.createElement('a');
+      //     link.href = url;
+      //     link.download = res.fileName || 'download.pdf';
+      //     document.body.appendChild(link);
+      //     link.click();
+      //     link.remove();
 
-          window.URL.revokeObjectURL(url);
-        }
-      } else if (activeCustomerSlotItem) {
+      //     window.URL.revokeObjectURL(url);
+      //   }
+      // } else
+
+      if (activeCustomerSlotItem) {
         res = await downloadDocumentSlotApi(
           params?.id,
           activeCustomerSlotItem?.id,
@@ -652,7 +654,7 @@ function OutletBody({
                       overflowX: 'hidden'
                     }}>
                     <ErrorBoundary>
-                      <UnCategoryDocs />
+                      <UnCategoryDocs setActiveCustomerSlotItem={setActiveCustomerSlotItem} />
                     </ErrorBoundary>
                   </Box>
                 </Box>
@@ -781,7 +783,7 @@ function OutletBody({
                   flex: '1 1 0%',
                   padding: '8px 12px'
                 }}>
-                {activeCustomerSlotItem && viewSwitch === 'easyDocs' && (
+                {viewSwitch === 'easyDocs' && (
                   <DocumentPreview
                     documents={documentById}
                     activeDocument={activeDocument}
@@ -842,6 +844,11 @@ function OutletBody({
       </Group>
       {createPortal(
         <DragOverlay dropAnimation={null}>
+          {console.log(
+            'activeDragItemData',
+            activeDragItemData,
+            activeDragItemData?.type === 'slotGroup:presents'
+          )}
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Stack
               direction={'row'}
@@ -856,7 +863,8 @@ function OutletBody({
                 <path
                   fill="currentColor"
                   d="M6 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.414a1.5 1.5 0 0 0-.44-1.06l-3.914-3.915A1.5 1.5 0 0 0 10.586 2zM5 4a1 1 0 0 1 1-1h4v3.5A1.5 1.5 0 0 0 11.5 8H15v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm9.793 3H11.5a.5.5 0 0 1-.5-.5V3.207z"></path>
-              </svg>
+              </svg>{' '}
+              {console.log('activeDragItemData', activeDragItemData?.data?.name)}
               <Typography variant="label5">
                 {activeDragItemData?.data?.name || 'NO-NAME'}
               </Typography>
