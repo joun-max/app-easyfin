@@ -110,9 +110,16 @@ function Katalogs({ categories }) {
             </Stack>
 
             <Collapse in={activeCategory[category?.type]}>
-              {category?.presets.map((preset, index) => (
-                <KatalogSortableSlot preset={preset} groupType={category?.type} />
-              ))}
+              {category?.presets.map((preset, index) => {
+                return (
+                  <KatalogSortableSlot
+                    preset={preset}
+                    groupType={category?.type}
+                    key={`katelog_${index}`}
+                    ikey={`katelog_${index}`}
+                  />
+                );
+              })}
             </Collapse>
           </Box>
         );

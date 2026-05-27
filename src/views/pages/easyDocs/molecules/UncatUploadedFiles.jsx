@@ -73,7 +73,7 @@ const UncatUploadedFiles = ({ type, documentName, id, activeDoc, clickHandler })
         }}
         style={
           activeDoc === id
-            ? { border: '1px solid var(--mantine-color-brand-5)' }
+            ? { border: '1px solid #1a83cb', backgroundColor: '#dfedf7' }
             : { border: '1px solid transparent' }
         }>
         <Stack justifyContent="center" id={id}>

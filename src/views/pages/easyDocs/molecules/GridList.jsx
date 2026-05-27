@@ -71,7 +71,11 @@ const GridList = ({
         </div>
 
         {isDocument && !loading && (
-          <Stack align="center" justify="center" gap={'xs'}>
+          <Stack
+            alignItems="center"
+            justifyContent="space-between"
+            gap={2}
+            sx={{ minHeight: '100px' }}>
             <div style={{ position: 'relative', minHeight: '60px' }}>
               <img
                 id={`doc_preview_${doc?.id}`}
@@ -105,7 +109,9 @@ const GridList = ({
                 align={'center'}
                 justify={'center'}
                 style={singleLoading === doc?.id ? { display: 'none' } : { display: 'block' }}>
-                <Typography mt={10}>{index + 1}</Typography>
+                <Typography fontSize={'13px'} fontWeight={500}>
+                  {index + 1}
+                </Typography>
               </Stack>
             )}
           </Stack>

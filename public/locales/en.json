@@ -988,7 +988,13 @@
     "WEBHOOK_CREATED_FAILED": "Failed to create webhook",
     "WEBHOOK_DELETED": " has deleted a webhook",
     "WEBHOOK_DELETED_FAILED": " failed to deleted a webhook",
-    "SLOT_ADDED": " add new slot to document list"
+    "SLOT_ADDED": " add new slot to document list",
+    "ZIP_DOWNLOAD_START": " initiated the download process for case documents as a ZIP file.",
+    "ZIP_DOWNLOAD_FAILED": " failed to complete ZIP file download for case documents",
+    "ZIP_DOWNLOAD_SUCCESS": " ZIP file download for case documents completed successfully",
+    "DOCUMENT_DOWNLOAD_STARTED": " initiated the download of the Elterngeldbescheid document from the Antragsteller category",
+    "DOCUMENT_DOWNLOAD_SUCCESS": " successfully downloaded the Elterngeldbescheid document from the Antragsteller category",
+    "DOCUMENT_DOWNLOAD_FAILED": " failed to download the Elterngeldbescheid document from the Antragsteller category"
   },
   "NOT_EXPORTED_YET": "The loan application has not yet been exported to the Europace pools",
   "SETTINGS": {

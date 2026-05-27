@@ -1,0 +1,360 @@
+.modal {
+  width: 540px;
+  max-height: 86vh;
+
+  display: flex;
+  flex-direction: column;
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow: 0 24px 70px
+    rgba(0, 0, 0, 0.24);
+
+  overflow: hidden;
+}
+
+.header {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 22px;
+
+  border-bottom: 1px solid #e0e0e0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 107, 110, 0.03),
+    rgba(21, 101, 192, 0.02)
+  );
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.headerIcon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #006b6e,
+    #1565c0
+  );
+
+  font-size: 18px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 800;
+
+  color: #212121;
+}
+
+.subtitle {
+  margin-top: 2px;
+
+  font-size: 11px;
+
+  color: #9e9e9e;
+}
+
+.closeBtn {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 7px;
+  border: 1px solid #eeeeee;
+
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.body {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding: 16px 22px;
+}
+
+.card {
+  margin-top: 8px;
+
+  padding: 16px;
+
+  border-radius: 12px;
+  border: 1.5px solid
+    rgba(0, 107, 110, 0.25);
+
+  background: rgba(
+    230,
+    242,
+    242,
+    0.38
+  );
+}
+
+.cardTitle {
+  margin-bottom: 12px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  color: #006b6e;
+}
+
+.avatarSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  box-shadow: 0 2px 8px
+    rgba(0, 107, 110, 0.3);
+}
+
+.colorList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.colorBtn {
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+
+  cursor: pointer;
+
+  outline: none;
+
+  box-shadow: 0 1px 3px
+    rgba(0, 0, 0, 0.2);
+}
+
+.colorBtnActive {
+  border: 3px solid #424242;
+}
+
+.grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-bottom: 10px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.field {
+  width: 100%;
+}
+
+.label {
+  display: block;
+
+  margin-bottom: 3px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  color: #757575;
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input {
+  width: 100%;
+
+  padding: 7px 10px;
+
+  border-radius: 7px;
+  border: 1px solid #e0e0e0;
+
+  outline: none;
+
+  font-size: 12px;
+  font-family: inherit;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+}
+
+.input:focus {
+  border-color: #1565c0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.secondaryBtn {
+  padding: 6px 14px;
+
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+
+  background: transparent;
+
+  color: #616161;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  font-family: inherit;
+}
+
+.primaryBtn {
+  padding: 6px 14px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #1565c0;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  font-family: inherit;
+}
+
+.primaryBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.footer {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 22px;
+
+  border-top: 1px solid #e0e0e0;
+
+  background: #fafafa;
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 7px 14px;
+
+  border-radius: 8px;
+  border: 1px solid
+    rgba(0, 107, 110, 0.25);
+
+  background: #e6f2f2;
+
+  color: #006b6e;
+
+  cursor: pointer;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  font-family: inherit;
+}
+
+.footerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.container {
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding: 16px 22px;
+}
+
+.emptyState {
+  padding: 32px 0;
+
+  text-align: center;
+
+  color: #bdbdbd;
+}
+
+.icon {
+  display: block;
+
+  margin: 0 auto 12px;
+
+  stroke: #e0e0e0;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: none;
+}
+
+.title {
+  font-size: 13px;
+}
+
+.subtitle {
+  margin-top: 4px;
+
+  font-size: 11px;
+}

@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.28\] - 2026-05-27
+
+### fixed
+
+- Easydocs Additional role uI created
+- Easy docs download activity added
+
+---
+
 ## \[1.0.27\] - 2026-05-26
 
 ### fixed

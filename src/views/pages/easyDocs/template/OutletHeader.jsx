@@ -9,6 +9,9 @@ import ToggleTabs from '../molecules/ToggleTabs';
 import { useDispatch, useSelector } from 'react-redux';
 import { setCustomerDetails } from '@/redux/slices/documentSlice';
 import { navigatorCheck } from '@/utils/hepler';
+import MuiModal from '@/views/components/molecules/MuiModal';
+import ModalWithoutHeader from '@/views/components/molecules/ModalWithoutHeader';
+import AdditionalRoles from './AdditionalRoles';
 
 function OutletHeader({
   offerLoading,
@@ -26,6 +29,8 @@ function OutletHeader({
   const customerDetails = useSelector((state) => state.document.customerDetails);
   const [downloadLoader, setDownloadLoader] = useState(false);
   const dispatch = useDispatch();
+  const [rolesModal, setRolesModal] = useState(false);
+  const [customerViewModal, setCustomerViewModal] = useState(false);
 
   const fetchCustomerDetails = async (formData) => {
     try {
@@ -67,6 +72,13 @@ function OutletHeader({
     } finally {
       setDownloadLoader(false);
     }
+  };
+
+  const addCaseRoles = () => {
+    setRolesModal(true);
+  };
+  const viewCustomeList = () => {
+    setCustomerViewModal(true);
   };
 
   useEffect(() => {
@@ -118,6 +130,42 @@ function OutletHeader({
         </Box>
         <Box className="header_actions">
           <ToggleTabs activeTab={viewSwitch} onChange={handleViewSwitch} />
+          {/* <button className="zip_btn" onClick={viewCustomeList}>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1565C0"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            Kundenansicht
+          </button>
+          <button className="zip_btn" onClick={addCaseRoles}>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#1565C0"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+
+              <circle cx="9" cy="7" r="4" />
+
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+            Beteiligte
+          </button> */}
           <button className="zip_btn" onClick={downloadDocuments}>
             {downloadLoader ? (
               <CircularProgress size={14} />
@@ -141,6 +189,10 @@ function OutletHeader({
           </button>
         </Box>
       </Box>
+
+      <ModalWithoutHeader open={rolesModal} close={() => setRolesModal(false)}>
+        <AdditionalRoles />
+      </ModalWithoutHeader>
     </Box>
   );
 }
