@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.29\] - 2026-05-28
+
+### fixed
+
+- Partner permission toggle button set back on tab switch
+
+---
+
 ## \[1.0.28\] - 2026-05-27
 
 ### fixed
