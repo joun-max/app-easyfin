@@ -12,6 +12,7 @@ import { navigatorCheck } from '@/utils/hepler';
 import MuiModal from '@/views/components/molecules/MuiModal';
 import ModalWithoutHeader from '@/views/components/molecules/ModalWithoutHeader';
 import AdditionalRoles from './AdditionalRoles';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 
 function OutletHeader({
   offerLoading,
@@ -190,9 +191,9 @@ function OutletHeader({
         </Box>
       </Box>
 
-      <ModalWithoutHeader open={rolesModal} close={() => setRolesModal(false)}>
-        <AdditionalRoles />
-      </ModalWithoutHeader>
+      <MuiDrawer open={rolesModal} close={() => setRolesModal(false)}>
+        <AdditionalRoles close={() => setRolesModal(false)} />
+      </MuiDrawer>
     </Box>
   );
 }

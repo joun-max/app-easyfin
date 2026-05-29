@@ -1708,6 +1708,23 @@
     "PLACEHOLDER": "Search by case ID or name",
     "REQUESTED": "requested",
     "EMTY_ARCHIVE_CONFIRM_TITLE": "Are you sure you want to delete?",
-    "EMTY_ARCHIVE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?"
+    "EMTY_ARCHIVE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?",
+    "COMPANY_USER": {
+      "NOTER": "Notary",
+      "LAWYER": "Lawyer",
+      "MAKLER": "Real estate agent",
+      "TAX_EDITOR": "Tax advisor",
+      "ARCHITECT": "Architect",
+      "TITLE": "Other Participants",
+      "TITLE_2": "Company users",
+      "SUBTITLE": "Manage people · visible in comment visibility",
+      "EMPTY_TITLE": "No participants created yet",
+      "EMPTY_SUBTITLE": "Add people who should be able to see comments",
+      "ADD_PARTICIPANT": "Add Participant",
+      "ADD_NEW_PARTICIPANTS": "Add a new participant",
+      "FUNTION_ROLE": "Function / Role",
+      "SHORT_CODE": "Abbreviation (3 characters)",
+      "EXPL": "e.g., expert"
+    }
   }
 }

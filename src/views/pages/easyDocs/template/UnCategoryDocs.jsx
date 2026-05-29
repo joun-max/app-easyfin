@@ -121,6 +121,7 @@ const UnCategoryDocs = ({ setActiveCustomerSlotItem }) => {
             documents.map((doc) => {
               return (
                 <UncatUploadedFiles
+                  key={doc?._id}
                   type={doc?.mediaId?.fileType}
                   documentName={doc?.mediaId?.name}
                   id={doc?._id}

@@ -1708,6 +1708,23 @@
     "PLACEHOLDER": "Suche nach Fall-ID oder Name",
     "REQUESTED": "angeforderte",
     "EMTY_ARCHIVE_CONFIRM_TITLE": "Sind Sie sicher, dass Sie löschen wollen?",
-    "EMTY_ARCHIVE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?"
+    "EMTY_ARCHIVE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?",
+    "COMPANY_USER": {
+      "NOTER": "Notar",
+      "LAWYER": "Anwalt",
+      "MAKLER": "Immobilienmakler",
+      "TAX_EDITOR": "Steuerberater",
+      "ARCHITECT": "Architekt",
+      "TITLE": "Sonstige Beteiligte",
+      "TITLE_2": "Unternehmensnutzer",
+      "SUBTITLE": "Personen verwalten · erscheinen in Kommentar-Sichtbarkeit",
+      "EMPTY_TITLE": "Noch keine Beteiligten angelegt",
+      "EMPTY_SUBTITLE": "Füge Personen hinzu, die Kommentare sehen sollen",
+      "ADD_PARTICIPANT": "Beteiligten hinzufügen",
+      "ADD_NEW_PARTICIPANTS":"Neuen Beteiligten hinzufügen",
+      "FUNTION_ROLE": "Funktion / Rolle",
+      "SHORT_CODE": "Kürzel (3 Zeichen)",
+      "EXPL":"z.B. Gutachter"
+    }
   }
 }

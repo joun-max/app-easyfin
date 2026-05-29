@@ -67,6 +67,7 @@ function OfferBox({
                   className={
                     activeOffer === row?.id ? 'offer-popover-box active' : 'offer-popover-box'
                   }
+                  key={`offer_${i}`}
                   onClick={() => changeOffer(row)}>
                   <Stack direction={'column'} gap={4}>
                     <Stack direction={'row'} justifyContent={'space-between'}>

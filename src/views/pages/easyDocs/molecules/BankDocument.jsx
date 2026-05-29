@@ -163,6 +163,7 @@ function BankDocument({ activeOffer }) {
             <>
               <Box
                 className="bank_category"
+                key={staticLabel}
                 onClick={() =>
                   setActiveCategory((prev) => ({ ...prev, [ids]: !activeCategory[ids] }))
                 }>
@@ -203,7 +204,9 @@ function BankDocument({ activeOffer }) {
                       const key = `${list.code}_${list.bezugsObjektId}`;
                       const isLoading = loadingMap[key];
                       return (
-                        <Box className={!!list.status ? 'bank_cat_doc active' : 'bank_cat_doc'}>
+                        <Box
+                          key={key}
+                          className={!!list.status ? 'bank_cat_doc active' : 'bank_cat_doc'}>
                           <Box>
                             {isLoading ? (
                               <CircularProgress size={16} />
