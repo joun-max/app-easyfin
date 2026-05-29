@@ -123,7 +123,7 @@ function Index() {
 
   useEffect(() => {
     getData();
-  }, [id, reload]);
+  }, [id, reload, slug]);
 
   const switchAccount = async (roleId, userId) => {
     setBLoading(true);

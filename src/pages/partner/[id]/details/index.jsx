@@ -126,7 +126,7 @@ function Index({ role }) {
 
   useEffect(() => {
     getData();
-  }, [id]);
+  }, [id, reload, router]);
 
   const switchAccount = async (roleId, userId) => {
     setBLoading(true);
