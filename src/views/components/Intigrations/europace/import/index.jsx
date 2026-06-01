@@ -422,6 +422,7 @@ const ImportPreview = ({
       newData?.households?.['0']?.childCapture?.children.forEach((child, index) => {
         if (!relation[`child_${index}`]) {
           setErrors((prev) => ({ ...prev, [`child_${index}`]: 'Field is required' }));
+          setRelation((prev) => ({ ...prev, [`child_${index}_with`]: 'both' }));
         }
       });
     }
@@ -429,6 +430,7 @@ const ImportPreview = ({
 
   return (
     <>
+      {console.log(relation)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
