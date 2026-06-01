@@ -40,7 +40,7 @@ const EditOverview = ({ type, data, address, id, close }) => {
       lastName: data?.data?.lastName || '',
       country: data?.data?.nationality || '',
       dob: data?.data?.dob || '',
-      mediator: data?.data?.mediator?._id || '',
+      mediator: data?.data?.mediator?._id || LocalServices.getServices('user').roleId,
       houseNo: address?.address1 || '',
       street: address?.street || '',
       zip: address?.zipCode || '',
@@ -302,6 +302,7 @@ const EditOverview = ({ type, data, address, id, close }) => {
             Vermittier
           </Typography>
           <FormControl fullWidth size="small">
+            {console.log('formik?.values?.mediator', formik?.values?.mediator)}
             <Select
               name="mediator"
               value={formik?.values?.mediator}

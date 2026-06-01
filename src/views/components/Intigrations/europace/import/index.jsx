@@ -49,8 +49,7 @@ function EuropaseImport({
   reload = false,
   setReload = undefined,
   service = 'BAUFI_SMART'
-})
- {
+}) {
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
   const [next, setNext] = useState();
@@ -58,8 +57,8 @@ function EuropaseImport({
   const [europaceData, setEuropaceData] = useState(null);
   const router = useRouter();
   const [relation, setRelation] = useState({
-    imFirst: '',
-    imSecond: ''
+    imFirst: 'HUSBAND',
+    imSecond: 'WIFE'
   });
   const [otherRelation, setOtherRelation] = useState({});
   const initialState = {
@@ -423,6 +422,7 @@ const ImportPreview = ({
       newData?.households?.['0']?.childCapture?.children.forEach((child, index) => {
         if (!relation[`child_${index}`]) {
           setErrors((prev) => ({ ...prev, [`child_${index}`]: 'Field is required' }));
+          setRelation((prev) => ({ ...prev, [`child_${index}_with`]: 'both' }));
         }
       });
     }
@@ -430,6 +430,7 @@ const ImportPreview = ({
 
   return (
     <>
+      {console.log(relation)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
@@ -676,6 +677,7 @@ const ImportPreview = ({
                                   [`child_${index}_with`]: e.target.value
                                 }))
                               }>
+                              <option value={'both'}>Beide</option>
                               <option value={'firstApplicant'}>
                                 {
                                   newData?.households?.['0']?.applicants?.firstApplicant?.personData
@@ -688,7 +690,6 @@ const ImportPreview = ({
                                     ?.personData?.person?.firstName
                                 }
                               </option>
-                              <option value={'both'}>Beide</option>
                             </Select>
                           </FormControl>
                         </Box>
