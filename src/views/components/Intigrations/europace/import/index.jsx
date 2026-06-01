@@ -49,8 +49,7 @@ function EuropaseImport({
   reload = false,
   setReload = undefined,
   service = 'BAUFI_SMART'
-})
- {
+}) {
   const [loading, setLoading] = useState(false);
   const [saveLoading, setSaveLoading] = useState(false);
   const [next, setNext] = useState();
@@ -58,8 +57,8 @@ function EuropaseImport({
   const [europaceData, setEuropaceData] = useState(null);
   const router = useRouter();
   const [relation, setRelation] = useState({
-    imFirst: '',
-    imSecond: ''
+    imFirst: 'HUSBAND',
+    imSecond: 'WIFE'
   });
   const [otherRelation, setOtherRelation] = useState({});
   const initialState = {
@@ -676,6 +675,7 @@ const ImportPreview = ({
                                   [`child_${index}_with`]: e.target.value
                                 }))
                               }>
+                              <option value={'both'}>Beide</option>
                               <option value={'firstApplicant'}>
                                 {
                                   newData?.households?.['0']?.applicants?.firstApplicant?.personData
@@ -688,7 +688,6 @@ const ImportPreview = ({
                                     ?.personData?.person?.firstName
                                 }
                               </option>
-                              <option value={'both'}>Beide</option>
                             </Select>
                           </FormControl>
                         </Box>

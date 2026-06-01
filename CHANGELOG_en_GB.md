@@ -13,6 +13,17 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.30\] - 2026-06-01
+
+### fixed
+
+- Overview default mediator fix, on edit 
+- import applicatant relation default added
+- relationship user profile name fetch change.
+- AWS signed url file upload axios instance changed
+
+---
+
 ## \[1.0.29\] - 2026-05-28
 
 ### fixed

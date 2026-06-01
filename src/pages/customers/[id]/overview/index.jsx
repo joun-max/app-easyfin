@@ -631,59 +631,53 @@ function Overview(props) {
                 borderRadius: '4px',
                 minHeight: '100px'
               }}>
-              {customers &&
-                customers.length > 0 &&
-                overview?.data?.relationships.map((relation, index) => {
-                  return (
-                    <Stack
-                      direction="row"
-                      justifyContent={'space-between'}
-                      alignItems="center"
-                      key={`${relation?.relatedCustomerId}_${index}`}
-                      sx={{
-                        padding: '5px 10px',
-                        mb: 1,
-                        borderBottom:
-                          overview?.data?.relationships.length - 1 === index
-                            ? 'unset'
-                            : '1px solid #ccc'
-                      }}>
-                      <Box sx={{ flexBasis: '30%' }}>
-                        <Link href={`/customers/${relation?.relatedCustomerId}/overview`}>
-                          <Typography
-                            as="p"
-                            color={'primary'}
-                            sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
-                            {
-                              customers.find(
-                                (customer) => customer.profileId === relation?.relatedCustomerId
-                              )?.name
-                            }
-                          </Typography>
-                        </Link>
-                      </Box>
-                      <Box>
-                        <Chip
-                          label={
-                            overview?.data?.['@type'] !== 'BUSINESS'
-                              ? relation.relationshipType === 'SONSTIGES'
-                                ? relation?.value
-                                : RelationshipEnum[relation.relationshipType]
-                              : relation.relationshipType === 'SONSTIGES'
-                                ? relation?.value
-                                : BusinessRelationshipEnum[relation.relationshipType]
-                          }
-                          sx={{ borderRadius: '4px', background: '#666', color: '#fff' }}
-                        />
-                      </Box>
-                      <Box>
-                        <IconButton onClick={() => deleteRelationship(relation._id)}>
-                          <Icon icon="tabler:trash" style={{ color: '#f00' }} />
-                        </IconButton>
-                      </Box>
-                    </Stack>
-                  );
-                })}
+              {overview?.data?.relationships.map((relation, index) => {
+                return (
+                  <Stack
+                    direction="row"
+                    justifyContent={'space-between'}
+                    alignItems="center"
+                    key={`${relation?.relatedCustomerId}_${index}`}
+                    sx={{
+                      padding: '5px 10px',
+                      mb: 1,
+                      borderBottom:
+                        overview?.data?.relationships.length - 1 === index
+                          ? 'unset'
+                          : '1px solid #ccc'
+                    }}>
+                    <Box sx={{ flexBasis: '30%' }}>
+                      <Link href={`/customers/${relation?.relatedCustomerId}/overview`}>
+                        <Typography
+                          as="p"
+                          color={'primary'}
+                          sx={{ '&:hover': { textDecoration: 'underline', color: '#222' } }}>
+                          {relation?.relatedCustomerName}
+                        </Typography>
+                      </Link>
+                    </Box>
+                    <Box>
+                      <Chip
+                        label={
+                          overview?.data?.['@type'] !== 'BUSINESS'
+                            ? relation.relationshipType === 'SONSTIGES'
+                              ? relation?.value
+                              : RelationshipEnum[relation.relationshipType]
+                            : relation.relationshipType === 'SONSTIGES'
+                              ? relation?.value
+                              : BusinessRelationshipEnum[relation.relationshipType]
+                        }
+                        sx={{ borderRadius: '4px', background: '#666', color: '#fff' }}
+                      />
+                    </Box>
+                    <Box>
+                      <IconButton onClick={() => deleteRelationship(relation._id)}>
+                        <Icon icon="tabler:trash" style={{ color: '#f00' }} />
+                      </IconButton>
+                    </Box>
+                  </Stack>
+                );
+              })}
             </Box>
           )}
         </Box>
