@@ -1,6 +1,7 @@
 import configs from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
 import api from '@/libs/axios';
+import publicAxios from '@/libs/publicAxios';
 
 // axios.interceptors.response.use(
 //   (response) => response,
@@ -1439,7 +1440,7 @@ export const uploadViaSignedUrl = (data) => {
 
   const url = data?.url;
 
-  return api
+  return publicAxios
     .put(url, data.file, options)
     .then((res) => res)
     .catch((err) => err.response);

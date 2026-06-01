@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 
 import styles from '@/styles/components/shareButton.module.css';
 import shareModal from '@/styles/components/ShareRequestModel.module.css';
-import { Box, CircularProgress, Modal, Popper, Typography } from '@mui/material';
+import { Box, CircularProgress, Modal, Popper, Typography, Stack } from '@mui/material';
 import { sendEmail } from '@/services/api';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
+import { getParticipantsApi } from '@/services/api/private';
 
 const style = {
   position: 'absolute',
@@ -17,8 +18,11 @@ const style = {
 };
 
 export default function ShareButton({ title = 'Teilen', customerDocumentList }) {
+  const router = useRouter();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [shareModal, setShareModal] = useState(false);
+  const [selectedParticipants, setSelectedParticipants] = useState([]);
+  const [loading, setLoading] = useState(false);
   const handleClick = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
@@ -32,23 +36,36 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
       color: '#006B6E',
       badge: null,
       users: []
-    },
-    {
-      title: 'Immobilien & Bau',
-      color: '#5C6BC0',
-      badge: '',
-      users: [
-        {
-          id: 3,
-          name: 'Immobilienmakler / Verkäufer',
-          role: 'MAKLER',
-          icon: '⚖️',
-          checked: false,
-          documents: 'Erhält 12 fehlende Dokument(e)'
-        }
-      ]
     }
   ]);
+
+  const getParticipantsList = async () => {
+    setLoading(true);
+    try {
+      let res = await getParticipantsApi(router?.query?.id);
+      if (res && res.success) {
+        setSelectedParticipants(res?.data);
+        let sec = [];
+        res?.data.map((item) => {
+          let obj = {
+            title: item.role.toLowerCase(),
+            color: '#006B6E',
+            badge: null,
+            users: []
+          };
+          sec.push(obj);
+        });
+        setSections((prev) => console.log(prev));
+      } else {
+        toast.error('Die Beteiligten konnte nicht abgerufen werden');
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error('Die Beteiligten konnte nicht abgerufen werden');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     const applicants = customerDocumentList.filter((item) => item.type === 'antragsteller');
@@ -60,7 +77,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
     setSections((prev) => {
       const updated = [...prev];
 
-      updated[0] = {
+      updated[0] = {  
         ...updated[0],
         users: [
           {
@@ -72,7 +89,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
             documents: `Erhält ${firstApp?.documentSlots?.length || 0} fehlende Dokument(e)`,
             applicant: 'firstApplicant'
           },
-          {
+          secondApp?.name && {
             id: 2,
             name: secondApp?.name || '',
             role: 'Antragsteller',
@@ -81,12 +98,16 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
             documents: `Erhält ${secondApp?.documentSlots?.length || 0} fehlende Dokument(e)`,
             applicant: 'secondApplicant'
           }
-        ]
+        ].filter(Boolean)
       };
 
       return updated;
     });
   }, [customerDocumentList]);
+
+  useEffect(() => {
+    getParticipantsList();
+  }, []);
 
   return (
     <>
@@ -137,6 +158,11 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
         </Box>
       </Popper>
       <Modal open={shareModal} onClose={() => setShareModal(false)}>
+        {/* {loading && (
+          <Stack direction='"column' justifyContent="center" alignItems={'center'} height={'50vh'}>
+            <CircularProgress size={'18'} />
+          </Stack>
+        )} */}
         <Box sx={style}>
           <RequestDocumentsModal sections={sections} close={setShareModal} />
         </Box>
@@ -173,9 +199,9 @@ function RecipientCard({ item, color, onToggle }) {
           {item.email ? ` · ${item.email}` : ''}
         </div>
 
-        <div className={`${shareModal.recipientDocs} ${item.new ? shareModal.highlightDocs : ''}`}>
+        {/* <div className={`${shareModal.recipientDocs} ${item.new ? shareModal.highlightDocs : ''}`}>
           {item.documents}
-        </div>
+        </div> */}
       </div>
     </label>
   );
