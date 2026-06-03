@@ -1,0 +1,52 @@
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  padding-bottom: 4px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 7px 12px;
+
+  border-radius: 8px;
+  border: 1.5px solid #eeeeee;
+
+  background: #fafafa;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+
+  color: #757575;
+
+  transition: all 0.12s ease;
+}
+
+.active {
+  border-color: #006b6e;
+  background: rgba(0, 107, 110, 0.07);
+  color: #006b6e;
+}
+
+.count {
+  padding: 1px 5px;
+
+  border-radius: 99px;
+
+  background: rgba(0, 107, 110, 0.19);
+
+  color: #006b6e;
+
+  font-size: 9px;
+  font-weight: 800;
+}

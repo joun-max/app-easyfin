@@ -26,6 +26,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import { useAuth } from '@/hooks/useAuth';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 import AdditionalRoles from '../easyDocs/template/AdditionalRoles';
+import EmailTemplateSettings from './EmailTemplateSettings';
 
 function CompanySettings() {
   const dispatch = useDispatch();
@@ -103,7 +104,10 @@ function CompanySettings() {
           <BrandingSettings />
         </Box>
 
-        <Box mt={6} component={Paper} >
+        <Box mt={6} component={Paper}>
+          <EmailTemplateSettings />
+        </Box>
+        <Box mt={6} component={Paper}>
           <AdditionalRoles from="settings" />
         </Box>
 

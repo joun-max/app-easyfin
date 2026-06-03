@@ -1,0 +1,99 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 16px;
+  padding-top: 16px;
+
+  border-top: 1px solid #e0e0e0;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 14px;
+
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+
+  background: transparent;
+
+  color: #616161;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  font-family: inherit;
+}
+
+.pdfButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 14px;
+
+  border: 1.5px solid #1565c0;
+  border-radius: 6px;
+
+  background: #ffffff;
+
+  color: #1565c0;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  font-family: inherit;
+}
+
+.sendButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 8px 18px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #006b6e;
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  font-family: inherit;
+}
+
+.pdfIcon {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: none;
+}
+
+.sendIcon {
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: none;
+}

@@ -1,7 +1,7 @@
 .modal {
   width: 640px;
   max-height: 92vh;
-  overflow-y: auto;
+  /* overflow-y: auto; */
 
   background: #ffffff;
 
@@ -44,30 +44,30 @@
 }
 
 .title {
-  margin: 0 0 2px;
+  margin: 0 0 2px !important;
 
-  font-size: 16px;
-  font-weight: 800;
+  font-size: 16px !important;
+  font-weight: 800 !important;
 
-  color: #212121;
+  color: #212121 !important;
 }
 
 .serviceBadge {
-  display: inline-flex;
+  display: inline-flex !important;
 
-  padding: 2px 7px;
+  padding: 2px 7px !important;
 
-  border-radius: 99px;
+  border-radius: 99px !important;
 
-  background: rgba(0, 107, 110, 0.13);
+  background: rgba(0, 107, 110, 0.13) !important;
 
-  color: #006b6e;
+  color: #006b6e !important;
 
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 10px !important;
+  font-weight: 700 !important;
 
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
 }
 
 .closeBtn {
