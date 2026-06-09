@@ -236,6 +236,11 @@ const navigation = () => {
           exact: true
         },
         {
+          title: 'Mail-templates',
+          path: '/settings/company/mail-templates',
+          exact: true
+        },
+        {
           title: 'Email inbox',
           path: '/settings/smtp'
         },

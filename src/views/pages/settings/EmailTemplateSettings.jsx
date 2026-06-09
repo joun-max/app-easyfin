@@ -1,12 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import styles from '@/styles/components/EmailTemplateBuilderl.module.css'
+import { useRef, useState } from 'react';
+import styles from '@/styles/components/EmailTemplateBuilderl.module.css';
+import Translations from '@/layouts/components/Translations';
+import { Button, FormControl, TextField, Typography } from '@mui/material';
+import MuiModal from '@/views/components/molecules/MuiModal';
 
 const AVAILABLE_VARIABLES = [
   {
-    key: 'customerName',
-    label: 'Customer Name'
+    key: 'UserName',
+    label: 'Email Send to'
   },
   {
     key: 'advisorName',
@@ -14,7 +17,7 @@ const AVAILABLE_VARIABLES = [
   },
   {
     key: 'portalLink',
-    label: 'Portal Link'
+    label: 'EasyDocs Portal Link'
   },
   {
     key: 'caseId',
@@ -23,29 +26,45 @@ const AVAILABLE_VARIABLES = [
   {
     key: 'documentList',
     label: 'Document List'
-  },
-  {
-    key: 'propertyAddress',
-    label: 'Property Address'
   }
 ];
 
-export default function EmailTemplateSettings() {
-  const [template, setTemplate] = useState({
-    name: '',
-    subject: '',
-    body: ''
-  });
-
+export default function EmailTemplateSettings({ formik, template }) {
+  const [preview, setPreview] = useState(false);
   const [cursorTarget, setCursorTarget] = useState('body');
 
-  const insertVariable = (key) => {
-    const variable = `{{${key}}}`;
+  // const insertVariable = (key) => {
+  //   const variable = `{{${key}}}`;
 
-    setTemplate((prev) => ({
-      ...prev,
-      [cursorTarget]: prev[cursorTarget] + variable
-    }));
+  //   const currentValue = formik.values[cursorTarget] || '';
+
+  //   formik.setFieldValue(cursorTarget, currentValue + variable);
+  // };
+
+  const bodyRef = useRef(null);
+
+  const insertVariable = (variable) => {
+    const textarea = bodyRef.current;
+
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+
+    const end = textarea.selectionEnd;
+
+    const value = formik.values.body || '';
+
+    const newValue = value.substring(0, start) + variable + value.substring(end);
+
+    formik.setFieldValue('body', newValue);
+
+    setTimeout(() => {
+      textarea.focus();
+
+      const cursorPos = start + variable.length;
+
+      textarea.setSelectionRange(cursorPos, cursorPos);
+    }, 0);
   };
 
   return (
@@ -53,54 +72,43 @@ export default function EmailTemplateSettings() {
       {/* LEFT */}
 
       <div className={styles.editor}>
-        <div className={styles.card}>
-          <label className={styles.label}>Template Name</label>
+        <div>
+          <FormControl fullWidth>
+            <Typography as="label" className="form-label">
+              <Translations text="COMMON.SUBJECT" />
+            </Typography>
 
-          <input
-            className={styles.input}
-            value={template.name}
-            onChange={(e) =>
-              setTemplate({
-                ...template,
-                name: e.target.value
-              })
-            }
-          />
+            <TextField
+              fullWidth
+              size="small"
+              name="subject"
+              value={formik.values?.subject}
+              onChange={formik.handleChange}
+              error={formik.touched.subject && Boolean(formik.errors.subject)}
+              helperText={formik.touched.subject && formik.errors.subject}
+            />
+          </FormControl>
         </div>
 
-        <div className={styles.card}>
-          <label className={styles.label}>Subject</label>
-
-          <input
-            className={styles.input}
-            value={template.subject}
-            onFocus={() => setCursorTarget('subject')}
-            onChange={(e) =>
-              setTemplate({
-                ...template,
-                subject: e.target.value
-              })
-            }
-          />
-        </div>
-
-        <div className={styles.card}>
-          <label className={styles.label}>Email Body</label>
-
-          <textarea
-            rows={14}
-            className={styles.textarea}
-            value={template.body}
-            onFocus={() => setCursorTarget('body')}
-            onChange={(e) =>
-              setTemplate({
-                ...template,
-                body: e.target.value
-              })
-            }
-          />
-
-          <div className={styles.counter}>{template.body.length}/5000</div>
+        <div>
+          <FormControl fullWidth>
+            <Typography as="label" className="form-label">
+              <Translations text="COMMON.BODY" />
+            </Typography>
+            <TextField
+              multiline
+              rows={14}
+              name="body"
+              inputRef={bodyRef}
+              className={styles.input}
+              onFocus={() => setCursorTarget('body')}
+              value={formik.values.body}
+              onChange={formik.handleChange}
+              error={formik.touched.body && Boolean(formik.errors.body)}
+              helperText={formik.touched.body && formik.errors.body}
+            />
+          </FormControl>
+          <div className={styles.counter}>{formik.values.body.length}/5000</div>
         </div>
       </div>
 
@@ -108,34 +116,52 @@ export default function EmailTemplateSettings() {
 
       <div className={styles.sidebar}>
         <div className={styles.card}>
-          <h3 className={styles.heading}>Available Variables</h3>
+          <Typography as="h3" className={styles.heading}>
+            Available Variables
+          </Typography>
 
           {AVAILABLE_VARIABLES.map((item) => (
-            <button
+            <Button
+              fullWidth
+              variant="outlined"
               key={item.key}
-              className={styles.variable}
-              onClick={() => insertVariable(item.key)}>
+              sx={{ marginBottom: '12px', justifyContent: 'space-between' }}
+              onClick={() => insertVariable(`{{${item.key}}}`)}>
               <span>{item.label}</span>
 
               <code>{`{{${item.key}}}`}</code>
-            </button>
+            </Button>
           ))}
         </div>
 
+        <Button variant="outlined" onClick={() => setPreview(true)}>
+          Preview
+        </Button>
         {/* <TemplatePreview template={template} /> */}
       </div>
+      <MuiModal open={preview} close={() => setPreview(false)} title={'Preview'}>
+        <TemplatePreview template={template} />
+      </MuiModal>
     </div>
   );
 }
 
 function TemplatePreview({ template }) {
   const previewData = {
-    customerName: 'Jane Smith',
+    UserName: 'Jane Smith',
     advisorName: 'John Doe',
-    caseId: 'EF-10001',
-    portalLink: 'https://easyfin24.de/portal/123',
+    caseId: '10001',
+    portalLink:
+      '<a href="https://easyfin24.de/portal/123" className="primary_btn" style="background:#1a83cb;padding:5px 16px;color:#fff;border-radius:5px;font-size:15px;font-wight:500;">Upload document</a>',
     propertyAddress: 'Wingertsau 15',
-    documentList: 'Passport, Salary Slip'
+    documentList: `
+    <ul>
+    <li>Bauplan, Grundriss </li>
+    <li>Energieausweis </li>
+    <li>Notarieller Immobilien-Kaufvertrag </li>
+    <li>Finanzierungsvorschlag </li>
+    </ul>
+    `
   };
 
   const compile = (text = '') =>
@@ -143,11 +169,14 @@ function TemplatePreview({ template }) {
 
   return (
     <div className={styles.card}>
-      <h3 className={styles.heading}>Live Preview</h3>
-
       <div className={styles.previewSubject}>{compile(template.subject)}</div>
 
-      <pre className={styles.previewBody}>{compile(template.body)}</pre>
+      <div
+        className={styles.previewBody}
+        dangerouslySetInnerHTML={{
+          __html: compile(template.body)
+        }}
+      />
     </div>
   );
 }

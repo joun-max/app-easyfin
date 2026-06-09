@@ -15,7 +15,7 @@ const style = {
   top: '50%',
   left: '50%',
   transform: 'translate(-50%, -50%)',
-  width: 400,
+  width: '60%',
   boxShadow: 24
 };
 
@@ -70,7 +70,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
           let userObj = {
             id: item?._id,
             name: item?.name || '',
-            role: companyUserEnum[item?.role],
+            role: item?.role,
             uniqueId: item?.uniqueId,
             icon:
               item?.role === 'NOTER' || item?.role === 'LAWYER'
@@ -402,7 +402,11 @@ function RequestDocumentsModal({ sections, close, customerDocumentList }) {
         </div>
       )}
       {step === 2 && (
-        <RequestDocumentsReview sections={groups} customerDocumentList={customerDocumentList} />
+        <RequestDocumentsReview
+          sections={groups}
+          customerDocumentList={customerDocumentList}
+          back={handleStepChange}
+        />
       )}
     </div>
   );

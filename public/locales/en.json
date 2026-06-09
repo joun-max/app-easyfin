@@ -262,7 +262,11 @@
     "DE_ACTIVATE": "De-activate",
     "ACTIVATE": "Activate",
     "ADD_MORE_INVITES": "Add more invites",
-    "INVITE_PARTNER": "Invite Partner"
+    "INVITE_PARTNER": "Invite Partner",
+    "SUBJECT": "Subject",
+    "BODY": "Body",
+    "EMAIL_TYPE": "Type",
+    "S_NO": "S.No."
   },
   "EASY_BAUFI": {
     "UNBEARBEITETER_LEAD": "Unprocessed Lead",
@@ -334,7 +338,8 @@
     "ONLY_0_TO_100": "must be between 0 to 100",
     "BANK_UNNIQUE": "Banks should be unique",
     "INVALID_JSON_FORMAT": "Ungültiges JSON-Format",
-    "ATLEAT_ONE_INVITE": "At least one invite is required"
+    "ATLEAT_ONE_INVITE": "At least one invite is required",
+    "MAX_WORD_5000": "Maximum 5000 characters allowed"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "Mail sent successfully",

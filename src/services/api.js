@@ -817,6 +817,33 @@ export const sendEmail = async (caseid, data) => {
   }
 };
 
+export const sendEmailViaTemplate = async (caseid, data) => {
+  try {
+    const response = await api.post(`/documents/${caseid}/sent-mail-notification`, data, {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${LocalServices.getServices('token')}`
+      }
+    });
+
+    return {
+      data: response.data,
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
 // Fetch bank document list of caseID
 export const fetchBankDocumentsList = async (caseid, data) => {
   let url;
@@ -883,7 +910,7 @@ export const postBankDocumentsStatus = async (offerId, data) => {
   }
 };
 
-// Mover uploaded documents to diffrent slots
+// Mover uploaded documents to diffrent slots   084669595
 export const moveDocument = async (type, data) => {
   let url;
   if (type === 'slot') {

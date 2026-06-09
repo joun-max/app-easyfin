@@ -105,9 +105,6 @@ function CompanySettings() {
         </Box>
 
         <Box mt={6} component={Paper}>
-          <EmailTemplateSettings />
-        </Box>
-        <Box mt={6} component={Paper}>
           <AdditionalRoles from="settings" />
         </Box>
 
