@@ -248,8 +248,8 @@ const DocumentManagement = () => {
                 </div>
                 <div>
                   <Text size="sm" fw={500}>
-                    {customerDetails?.profileId?.data?.firstName || ''}{' '}
-                    {customerDetails?.profileId?.data?.lastName || ''}
+                    {customerDetails?.firstApplicant?.firstName || ''}{' '}
+                    {customerDetails?.firstApplicant?.lastName || ''}
                   </Text>
                 </div>
                 <div style={{ margin: '0 0 0 24px' }}>

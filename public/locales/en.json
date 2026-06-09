@@ -1708,6 +1708,7 @@
     "PLACEHOLDER": "Search by case ID or name",
     "REQUESTED": "requested",
     "EMTY_ARCHIVE_CONFIRM_TITLE": "Are you sure you want to delete?",
-    "EMTY_ARCHIVE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?"
+    "EMTY_ARCHIVE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?",
+    "BACK_TO_CASE": "Back to case"
   }
 }
