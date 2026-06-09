@@ -1730,6 +1730,7 @@
       "FUNTION_ROLE": "Funktion / Rolle",
       "SHORT_CODE": "Kürzel (3 Zeichen)",
       "EXPL": "z.B. Gutachter"
-    }
+    },
+    "BACK_TO_CASE":"Zurück zum Fall"
   }
 }

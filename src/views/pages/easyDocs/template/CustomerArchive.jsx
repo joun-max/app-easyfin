@@ -139,7 +139,7 @@ const ArchiveSection = ({
         <div className="section-content">
           {documents.map((doc, index) => {
             // console.log('DOC_LOOP', doc);
-            console.log(doc?.id === activeDoc?.id);
+
             return (
               <DocumentCard
                 key={index}
@@ -218,6 +218,7 @@ const sections = [
 export default function CustomerArchive({ customerDocumentList }) {
   const [loading, setLoading] = useState(true);
   const [documents, setDocuments] = useState([]);
+  const [secondApplicantDocuments, setSecondApplicantDocuments] = useState([]);
   const customerDetails = useSelector((state) => state.document.customerDetails);
   const [activeDoc, setActiveDoc] = useState(null);
   const [open, setOpen] = useState(false);
@@ -286,7 +287,7 @@ export default function CustomerArchive({ customerDocumentList }) {
 
   const getDocuments = async () => {
     try {
-      let res = await getCustomerDocument(customerDetails?.profileId?._id);
+      let res = await getCustomerDocument(customerDetails?.firstApplicant?.profileId);
       if (res && res.success) {
         let groupedDocuments = groupDocuments(res.data || []);
 
@@ -294,6 +295,17 @@ export default function CustomerArchive({ customerDocumentList }) {
         // setDocuments(res?.data);
       } else {
         toast.error('Failed to fetch documents');
+      }
+      if (customerDetails?.secondApplicant?.profileId) {
+        let res = await getCustomerDocument(customerDetails?.secondApplicant?.profileId);
+        if (res && res.success) {
+          let groupedDocuments = groupDocuments(res.data || []);
+
+          setSecondApplicantDocuments(groupedDocuments);
+          // setDocuments(res?.data);
+        } else {
+          toast.error('Failed to fetch documents');
+        }
       }
     } catch (error) {
       console.log(error);
@@ -317,7 +329,7 @@ export default function CustomerArchive({ customerDocumentList }) {
   };
 
   useEffect(() => {
-    if (customerDetails?.profileId?._id) {
+    if (customerDetails?.firstApplicant?.profileId) {
       getDocuments();
     }
   }, []);
@@ -332,25 +344,65 @@ export default function CustomerArchive({ customerDocumentList }) {
 
       <div className="archive-body">
         {loading && <SkeletonLoader />}
+        {!loading && (
+          <Box sx={{}}>
+            <Typography as="p" variant="label2" textTransform={'capitalize'} mb={1}>
+              {customerDetails?.firstApplicant?.firstName || ''}{' '}
+              {customerDetails?.firstApplicant?.lastName || ''}
+            </Typography>
+            {documents.map((section, index) => {
+              return (
+                <ArchiveSection
+                  key={index}
+                  title={section.title}
+                  count={section?.count}
+                  expanded={section.expanded}
+                  documents={section?.documents}
+                  handleExpand={expandHandler}
+                  index={index}
+                  customerDocumentList={customerDocumentList}
+                  handleClose={handleClose}
+                  handleOpen={handleOpen}
+                  handleDocuSelection={handleDocuSelection}
+                  activeDoc={activeDoc}
+                />
+              );
+            })}
+          </Box>
+        )}
+
+        {/* Second applicant document */}
+
         {!loading &&
-          documents.map((section, index) => {
-            return (
-              <ArchiveSection
-                key={index}
-                title={section.title}
-                count={section?.count}
-                expanded={section.expanded}
-                documents={section?.documents}
-                handleExpand={expandHandler}
-                index={index}
-                customerDocumentList={customerDocumentList}
-                handleClose={handleClose}
-                handleOpen={handleOpen}
-                handleDocuSelection={handleDocuSelection}
-                activeDoc={activeDoc}
-              />
-            );
-          })}
+          customerDetails?.secondApplicant?.profileId &&
+          secondApplicantDocuments &&
+          Array.isArray(secondApplicantDocuments) &&
+          secondApplicantDocuments.length > 0 && (
+            <Box sx={{ mt: 4 }}>
+              <Typography as="p" variant="label2" textTransform={'capitalize'} mb={1}>
+                {customerDetails?.secondApplicant?.firstName || ''}{' '}
+                {customerDetails?.secondApplicant?.lastName || ''}
+              </Typography>
+              {secondApplicantDocuments.map((section, index) => {
+                return (
+                  <ArchiveSection
+                    key={index}
+                    title={section.title}
+                    count={section?.count}
+                    expanded={section.expanded}
+                    documents={section?.documents}
+                    handleExpand={expandHandler}
+                    index={index}
+                    customerDocumentList={customerDocumentList}
+                    handleClose={handleClose}
+                    handleOpen={handleOpen}
+                    handleDocuSelection={handleDocuSelection}
+                    activeDoc={activeDoc}
+                  />
+                );
+              })}
+            </Box>
+          )}
       </div>
       <Modal open={open} onClose={handleClose}>
         <Box sx={style} className="archive-modal">
@@ -403,8 +455,6 @@ const InfoAlert = () => {
     </div>
   );
 };
-
-
 
 const ArchiveToEasyDocsModal = ({ onClose, customerDocumentList, activeDoc }) => {
   const { t } = useTranslation();

@@ -1730,6 +1730,7 @@
       "FUNTION_ROLE": "Function / Role",
       "SHORT_CODE": "Abbreviation (3 characters)",
       "EXPL": "e.g., expert"
-    }
+    },
+    "BACK_TO_CASE": "Back to case"
   }
 }

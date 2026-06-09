@@ -13,6 +13,8 @@ import MuiModal from '@/views/components/molecules/MuiModal';
 import ModalWithoutHeader from '@/views/components/molecules/ModalWithoutHeader';
 import AdditionalRoles from './AdditionalRoles';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
+import Translations from '@/layouts/components/Translations';
+import Link from 'next/link';
 
 function OutletHeader({
   offerLoading,
@@ -38,6 +40,7 @@ function OutletHeader({
       let res = await getCustomerData(id);
       if (res && res?.data?.success && !res?.data?.error) {
         // setCustomerDetails(res?.data?.data);
+
         dispatch(setCustomerDetails(res?.data?.data));
       } else {
         toast.error(res?.data?.error?.message || 'Failed to upload files');
@@ -86,6 +89,10 @@ function OutletHeader({
     fetchCustomerDetails();
   }, [router]);
 
+  const bactTocase = () => {
+    router.push(`/easybaufi/${id}`);
+  };
+
   return (
     <Box>
       <Box className="header_main-flex">
@@ -109,10 +116,39 @@ function OutletHeader({
                     d="m9 18l6-6l-6-6"></path>
                 </svg>
               </Typography>
-              <Typography as="p" variant="label3" sx={{ fontSize: '13px' }}>
-                {customerDetails?.profileId?.data?.firstName || ''}{' '}
-                {customerDetails?.profileId?.data?.lastName || ''}
-              </Typography>
+              <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 1 }}>
+                <Link href={`/customers/${customerDetails?.firstApplicant?.profileId}/overview`}>
+                  <Typography
+                    as="p"
+                    variant="label3"
+                    color={'primary'}
+                    sx={{ fontSize: '13px', textTransform: 'capitalize' }}>
+                    {customerDetails?.firstApplicant?.firstName || ''}{' '}
+                    {customerDetails?.firstApplicant?.lastName || ''}
+                  </Typography>
+                </Link>
+                {customerDetails?.secondApplicant?.firstName && (
+                  <>
+                    <Typography
+                      as="p"
+                      variant="label3"
+                      sx={{ fontSize: '13px', textTransform: 'capitalize' }}>
+                      |
+                    </Typography>
+                    <Link
+                      href={`/customers/${customerDetails?.secondApplicant?.profileId}/overview`}>
+                      <Typography
+                        as="p"
+                        color={'primary'}
+                        variant="label3"
+                        sx={{ fontSize: '13px' }}>
+                        {customerDetails?.secondApplicant?.firstName || ''}{' '}
+                        {customerDetails?.secondApplicant?.lastName || ''}
+                      </Typography>
+                    </Link>
+                  </>
+                )}
+              </Box>
             </Stack>
           </Box>
           <Box>
@@ -187,6 +223,10 @@ function OutletHeader({
               </svg>
             )}
             Zip
+          </button>
+
+          <button className="zip_btn" onClick={bactTocase}>
+            <Translations text="EASY_DOCS.BACK_TO_CASE" />
           </button>
         </Box>
       </Box>

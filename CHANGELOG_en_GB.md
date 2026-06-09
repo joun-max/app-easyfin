@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.31\] - 2026-06-09
+
+### fixed
+
+- Easydocs back to easybaufi details page button added.
+- customer profile link added.
+- second applicant document fetch 
+
+---
 ## \[1.0.30\] - 2026-06-01
 
 ### fixed
