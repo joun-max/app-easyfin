@@ -62,17 +62,26 @@ function CompanyUserForm({ formik, close, saveLoading, from }) {
           {/* Form */}
           <div style={{ flexGrow: 1 }}>
             <div className={styles.grid}>
-              <div className={styles.fullWidth}>
-                <FormField
-                  label="Name *"
-                  placeholder="Max Mustermann"
-                  name="name"
-                  value={formik.values.name}
-                  onChange={formik.handleChange}
-                  error={formik.touched.name && Boolean(formik.errors.name)}
-                  errorMessage={formik.touched.name && formik.errors.name}
-                />
-              </div>
+              {/* <div className={styles.fullWidth}> */}
+              <FormField
+                label="First name"
+                placeholder="Max"
+                name="firstName"
+                value={formik.values.firstName}
+                onChange={formik.handleChange}
+                error={formik.touched.firstName && Boolean(formik.errors.firstName)}
+                errorMessage={formik.touched.firstName && formik.errors.firstName}
+              />
+              <FormField
+                label="Last name"
+                placeholder="Mustermann"
+                name="lastName"
+                value={formik.values.lastName}
+                onChange={formik.handleChange}
+                error={formik.touched.lastName && Boolean(formik.errors.lastName)}
+                errorMessage={formik.touched.lastName && formik.errors.lastName}
+              />
+              {/* </div> */}
 
               <FormControl
                 className={styles.field}

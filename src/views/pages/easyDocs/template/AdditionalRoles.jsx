@@ -115,7 +115,8 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
 
   const formik = useFormik({
     initialValues: {
-      name: activeEditparticipants?.name || '',
+      firstName: activeEditparticipants?.firstName || '',
+      lastName: activeEditparticipants?.lastName || '',
       role: activeEditparticipants?.role || '',
       email: activeEditparticipants?.email || '',
       phone: activeEditparticipants?.phone || '',
@@ -147,7 +148,8 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
   };
 
   useEffect(() => {
-    formik.setFieldValue('name', activeEditparticipants?.name);
+    formik.setFieldValue('firstName', activeEditparticipants?.firstName);
+    formik.setFieldValue('lastName', activeEditparticipants?.lastName);
     formik.setFieldValue('role', activeEditparticipants?.role);
     formik.setFieldValue('email', activeEditparticipants?.email);
     formik.setFieldValue('phone', activeEditparticipants?.phone);
@@ -157,7 +159,8 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
   const onSubmit = async (values) => {
     try {
       setSaveLoading(true);
-      let res = await createCompanyUserApi(values);
+      let fullName = values?.firstName + ' ' + values?.lastName;
+      let res = await createCompanyUserApi({ ...values, name: fullName });
       if (res && res.success) {
         console.log(res?.data);
         setParticipants((prev) => [...prev, res.data]);
