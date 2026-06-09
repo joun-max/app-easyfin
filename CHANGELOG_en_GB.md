@@ -18,6 +18,7 @@ this file.
 ### fixed
 
 - Easydocs customer document section according bug fix
+- Easy docs customer with no document UI added.
 
 ---
 
