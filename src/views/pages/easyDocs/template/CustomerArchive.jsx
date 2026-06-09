@@ -327,6 +327,18 @@ export default function CustomerArchive({ customerDocumentList }) {
       )
     );
   };
+  const expandSecHandler = (i) => {
+    setSecondApplicantDocuments((prev) =>
+      prev.map((item, index) =>
+        index === i
+          ? {
+              ...item,
+              expanded: !item.expanded
+            }
+          : item
+      )
+    );
+  };
 
   useEffect(() => {
     if (customerDetails?.firstApplicant?.profileId) {
@@ -391,7 +403,7 @@ export default function CustomerArchive({ customerDocumentList }) {
                     count={section?.count}
                     expanded={section.expanded}
                     documents={section?.documents}
-                    handleExpand={expandHandler}
+                    handleExpand={expandSecHandler}
                     index={index}
                     customerDocumentList={customerDocumentList}
                     handleClose={handleClose}
