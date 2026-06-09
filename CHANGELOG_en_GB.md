@@ -13,20 +13,29 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.32\] - 2026-06-09
+
+### fixed
+
+- Easydocs customer document section according bug fix
+
+---
+
 ## \[1.0.31\] - 2026-06-09
 
 ### fixed
 
 - Easydocs back to easybaufi details page button added.
 - customer profile link added.
-- second applicant document fetch 
+- second applicant document fetch
 
 ---
+
 ## \[1.0.30\] - 2026-06-01
 
 ### fixed
 
-- Overview default mediator fix, on edit 
+- Overview default mediator fix, on edit
 - import applicatant relation default added
 - relationship user profile name fetch change.
 - AWS signed url file upload axios instance changed
