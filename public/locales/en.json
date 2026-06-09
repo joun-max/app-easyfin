@@ -1731,6 +1731,7 @@
       "SHORT_CODE": "Abbreviation (3 characters)",
       "EXPL": "e.g., expert"
     },
-    "BACK_TO_CASE": "Back to case"
+    "BACK_TO_CASE": "Back to case",
+    "NO_DOCUMENTS": "No Documents"
   }
 }

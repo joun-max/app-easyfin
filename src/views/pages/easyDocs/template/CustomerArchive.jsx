@@ -362,6 +362,13 @@ export default function CustomerArchive({ customerDocumentList }) {
               {customerDetails?.firstApplicant?.firstName || ''}{' '}
               {customerDetails?.firstApplicant?.lastName || ''}
             </Typography>
+            {Array.isArray(documents) && documents.length === 0 && (
+              <Box className="section-header">
+                <Typography as="p" variant="label5">
+                  <Translations text="EASY_DOCS.NO_DOCUMENTS" />
+                </Typography>
+              </Box>
+            )}
             {documents.map((section, index) => {
               return (
                 <ArchiveSection
@@ -385,6 +392,25 @@ export default function CustomerArchive({ customerDocumentList }) {
 
         {/* Second applicant document */}
 
+        {!loading &&
+          customerDetails?.secondApplicant?.profileId &&
+          secondApplicantDocuments &&
+          Array.isArray(secondApplicantDocuments) &&
+          secondApplicantDocuments.length === 0 && (
+            <Box sx={{ mt: 4 }}>
+              <Typography as="p" variant="label2" textTransform={'capitalize'} mb={1}>
+                {customerDetails?.secondApplicant?.firstName || ''}{' '}
+                {customerDetails?.secondApplicant?.lastName || ''}
+              </Typography>
+              {Array.isArray(secondApplicantDocuments) && secondApplicantDocuments.length === 0 && (
+                <Box className="section-header">
+                  <Typography as="p" variant="label5">
+                    <Translations text="EASY_DOCS.NO_DOCUMENTS" />
+                  </Typography>
+                </Box>
+              )}
+            </Box>
+          )}
         {!loading &&
           customerDetails?.secondApplicant?.profileId &&
           secondApplicantDocuments &&

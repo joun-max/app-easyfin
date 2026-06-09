@@ -1731,6 +1731,7 @@
       "SHORT_CODE": "Kürzel (3 Zeichen)",
       "EXPL": "z.B. Gutachter"
     },
-    "BACK_TO_CASE":"Zurück zum Fall"
+    "BACK_TO_CASE":"Zurück zum Fall",
+    "NO_DOCUMENTS": "Keine Dokumente"
   }
 }
