@@ -279,6 +279,7 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                             if (activeDocumetSlot?.id === doc?.id) return null;
                             return (
                               <Box
+                                key={doc?.id}
                                 className={
                                   moveInto === doc?.id ? 'active_slot active' : 'active_slot'
                                 }

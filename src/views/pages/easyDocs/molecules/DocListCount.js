@@ -4,6 +4,7 @@ import Translations from '@/layouts/components/Translations';
 import { useDispatch, useSelector } from 'react-redux';
 import { setDocListCount } from '@/redux/slices/documentSlice';
 import ShareButton from './ShareDoc';
+import ErrorBoundary from '@/services/ErrorBoundary';
 
 export default function DocListCount({ customerDocumentList }) {
   const [loading, setLoading] = useState(true);
@@ -69,7 +70,9 @@ export default function DocListCount({ customerDocumentList }) {
               </Typography>
             </Box>
             <Box>
-              <ShareButton customerDocumentList={customerDocumentList} />
+              <ErrorBoundary>
+                <ShareButton customerDocumentList={customerDocumentList} />
+              </ErrorBoundary>
             </Box>
           </Stack>
         )}

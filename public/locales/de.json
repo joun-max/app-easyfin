@@ -261,7 +261,11 @@
     "DE_ACTIVATE": "Deaktiviert",
     "ACTIVATE": "Aktivieren",
     "ADD_MORE_INVITES": " Weitere Einladungen hinzufügen",
-    "INVITE_PARTNER": "Partner einladen"
+    "INVITE_PARTNER": "Partner einladen",
+    "SUBJECT": "Betreff",
+    "BODY": "E-Mail-Text",
+    "EMAIL_TYPE": "Typ",
+    "S_NO": "Nr."
   },
   "INVITES": {
     "EDIT": "Bearbeiten",
@@ -333,7 +337,8 @@
     "ONLY_0_TO_100": "muss zwischen 0 und 100 liegen",
     "BANK_UNNIQUE": "Banken sollten eindeutig sein",
     "INVALID_JSON_FORMAT": "Ungültiges JSON-Format",
-    "ATLEAT_ONE_INVITE": "Es ist mindestens eine Einladung erforderlich"
+    "ATLEAT_ONE_INVITE": "Es ist mindestens eine Einladung erforderlich",
+    "MAX_WORD_5000": "Maximal 5000 Zeichen erlaubt"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "E-Mail erfolgreich gesendet",
@@ -1709,6 +1714,24 @@
     "REQUESTED": "angeforderte",
     "EMTY_ARCHIVE_CONFIRM_TITLE": "Sind Sie sicher, dass Sie löschen wollen?",
     "EMTY_ARCHIVE_CONFIRM_CONTENT": "Einmal gelöscht, können Sie dies nicht mehr rückgängig machen. Möchten Sie fortfahren?",
+    "COMPANY_USER": {
+      "NOTER": "Notar",
+      "LAWYER": "Anwalt",
+      "MAKLER": "Immobilienmakler",
+      "TAX_EDITOR": "Steuerberater",
+      "ARCHITECT": "Architekt",
+      "APPLICANT": "Antragsteller",
+      "TITLE": "Sonstige Beteiligte",
+      "TITLE_2": "Unternehmensnutzer",
+      "SUBTITLE": "Personen verwalten · erscheinen in Kommentar-Sichtbarkeit",
+      "EMPTY_TITLE": "Noch keine Beteiligten angelegt",
+      "EMPTY_SUBTITLE": "Füge Personen hinzu, die Kommentare sehen sollen",
+      "ADD_PARTICIPANT": "Beteiligten hinzufügen",
+      "ADD_NEW_PARTICIPANTS": "Neuen Beteiligten hinzufügen",
+      "FUNTION_ROLE": "Funktion / Rolle",
+      "SHORT_CODE": "Kürzel (3 Zeichen)",
+      "EXPL": "z.B. Gutachter"
+    },
     "BACK_TO_CASE": "Zurück zum Fall",
     "NO_DOCUMENTS": "Keine Dokumente"
   }

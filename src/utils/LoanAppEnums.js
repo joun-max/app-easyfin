@@ -4505,3 +4505,12 @@ export const financinfNeedEnumName = {
   MODERNISIEREN: <Translations text="EASYCREDIT.PURPOSE_MODERNIZATION" />,
   FREIE_VERWENDUNG: <Translations text="EASYCREDIT.PURPOSE_FREE_USE" />
 };
+
+export const companyUserEnum = {
+  APPLICANT: <Translations text="EASY_DOCS.COMPANY_USER.APPLICANT" />,
+  NOTER: <Translations text="EASY_DOCS.COMPANY_USER.NOTER" />,
+  MAKLER: <Translations text="EASY_DOCS.COMPANY_USER.MAKLER" />,
+  LAWYER: <Translations text="EASY_DOCS.COMPANY_USER.LAWYER" />,
+  TAX_EDITOR: <Translations text="EASY_DOCS.COMPANY_USER.TAX_EDITOR" />,
+  ARCHITECT: <Translations text="EASY_DOCS.COMPANY_USER.ARCHITECT" />
+};

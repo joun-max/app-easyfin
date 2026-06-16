@@ -3,66 +3,181 @@ export const categories = [
     type: 'antragsteller',
     name: 'Antragsteller',
     presets: [
-      { id: 'Anmeldebestaetigung', name: 'Anmeldebestätigung Meldeamt' },
-      { id: 'Unterlage_Arbeitgeber', name: 'Arbeitgeber Unterlagen' },
-      { id: 'Ausweis', name: 'Ausweisdokument, Reisepass' },
+      {
+        id: 'Anmeldebestaetigung',
+        name: 'Anmeldebestätigung Meldeamt',
+        role: ''
+      },
+      {
+        id: 'Unterlage_Arbeitgeber',
+        name: 'Arbeitgeber Unterlagen',
+        role: ''
+      },
+      {
+        id: 'Ausweis',
+        name: 'Ausweisdokument, Reisepass',
+        role: ''
+      },
       {
         id: 'Darlehensantrag',
-        name: 'Immobiliendarlehens-Antrag oder -Vertrag'
+        name: 'Immobiliendarlehens-Antrag oder -Vertrag',
+        role: ''
       },
       {
         id: 'Bauspar_Jahreskontoauszug',
-        name: 'Jahreskontoauszug zum Bausparvertrag'
+        name: 'Jahreskontoauszug zum Bausparvertrag',
+        role: ''
       },
-
-      { id: 'BWA', name: 'BWA, Bilanz, GuV' },
-      { id: 'Ehevertrag', name: 'Ehevertrag' },
-      { id: 'Einkommensteuer', name: 'Einkommensteuer' },
-      { id: 'Einkommensteuerbescheid', name: 'Einkommensteuerbescheid' },
-      { id: 'Elterngeldbescheid', name: 'Elterngeldbescheid' },
-      { id: 'Eroeffnung_Girokonto', name: 'Eröffnung Girokonto' },
-      { id: 'Foerderdarlehen', name: 'Förderdarlehen, -Antrag, -Zusage' },
-      { id: 'Anschriftenaenderung', name: 'Formular Anschriftenänderung' },
-      { id: 'Legitimationspruefung', name: 'Formular Legitimationsprüfung' },
+      {
+        id: 'BWA',
+        name: 'BWA, Bilanz, GuV',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Ehevertrag',
+        name: 'Ehevertrag',
+        role: ['LAWYER', 'NOTER']
+      },
+      {
+        id: 'Einkommensteuer',
+        name: 'Einkommensteuer',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Einkommensteuerbescheid',
+        name: 'Einkommensteuerbescheid',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Elterngeldbescheid',
+        name: 'Elterngeldbescheid',
+        role: ''
+      },
+      {
+        id: 'Eroeffnung_Girokonto',
+        name: 'Eröffnung Girokonto',
+        role: ''
+      },
+      {
+        id: 'Foerderdarlehen',
+        name: 'Förderdarlehen, -Antrag, -Zusage',
+        role: ''
+      },
+      {
+        id: 'Anschriftenaenderung',
+        name: 'Formular Anschriftenänderung',
+        role: ''
+      },
+      {
+        id: 'Legitimationspruefung',
+        name: 'Formular Legitimationsprüfung',
+        role: ''
+      },
       {
         id: 'Kontoauszug',
-        name: 'Kontoauszug, Finanzstatus, Eigenkapital'
+        name: 'Kontoauszug, Finanzstatus, Eigenkapital',
+        role: ''
       },
       {
         id: 'Krankenversicherungsnachweis',
-        name: 'Krankenversicherungsnachweis'
+        name: 'Krankenversicherungsnachweis',
+        role: ''
       },
-      { id: 'Inkasso', name: 'Kündigung, Forderung' },
+      {
+        id: 'Inkasso',
+        name: 'Kündigung, Forderung',
+        role: ['LAWYER']
+      },
       {
         id: 'Gehaltsabrechnung',
-        name: 'Lohn/Gehaltsabrechnung'
+        name: 'Lohn/Gehaltsabrechnung',
+        role: ''
       },
-      { id: 'Grunderwerbsteuer', name: 'Grunderwerbsteuer, Grundsteuer' },
+      {
+        id: 'Grunderwerbsteuer',
+        name: 'Grunderwerbsteuer, Grundsteuer',
+        role: ''
+      },
       {
         id: 'Lohnsteuerbescheinigung',
-        name: 'Lohnsteuerbescheinigung'
+        name: 'Lohnsteuerbescheinigung',
+        role: ''
       },
-      { id: 'Mietvertrag', name: 'Mietvertrag' },
+      {
+        id: 'Mietvertrag',
+        name: 'Mietvertrag',
+        role: ''
+      },
       {
         id: 'Bausparantrag',
-        name: 'Neuer Bausparantrag'
+        name: 'Neuer Bausparantrag',
+        role: ''
       },
-      { id: 'Nachrangdarlehen', name: 'Privatdarlehen, -Antrag, -Zusage' },
-      { id: 'Altersvorsorge', name: 'Private oder betriebliche Altersvorsorge' },
-      { id: 'Ratenschutzversicherung', name: 'Ratenschutz-, Restschuldversicherung' },
+      {
+        id: 'Nachrangdarlehen',
+        name: 'Privatdarlehen, -Antrag, -Zusage',
+        role: ''
+      },
+      {
+        id: 'Altersvorsorge',
+        name: 'Private oder betriebliche Altersvorsorge',
+        role: ''
+      },
+      {
+        id: 'Ratenschutzversicherung',
+        name: 'Ratenschutz-, Restschuldversicherung',
+        role: ''
+      },
       {
         id: 'Rentenbescheid',
-        name: 'Rentenbescheid'
+        name: 'Rentenbescheid',
+        role: ''
       },
-      { id: 'Renteninformation', name: 'Renteninformation' },
-      { id: 'Scheidungsbeschluss', name: 'Scheidungsbeschluss' },
-      { id: 'Scheidungsfolgevereinbarung', name: 'Scheidungsfolgevereinbarung' },
-      { id: 'Selbstauskunft', name: 'Selbstauskunft, Schufa' },
-      { id: 'SEPA_Mandat', name: 'SEPA Lastschriftmandat' },
-      { id: 'Sonstige_Einnahmen', name: 'Sonstige Einnahmen' },
-      { id: 'Unterhaltsnachweis', name: 'Unterhaltsnachweis' },
-      { id: 'Vermoegensuebersicht', name: 'Vermögensübersicht' },
-      { id: 'Zustimmungserklaerung', name: 'Zustimmungserklärung' }
+      {
+        id: 'Renteninformation',
+        name: 'Renteninformation',
+        role: ''
+      },
+      {
+        id: 'Scheidungsbeschluss',
+        name: 'Scheidungsbeschluss',
+        role: ['LAWYER']
+      },
+      {
+        id: 'Scheidungsfolgevereinbarung',
+        name: 'Scheidungsfolgevereinbarung',
+        role: ['LAWYER', 'NOTER']
+      },
+      {
+        id: 'Selbstauskunft',
+        name: 'Selbstauskunft, Schufa',
+        role: ''
+      },
+      {
+        id: 'SEPA_Mandat',
+        name: 'SEPA Lastschriftmandat',
+        role: ''
+      },
+      {
+        id: 'Sonstige_Einnahmen',
+        name: 'Sonstige Einnahmen',
+        role: ''
+      },
+      {
+        id: 'Unterhaltsnachweis',
+        name: 'Unterhaltsnachweis',
+        role: ['LAWYER']
+      },
+      {
+        id: 'Vermoegensuebersicht',
+        name: 'Vermögensübersicht',
+        role: ['TAX_EDITOR']
+      },
+      {
+        id: 'Zustimmungserklaerung',
+        name: 'Zustimmungserklärung',
+        role: ['NOTER', 'LAWYER']
+      }
     ]
   },
   {
@@ -71,163 +186,370 @@ export const categories = [
     presets: [
       {
         id: 'Abgeschlossenheit',
-        name: 'Abgeschlossenheitsbescheinigung'
+        name: 'Abgeschlossenheitsbescheinigung',
+        role: ['ARCHITECT']
       },
       {
         id: 'Saldenmitteilung',
-        name: 'Ablöseschreiben, Saldenmitteilung'
+        name: 'Ablöseschreiben, Saldenmitteilung',
+        role: ''
       },
       {
         id: 'Besichtigungsauftrag',
-        name: 'Auftrag Objektbesichtigung'
+        name: 'Auftrag Objektbesichtigung',
+        role: ''
       },
       {
         id: 'Bauantrag',
-        name: 'Bauantrag, Bauanzeige'
+        name: 'Bauantrag, Bauanzeige',
+        role: ['ARCHITECT']
       },
       {
         id: 'Baubeschreibung',
-        name: 'Baubeschreibung'
+        name: 'Baubeschreibung',
+        role: ['ARCHITECT']
       },
       {
         id: 'Baugenehmigung',
-        name: 'Baugenehmigung'
+        name: 'Baugenehmigung',
+        role: ['MAKLER', 'ARCHITECT']
       },
       {
         id: 'Baulasten',
-        name: 'Baulastenverzeichnis'
+        name: 'Baulastenverzeichnis',
+        role: ['MAKLER', 'NOTER', 'ARCHITECT']
       },
       {
         id: 'Bauplan',
-        name: 'Bauplan, Grundriss'
+        name: 'Bauplan, Grundriss',
+        role: ['ARCHITECT']
       },
       {
         id: 'Baurechtsauskunft',
-        name: 'Baurechtliche Auskunft'
+        name: 'Baurechtliche Auskunft',
+        role: ['ARCHITECT']
       },
       {
         id: 'Berechnungen',
-        name: 'Bauwerksberechnungen, Wohnfläche'
+        name: 'Bauwerksberechnungen, Wohnfläche',
+        role: ['MAKLER', 'ARCHITECT']
       },
       {
         id: 'Besichtigungsbericht',
-        name: 'Besichtigungsbericht'
+        name: 'Besichtigungsbericht',
+        role: ''
       },
       {
         id: 'Energieausweis',
-        name: 'Energieausweis'
+        name: 'Energieausweis',
+        role: ['MAKLER']
       },
       {
         id: 'Erbbaurechtsvertrag',
-        name: 'Erbbaurechtsvertrag'
+        name: 'Erbbaurechtsvertrag',
+        role: ['NOTER']
       },
       {
         id: 'Erschliessung',
-        name: 'Erschließungsnachweis'
+        name: 'Erschließungsnachweis',
+        role: ['ARCHITECT']
       },
       {
         id: 'Expose',
-        name: 'Exposé'
+        name: 'Exposé',
+        role: ['MAKLER']
       },
       {
         id: 'Plankarten',
-        name: 'Flurkarte, Lageplan'
+        name: 'Flurkarte, Lageplan',
+        role: ['MAKLER']
       },
       {
         id: 'Freistellungsvereinbarung',
-        name: 'Freistellungsvereinbarung Bauträger'
+        name: 'Freistellungsvereinbarung Bauträger',
+        role: ''
       },
       {
         id: 'Gebaeudeversicherung',
-        name: 'Gebäudeversicherung'
+        name: 'Gebäudeversicherung',
+        role: ''
       },
       {
         id: 'Grundbuchauszug',
-        name: 'Grundbuchauszug'
+        name: 'Grundbuchauszug',
+        role: ['NOTER', 'LAWYER']
       },
       {
         id: 'Grunderwerbsteuer',
-        name: 'Grunderwerbsteuer, Grundsteuer'
+        name: 'Grunderwerbsteuer, Grundsteuer',
+        role: ''
       },
       {
         id: 'Grundschuldbestellung',
-        name: 'Grundschuldbestellung oder Löschung'
+        name: 'Grundschuldbestellung oder Löschung',
+        role: ['NOTER']
       },
       {
         id: 'Darlehensantrag',
-        name: 'Immobiliendarlehens-Antrag oder -Vertrag'
+        name: 'Immobiliendarlehens-Antrag oder -Vertrag',
+        role: ['TAX_EDITOR', 'LAWYER']
       },
       {
         id: 'Kontoauszug',
-        name: 'Kontoauszug, Finanzstatus, Eigenkapital'
+        name: 'Kontoauszug, Finanzstatus, Eigenkapital',
+        role: ''
       },
       {
         id: 'Kostenaufstellung',
-        name: 'Kostenaufstellung'
+        name: 'Kostenaufstellung',
+        role: ['ARCHITECT']
       },
-      { id: 'Mietvertrag', name: 'Mietvertrag' },
-      { id: 'Kaufvertrag', name: 'Notarieller Immobilien-Kaufvertrag' },
-      { id: 'Teilungserklaerung', name: 'Notarielle Teilungserklärung' },
-      { id: 'Objektfotos', name: 'Objektfotos' },
-      { id: 'Nachrangdarlehen', name: 'Privatdarlehen, -Antrag, -Zusage' },
-      { id: 'Privatkreditvertrag', name: 'Ratenkreditvertrag' },
-      { id: 'Sicherungsvereinbarung', name: 'Sicherungsvereinbarung für Grundschuld' },
-      { id: 'Werkvertrag', name: 'Werkvertrag, Bauvertrag' },
-      { id: 'Wertgutachten', name: 'Wertgutachten' },
-      { id: 'Wertindikation', name: 'Wertindikation' },
-      { id: 'Zahlungsabruf', name: 'Zahlungsabruf und Baufortschritt' },
-      { id: 'Zustimmungserklaerung', name: 'Zustimmungserklärung' }
+      {
+        id: 'Mietvertrag',
+        name: 'Mietvertrag',
+        role: ['MAKLER']
+      },
+      {
+        id: 'Kaufvertrag',
+        name: 'Notarieller Immobilien-Kaufvertrag',
+        role: ['NOTER']
+      },
+      {
+        id: 'Teilungserklaerung',
+        name: 'Notarielle Teilungserklärung',
+        role: ['NOTER']
+      },
+      {
+        id: 'Objektfotos',
+        name: 'Objektfotos',
+        role: ['MAKLER']
+      },
+      {
+        id: 'Nachrangdarlehen',
+        name: 'Privatdarlehen, -Antrag, -Zusage',
+        role: ''
+      },
+      {
+        id: 'Privatkreditvertrag',
+        name: 'Ratenkreditvertrag',
+        role: ''
+      },
+      {
+        id: 'Sicherungsvereinbarung',
+        name: 'Sicherungsvereinbarung für Grundschuld',
+        role: ['NOTER', 'LAWYER']
+      },
+      {
+        id: 'Werkvertrag',
+        name: 'Werkvertrag, Bauvertrag',
+        role: ['ARCHITECT']
+      },
+      {
+        id: 'Wertgutachten',
+        name: 'Wertgutachten',
+        role: ''
+      },
+      {
+        id: 'Wertindikation',
+        name: 'Wertindikation',
+        role: ''
+      },
+      {
+        id: 'Zahlungsabruf',
+        name: 'Zahlungsabruf und Baufortschritt',
+        role: ['ARCHITECT']
+      },
+      {
+        id: 'Zustimmungserklaerung',
+        name: 'Zustimmungserklärung',
+        role: ''
+      }
     ]
   },
   {
     type: 'vorhaben',
     name: 'Vorhaben',
     presets: [
-      { id: 'Saldenmitteilung', name: 'Ablöseschreiben, Saldenmitteilung' },
-      { id: 'Abloesevollmacht', name: 'Ablösevollmacht' },
-      { id: 'Abtretung', name: 'Abtretungen' },
+      {
+        id: 'Saldenmitteilung',
+        name: 'Ablöseschreiben, Saldenmitteilung',
+        role: ''
+      },
+      {
+        id: 'Abloesevollmacht',
+        name: 'Ablösevollmacht',
+        role: ['NOTER']
+      },
+      {
+        id: 'Abtretung',
+        name: 'Abtretungen',
+        role: ['NOTER']
+      },
       {
         id: 'Finanzierungsvorschlag_Antwort',
-        name: 'Antwortschreiben zum Finanzierungsvorschlag'
+        name: 'Antwortschreiben zum Finanzierungsvorschlag',
+        role: ''
       },
-      { id: 'Begleitschreiben', name: 'Begleitschreiben, Schriftverkehr' },
-      { id: 'Beratungsdokument', name: 'Beratungsdokumente für Vertrieb' },
-      { id: 'Beratungsprotokoll', name: 'Beratungsprotokoll, Ratenschutz' },
-      { id: 'Bausparvertrag', name: 'Bestehender Bausparvertrag' },
-      { id: 'DVV_VVI', name: 'DVV / VVI' },
-      { id: 'Darlehensantrag', name: 'Immobiliendarlehens-Antrag oder -Vertrag' },
-      { id: 'Einkommensteuer', name: 'Einkommensteuer' },
-      { id: 'Empfangsbestaetigung', name: 'Empfangsbestätigung' },
-      { id: 'Erlaeuterungsprotokoll', name: 'Erläuterungsprotokoll' },
-      { id: 'ESM', name: 'Europäisches Standardisiertes Merkblatt' },
-      { id: 'Expose', name: 'Exposé' },
-      { id: 'Faelligkeitsmitteilung', name: 'Fälligkeitsmitteilung Notar' },
-      { id: 'Finanzierungsvorschlag', name: 'Finanzierungsvorschlag' },
-      { id: 'Finanzierungszusage', name: 'Finanzierungszusage' },
-      { id: 'Gebaeudeversicherung', name: 'Gebäudeversicherung' },
-      { id: 'KfW_Antrag', name: 'KfW Antrag' },
+      {
+        id: 'Begleitschreiben',
+        name: 'Begleitschreiben, Schriftverkehr',
+        role: ''
+      },
+      {
+        id: 'Beratungsdokument',
+        name: 'Beratungsdokumente für Vertrieb',
+        role: ''
+      },
+      {
+        id: 'Beratungsprotokoll',
+        name: 'Beratungsprotokoll, Ratenschutz',
+        role: ''
+      },
+      {
+        id: 'Bausparvertrag',
+        name: 'Bestehender Bausparvertrag',
+        role: ''
+      },
+      {
+        id: 'DVV_VVI',
+        name: 'DVV / VVI',
+        role: ''
+      },
+      {
+        id: 'Darlehensantrag',
+        name: 'Immobiliendarlehens-Antrag oder -Vertrag',
+        role: ''
+      },
+      {
+        id: 'Einkommensteuer',
+        name: 'Einkommensteuer',
+        role: ''
+      },
+      {
+        id: 'Empfangsbestaetigung',
+        name: 'Empfangsbestätigung',
+        role: ''
+      },
+      {
+        id: 'Erlaeuterungsprotokoll',
+        name: 'Erläuterungsprotokoll',
+        role: ''
+      },
+      {
+        id: 'ESM',
+        name: 'Europäisches Standardisiertes Merkblatt',
+        role: ''
+      },
+      {
+        id: 'Expose',
+        name: 'Exposé',
+        role: ''
+      },
+      {
+        id: 'Faelligkeitsmitteilung',
+        name: 'Fälligkeitsmitteilung Notar',
+        role: ['NOTER']
+      },
+      {
+        id: 'Finanzierungsvorschlag',
+        name: 'Finanzierungsvorschlag',
+        role: ''
+      },
+      {
+        id: 'Finanzierungszusage',
+        name: 'Finanzierungszusage',
+        role: ''
+      },
+      {
+        id: 'Gebaeudeversicherung',
+        name: 'Gebäudeversicherung',
+        role: ''
+      },
+      {
+        id: 'KfW_Antrag',
+        name: 'KfW Antrag',
+        role: ''
+      },
       {
         id: 'KfW_Durchfuehrungsbestaetigung',
-        name: 'KfW Bestätigung nach Durchführung'
+        name: 'KfW Bestätigung nach Durchführung',
+        role: ''
       },
       {
         id: 'KfW_Antragsbestaetigung',
-        name: 'KfW Bestätigung zum Antrag (online)'
+        name: 'KfW Bestätigung zum Antrag (online)',
+        role: ''
       },
-      { id: 'Kontoauszug', name: 'Kontoauszug, Finanzstatus, Eigenkapital' },
-      { id: 'Kostenaufstellung', name: 'Kostenaufstellung' },
-      { id: 'Inkasso', name: 'Kündigung, Forderung' },
-      { id: 'Bausparantrag', name: 'Neuer Bausparantrag' },
-      { id: 'Kaufvertrag', name: 'Notarieller Immobilien-Kaufvertrag' },
-      { id: 'Ratenschutzversicherung', name: 'Ratenschutz-, Restschuldversicherung' },
-      { id: 'Selbstauskunft', name: 'Selbstauskunft, Schufa' },
-      { id: 'Sonstiges', name: 'Sonstiges' },
-      { id: 'Uebergabeprotokoll', name: 'Übergabeprotokoll' },
-      { id: 'Ueberweisungsbeleg', name: 'Überweisungsbeleg' },
-      { id: 'Vermittlerabfrage', name: 'Vermittlerabfrage' },
-      { id: 'Zahlungsabruf', name: 'Zahlungsabruf und Baufortschritt' },
-      { id: 'Zahlungsplan', name: 'Zahlungsplan' },
-      { id: 'Zustellungsvollmacht', name: 'Zustellungsvollmacht' }
+      {
+        id: 'Kontoauszug',
+        name: 'Kontoauszug, Finanzstatus, Eigenkapital',
+        role: ''
+      },
+      {
+        id: 'Kostenaufstellung',
+        name: 'Kostenaufstellung',
+        role: ''
+      },
+      {
+        id: 'Inkasso',
+        name: 'Kündigung, Forderung',
+        role: ''
+      },
+      {
+        id: 'Bausparantrag',
+        name: 'Neuer Bausparantrag',
+        role: ''
+      },
+      {
+        id: 'Kaufvertrag',
+        name: 'Notarieller Immobilien-Kaufvertrag',
+        role: ''
+      },
+      {
+        id: 'Ratenschutzversicherung',
+        name: 'Ratenschutz-, Restschuldversicherung',
+        role: ''
+      },
+      {
+        id: 'Selbstauskunft',
+        name: 'Selbstauskunft, Schufa',
+        role: ''
+      },
+      {
+        id: 'Sonstiges',
+        name: 'Sonstiges',
+        role: ''
+      },
+      {
+        id: 'Uebergabeprotokoll',
+        name: 'Übergabeprotokoll',
+        role: ''
+      },
+      {
+        id: 'Ueberweisungsbeleg',
+        name: 'Überweisungsbeleg',
+        role: ''
+      },
+      {
+        id: 'Vermittlerabfrage',
+        name: 'Vermittlerabfrage',
+        role: ''
+      },
+      {
+        id: 'Zahlungsabruf',
+        name: 'Zahlungsabruf und Baufortschritt',
+        role: ''
+      },
+      {
+        id: 'Zahlungsplan',
+        name: 'Zahlungsplan',
+        role: ''
+      },
+      {
+        id: 'Zustellungsvollmacht',
+        name: 'Zustellungsvollmacht',
+        role: ['NOTER']
+      }
     ]
   }
 ];

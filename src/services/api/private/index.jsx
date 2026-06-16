@@ -1445,3 +1445,95 @@ export const uploadViaSignedUrl = (data) => {
     .then((res) => res)
     .catch((err) => err.response);
 };
+export const createCompanyUserApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/company-user/create`;
+
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const removeCompanyUserApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/company-user/${id}/delete`;
+
+  return api
+    .delete(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const updateCompanyUserApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/company-user/${id}/update`;
+
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const getCompanyUserListApi = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/company-user/list`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const postParticipantsApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/documents/${id}/participants/add`;
+
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+export const getParticipantsApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/documents/${id}/participants`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};

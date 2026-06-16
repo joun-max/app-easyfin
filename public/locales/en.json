@@ -262,7 +262,11 @@
     "DE_ACTIVATE": "De-activate",
     "ACTIVATE": "Activate",
     "ADD_MORE_INVITES": "Add more invites",
-    "INVITE_PARTNER": "Invite Partner"
+    "INVITE_PARTNER": "Invite Partner",
+    "SUBJECT": "Subject",
+    "BODY": "Body",
+    "EMAIL_TYPE": "Type",
+    "S_NO": "S.No."
   },
   "EASY_BAUFI": {
     "UNBEARBEITETER_LEAD": "Unprocessed Lead",
@@ -334,7 +338,8 @@
     "ONLY_0_TO_100": "must be between 0 to 100",
     "BANK_UNNIQUE": "Banks should be unique",
     "INVALID_JSON_FORMAT": "Ungültiges JSON-Format",
-    "ATLEAT_ONE_INVITE": "At least one invite is required"
+    "ATLEAT_ONE_INVITE": "At least one invite is required",
+    "MAX_WORD_5000": "Maximum 5000 characters allowed"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "Mail sent successfully",
@@ -1709,6 +1714,24 @@
     "REQUESTED": "requested",
     "EMTY_ARCHIVE_CONFIRM_TITLE": "Are you sure you want to delete?",
     "EMTY_ARCHIVE_CONFIRM_CONTENT": "Once deleted, this cannot be undone. Do you want to continue?",
+    "COMPANY_USER": {
+      "NOTER": "Notary",
+      "LAWYER": "Lawyer",
+      "MAKLER": "Real estate agent",
+      "TAX_EDITOR": "Tax advisor",
+      "ARCHITECT": "Architect",
+      "APPLICANT": "Applicant",
+      "TITLE": "Other Participants",
+      "TITLE_2": "Company users",
+      "SUBTITLE": "Manage people · visible in comment visibility",
+      "EMPTY_TITLE": "No participants created yet",
+      "EMPTY_SUBTITLE": "Add people who should be able to see comments",
+      "ADD_PARTICIPANT": "Add Participant",
+      "ADD_NEW_PARTICIPANTS": "Add a new participant",
+      "FUNTION_ROLE": "Function / Role",
+      "SHORT_CODE": "Abbreviation (3 characters)",
+      "EXPL": "e.g., expert"
+    },
     "BACK_TO_CASE": "Back to case",
     "NO_DOCUMENTS": "No Documents"
   }

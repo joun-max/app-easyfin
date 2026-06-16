@@ -28,11 +28,7 @@ const navigation = () => {
       view: 'ALL',
       subject: AclSubjectEnum.LOAN_APPLICATIONS
     },
-    (user.roleId === '65ca240bdb63cde73ba4c8af' ||
-      user.roleId === '65a7aabe399494fc3edd320c' ||
-      user.roleId === '65ca44bbdb63cde73ba4c9f4' ||
-      user.roleId === '683eb77b45d1498b00cee88a' ||
-      user.roleId === '65e735b9db63cde73ba4d7bc') && {
+    {
       title: 'Easydocs',
       path: '/easydocs',
       icon: 'material-symbols:docs',
@@ -236,6 +232,11 @@ const navigation = () => {
           exact: true
         },
         {
+          title: 'Mail-templates',
+          path: '/settings/company/mail-templates',
+          exact: true
+        },
+        {
           title: 'Email inbox',
           path: '/settings/smtp'
         },
@@ -265,3 +266,9 @@ const navigation = () => {
 };
 
 export default navigation;
+
+// (user.roleId === '65ca240bdb63cde73ba4c8af' ||
+//       user.roleId === '65a7aabe399494fc3edd320c' ||
+//       user.roleId === '65ca44bbdb63cde73ba4c9f4' ||
+//       user.roleId === '683eb77b45d1498b00cee88a' ||
+//       user.roleId === '65e735b9db63cde73ba4d7bc') &&

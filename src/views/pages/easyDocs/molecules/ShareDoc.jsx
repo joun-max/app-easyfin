@@ -2,23 +2,29 @@ import React, { useEffect, useState } from 'react';
 
 import styles from '@/styles/components/shareButton.module.css';
 import shareModal from '@/styles/components/ShareRequestModel.module.css';
-import { Box, CircularProgress, Modal, Popper, Typography } from '@mui/material';
+import { Box, CircularProgress, Modal, Popper, Typography, Stack } from '@mui/material';
 import { sendEmail } from '@/services/api';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
+import { getParticipantsApi } from '@/services/api/private';
+import { companyUserEnum } from '@/utils/LoanAppEnums';
+import RequestDocumentsReview from './participantsMailer/RequestDocumentsReview';
 
 const style = {
   position: 'absolute',
   top: '50%',
   left: '50%',
   transform: 'translate(-50%, -50%)',
-  width: 400,
+  width: '60%',
   boxShadow: 24
 };
 
 export default function ShareButton({ title = 'Teilen', customerDocumentList }) {
+  const router = useRouter();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [shareModal, setShareModal] = useState(false);
+  const [selectedParticipants, setSelectedParticipants] = useState([]);
+  const [loading, setLoading] = useState(false);
   const handleClick = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
@@ -34,21 +40,73 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
       users: []
     },
     {
+      title: 'Rechtsberatung',
+      color: 'rgb(92, 107, 192)',
+      badge: 'Rechtlich',
+      users: []
+    },
+    {
+      title: 'Steuerberatung & Wirtschaft',
+      color: 'rgb(230, 81, 0)',
+      badge: 'Business',
+      users: []
+    },
+    {
       title: 'Immobilien & Bau',
-      color: '#5C6BC0',
-      badge: '',
-      users: [
-        {
-          id: 3,
-          name: 'Immobilienmakler / Verkäufer',
-          role: 'MAKLER',
-          icon: '⚖️',
-          checked: false,
-          documents: 'Erhält 12 fehlende Dokument(e)'
-        }
-      ]
+      color: 'rgb(21, 101, 192)',
+      badge: null,
+      users: []
     }
   ]);
+
+  const getParticipantsList = async () => {
+    setLoading(true);
+    try {
+      let res = await getParticipantsApi(router?.query?.id);
+      if (res && res.success) {
+        setSelectedParticipants(res?.data);
+        let sec = sections ? [...sections] : [];
+        res?.data.map((item, index) => {
+          let userObj = {
+            id: item?._id,
+            name: item?.name || '',
+            role: item?.role,
+            uniqueId: item?.uniqueId,
+            icon:
+              item?.role === 'NOTER' || item?.role === 'LAWYER'
+                ? '⚖️'
+                : item?.role === 'TAX_EDITOR'
+                  ? '📊'
+                  : item?.role === 'MAKLER'
+                    ? '🏠'
+                    : item?.role === 'ARCHITECT'
+                      ? '📐'
+                      : '👤',
+            checked: false,
+            documents: ``
+          };
+          if (item?.role === 'MAKLER' || item?.role === 'ARCHITECT') {
+            sec[3].users.push(userObj);
+          }
+          if (item?.role === 'NOTER' || item?.role === 'LAWYER') {
+            sec[1].users.push(userObj);
+          }
+          if (item?.role === 'TAX_EDITOR') {
+            sec[2].users.push(userObj);
+          }
+        });
+        console.log('sec', sec);
+        setSections(sec);
+      } else {
+        toast.error('Die Beteiligten konnte nicht abgerufen werden');
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error('Die Beteiligten konnte nicht abgerufen werden');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     const applicants = customerDocumentList.filter((item) => item.type === 'antragsteller');
@@ -58,35 +116,41 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
     const secondApp = applicants.find((item) => item.applicant === 'secondApplicant');
 
     setSections((prev) => {
-      const updated = [...prev];
+      const updated = prev ? [...prev] : [];
 
       updated[0] = {
         ...updated[0],
         users: [
           {
-            id: 1,
+            id: firstApp?.id || 1,
             name: firstApp?.name || '',
-            role: 'Antragsteller',
+            role: 'APPLICANT',
             icon: '👤',
+            uniquId: firstApp?.id,
             checked: false,
             documents: `Erhält ${firstApp?.documentSlots?.length || 0} fehlende Dokument(e)`,
             applicant: 'firstApplicant'
           },
-          {
-            id: 2,
+          secondApp?.name && {
+            id: secondApp?.id || 2,
             name: secondApp?.name || '',
-            role: 'Antragsteller',
+            role: 'APPLICANT',
+            uniquId: secondApp?.id,
             icon: '👤',
             checked: false,
             documents: `Erhält ${secondApp?.documentSlots?.length || 0} fehlende Dokument(e)`,
             applicant: 'secondApplicant'
           }
-        ]
+        ].filter(Boolean)
       };
 
       return updated;
     });
   }, [customerDocumentList]);
+
+  useEffect(() => {
+    getParticipantsList();
+  }, []);
 
   return (
     <>
@@ -137,8 +201,17 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
         </Box>
       </Popper>
       <Modal open={shareModal} onClose={() => setShareModal(false)}>
+        {/* {loading && (
+          <Stack direction='"column' justifyContent="center" alignItems={'center'} height={'50vh'}>
+            <CircularProgress size={'18'} />
+          </Stack>
+        )} */}
         <Box sx={style}>
-          <RequestDocumentsModal sections={sections} close={setShareModal} />
+          <RequestDocumentsModal
+            sections={sections}
+            close={setShareModal}
+            customerDocumentList={customerDocumentList}
+          />
         </Box>
       </Modal>
     </>
@@ -173,18 +246,22 @@ function RecipientCard({ item, color, onToggle }) {
           {item.email ? ` · ${item.email}` : ''}
         </div>
 
-        <div className={`${shareModal.recipientDocs} ${item.new ? shareModal.highlightDocs : ''}`}>
+        {/* <div className={`${shareModal.recipientDocs} ${item.new ? shareModal.highlightDocs : ''}`}>
           {item.documents}
-        </div>
+        </div> */}
       </div>
     </label>
   );
 }
 
-function RequestDocumentsModal({ sections, close }) {
+function RequestDocumentsModal({ sections, close, customerDocumentList }) {
   const [groups, setGroups] = useState(sections);
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(1);
   const router = useRouter();
+  const handleStepChange = (newStep) => {
+    setStep(newStep);
+  };
   const toggleUser = (id) => {
     setGroups((prev) =>
       prev.map((group) => ({
@@ -248,9 +325,15 @@ function RequestDocumentsModal({ sections, close }) {
           <div className={shareModal.iconBox}>✉️</div>
 
           <div>
-            <h3 className={shareModal.title}>Unterlagen anfordern</h3>
+            <Typography as="h3" className={shareModal.title}>
+              Unterlagen anfordern
+            </Typography>
 
-            <div className={shareModal.serviceBadge}>Mail-Service</div>
+            <div>
+              <Typography as="p" className={shareModal.serviceBadge}>
+                Mail-Service
+              </Typography>
+            </div>
           </div>
         </div>
 
@@ -260,57 +343,75 @@ function RequestDocumentsModal({ sections, close }) {
       </div>
 
       {/* Body */}
-      <div className={shareModal.body}>
-        <p className={shareModal.description}>Wähle alle Empfänger der Dokumentenanforderung:</p>
+      {step === 1 && (
+        <div className={shareModal.body}>
+          <Typography as="p" className={shareModal.description} mb={3}>
+            Wähle alle Empfänger der Dokumentenanforderung:
+          </Typography>
 
-        {groups.map((section) => (
-          <div key={section.title} className={shareModal.section}>
-            <div className={shareModal.sectionHeader}>
-              <div className={shareModal.line} />
+          {groups.map((section) => (
+            <div key={section.title} className={shareModal.section}>
+              {section.users && Array.isArray(section.users) && section.users.length > 0 && (
+                <>
+                  <div className={shareModal.sectionHeader}>
+                    <div className={shareModal.line} />
 
-              <span
-                className={shareModal.sectionTitle}
-                style={{
-                  color: section.color
-                }}>
-                {section.title}
-              </span>
+                    <span
+                      className={shareModal.sectionTitle}
+                      style={{
+                        color: section.color
+                      }}>
+                      {section.title}
+                    </span>
 
-              {section.badge && (
-                <span
-                  className={shareModal.sectionBadge}
-                  style={{
-                    background: `${section.color}22`,
-                    color: section.color
-                  }}>
-                  {section.badge}
-                </span>
+                    {section.badge && (
+                      <span
+                        className={shareModal.sectionBadge}
+                        style={{
+                          background: `${section.color}22`,
+                          color: section.color
+                        }}>
+                        {section.badge}
+                      </span>
+                    )}
+
+                    <div className={shareModal.line} />
+                  </div>
+
+                  {section.users.map((user) => (
+                    <RecipientCard
+                      key={user.id}
+                      item={user}
+                      color={section.color}
+                      onToggle={toggleUser}
+                    />
+                  ))}
+                </>
               )}
-
-              <div className={shareModal.line} />
             </div>
+          ))}
 
-            {section.users.map((user) => (
-              <RecipientCard
-                key={user.id}
-                item={user}
-                color={section.color}
-                onToggle={toggleUser}
-              />
-            ))}
+          {/* Footer */}
+          <div className={shareModal.footer}>
+            <span className={shareModal.selectedText}>{selectedCount} ausgewählt</span>
+
+            <button
+              className={shareModal.submitBtn}
+              onClick={() => handleStepChange(2)}
+              disabled={loading}>
+              E-Mail senden{' '}
+              {loading && <CircularProgress size={15} sx={{ color: '#fff', marginLeft: '5px' }} />}
+            </button>
           </div>
-        ))}
-
-        {/* Footer */}
-        <div className={shareModal.footer}>
-          <span className={shareModal.selectedText}>{selectedCount} ausgewählt</span>
-
-          <button className={shareModal.submitBtn} onClick={sendLinkToCustomer} disabled={loading}>
-            E-Mail senden{' '}
-            {loading && <CircularProgress size={15} sx={{ color: '#fff', marginLeft: '5px' }} />}
-          </button>
         </div>
-      </div>
+      )}
+      {step === 2 && (
+        <RequestDocumentsReview
+          sections={groups}
+          customerDocumentList={customerDocumentList}
+          back={handleStepChange}
+        />
+      )}
     </div>
   );
 }

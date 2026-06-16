@@ -13,6 +13,16 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.33\] - 2026-06-16
+
+### Changes
+
+- Easydocs mail templates created for company level.
+- company user for case been added.
+- mailing seervice to diffrent user with dynamic mail iin easy docs added.
+
+---
+
 ## \[1.0.32\] - 2026-06-09
 
 ### fixed
