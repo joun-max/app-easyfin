@@ -2,6 +2,7 @@ import { CsAutoCompleteSM, CsTextFieldSM } from '@/@core/components/styledCompon
 
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
+import { openIbanApi } from '@/services/api/private';
 import { Box, Grid, TextField, Typography, Autocomplete } from '@mui/material';
 import { useFormik } from 'formik';
 import React, { useEffect, useState } from 'react';
@@ -40,6 +41,26 @@ function BankDetails({ submitForms, setSubmitForms }) {
       }
     }
   });
+
+  const getValidationIban = async () => {
+    try {
+      const res = await openIbanApi(formik.values.iban);
+
+      if (!res?.valid) {
+        formik.setFieldError('iban', res?.messages?.[0] || 'Invalid IBAN');
+
+        // Optional: clear BIC if IBAN becomes invalid
+        formik.setFieldValue('bic', '');
+      } else {
+        formik.setFieldError('iban', '');
+
+        // Auto-fill BIC
+        formik.setFieldValue('bic', res?.bankData?.bic || '');
+      }
+    } catch (error) {
+      formik.setFieldError('iban', 'Unable to validate IBAN');
+    }
+  };
 
   useEffect(() => {
     setFormDirty(!!formik.dirty);
@@ -134,12 +155,14 @@ function BankDetails({ submitForms, setSubmitForms }) {
           <Typography as="label" variant="label1" mb={1}>
             IBAN
           </Typography>
+
           <TextField
             size="small"
             fullWidth
             name={`iban`}
             value={formik.values.iban}
             onChange={formik.handleChange}
+            onBlur={() => getValidationIban()}
             // error={
             //   formik.touched.personData?.person?.firstName &&
             //   Boolean(formik.errors.personData?.person?.firstName)

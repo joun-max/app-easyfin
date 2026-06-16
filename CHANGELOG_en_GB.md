@@ -20,6 +20,7 @@ this file.
 - Easydocs mail templates created for company level.
 - company user for case been added.
 - mailing seervice to diffrent user with dynamic mail iin easy docs added.
+- openIban validation and BIC calculation api added.
 
 ---
 

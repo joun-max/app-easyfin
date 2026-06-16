@@ -1258,8 +1258,8 @@ function LoanApplication({ id }) {
             gap={2}
             alignItems={'center'}
             // mb={1}
-            sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 1 }}>
-            <Typography as="h4" variant="h6">
+            sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 1, mb:1}}>
+            <Typography as="h4" variant="h6" pl={2}>
               <Translations text="MORE_INFO" />
             </Typography>
             <Box ml="auto">
