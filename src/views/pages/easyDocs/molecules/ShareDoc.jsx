@@ -9,6 +9,7 @@ import { useRouter } from 'next/router';
 import { getParticipantsApi } from '@/services/api/private';
 import { companyUserEnum } from '@/utils/LoanAppEnums';
 import RequestDocumentsReview from './participantsMailer/RequestDocumentsReview';
+import { useSelector } from 'react-redux';
 
 const style = {
   position: 'absolute',
@@ -32,6 +33,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popper' : undefined;
   const applicants = customerDocumentList.filter((item) => item.type === 'antragsteller');
+  const participantChange = useSelector((state) => state.document.loading.participantFetch);
   const [sections, setSections] = useState([
     {
       title: 'Antragsteller',
@@ -61,13 +63,20 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
 
   const getParticipantsList = async () => {
     setLoading(true);
+
     try {
-      let res = await getParticipantsApi(router?.query?.id);
-      if (res && res.success) {
-        setSelectedParticipants(res?.data);
-        let sec = sections ? [...sections] : [];
-        res?.data.map((item, index) => {
-          let userObj = {
+      const res = await getParticipantsApi(router?.query?.id);
+
+      if (res?.success) {
+        setSelectedParticipants(res.data);
+
+        // Create a fresh copy of sections and reset users
+        const sec = sections.map((section, index) => ({
+          ...section,
+          users: index === 0 ? section.users : []
+        }));
+        res.data.forEach((item) => {
+          const userObj = {
             id: item?._id,
             name: item?.name || '',
             role: item?.role,
@@ -83,19 +92,29 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
                       ? '📐'
                       : '👤',
             checked: false,
-            documents: ``
+            documents: ''
           };
-          if (item?.role === 'MAKLER' || item?.role === 'ARCHITECT') {
-            sec[3].users.push(userObj);
-          }
-          if (item?.role === 'NOTER' || item?.role === 'LAWYER') {
-            sec[1].users.push(userObj);
-          }
-          if (item?.role === 'TAX_EDITOR') {
-            sec[2].users.push(userObj);
+
+          switch (item?.role) {
+            case 'NOTER':
+            case 'LAWYER':
+              sec[1]?.users.push(userObj);
+              break;
+
+            case 'TAX_EDITOR':
+              sec[2]?.users.push(userObj);
+              break;
+
+            case 'MAKLER':
+            case 'ARCHITECT':
+              sec[3]?.users.push(userObj);
+              break;
+
+            default:
+              break;
           }
         });
-        console.log('sec', sec);
+        console.log('SECTIONIN API', sec);
         setSections(sec);
       } else {
         toast.error('Die Beteiligten konnte nicht abgerufen werden');
@@ -109,6 +128,12 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
   };
 
   useEffect(() => {
+    console.log('API CALLING USE EFFECT');
+    getParticipantsList();
+  }, [participantChange]);
+
+  useEffect(() => {
+    console.log('APPLICANT PARTICIANT USER NOT ADDING');
     const applicants = customerDocumentList.filter((item) => item.type === 'antragsteller');
 
     const firstApp = applicants.find((item) => item.applicant === 'firstApplicant');
@@ -116,6 +141,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
     const secondApp = applicants.find((item) => item.applicant === 'secondApplicant');
 
     setSections((prev) => {
+      console.log(prev);
       const updated = prev ? [...prev] : [];
 
       updated[0] = {
@@ -146,11 +172,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
 
       return updated;
     });
-  }, [customerDocumentList]);
-
-  useEffect(() => {
-    getParticipantsList();
-  }, []);
+  }, [customerDocumentList, participantChange]);
 
   return (
     <>

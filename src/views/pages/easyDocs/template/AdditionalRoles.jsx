@@ -28,6 +28,8 @@ import { companyUserEnum } from '@/utils/LoanAppEnums';
 import CompanyUserForm from '../molecules/CompanyUserForm';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import { useRouter } from 'next/router';
+import { useDispatch } from 'react-redux';
+import { setParticipantLoading } from '@/redux/slices/documentSlice';
 
 const colors = [
   '#006B6E',
@@ -53,8 +55,10 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
   const [selectedParticipants, setSelectedParticipants] = useState([]);
   const [activeEditparticipants, setActiveEditparticipants] = useState(null);
   const [openSideBar, setOpenSideBar] = useState(false);
+  const [participantSaving, setParticipantSaving] = useState(false);
   const router = useRouter();
   const { id } = router.query;
+  const dispatch = useDispatch();
 
   const handleEdit = (doc) => {
     setActiveEditparticipants(doc);
@@ -76,7 +80,13 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
   };
 
   const schema = yup.object({
-    name: yup
+    firstName: yup
+      .string()
+      .trim()
+      .min(3, 'mindestens 3 Zeichen')
+      .max(32, 'Maximal 32 Zeichen zulässig')
+      .required(<Translations text="ERRORS.FEILD_REQUIRED" />),
+    lastName: yup
       .string()
       .trim()
       .min(3, 'mindestens 3 Zeichen')
@@ -124,6 +134,7 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
     },
     validationSchema: schema,
     onSubmit: (values) => {
+      debugger;
       if (activeEditparticipants?._id) {
         updateForm(values);
       } else {
@@ -143,8 +154,19 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
 
   const submitParticipants = async (values) => {
     try {
+      setParticipantSaving(true);
       let res = await postParticipantsApi(id, values.participants);
-    } catch (error) {}
+      if (res && res.success) {
+        dispatch(setParticipantLoading(true));
+        toast.success('Die Änderung wurde erfolgreich aktualisiert');
+      } else {
+        toast.error('Der Benutzerwechsel ist fehlgeschlagen');
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setParticipantSaving(false);
+    }
   };
 
   useEffect(() => {
@@ -351,6 +373,7 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
             participants={participants}
             formik={selectFormik}
             selected={selectedParticipants}
+            loading={participantSaving}
           />
 
           <div className={styles.footer}>
@@ -364,8 +387,9 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
                 <Translations text="COMMON.CANCEL" />
               </button>
 
-              <button className={styles.primaryBtn} type="submit">
-                Speichern
+              <button className={styles.primaryBtn} type="submit" disabled={participantSaving}>
+                Speichern{' '}
+                {participantSaving && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
               </button>
             </div>
           </div>
@@ -490,7 +514,7 @@ function ParticipantCard({
   );
 }
 
-function ParticipantSelectionForm({ participants, formik, selected }) {
+function ParticipantSelectionForm({ participants, formik, selected, loading }) {
   const groupedParticipants = participants.reduce((acc, item) => {
     const role = item.role || 'OTHERS';
 

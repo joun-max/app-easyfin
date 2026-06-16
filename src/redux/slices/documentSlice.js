@@ -13,7 +13,8 @@ const documentSlice = createSlice({
     activeCustomerDocument: null,
     loading: {
       upload: false,
-      fetch: false
+      fetch: false,
+      participantFetch: false
     },
     bankReqiredCount: {
       confirmed: 0,
@@ -39,6 +40,9 @@ const documentSlice = createSlice({
     },
     setFetchLoading: (state, action) => {
       state.loading.fetch = action.payload;
+    },
+    setParticipantLoading: (state, action) => {
+      state.loading.participantFetch = !state.loading.participantFetch
     },
     incrementConfirmBank: (state, action) => {
       state.bankReqiredCount.confirmed += action.payload;
@@ -97,6 +101,7 @@ const documentSlice = createSlice({
 export const {
   setUploadLoading,
   setFetchLoading,
+  setParticipantLoading,
   setUploadedDocument,
   setFileUploaded,
   setPageDocuments,

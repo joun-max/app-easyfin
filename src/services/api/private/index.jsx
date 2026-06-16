@@ -1537,3 +1537,18 @@ export const getParticipantsApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+export const openIbanApi = (iban) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  };
+
+  const url = `https://openiban.com/validate/${iban}?validateBankCode=true&getBIC=true`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
