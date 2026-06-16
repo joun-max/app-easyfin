@@ -15,6 +15,7 @@ import AdditionalRoles from './AdditionalRoles';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import Translations from '@/layouts/components/Translations';
 import Link from 'next/link';
+import configs from '@/configs/config';
 
 function OutletHeader({
   offerLoading,
@@ -103,7 +104,18 @@ function OutletHeader({
                 as="p"
                 variant="label3"
                 sx={{ color: 'rgba(34, 34, 34, 1)', fontSize: '13px' }}>
-                Fallübersicht
+                Fallübersicht{' '}
+                {customerDetails?.caseId && (
+                  <Link href={`${configs.appURL}/easybaufi/${id}`}>
+                    <Typography
+                      as="span"
+                      variant="label3"
+                      color={'primary'}
+                      sx={{ fontSize: '13px' }}>
+                      ({customerDetails?.caseId})
+                    </Typography>
+                  </Link>
+                )}
               </Typography>
               <Typography as="p">
                 <svg xmlns="http://www.w3.org/2000/svg" width={16} height={16} viewBox="0 0 24 24">
@@ -167,7 +179,7 @@ function OutletHeader({
         </Box>
         <Box className="header_actions">
           <ToggleTabs activeTab={viewSwitch} onChange={handleViewSwitch} />
-          <button className="zip_btn" onClick={viewCustomeList}>
+          {/* <button className="zip_btn" onClick={viewCustomeList}>
             <svg
               width="14"
               height="14"
@@ -182,7 +194,8 @@ function OutletHeader({
               <circle cx="12" cy="12" r="3" />
             </svg>
             Kundenansicht
-          </button>
+          </button> */}
+          .
           <button className="zip_btn" onClick={addCaseRoles}>
             <svg
               width="14"
@@ -224,7 +237,6 @@ function OutletHeader({
             )}
             Zip
           </button>
-
           <button className="zip_btn" onClick={bactTocase}>
             <Translations text="EASY_DOCS.BACK_TO_CASE" />
           </button>

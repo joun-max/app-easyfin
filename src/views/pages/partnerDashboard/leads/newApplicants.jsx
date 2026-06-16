@@ -1113,7 +1113,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                                     </MenuItem>
                                   </Link>
                                   <Link
-                                    href={`/manage/documents/${row?.id}`}
+                                    href={`/easydocs/${row?.id}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{ display: 'block' }}>

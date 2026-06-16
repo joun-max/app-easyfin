@@ -12,6 +12,7 @@ import { getSingleMailTemplateViaTypeApi } from '@/services/api/private/settings
 import { toast } from 'react-toastify';
 import { sendEmailViaTemplate } from '@/services/api';
 import { useRouter } from 'next/router';
+import { Skeleton, Stack } from '@mui/material';
 
 export default function RequestDocumentsReview({ sections, customerDocumentList, back }) {
   let [tabs, setTabs] = useState([]);
@@ -20,6 +21,8 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
   const [templates, setTemplates] = useState({});
   const [template, setTemplate] = useState('');
   const [loading, setLoading] = useState(true);
+  const [sendLoading, setSendLoading] = useState(false);
+  const [documentAction, setDocumentAction] = useState('OWEN'); // OWEN,ALL,EMPTY
   const router = useRouter();
   const { id } = router?.query;
   useEffect(() => {
@@ -27,13 +30,19 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
       const formattedTabs = sections.map((section) => section.users);
       const checkedUsers = formattedTabs.flat().filter((user) => user.checked);
 
-      documentListCheckNoNChecked(checkedUsers[0]?.role);
+      documentListCheckNoNChecked(checkedUsers[0]?.role, false, 'OWEN');
       setActiveTab(checkedUsers[0]);
       setTabs(checkedUsers);
     }
   }, [sections]);
 
-  const documentListCheckNoNChecked = (role, type = false) => {
+  const handleDocumentChange = (index) => {
+    setDocuments((prev) =>
+      prev.map((doc, i) => (i === index ? { ...doc, checked: !doc.checked } : doc))
+    );
+  };
+
+  const documentListCheckNoNChecked = (role, type = false, action = 'OWEN') => {
     const formattedTabs = sections.map((section) => section.users);
     const checkedUsers = formattedTabs.flat().filter((user) => user.checked);
     const flatDoument = customerDocumentList.map((item) => item?.documentSlots);
@@ -47,8 +56,11 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
             let findD = katlogs
               .find((i) => i.type === category)
               ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('NOTER')) {
+            if (findD && findD.role.includes('NOTER') && action !== 'EMPTY') {
               return { name: item?.name };
+            }
+            if (action === 'ALL') {
+              return { name: item?.name, checked: true };
             }
           });
         }
@@ -58,10 +70,14 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
             let findD = katlogs
               .find((i) => i.type === category)
               ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('NOTER')) {
+            if (findD && findD.role.includes('NOTER') && action !== 'EMPTY') {
               return { name: item?.name, checked: true };
             } else {
-              return { name: item?.name, checked: false };
+              if (action === 'ALL') {
+                return { name: item?.name, checked: true };
+              } else {
+                return { name: item?.name, checked: false };
+              }
             }
           })
         );
@@ -73,8 +89,11 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
             let findD = katlogs
               .find((i) => i.type === category)
               ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('LAWYER')) {
+            if (findD && findD.role.includes('LAWYER') && action !== 'EMPTY') {
               return { name: item?.name };
+            }
+            if (action === 'ALL') {
+              return { name: item?.name, checked: true };
             }
           });
         }
@@ -99,8 +118,11 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
             let findD = katlogs
               .find((i) => i.type === category)
               ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('ARCHITECT')) {
+            if (findD && findD.role.includes('ARCHITECT') && action !== 'EMPTY') {
               return { name: item?.name };
+            }
+            if (action === 'ALL') {
+              return { name: item?.name, checked: true };
             }
           });
         }
@@ -125,8 +147,11 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
             let findD = katlogs
               .find((i) => i.type === category)
               ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('TAX_EDITOR')) {
+            if (findD && findD.role.includes('TAX_EDITOR') && action !== 'EMPTY') {
               return { name: item?.name };
+            }
+            if (action === 'ALL') {
+              return { name: item?.name, checked: true };
             }
           });
         }
@@ -151,8 +176,11 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
             let findD = katlogs
               .find((i) => i.type === category)
               ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('MAKLER')) {
+            if (findD && findD.role.includes('MAKLER') && action !== 'EMPTY') {
               return { name: item?.name };
+            }
+            if (action === 'ALL') {
+              return { name: item?.name, checked: true };
             }
           });
         }
@@ -174,11 +202,16 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
       default:
         if (type) {
           return flatDoument.flat().map((item) => {
-            return { name: item?.name };
+            if (action !== 'EMPTY') {
+              return { name: item?.name };
+            }
           });
         }
         setDocuments(
           flatDoument.flat().map((item) => {
+            if (action === 'EMPTY') {
+              return { name: item?.name, checked: false };
+            }
             return { name: item?.name, checked: true };
           })
         );
@@ -195,18 +228,19 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
 
     setLoading(true);
 
+    let roles = tabs.map((item) => item?.role);
+    console.log('ROLES', roles);
     try {
-      const res = await getSingleMailTemplateViaTypeApi({ type: role });
+      const res = await getSingleMailTemplateViaTypeApi({ type: roles });
 
       if (res?.success) {
-        const fetchedTemplate = res?.data?.template || '';
+        const fetchedTemplate = res?.data?.templates || '';
+        const templateMap = fetchedTemplate.reduce((acc, template) => {
+          acc[template.type] = template;
+          return acc;
+        }, {});
 
-        setTemplates((prev) => ({
-          ...prev,
-          [role]: fetchedTemplate
-        }));
-
-        setTemplate(fetchedTemplate);
+        setTemplates(templateMap);
       } else {
         toast.error('Failed to get Email template');
       }
@@ -223,23 +257,29 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
   };
 
   useEffect(() => {
-    if (activeTab?.role) {
-      getMailTemplate(activeTab.role);
+    if (Array.isArray(tabs) && tabs.length > 0) {
+      getMailTemplate();
     }
-  }, [activeTab]);
+  }, [tabs]);
+
+  useEffect(() => {
+    if (activeTab) {
+      documentListCheckNoNChecked(activeTab?.role, false, documentAction);
+    }
+  }, [documentAction]);
 
   const sendNotifications = async () => {
     try {
+      setSendLoading(true);
       let sendData = [];
 
       tabs.map((tab) => {
-        debugger;
         let template = templates[tab?.role];
 
         let obj = {
           ...tab,
           template: template,
-          documents: documentListCheckNoNChecked(tab?.role, true).filter(Boolean)
+          documents: documentListCheckNoNChecked(tab?.role, true, documentAction).filter(Boolean)
         };
         sendData.push(obj);
       });
@@ -253,6 +293,7 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
     } catch (error) {
       toast.error(error);
     } finally {
+      setSendLoading(false);
     }
   };
 
@@ -266,11 +307,44 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
   //   }
   // ];
 
+  if (loading) {
+    return (
+      <div className={styles.container}>
+        <Stack direction={'row'} gap={3}>
+          <Skeleton animation="wave" width={'100px'} height={'60px'} />
+          <Skeleton animation="wave" width={'100px'} height={'60px'} />
+          <Skeleton animation="wave" width={'100px'} height={'60px'} />
+        </Stack>
+        <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+          <Skeleton animation="wave" width={'100px'} height={'60px'} />
+          <Stack direction={'row'} justifyContent={'flex-end'} gap={2} alignItems={'center'}>
+            <Skeleton animation="wave" width={'100px'} height={'60px'} />
+            <Skeleton animation="wave" width={'100px'} height={'60px'} />
+            <Skeleton animation="wave" width={'100px'} height={'60px'} />
+            <Skeleton animation="wave" width={'100px'} height={'60px'} />
+          </Stack>
+        </Stack>
+        <Skeleton animation="wave" width={'100%'} height={'200px'} sx={{ transform: 'unset' }} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+        <Skeleton animation="wave" width={'100%'} height={'40px'} />
+      </div>
+    );
+  }
+
   return (
     <div className={styles.container}>
       <ParticipantTabs tabs={tabs} activeTab={activeTab} onChange={onTabChange} />
 
-      <ParticipantSummaryCard participant={activeTab} />
+      <ParticipantSummaryCard participant={activeTab} appId={id} />
 
       <MessageEditor
         activeTab={activeTab}
@@ -279,9 +353,13 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
         setTemplates={setTemplates}
       />
 
-      <DocumentSelectionPanel documents={documents} />
+      <DocumentSelectionPanel
+        documents={documents}
+        setAction={setDocumentAction}
+        handleDocumentChange={handleDocumentChange}
+      />
 
-      <ActionFooter action={sendNotifications} back={back} />
+      <ActionFooter action={sendNotifications} back={back} tabs={tabs} loading={sendLoading} />
     </div>
   );
 }

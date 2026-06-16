@@ -265,7 +265,7 @@
     "SUBJECT": "Betreff",
     "BODY": "E-Mail-Text",
     "EMAIL_TYPE": "Typ",
-    "S_NO":"Nr."
+    "S_NO": "Nr."
   },
   "INVITES": {
     "EDIT": "Bearbeiten",
@@ -338,7 +338,7 @@
     "BANK_UNNIQUE": "Banken sollten eindeutig sein",
     "INVALID_JSON_FORMAT": "Ungültiges JSON-Format",
     "ATLEAT_ONE_INVITE": "Es ist mindestens eine Einladung erforderlich",
-    "MAX_WORD_5000":"Maximal 5000 Zeichen erlaubt"
+    "MAX_WORD_5000": "Maximal 5000 Zeichen erlaubt"
   },
   "TOAST_MSG": {
     "MAIL_SENT": "E-Mail erfolgreich gesendet",
@@ -1720,6 +1720,7 @@
       "MAKLER": "Immobilienmakler",
       "TAX_EDITOR": "Steuerberater",
       "ARCHITECT": "Architekt",
+      "APPLICANT": "Antragsteller",
       "TITLE": "Sonstige Beteiligte",
       "TITLE_2": "Unternehmensnutzer",
       "SUBTITLE": "Personen verwalten · erscheinen in Kommentar-Sichtbarkeit",
@@ -1731,7 +1732,7 @@
       "SHORT_CODE": "Kürzel (3 Zeichen)",
       "EXPL": "z.B. Gutachter"
     },
-    "BACK_TO_CASE":"Zurück zum Fall",
+    "BACK_TO_CASE": "Zurück zum Fall",
     "NO_DOCUMENTS": "Keine Dokumente"
   }
 }

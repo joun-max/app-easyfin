@@ -4507,6 +4507,7 @@ export const financinfNeedEnumName = {
 };
 
 export const companyUserEnum = {
+  APPLICANT: <Translations text="EASY_DOCS.COMPANY_USER.APPLICANT" />,
   NOTER: <Translations text="EASY_DOCS.COMPANY_USER.NOTER" />,
   MAKLER: <Translations text="EASY_DOCS.COMPANY_USER.MAKLER" />,
   LAWYER: <Translations text="EASY_DOCS.COMPANY_USER.LAWYER" />,

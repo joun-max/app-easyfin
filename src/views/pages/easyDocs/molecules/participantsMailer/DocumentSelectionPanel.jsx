@@ -8,37 +8,44 @@ export default function DocumentSelectionPanel({
   documents = [],
   onPreset,
   onSelectAll,
-  onClearAll
+  onClearAll,
+  setAction,
+  handleDocumentChange
 }) {
   return (
     <div className={styles.panel}>
       <div className={styles.header}>
         <span className={styles.title}>
-          📋 {title} ({selectedCount}/{totalCount} ausgewählt)
+          📋 Angehängte Dokumentenliste ({documents.filter((i) => i.checked === true).length}/
+          {documents.length} ausgewählt)
         </span>
 
         <button
           title="Zurück zur rollenspezifischen Vorauswahl"
           className={`${styles.headerButton} ${styles.primaryHeaderButton}`}
-          onClick={onPreset}>
+          onClick={() => setAction('OWEN')}>
           Vorauswahl
         </button>
 
         <button
           className={`${styles.headerButton} ${styles.secondaryHeaderButton}`}
-          onClick={onSelectAll}>
+          onClick={() => setAction('ALL')}>
           Alle
         </button>
 
         <button
           className={`${styles.headerButton} ${styles.disabledHeaderButton}`}
-          onClick={onClearAll}>
+          onClick={() => setAction('EMPTY')}>
           Keine
         </button>
       </div>
 
-      {documents.map((document) => (
-        <DocumentListItem key={document.id} {...document} />
+      {documents.map((document, index) => (
+        <DocumentListItem
+          key={`${document.name}-${index}`}
+          {...document}
+          onChange={() => handleDocumentChange(index)}
+        />
       ))}
     </div>
   );

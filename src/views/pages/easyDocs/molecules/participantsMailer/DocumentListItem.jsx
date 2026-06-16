@@ -22,7 +22,7 @@ export default function DocumentListItem({
         <polyline points="14 2 14 8 20 8" />
       </svg>
 
-      <span className={`${styles.name} ${inactive ? styles.nameInactive : ''}`}>{name}</span>
+      <span className={`${styles.name} ${!checked ? styles.nameInactive : ''}`}>{name}</span>
 
       {showExtra && <span className={`${styles.badge} ${styles.extraBadge}`}>+ZUSATZ</span>}
 

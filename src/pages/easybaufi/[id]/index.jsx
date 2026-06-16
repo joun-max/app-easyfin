@@ -813,7 +813,7 @@ function LoanApplication({ id }) {
                     </MenuItem>
                   </Link>
                   <Link
-                    href={`/manage/documents/${id}`}
+                    href={`/easydocs/${id}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ display: 'block' }}>

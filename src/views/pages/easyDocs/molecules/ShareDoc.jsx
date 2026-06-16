@@ -124,7 +124,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
           {
             id: firstApp?.id || 1,
             name: firstApp?.name || '',
-            role: 'Antragsteller',
+            role: 'APPLICANT',
             icon: '👤',
             uniquId: firstApp?.id,
             checked: false,
@@ -134,7 +134,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
           secondApp?.name && {
             id: secondApp?.id || 2,
             name: secondApp?.name || '',
-            role: 'Antragsteller',
+            role: 'APPLICANT',
             uniquId: secondApp?.id,
             icon: '👤',
             checked: false,
@@ -345,45 +345,49 @@ function RequestDocumentsModal({ sections, close, customerDocumentList }) {
       {/* Body */}
       {step === 1 && (
         <div className={shareModal.body}>
-          <Typography as="p" className={shareModal.description}>
+          <Typography as="p" className={shareModal.description} mb={3}>
             Wähle alle Empfänger der Dokumentenanforderung:
           </Typography>
 
           {groups.map((section) => (
             <div key={section.title} className={shareModal.section}>
-              <div className={shareModal.sectionHeader}>
-                <div className={shareModal.line} />
+              {section.users && Array.isArray(section.users) && section.users.length > 0 && (
+                <>
+                  <div className={shareModal.sectionHeader}>
+                    <div className={shareModal.line} />
 
-                <span
-                  className={shareModal.sectionTitle}
-                  style={{
-                    color: section.color
-                  }}>
-                  {section.title}
-                </span>
+                    <span
+                      className={shareModal.sectionTitle}
+                      style={{
+                        color: section.color
+                      }}>
+                      {section.title}
+                    </span>
 
-                {section.badge && (
-                  <span
-                    className={shareModal.sectionBadge}
-                    style={{
-                      background: `${section.color}22`,
-                      color: section.color
-                    }}>
-                    {section.badge}
-                  </span>
-                )}
+                    {section.badge && (
+                      <span
+                        className={shareModal.sectionBadge}
+                        style={{
+                          background: `${section.color}22`,
+                          color: section.color
+                        }}>
+                        {section.badge}
+                      </span>
+                    )}
 
-                <div className={shareModal.line} />
-              </div>
+                    <div className={shareModal.line} />
+                  </div>
 
-              {section.users.map((user) => (
-                <RecipientCard
-                  key={user.id}
-                  item={user}
-                  color={section.color}
-                  onToggle={toggleUser}
-                />
-              ))}
+                  {section.users.map((user) => (
+                    <RecipientCard
+                      key={user.id}
+                      item={user}
+                      color={section.color}
+                      onToggle={toggleUser}
+                    />
+                  ))}
+                </>
+              )}
             </div>
           ))}
 

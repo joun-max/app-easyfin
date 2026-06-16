@@ -243,7 +243,7 @@ export const getSingleMailTemplateViaTypeApi = (data) => {
   };
 
   return api
-    .post(`${configs.api}/email-template`, data, options)
+    .post(`${configs.api}/email-templates`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       if (err.response) {
