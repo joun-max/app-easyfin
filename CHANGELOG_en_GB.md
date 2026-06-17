@@ -19,6 +19,7 @@ this file.
 
 - Easydocs document state on tab change not gettig=ng mentained-fixed
 - Easydocs old link replaced with new in entire project
+- Bank document download as pdf and copied as text.
 
 ---
 

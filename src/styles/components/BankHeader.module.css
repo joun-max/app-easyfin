@@ -1,0 +1,97 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 14px;
+
+  background: #fafafa;
+
+  border-bottom: 1px solid #e0e0e0;
+
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 3px;
+
+  background: #c62828;
+
+  flex-shrink: 0;
+}
+
+.logoText {
+  color: #fff;
+
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1;
+}
+
+.bankName {
+  flex: 1;
+
+  color: #424242;
+
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.pdfButton {
+  min-width: unset !important;
+
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+
+  padding: 4px 8px !important;
+
+  border-radius: 5px !important;
+
+  background: #c62828 !important;
+
+  color: #fff !important;
+
+  font-size: 10px !important;
+  font-weight: 700 !important;
+
+  text-transform: none !important;
+}
+
+.pdfButton:hover {
+  background: #b71c1c !important;
+}
+
+.pdfIcon {
+  font-size: 10px !important;
+}
+
+.textButton {
+  min-width: unset !important;
+
+  padding: 4px 8px !important;
+
+  border: 1px solid #e0e0e0 !important;
+
+  border-radius: 5px !important;
+
+  background: #fff !important;
+
+  color: #616161 !important;
+
+  font-size: 10px !important;
+  font-weight: 700 !important;
+
+  text-transform: none !important;
+}
+
+.textButton:hover {
+  background: #f5f5f5 !important;
+}

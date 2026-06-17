@@ -78,6 +78,7 @@ function MainOutlet() {
             <OutletBody
               bankDocLoading={bankDocLoading}
               bankDocuments={bankDocuments}
+              setBankDocuments={setBankDocuments}
               activeOfferDetails={activeOfferDetails}
               activeOffer={activeOffer}
               viewSwitch={viewSwitch}
