@@ -240,7 +240,7 @@ const Offers = ({
         let offerNumber = offer[offer.length - 1];
         return (
           <Link
-            href={`/manage/documents/${applicationId}?integrationId=${row?.pool?.id}&caseId=${row?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${row?.ergebnislisteId}`}>
+            href={`/easydocs/${applicationId}?integrationId=${row?.pool?.id}&caseId=${row?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${row?.ergebnislisteId}`}>
             <Stack
               direction={'row'}
               alignItems={'center'}
@@ -635,7 +635,7 @@ const Row = ({ row, index, applicationId, handleOpen, selectOffer, fav, loading,
         </TableCell>
         <TableCell>
           {/* <Link
-            href={`/manage/documents/${applicationId}?integrationId=${row?.pool?.id}&caseId=${row?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${row?.ergebnislisteId}`}> */}
+            href={`/easydocs/${applicationId}?integrationId=${row?.pool?.id}&caseId=${row?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${row?.ergebnislisteId}`}> */}
           <Stack
             onClick={() => {
               handleOpen(row);

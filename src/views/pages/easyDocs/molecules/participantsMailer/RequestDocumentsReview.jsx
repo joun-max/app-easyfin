@@ -25,199 +25,279 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
   const [documentAction, setDocumentAction] = useState('OWEN'); // OWEN,ALL,EMPTY
   const router = useRouter();
   const { id } = router?.query;
+  const [documentsByRole, setDocumentsByRole] = useState({});
   useEffect(() => {
     if (sections) {
       const formattedTabs = sections.map((section) => section.users);
       const checkedUsers = formattedTabs.flat().filter((user) => user.checked);
 
-      documentListCheckNoNChecked(checkedUsers[0]?.role, false, 'OWEN');
+      // documentListCheckNoNChecked(checkedUsers[0]?.role, false, 'OWEN');
+      // setActiveTab(checkedUsers[0]);
+      // setTabs(checkedUsers);
+
+      // NEW CHANGES
       setActiveTab(checkedUsers[0]);
       setTabs(checkedUsers);
+
+      const docs = generateDocuments(checkedUsers[0]?.role, 'OWEN');
+
+      setDocuments(docs);
+
+      setDocumentsByRole({
+        [checkedUsers[0]?.role]: docs
+      });
     }
   }, [sections]);
 
+  // const handleDocumentChange = (index) => {
+  //   setDocuments((prev) =>
+  //     prev.map((doc, i) => (i === index ? { ...doc, checked: !doc.checked } : doc))
+  //   );
+  // };
+
   const handleDocumentChange = (index) => {
-    setDocuments((prev) =>
-      prev.map((doc, i) => (i === index ? { ...doc, checked: !doc.checked } : doc))
-    );
+    setDocuments((prev) => {
+      const updated = prev.map((doc, i) => (i === index ? { ...doc, checked: !doc.checked } : doc));
+
+      if (activeTab?.role) {
+        setDocumentsByRole((roles) => ({
+          ...roles,
+          [activeTab.role]: updated
+        }));
+      }
+
+      return updated;
+    });
+  };
+
+  // HELPER FUNTION
+  const generateDocuments = (role, action = 'OWEN') => {
+    console.log('1111111111111', role);
+    const flatDoument = customerDocumentList.map((item) => item?.documentSlots);
+    const katlogs = categories;
+
+    return flatDoument.flat().map((item) => {
+      const category = item?.preset?.type;
+
+      const findD = katlogs
+        .find((i) => i.type === category)
+        ?.presets.find((pres) => pres?.id === item?.key);
+
+      let checked = false;
+
+      if (action === 'ALL') {
+        checked = true;
+      } else if (
+        action !== 'EMPTY' &&
+        (role === 'APPLICANT' || role === 'ALL' || findD?.role?.includes(role))
+      ) {
+        checked = true;
+      }
+
+      return {
+        name: item?.name,
+        checked
+      };
+    });
   };
 
   const documentListCheckNoNChecked = (role, type = false, action = 'OWEN') => {
-    const formattedTabs = sections.map((section) => section.users);
-    const checkedUsers = formattedTabs.flat().filter((user) => user.checked);
-    const flatDoument = customerDocumentList.map((item) => item?.documentSlots);
+    const generatedDocs = generateDocuments(role, action);
 
-    const katlogs = categories;
-    switch (role) {
-      case 'NOTER':
-        if (type) {
-          return flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('NOTER') && action !== 'EMPTY') {
-              return { name: item?.name };
-            }
-            if (action === 'ALL') {
-              return { name: item?.name, checked: true };
-            }
-          });
-        }
-        setDocuments(
-          flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('NOTER') && action !== 'EMPTY') {
-              return { name: item?.name, checked: true };
-            } else {
-              if (action === 'ALL') {
-                return { name: item?.name, checked: true };
-              } else {
-                return { name: item?.name, checked: false };
-              }
-            }
-          })
-        );
-        break;
-      case 'LAWYER':
-        if (type) {
-          return flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('LAWYER') && action !== 'EMPTY') {
-              return { name: item?.name };
-            }
-            if (action === 'ALL') {
-              return { name: item?.name, checked: true };
-            }
-          });
-        }
-        setDocuments(
-          flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('LAWYER')) {
-              return { name: item?.name, checked: true };
-            } else {
-              return { name: item?.name, checked: false };
-            }
-          })
-        );
-        break;
-      case 'ARCHITECT':
-        if (type) {
-          return flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('ARCHITECT') && action !== 'EMPTY') {
-              return { name: item?.name };
-            }
-            if (action === 'ALL') {
-              return { name: item?.name, checked: true };
-            }
-          });
-        }
-        setDocuments(
-          flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('ARCHITECT')) {
-              return { name: item?.name, checked: true };
-            } else {
-              return { name: item?.name, checked: false };
-            }
-          })
-        );
-        break;
-      case 'TAX_EDITOR':
-        if (type) {
-          return flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('TAX_EDITOR') && action !== 'EMPTY') {
-              return { name: item?.name };
-            }
-            if (action === 'ALL') {
-              return { name: item?.name, checked: true };
-            }
-          });
-        }
-        setDocuments(
-          flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('TAX_EDITOR')) {
-              return { name: item?.name, checked: true };
-            } else {
-              return { name: item?.name, checked: false };
-            }
-          })
-        );
-        break;
-      case 'MAKLER':
-        if (type) {
-          return flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('MAKLER') && action !== 'EMPTY') {
-              return { name: item?.name };
-            }
-            if (action === 'ALL') {
-              return { name: item?.name, checked: true };
-            }
-          });
-        }
-        setDocuments(
-          flatDoument.flat().map((item) => {
-            let category = item?.preset?.type;
-            let findD = katlogs
-              .find((i) => i.type === category)
-              ?.presets.find((pres) => pres?.id === item?.key);
-            if (findD && findD.role.includes('MAKLER')) {
-              return { name: item?.name, checked: true };
-            } else {
-              return { name: item?.name, checked: false };
-            }
-          })
-        );
-        break;
-
-      default:
-        if (type) {
-          return flatDoument.flat().map((item) => {
-            if (action !== 'EMPTY') {
-              return { name: item?.name };
-            }
-          });
-        }
-        setDocuments(
-          flatDoument.flat().map((item) => {
-            if (action === 'EMPTY') {
-              return { name: item?.name, checked: false };
-            }
-            return { name: item?.name, checked: true };
-          })
-        );
-        break;
+    if (type) {
+      return generatedDocs.filter((doc) => doc.checked).map((doc) => ({ name: doc.name }));
     }
+
+    // already modified by user?
+    if (documentsByRole[role]) {
+      setDocuments(documentsByRole[role]);
+      return;
+    }
+
+    setDocuments(generatedDocs);
+
+    setDocumentsByRole((prev) => ({
+      ...prev,
+      [role]: generatedDocs
+    }));
   };
+
+  // const documentListCheckNoNChecked = (role, type = false, action = 'OWEN') => {
+  //   const formattedTabs = sections.map((section) => section.users);
+  //   const checkedUsers = formattedTabs.flat().filter((user) => user.checked);
+  //   const flatDoument = customerDocumentList.map((item) => item?.documentSlots);
+
+  //   const katlogs = categories;
+  //   switch (role) {
+  //     case 'NOTER':
+  //       if (type) {
+  //         return flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('NOTER') && action !== 'EMPTY') {
+  //             return { name: item?.name };
+  //           }
+  //           if (action === 'ALL') {
+  //             return { name: item?.name, checked: true };
+  //           }
+  //         });
+  //       }
+  //       setDocuments(
+  //         flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('NOTER') && action !== 'EMPTY') {
+  //             return { name: item?.name, checked: true };
+  //           } else {
+  //             if (action === 'ALL') {
+  //               return { name: item?.name, checked: true };
+  //             } else {
+  //               return { name: item?.name, checked: false };
+  //             }
+  //           }
+  //         })
+  //       );
+  //       break;
+  //     case 'LAWYER':
+  //       if (type) {
+  //         return flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('LAWYER') && action !== 'EMPTY') {
+  //             return { name: item?.name };
+  //           }
+  //           if (action === 'ALL') {
+  //             return { name: item?.name, checked: true };
+  //           }
+  //         });
+  //       }
+  //       setDocuments(
+  //         flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('LAWYER')) {
+  //             return { name: item?.name, checked: true };
+  //           } else {
+  //             return { name: item?.name, checked: false };
+  //           }
+  //         })
+  //       );
+  //       break;
+  //     case 'ARCHITECT':
+  //       if (type) {
+  //         return flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('ARCHITECT') && action !== 'EMPTY') {
+  //             return { name: item?.name };
+  //           }
+  //           if (action === 'ALL') {
+  //             return { name: item?.name, checked: true };
+  //           }
+  //         });
+  //       }
+  //       setDocuments(
+  //         flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('ARCHITECT')) {
+  //             return { name: item?.name, checked: true };
+  //           } else {
+  //             return { name: item?.name, checked: false };
+  //           }
+  //         })
+  //       );
+  //       break;
+  //     case 'TAX_EDITOR':
+  //       if (type) {
+  //         return flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('TAX_EDITOR') && action !== 'EMPTY') {
+  //             return { name: item?.name };
+  //           }
+  //           if (action === 'ALL') {
+  //             return { name: item?.name, checked: true };
+  //           }
+  //         });
+  //       }
+  //       setDocuments(
+  //         flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('TAX_EDITOR')) {
+  //             return { name: item?.name, checked: true };
+  //           } else {
+  //             return { name: item?.name, checked: false };
+  //           }
+  //         })
+  //       );
+  //       break;
+  //     case 'MAKLER':
+  //       if (type) {
+  //         return flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('MAKLER') && action !== 'EMPTY') {
+  //             return { name: item?.name };
+  //           }
+  //           if (action === 'ALL') {
+  //             return { name: item?.name, checked: true };
+  //           }
+  //         });
+  //       }
+  //       setDocuments(
+  //         flatDoument.flat().map((item) => {
+  //           let category = item?.preset?.type;
+  //           let findD = katlogs
+  //             .find((i) => i.type === category)
+  //             ?.presets.find((pres) => pres?.id === item?.key);
+  //           if (findD && findD.role.includes('MAKLER')) {
+  //             return { name: item?.name, checked: true };
+  //           } else {
+  //             return { name: item?.name, checked: false };
+  //           }
+  //         })
+  //       );
+  //       break;
+
+  //     default:
+  //       if (type) {
+  //         return flatDoument.flat().map((item) => {
+  //           if (action !== 'EMPTY') {
+  //             return { name: item?.name };
+  //           }
+  //         });
+  //       }
+  //       setDocuments(
+  //         flatDoument.flat().map((item) => {
+  //           if (action === 'EMPTY') {
+  //             return { name: item?.name, checked: false };
+  //           }
+  //           return { name: item?.name, checked: true };
+  //         })
+  //       );
+  //       break;
+  //   }
+  // };
 
   const getMailTemplate = async (role) => {
     // Already fetched
@@ -229,7 +309,7 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
     setLoading(true);
 
     let roles = tabs.map((item) => item?.role);
-    console.log('ROLES', roles);
+
     try {
       const res = await getSingleMailTemplateViaTypeApi({ type: roles });
 
@@ -251,9 +331,18 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
     }
   };
 
+  // const onTabChange = (item) => {
+  //   documentListCheckNoNChecked(item?.role);
+  //   setActiveTab(item);
+  // };
   const onTabChange = (item) => {
-    documentListCheckNoNChecked(item?.role);
     setActiveTab(item);
+
+    if (documentsByRole[item.role]) {
+      setDocuments(documentsByRole[item.role]);
+    } else {
+      documentListCheckNoNChecked(item.role, false, documentAction);
+    }
   };
 
   useEffect(() => {
@@ -262,36 +351,55 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
     }
   }, [tabs]);
 
+  // useEffect(() => {
+  //   if (activeTab) {
+  //     documentListCheckNoNChecked(activeTab?.role, false, documentAction);
+  //   }
+  // }, [documentAction]);
+
+  ///NEW EFFECT
   useEffect(() => {
-    if (activeTab) {
-      documentListCheckNoNChecked(activeTab?.role, false, documentAction);
-    }
+    if (!activeTab) return;
+
+    const generatedDocs = generateDocuments(activeTab.role, documentAction);
+
+    setDocuments(generatedDocs);
+
+    setDocumentsByRole((prev) => ({
+      ...prev,
+      [activeTab.role]: generatedDocs
+    }));
   }, [documentAction]);
+
+  const getSelectedDocuments = (role) => {
+    const docs = documentsByRole[role] || generateDocuments(role, documentAction);
+
+    return docs
+      .filter((doc) => doc.checked)
+      .map((doc) => ({
+        name: doc.name
+      }));
+  };
 
   const sendNotifications = async () => {
     try {
       setSendLoading(true);
-      let sendData = [];
 
-      tabs.map((tab) => {
-        let template = templates[tab?.role];
+      const sendData = tabs.map((tab) => ({
+        ...tab,
+        template: templates[tab?.role],
+        documents: getSelectedDocuments(tab?.role)
+      }));
 
-        let obj = {
-          ...tab,
-          template: template,
-          documents: documentListCheckNoNChecked(tab?.role, true, documentAction).filter(Boolean)
-        };
-        sendData.push(obj);
-      });
+      const res = await sendEmailViaTemplate(id, sendData);
 
-      let res = await sendEmailViaTemplate(id, sendData);
-      if (res && res?.data?.success && !res?.data?.error) {
+      if (res?.data?.success && !res?.data?.error) {
         toast.success('Email sent');
       } else {
-        toast.error(res?.data?.error?.message || error);
+        toast.error(res?.data?.error?.message);
       }
     } catch (error) {
-      toast.error(error);
+      toast.error(error?.message || error);
     } finally {
       setSendLoading(false);
     }
@@ -352,7 +460,7 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
         setTemplate={setTemplate}
         setTemplates={setTemplates}
       />
-
+      {console.log('DocumentSelectionPanel', documents)}
       <DocumentSelectionPanel
         documents={documents}
         setAction={setDocumentAction}

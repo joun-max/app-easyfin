@@ -65,7 +65,7 @@ const Row = ({ row, index, applicationId, activeOffer, close, setActiveOfferDeta
   const changeOffer = () => {
     close(false);
     setActiveOfferDetails(row);
-    route.push(`/manage/documents/${applicationId}?offerId=${row?.id}`);
+    route.push(`/easydocs/${applicationId}?offerId=${row?.id}`);
   };
 
   return (

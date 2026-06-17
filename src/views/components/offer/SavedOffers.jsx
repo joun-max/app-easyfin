@@ -129,7 +129,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
       width: 270,
       renderCell: ({ row }) => {
         return (
-          <Link href={`/manage/documents/${applicationId}?offerId=${row?.id}`}>
+          <Link href={`/easydocs/${applicationId}?offerId=${row?.id}`}>
             <Stack
               direction={'row'}
               alignItems={'center'}
@@ -256,7 +256,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
               </svg>
             </IconButton>
             <Box>
-              <Link href={`/manage/documents/${applicationId}?offerId=${row?.id}`}>
+              <Link href={`/easydocs/${applicationId}?offerId=${row?.id}`}>
                 <svg xmlns="http://www.w3.org/2000/svg" width={20} height={20} viewBox="0 0 24 24">
                   <g
                     fill="none"
@@ -521,7 +521,7 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
           </Stack>
         </TableCell>
         <TableCell>
-          {/* <Link href={`/manage/documents/${applicationId}?offerId=${row?.id}`}> */}
+          {/* <Link href={`/easydocs/${applicationId}?offerId=${row?.id}`}> */}
           <Stack
             onClick={() => {
               handleOpen(row);
@@ -641,7 +641,7 @@ const Row = ({ row, index, applicationId, handleOpen }) => {
           </Stack>
         </TableCell>
       </TableRow>
-      
+
       <TableRow>
         <TableCell sx={{ padding: '0 !important' }} colSpan={11}>
           <Collapse in={!hideDetails} timeout="auto" unmountOnExit>

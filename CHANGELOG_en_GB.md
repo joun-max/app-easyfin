@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.34\] - 2026-06-17
+
+### Fixed
+
+- Easydocs document state on tab change not gettig=ng mentained-fixed
+- Easydocs old link replaced with new in entire project
+
+---
+
 ## \[1.0.33\] - 2026-06-16
 
 ### Changes
