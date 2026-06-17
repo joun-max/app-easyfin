@@ -1460,8 +1460,8 @@ function FinancialGroups() {
                     <ActionBUtton
                       actions={actions}
                       group="liabilities"
-                      keyId="otherLiablities"
-                      Akey="otherLiablities"
+                      keyId="otherLiabilities"
+                      Akey="otherLiabilities"
                       showComponent={showComponent}
                       removeFinanceData={removeFinanceData}
                     />

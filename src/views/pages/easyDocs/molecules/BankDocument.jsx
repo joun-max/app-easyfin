@@ -22,7 +22,7 @@ const options = {
   className: 'text-blue-600 underline'
 };
 
-function BankDocument({ activeOffer }) {
+function BankDocument({ activeOffer, setBankDocuments }) {
   const router = useRouter();
   const params = useParams();
   const searchParams = useSearchParams();
@@ -52,6 +52,7 @@ function BankDocument({ activeOffer }) {
       let res = await fetchBankDocumentsList(params?.id, data);
       if (res && res.data?.success) {
         setDocuments(res?.data?.data?.bankDocumentList);
+        setBankDocuments(res?.data?.data?.bankDocumentList);
         const values = Object.values(res?.data?.data?.bankDocumentList);
 
         const totalItems = values.reduce((acc, v) => acc + (v.data?.length || 0), 0);
@@ -149,6 +150,7 @@ function BankDocument({ activeOffer }) {
 
   return (
     <Box>
+    
       {documents &&
         Object.keys(documents) &&
         Object.keys(documents).length > 0 &&

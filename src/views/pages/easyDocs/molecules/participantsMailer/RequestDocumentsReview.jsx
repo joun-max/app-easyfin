@@ -72,7 +72,7 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
 
   // HELPER FUNTION
   const generateDocuments = (role, action = 'OWEN') => {
-    console.log('1111111111111', role);
+    
     const flatDoument = customerDocumentList.map((item) => item?.documentSlots);
     const katlogs = categories;
 
@@ -460,7 +460,7 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
         setTemplate={setTemplate}
         setTemplates={setTemplates}
       />
-      {console.log('DocumentSelectionPanel', documents)}
+  
       <DocumentSelectionPanel
         documents={documents}
         setAction={setDocumentAction}

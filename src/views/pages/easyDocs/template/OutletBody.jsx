@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { categories } from '@/data/catalog';
 import { arrayMove } from '@dnd-kit/sortable';
 import configs from '@/configs/config';
@@ -19,6 +19,8 @@ import Katalogs from '../molecules/Katalogs';
 import BankDocument from '../molecules/BankDocument';
 import DocumentList from '../molecules/DocumentList';
 import { createPortal } from 'react-dom';
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 import {
   DndContext,
   useSensor,
@@ -66,11 +68,13 @@ import UnCategoryDocs from './UnCategoryDocs';
 import Archive from './Archive';
 import AlertDialog from '@/views/components/AlertDialog';
 import Translations from '@/layouts/components/Translations';
+import BankDocHeader from '../molecules/BankDocHeader';
 
 function OutletBody({
   bankDocLoading,
   offers,
   bankDocuments,
+  setBankDocuments,
   activeOffer,
   activeOfferDetails,
   viewSwitch
@@ -81,6 +85,7 @@ function OutletBody({
   const [activeDragItem, setActiveDragItem] = React.useState(null);
   const [activeDragItemData, setActiveDragItemData] = React.useState(null);
   const [customerDocumentList, setCustomerDocumentList] = React.useState([]);
+  const customerDetails = useSelector((state) => state.document.customerDetails);
   const [expanded, setExpanded] = React.useState('Haushaltsrechnung');
   const handleChange = (panel) => (event, newExpanded) => {
     setExpanded(newExpanded ? panel : false);
@@ -96,6 +101,7 @@ function OutletBody({
   const archiveDocuments = useSelector((state) => state.document.archiveDocuments);
   const [emptyLoading, setEmptyLoading] = useState(false);
   const [isArchiveActive, setIsArchiveActive] = useState(false);
+  const pdfRef = useRef(null);
   const [bankDocCount, setBankDockCount] = useState({
     total: 0,
     confirmed: 0
@@ -503,6 +509,154 @@ function OutletBody({
     router?.query?.id
   }${activeOffer ? `?offerId=${encodeURIComponent(activeOffer)}` : ''}`;
 
+  const generateBankDocumentsPdf = () => {
+    if (!bankDocuments) return;
+
+    const pdf = new jsPDF('p', 'mm', 'a4');
+
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    let y = 20;
+
+    const checkPageBreak = (requiredHeight = 10) => {
+      if (y + requiredHeight > pageHeight - 15) {
+        pdf.addPage();
+        y = 15;
+      }
+    };
+
+    const addLine = (text, fontSize = 10, isBold = false, marginBottom = 2) => {
+      pdf.setFont('helvetica', isBold ? 'bold' : 'normal');
+      pdf.setFontSize(fontSize);
+
+      const lines = pdf.splitTextToSize(text, pageWidth - 20);
+
+      checkPageBreak(lines.length * 5);
+
+      pdf.text(lines, 10, y);
+
+      y += lines.length * 5 + marginBottom;
+    };
+
+    // =====================
+    // Header
+    // =====================
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(18);
+
+    pdf.text(`Benötigte Unterlagen (${customerDetails?.caseId || ''})`, pageWidth / 2, y, {
+      align: 'center'
+    });
+
+    y += 10;
+
+    pdf.setDrawColor(180);
+    pdf.line(10, y, pageWidth - 10, y);
+
+    y += 8;
+
+    // =====================
+    // Categories
+    // =====================
+    Object.keys(bankDocuments).forEach((ids) => {
+      const group = bankDocuments[ids];
+
+      const staticLabel =
+        group?.type === 'firstApplicant' || group?.type === 'secondApplicant'
+          ? 'Persönliche Unterlagen zu'
+          : group?.type === 'object'
+            ? 'Unterlagen zur Immobilie:'
+            : 'Weitere Unterlagen';
+
+      const heading = `${staticLabel} ${group?.label !== 'Vorhaben' ? group?.label || '' : ''}`;
+
+      checkPageBreak(20);
+
+      // Category divider
+      pdf.setDrawColor(220);
+      pdf.line(10, y, pageWidth - 10, y);
+
+      y += 6;
+
+      // Category title
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(12);
+      pdf.text(heading, 10, y);
+
+      y += 8;
+
+      // Documents
+      group?.data?.forEach((doc) => {
+        const textLines = pdf.splitTextToSize(doc.text, pageWidth - 35);
+
+        const rowHeight = Math.max(textLines.length * 5, 6);
+
+        checkPageBreak(rowHeight + 5);
+
+        // Checkbox
+        const boxX = 10;
+        const boxY = y - 3.5;
+        const boxSize = 4;
+
+        pdf.rect(boxX, boxY, boxSize, boxSize);
+
+        // Checked mark
+        if (doc.status) {
+          pdf.setLineWidth(0.6);
+
+          pdf.line(boxX + 0.8, boxY + 2.2, boxX + 1.8, boxY + 3.2);
+
+          pdf.line(boxX + 1.8, boxY + 3.2, boxX + 3.4, boxY + 0.8);
+
+          pdf.setLineWidth(0.2);
+        }
+
+        // Document text
+        pdf.setFont('helvetica', 'normal');
+        pdf.setFontSize(10);
+
+        pdf.text(textLines, 18, y);
+
+        y += rowHeight + 3;
+      });
+
+      y += 4;
+    });
+
+    pdf.save(`Benoetigte-Unterlagen-${customerDetails?.caseId || 'export'}.pdf`);
+  };
+
+  const copyDocumentList = async () => {
+    if (!bankDocuments) return;
+
+    let content = '';
+
+    Object.keys(bankDocuments).forEach((ids) => {
+      const group = bankDocuments[ids];
+
+      const staticLabel =
+        group?.type === 'firstApplicant' || group?.type === 'secondApplicant'
+          ? 'Persönliche Unterlagen zu'
+          : group?.type === 'object'
+            ? 'Unterlagen zur Immobilie :'
+            : 'Weitere Unterlagen';
+
+      content += `${staticLabel} ${group?.label !== 'Vorhaben' ? group?.label || '' : ''}\n`;
+
+      content += `${'-'.repeat(60)}\n`;
+
+      group?.data?.forEach((doc) => {
+        content += `${doc.status ? '✓' : '☐'} ${doc.text}\n`;
+      });
+
+      content += '\n\n';
+    });
+
+    await navigator.clipboard.writeText(content);
+    toast.success('Document list copied');
+  };
+
   return (
     <DndContext
       // collisionDetection={closestCorners}
@@ -586,15 +740,31 @@ function OutletBody({
                         <BankCountDocument />
                       </Box>
                     </Box>
+                    <Box>
+                      <Divider sx={{ borderColor: '#222' }} />
+                    </Box>
+
+                    <Box>
+                      {bankDocuments && Object.keys(bankDocuments).length > 0 && (
+                        <BankDocHeader
+                          bankDocuments={bankDocuments}
+                          activeOffer={activeOfferDetails}
+                          downloadPdf={generateBankDocumentsPdf}
+                          copyAsText={copyDocumentList}
+                        />
+                      )}
+                    </Box>
                     <Box
                       borderTop={'1px solid #e0e0e0'}
                       sx={{
                         overflowY: 'auto',
                         flex: '1 1 0%',
                         padding: '8px 12px'
-                      }}>
+                      }}
+                      ref={pdfRef}>
                       <BankDocument
                         bankDocuments={bankDocuments}
+                        setBankDocuments={setBankDocuments}
                         activeOffer={activeOffer}
                         bankDocCount={bankDocCount}
                         setBankDockCount={setBankDockCount}
@@ -846,11 +1016,7 @@ function OutletBody({
       </Group>
       {createPortal(
         <DragOverlay dropAnimation={null}>
-          {console.log(
-            'activeDragItemData',
-            activeDragItemData,
-            activeDragItemData?.type === 'slotGroup:presents'
-          )}
+          
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Stack
               direction={'row'}
@@ -866,7 +1032,7 @@ function OutletBody({
                   fill="currentColor"
                   d="M6 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.414a1.5 1.5 0 0 0-.44-1.06l-3.914-3.915A1.5 1.5 0 0 0 10.586 2zM5 4a1 1 0 0 1 1-1h4v3.5A1.5 1.5 0 0 0 11.5 8H15v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm9.793 3H11.5a.5.5 0 0 1-.5-.5V3.207z"></path>
               </svg>{' '}
-              {console.log('activeDragItemData', activeDragItemData?.data?.name)}
+            
               <Typography variant="label5">
                 {activeDragItemData?.data?.name || 'NO-NAME'}
               </Typography>
