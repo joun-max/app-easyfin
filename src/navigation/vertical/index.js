@@ -234,7 +234,8 @@ const navigation = () => {
         {
           title: 'Mail-templates',
           path: '/settings/company/mail-templates',
-          exact: true
+          exact: true,
+          action: (user) => user?.role === UserRoleEnum.OWNER
         },
         {
           title: 'Email inbox',
