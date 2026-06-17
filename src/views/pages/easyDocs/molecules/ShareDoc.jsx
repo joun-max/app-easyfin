@@ -128,12 +128,10 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
   };
 
   useEffect(() => {
-    console.log('API CALLING USE EFFECT');
     getParticipantsList();
   }, [participantChange]);
 
   useEffect(() => {
-    console.log('APPLICANT PARTICIANT USER NOT ADDING');
     const applicants = customerDocumentList.filter((item) => item.type === 'antragsteller');
 
     const firstApp = applicants.find((item) => item.applicant === 'firstApplicant');
@@ -141,7 +139,6 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
     const secondApp = applicants.find((item) => item.applicant === 'secondApplicant');
 
     setSections((prev) => {
-      console.log(prev);
       const updated = prev ? [...prev] : [];
 
       updated[0] = {

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import React from 'react';
 
 {
-  /* <Link href={`/manage/documents/${applicationId}?offerId=${row?.id}`}> */
+  /* <Link href={`/easydocs/${applicationId}?offerId=${row?.id}`}> */
 }
 
 function DocumentsTab({ activeOffer, applicationId, savedOffers }) {
@@ -15,7 +15,7 @@ function DocumentsTab({ activeOffer, applicationId, savedOffers }) {
     let arr = activeOffer?._links?._self?.href.split('/');
     let offerNumber = arr[arr.length - 1];
     if (!savedOffers) {
-      url = `/manage/documents/${applicationId}?integrationId=${activeOffer?.pool?.id}&caseId=${activeOffer?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${activeOffer?.ergebnislisteId}`;
+      url = `/easydocs/${applicationId}?integrationId=${activeOffer?.pool?.id}&caseId=${activeOffer?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${activeOffer?.ergebnislisteId}`;
     } else {
       if (
         activeOffer?.gemerktesAngebot &&
@@ -32,13 +32,13 @@ function DocumentsTab({ activeOffer, applicationId, savedOffers }) {
             activeOffer?.gemerktesAngebot?.laufendeNummer ==
               item?.offerNumber?.laufendeNummerAmVorgang
         )?.id;
-        url = `/manage/documents/${applicationId}?offerId=${id}`;
+        url = `/easydocs/${applicationId}?offerId=${id}`;
       } else {
-        url = `/manage/documents/${applicationId}?integrationId=${activeOffer?.pool?.id}&caseId=${activeOffer?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${activeOffer?.ergebnislisteId}`;
+        url = `/easydocs/${applicationId}?integrationId=${activeOffer?.pool?.id}&caseId=${activeOffer?.pool?.caseId}&offerNumber=${offerNumber}&offerListId=${activeOffer?.ergebnislisteId}`;
       }
     }
   } else {
-    url = `/manage/documents/${applicationId}?offerId=${activeOffer?.id}`;
+    url = `/easydocs/${applicationId}?offerId=${activeOffer?.id}`;
   }
 
   return (

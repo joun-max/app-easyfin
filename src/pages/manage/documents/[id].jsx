@@ -575,7 +575,7 @@ const NoOfferUI = ({
 
   if (!activeOffer && savedOffers && Array.isArray(savedOffers) && savedOffers.length && !popup) {
     setActiveOfferDetails(savedOffers[0]);
-    route.push(`/manage/documents/${id}?offerId=${savedOffers[0]?.id}`);
+    route.push(`/easydocs/${id}?offerId=${savedOffers[0]?.id}`);
   }
 
   if (!savedOffers && !Array.isArray(savedOffers) && !popup) {
