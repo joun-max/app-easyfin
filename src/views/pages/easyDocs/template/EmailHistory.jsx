@@ -1,0 +1,163 @@
+import { Box, Collapse, Stack, Typography } from '@mui/material';
+import React, { useEffect, useState } from 'react';
+import UploadedFile from '@/views/components/atom/UploadedFile';
+import { useParams } from 'next/navigation';
+import { toast } from 'react-toastify';
+import { getDocumentWithoutSlot, getEmailHistoryApi, getUncategoryDocument } from '@/services/api';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  setFetchLoading,
+  setPageDocuments,
+  setUploadedDocument
+} from '@/redux/slices/documentSlice';
+import { usePrevious } from '@/hooks/usePrevious';
+import { useClickOutside } from '@mantine/hooks';
+import UncatUploadedFiles from '../molecules/UncatUploadedFiles';
+import { useRouter } from 'next/router';
+
+import styles from '@/styles/components/EmailHistory.module.css';
+
+const EmailHistory = () => {
+  const router = useRouter();
+  const [documents, setDocuments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeDoc, setActiveDoc] = useState(null);
+  const [open, setOpen] = useState(false);
+
+  const getNotifications = async () => {
+    try {
+      setLoading(true);
+
+      const res = await getEmailHistoryApi(router?.query?.id);
+
+      if (res?.data?.success && !res?.data?.error) {
+        setDocuments(res?.data?.data);
+      } else {
+        toast.error(res?.data?.error?.message);
+      }
+    } catch (error) {
+      toast.error(error?.message || error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    getNotifications();
+  }, []);
+
+  return (
+    <>
+      <Stack
+        direction={'row'}
+        sx={{ cursor: 'pointer' }}
+        onClick={() => setOpen((prev) => !prev)}
+        alignItems={'center'}
+        pr={3}>
+        <Box>
+          <Stack direction={'row'} gap={2} alignItems={'center'}>
+            <Box>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={10}
+                height={10}
+                viewBox="0 0 24 24"
+                style={open ? { transform: 'rotate(270deg)' } : { transform: 'rotate(90deg)' }}>
+                <path
+                  fill="rgb(189, 189, 189)"
+                  d="M4.8 21.57L7.222 24L19.2 12L7.222 0L4.8 2.43L14.347 12z"></path>
+              </svg>
+            </Box>
+            <Box>
+              <Typography className="uncta_title">Versandarchiv</Typography>
+            </Box>
+          </Stack>
+        </Box>
+        <Box ml="auto">
+          {Array.isArray(documents) && documents.length === 0 ? (
+            <Typography className="uncta_title" sx={{ textTransform: 'lowercase !important' }}>
+              Leer
+            </Typography>
+          ) : (
+            <Typography className="uncta_title" sx={{ textTransform: 'lowercase !important' }}>
+              {Array.isArray(documents) && documents.length}
+            </Typography>
+          )}
+        </Box>
+      </Stack>
+      <Collapse in={open}>
+        <Stack gap={'2'} px={2}>
+          {Array.isArray(documents) && documents.length === 0 && (
+            <Typography
+              as="p"
+              sx={{ color: 'rgb(189, 189, 189)', padding: '8px 4px', fontSize: '12px' }}>
+              Noch keine Nachforderungen versendet.
+            </Typography>
+          )}
+
+          {Array.isArray(documents) &&
+            documents.map((doc) => {
+              return <EmailLogCard doc={doc} />;
+            })}
+        </Stack>
+      </Collapse>
+    </>
+  );
+};
+
+export default EmailHistory;
+
+function EmailLogCard({ doc }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div className={styles.email_log_card}>
+      <button className={styles.email_log_header}>
+        <span className={styles.email_badge}>E-Mail</span>
+
+        <div className={styles.email_tags}>
+          {/* {initials.map((item) => (
+            <span key={item} className={styles.tag}>
+              {item}
+            </span>
+          ))} */}
+        </div>
+
+        <div className={styles.email_meta}>
+          <span>{doc.length} Dok.</span>
+          <span>•</span>
+          {/* <span>{date}</span> */}
+        </div>
+      </button>
+
+      {expanded && (
+        <div className={styles.email_log_content}>
+          <div className={styles.section_title}>Empfänger</div>
+
+          {[].map((recipient) => (
+            <div className={styles.recipient_row} key={recipient.name}>
+              <div className={styles.avatar}>{recipient.initial}</div>
+
+              <span className={styles.recipient_name}>{recipient.name}</span>
+
+              <span className={styles.recipient_role}>{recipient.role}</span>
+
+              <span className={styles.email_channel}>E-Mail</span>
+            </div>
+          ))}
+
+          <div className={styles.documents_section}>
+            <div className={styles.section_title}>
+              Angeforderte Unterlagen ({documents?.length})
+            </div>
+
+            {doc.map((d) => (
+              <div className={styles.document_row} key={d}>
+                <span>{d}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

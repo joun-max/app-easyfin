@@ -69,6 +69,7 @@ import Archive from './Archive';
 import AlertDialog from '@/views/components/AlertDialog';
 import Translations from '@/layouts/components/Translations';
 import BankDocHeader from '../molecules/BankDocHeader';
+import EmailHistory from './EmailHistory';
 
 function OutletBody({
   bankDocLoading,
@@ -817,6 +818,19 @@ function OutletBody({
                       customerDocumentList={customerDocumentList}
                       activeOffer={activeOffer}
                     />
+                  </Box>
+                  <Box
+                    sx={{
+                      marginTop: '8px',
+                      borderTop: '1px solid rgb(245, 245, 245)',
+                      paddingTop: '6px',
+                      maxHeight: '180px',
+                      overflowY: 'auto',
+                      overflowX: 'hidden'
+                    }}>
+                    <ErrorBoundary>
+                      <EmailHistory />
+                    </ErrorBoundary>
                   </Box>
                   <Box
                     sx={{
