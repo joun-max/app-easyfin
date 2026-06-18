@@ -14,7 +14,12 @@ import { sendEmailViaTemplate } from '@/services/api';
 import { useRouter } from 'next/router';
 import { Skeleton, Stack } from '@mui/material';
 
-export default function RequestDocumentsReview({ sections, customerDocumentList, back }) {
+export default function RequestDocumentsReview({
+  sections,
+  customerDocumentList,
+  back,
+  activeOffer
+}) {
   let [tabs, setTabs] = useState([]);
   let [activeTab, setActiveTab] = useState();
   let [documents, setDocuments] = useState([]);
@@ -72,7 +77,6 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
 
   // HELPER FUNTION
   const generateDocuments = (role, action = 'OWEN') => {
-    
     const flatDoument = customerDocumentList.map((item) => item?.documentSlots);
     const katlogs = categories;
 
@@ -388,7 +392,8 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
       const sendData = tabs.map((tab) => ({
         ...tab,
         template: templates[tab?.role],
-        documents: getSelectedDocuments(tab?.role)
+        documents: getSelectedDocuments(tab?.role),
+        activeOffer: activeOffer
       }));
 
       const res = await sendEmailViaTemplate(id, sendData);
@@ -452,7 +457,7 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
     <div className={styles.container}>
       <ParticipantTabs tabs={tabs} activeTab={activeTab} onChange={onTabChange} />
 
-      <ParticipantSummaryCard participant={activeTab} appId={id} />
+      <ParticipantSummaryCard participant={activeTab} appId={id} activeOffer={activeOffer} />
 
       <MessageEditor
         activeTab={activeTab}
@@ -460,7 +465,7 @@ export default function RequestDocumentsReview({ sections, customerDocumentList,
         setTemplate={setTemplate}
         setTemplates={setTemplates}
       />
-  
+
       <DocumentSelectionPanel
         documents={documents}
         setAction={setDocumentAction}

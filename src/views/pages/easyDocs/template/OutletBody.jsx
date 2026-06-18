@@ -389,6 +389,7 @@ function OutletBody({
           setCustomerDocumentList(newCustomerList);
 
           const newOrderList = newSlot.map((item, index) => {
+            debugger;
             item.sortOrder = 100 + index * 100;
             return item;
           });
@@ -812,7 +813,10 @@ function OutletBody({
                     </Box>
                   </Stack>
                   <Box>
-                    <DocListCount customerDocumentList={customerDocumentList} />
+                    <DocListCount
+                      customerDocumentList={customerDocumentList}
+                      activeOffer={activeOffer}
+                    />
                   </Box>
                   <Box
                     sx={{
@@ -1016,7 +1020,6 @@ function OutletBody({
       </Group>
       {createPortal(
         <DragOverlay dropAnimation={null}>
-          
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
             <Stack
               direction={'row'}
@@ -1032,7 +1035,6 @@ function OutletBody({
                   fill="currentColor"
                   d="M6 2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7.414a1.5 1.5 0 0 0-.44-1.06l-3.914-3.915A1.5 1.5 0 0 0 10.586 2zM5 4a1 1 0 0 1 1-1h4v3.5A1.5 1.5 0 0 0 11.5 8H15v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zm9.793 3H11.5a.5.5 0 0 1-.5-.5V3.207z"></path>
               </svg>{' '}
-            
               <Typography variant="label5">
                 {activeDragItemData?.data?.name || 'NO-NAME'}
               </Typography>

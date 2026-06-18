@@ -28,7 +28,8 @@ import {
   setPageDocuments,
   setDocumentListLoading,
   setFetchLoading,
-  decrementTotalDocCount
+  decrementTotalDocCount,
+  setDocumentList
 } from '@/redux/slices/documentSlice';
 import DocumentRow from './DocumentRow';
 // import {
@@ -107,6 +108,7 @@ export default function DocumentList({
         }
 
         setCustomerDocumentList(response?.data?.data?.documentList || []);
+        dispatch(setDocumentList(response?.data?.data?.documentList || []));
       } else {
         if (response?.error?.message !== 'ALREADY_PROCESSING') {
           toast.error(response?.data?.error?.message || 'Failed to fetch catalog');
@@ -183,17 +185,16 @@ export default function DocumentList({
     try {
       let res = await deleteSlotDocument(presetId);
       if (res && res?.data?.success && !res?.data?.error) {
-        setCustomerDocumentList((prevList) =>
-          prevList.map((category) => {
-            // if (category.id === categoryId) {
-            return {
-              ...category,
-              documentSlots: category.documentSlots.filter((preset) => preset.id !== presetId)
-            };
+        setCustomerDocumentList((prevList) => {
+          const updatedDocumentList = prevList.map((category) => ({
+            ...category,
+            documentSlots: category.documentSlots.filter((preset) => preset.id !== presetId)
+          }));
 
-            return category;
-          })
-        );
+          dispatch(setDocumentList(updatedDocumentList));
+
+          return updatedDocumentList;
+        });
         dispatch(decrementTotalDocCount(1));
         setActiveCustomerSlotItem(null);
       } else {

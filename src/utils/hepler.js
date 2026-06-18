@@ -2067,3 +2067,52 @@ export const hexToRGBA = (hexCode, opacity) => {
 
   return `rgba(${r}, ${g}, ${b}, ${opacity})`;
 };
+
+export const getDocumentsByRoleAndStatus = (
+  customerDocumentList = [],
+  categories = [],
+  role,
+  filter = 'ALL'
+) => {
+  return customerDocumentList
+    .map((group) => {
+      const filteredSlots = group.documentSlots.filter((slot) => {
+        // Find preset config
+        const categoryConfig = categories.find((cat) => cat.type === group.type);
+
+        const preset = categoryConfig?.presets?.find((p) => p.id === slot.key);
+
+        if (!preset) return false;
+
+        // APPLICANT can see everything
+        let roleMatch = true;
+
+        if (role !== 'APPLICANT') {
+          const allowedRoles = preset.role;
+
+          roleMatch = !allowedRoles || allowedRoles.length === 0 || allowedRoles.includes(role);
+        }
+
+        if (!roleMatch) return false;
+
+        // Status filtering
+        switch (filter) {
+          case 'APPROVED':
+            return slot.status === 'APPROVED';
+
+          case 'OPEN':
+            return slot.status !== 'APPROVED';
+
+          case 'ALL':
+          default:
+            return true;
+        }
+      });
+
+      return {
+        ...group,
+        documentSlots: filteredSlots
+      };
+    })
+    .filter((group) => group.documentSlots.length > 0);
+};

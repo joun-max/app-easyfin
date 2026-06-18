@@ -1,4 +1,4 @@
-import { Box, Typography, Stack, Skeleton, Button, CircularProgress } from '@mui/material';
+import { Box, Typography, Stack, Skeleton, Button, CircularProgress, Modal } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import OfferBox from './OfferBox';
 import { downloadEp2CaseDocumentApi, getCustomerData } from '@/services/api';
@@ -16,6 +16,7 @@ import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import Translations from '@/layouts/components/Translations';
 import Link from 'next/link';
 import configs from '@/configs/config';
+import ParticipantViewModal from './ParticipantViewModal';
 
 function OutletHeader({
   offerLoading,
@@ -35,6 +36,20 @@ function OutletHeader({
   const dispatch = useDispatch();
   const [rolesModal, setRolesModal] = useState(false);
   const [customerViewModal, setCustomerViewModal] = useState(false);
+
+  const style = {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    width: '50vw',
+    minHeight: '50vh',
+    maxHeight: '85vh',
+    overflow: 'hidden',
+    overflowY: 'auto',
+    // borderRadius: '15px',
+    bgcolor: 'background.paper'
+  };
 
   const fetchCustomerDetails = async (formData) => {
     try {
@@ -179,7 +194,7 @@ function OutletHeader({
         </Box>
         <Box className="header_actions">
           <ToggleTabs activeTab={viewSwitch} onChange={handleViewSwitch} />
-          {/* <button className="zip_btn" onClick={viewCustomeList}>
+          <button className="zip_btn" onClick={viewCustomeList}>
             <svg
               width="14"
               height="14"
@@ -194,7 +209,7 @@ function OutletHeader({
               <circle cx="12" cy="12" r="3" />
             </svg>
             Kundenansicht
-          </button> */}
+          </button>
           .
           <button className="zip_btn" onClick={addCaseRoles}>
             <svg
@@ -242,6 +257,15 @@ function OutletHeader({
           </button>
         </Box>
       </Box>
+
+      <Modal open={customerViewModal} onClose={() => setCustomerViewModal(false)}>
+        <Box sx={style}>
+          <ParticipantViewModal
+            close={() => setCustomerViewModal(false)}
+            activeOffer={activeOffer}
+          />
+        </Box>
+      </Modal>
 
       <MuiDrawer open={rolesModal} close={() => setRolesModal(false)}>
         <AdditionalRoles close={() => setRolesModal(false)} />

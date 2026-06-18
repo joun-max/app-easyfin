@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.35\] - 2026-06-18
+
+### Fixed
+
+- Easydocs customer view url/ document popup design
+- active offer id attacthed to the portal link
+
+---
 ## \[1.0.34\] - 2026-06-17
 
 ### Fixed
