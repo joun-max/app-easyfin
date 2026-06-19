@@ -7,6 +7,7 @@ const documentSlice = createSlice({
     uploadedDocument: [],
     pageDocuments: [],
     archiveDocuments: [],
+    documentList: [],
     fileUploaded: false,
     documentListLoading: true,
     customerDetails: null,
@@ -42,7 +43,7 @@ const documentSlice = createSlice({
       state.loading.fetch = action.payload;
     },
     setParticipantLoading: (state, action) => {
-      state.loading.participantFetch = !state.loading.participantFetch
+      state.loading.participantFetch = !state.loading.participantFetch;
     },
     incrementConfirmBank: (state, action) => {
       state.bankReqiredCount.confirmed += action.payload;
@@ -94,6 +95,9 @@ const documentSlice = createSlice({
     },
     setArchievDocuments: (state, action) => {
       state.archiveDocuments = action.payload;
+    },
+    setDocumentList: (state, action) => {
+      state.documentList = action.payload;
     }
   }
 });
@@ -120,6 +124,7 @@ export const {
   incrementRejectedDocCount,
   decrementRejectedDocCount,
   setCustomerDetails,
-  setActiveCustomerDocument
+  setActiveCustomerDocument,
+  setDocumentList
 } = documentSlice.actions;
 export default documentSlice.reducer;

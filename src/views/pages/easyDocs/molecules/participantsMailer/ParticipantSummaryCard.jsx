@@ -2,9 +2,11 @@ import configs from '@/configs/config';
 import styles from '@/styles/components/ParticipantSummaryCard.module.css';
 import { useState } from 'react';
 
-export default function ParticipantSummaryCard({ participant, appId }) {
+export default function ParticipantSummaryCard({ participant, appId, activeOffer }) {
   const [copied, setCopied] = useState(false);
-  const portalUrl = `${configs.publicURL}/portal/${participant?.uniqueId || appId}`;
+  const portalUrl = `${configs.publicURL}/portal/${
+    participant?.uniqueId || appId
+  }${activeOffer ? `?offerId=${activeOffer}` : ''}`;
 
   const handleCopy = async () => {
     try {

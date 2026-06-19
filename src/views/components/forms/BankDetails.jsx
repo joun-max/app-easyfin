@@ -9,7 +9,10 @@ import React, { useEffect, useState } from 'react';
 
 function BankDetails({ submitForms, setSubmitForms }) {
   const { applicantData, setApplicantData, setFormDirty } = useAuth();
-
+  const [error, setError] = useState({
+    iban: '',
+    bic: ''
+  });
   const [owners, setOwners] = useState([
     {
       referenceId: applicantData?.households?.['0']?.applicants?.firstApplicant?.referenceId,
@@ -25,7 +28,8 @@ function BankDetails({ submitForms, setSubmitForms }) {
   const initialState = {
     iban: '',
     bic: '',
-    customerReferIds: []
+    customerReferIds: [],
+    bankName: ''
   };
   const formik = useFormik({
     initialValues:
@@ -47,18 +51,20 @@ function BankDetails({ submitForms, setSubmitForms }) {
       const res = await openIbanApi(formik.values.iban);
 
       if (!res?.valid) {
-        formik.setFieldError('iban', res?.messages?.[0] || 'Invalid IBAN');
+        setError((prev) => ({ ...prev, iban: 'Invalid IBAN' }));
 
         // Optional: clear BIC if IBAN becomes invalid
         formik.setFieldValue('bic', '');
+        formik.setFieldValue('bankName', '');
       } else {
-        formik.setFieldError('iban', '');
+        setError((prev) => ({ ...prev, iban: '' }));
 
         // Auto-fill BIC
         formik.setFieldValue('bic', res?.bankData?.bic || '');
+        formik.setFieldValue('bankName', res?.bankData?.name || '');
       }
     } catch (error) {
-      formik.setFieldError('iban', 'Unable to validate IBAN');
+      setError((prev) => ({ ...prev, iban: 'Unable to validate IBAN' }));
     }
   };
 
@@ -163,14 +169,8 @@ function BankDetails({ submitForms, setSubmitForms }) {
             value={formik.values.iban}
             onChange={formik.handleChange}
             onBlur={() => getValidationIban()}
-            // error={
-            //   formik.touched.personData?.person?.firstName &&
-            //   Boolean(formik.errors.personData?.person?.firstName)
-            // }
-            // helperText={
-            //   formik.touched.personData?.person?.firstName &&
-            //   formik.errors.personData?.person?.firstName
-            // }
+            error={error?.iban && Boolean(error?.iban)}
+            helperText={error?.iban}
           />
         </Grid>
         <Grid item xs={12} sm={3}>
@@ -182,15 +182,15 @@ function BankDetails({ submitForms, setSubmitForms }) {
             fullWidth
             name={`bic`}
             value={formik.values?.bic}
-            onChange={formik.handleChange}
+            onChange={(e) => {
+              formik.setFieldValue('bic', e.target.value);
+              formik.setFieldValue('bankName', '');
+            }}
             // error={
             //   formik.touched.personData?.person?.firstName &&
             //   Boolean(formik.errors.personData?.person?.firstName)
             // }
-            // helperText={
-            //   formik.touched.personData?.person?.firstName &&
-            //   formik.errors.personData?.person?.firstName
-            // }
+            helperText={formik.values?.bic ? formik.values?.bankName : ''}
           />
         </Grid>
       </Grid>

@@ -20,7 +20,7 @@ const style = {
   boxShadow: 24
 };
 
-export default function ShareButton({ title = 'Teilen', customerDocumentList }) {
+export default function ShareButton({ title = 'Teilen', customerDocumentList, activeOffer }) {
   const router = useRouter();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [shareModal, setShareModal] = useState(false);
@@ -230,6 +230,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList }) 
             sections={sections}
             close={setShareModal}
             customerDocumentList={customerDocumentList}
+            activeOffer={activeOffer}
           />
         </Box>
       </Modal>
@@ -273,7 +274,7 @@ function RecipientCard({ item, color, onToggle }) {
   );
 }
 
-function RequestDocumentsModal({ sections, close, customerDocumentList }) {
+function RequestDocumentsModal({ sections, close, customerDocumentList, activeOffer }) {
   const [groups, setGroups] = useState(sections);
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState(1);
@@ -429,6 +430,7 @@ function RequestDocumentsModal({ sections, close, customerDocumentList }) {
           sections={groups}
           customerDocumentList={customerDocumentList}
           back={handleStepChange}
+          activeOffer={activeOffer}
         />
       )}
     </div>

@@ -28,6 +28,7 @@ import {
   decrementRejectedDocCount,
   incrementApprovedDocCount,
   incrementRejectedDocCount,
+  setDocumentList,
   setFetchLoading
 } from '@/redux/slices/documentSlice';
 import { useAuth } from '@/hooks/useAuth';
@@ -272,14 +273,13 @@ const CustomerDoc = ({
   };
 
   const updateSlotDocument = async (sentData) => {
-    console.log('customer', customerDocumentList);
     try {
       setLoading(true);
       let res = await editDocumentSlot(data?.id, sentData); // TODO: dynamic companyid from user logging details
 
       if (res && res?.data?.success && !res?.data?.error) {
         setCustomerDocumentList((prev) => {
-          return prev.map((group) => ({
+          const updatedDocumentList = prev.map((group) => ({
             ...group,
             documentSlots: group.documentSlots.map((slot) => {
               if (slot.id === data?.id) {
@@ -292,6 +292,10 @@ const CustomerDoc = ({
               return slot;
             })
           }));
+
+          dispatch(setDocumentList(updatedDocumentList));
+
+          return updatedDocumentList;
         });
         // if (sentData?.status === 'APPROVED') {
         //   dispatch(incrementApprovedDocCount(1));

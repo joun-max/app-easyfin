@@ -1,0 +1,264 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 11px 14px;
+
+  border: 1px solid #e0e0e0;
+  border-radius: 7px;
+
+  margin-bottom: 7px;
+
+  background: #fff;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+
+  border: 1.5px solid #e0e0e0;
+  border-radius: 3px;
+
+  flex-shrink: 0;
+}
+
+.content {
+  flex: 1;
+}
+
+.name {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #212121;
+}
+
+.uploadHint {
+  margin-top: 2px !important;
+
+  padding: 4px 8px;
+
+  font-size: 10px !important;
+  font-style: italic;
+
+  color: #9e9e9e;
+
+  background: #fafafa;
+
+  border: 1px dashed #e0e0e0;
+  border-radius: 4px;
+}
+
+.icon {
+  color: #bdbdbd;
+  font-size: 13px !important;
+}
+
+.accordion {
+  margin-bottom: 18px !important;
+
+  box-shadow: none !important;
+}
+
+.accordion::before {
+  display: none;
+}
+
+.title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #212121;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 20px;
+
+  background: #fff;
+  margin-block: 10px;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.brandSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 120px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoText {
+  color: white;
+
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+.brandName {
+  font-size: 14px !important;
+  font-weight: 800 !important;
+
+  color: #212121;
+
+  letter-spacing: -0.01em;
+}
+
+.brandTagline {
+  font-size: 9px !important;
+
+  color: #9e9e9e;
+}
+
+.advisorSection {
+  flex: 1;
+
+  text-align: right;
+}
+
+.advisorName {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+
+  color: #424242;
+}
+
+.advisorEmail {
+  font-size: 10px !important;
+
+  color: #1565c0;
+}
+
+.tabs {
+  display: flex;
+
+  background: white;
+
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+
+  padding: 0 28px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 14px 18px;
+
+  cursor: pointer;
+
+  border-bottom: 3px solid transparent;
+
+  color: #9e9e9e;
+
+  transition: all 0.15s;
+}
+
+.active {
+  color: #1565c0;
+
+  border-bottom-color: #1565c0;
+}
+.tabsFilter {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0px;
+  border-bottom: 1px solid rgb(224, 224, 224);
+}
+.filterTabActive {
+  padding: 11px 0px !important;
+  background: rgb(21, 101, 192) !important;
+  color: rgb(255, 255, 255) !important;
+  border-width: medium !important;
+  border-style: none !important;
+  border-color: currentcolor !important;
+  border-image: initial !important;
+  border-radius: 6px 6px 0px 0px !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  font-family: inherit !important;
+}
+.filterTab {
+  padding: 11px 0px !important;
+  background: rgb(255, 255, 255) !important;
+  color: rgb(158, 158, 158) !important;
+  border-width: medium !important;
+  border-style: none !important;
+  border-color: currentcolor !important;
+  border-image: initial !important;
+  border-radius: 0px !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  font-family: inherit !important;
+}
+
+.iconCircle {
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border: 1.5px solid #e0e0e0;
+}
+
+.activeCircle {
+  border-color: #1565c0;
+}
+
+.icon {
+  font-size: 11px !important;
+}
+
+.tabText {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* preview */
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+
+  background: #fff;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.uploadContainer {
+  padding: 40px;
+
+  text-align: center;
+}

@@ -6,7 +6,7 @@ import { setDocListCount } from '@/redux/slices/documentSlice';
 import ShareButton from './ShareDoc';
 import ErrorBoundary from '@/services/ErrorBoundary';
 
-export default function DocListCount({ customerDocumentList }) {
+export default function DocListCount({ customerDocumentList, activeOffer }) {
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
   const [approved, setApproved] = useState(0);
@@ -71,7 +71,10 @@ export default function DocListCount({ customerDocumentList }) {
             </Box>
             <Box>
               <ErrorBoundary>
-                <ShareButton customerDocumentList={customerDocumentList} />
+                <ShareButton
+                  customerDocumentList={customerDocumentList}
+                  activeOffer={activeOffer}
+                />
               </ErrorBoundary>
             </Box>
           </Stack>
