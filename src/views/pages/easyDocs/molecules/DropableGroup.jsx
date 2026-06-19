@@ -17,7 +17,7 @@ function DropableGroup({
   type,
   overId,
   customerDocumentList,
-  setCustomerDocumentList 
+  setCustomerDocumentList
 }) {
   const { over } = useDndContext();
   const { setNodeRef: setDropableRef, isOver } = useDroppable({
@@ -29,11 +29,19 @@ function DropableGroup({
       type: type
     }
   });
+  console.log({
+    id: slt.id,
+    accepts: ['slotGroup:presents'],
+    slotCategory: slt,
+    type: type
+  });
 
   const isAccepted =
     over &&
-    (over?.data?.current?.categoryId === slt?.id || isOver) &&
+    (over?.data?.current?.id === slt?.id || isOver) &&
     over?.data?.current.type === activeDragItem?.categoryId;
+
+  console.log('isAccepted', isAccepted);
 
   const style = {
     // transform: CSS.Transform.toString(transform),

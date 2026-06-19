@@ -14,8 +14,10 @@ import { usePrevious } from '@/hooks/usePrevious';
 import { useClickOutside } from '@mantine/hooks';
 import UncatUploadedFiles from '../molecules/UncatUploadedFiles';
 import { useRouter } from 'next/router';
+import moment from '@/utils/momentWithLocale';
 
 import styles from '@/styles/components/EmailHistory.module.css';
+import { companyUserEnum } from '@/utils/LoanAppEnums';
 
 const EmailHistory = () => {
   const router = useRouter();
@@ -109,23 +111,35 @@ export default EmailHistory;
 
 function EmailLogCard({ doc }) {
   const [expanded, setExpanded] = useState(false);
+  const totalDocuments = doc?.data?.participants.reduce(
+    (total, participant) => total + participant.documents.length,
+    0
+  );
+  const initials = doc?.data?.participants.map((participant) =>
+    participant.name.trim().charAt(0).toUpperCase()
+  );
+  const allDocuments = doc?.data?.participants.flatMap((participant) => participant.documents);
   return (
     <div className={styles.email_log_card}>
-      <button className={styles.email_log_header}>
+      <button
+        className={styles.email_log_header}
+        onClick={() => {
+          setExpanded((prev) => !prev);
+        }}>
         <span className={styles.email_badge}>E-Mail</span>
 
         <div className={styles.email_tags}>
-          {/* {initials.map((item) => (
+          {initials.map((item) => (
             <span key={item} className={styles.tag}>
               {item}
             </span>
-          ))} */}
+          ))}
         </div>
 
         <div className={styles.email_meta}>
-          <span>{doc.length} Dok.</span>
+          <span>{totalDocuments} Dok.</span>
           <span>•</span>
-          {/* <span>{date}</span> */}
+          <span>{moment(doc.createdAt).format('DD.MM.YY HH:mm')}</span>
         </div>
       </button>
 
@@ -133,26 +147,24 @@ function EmailLogCard({ doc }) {
         <div className={styles.email_log_content}>
           <div className={styles.section_title}>Empfänger</div>
 
-          {[].map((recipient) => (
+          {doc?.data?.participants.map((recipient) => (
             <div className={styles.recipient_row} key={recipient.name}>
-              <div className={styles.avatar}>{recipient.initial}</div>
+              <div className={styles.avatar}>{recipient.name.trim().charAt(0).toUpperCase()}</div>
 
               <span className={styles.recipient_name}>{recipient.name}</span>
 
-              <span className={styles.recipient_role}>{recipient.role}</span>
+              <span className={styles.recipient_role}>{companyUserEnum[recipient.role]}</span>
 
               <span className={styles.email_channel}>E-Mail</span>
             </div>
           ))}
 
           <div className={styles.documents_section}>
-            <div className={styles.section_title}>
-              Angeforderte Unterlagen ({documents?.length})
-            </div>
+            <div className={styles.section_title}>Angeforderte Unterlagen ({totalDocuments})</div>
 
-            {doc.map((d) => (
+            {allDocuments.map((d) => (
               <div className={styles.document_row} key={d}>
-                <span>{d}</span>
+                <span>{d?.name}</span>
               </div>
             ))}
           </div>

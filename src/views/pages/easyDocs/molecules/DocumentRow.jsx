@@ -14,14 +14,12 @@ function DocumentRow({
   customerDocumentList,
   setCustomerDocumentList
 }) {
-  const { over } = useDndContext();
-  const isParentOver = over?.data?.current.type === type;
+  // const { over } = useDndContext();
+  // const isParentOver = over?.data?.current.type === type;
 
   return (
     <>
-      <Box
-        className=""
-        >
+      <Box className="">
         {groupItem &&
           Array.isArray(groupItem) &&
           groupItem.length > 0 &&

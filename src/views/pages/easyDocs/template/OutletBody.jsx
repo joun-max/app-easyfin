@@ -661,7 +661,7 @@ function OutletBody({
 
   return (
     <DndContext
-      // collisionDetection={closestCorners}
+      collisionDetection={closestCorners}
       // strategy={closestCenter}
       sensors={sensors}
       onDragStart={handleDragStart}
