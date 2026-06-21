@@ -58,6 +58,9 @@ export default function Employment({ formik, fName }) {
           value={formik.values?.[fName]?.employment?.['@type']}
           onChange={formik.handleChange}
           sx={{ mb: 2 }}>
+          <option value="">
+            <Translations text="COMMON.SELECT" />
+          </option>
           <option value="ANGESTELLTER">
             {' '}
             <Translations text="EASYCREDIT.EMPLOYMENT_TYPE_EMPLOYEE" />
