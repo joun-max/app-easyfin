@@ -1,4 +1,4 @@
-import { Box, Collapse, Stack, Typography } from '@mui/material';
+import { Box, Collapse, Modal, Stack, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import UploadedFile from '@/views/components/atom/UploadedFile';
 import { useParams } from 'next/navigation';
@@ -18,6 +18,7 @@ import moment from '@/utils/momentWithLocale';
 
 import styles from '@/styles/components/EmailHistory.module.css';
 import { companyUserEnum } from '@/utils/LoanAppEnums';
+import ModalHeader from '@/views/components/molecules/ModalHeader';
 
 const EmailHistory = () => {
   const router = useRouter();
@@ -46,7 +47,6 @@ const EmailHistory = () => {
   };
 
   useEffect(() => {
-    console.log('77777777', historyFetch);
     getNotifications();
   }, [historyFetch]);
 
@@ -111,8 +111,31 @@ const EmailHistory = () => {
 
 export default EmailHistory;
 
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: '50vw',
+  bgcolor: 'background.paper',
+  p: 4
+};
+
 function EmailLogCard({ doc }) {
   const [expanded, setExpanded] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [activetemplate, setActiveTemplate] = useState(null);
+
+  const handeTemplateOpen = (data) => {
+    if (data) {
+      setModalOpen(true);
+      setActiveTemplate(data);
+    }
+  };
+  const handleModalClose = () => {
+    setActiveTemplate(null);
+    setModalOpen(false);
+  };
   const totalDocuments = doc?.data?.participants.reduce(
     (total, participant) => total + participant.documents.length,
     0
@@ -169,7 +192,13 @@ function EmailLogCard({ doc }) {
                 {companyUserEnum[recipient.role]}
               </Typography>
 
-              <Typography as="span" className={styles.email_channel}>
+              <Typography
+                as="span"
+                className={styles.email_channel}
+                sx={{ cursor: 'pointer' }}
+                onClick={() => {
+                  handeTemplateOpen(recipient?.template);
+                }}>
                 E-Mail
               </Typography>
             </div>
@@ -223,6 +252,17 @@ function EmailLogCard({ doc }) {
           </div>
         </div>
       )}
+      <Modal open={modalOpen} onClose={handleModalClose}>
+        <Box sx={style}>
+          <ModalHeader title={'Vorschau'} close={handleModalClose} />
+          <div
+            style={{ whiteSpace: 'pre-wrap' }}
+            dangerouslySetInnerHTML={{
+              __html: activetemplate
+            }}
+          />
+        </Box>
+      </Modal>
     </div>
   );
 }

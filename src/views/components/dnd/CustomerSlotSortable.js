@@ -43,7 +43,7 @@ const CustomerSlotSortable = ({
     }
   });
 
-  const { setNodeRef: setDropableRef, isOver } = useDroppable({
+  const { setNodeRef: setDropableDocRef, isOver } = useDroppable({
     id: id,
     data: {
       type: type,
@@ -86,7 +86,7 @@ const CustomerSlotSortable = ({
       {...attributes}
       {...listeners}
       onClick={() => clickHandler(id, categoryId, data, itemName, roleTyp)}>
-      <div ref={setDropableRef}>
+      <div ref={setDropableDocRef}>
         <div
           style={{
             opacity:

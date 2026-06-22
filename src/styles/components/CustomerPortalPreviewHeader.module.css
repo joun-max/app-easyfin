@@ -7,7 +7,7 @@
 
   border-bottom: 1px solid #e0e0e0;
 
-  background: linear-gradient(135deg, #e6f2f2, #ffffff);
+  background: linear-gradient(135deg, #e2f3ff, #ffffff);
 
   flex-shrink: 0;
   position: sticky;
@@ -25,7 +25,7 @@
 
   border-radius: 9px;
 
-  background: #006b6e;
+  background: #1a83cb;
 
   flex-shrink: 0;
 }

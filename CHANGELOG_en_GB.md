@@ -19,6 +19,10 @@ this file.
 
 - Email hostory on easydocs feature added
 - sorting of docs in document editor fix
+- Email history mail-template shown onver popup
+- Easydocs header responsive upto tablate view
+- Single document page can be moved to difrent document
+- Drag and drop of katlog on to document list glich fixed
 
 ---
 
