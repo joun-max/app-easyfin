@@ -1354,7 +1354,6 @@ const MoveSingleDocument = ({
           pageId: activeDocumentPage?.id,
           slotToMoveId: res.data?.data?.id
         });
-        5;
 
         if (resp && resp?.data?.success && !res?.data?.error) {
           setTimeout(() => {

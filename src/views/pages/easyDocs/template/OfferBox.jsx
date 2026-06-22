@@ -1,5 +1,5 @@
 import { FormatNumber } from '@/utils/Formator';
-import { Box, Popper, Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Popper, Stack, Tooltip, Typography, useMediaQuery } from '@mui/material';
 import moment from 'moment';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
@@ -211,6 +211,7 @@ function OfferBox({
 export default OfferBox;
 
 const OfferDetails = ({ details }) => {
+  const down13 = useMediaQuery((theme) => theme.breakpoints.down(1300));
   return (
     <>
       <Box>
@@ -223,12 +224,23 @@ const OfferDetails = ({ details }) => {
         />
       </Box>
       <Box>
-        <Typography as="p" variant="subtitle2" mb={1}>
-          {details?.produktAnbieter?.name}
-        </Typography>
+        <Tooltip title={details?.produktAnbieter?.name} arrow placement="top">
+          <Typography
+            as="p"
+            variant="subtitle2"
+            mb={1}
+            sx={{
+              width: '150px',
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis'
+            }}>
+            {details?.produktAnbieter?.name}
+          </Typography>
+        </Tooltip>
         <Typography as="p" variant="subtitle1">
-          {details?.pool?.label} ({details?.pool?.caseId}) · {FormatNumber(details?.sollZins)} % /{' '}
-          {FormatNumber(details?.effektivZins)} %
+          {details?.pool?.label} {!down13 && `(${details?.pool?.caseId})`} ·{' '}
+          {FormatNumber(details?.sollZins)} % / {FormatNumber(details?.effektivZins)} %
         </Typography>
       </Box>
     </>

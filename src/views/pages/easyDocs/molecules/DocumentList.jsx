@@ -32,6 +32,7 @@ import {
   setDocumentList
 } from '@/redux/slices/documentSlice';
 import DocumentRow from './DocumentRow';
+import DropableGroup from './DropableGroup';
 // import {
 //   setFetchLoading,
 //   setUploadedDocument,
@@ -365,7 +366,7 @@ export default function DocumentList({
               </Box>
             </Box>
 
-            <Collapse in={docGroupOpen[groupKey]}>
+            <Collapse in={docGroupOpen[groupKey]} unmountOnExit>
               {items && Array.isArray(items) && items.length === 0 && (
                 <Box className="empty_document_slot">
                   <Typography as="p" variant="label2">
@@ -374,17 +375,40 @@ export default function DocumentList({
                 </Box>
               )}
               {items && Array.isArray(items) && items.length > 0 && (
-                <DocumentRow
-                  groupItem={items}
-                  clickHandler={clickHandler}
-                  active={activeCustomerSlotItem}
-                  activeDragItem={activeDragItem}
-                  removeSlotItem={removeSlotItem}
-                  type={groupKey}
-                  overId={overId}
-                  customerDocumentList={customerDocumentList}
-                  setCustomerDocumentList={setCustomerDocumentList}
-                />
+                // <DocumentRow
+                //   groupItem={items}
+                //   clickHandler={clickHandler}
+                //   active={activeCustomerSlotItem}
+                //   activeDragItem={activeDragItem}
+                //   removeSlotItem={removeSlotItem}
+                //   type={groupKey}
+                //   overId={overId}
+                //   customerDocumentList={customerDocumentList}
+                //   setCustomerDocumentList={setCustomerDocumentList}
+                // />
+                <>
+                  {items &&
+                    Array.isArray(items) &&
+                    items.length > 0 &&
+                    items.map((item, i) => {
+                      return (
+                        <DropableGroup
+                          key={item?.id}
+                          slt={item}
+                          itemName={item?.name}
+                          roleTyp={item?.role?.typ}
+                          clickHandler={clickHandler}
+                          active={activeCustomerSlotItem}
+                          activeDragItem={activeDragItem}
+                          removeSlotItem={removeSlotItem}
+                          type={groupKey}
+                          overId={overId}
+                          customerDocumentList={customerDocumentList}
+                          setCustomerDocumentList={setCustomerDocumentList}
+                        />
+                      );
+                    })}
+                </>
               )}
             </Collapse>
           </Box>

@@ -300,7 +300,7 @@ function OutletBody({
 
   const handleDragOver = (event) => {
     const { active, over } = event;
-    console.log('DRAG END', active, over);
+    console.log('DRAG OVER', active, over);
     if (!over) return;
     let categoryId = active?.data?.current?.categoryId;
     let overCategoryId = over?.data?.current?.type || over?.data?.current?.slotCategory?.categoryId;
@@ -389,11 +389,10 @@ function OutletBody({
           );
           setCustomerDocumentList(newCustomerList);
 
-          const newOrderList = newSlot.map((item, index) => {
-            debugger;
-            item.sortOrder = 100 + index * 100;
-            return item;
-          });
+          const newOrderList = newSlot.map((item, index) => ({
+            ...item,
+            sortOrder: 100 + index * 100
+          }));
           updateSortOrderOfDocumentSlots(categoryId, newOrderList);
           // fetchDocumentGroups();
         }
@@ -661,7 +660,7 @@ function OutletBody({
 
   return (
     <DndContext
-      collisionDetection={closestCorners}
+      // collisionDetection={closestCorners}
       // strategy={closestCenter}
       sensors={sensors}
       onDragStart={handleDragStart}

@@ -1,4 +1,17 @@
-import { Box, Typography, Stack, Skeleton, Button, CircularProgress, Modal } from '@mui/material';
+import {
+  Box,
+  Typography,
+  Stack,
+  Skeleton,
+  Button,
+  CircularProgress,
+  Modal,
+  IconButton,
+  Tooltip,
+  useMediaQuery,
+  Menu,
+  MenuItem
+} from '@mui/material';
 import React, { useEffect, useState } from 'react';
 import OfferBox from './OfferBox';
 import { downloadEp2CaseDocumentApi, getCustomerData } from '@/services/api';
@@ -36,6 +49,19 @@ function OutletHeader({
   const dispatch = useDispatch();
   const [rolesModal, setRolesModal] = useState(false);
   const [customerViewModal, setCustomerViewModal] = useState(false);
+
+  const downMD = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  const buttonId = `${id}-button`;
+  const menuId = `${id}-menu`;
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   const style = {
     position: 'absolute',
@@ -118,7 +144,7 @@ function OutletHeader({
               <Typography
                 as="p"
                 variant="label3"
-                sx={{ color: 'rgba(34, 34, 34, 1)', fontSize: '13px' }}>
+                sx={{ color: 'rgba(34, 34, 34, 1)', width: 'min-content', fontSize: '13px' }}>
                 Fallübersicht{' '}
                 {customerDetails?.caseId && (
                   <Link href={`${configs.appURL}/easybaufi/${id}`}>
@@ -145,14 +171,25 @@ function OutletHeader({
               </Typography>
               <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 1 }}>
                 <Link href={`/customers/${customerDetails?.firstApplicant?.profileId}/overview`}>
-                  <Typography
-                    as="p"
-                    variant="label3"
-                    color={'primary'}
-                    sx={{ fontSize: '13px', textTransform: 'capitalize' }}>
-                    {customerDetails?.firstApplicant?.firstName || ''}{' '}
-                    {customerDetails?.firstApplicant?.lastName || ''}
-                  </Typography>
+                  <Tooltip
+                    arrow
+                    title={`${customerDetails?.firstApplicant?.firstName || ''} ${customerDetails?.firstApplicant?.lastName || ''}`}
+                    placement="top">
+                    <Typography
+                      as="p"
+                      variant="label3"
+                      color={'primary'}
+                      sx={{
+                        fontSize: '13px',
+                        textTransform: 'capitalize',
+                        width: '45px',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis'
+                      }}>
+                      {customerDetails?.firstApplicant?.firstName || ''}
+                    </Typography>
+                  </Tooltip>
                 </Link>
                 {customerDetails?.secondApplicant?.firstName && (
                   <>
@@ -164,14 +201,24 @@ function OutletHeader({
                     </Typography>
                     <Link
                       href={`/customers/${customerDetails?.secondApplicant?.profileId}/overview`}>
-                      <Typography
-                        as="p"
-                        color={'primary'}
-                        variant="label3"
-                        sx={{ fontSize: '13px' }}>
-                        {customerDetails?.secondApplicant?.firstName || ''}{' '}
-                        {customerDetails?.secondApplicant?.lastName || ''}
-                      </Typography>
+                      <Tooltip
+                        arrow
+                        title={`${customerDetails?.secondApplicant?.firstName || ''} ${customerDetails?.secondApplicant?.lastName || ''}`}
+                        placement="top">
+                        <Typography
+                          as="p"
+                          color={'primary'}
+                          variant="label3"
+                          sx={{
+                            fontSize: '13px',
+                            width: '45px',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis'
+                          }}>
+                          {customerDetails?.secondApplicant?.firstName || ''}
+                        </Typography>
+                      </Tooltip>
                     </Link>
                   </>
                 )}
@@ -194,67 +241,192 @@ function OutletHeader({
         </Box>
         <Box className="header_actions">
           <ToggleTabs activeTab={viewSwitch} onChange={handleViewSwitch} />
-          <button className="zip_btn" onClick={viewCustomeList}>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#1565C0"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          {!downMD && (
+            <>
+              <button className="zip_btn" onClick={viewCustomeList}>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#1565C0"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
 
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-            Kundenansicht
-          </button>
-          .
-          <button className="zip_btn" onClick={addCaseRoles}>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#1565C0"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round">
-              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                Kundenansicht
+              </button>
+              <button className="zip_btn" onClick={addCaseRoles}>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#1565C0"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
 
-              <circle cx="9" cy="7" r="4" />
+                  <circle cx="9" cy="7" r="4" />
 
-              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                  <path d="M23 21v-2a4 4 0 00-3-3.87" />
 
-              <path d="M16 3.13a4 4 0 010 7.75" />
-            </svg>
-            Beteiligte
-          </button>
-          <button className="zip_btn" onClick={downloadDocuments}>
-            {downloadLoader ? (
-              <CircularProgress size={14} />
-            ) : (
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#1565C0"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ marginRight: '4px' }}>
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-            )}
-            Zip
-          </button>
-          <button className="zip_btn" onClick={bactTocase}>
+                  <path d="M16 3.13a4 4 0 010 7.75" />
+                </svg>
+                Beteiligte
+              </button>
+              <button className="zip_btn" onClick={downloadDocuments}>
+                {downloadLoader ? (
+                  <CircularProgress size={14} />
+                ) : (
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#1565C0"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ marginRight: '4px' }}>
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                )}
+                Zip
+              </button>
+            </>
+          )}
+
+          {/* <button className="zip_btn" onClick={bactTocase}>
             <Translations text="EASY_DOCS.BACK_TO_CASE" />
-          </button>
+          </button> */}
+          {downMD && (
+            <>
+              <IconButton
+                id={buttonId}
+                aria-controls={open ? menuId : undefined}
+                aria-haspopup="true"
+                aria-expanded={open}
+                onClick={handleClick}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </IconButton>
+              <Menu
+                id={menuId}
+                anchorEl={anchorEl}
+                open={open}
+                onClose={handleClose}
+                sx={{ '& .MuiMenu-paper': { width: 280 } }}
+                anchorOrigin={{
+                  vertical: 'bottom',
+                  horizontal: 'right'
+                }}
+                transformOrigin={{
+                  vertical: 'top',
+                  horizontal: 'right'
+                }}
+                slotProps={{
+                  list: {
+                    'aria-labelledby': buttonId
+                  }
+                }}>
+                <MenuItem
+                  onClick={() => {
+                    viewCustomeList();
+                    handleClose();
+                  }}>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    Kundenansicht
+                  </Stack>
+                </MenuItem>
+                <MenuItem
+                  onClick={() => {
+                    addCaseRoles();
+                    handleClose();
+                  }}>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round">
+                      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+
+                      <circle cx="9" cy="7" r="4" />
+
+                      <path d="M23 21v-2a4 4 0 00-3-3.87" />
+
+                      <path d="M16 3.13a4 4 0 010 7.75" />
+                    </svg>
+                    Beteiligte
+                  </Stack>
+                </MenuItem>
+                <MenuItem
+                  onClick={() => {
+                    downloadDocuments();
+                    // handleClose();
+                  }}>
+                  <Stack direction={'row'} alignItems={'center'} gap={2}>
+                    {downloadLoader ? (
+                      <CircularProgress size={14} />
+                    ) : (
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        style={{ marginRight: '4px' }}>
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                      </svg>
+                    )}
+                    Zip
+                  </Stack>
+                </MenuItem>
+              </Menu>
+            </>
+          )}
         </Box>
       </Box>
 

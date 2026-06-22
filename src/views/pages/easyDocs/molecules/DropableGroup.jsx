@@ -29,19 +29,16 @@ function DropableGroup({
       type: type
     }
   });
-  console.log({
-    id: slt.id,
-    accepts: ['slotGroup:presents'],
-    slotCategory: slt,
-    type: type
-  });
+  console.log('PARENT', activeDragItem);
 
   const isAccepted =
-    over &&
-    (over?.data?.current?.id === slt?.id || isOver) &&
-    over?.data?.current.type === activeDragItem?.categoryId;
+    isOver &&
+    overId &&
+    type === activeDragItem?.categoryId &&
+    activeDragItem?.type &&
+    ['slotGroup:presents'].includes(activeDragItem?.type);
 
-  console.log('isAccepted', isAccepted);
+  // console.log('isAccepted', isAccepted);
 
   const style = {
     // transform: CSS.Transform.toString(transform),
@@ -84,19 +81,27 @@ function DropableGroup({
         {slt?.documentSlots &&
           Array.isArray(slt?.documentSlots) &&
           slt?.documentSlots.length > 0 && (
-            <DocSlots
-              activeDragItem={activeDragItem}
-              slot={slt}
-              itemName={itemName}
-              roleTyp={roleTyp}
-              clickHandler={clickHandler}
-              active={active}
-              removeSlotItem={removeSlotItem}
-              overId={overId}
-              type={type}
-              customerDocumentList={customerDocumentList}
-              setCustomerDocumentList={setCustomerDocumentList}
-            />
+            <>
+              <DocSlots
+                activeDragItem={activeDragItem}
+                slot={slt}
+                itemName={itemName}
+                roleTyp={roleTyp}
+                clickHandler={clickHandler}
+                active={active}
+                removeSlotItem={removeSlotItem}
+                overId={overId}
+                type={type}
+                customerDocumentList={customerDocumentList}
+                setCustomerDocumentList={setCustomerDocumentList}
+              />
+              <Box className="empty_document_slot" sx={{ gap: 2 }}>
+                ➕
+                <Typography as="p" variant="label2" fontSize={'11px'}>
+                  Hier loslassen, um das Dokument am Ende hinzuzufügen
+                </Typography>
+              </Box>
+            </>
           )}
       </Box>
     </>

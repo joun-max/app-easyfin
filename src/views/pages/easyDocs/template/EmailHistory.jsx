@@ -116,10 +116,9 @@ const style = {
   top: '50%',
   left: '50%',
   transform: 'translate(-50%, -50%)',
-  width: "50vw",
+  width: '50vw',
   bgcolor: 'background.paper',
-  p:4
-
+  p: 4
 };
 
 function EmailLogCard({ doc }) {
@@ -128,8 +127,10 @@ function EmailLogCard({ doc }) {
   const [activetemplate, setActiveTemplate] = useState(null);
 
   const handeTemplateOpen = (data) => {
-    setModalOpen(true);
-    setActiveTemplate(data);
+    if (data) {
+      setModalOpen(true);
+      setActiveTemplate(data);
+    }
   };
   const handleModalClose = () => {
     setActiveTemplate(null);

@@ -167,9 +167,9 @@
 }
 
 .active {
-  color: #1565c0;
+  color: #1a83cb;
 
-  border-bottom-color: #1565c0;
+  border-bottom-color: #1a83cb;
 }
 .tabsFilter {
   display: grid;
@@ -182,7 +182,7 @@
 }
 .filterTabActive {
   padding: 11px 0px !important;
-  background: rgb(21, 101, 192) !important;
+  background: #1a83cb !important;
   color: rgb(255, 255, 255) !important;
   border-width: medium !important;
   border-style: none !important;

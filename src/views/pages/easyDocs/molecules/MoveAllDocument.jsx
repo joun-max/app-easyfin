@@ -3,7 +3,7 @@ import { categories } from '@/data/catalog';
 import { useDispatch, useSelector } from 'react-redux';
 import { createEp2DocumentSlot, moveDocument } from '@/services/api';
 import { useRouter } from 'next/router';
-import { Box, CircularProgress, Stack, Typography } from '@mui/material';
+import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
 import Image from 'next/image';
 import { setFetchLoading } from '@/redux/slices/documentSlice';
 import { toast } from 'react-toastify';
@@ -23,6 +23,7 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
   const dispatch = useDispatch();
   const [showFirst, setShowFirst] = useState(true);
   const [documentToDrop, setDocumentToDrop] = useState(null);
+  const [activeSingleDoc, setActiveSingleDoc] = useState(null);
   const documents = useSelector((state) => state.document.pageDocuments);
   const moveSlotDocument = async () => {
     if (!moveInto) {
@@ -33,17 +34,21 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
       // API call
       setLoading(true);
 
-      console.log('payload', {
-        loanAppId: id,
-        slotMoveFromId: activeDocumetSlot?.id,
-        slotToMoveId: moveInto
-      });
+      let res;
 
-      let res = await moveDocument('slot', {
-        loanAppId: id,
-        slotMoveFromId: activeDocumetSlot?.id,
-        slotToMoveId: moveInto
-      });
+      if (activeSingleDoc) {
+        res = await moveDocument('page', {
+          loanAppId: id,
+          pageId: activeSingleDoc?.id,
+          slotToMoveId: moveInto
+        });
+      } else {
+        res = await moveDocument('slot', {
+          loanAppId: id,
+          slotMoveFromId: activeDocumetSlot?.id,
+          slotToMoveId: moveInto
+        });
+      }
 
       if (res && res?.data?.success && !res?.data?.error) {
         setTimeout(() => {
@@ -62,6 +67,11 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
       }, 3000);
     }
   };
+
+  const handleSingleSelection = (item) => {
+    setActiveSingleDoc(item);
+  };
+  const clearSelction = () => setActiveSingleDoc(null);
 
   const handleCtaegorySelect = (c) => {
     let value = c;
@@ -86,12 +96,20 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
       let res = await createEp2DocumentSlot(id, documentToDrop);
 
       if (res && res.data.success) {
-        let resp = await moveDocument('slot', {
-          loanAppId: id,
-          slotMoveFromId: activeDocumetSlot?.id,
-          slotToMoveId: res.data?.data?.id
-        });
-        5;
+        let resp;
+        if (activeSingleDoc) {
+          resp = await moveDocument('page', {
+            loanAppId: id,
+            pageId: activeSingleDoc?.id,
+            slotToMoveId: res.data?.data?.id
+          });
+        } else {
+          resp = await moveDocument('slot', {
+            loanAppId: id,
+            slotMoveFromId: activeDocumetSlot?.id,
+            slotToMoveId: res.data?.data?.id
+          });
+        }
 
         if (resp && resp?.data?.success && !res?.data?.error) {
           setTimeout(() => {
@@ -175,52 +193,69 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
               </Typography>
             </Box>
           </Box>
-          <Box className="left_body">
-            <Stack direction={'row'} alignItems={'center'} gap={3} flexWrap={'wrap'}>
+          <Box className="left_body" sx={{ position: 'relative' }}>
+            {activeSingleDoc && (
+              <Button
+                variant="outlined"
+                size="small"
+                sx={{ position: 'absolute', top: 0, right: 0, margin: '5px' }}
+                onClick={clearSelction}>
+                Clear selection
+              </Button>
+            )}
+
+            <Stack direction={'row'} alignItems={'center'} gap={3} flexWrap={'wrap'} mt={8}>
               {documents &&
                 Array.isArray(documents) &&
                 documents.map((document, index) => {
-                  if (index > 5) return null;
-                  if (index === 5) {
-                    return (
-                      <Box key={document?.id}>
-                        <Box
-                          radius="sm"
-                          style={{
-                            width: '100%',
-                            height: '6vw',
-                            boxShadow: '0 0 22px 0 #bbb',
-                            borderRadius: '4px',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center',
-                            alignItems: 'center'
-                          }}>
-                          <Stack direction={'row'} align={'center'}>
-                            <Typography fontSize={'12px'} sx={{ width: '130px' }}>
-                              <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width={15}
-                                height={15}
-                                viewBox="0 0 24 24"
-                                style={{ color: 'var(--mantine-color-brand-5)' }}>
-                                <path
-                                  fill="none"
-                                  stroke="currentColor"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M5 12h7m7 0h-7m0 0V5m0 7v7"></path>
-                              </svg>{' '}
-                              Mehr
-                            </Typography>
-                          </Stack>
-                        </Box>
-                      </Box>
-                    );
-                  }
+                  // if (index > 5) return null;
+                  // if (index === 5) {
+                  //   return (
+                  //     <Box key={document?.id}>
+                  //       <Box
+                  //         radius="sm"
+                  //         style={{
+                  //           width: '100%',
+                  //           height: '6vw',
+                  //           boxShadow: '0 0 22px 0 #bbb',
+                  //           borderRadius: '4px',
+                  //           display: 'flex',
+                  //           flexDirection: 'column',
+                  //           justifyContent: 'center',
+                  //           alignItems: 'center'
+                  //         }}>
+                  //         <Stack direction={'row'} align={'center'}>
+                  //           <Typography fontSize={'12px'} sx={{ width: '130px' }}>
+                  //             <svg
+                  //               xmlns="http://www.w3.org/2000/svg"
+                  //               width={15}
+                  //               height={15}
+                  //               viewBox="0 0 24 24"
+                  //               style={{ color: 'var(--mantine-color-brand-5)' }}>
+                  //               <path
+                  //                 fill="none"
+                  //                 stroke="currentColor"
+                  //                 strokeLinecap="round"
+                  //                 strokeLinejoin="round"
+                  //                 strokeWidth={2}
+                  //                 d="M5 12h7m7 0h-7m0 0V5m0 7v7"></path>
+                  //             </svg>{' '}
+                  //             Mehr
+                  //           </Typography>
+                  //         </Stack>
+                  //       </Box>
+                  //     </Box>
+                  //   );
+                  // }
                   return (
-                    <Box key={document?.id}>
+                    <Box
+                      key={document?.id}
+                      sx={
+                        activeSingleDoc && activeSingleDoc?._id === document?._id
+                          ? { cursor: 'pointer', boxShadow: '0 0 6px 1px #1a83cb', scale: 1.1 }
+                          : { cursor: 'pointer' }
+                      }
+                      onClick={() => handleSingleSelection(document)}>
                       <Image
                         fit="cover"
                         src={document?.mediaId?.url}
@@ -492,7 +527,8 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                 disabled={!moveInto || loading}
                 className={!moveInto || loading ? 'btn_move disabled' : 'btn_move'}
                 onClick={moveSlotDocument}>
-                Verschieben {loading && <CircularProgress size={15} />}
+                {activeSingleDoc && 'Einzeln'} Verschieben{' '}
+                {loading && <CircularProgress size={15} />}
               </button>
             )}
             {tab === 'KAT' && (
@@ -500,7 +536,8 @@ const MoveAllDocument = ({ activeDocumetSlot, close, customerDocumentList }) => 
                 className={!documentToDrop || loading ? 'btn_move disabled' : 'btn_move'}
                 disabled={!documentToDrop || loading}
                 onClick={createNmoveSlotDocument}>
-                Erstellen & Verschieben {loading && <CircularProgress size={15} />}
+                Erstellen & {activeSingleDoc && 'Einzeln'} Verschieben{' '}
+                {loading && <CircularProgress size={15} />}
               </button>
             )}
           </Box>
