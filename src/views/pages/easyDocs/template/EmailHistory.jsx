@@ -25,6 +25,7 @@ const EmailHistory = () => {
   const [loading, setLoading] = useState(true);
   const [activeDoc, setActiveDoc] = useState(null);
   const [open, setOpen] = useState(false);
+  const historyFetch = useSelector((state) => state.document.loading.historyFetch);
 
   const getNotifications = async () => {
     try {
@@ -45,8 +46,9 @@ const EmailHistory = () => {
   };
 
   useEffect(() => {
+    console.log('77777777', historyFetch);
     getNotifications();
-  }, []);
+  }, [historyFetch]);
 
   return (
     <>
@@ -119,6 +121,8 @@ function EmailLogCard({ doc }) {
     participant.name.trim().charAt(0).toUpperCase()
   );
   const allDocuments = doc?.data?.participants.flatMap((participant) => participant.documents);
+  const visibleDocuments = allDocuments.slice(0, 5);
+  const remainingCount = allDocuments.length - 5;
   return (
     <div className={styles.email_log_card}>
       <button
@@ -126,47 +130,96 @@ function EmailLogCard({ doc }) {
         onClick={() => {
           setExpanded((prev) => !prev);
         }}>
-        <span className={styles.email_badge}>E-Mail</span>
+        <Typography className={styles.email_badge}>E-Mail</Typography>
 
         <div className={styles.email_tags}>
           {initials.map((item) => (
-            <span key={item} className={styles.tag}>
+            <Typography key={item} className={styles.tag}>
               {item}
-            </span>
+            </Typography>
           ))}
         </div>
 
         <div className={styles.email_meta}>
-          <span>{totalDocuments} Dok.</span>
-          <span>•</span>
-          <span>{moment(doc.createdAt).format('DD.MM.YY HH:mm')}</span>
+          <Typography as="span">{totalDocuments} Dok.</Typography>
+          <Typography as="span">•</Typography>
+          <Typography as="span">{moment(doc.createdAt).format('DD.MM.YY HH:mm')}</Typography>
         </div>
       </button>
 
       {expanded && (
         <div className={styles.email_log_content}>
-          <div className={styles.section_title}>Empfänger</div>
+          <div>
+            <Typography className={styles.section_title}>Empfänger</Typography>
+          </div>
 
           {doc?.data?.participants.map((recipient) => (
             <div className={styles.recipient_row} key={recipient.name}>
-              <div className={styles.avatar}>{recipient.name.trim().charAt(0).toUpperCase()}</div>
+              <div>
+                <Typography className={styles.avatar}>
+                  {recipient.name.trim().charAt(0).toUpperCase()}
+                </Typography>
+              </div>
 
-              <span className={styles.recipient_name}>{recipient.name}</span>
+              <Typography as="span" className={styles.recipient_name}>
+                {recipient.name}
+              </Typography>
 
-              <span className={styles.recipient_role}>{companyUserEnum[recipient.role]}</span>
+              <Typography as="span" className={styles.recipient_role}>
+                {companyUserEnum[recipient.role]}
+              </Typography>
 
-              <span className={styles.email_channel}>E-Mail</span>
+              <Typography as="span" className={styles.email_channel}>
+                E-Mail
+              </Typography>
             </div>
           ))}
 
           <div className={styles.documents_section}>
-            <div className={styles.section_title}>Angeforderte Unterlagen ({totalDocuments})</div>
+            <div>
+              <Typography className={styles.section_title}>
+                Angeforderte Unterlagen ({totalDocuments})
+              </Typography>
+            </div>
 
-            {allDocuments.map((d) => (
-              <div className={styles.document_row} key={d}>
-                <span>{d?.name}</span>
+            {visibleDocuments.map((d) => (
+              <div key={d}>
+                <Typography as="span" className={styles.document_row}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 512 512"
+                    style={{ marginRight: '5px' }}>
+                    <path d="M0 0h512v512H0z" fill="none" />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linejoin="round"
+                      stroke-width="32"
+                      d="M416 221.25V416a48 48 0 0 1-48 48H144a48 48 0 0 1-48-48V96a48 48 0 0 1 48-48h98.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62Z"
+                    />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="32"
+                      d="M256 56v120a32 32 0 0 0 32 32h120"
+                    />
+                  </svg>
+
+                  {d?.name}
+                </Typography>
               </div>
             ))}
+            {remainingCount > 0 && (
+              <div>
+                <Typography as="p" className={styles.document_row} sx={{ fontSize: '11px' }}>
+                  +{remainingCount} weitere…
+                </Typography>
+              </div>
+            )}
           </div>
         </div>
       )}

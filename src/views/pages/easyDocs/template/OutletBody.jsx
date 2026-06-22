@@ -824,7 +824,7 @@ function OutletBody({
                       marginTop: '8px',
                       borderTop: '1px solid rgb(245, 245, 245)',
                       paddingTop: '6px',
-                      maxHeight: '180px',
+                      maxHeight: '240px',
                       overflowY: 'auto',
                       overflowX: 'hidden'
                     }}>
@@ -1062,7 +1062,7 @@ function OutletBody({
           ) : null} */}
           {activeDragItemData && activeDragItemData.type === 'documentPreviewSortingGrid' ? (
             <>
-              <div style={{ width: '40px', height: '40px' }}>
+              <div style={{ width: '50px', height: '60px', border: '2px dotted #eee' }}>
                 <img
                   alt="sort_image"
                   src={activeDragItemData?.data?.doc?.mediaId?.url}

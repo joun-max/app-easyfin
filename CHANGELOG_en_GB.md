@@ -13,11 +13,21 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.37\] - 2026-06-22
+
+### Fixed
+
+- Email hostory on easydocs feature added
+- sorting of docs in document editor fix
+
+---
+
 ## \[1.0.36\] - 2026-06-19
 
 ### Fixed
 
-- Verify screen after login from public site refactor.
+- Easydocs customer view url/ document popup design
+- active offer id attacthed to the portal link
 
 ---
 

@@ -46,8 +46,9 @@ const GridList = ({
   const dragStyle = {
     transform: isDragging ? CSS.Transform.toString(transform) : 'unset',
     transition: isDragging ? transition : 'unset',
-    border: isDragging ? '1px solid var(--mantine-color-brand-5)' : 'unset',
-    width: isDragging ? `${pageWidth}%` : 'unset'
+    border: isDragging ? '1px solid #eee' : 'unset',
+    width: isDragging ? `${pageWidth}%` : 'unset',
+    cursor: 'grab'
   };
 
   const [imageLoading, setImageLoading] = useState(true);
