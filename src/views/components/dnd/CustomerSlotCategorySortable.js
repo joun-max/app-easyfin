@@ -59,7 +59,12 @@ const CustomerSlotCategorySortable = ({
       type: type
     }
   });
-
+  console.log({
+    id: slt.id,
+    accepts: ['slotGroup:presents'],
+    slotCategory: slt,
+    type: type
+  });
   const isAccepted =
     isOver &&
     overId &&

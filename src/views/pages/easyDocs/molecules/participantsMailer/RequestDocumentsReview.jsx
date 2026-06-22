@@ -13,6 +13,8 @@ import { toast } from 'react-toastify';
 import { sendEmailViaTemplate } from '@/services/api';
 import { useRouter } from 'next/router';
 import { Skeleton, Stack } from '@mui/material';
+import { useDispatch } from 'react-redux';
+import { setHistoryFetch } from '@/redux/slices/documentSlice';
 
 export default function RequestDocumentsReview({
   sections,
@@ -30,6 +32,7 @@ export default function RequestDocumentsReview({
   const [documentAction, setDocumentAction] = useState('OWEN'); // OWEN,ALL,EMPTY
   const router = useRouter();
   const { id } = router?.query;
+  const dispatch = useDispatch();
   const [documentsByRole, setDocumentsByRole] = useState({});
   useEffect(() => {
     if (sections) {
@@ -399,6 +402,7 @@ export default function RequestDocumentsReview({
       const res = await sendEmailViaTemplate(id, sendData);
 
       if (res?.data?.success && !res?.data?.error) {
+        dispatch(setHistoryFetch());
         toast.success('Email sent');
       } else {
         toast.error(res?.data?.error?.message);

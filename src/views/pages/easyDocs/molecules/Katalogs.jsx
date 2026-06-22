@@ -114,7 +114,7 @@ function Katalogs({ categories }) {
                 return (
                   <KatalogSortableSlot
                     preset={preset}
-                    groupType={category?.type}
+                    groupType={category?.type}//categoryId
                     key={`katelog_${index}`}
                     ikey={`katelog_${index}`}
                   />

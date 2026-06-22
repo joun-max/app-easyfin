@@ -419,7 +419,7 @@ function RequestDocumentsModal({ sections, close, customerDocumentList, activeOf
               className={shareModal.submitBtn}
               onClick={() => handleStepChange(2)}
               disabled={loading}>
-              E-Mail senden{' '}
+              Nachrichten prüfen →
               {loading && <CircularProgress size={15} sx={{ color: '#fff', marginLeft: '5px' }} />}
             </button>
           </div>

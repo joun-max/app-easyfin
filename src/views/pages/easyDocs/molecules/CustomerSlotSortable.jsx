@@ -57,7 +57,7 @@ const CustomerSlotSortable = ({
       depth: 1
     }
   });
-
+ 
   const isAccepted =
     isOver &&
     activeDragItem?.type &&
