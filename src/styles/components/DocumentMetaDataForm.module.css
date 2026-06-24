@@ -1,0 +1,133 @@
+.container {
+  flex: 1 !important;
+  overflow: auto !important;
+  padding: 16px 22px !important;
+}
+
+.infoBox {
+  margin-bottom: 18px !important;
+}
+
+.infoTitle {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  margin-bottom: 2px !important;
+}
+
+.infoText {
+  font-size: 11px !important;
+  color: #616161 !important;
+  line-height: 1.5 !important;
+}
+
+.label {
+  display: block !important;
+
+  margin-bottom: 5px !important;
+
+  font-size: 11px !important;
+  font-weight: 700 !important;
+
+  color: #757575 !important;
+
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+.alert {
+  margin-bottom: 18px !important;
+  padding: 10px 14px !important;
+  background: rgb(232, 240, 254) !important;
+  border: 1px solid rgba(33, 150, 243, 0.19) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  color: rgb(33, 150, 243) !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+}
+.alert_title {
+  font-weight: 700 !important;
+  margin-bottom: 2px !important;
+  font-size: 12px !important;
+}
+.alert_subHeading {
+  font-size: 11px !important;
+  color: rgb(97, 97, 97) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+.smallLabel {
+  display: block !important;
+
+  margin-bottom: 4px !important;
+
+  font-size: 10px !important;
+  color: #757575 !important;
+}
+
+.successText {
+  margin-top: 4px !important;
+
+  color: #2e7d32 !important;
+
+  font-size: 10px !important;
+  font-weight: 600 !important;
+}
+
+.helperText {
+  margin-top: 4px !important;
+
+  color: #9e9e9e !important;
+
+  font-size: 10px !important;
+}
+
+.expirationCard {
+  padding: 12px 14px !important;
+  margin-top: 1rem;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 9px !important;
+
+  background: #fafafa !important;
+}
+
+.expirationHeader {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+
+  margin-bottom: 8px !important;
+}
+
+.clockIcon {
+  font-size: 14px !important;
+  color: #9e9e9e !important;
+}
+
+.expirationTitle {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+
+  color: #757575 !important;
+
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.miniHelp {
+  margin-top: 3px !important;
+
+  color: #9e9e9e !important;
+
+  font-size: 9px !important;
+}
+
+.footer {
+  border-top: 1px solid rgb(224, 224, 224);
+  padding: 13px 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  background: rgb(250, 250, 250);
+}

@@ -340,7 +340,7 @@ const NewDetails = ({
                 <Roles permissions={role?.permission} />
               </ErrorBoundary>
             )}
-            {console.log(router.query.slug)}
+         
             {clearance &&
               user?.userClearanceStatus !== 'APPROVED' &&
               router.query.slug !== 'webhook' && (

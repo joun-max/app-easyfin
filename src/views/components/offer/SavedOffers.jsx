@@ -312,7 +312,7 @@ const SavedOffers = ({ offers, applicationId, setEp2FilteredOffers, setEp2Offers
           sx={{ border: 0 }}
           pagination={false}
         /> */}
-      {console.log('ROWWWWWWWWWW', rows)}
+    
       {!open && (
         <TableContainer component={Paper} sx={{ maxHeight: 500, overflow: 'auto' }}>
           <Table aria-label="collapsible dense table" stickyHeader>

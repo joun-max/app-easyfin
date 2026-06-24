@@ -403,7 +403,7 @@ const Offers = ({
 
   return (
     <>
-      {console.log('OFFERS', rows)}
+      
       {/* <Paper sx={{ height: 500, width: '100%' }}> */}
       {!open && (
         <TableContainer component={Paper} sx={{ maxHeight: '55vh', overflow: 'auto' }}>

@@ -1,5 +1,6 @@
 import configs from '@/configs/config';
 import styles from '@/styles/components/ParticipantSummaryCard.module.css';
+import { companyUserEnum } from '@/utils/LoanAppEnums';
 import { useState } from 'react';
 
 export default function ParticipantSummaryCard({ participant, appId, activeOffer }) {
@@ -28,7 +29,9 @@ export default function ParticipantSummaryCard({ participant, appId, activeOffer
       <div className={styles.content}>
         <div className={styles.name}>{participant?.name}</div>
 
-        <div className={styles.meta}>{participant?.role}</div>
+        <div className={styles.meta}>
+          {participant?.role && companyUserEnum[participant?.role]} - {participant?.email}
+        </div>
 
         <div className={styles.portalLink}>
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" className={styles.linkIcon}>

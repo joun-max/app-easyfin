@@ -184,7 +184,7 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
       let fullName = values?.firstName + ' ' + values?.lastName;
       let res = await createCompanyUserApi({ ...values, name: fullName });
       if (res && res.success) {
-        console.log(res?.data);
+        
         setParticipants((prev) => [...prev, res.data]);
         setShowRoleForm(false);
         closeSideBar();
@@ -203,7 +203,7 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
       setSaveLoading(true);
       let res = await updateCompanyUserApi(activeEditparticipants?._id, values);
       if (res && res.success) {
-        console.log(res?.data);
+       
         setParticipants((prev) =>
           prev.map((item) =>
             item._id === activeEditparticipants?._id
@@ -230,7 +230,7 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
       setDLoading((prev) => ({ ...prev, [id]: true }));
       let res = await removeCompanyUserApi(id);
       if (res && res.success) {
-        console.log(res?.data);
+     
         setParticipants((prev) => prev.filter((item) => item._id !== id));
       } else {
         toast.error('Die Teilnehmer konnten nicht gelöscht werden');
@@ -266,7 +266,7 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
     try {
       let res = await getParticipantsApi(id);
       if (res && res.success) {
-        console.log(res);
+        
         setSelectedParticipants(res?.data);
       } else {
         toast.error('Die Beteiligten konnte nicht abgerufen werden');
@@ -280,7 +280,7 @@ export default function AdditionalRoles({ close, from = 'easyDocs' }) {
   };
   useEffect(() => {
     if (selectedParticipants && Array.isArray(selectedParticipants)) {
-      console.log(selectedParticipants);
+      
       selectedParticipants.map((item) => {
         selectFormik.setFieldValue(`participants.${item?.role}`, item?._id);
       });

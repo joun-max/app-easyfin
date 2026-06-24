@@ -80,6 +80,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList, ac
             id: item?._id,
             name: item?.name || '',
             role: item?.role,
+            email: item?.email,
             uniqueId: item?.uniqueId,
             icon:
               item?.role === 'NOTER' || item?.role === 'LAWYER'
@@ -114,7 +115,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList, ac
               break;
           }
         });
-        console.log('SECTIONIN API', sec);
+        
         setSections(sec);
       } else {
         toast.error('Die Beteiligten konnte nicht abgerufen werden');
@@ -137,7 +138,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList, ac
     const firstApp = applicants.find((item) => item.applicant === 'firstApplicant');
 
     const secondApp = applicants.find((item) => item.applicant === 'secondApplicant');
-
+   
     setSections((prev) => {
       const updated = prev ? [...prev] : [];
 

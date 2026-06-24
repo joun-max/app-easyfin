@@ -1,6 +1,8 @@
+import Translations from '@/layouts/components/Translations';
 import styles from '@/styles/components/MessageEditor.module.css';
-import { Box, Button, Stack, TextField } from '@mui/material';
+import { Box, Button, Stack, TextField, Typography } from '@mui/material';
 import { useRef, useState } from 'react';
+import { toast } from 'react-toastify';
 
 const AVAILABLE_VARIABLES = [
   {
@@ -24,29 +26,51 @@ const AVAILABLE_VARIABLES = [
     label: 'Document List'
   }
 ];
+
+const BODY_ONLY_VARIABLES = ['{{documentList}}', '{{portalLink}}'];
 export default function MessageEditor({ templates, activeTab, setTemplates }) {
   const bodyRef = useRef(null);
+  const subjectRef = useRef(null);
   const [cursorTarget, setCursorTarget] = useState('body');
 
   const insertVariable = (variable) => {
-    const textarea = bodyRef.current;
+    if (cursorTarget === 'subject' && BODY_ONLY_VARIABLES.includes(variable)) {
+      toast.info(`${variable} gilt nicht für das Fach`);
+      return;
+    }
+    const textarea = cursorTarget === 'body' ? bodyRef.current : subjectRef.current;
 
     if (!textarea || !activeTab?.role) return;
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
 
-    const currentValue = templates[activeTab.role]?.body || '';
+    const currentValue =
+      cursorTarget === 'body'
+        ? templates[activeTab.role]?.body
+        : cursorTarget === 'subject'
+          ? templates[activeTab.role]?.subject
+          : '';
 
     const newValue = currentValue.substring(0, start) + variable + currentValue.substring(end);
 
-    setTemplates((prev) => ({
-      ...prev,
-      [activeTab.role]: {
-        ...prev[activeTab.role],
-        body: newValue
-      }
-    }));
+    if (cursorTarget === 'body') {
+      setTemplates((prev) => ({
+        ...prev,
+        [activeTab.role]: {
+          ...prev[activeTab.role],
+          body: newValue
+        }
+      }));
+    } else if (cursorTarget === 'subject') {
+      setTemplates((prev) => ({
+        ...prev,
+        [activeTab.role]: {
+          ...prev[activeTab.role],
+          subject: newValue
+        }
+      }));
+    }
 
     setTimeout(() => {
       textarea.focus();
@@ -56,6 +80,7 @@ export default function MessageEditor({ templates, activeTab, setTemplates }) {
       textarea.setSelectionRange(cursorPos, cursorPos);
     }, 0);
   };
+
   return (
     <div className={styles.container}>
       <Stack direction={'row'} justifyContent="space-between" alignItems={'center'}>
@@ -80,6 +105,38 @@ export default function MessageEditor({ templates, activeTab, setTemplates }) {
         </Box>
       </Stack>
 
+      <Box mb={2}>
+        <Typography as="p" className="form-label">
+          <Translations text="COMMON.SUBJECT" />
+        </Typography>
+
+        <TextField
+          fullWidth
+          size="small"
+          InputProps={{
+            sx: {
+              fontSize: '12px',
+              // padding: '10.5px 8px',
+              '& textarea': {
+                // resize: 'vertical' // or "both"
+              }
+            }
+          }}
+          value={templates[activeTab?.role]?.subject || ''}
+          onFocus={() => setCursorTarget('subject')}
+          inputRef={subjectRef}
+          onChange={(e) =>
+            setTemplates((prev) => ({
+              ...prev,
+              [activeTab.role]: {
+                ...prev[activeTab.role],
+                subject: e.target.value
+              }
+            }))
+          }
+        />
+      </Box>
+
       {/* <textarea
         rows={6}
         value={template?.body}
@@ -90,7 +147,7 @@ export default function MessageEditor({ templates, activeTab, setTemplates }) {
       <TextField
         fullWidth
         multiline
-        rows={5}
+        rows={8}
         sx={{ fontSize: '12px' }}
         InputProps={{
           sx: {

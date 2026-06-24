@@ -342,7 +342,7 @@ const EasyBaufi = ({ back }) => {
                     }
                   />
                 </Box>
-                {console.log('easyBaufiData', easyBaufiData)}
+               
                 <Box
                   sx={{ height: '100%', overflow: 'auto', padding: '10px', marginBottom: '1rem' }}>
                   <InfiniteScroll

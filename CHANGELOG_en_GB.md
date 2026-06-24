@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.38\] - 2026-06-24
+
+### Fixed
+
+- Email template subject changed to dunamic with variables
+- Document move from easydocs to customer added
+
+---
+
 ## \[1.0.37\] - 2026-06-22
 
 ### Fixed
