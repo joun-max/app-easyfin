@@ -29,7 +29,7 @@ function DropableGroup({
       type: type
     }
   });
-  console.log('PARENT', activeDragItem);
+ 
 
   const isAccepted =
     isOver &&

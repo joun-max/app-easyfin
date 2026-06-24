@@ -1,5 +1,5 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core';
-
+import NoRecord from '@/images/NoRecord.jpg';
 import React, { useState } from 'react';
 import styles from '@/styles/components/slot.module.css';
 import {
@@ -36,6 +36,8 @@ import Translations from '@/layouts/components/Translations';
 import MuiModal from '@/views/components/molecules/MuiModal';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import MoveAllDocument from './MoveAllDocument';
+import MoveDocumentToCustomer from './MoveDocumentToCustomer';
+import Image from 'next/image';
 
 const style = {
   position: 'absolute',
@@ -51,6 +53,25 @@ const style = {
   width: '82vw',
   maxWidth: '980px',
   height: '82vh',
+  display: 'flex',
+  flexDirection: 'column',
+  boxShadow: 'rgba(0, 0, 0, 0.28) 0px 24px 70px',
+  overflow: 'hidden'
+};
+const style1 = {
+  position: 'absolute',
+  top: '40%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  // p: '1.5rem',
+  borderRadius: '4px',
+  background: 'rgb(255, 255, 255)',
+  borderRadius: '14px',
+  width: '52vw',
+  maxWidth: '760px',
+  // height: '52vh',
   display: 'flex',
   flexDirection: 'column',
   boxShadow: 'rgba(0, 0, 0, 0.28) 0px 24px 70px',
@@ -79,11 +100,13 @@ const CustomerDoc = ({
   const [editSlot, setEditSlot] = useState(null);
   const [editSlotValue, setEditSlotValue] = useState(name);
   const dispatch = useDispatch();
+  const customerDetails = useSelector((state) => state.document.customerDetails);
   const [activeDoc, setActiveDoc] = useState(null);
   const [loading, setLoading] = useState(false);
   const [showCommnet, setShowComment] = useState(false);
   const [currentStatus, setCurrentStatus] = useState(status || '');
   const [moveDocumentModal, setMoveDocumentModal] = useState(false);
+  const [moveToCustomer, setMoveToCustomer] = useState(false);
   const bid = React.useId();
   const buttonId = `${bid}-button`;
   const menuId = `${bid}-menu`;
@@ -105,7 +128,16 @@ const CustomerDoc = ({
     setMoveDocumentModal(true);
   };
   const closeMoveDocument = () => {
+    setActiveDoc(null);
     setMoveDocumentModal(false);
+  };
+  const openMoveCustomerDocument = (d) => {
+    setActiveDoc(d);
+    setMoveToCustomer(true);
+  };
+  const closeMoveCustomerDocument = () => {
+    setActiveDoc(null);
+    setMoveToCustomer(false);
   };
   const slotEdithandler = (slotId, value) => {
     if (slotId) {
@@ -608,6 +640,7 @@ const CustomerDoc = ({
                 'aria-labelledby': buttonId
               }
             }}
+            sx={{ '& .MuiMenu-paper': { width: 200 } }}
             anchorOrigin={{
               vertical: 'bottom',
               horizontal: 'right'
@@ -670,7 +703,7 @@ const CustomerDoc = ({
                 handleMenuClose();
               }}
               sx={{ margin: 0, padding: '5px 10px' }}>
-              <Stack direction={'row'} alignItems={'center'} gap={1}>
+              <Stack direction={'row'} alignItems={'center'} gap={2} color={'primary'}>
                 <Box>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -679,13 +712,40 @@ const CustomerDoc = ({
                     viewBox="0 0 24 24"
                     style={{ cursor: 'pointer', marginTop: '-5px' }}>
                     <path
-                      fill="currentColor"
+                      fill="#1a83cb"
                       d="M3 11c0 2.45 1.76 4.47 4.08 4.91l-1.49-1.49L7 13l4 4.01L7 21l-1.41-1.41l1.58-1.58v-.06A7.007 7.007 0 0 1 1 11c0-3.87 3.13-7 7-7h3v2H8c-2.76 0-5 2.24-5 5m19 0V4h-9v7zm-2-2h-5V6h5zm-7 4h9v7h-9z"></path>
                   </svg>
                 </Box>
                 <Box>
-                  <Typography variant="label4" color={'inherit'}>
+                  <Typography variant="label5" fontSize={'12px'}>
                     Zuordnung
+                  </Typography>
+                </Box>
+              </Stack>
+            </MenuItem>
+            <MenuItem
+              onClick={() => {
+                openMoveCustomerDocument(data);
+                handleMenuClose();
+              }}
+              sx={{ margin: 0, padding: '5px 10px' }}>
+              <Stack direction={'row'} alignItems={'center'} gap={2} color={'primary'}>
+                <Box>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={15}
+                    height={15}
+                    viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path
+                      fill="#1a83cb"
+                      d="M14 2H6c-1.1 0-2 .9-2 2v16c0 .41.12.8.34 1.12c.07.11.16.21.25.29c.36.37.86.59 1.41.59h7.53c-.53-.58-.92-1.25-1.18-2H6V4h7v5h5v3c.7 0 1.37.12 2 .34V8zm4 21l5-4.5l-3-2.7l-2-1.8v3h-4v3h4z"
+                    />
+                  </svg>
+                </Box>
+                <Box>
+                  <Typography variant="label5" fontSize={'12px'}>
+                    Ins Kundenarchiv
                   </Typography>
                 </Box>
               </Stack>
@@ -696,7 +756,7 @@ const CustomerDoc = ({
                 handleMenuClose();
               }}
               sx={{ margin: 0, padding: '5px 10px' }}>
-              <Stack direction={'row'} alignItems={'center'} gap={1}>
+              <Stack direction={'row'} alignItems={'center'} gap={2}>
                 <Box>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -714,7 +774,7 @@ const CustomerDoc = ({
                   </svg>
                 </Box>
                 <Box>
-                  <Typography variant="label4" color={'inherit'}>
+                  <Typography variant="label5" fontSize={'12px'}>
                     <Translations text="DELETE" />
                   </Typography>
                 </Box>
@@ -770,6 +830,60 @@ const CustomerDoc = ({
             close={closeMoveDocument}
             customerDocumentList={customerDocumentList}
           />
+        </Box>
+      </Modal>
+
+      <Modal
+        open={moveToCustomer}
+        onClose={closeMoveCustomerDocument}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description">
+        <Box sx={style1}>
+          <Box className="move_document_modal_header">
+            <Box>
+              <Typography className="title" as="h3">
+                Ins Kundenarchiv
+              </Typography>
+              <Typography as="p" className="subtitle">
+                blaudirekt Ameise · Ausweisdokument, Reisepass
+              </Typography>
+            </Box>
+            <button className="close_btn" onClick={closeMoveCustomerDocument}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#757575"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </Box>
+          {activeDoc &&
+          activeDoc.documentPages &&
+          Array.isArray(activeDoc.documentPages) &&
+          activeDoc.documentPages.length > 0 ? (
+            <MoveDocumentToCustomer
+              activeDocumetSlot={activeDoc}
+              close={closeMoveCustomerDocument}
+              customerDetails={customerDetails}
+            />
+          ) : (
+            <Stack
+              direction={'column'}
+              justifyContent={'center'}
+              alignItems={'center'}
+              height={'450px'}>
+              <Image src={NoRecord} width={200} height={200} alt="No_document" />
+              <Typography as="p" variant="h6">
+                Es wurde kein Dokument zum Verschieben gefunden
+              </Typography>
+            </Stack>
+          )}
         </Box>
       </Modal>
     </Box>

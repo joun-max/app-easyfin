@@ -326,7 +326,7 @@ export default function RequestDocumentsReview({
           acc[template.type] = template;
           return acc;
         }, {});
-
+        // console.log('templateMap', templateMap);
         setTemplates(templateMap);
       } else {
         toast.error('Failed to get Email template');

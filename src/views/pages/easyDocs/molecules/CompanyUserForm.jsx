@@ -151,7 +151,7 @@ function CompanyUserForm({ formik, close, saveLoading, from }) {
 
           {/* Card Footer */}
           <div className={styles.actions}>
-            {console.log(formik.errors)}
+            
             <button className={styles.secondaryBtn} onClick={close}>
               <Translations text="COMMON.CANCEL" />
             </button>

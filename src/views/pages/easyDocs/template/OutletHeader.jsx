@@ -145,16 +145,17 @@ function OutletHeader({
                 as="p"
                 variant="label3"
                 sx={{ color: 'rgba(34, 34, 34, 1)', width: 'min-content', fontSize: '13px' }}>
-                Fallübersicht{' '}
                 {customerDetails?.caseId && (
                   <Link href={`${configs.appURL}/easybaufi/${id}`}>
-                    <Typography
-                      as="span"
-                      variant="label3"
-                      color={'primary'}
-                      sx={{ fontSize: '13px' }}>
-                      ({customerDetails?.caseId})
-                    </Typography>
+                    <Tooltip title="Zurück zur Vorgangsauswahl" arrow placement="top">
+                      <Typography
+                        as="span"
+                        variant="label3"
+                        color={'primary'}
+                        sx={{ fontSize: '13px' }}>
+                        {customerDetails?.caseId}
+                      </Typography>
+                    </Tooltip>
                   </Link>
                 )}
               </Typography>
@@ -182,12 +183,14 @@ function OutletHeader({
                       sx={{
                         fontSize: '13px',
                         textTransform: 'capitalize',
-                        width: '45px',
+                        minWidth: '45px',
+                        maxWidth: '10vw',
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis'
                       }}>
-                      {customerDetails?.firstApplicant?.firstName || ''}
+                      {customerDetails?.firstApplicant?.firstName || ''}{' '}
+                      {customerDetails?.firstApplicant?.lastName || ''}
                     </Typography>
                   </Tooltip>
                 </Link>
@@ -211,12 +214,14 @@ function OutletHeader({
                           variant="label3"
                           sx={{
                             fontSize: '13px',
-                            width: '45px',
+                            minWidth: '45px',
+                            maxWidth: '10vw',
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis'
                           }}>
-                          {customerDetails?.secondApplicant?.firstName || ''}
+                          {customerDetails?.secondApplicant?.firstName || ''}{' '}
+                          {customerDetails?.secondApplicant?.lastName || ''}
                         </Typography>
                       </Tooltip>
                     </Link>

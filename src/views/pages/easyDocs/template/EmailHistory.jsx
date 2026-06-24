@@ -256,7 +256,7 @@ function EmailLogCard({ doc }) {
         <Box sx={style}>
           <ModalHeader title={'Vorschau'} close={handleModalClose} />
           <div
-            style={{ whiteSpace: 'pre-wrap' }}
+            style={{ maxHeight: '75vh', overflow: 'auto' }}
             dangerouslySetInnerHTML={{
               __html: activetemplate
             }}

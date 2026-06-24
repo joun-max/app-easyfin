@@ -157,7 +157,7 @@ function FinancialSituation({ formik }) {
                   />
                 );
               })}
-            {console.log(formik.values?.household?.income)}
+          
             {/* Sonstige Einnahmen */}
             {formik.values?.household?.income?.otherIncome &&
               Array.isArray(formik.values?.household?.income?.otherIncome) &&

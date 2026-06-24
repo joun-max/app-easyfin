@@ -1537,6 +1537,21 @@ export const getParticipantsApi = (id, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const moveDocToCustomerApi = (loanAppId, slotId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/documents/${loanAppId}/document/${slotId}/move/customer`;
+
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 export const openIbanApi = (iban) => {
   const options = {
