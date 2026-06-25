@@ -143,7 +143,9 @@ function Index() {
           accessToken: res.data.accessToken,
           role: res?.data?.user?.roleData?.role || 'CUSTOMER'
         });
-
+        authChannel.postMessage({
+          type: 'AUTH_CHANGED'
+        });
         window.location.replace('/');
       } else {
         setBLoading(false);

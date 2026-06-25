@@ -45,6 +45,7 @@ import DialogAlert from '@/views/components/DialogAlert';
 import { UserProfileStatusEnum } from '@/utils/LoanAppEnums';
 import InvitePartner from '@/views/components/forms/InvitePartner';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import { authChannel } from '@/utils/authChannel';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -222,7 +223,9 @@ const AllPartners = () => {
           accessToken: res.data.accessToken,
           role: res.data.user?.roleData?.role || 'CUSTOMER'
         });
-
+        authChannel.postMessage({
+          type: 'AUTH_CHANGED'
+        });
         window.location.replace('/');
       } else {
         setActionLoading(false);

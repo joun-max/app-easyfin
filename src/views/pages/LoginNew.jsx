@@ -44,6 +44,7 @@ import Translations from '@/layouts/components/Translations';
 import { useTranslation } from 'react-i18next';
 import BannerSlider from '@/views/components/BannerSlider';
 import { AccountType, UserRoleEnum } from '@/utils/userRoleEnum';
+import { authChannel } from '@/utils/authChannel';
 
 const LoginNew = () => {
   const router = useRouter();
@@ -131,6 +132,10 @@ const LoginNew = () => {
               ...res.data.user,
               accessToken: res.data.accessToken,
               role: res?.data?.user?.roleData?.role || 'CUSTOMER'
+            });
+            // TAB SWITCH CONTROLL
+            authChannel.postMessage({
+              type: 'AUTH_CHANGED'
             });
             if (!res.data.user.roleId) {
               router.push(`/companies`);

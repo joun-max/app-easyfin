@@ -17,6 +17,17 @@ import { ExistingImmobilienUseEnum } from '@/utils/LoanAppEnums';
 import { toast } from 'react-toastify';
 import { AccountType } from '@/utils/userRoleEnum';
 import { useTranslation } from 'react-i18next';
+import { authChannel } from '@/utils/authChannel';
+import {
+  Alert,
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Snackbar
+} from '@mui/material';
+import Translations from '@/layouts/components/Translations';
 
 // ** Defaults
 const defaultProvider = {
@@ -55,6 +66,7 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(defaultProvider.user);
   const [loading, setLoading] = useState(defaultProvider.loading);
   const [impersonated, setImpersonated] = useState(false);
+  const [authChanged, setAuthChanged] = useState(false);
   const [calculationResults, setCaculationResults] = useState({
     total: 0,
     financialNeeds: 0,
@@ -72,6 +84,18 @@ const AuthProvider = ({ children }) => {
   const router = useRouter();
   const path = router.pathname;
   const { i18n } = useTranslation();
+
+  useEffect(() => {
+    const channel = new BroadcastChannel('easyfin-auth');
+
+    authChannel.onmessage = (event) => {
+      if (event.data.type === 'AUTH_CHANGED') {
+        setAuthChanged(true);
+      }
+    };
+
+    return () => authChannel.close();
+  }, []);
   useEffect(() => {
     const handleAppMessage = (event) => {
       if (event.origin === `${configs.publicURL}`) {
@@ -862,7 +886,42 @@ const AuthProvider = ({ children }) => {
     setRecentActivity
   };
 
-  return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={values}>
+      {children}
+      {/* <Snackbar
+        open={authChanged}
+        anchorOrigin={{
+          vertical: 'top',
+          horizontal: 'center'
+        }}>
+        <Alert
+          severity="warning"
+          action={
+            <Button color="inherit" size="small" onClick={() => window.location.reload()}>
+              Reload
+            </Button>
+          }>
+          Your session changed in another tab.
+        </Alert>
+      </Snackbar> */}
+      <Dialog open={authChanged}>
+        <DialogTitle>
+          <Translations text="COMMON.SESSION_UPDATED" />
+        </DialogTitle>
+
+        <DialogContent>
+          <Translations text="COMMON.UPDATE_MESSAGE" />
+        </DialogContent>
+
+        <DialogActions>
+          <Button variant="contained" onClick={() => window.location.reload()}>
+            <Translations text="COMMON.RELOAD" />
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </AuthContext.Provider>
+  );
 };
 
 export { AuthContext, AuthProvider };
