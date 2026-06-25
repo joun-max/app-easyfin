@@ -25,6 +25,7 @@ import { useRouter } from 'next/router';
 import ShortCuts from '@/@core/layouts/components/shared-components/ShortCuts';
 import Page from '@/views/pages/activity/Page';
 import ErrorBoundary from '@/services/ErrorBoundary';
+import { authChannel } from '@/utils/authChannel';
 
 const AppBarContent = (props) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -80,6 +81,10 @@ const AppBarContent = (props) => {
           ...res.data.user,
           accessToken: res.data.accessToken,
           role: res?.data?.user?.roleData?.role || 'CUSTOMER'
+        });
+        // TAB SWITCH CONTROLL
+        authChannel.postMessage({
+          type: 'AUTH_CHANGED'
         });
         router.push('/dashboard');
         setTimeout(() => {

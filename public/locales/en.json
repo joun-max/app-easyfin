@@ -266,7 +266,10 @@
     "SUBJECT": "Subject",
     "BODY": "Body",
     "EMAIL_TYPE": "Type",
-    "S_NO": "S.No."
+    "S_NO": "S.No.",
+    "SESSION_UPDATED": "Session updated",
+    "UPDATE_MESSAGE": "Your account was updated in another browser tab. Please reload this page to continue with the latest session.",
+    "RELOAD": "Reload"
   },
   "EASY_BAUFI": {
     "UNBEARBEITETER_LEAD": "Unprocessed Lead",

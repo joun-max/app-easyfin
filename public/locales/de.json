@@ -265,7 +265,10 @@
     "SUBJECT": "Betreff",
     "BODY": "E-Mail-Text",
     "EMAIL_TYPE": "Typ",
-    "S_NO": "Nr."
+    "S_NO": "Nr.",
+    "SESSION_UPDATED": "Sitzung aktualisiert",
+    "UPDATE_MESSAGE": "Ihr Konto wurde in einem anderen Browser-Tab aktualisiert. Bitte laden Sie diese Seite neu, um mit der aktuellen Sitzung fortzufahren.",
+    "RELOAD":"Neu laden"
   },
   "INVITES": {
     "EDIT": "Bearbeiten",

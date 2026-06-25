@@ -13,6 +13,16 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.39\] - 2026-06-25
+
+### Fixed
+
+- Activity blank UI bug fix
+- Multiaccount active in muti-tab problem issue resolve
+- Link copy in customer view url in easydocs
+
+---
+
 ## \[1.0.38\] - 2026-06-24
 
 ### Fixed

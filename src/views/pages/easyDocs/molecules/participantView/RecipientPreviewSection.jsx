@@ -27,9 +27,24 @@ export default function RecipientPreviewSection({
   activeOffer
 }) {
   const [expanded, setExpanded] = useState(recipients?.[0]?._id || false);
+  const [copied, setCopied] = useState(false);
   const onenLink = (link) => {
     if (link) {
       navigatorCheck(link);
+    }
+  };
+
+  const handleCopy = async (portalUrl) => {
+    try {
+      await navigator.clipboard.writeText(portalUrl);
+
+      setCopied(true);
+
+      setTimeout(() => {
+        setCopied(false);
+      }, 4000);
+    } catch (error) {
+      console.error('Failed to copy link', error);
     }
   };
 
@@ -118,12 +133,12 @@ export default function RecipientPreviewSection({
               <Box>
                 <Button
                   onClick={() =>
-                    onCopyLink?.(
+                    handleCopy?.(
                       `${configs.publicURL}/portal/${recipient?.uniqueId || loanAppId}${activeOffer ? `?offerId=${activeOffer}` : ``}`
                     )
                   }
                   className={styles.copyButton}>
-                  Link kopieren
+                  {copied ? 'Kopiert' : 'Link kopieren'}
                 </Button>
               </Box>
             </Stack>

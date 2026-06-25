@@ -25,6 +25,7 @@ import Image from 'next/image';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 
 import Translations from '@/layouts/components/Translations';
+import { authChannel } from '@/utils/authChannel';
 
 // ** Styled Components
 const BadgeContentSpan = styled('span')(({ theme }) => ({
@@ -89,6 +90,9 @@ const UserDropdown = (props) => {
 
   const handleLogout = () => {
     logout();
+    authChannel.postMessage({
+      type: 'AUTH_CHANGED'
+    });
     handleDropdownClose();
   };
 

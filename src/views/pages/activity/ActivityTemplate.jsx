@@ -1152,6 +1152,7 @@ const ActivityTemplate = ({
         </>
       );
     }
+
     if (eventType === EventTypeEnum.DOWNLOAD_DOCUMENT_SUCCESS) {
       return (
         <>
