@@ -56,7 +56,7 @@ function OfferBox({
         <OfferDetails details={activeOfferDetails} />
       </Box>
 
-      <Popper id={id} open={open} anchorEl={anchorEl} placement="bottom-start">
+      <Popper id={id} open={open} anchorEl={anchorEl} placement="bottom-start" sx={{ zIndex: 11 }}>
         <Box className="offer_poper">
           {updatedOffers &&
             Array.isArray(updatedOffers) &&

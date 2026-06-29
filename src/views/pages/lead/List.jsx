@@ -25,7 +25,7 @@ import { leadEnum } from '@/utils/LoanAppEnums';
 import LocalServices from '@/services/LocalServices';
 import { useRouter } from 'next/router';
 
-const columns = ['Sno', 'type', 'Customer name', 'partner', 'createdAt', 'action'];
+const columns = ['lead ID', 'type', 'Customer name', 'partner', 'createdAt', 'action'];
 
 const SkeletonRow = ({ columnCount }) => (
   <TableRow>
@@ -127,8 +127,25 @@ const List = ({ filters, reload, setReload }) => {
               : rows.map((row, idx) => (
                   <TableRow key={row._id || idx}>
                     <TableCell>
-                      <Typography as="p" variant="label2">
-                        {page * rowsPerPage + idx + 1}
+                      <Typography
+                        as="p"
+                        variant="label2"
+                        color={'primary.main'}
+                        sx={{ position: 'relative', width: 'fit-content' }}>
+                        <Link href={`/leads/${row?._id}`}>
+                          {row?.leadId}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            style={{ position: 'absolute', top: '-5px', right: '-10px' }}>
+                            <path
+                              fill="currentColor"
+                              d="M18 7.05a1 1 0 0 0-1-1L9 6a1 1 0 0 0 0 2h5.56l-8.27 8.29a1 1 0 0 0 0 1.42a1 1 0 0 0 1.42 0L16 9.42V15a1 1 0 0 0 1 1a1 1 0 0 0 1-1Z"
+                            />
+                          </svg>
+                        </Link>
                       </Typography>
                     </TableCell>
 

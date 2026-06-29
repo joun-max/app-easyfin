@@ -9,7 +9,8 @@ import { useRouter } from 'next/router';
 import { getParticipantsApi } from '@/services/api/private';
 import { companyUserEnum } from '@/utils/LoanAppEnums';
 import RequestDocumentsReview from './participantsMailer/RequestDocumentsReview';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { setParticipantsList } from '@/redux/slices/documentSlice';
 
 const style = {
   position: 'absolute',
@@ -29,7 +30,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList, ac
   const handleClick = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
-
+  const dispatch = useDispatch();
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popper' : undefined;
   const applicants = customerDocumentList.filter((item) => item.type === 'antragsteller');
@@ -69,7 +70,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList, ac
 
       if (res?.success) {
         setSelectedParticipants(res.data);
-
+        dispatch(setParticipantsList(res.data));
         // Create a fresh copy of sections and reset users
         const sec = sections.map((section, index) => ({
           ...section,
@@ -115,7 +116,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList, ac
               break;
           }
         });
-        
+        console.log(sec);
         setSections(sec);
       } else {
         toast.error('Die Beteiligten konnte nicht abgerufen werden');
@@ -138,7 +139,7 @@ export default function ShareButton({ title = 'Teilen', customerDocumentList, ac
     const firstApp = applicants.find((item) => item.applicant === 'firstApplicant');
 
     const secondApp = applicants.find((item) => item.applicant === 'secondApplicant');
-   
+
     setSections((prev) => {
       const updated = prev ? [...prev] : [];
 

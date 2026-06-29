@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.40\] - 2026-06-29
+
+### Fixed
+
+- Easydocs ui change and other User comment adding.
+- Lead customer ID added to ui
+
+---
+
 ## \[1.0.39\] - 2026-06-25
 
 ### Fixed
