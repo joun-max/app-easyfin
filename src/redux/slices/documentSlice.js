@@ -8,10 +8,12 @@ const documentSlice = createSlice({
     pageDocuments: [],
     archiveDocuments: [],
     documentList: [],
+    participantsList: [],
     fileUploaded: false,
     documentListLoading: true,
     customerDetails: null,
     activeCustomerDocument: null,
+    rolesModal: false,
     loading: {
       upload: false,
       fetch: false,
@@ -102,6 +104,12 @@ const documentSlice = createSlice({
     },
     setDocumentList: (state, action) => {
       state.documentList = action.payload;
+    },
+    setParticipantsList: (state, action) => {
+      state.participantsList = action.payload;
+    },
+    setRolesModal: (state, acttion) => {
+      state.rolesModal = acttion.payload;
     }
   }
 });
@@ -130,6 +138,8 @@ export const {
   decrementRejectedDocCount,
   setCustomerDetails,
   setActiveCustomerDocument,
-  setDocumentList
+  setDocumentList,
+  setParticipantsList,
+  setRolesModal
 } = documentSlice.actions;
 export default documentSlice.reducer;

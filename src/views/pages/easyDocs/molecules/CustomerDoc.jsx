@@ -1,7 +1,8 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import NoRecord from '@/images/NoRecord.jpg';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from '@/styles/components/slot.module.css';
+import cStyles from '@/styles/components/commentBox.module.css';
 import {
   Box,
   Button,
@@ -29,7 +30,8 @@ import {
   incrementApprovedDocCount,
   incrementRejectedDocCount,
   setDocumentList,
-  setFetchLoading
+  setFetchLoading,
+  setRolesModal
 } from '@/redux/slices/documentSlice';
 import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
@@ -38,6 +40,8 @@ import ModalHeader from '@/views/components/molecules/ModalHeader';
 import MoveAllDocument from './MoveAllDocument';
 import MoveDocumentToCustomer from './MoveDocumentToCustomer';
 import Image from 'next/image';
+import { companyUserEnum } from '@/utils/LoanAppEnums';
+import { useTranslation } from 'react-i18next';
 
 const style = {
   position: 'absolute',
@@ -79,6 +83,7 @@ const style1 = {
 };
 
 const CustomerDoc = ({
+  isDragging,
   id,
   active,
   activeDragItem,
@@ -101,6 +106,7 @@ const CustomerDoc = ({
   const [editSlotValue, setEditSlotValue] = useState(name);
   const dispatch = useDispatch();
   const customerDetails = useSelector((state) => state.document.customerDetails);
+  const participantsList = useSelector((state) => state.document.participantsList);
   const [activeDoc, setActiveDoc] = useState(null);
   const [loading, setLoading] = useState(false);
   const [showCommnet, setShowComment] = useState(false);
@@ -112,6 +118,13 @@ const CustomerDoc = ({
   const menuId = `${bid}-menu`;
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
+
+  useEffect(() => {
+    if (isDragging) {
+      setShowComment(false);
+    }
+  }, [isDragging]);
+
   const handleMenuClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -790,6 +803,7 @@ const CustomerDoc = ({
             active={active}
             data={data}
             updateSlotDocument={updateSlotDocument}
+            participantsList={participantsList}
           />
         </Box>
       </Collapse>
@@ -892,13 +906,40 @@ const CustomerDoc = ({
 
 export default CustomerDoc;
 
-const CommentBox = ({ commentHandler, active, data, updateSlotDocument }) => {
+const CommentBox = ({ commentHandler, active, data, updateSlotDocument, participantsList }) => {
   const [loading, setLoading] = useState(false);
   const [activeComment, setActiveComment] = useState('internal');
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const dispatch = useDispatch();
+  const open = Boolean(anchorEl);
   const [comment, setComment] = useState({
-    internal: data?.internalNote,
-    customer: ''
+    internal: data?.internalNote || '',
+    customer: data?.clientInformation || ''
   });
+
+  useEffect(() => {
+    if (participantsList && Array.isArray(participantsList) && participantsList.length > 0) {
+      const initialComments = participantsList.reduce((acc, item) => {
+        acc[item.role] = '';
+        return acc;
+      }, {});
+
+      data?.comments?.forEach((comment) => {
+        if (initialComments.hasOwnProperty(comment.role)) {
+          initialComments[comment.role] = comment.message;
+        }
+      });
+
+      setComment(initialComments);
+    }
+  }, [participantsList, data]);
+
+  const handleMenuClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+  };
 
   const commentActiveHandler = (e, t) => {
     e.stopPropagation();
@@ -908,6 +949,7 @@ const CommentBox = ({ commentHandler, active, data, updateSlotDocument }) => {
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault(); // stop newline
+
       switch (activeComment) {
         case 'internal':
           internalNoteHandle(comment);
@@ -917,6 +959,7 @@ const CommentBox = ({ commentHandler, active, data, updateSlotDocument }) => {
           break;
 
         default:
+          participantsCommonetHandler(comment);
           break;
       }
     }
@@ -926,6 +969,17 @@ const CommentBox = ({ commentHandler, active, data, updateSlotDocument }) => {
     if (!value.customer.trim()) return;
     let data = {
       clientInformation: value.customer
+    };
+    updateSlotDocument(data);
+  };
+
+  const participantsCommonetHandler = (value) => {
+    if (!value[activeComment].trim()) return;
+    let data = {
+      comments: {
+        role: activeComment,
+        message: value[activeComment]
+      }
     };
     updateSlotDocument(data);
   };
@@ -951,6 +1005,34 @@ const CommentBox = ({ commentHandler, active, data, updateSlotDocument }) => {
         break;
     }
   };
+
+  const roleIcon = (role) => {
+    switch (role) {
+      case 'NOTER':
+        return '⚖️';
+
+      case 'ARCHITECT':
+        return '📐';
+
+      case 'MAKLER':
+        return '🏠';
+
+      case 'LAWYER':
+        return '👨‍⚖️';
+
+      case 'TAX_EDITOR':
+        return '📊';
+
+      default:
+        return '👤';
+    }
+  };
+  const { t } = useTranslation();
+
+  const placeholder =
+    activeComment && participantsList.some((item) => item.role === activeComment)
+      ? `Kommentar eingeben - ${t(`EASY_DOCS.COMPANY_USER.${activeComment}`)}`
+      : 'Kommentar eingeben…';
 
   return (
     <>
@@ -1042,17 +1124,127 @@ const CommentBox = ({ commentHandler, active, data, updateSlotDocument }) => {
               )}
             </button>
           </Box>
-          <Box></Box>
+
+          <Box>
+            <button
+              className={
+                activeComment && participantsList.map((item) => item?.role).includes(activeComment)
+                  ? 'comment_btn customer'
+                  : 'comment_btn'
+              }
+              onClick={handleMenuClick}>
+              {activeComment &&
+              participantsList.map((item) => item?.role).includes(activeComment) ? (
+                <Stack direction={'row'} alignItems={'center'} gap={1}>
+                  <Box>{roleIcon(activeComment)}</Box>
+                  <Box>{companyUserEnum[activeComment]}</Box>
+                </Stack>
+              ) : (
+                'Weitere'
+              )}
+            </button>
+          </Box>
         </Stack>
         <Box>
           <textarea
-            placeholder="Kommentar eingeben…"
+            placeholder={placeholder}
             className={internalClass()}
             value={comment[activeComment]}
             onChange={(e) => setComment((prev) => ({ ...prev, [activeComment]: e.target.value }))}
             onKeyDown={handleKeyDown}></textarea>
         </Box>
       </Stack>
+      <Menu
+        id={'Comment_menu'}
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleMenuClose}
+        sx={{ '& .MuiMenu-paper': { width: 250 } }}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right'
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right'
+        }}>
+        <Typography
+          as="p"
+          sx={{
+            padding: '6px 12px 3px',
+            fontSize: '9px',
+            fontWeight: 800,
+            color: 'rgb(189, 189, 189)',
+            textTransform: 'uppercase',
+            letterSpacing: '0.07em'
+          }}>
+          Beteiligte Parteien{' '}
+        </Typography>
+        {participantsList.map((item) => {
+          return (
+            <MenuItem
+              onClick={(e) => {
+                commentActiveHandler(e, item?.role);
+                handleMenuClose();
+              }}>
+              <Stack direction={'row'} alignItems={'center'} gap={3}>
+                <Box>{roleIcon(item?.role)}</Box>
+                <Box>
+                  <Typography
+                    as="p"
+                    sx={{ fontSize: '12px', fontWeight: 700, color: 'rgb(66,66,66)' }}>
+                    {item?.role && companyUserEnum[item?.role]}
+                  </Typography>
+                  <Typography as="p" sx={{ fontSize: '10px', color: 'rgb(189,189,189)' }}>
+                    Sichtbar für den {item?.role && companyUserEnum[item?.role]}
+                  </Typography>
+                </Box>
+              </Stack>
+            </MenuItem>
+          );
+        })}
+        <ParticipantSection
+          participants={participantsList}
+          onManageParticipants={() => {
+            dispatch(setRolesModal(true));
+            handleMenuClose();
+          }}
+        />
+      </Menu>
     </>
   );
 };
+
+function ParticipantSection({ participants = [], onManageParticipants, handleMenuClose }) {
+  return (
+    <Box className={cStyles.container}>
+      <Typography className={cStyles.heading}>Sonstige Beteiligte</Typography>
+
+      {participants.length === 0 && (
+        <Typography className={cStyles.emptyText}>Noch keine Beteiligten gepflegt</Typography>
+      )}
+
+      <Button fullWidth onClick={onManageParticipants} className={cStyles.manageButton}>
+        <Box className={cStyles.iconWrapper}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            className={cStyles.icon}>
+            <path d="M0 0h24v24H0z" fill="none" />
+            <g fill="none">
+              <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+              <path
+                fill="currentColor"
+                d="M10.5 20a1.5 1.5 0 0 0 3 0v-6.5H20a1.5 1.5 0 0 0 0-3h-6.5V4a1.5 1.5 0 0 0-3 0v6.5H4a1.5 1.5 0 0 0 0 3h6.5z"
+              />
+            </g>
+          </svg>
+        </Box>
+
+        <Typography className={cStyles.buttonText}>Beteiligte verwalten…</Typography>
+      </Button>
+    </Box>
+  );
+}

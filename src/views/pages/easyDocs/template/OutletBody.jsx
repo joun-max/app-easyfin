@@ -8,6 +8,7 @@ import {
   CircularProgress,
   Divider,
   FormControl,
+  IconButton,
   InputAdornment,
   Stack,
   TextField,
@@ -450,6 +451,7 @@ function OutletBody({
     // SORTING of presets inside slot group
 
     if (active?.data?.current?.type === 'customerSlotSorting') {
+      console.log(active?.data);
       const owner = findTargetBySlotId(active.id);
       if (owner) {
         const slots = owner.documentSlots;
@@ -461,10 +463,11 @@ function OutletBody({
           setCustomerDocumentList((prev) =>
             prev.map((t) => (t.id === owner.id ? { ...t, documentSlots: newSlots } : t))
           );
-          const newOrderList = newSlots.map((item, index) => {
-            item.sortOrder = 100 + index * 100;
-            return item;
-          });
+
+          const newOrderList = newSlots.map((item, index) => ({
+            ...item,
+            sortOrder: 100 + index * 100
+          }));
           updateSortOrderOfDocumentSlots(active?.data?.current?.categoryId, newOrderList);
         }
       }
@@ -778,6 +781,7 @@ function OutletBody({
             )}
 
             <Panel
+              minSize={'30%'}
               defaultSize="30%"
               className="border_right"
               style={{ background: 'rgb(255,255,255)' }}>
@@ -1031,6 +1035,7 @@ function OutletBody({
           </Panel>
         )}
       </Group>
+
       {createPortal(
         <DragOverlay dropAnimation={null}>
           {activeDragItemData && activeDragItemData.type === 'slotGroup:presents' ? (
@@ -1054,11 +1059,107 @@ function OutletBody({
             </Stack>
           ) : null}
 
-          {/* {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
+          {activeDragItemData && activeDragItemData.type === 'customerSlotSorting' ? (
             <>
-              <CustomerDoc name={activeDragItemData?.name} />
+              <Box sx={{ border: '2px dotted #eee ', padding: '5px 10px', width: '100%' }}>
+                <Stack direction={'row'} alignItems={'center'} gap={2}>
+                  <Box>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={14}
+                      height={14}
+                      viewBox="0 0 512 512">
+                      <path
+                        fill="none"
+                        stroke="#bbb"
+                        strokeLinejoin="round"
+                        strokeWidth={32}
+                        d="M416 221.25V416a48 48 0 0 1-48 48H144a48 48 0 0 1-48-48V96a48 48 0 0 1 48-48h98.75a32 32 0 0 1 22.62 9.37l141.26 141.26a32 32 0 0 1 9.37 22.62Z"></path>
+                      <path
+                        fill="none"
+                        stroke="#bbb"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={32}
+                        d="M256 56v120a32 32 0 0 0 32 32h120"></path>
+                    </svg>
+                  </Box>
+                  <Box>
+                    <Typography as="p" fontSize={'12px'}>
+                      {activeDragItemData?.name}
+                    </Typography>
+                  </Box>
+                  <Box className="comment" ml="auto">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={14}
+                      height={14}
+                      viewBox="0 0 24 24"
+                      style={{ cursor: 'pointer' }}>
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M19 4H5a2 2 0 0 0-2 2v15l3.467-2.6a2 2 0 0 1 1.2-.4H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2"></path>
+                    </svg>
+                  </Box>
+                  <Box className="approve">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={14}
+                      height={14}
+                      viewBox="0 0 24 24">
+                      <g fill="none" fillRule="evenodd">
+                        <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z"></path>
+                        <path
+                          fill={'#bdbdbd'}
+                          d="M21.192 5.465a1 1 0 0 1 0 1.414L9.95 18.122a1.1 1.1 0 0 1-1.556 0l-5.586-5.586a1 1 0 1 1 1.415-1.415l4.95 4.95L19.777 5.465a1 1 0 0 1 1.414 0Z"></path>
+                      </g>
+                    </svg>
+                  </Box>
+                  <Box className="decline">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={12}
+                      height={12}
+                      viewBox="0 0 24 24">
+                      <path
+                        fill="none"
+                        stroke={'#bdbdbd'}
+                        strokeLinecap="round"
+                        strokeWidth={2}
+                        d="M20 20L4 4m16 0L4 20"></path>
+                    </svg>
+                  </Box>
+                  <Box className="upload">
+                    <Button variant="contained" size="small">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={14}
+                        height={14}
+                        viewBox="0 0 24 24"
+                        style={{ marginRight: '4px' }}>
+                        <g
+                          fill="none"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeWidth={1.5}>
+                          <path d="M17 9.002c2.175.012 3.353.109 4.121.877C22 10.758 22 12.172 22 15v1c0 2.829 0 4.243-.879 5.122C20.243 22 18.828 22 16 22H8c-2.828 0-4.243 0-5.121-.878C2 20.242 2 18.829 2 16v-1c0-2.828 0-4.242.879-5.121c.768-.768 1.946-.865 4.121-.877"></path>
+                          <path strokeLinejoin="round" d="M12 15V2m0 0l3 3.5M12 2L9 5.5"></path>
+                        </g>
+                      </svg>
+
+                      <Typography variant="label4" color={'inherit'}>
+                        Hochladen
+                      </Typography>
+                    </Button>
+                  </Box>
+                </Stack>
+              </Box>
             </>
-          ) : null} */}
+          ) : null}
           {activeDragItemData && activeDragItemData.type === 'documentPreviewSortingGrid' ? (
             <>
               <div style={{ width: '50px', height: '60px', border: '2px dotted #eee' }}>

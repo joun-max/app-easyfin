@@ -20,7 +20,7 @@ import { useRouter } from 'next/router';
 import { toast } from 'react-toastify';
 import ToggleTabs from '../molecules/ToggleTabs';
 import { useDispatch, useSelector } from 'react-redux';
-import { setCustomerDetails } from '@/redux/slices/documentSlice';
+import { setCustomerDetails, setRolesModal } from '@/redux/slices/documentSlice';
 import { navigatorCheck } from '@/utils/hepler';
 import MuiModal from '@/views/components/molecules/MuiModal';
 import ModalWithoutHeader from '@/views/components/molecules/ModalWithoutHeader';
@@ -47,7 +47,7 @@ function OutletHeader({
   const customerDetails = useSelector((state) => state.document.customerDetails);
   const [downloadLoader, setDownloadLoader] = useState(false);
   const dispatch = useDispatch();
-  const [rolesModal, setRolesModal] = useState(false);
+  const rolesModal = useSelector((state) => state.document.rolesModal);
   const [customerViewModal, setCustomerViewModal] = useState(false);
 
   const downMD = useMediaQuery((theme) => theme.breakpoints.down('md'));
@@ -121,7 +121,11 @@ function OutletHeader({
   };
 
   const addCaseRoles = () => {
-    setRolesModal(true);
+    dispatch(setRolesModal(true));
+    // setRolesModal(true);
+  };
+  const handleCloseAddCaseRole = () => {
+    dispatch(setRolesModal(false));
   };
   const viewCustomeList = () => {
     setCustomerViewModal(true);
@@ -148,13 +152,39 @@ function OutletHeader({
                 {customerDetails?.caseId && (
                   <Link href={`${configs.appURL}/easybaufi/${id}`}>
                     <Tooltip title="Zurück zur Vorgangsauswahl" arrow placement="top">
-                      <Typography
+                      <Button
+                        size="small"
+                        onClick={bactTocase}
+                        className={'back_to_case'}
+                        sx={{
+                          '&:hover': {
+                            background: '#1a83cb26 !important',
+                            border: '1px solid #1A83CB !important'
+                          }
+                        }}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="1em"
+                          height="1em"
+                          viewBox="0 0 24 24"
+                          className={'back_to_case_icon'}>
+                          <path d="M0 0h24v24H0z" fill="none" />
+                          <path
+                            fill="currentColor"
+                            fill-rule="evenodd"
+                            d="M10.53 5.47a.75.75 0 0 1 0 1.06l-4.72 4.72H20a.75.75 0 0 1 0 1.5H5.81l4.72 4.72a.75.75 0 1 1-1.06 1.06l-6-6a.75.75 0 0 1 0-1.06l6-6a.75.75 0 0 1 1.06 0"
+                            clip-rule="evenodd"
+                          />
+                        </svg>
+                        Vorgänge
+                      </Button>
+                      {/* <Typography
                         as="span"
                         variant="label3"
                         color={'primary'}
                         sx={{ fontSize: '13px' }}>
                         {customerDetails?.caseId}
-                      </Typography>
+                      </Typography> */}
                     </Tooltip>
                   </Link>
                 )}
@@ -444,8 +474,8 @@ function OutletHeader({
         </Box>
       </Modal>
 
-      <MuiDrawer open={rolesModal} close={() => setRolesModal(false)}>
-        <AdditionalRoles close={() => setRolesModal(false)} />
+      <MuiDrawer open={rolesModal} close={handleCloseAddCaseRole}>
+        <AdditionalRoles close={handleCloseAddCaseRole} />
       </MuiDrawer>
     </Box>
   );

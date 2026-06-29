@@ -57,7 +57,7 @@ const CustomerSlotSortable = ({
       depth: 1
     }
   });
- 
+
   const isAccepted =
     isOver &&
     activeDragItem?.type &&
@@ -79,10 +79,10 @@ const CustomerSlotSortable = ({
       style={
         isDragging
           ? {
-              minHeight: '3.15rem',
+              // minHeight: '3.15rem',
               // border: '2px solid var(--mantine-color-brand-5)',
-              transform: CSS.Transform.toString(transform),
-              transition,
+              // transform: CSS.Transform.toString(transform),
+              // transition,
               opacity: 0.3
             }
           : style
@@ -108,6 +108,7 @@ const CustomerSlotSortable = ({
           <DropIndicator isOver={overId === data.id} />
         </div>
         <CustomerDoc
+          isDragging={isDragging}
           active={active}
           activeDragItem={activeDragItem}
           id={id}

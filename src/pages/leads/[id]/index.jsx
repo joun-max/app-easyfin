@@ -110,7 +110,7 @@ const LeadDetails = () => {
       };
       CreateEasyCreditLoanApi(sentData)
         .then(async (res) => {
-          if (res && res?.data?.success) {
+          if (res && res?.success) {
             let loanAppid = res?.data?.id;
             if (loanAppid && rawData) {
               let update = await saveEasyCreditLoanApi(loanAppid, rawData);
@@ -156,7 +156,7 @@ const LeadDetails = () => {
       <Stack direction="row" justifyContent="start" gap={5} mb={5} flexWrap="wrap">
         <Box>
           <Typography as="h3" variant="h5">
-            Lead details
+            Lead details {details?.leadId ? `- ${details?.leadId}` : ''}
           </Typography>
         </Box>
         <Box ml="auto">
