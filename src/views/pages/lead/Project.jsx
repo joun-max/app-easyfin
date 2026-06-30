@@ -29,13 +29,18 @@ import MuiToggleButton from '@/views/components/atom/MuiToggleButton';
 
 const Project = ({ details, convertCustomer, addLoanapp }) => {
   const { user } = useAuth();
-  let rawData = details?.rawLead;
+  let [rawData, setRawData] = useState(details?.rawLead);
   const [loading, setLoading] = useState(false);
   const [loading1, setLoading1] = useState(false);
   const [loading2, setLoading2] = useState(false);
   const [customerId, setCustomerId] = useState(null);
   const [secondCustomerId, setSecondCustomerId] = useState(null);
+  const [editField, setEditField] = useState(null);
   let [switchUI, setSwitchUI] = useState('UI');
+
+  const handleEditField = (fieldName) => {
+    setEditField(fieldName);
+  };
 
   const createCustomer = async (data, key) => {
     try {
@@ -208,10 +213,13 @@ const Project = ({ details, convertCustomer, addLoanapp }) => {
       {switchUI === 'UI' ? (
         <UIComponent
           rawData={rawData}
+          setRawData={setRawData}
           loading1={loading1}
           loading2={loading2}
           createCustomer={createCustomer}
           details={details}
+          editField={editField}
+          setEditField={setEditField}
         />
       ) : (
         <RAWComponent rawData={rawData} />
@@ -241,7 +249,16 @@ function salutation(item) {
 
 export default Project;
 
-const UIComponent = ({ rawData, createCustomer, loading1, loading2, details }) => {
+const UIComponent = ({
+  rawData,
+  createCustomer,
+  loading1,
+  loading2,
+  details,
+  editField,
+  setEditField,
+  setRawData
+}) => {
   return (
     <Card>
       <CardContent>
@@ -265,7 +282,16 @@ const UIComponent = ({ rawData, createCustomer, loading1, loading2, details }) =
                   </Button>
                 )}
             </Stack>
-            <Applicant data={rawData?.households?.[0]?.applicants?.firstApplicant} />
+            <Applicant
+              data={rawData?.households?.[0]?.applicants?.firstApplicant}
+              editField={editField}
+              setEditField={setEditField}
+              isSecondApplicant={false}
+              setRawData={setRawData}
+              firstAppEmail={
+                rawData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email
+              }
+            />
           </Grid>
           <Grid item xs={12} sm={6}>
             <Stack direction={'row'} gap={5}>
@@ -288,7 +314,21 @@ const UIComponent = ({ rawData, createCustomer, loading1, loading2, details }) =
             </Stack>
 
             {rawData?.households?.[0]?.applicants?.secondApplicant && (
-              <Applicant data={rawData?.households?.[0]?.applicants?.secondApplicant} />
+              <Applicant
+                data={rawData?.households?.[0]?.applicants?.secondApplicant}
+                setData={setRawData}
+                isEditable={
+                  rawData?.households?.[0]?.applicants?.secondApplicant?.contactInfo?.email &&
+                  !details?.secondCustomerId
+                }
+                isSecondApplicant={true}
+                editField={editField}
+                setEditField={setEditField}
+                setRawData={setRawData}
+                firstAppEmail={
+                  rawData?.households?.[0]?.applicants?.firstApplicant?.contactInfo?.email
+                }
+              />
             )}
           </Grid>
           {rawData?.households?.[0]?.childCapture?.children &&

@@ -24,6 +24,7 @@ import { useState } from 'react';
 import CloseBtn from '@/views/components/atom/CloseBtn';
 import { useRouter } from 'next/router';
 import Translations from './components/Translations';
+import ProfileCompletionCard from '@/views/components/templates/ProfileCompletionCard';
 
 const UserLayout = ({ children, contentHeightFixed }) => {
   const router = useRouter();
@@ -92,7 +93,7 @@ const UserLayout = ({ children, contentHeightFixed }) => {
       })}>
       {user?.roleData?.onboardingStatus === 'SHORT' && !hideAlert && (
         <Box mb={2}>
-          <Alert
+          {/* <Alert
             variant="outlined"
             severity="warning"
             action={
@@ -113,7 +114,14 @@ const UserLayout = ({ children, contentHeightFixed }) => {
               <Translations text="ONBOARDING_PENDING" />
             </AlertTitle>
             <Translations text="ONBOARDING_SUMMARY" />
-          </Alert>
+          </Alert> */}
+
+          <ProfileCompletionCard
+            progress={user?.roleData?.profileCompletion?.percentage}
+            completed={user?.roleData?.profileCompletion?.filled}
+            total={user?.roleData?.profileCompletion?.total}
+            onCompleteProfile={routeProfile}
+          />
         </Box>
       )}
 

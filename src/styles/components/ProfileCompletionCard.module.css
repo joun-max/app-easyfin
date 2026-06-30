@@ -1,0 +1,118 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+
+  margin-bottom: 18px;
+  padding: 16px 20px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(100deg, #0e3a66, #2196f3);
+
+  color: #fff;
+}
+
+.progressWrapper {
+  flex-shrink: 0;
+}
+
+.progressCircle {
+  position: relative;
+
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progressBackground {
+  position: absolute !important;
+
+  color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.progressValue {
+  position: absolute !important;
+
+  color: #ffd54f !important;
+}
+
+.progressText {
+  position: absolute;
+
+  font-size: 14px !important;
+  font-weight: 800 !important;
+
+  color: #fff !important;
+}
+
+.content {
+  flex: 1;
+  min-width: 240px;
+}
+
+.title {
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+
+  color: #fff !important;
+}
+
+.subtitle {
+  margin-top: 2px !important;
+
+  font-size: 12px !important;
+
+  opacity: 0.85;
+  color: #fff !important;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 8px;
+}
+
+.tag {
+  height: auto !important;
+
+  background: rgba(255, 255, 255, 0.18) !important;
+
+  color: #fff !important;
+
+  border-radius: 999px !important;
+}
+
+.tag :global(.MuiChip-label) {
+  padding: 3px 9px !important;
+
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+}
+
+.button {
+  flex-shrink: 0 !important;
+
+  padding: 9px 16px !important;
+
+  border-radius: 8px !important;
+
+  background: #ffd54f !important;
+
+  color: #16242f !important;
+
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+
+  text-transform: none !important;
+}
+
+.button:hover {
+  background: #ffca28 !important;
+}

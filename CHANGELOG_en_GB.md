@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.41\] - 2026-06-30
+
+### Added
+
+- Lead second applicant email detail can be edited before convertion.
+- Quick onboarding alter design updated.
+
+---
+
 ## \[1.0.40\] - 2026-06-29
 
 ### Fixed
