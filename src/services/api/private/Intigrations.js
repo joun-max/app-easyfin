@@ -211,6 +211,30 @@ export const ExportImportPools = (id) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const getEp2EventLogApi = (integrationId, caseId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/${integrationId}/ep2/event-log/${caseId}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const getEp2PartnerDetailsApi = (integrationId, partnerId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/${integrationId}/ep2/partner-details/${partnerId}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 export const EuropaceLogin = (id) => {
   const options = {

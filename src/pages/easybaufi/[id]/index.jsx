@@ -80,6 +80,7 @@ import ApplicationOffers from '@/views/components/templates/ApplicationOffers';
 import LoanAppTextInfo from '@/views/pages/dashboard/partner/applicant/LoanAppTextInfo';
 import ApplicationRoles from '@/views/pages/dashboard/partner/applicant/ApplicationRoles';
 import Image from 'next/image';
+import Ep2EventLogs from '@/views/components/templates/Ep2EventLogs';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -98,8 +99,11 @@ function LoanApplication({ id }) {
   const route = useRouter();
   const { caseid, integrationid } = route.query;
   const [offerModal, setOfferModal] = useState(false);
+  const [eventLogModal, setEventLogModal] = useState(false);
   const handleOfferModalOpen = () => setOfferModal(true);
   const handleOfferModalClose = () => setOfferModal(false);
+  const handleEventLogModalOpen = () => setEventLogModal(true);
+  const handleEventLogModalClose = () => setEventLogModal(false);
   const [reload, setReload] = useState(false);
   const {
     applicantData,
@@ -1170,8 +1174,23 @@ function LoanApplication({ id }) {
                   <Stack
                     direction={'row'}
                     alignItems={'center'}
-                    justifyContent={'flex-end'}
+                    justifyContent={'space-between'}
                     my={'1.8rem'}>
+                    <Button variant="contained" onClick={handleEventLogModalOpen}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width={18}
+                        height={18}
+                        viewBox="0 0 24 24"
+                        style={{ marginRight: '10px' }}>
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <path
+                          fill="currentColor"
+                          d="M21 19v1H3v-1l2-2v-6c0-3.1 2.03-5.83 5-6.71V4a2 2 0 0 1 2-2a2 2 0 0 1 2 2v.29c2.97.88 5 3.61 5 6.71v6zm-7 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2"
+                        />
+                      </svg>
+                      Ereignisse
+                    </Button>
                     <Button
                       variant="contained"
                       //  onClick={getOffers}
@@ -1258,7 +1277,7 @@ function LoanApplication({ id }) {
             gap={2}
             alignItems={'center'}
             // mb={1}
-            sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 1, mb:1}}>
+            sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 1, mb: 1 }}>
             <Typography as="h4" variant="h6" pl={2}>
               <Translations text="MORE_INFO" />
             </Typography>
@@ -1291,6 +1310,16 @@ function LoanApplication({ id }) {
             setEp2SavedFilteredOffers={setEp2SavedFilteredOffers}
             setEp2SavedOffers={setEp2SavedOffers}
           />
+        </ErrorBoundary>
+      </MuiModal>
+
+      <MuiModal
+        open={eventLogModal}
+        close={handleEventLogModalClose}
+        title={'Ereignisse'}
+        styleProps={{ minHeight: '95vh', width: { xs: '100%', sm: '90%' } }}>
+        <ErrorBoundary>
+          <Ep2EventLogs id={id} />
         </ErrorBoundary>
       </MuiModal>
 

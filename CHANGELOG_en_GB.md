@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.42\] - 2026-07-02
+
+### Added
+
+- Ep2 event log activity for cases added.
+
+---
+
 ## \[1.0.41\] - 2026-06-30
 
 ### Added
