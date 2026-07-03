@@ -359,7 +359,9 @@ const Provision = ({
 
   return (
     <>
-      <form onSubmit={formik.handleSubmit}>
+      <form
+        onSubmit={formik.handleSubmit}
+        style={formik.values?.haveProvision ? { height: '650px' } : { height: '150px' }}>
         <Box>
           <Grid container spacing={4}>
             <Grid item xs={12}>

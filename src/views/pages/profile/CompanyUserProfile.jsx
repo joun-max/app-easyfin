@@ -2,12 +2,23 @@ import { useAuth } from '@/hooks/useAuth';
 import Translations from '@/layouts/components/Translations';
 import { getPartnerProfile } from '@/services/api/private/profile';
 import ProfileForm from '@/views/components/forms/profile/ProfileForm';
-import { Typography, Box, Card, CardHeader, CardContent, Button, Tabs, Tab } from '@mui/material';
+import {
+  Typography,
+  Box,
+  Card,
+  CardHeader,
+  CardContent,
+  Button,
+  Tabs,
+  Tab,
+  Stack
+} from '@mui/material';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import PreferenceSettings from '../settings/PreferenceSettings';
+import ProfileHeader from '@/views/components/partner/ProfileHeader';
 
 function CompanyUserProfile() {
   const [value, setValue] = React.useState(0);
@@ -21,6 +32,7 @@ function CompanyUserProfile() {
   const [loading, setLoading] = useState(true);
   const [userData, setUserData] = useState(null);
   const [profileId, setProfileId] = useState(null);
+  const [profileEditMode, setProfileEditMode] = useState(false);
   const { user } = useAuth();
   const router = useRouter();
   const getData = async () => {
@@ -29,7 +41,7 @@ function CompanyUserProfile() {
 
       let res = await getPartnerProfile(roleId);
       if (res && res.success) {
-        setUserData(res.data.partner);
+        setUserData({ ...res.data.partner, partnerId: res?.data?.partnerId });
         setProfileId(res.data.profileId);
 
         setLoading(false);
@@ -81,10 +93,49 @@ function CompanyUserProfile() {
               </Tabs>
             </Box>
             <CustomTabPanel value={value} index={0}>
-              <ProfileForm profileData={userData} user={user} profileId={profileId} />
+              {!profileEditMode && (
+                <>
+                  <ProfileHeader
+                    profileData={userData}
+                    user={user}
+                    profileId={profileId}
+                    role="OWNER"
+                  />
+                  <Box textAlign={'right'}>
+                    <Button variant="outlined" onClick={() => setProfileEditMode(true)}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="1em"
+                        height="1em"
+                        viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none" />
+                        <g
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2">
+                          <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1" />
+                          <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3" />
+                        </g>
+                      </svg>
+
+                      <Translations text="INVITES.EDIT" />
+                    </Button>
+                  </Box>
+                </>
+              )}
+              {profileEditMode && (
+                <ProfileForm
+                  profileData={userData}
+                  user={user}
+                  profileId={profileId}
+                  viewMode={() => setProfileEditMode(false)}
+                />
+              )}
             </CustomTabPanel>
             <CustomTabPanel value={value} index={1}>
-              <PreferenceSettings/>
+              <PreferenceSettings />
             </CustomTabPanel>
           </Box>
         </CardContent>

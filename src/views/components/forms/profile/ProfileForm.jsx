@@ -55,7 +55,8 @@ function ProfileForm({
   disabled,
   handleBack,
   handleNext,
-  activeStep
+  activeStep,
+  viewMode
 }) {
   const { setUser } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -815,8 +816,13 @@ function ProfileForm({
         </Grid>
         {!disabled && (
           <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'start' }}>
-            <Stack direction={'row'} justifyContent={'space-between'}>
-              <Box mt={5}>
+            <Stack
+              direction={'row'}
+              justifyContent={'space-between'}
+              alignItems={'center'}
+              mt={5}
+              width={'100%'}>
+              <Box>
                 {!loading && (
                   <Button variant="contained" type="submit" size="medium">
                     <Translations text="COMMON.SUBMIT" />
@@ -829,6 +835,13 @@ function ProfileForm({
                   </Button>
                 )}
               </Box>
+              {viewMode && (
+                <Box>
+                  <Button variant="outlined" onClick={viewMode}>
+                    <Translations text="COMMON.BACK" />
+                  </Button>
+                </Box>
+              )}
             </Stack>
           </Grid>
         )}

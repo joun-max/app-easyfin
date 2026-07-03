@@ -31,6 +31,7 @@ import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
 import { AclSubjectEnum } from '@/configs/acl';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import { authChannel } from '@/utils/authChannel';
 
 function Index() {
   const { user, setUser, setImpersonated } = useAuth();

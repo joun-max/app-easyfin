@@ -13,11 +13,14 @@ this file.
 
 ## \### Fixed
 
-## \[1.0.42\] - 2026-07-02
+## \[1.0.42\] - 2026-07-03
 
 ### Added
 
 - Ep2 event log activity for cases added.
+- User profile according height bug fix.
+- partner list status , management status removed.
+- company profile view mode added
 
 ---
 

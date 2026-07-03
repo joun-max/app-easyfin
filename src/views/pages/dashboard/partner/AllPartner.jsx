@@ -594,31 +594,9 @@ const AllPartners = () => {
       renderCell: ({ row }) => {
         return (
           <>
-            {row?.active &&
-            !['PENDING_FOR_CLEARANCE', 'CLEARANCE_APPROVED', 'CLEARANCE_DECLINED'].includes(
-              row?.status
-            ) ? (
+            {row?.active  ? (
               <Chip label="Active" color="success" />
-            ) : ['PENDING_FOR_CLEARANCE', 'CLEARANCE_APPROVED', 'CLEARANCE_DECLINED'].includes(
-                row?.status
-              ) ? (
-              <Chip
-                label={
-                  row?.status === 'PENDING_FOR_CLEARANCE'
-                    ? 'Pending clearance'
-                    : row?.status === UserProfileStatusEnum.CLEARANCE_DECLINED
-                      ? 'Clearance declined'
-                      : 'Clearance approved'
-                }
-                color={
-                  row?.status === 'PENDING_FOR_CLEARANCE'
-                    ? 'warning'
-                    : row?.status === UserProfileStatusEnum.CLEARANCE_DECLINED
-                      ? 'error'
-                      : 'info'
-                }
-              />
-            ) : (
+            )  : (
               <Chip label="Non-active" color="primary" />
             )}
           </>

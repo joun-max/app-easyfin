@@ -559,7 +559,13 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
   }
 
   return (
-    <form onSubmit={formik.handleSubmit} style={{ padding: '1rem' }}>
+    <form
+      onSubmit={formik.handleSubmit}
+      style={
+        formik.values?.haveCompany
+          ? { height: '1600px', padding: '1rem' }
+          : { height: '700px', padding: '1rem' }
+      }>
       <Grid container spacing={3}>
         <Grid item xs={12}>
           <FormControl>
