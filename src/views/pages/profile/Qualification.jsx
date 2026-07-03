@@ -20,7 +20,16 @@ import { saveBasicInfo } from '@/services/api/private/profile';
 import { toast } from 'react-toastify';
 import { CsSelect, CsTextField } from '@/@core/components/styledComponents';
 
-function Qualification({ profileData, user, disabled, handleBack, handleNext, activeStep }) {
+function Qualification({
+  profileData,
+  user,
+  disabled,
+  handleBack,
+  handleNext,
+  activeStep,
+  viewMode,
+  reload
+}) {
   const [loading, setLoading] = useState(false);
 
   const yupSchema = yup.object().shape({
@@ -86,6 +95,9 @@ function Qualification({ profileData, user, disabled, handleBack, handleNext, ac
             setLoading(false);
             if (handleNext) {
               handleNext();
+            }
+            if (viewMode) {
+              reload();
             }
             toast.success('Profile updated successfully');
           } else {
@@ -315,6 +327,13 @@ function Qualification({ profileData, user, disabled, handleBack, handleNext, ac
         {handleBack && (
           <Box mt={5}>
             <Button variant="outlined" onClick={handleBack} size="medium">
+              <Translations text="COMMON.BACK" />
+            </Button>
+          </Box>
+        )}
+        {viewMode && (
+          <Box mt={5}>
+            <Button variant="outlined" onClick={viewMode} size="medium">
               <Translations text="COMMON.BACK" />
             </Button>
           </Box>

@@ -21,6 +21,7 @@ this file.
 - User profile according height bug fix.
 - partner list status , management status removed.
 - company profile view mode added
+- company user profile view section added
 
 ---
 

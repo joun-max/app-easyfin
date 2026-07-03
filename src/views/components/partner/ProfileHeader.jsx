@@ -17,7 +17,6 @@ export default function ProfileHeader({ profileData, user, profileId, role }) {
         padding: '1rem',
         flexWrap: 'wrap'
       }}>
-      {console.log('profile', profileData, user)}
       {/* Avatar */}
       <Box sx={{ position: 'relative', flexShrink: 0 }}>
         <Avatar

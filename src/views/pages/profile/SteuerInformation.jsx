@@ -25,7 +25,16 @@ import { CsTextField } from '@/@core/components/styledComponents';
 import IBAN from 'iban';
 import { isSteuerIdValid } from 'validate-steuerid';
 
-const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext, activeStep }) => {
+const SteuerInformation = ({
+  profileData,
+  user,
+  disabled,
+  handleBack,
+  handleNext,
+  activeStep,
+  viewMode,
+  reload
+}) => {
   const [loading, setLoading] = useState(false);
   const schema = yup.object().shape({
     taxId: yup
@@ -85,6 +94,9 @@ const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext
             setLoading(false);
             if (handleNext) {
               handleNext();
+            }
+            if (viewMode) {
+              reload();
             }
             toast.success('Profile updated successfully');
           } else {
@@ -223,6 +235,11 @@ const SteuerInformation = ({ profileData, user, disabled, handleBack, handleNext
               <Box>
                 {handleBack && (
                   <Button variant="outlined" onClick={handleBack} size="medium">
+                    <Translations text="COMMON.BACK" />
+                  </Button>
+                )}
+                {viewMode && (
+                  <Button variant="outlined" onClick={viewMode} size="medium">
                     <Translations text="COMMON.BACK" />
                   </Button>
                 )}

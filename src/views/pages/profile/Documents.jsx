@@ -40,7 +40,9 @@ const Documents = ({
   setReload,
   handleBack,
   handleNext,
-  activeStep
+  activeStep,
+  viewMode,
+  reload
 }) => {
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState({
@@ -196,6 +198,9 @@ const Documents = ({
             if (handleNext) {
               handleNext();
             }
+            if (viewMode) {
+              reload();
+            }
             toast.success('Profile updated successfully');
           } else {
             setLoading(false);
@@ -261,6 +266,9 @@ const Documents = ({
             });
             if (res && res?.success) {
               setReload((prev) => !prev);
+              if (viewMode) {
+                reload();
+              }
               setUploading((prev) => ({
                 ...prev,
                 creditScore: {
@@ -339,6 +347,9 @@ const Documents = ({
             });
             if (res && res?.success) {
               setReload((prev) => !prev);
+              if (viewMode) {
+                reload();
+              }
               setUploading((prev) => ({
                 ...prev,
                 policeCertificate: {
@@ -416,6 +427,9 @@ const Documents = ({
             });
             if (res && res?.success) {
               setReload((prev) => !prev);
+              if (viewMode) {
+                reload();
+              }
               setUploading((prev) => ({
                 ...prev,
                 centralBusiness: {
@@ -581,6 +595,9 @@ const Documents = ({
                 }
               }));
               setReload((prev) => !prev);
+              if (viewMode) {
+                reload();
+              }
               toast.success('Vermögensschadenhaftpflichtversicherung Hochgeladen');
             } else {
               toast.error('Failed to save media');
@@ -658,6 +675,9 @@ const Documents = ({
                 }
               }));
               setReload((prev) => !prev);
+              if (viewMode) {
+                reload();
+              }
               toast.success('Personalausweis Hochgeladen');
             } else {
               toast.error('Failed to save media');
@@ -736,6 +756,9 @@ const Documents = ({
                 }
               }));
               setReload((prev) => !prev);
+              if (viewMode) {
+                reload();
+              }
               toast.success('Eintragungsnachweis 34i Hochgeladen');
             } else {
               toast.error('Failed to save media');
@@ -1472,6 +1495,11 @@ const Documents = ({
                 <Box>
                   {handleBack && (
                     <Button variant="outlined" onClick={handleBack} size="medium">
+                      <Translations text="COMMON.BACK" />
+                    </Button>
+                  )}
+                  {viewMode && (
+                    <Button variant="outlined" onClick={viewMode} size="medium">
                       <Translations text="COMMON.BACK" />
                     </Button>
                   )}
