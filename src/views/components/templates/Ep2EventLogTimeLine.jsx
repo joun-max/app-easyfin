@@ -155,7 +155,7 @@ export default function Ep2EventLogTimeLine({ activities, activeTab }) {
       </Box>
 
       {activities.map((item, index) => (
-        <Box key={item.vorgangsNummer + index}>
+        <Box key={item?.vorgangsNummer + index}>
           <Box
             sx={{
               display: 'grid',
@@ -169,11 +169,11 @@ export default function Ep2EventLogTimeLine({ activities, activeTab }) {
             }}>
             {/* Date */}
             <Stack direction="row" spacing={1} alignItems="center">
-              {getActivityIcon(item.aktivitaet)}
+              {getActivityIcon(item?.aktivitaet)}
 
-              <Tooltip title={moment(item.zeitpunkt).format('LLLL')} placement="top">
+              <Tooltip title={moment(item?.zeitpunkt).format('LLLL')} placement="top">
                 <Typography variant="label2" as="p">
-                  {formatDate(item.zeitpunkt)}
+                  {formatDate(item?.zeitpunkt)}
                 </Typography>
               </Tooltip>
             </Stack>
@@ -189,11 +189,11 @@ export default function Ep2EventLogTimeLine({ activities, activeTab }) {
                   color: '#fff',
                   cursor: 'pointer'
                 }}
-                onClick={(e) => (item.quelle ? handleAvatarClick(e, item.quelle) : null)}>
-                {item?.quelle && item.quelle?.vorname ? (
+                onClick={(e) => (item?.quelle ? handleAvatarClick(e, item.quelle) : null)}>
+                {item?.quelle && item?.quelle?.vorname ? (
                   <Typography sx={{ fontSize: '12px', color: '#fff' }} variant="label2" as="p">
-                    {item.quelle?.vorname?.charAt(0) || 'M'}
-                    {item.quelle?.nachname?.charAt(0) || 'P'}
+                    {item?.quelle?.vorname?.charAt(0) || 'M'}
+                    {item?.quelle?.nachname?.charAt(0) || 'P'}
                   </Typography>
                 ) : (
                   <Image src={Europace} width={25} height={25} alt="europace" color="#000" />
@@ -231,7 +231,7 @@ export default function Ep2EventLogTimeLine({ activities, activeTab }) {
                 {item.meldung}
               </Typography>
 
-              {item.dokumente?.length > 0 && (
+              {item?.dokumente?.length > 0 && (
                 <List
                   dense
                   sx={{
@@ -244,13 +244,22 @@ export default function Ep2EventLogTimeLine({ activities, activeTab }) {
                       py: 0
                     }
                   }}>
-                  {item.dokumente.map((doc) => (
-                    <ListItem key={doc._links.self.href} sx={{ paddingLeft: 0 }}>
-                      <Link href={doc._links.publicDownload.href} target="_blank" underline="hover">
+                  {item?.dokumente.map((doc) => (
+                    <ListItem key={doc?._links?.self?.href} sx={{ paddingLeft: 0 }}>
+                      {doc?._links?.publicDownload?.href ? (
+                        <Link
+                          href={doc?._links?.publicDownload?.href}
+                          target="_blank"
+                          underline="hover">
+                          <Typography variant="label4" color={'primary'} fontWeight={500}>
+                            {doc.name}
+                          </Typography>
+                        </Link>
+                      ) : (
                         <Typography variant="label4" color={'primary'} fontWeight={500}>
                           {doc.name}
                         </Typography>
-                      </Link>
+                      )}
                     </ListItem>
                   ))}
                 </List>
