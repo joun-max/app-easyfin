@@ -1,22 +1,23 @@
 // ** React Import
-import { useRef, useState } from 'react'
+import { useRef, useState } from 'react';
 
 // ** MUI Imports
-import List from '@mui/material/List'
-import Box from '@mui/material/Box'
-import { styled, useTheme } from '@mui/material/styles'
+import List from '@mui/material/List';
+import Box from '@mui/material/Box';
+import { styled, useTheme } from '@mui/material/styles';
 
 // ** Third Party Components
-import PerfectScrollbar from 'react-perfect-scrollbar'
-import themeConfig from 'src/configs/themeConfig'
+import PerfectScrollbar from 'react-perfect-scrollbar';
+import themeConfig from 'src/configs/themeConfig';
 
 // ** Component Imports
-import Drawer from './Drawer'
-import VerticalNavItems from './VerticalNavItems'
-import VerticalNavHeader from './VerticalNavHeader'
+import Drawer from './Drawer';
+import VerticalNavItems from './VerticalNavItems';
+import VerticalNavHeader from './VerticalNavHeader';
 
 // ** Util Import
-import { hexToRGBA } from 'src/@core/utils/hex-to-rgba'
+import { hexToRGBA } from 'src/@core/utils/hex-to-rgba';
+import NewVirticalNavItems from './NewVirticalNavItems';
 
 const StyledBoxForShadow = styled(Box)(({ theme }) => ({
   top: 60,
@@ -31,9 +32,9 @@ const StyledBoxForShadow = styled(Box)(({ theme }) => ({
   '&.scrolled': {
     opacity: 1
   }
-}))
+}));
 
-const Navigation = props => {
+const Navigation = (props) => {
   // ** Props
   const {
     hidden,
@@ -42,53 +43,53 @@ const Navigation = props => {
     beforeNavMenuContent,
     navigationBorderWidth,
     navMenuContent: userNavMenuContent
-  } = props
+  } = props;
 
   // ** States
-  const [navHover, setNavHover] = useState(false)
-  const [groupActive, setGroupActive] = useState([])
-  const [currentActiveGroup, setCurrentActiveGroup] = useState([])
+  const [navHover, setNavHover] = useState(false);
+  const [groupActive, setGroupActive] = useState([]);
+  const [currentActiveGroup, setCurrentActiveGroup] = useState([]);
 
   // ** Ref
-  const shadowRef = useRef(null)
+  const shadowRef = useRef(null);
 
   // ** Hooks
-  const theme = useTheme()
-  const { mode } = settings
+  const theme = useTheme();
+  const { mode } = settings;
 
   // ** Var
-  const { afterVerticalNavMenuContentPosition, beforeVerticalNavMenuContentPosition } = themeConfig
+  const { afterVerticalNavMenuContentPosition, beforeVerticalNavMenuContentPosition } = themeConfig;
 
   // ** Fixes Navigation InfiniteScroll
-  const handleInfiniteScroll = ref => {
+  const handleInfiniteScroll = (ref) => {
     if (ref) {
       // @ts-ignore
-      ref._getBoundingClientRect = ref.getBoundingClientRect
+      ref._getBoundingClientRect = ref.getBoundingClientRect;
       ref.getBoundingClientRect = () => {
         // @ts-ignore
-        const original = ref._getBoundingClientRect()
+        const original = ref._getBoundingClientRect();
 
-        return { ...original, height: Math.floor(original.height) }
-      }
+        return { ...original, height: Math.floor(original.height) };
+      };
     }
-  }
+  };
 
   // ** Scroll Menu
-  const scrollMenu = container => {
+  const scrollMenu = (container) => {
     if (beforeVerticalNavMenuContentPosition === 'static' || !beforeNavMenuContent) {
-      container = hidden ? container.target : container
+      container = hidden ? container.target : container;
       if (shadowRef && container.scrollTop > 0) {
         // @ts-ignore
         if (!shadowRef.current.classList.contains('scrolled')) {
           // @ts-ignore
-          shadowRef.current.classList.add('scrolled')
+          shadowRef.current.classList.add('scrolled');
         }
       } else {
         // @ts-ignore
-        shadowRef.current.classList.remove('scrolled')
+        shadowRef.current.classList.remove('scrolled');
       }
     }
-  }
+  };
 
   const shadowBgColor = () => {
     if (mode === 'semi-dark') {
@@ -98,7 +99,7 @@ const Navigation = props => {
       )} 30%,${hexToRGBA(theme.palette.customColors.darkPaperBg, 0.5)} 65%,${hexToRGBA(
         theme.palette.customColors.darkPaperBg,
         0.3
-      )} 75%,transparent)`
+      )} 75%,transparent)`;
     } else {
       return `linear-gradient(${theme.palette.background.paper} 5%,${hexToRGBA(
         theme.palette.background.paper,
@@ -106,15 +107,21 @@ const Navigation = props => {
       )} 30%,${hexToRGBA(theme.palette.background.paper, 0.5)} 65%,${hexToRGBA(
         theme.palette.background.paper,
         0.3
-      )} 75%,transparent)`
+      )} 75%,transparent)`;
     }
-  }
-  const ScrollWrapper = hidden ? Box : PerfectScrollbar
+  };
+  const ScrollWrapper = hidden ? Box : PerfectScrollbar;
 
   return (
-    <Drawer {...props} navHover={navHover} setNavHover={setNavHover} navigationBorderWidth={navigationBorderWidth}>
+    <Drawer
+      {...props}
+      navHover={navHover}
+      setNavHover={setNavHover}
+      navigationBorderWidth={navigationBorderWidth}>
       <VerticalNavHeader {...props} navHover={navHover} />
-      {beforeNavMenuContent && beforeVerticalNavMenuContentPosition === 'fixed' ? beforeNavMenuContent(props) : null}
+      {beforeNavMenuContent && beforeVerticalNavMenuContentPosition === 'fixed'
+        ? beforeNavMenuContent(props)
+        : null}
       {(beforeVerticalNavMenuContentPosition === 'static' || !beforeNavMenuContent) && (
         <StyledBoxForShadow ref={shadowRef} sx={{ background: shadowBgColor() }} />
       )}
@@ -123,24 +130,24 @@ const Navigation = props => {
         <ScrollWrapper
           {...(hidden
             ? {
-                onScroll: container => scrollMenu(container),
+                onScroll: (container) => scrollMenu(container),
                 sx: { height: '100%', overflowY: 'auto', overflowX: 'hidden' }
               }
             : {
                 options: { wheelPropagation: false },
-                onScrollY: container => scrollMenu(container),
-                containerRef: ref => handleInfiniteScroll(ref)
-              })}
-        >
+                onScrollY: (container) => scrollMenu(container),
+                containerRef: (ref) => handleInfiniteScroll(ref)
+              })}>
           {beforeNavMenuContent && beforeVerticalNavMenuContentPosition === 'static'
             ? beforeNavMenuContent(props)
             : null}
           {userNavMenuContent ? (
             userNavMenuContent(props)
           ) : (
-            <List className='nav-items side_nav_js' sx={{ pt: 0, '& > :first-child': { mt: '1rem' } }}>
-            
-              <VerticalNavItems
+            <List
+              className="nav-items side_nav_js"
+              sx={{ pt: 0, '& > :first-child': { mt: '1rem' } }}>
+              <NewVirticalNavItems
                 navHover={navHover}
                 groupActive={groupActive}
                 setGroupActive={setGroupActive}
@@ -148,14 +155,26 @@ const Navigation = props => {
                 setCurrentActiveGroup={setCurrentActiveGroup}
                 {...props}
               />
+              {/* <VerticalNavItems
+                navHover={navHover}
+                groupActive={groupActive}
+                setGroupActive={setGroupActive}
+                currentActiveGroup={currentActiveGroup}
+                setCurrentActiveGroup={setCurrentActiveGroup}
+                {...props}
+              /> */}
             </List>
           )}
-          {afterNavMenuContent && afterVerticalNavMenuContentPosition === 'static' ? afterNavMenuContent(props) : null}
+          {afterNavMenuContent && afterVerticalNavMenuContentPosition === 'static'
+            ? afterNavMenuContent(props)
+            : null}
         </ScrollWrapper>
       </Box>
-      {afterNavMenuContent && afterVerticalNavMenuContentPosition === 'fixed' ? afterNavMenuContent(props) : null}
+      {afterNavMenuContent && afterVerticalNavMenuContentPosition === 'fixed'
+        ? afterNavMenuContent(props)
+        : null}
     </Drawer>
-  )
-}
+  );
+};
 
-export default Navigation
+export default Navigation;

@@ -23,7 +23,7 @@ const MenuHeaderWrapper = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  paddingRight: theme.spacing(4.5),
+  paddingRight: theme.spacing(1.5),
   transition: 'padding .25s ease-in-out',
   minHeight: theme.mixins.toolbar.minHeight
 }));
@@ -60,7 +60,7 @@ const VerticalNavHeader = (props) => {
   // ** Hooks & Vars
   const theme = useTheme();
   const { mode, navCollapsed } = settings;
-  const menuCollapsedStyles = navCollapsed && !navHover ? { opacity: 0 } : { opacity: 1 };
+  const menuCollapsedStyles =  { opacity: 1 };
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const menuHeaderPaddingLeft = () => {
@@ -91,10 +91,10 @@ const VerticalNavHeader = (props) => {
     }
   };
   const MenuLockedIcon = () =>
-    userMenuLockedIcon || <Icon icon="line-md:arrow-close-left" width="1.2rem" height="1.2rem" />;
+    userMenuLockedIcon || <Icon icon="line-md:arrow-close-left" width="1rem" height="1rem" />;
   const MenuUnlockedIcon = () =>
     userMenuUnlockedIcon || (
-      <Icon icon="line-md:arrow-close-right" width="1.2rem" height="1.2rem" />
+      <Icon icon="line-md:arrow-close-right" width="1rem" height="1rem" />
     );
 
   return (
@@ -118,34 +118,34 @@ const VerticalNavHeader = (props) => {
             {navCollapsed && !navHover ? (
               <Image
                 src={user?.companyDetails?.Icon?.url ? user?.companyDetails?.Icon?.url : Beaber}
-                width={50}
-                height={50}
+                width={40}
+                height={40}
                 alt="logo"
                 onLoadingComplete={() => setLoading(false)}
                 style={{
                   objectFit: 'contain',
                   opacity: loading ? 0 : 1,
                   transition: 'opacity 0.3s ease-in-out',
-                  width: '90%',
+                  width: '70%',
                   height: 'auto',
-                  maxHeight: '100px'
+                  maxHeight: '80px'
                 }}
               />
             ) : (
               <Image
                 unoptimized
                 src={user?.companyDetails?.logo?.url ? user?.companyDetails?.logo?.url : Logo}
-                width={50}
-                height={50}
+                width={40}
+                height={40}
                 alt="logo"
                 onLoadingComplete={() => setLoading(false)}
                 style={{
                   objectFit: 'contain',
                   opacity: loading ? 0 : 1,
                   transition: 'opacity 0.3s ease-in-out',
-                  width: '90%',
+                  width: '80%',
                   height: 'auto',
-                  maxHeight: '100px'
+                  maxHeight: '90px'
                 }}
               />
             )}
@@ -186,7 +186,7 @@ const VerticalNavHeader = (props) => {
             '& svg': {
               fontSize: '1.25rem',
               ...menuCollapsedStyles,
-              ...(navCollapsed && !navHover ? { display: 'none' } : { display: 'blocks' }),
+              // ...(navCollapsed && !navHover ? { display: 'none' } : { display: 'blocks' }),
               transition: 'opacity .25s ease-in-out'
             }
           }}>

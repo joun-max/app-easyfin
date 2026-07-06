@@ -286,7 +286,8 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
             name: file.name,
             path: key,
             fileSize: file.size,
-            fileType: file?.type
+            fileType: file?.type,
+            haveCompany: formik.values?.haveCompany
           });
           if (res && res?.success) {
             setIcon(res.data.file);
@@ -379,7 +380,8 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
             name: file.name,
             path: key,
             fileSize: file.size,
-            fileType: file?.type
+            fileType: file?.type,
+            haveCompany: formik.values?.haveCompany
           });
           if (res && res?.success) {
             setLogo(res.data.file);

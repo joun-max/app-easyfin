@@ -159,7 +159,8 @@ function CompanyUserProfile() {
                         xmlns="http://www.w3.org/2000/svg"
                         width="1em"
                         height="1em"
-                        viewBox="0 0 24 24">
+                        viewBox="0 0 24 24"
+                        style={{ marginRight: '8px' }}>
                         <path d="M0 0h24v24H0z" fill="none" />
                         <g
                           fill="none"
@@ -183,6 +184,7 @@ function CompanyUserProfile() {
                   user={user}
                   profileId={profileId}
                   viewMode={() => setProfileEditMode(false)}
+                  reload={handleReload}
                 />
               )}
             </CustomTabPanel>
@@ -198,14 +200,17 @@ function CompanyUserProfile() {
                 </>
               ) : (
                 <>
-                  <PartnerQualification user={userData} loading={loading} />
                   <Box textAlign={'right'} mt={3}>
-                    <Button variant="outlined" onClick={() => handleEditMode('qualification')}>
+                    <Button
+                      variant="outlined"
+                      onClick={() => handleEditMode('qualification')}
+                      size="small">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="1em"
                         height="1em"
-                        viewBox="0 0 24 24">
+                        viewBox="0 0 24 24"
+                        style={{ marginRight: '8px' }}>
                         <path d="M0 0h24v24H0z" fill="none" />
                         <g
                           fill="none"
@@ -221,6 +226,7 @@ function CompanyUserProfile() {
                       <Translations text="INVITES.EDIT" />
                     </Button>
                   </Box>
+                  <PartnerQualification user={userData} loading={loading} />
                 </>
               )}
             </CustomTabPanel>
@@ -234,31 +240,11 @@ function CompanyUserProfile() {
                 />
               ) : (
                 <>
-                  <PartnerSteuerInformation user={userData} loading={loading} />
-                  <Box textAlign={'right'} mt={3}>
-                    <Button
-                      variant="outlined"
-                      onClick={() => handleEditMode('steuer-informationen')}>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24">
-                        <path d="M0 0h24v24H0z" fill="none" />
-                        <g
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2">
-                          <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1" />
-                          <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3" />
-                        </g>
-                      </svg>
-
-                      <Translations text="INVITES.EDIT" />
-                    </Button>
-                  </Box>
+                  <PartnerSteuerInformation
+                    user={userData}
+                    loading={loading}
+                    editMode={() => handleEditMode('steuer-informationen')}
+                  />
                 </>
               )}
             </CustomTabPanel>
@@ -276,29 +262,11 @@ function CompanyUserProfile() {
                 </>
               ) : (
                 <>
-                  <PartnerDocuments user={userData} loading={loading} />
-                  <Box textAlign={'right'} mt={3}>
-                    <Button variant="outlined" onClick={() => handleEditMode('documents')}>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1em"
-                        height="1em"
-                        viewBox="0 0 24 24">
-                        <path d="M0 0h24v24H0z" fill="none" />
-                        <g
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2">
-                          <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1" />
-                          <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3" />
-                        </g>
-                      </svg>
-
-                      <Translations text="INVITES.EDIT" />
-                    </Button>
-                  </Box>
+                  <PartnerDocuments
+                    user={userData}
+                    loading={loading}
+                    editMode={() => handleEditMode('documents')}
+                  />
                 </>
               )}
             </CustomTabPanel>

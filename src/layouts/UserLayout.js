@@ -6,6 +6,7 @@ import Layout from 'src/@core/layouts/Layout';
 
 // ** Navigation Imports
 import VerticalNavItems from 'src/navigation/vertical';
+import ModernVerticalNavItems from 'src/navigation/vertical/modernMenu';
 import HorizontalNavItems from 'src/navigation/horizontal';
 
 // ** Component Import
@@ -60,7 +61,8 @@ const UserLayout = ({ children, contentHeightFixed }) => {
       contentHeightFixed={contentHeightFixed}
       verticalLayoutProps={{
         navMenu: {
-          navItems: VerticalNavItems()
+          // navItems: VerticalNavItems()
+          navItems: ModernVerticalNavItems()
 
           // Uncomment the below line when using server-side menu in vertical layout and comment the above line
           // navItems: verticalMenuItems

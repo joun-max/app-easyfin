@@ -69,18 +69,18 @@ const Drawer = props => {
     open: true,
     onOpen: () => null,
     onClose: () => null,
-    onMouseEnter: () => {
-      // Declared flag to resolve first time flicker issue while trying to collapse the menu
-      if (flag || navCollapsed) {
-        setNavHover(true)
-        flag = false
-      }
-    },
-    onMouseLeave: () => {
-      if (navCollapsed) {
-        setNavHover(false)
-      }
-    }
+    // onMouseEnter: () => {
+    //   // Declared flag to resolve first time flicker issue while trying to collapse the menu
+    //   if (flag || navCollapsed) {
+    //     setNavHover(true)
+    //     flag = false
+    //   }
+    // },
+    // onMouseLeave: () => {
+    //   if (navCollapsed) {
+    //     setNavHover(false)
+    //   }
+    // }
   }
   let userNavMenuStyle = {}
   let userNavMenuPaperStyle = {}

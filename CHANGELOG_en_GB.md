@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.43\] - 2026-07-06
+
+### Changed
+
+- Company user profile view and edit mode ui
+- App Main navigation UI change
+
+---
+
 ## \[1.0.42\] - 2026-07-03
 
 ### Added

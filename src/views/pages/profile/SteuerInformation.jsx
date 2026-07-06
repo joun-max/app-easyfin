@@ -97,6 +97,7 @@ const SteuerInformation = ({
             }
             if (viewMode) {
               reload();
+              viewMode();
             }
             toast.success('Profile updated successfully');
           } else {

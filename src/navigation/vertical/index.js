@@ -36,6 +36,7 @@ const navigation = () => {
       subject: AclSubjectEnum.LOAN_APPLICATIONS
     },
     {
+      
       title: 'MENU.PARTNER',
       path: '/partner',
       icon: 'fa6-solid:handshake',

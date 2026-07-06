@@ -56,7 +56,8 @@ function ProfileForm({
   handleBack,
   handleNext,
   activeStep,
-  viewMode
+  viewMode,
+  reload
 }) {
   const { setUser } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -151,6 +152,10 @@ function ProfileForm({
             setLoading(false);
             if (handleNext) {
               handleNext();
+            }
+            if (viewMode) {
+              reload();
+              viewMode();
             }
             toast.success('Profile updated successfully');
           } else {
