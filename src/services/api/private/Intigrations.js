@@ -17,6 +17,20 @@ export const EurospaceIntigrationLists = () => {
       return err;
     });
 };
+export const ProhypIntigrationLists = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/prohyp/list`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const EurospaceIntigrationDetails = (id) => {
   const options = {
     headers: {
@@ -290,6 +304,20 @@ export const PC24AccountAdd = (data) => {
   };
   return api
     .post(`${configs.api}/integrations/procheck24/add`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const ProhypAccountAdd = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/integrations/prohyp/add`, data, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;
