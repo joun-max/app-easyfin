@@ -84,7 +84,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const route = useRouter();
   const { q, limit, view, add } = route.query;
   const [reload, setReload] = useState(false);
-  const [sideDrawer, setSideDrawer] = useState(false);
+  // const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
@@ -105,6 +105,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const tableRef = useRef(null);
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
+  const sideDrawer = add === 'application';
 
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
@@ -196,10 +197,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
-
-  useEffect(() => {
-    if (add === 'application') setSideDrawer(true);
-  }, [route.query]);
 
   const getApplications = async (p) => {
     //mock.restore()
@@ -312,14 +309,46 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     }
   };
 
-  const newApplicantForm = useCallback(() => {
-    const nextState = !sideDrawer;
-    setSideDrawer(nextState);
-    route.push({
-      pathname: '/easybaufi',
-      query: nextState ? { add: 'application' } : {}
-    });
-  }, [sideDrawer]);
+  // const newApplicantForm = useCallback(() => {
+  //   const nextState = !sideDrawer;
+  //   route.push(
+  //     {
+  //       pathname: '/easybaufi',
+  //       query: nextState ? { add: 'application' } : {}
+  //     },
+  //     undefined,
+  //     { shallow: true }
+  //   );
+  //   setSideDrawer(nextState);
+  // }, [sideDrawer, route.query]);
+
+  const openDrawer = () => {
+    route.push(
+      {
+        pathname: route.pathname,
+        query: {
+          ...route.query,
+          add: 'application'
+        }
+      },
+      undefined,
+      { shallow: true }
+    );
+  };
+
+  const closeDrawer = () => {
+    const { add, ...rest } = route.query;
+
+    route.push(
+      {
+        pathname: route.pathname,
+        query: rest
+      },
+      undefined,
+      { shallow: true }
+    );
+  };
+
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
     setActiveRow(null);
@@ -459,7 +488,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
           </ToggleButtonGroup>
         </Box>
         <Box ml="auto">
-          <Button variant="contained" onClick={newApplicantForm} sx={{ textTransform: 'initial' }}>
+          <Button variant="contained" onClick={openDrawer} sx={{ textTransform: 'initial' }}>
             <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
             <Translations text="COMMON.ADD_NEW" />
           </Button>
@@ -1211,10 +1240,17 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       )}
 
       {/* New application  */}
+      {console.log('sideDraer', sideDrawer)}
       <Drawer
         anchor="right"
         open={sideDrawer}
-        onClose={newApplicantForm}
+        onClose={(event, reason) => {
+          if (reason === 'backdropClick' || reason === 'escapeKeyDown') {
+            return;
+          }
+
+          setSideDrawer(false);
+        }}
         sx={{
           '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 1rem' }
         }}>
@@ -1229,21 +1265,21 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
             </Typography>
           </Box>
           <Box>
-            <IconButton onClick={newApplicantForm}>
+            <IconButton onClick={closeDrawer}>
               <Icon icon="carbon:close" />
             </IconButton>
           </Box>
         </Stack>
         {customers && customers.length > 0 ? (
           <CreateLoan
-            close={newApplicantForm}
+            close={closeDrawer}
             reload={setReload}
             customers={customers}
             partners={partners}
             tree={buildTree(partners)}
           />
         ) : (
-          <LeadForm close={newApplicantForm} reload={setRefetchCustomer} />
+          <LeadForm close={closeDrawer} reload={setRefetchCustomer} />
         )}
       </Drawer>
 

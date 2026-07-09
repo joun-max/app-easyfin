@@ -19,6 +19,7 @@ this file.
 
 - EasyBaufi and easycreit list loading state improve
 - Ep2 event log ui improved
+- SideDrawer for add application closing issue fix
 
 ---
 
