@@ -180,27 +180,29 @@ export default function Ep2EventLogTimeLine({ activities, activeTab }) {
 
             {/* Source */}
             <Stack alignItems="center">
-              <Avatar
-                sx={{
-                  width: 28,
-                  height: 28,
-                  fontSize: '12px',
-                  backgroundColor: '#1976d2',
-                  color: '#fff',
-                  cursor: 'pointer'
-                }}
-                onClick={(e) =>
-                  item?.quelle ? handleAvatarClick(e, item.quelle) : handleAvatarClick(e, {})
-                }>
-                {item?.quelle && item?.quelle?.vorname ? (
-                  <Typography sx={{ fontSize: '12px', color: '#fff' }} variant="label2" as="p">
-                    {item?.quelle?.vorname?.charAt(0) || 'M'}
-                    {item?.quelle?.nachname?.charAt(0) || 'P'}
-                  </Typography>
-                ) : (
-                  <Image src={Europace} width={25} height={25} alt="europace" color="#000" />
-                )}
-              </Avatar>
+              {item?.aktivitaet !== 'VORGANG_ANGELEGT' && (
+                <Avatar
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    fontSize: '12px',
+                    backgroundColor: '#1976d2',
+                    color: '#fff',
+                    cursor: 'pointer'
+                  }}
+                  onClick={(e) =>
+                    item?.quelle ? handleAvatarClick(e, item.quelle) : handleAvatarClick(e, {})
+                  }>
+                  {item?.quelle && item?.quelle?.vorname ? (
+                    <Typography sx={{ fontSize: '12px', color: '#fff' }} variant="label2" as="p">
+                      {item?.quelle?.vorname?.charAt(0) || 'M'}
+                      {item?.quelle?.nachname?.charAt(0) || 'P'}
+                    </Typography>
+                  ) : (
+                    <Image src={Europace} width={25} height={25} alt="europace" color="#000" />
+                  )}
+                </Avatar>
+              )}
 
               <Popper
                 open={open}

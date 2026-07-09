@@ -1272,28 +1272,34 @@ function LoanApplication({ id }) {
           justifySelf={'end'}
           margin="0 auto"
           sx={{ display: { xs: 'none', sm: 'none', md: 'none', lg: 'block' } }}>
-          <Stack
-            direction={'row'}
-            gap={2}
-            alignItems={'center'}
-            // mb={1}
-            sx={{ position: 'sticky', top: 0, zIndex: 1, background: '#fff', py: 1, mb: 1 }}>
-            <Typography as="h4" variant="h6" pl={2}>
-              <Translations text="MORE_INFO" />
-            </Typography>
-            <Box ml="auto">
-              <IconButton sx={{ opacity: 0 }}>
-                <svg xmlns="http://www.w3.org/2000/svg" width={25} height={25} viewBox="0 0 24 24">
-                  <path
-                    fill="currentColor"
-                    d="M14 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0m0-6a2 2 0 1 1-4 0a2 2 0 0 1 4 0m-2-4a2 2 0 1 0 0-4a2 2 0 0 0 0 4"></path>
-                </svg>
-              </IconButton>
-            </Box>
-          </Stack>
-          <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
+          <Box sx={{ position: 'sticky', top: 0, zIndex: 1 }}>
+            <Stack
+              direction={'row'}
+              gap={2}
+              alignItems={'center'}
+              // mb={1}
+              sx={{ py: 1, mb: 1, background: '#fff' }}>
+              <Typography as="h4" variant="h6" pl={2}>
+                <Translations text="MORE_INFO" />
+              </Typography>
+              <Box ml="auto">
+                <IconButton sx={{ opacity: 0 }}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={25}
+                    height={25}
+                    viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      d="M14 18a2 2 0 1 1-4 0a2 2 0 0 1 4 0m0-6a2 2 0 1 1-4 0a2 2 0 0 1 4 0m-2-4a2 2 0 1 0 0-4a2 2 0 0 0 0 4"></path>
+                  </svg>
+                </IconButton>
+              </Box>
+            </Stack>
+            <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
 
-          <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
+            <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
+          </Box>
         </Grid>
       </Grid>
 
