@@ -3,6 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { allCustomerApi, partnerAllActiveApi } from '@/services/api/private';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import List from '@/views/pages/PersonalLoan/List';
+import { CircularProgress, Stack } from '@mui/material';
 // import { Card, Skeleton } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -59,6 +60,18 @@ const Applicants = () => {
       });
     }
   };
+
+   if (loading) {
+     return (
+       <Stack
+         direction={'column'}
+         justifyContent={'center'}
+         alignItems={'center'}
+         sx={{ height: '85vh' }}>
+         <CircularProgress />
+       </Stack>
+     );
+   }
 
   return (
     <>

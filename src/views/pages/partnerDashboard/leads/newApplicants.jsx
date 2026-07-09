@@ -184,7 +184,14 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     setCachedPages({});
     let path = route.pathname;
     let query = route.query;
-    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+    // route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+    route.push({
+      pathname: route.pathname,
+      query: {
+        ...route.query,
+        limit: parseInt(event.target.value)
+      }
+    });
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.
@@ -214,19 +221,12 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       loanApplicationApi(p + 1, q, sentFilters, limit ?? rowsPerPage)
         .then((res) => {
           if (res && res.success) {
-            setViewLoading(false);
-            setLoading(false);
-
             setRows(res?.data?.applications?.docs);
             setTotalRow(res?.data?.applications?.totalDocs);
             setCachedPages((prevCache) => ({ ...prevCache, [p]: res?.data?.applications?.docs }));
           }
         })
         .catch(() => {
-          setViewLoading(false);
-
-          setLoading(false);
-
           toast.error('Failed to fetch applications', {
             position: toast.POSITION.BOTTOM_LEFT
           });
@@ -238,6 +238,9 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
       });
+    } finally {
+      setViewLoading(false);
+      setLoading(false);
     }
   };
 
@@ -310,19 +313,13 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   };
 
   const newApplicantForm = useCallback(() => {
-    setSideDrawer((prevState) => {
-      if (!prevState) {
-        route.push('/easybaufi?add=application', undefined, {
-          shallow: true
-        });
-      } else {
-        route.push('/easybaufi', undefined, {
-          shallow: true
-        });
-      }
-      return !prevState;
+    const nextState = !sideDrawer;
+    setSideDrawer(nextState);
+    route.push({
+      pathname: '/easybaufi',
+      query: nextState ? { add: 'application' } : {}
     });
-  });
+  }, [sideDrawer]);
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
     setActiveRow(null);
@@ -371,7 +368,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     return () => {
       debouncedGetApplications.cancel();
     };
-  }, [q, memoizedFilters, limit, route.query, alignment, reload]);
+  }, [q, memoizedFilters, limit, alignment, reload]);
 
   useEffect(() => {
     if (view === 'list') {

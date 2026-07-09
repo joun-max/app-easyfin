@@ -127,16 +127,16 @@ const LoginNew = () => {
           ) {
             localStorage.setItem('userData', JSON.stringify(res.data.user));
             localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
-
+            authChannel.postMessage({
+              type: 'AUTH_CHANGED'
+            });
             setUser({
               ...res.data.user,
               accessToken: res.data.accessToken,
               role: res?.data?.user?.roleData?.role || 'CUSTOMER'
             });
             // TAB SWITCH CONTROLL
-            authChannel.postMessage({
-              type: 'AUTH_CHANGED'
-            });
+
             if (!res.data.user.roleId) {
               router.push(`/companies`);
               return false;

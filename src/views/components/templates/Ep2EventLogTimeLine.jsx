@@ -189,7 +189,9 @@ export default function Ep2EventLogTimeLine({ activities, activeTab }) {
                   color: '#fff',
                   cursor: 'pointer'
                 }}
-                onClick={(e) => (item?.quelle ? handleAvatarClick(e, item.quelle) : null)}>
+                onClick={(e) =>
+                  item?.quelle ? handleAvatarClick(e, item.quelle) : handleAvatarClick(e, {})
+                }>
                 {item?.quelle && item?.quelle?.vorname ? (
                   <Typography sx={{ fontSize: '12px', color: '#fff' }} variant="label2" as="p">
                     {item?.quelle?.vorname?.charAt(0) || 'M'}
@@ -319,7 +321,14 @@ function PartnerCardSkeleton() {
 }
 
 function PartnerCard({ partner, partnerID }) {
-  if (!partner) return <PartnerCardSkeleton />;
+  if (!partner)
+    return (
+      <>
+        <Typography as="p" variant="label4">
+          Kein Partner
+        </Typography>
+      </>
+    );
   const [copied, setCopied] = React.useState(false);
   const handleCopy = (val) => {
     navigator.clipboard.writeText(val);
