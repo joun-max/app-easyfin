@@ -199,7 +199,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   const getApplications = async (p) => {
-    //mock.restore()
+    debugger;
     setLoading(true);
 
     try {
@@ -236,8 +236,10 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
         position: toast.POSITION.BOTTOM_LEFT
       });
     } finally {
-      setViewLoading(false);
-      setLoading(false);
+      setTimeout(() => {
+        setViewLoading(false);
+        setLoading(false);
+      }, 500);
     }
   };
 
