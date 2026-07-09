@@ -36,6 +36,7 @@ import LocalServices from '@/services/LocalServices';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import BulkImport from '@/views/components/Intigrations/europace/BulkImport';
+import ImportSelection from '@/views/components/Intigrations/ImportSelection';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -45,7 +46,8 @@ const style1 = {
   bgcolor: 'background.paper',
   boxShadow: 24,
   borderRadius: 1,
-  p: 5
+  p: 5,
+  minHeight: '522px'
 };
 
 const LoanListHeader = (props) => {
@@ -81,26 +83,26 @@ const LoanListHeader = (props) => {
   const canBeOpen = openExtraFilter && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
-  const getEuropaceAccountList = () => {
-    props.setLoading(true);
-    setTimeout(() => {
-      EurospaceIntigrationLists()
-        .then((res) => {
-          if (res && res.success) {
-            props.setLoading(false);
-            setIntigrationAccounts(res.data?.integrations);
-          }
-        })
-        .catch(() => {
-          console.log('CATCH ERRORS');
-          props.setLoading(false);
-        });
-    }, 500);
-  };
+  // const getEuropaceAccountList = () => {
+  //   props.setLoading(true);
+  //   setTimeout(() => {
+  //     EurospaceIntigrationLists()
+  //       .then((res) => {
+  //         if (res && res.success) {
+  //           props.setLoading(false);
+  //           setIntigrationAccounts(res.data?.integrations);
+  //         }
+  //       })
+  //       .catch(() => {
+  //         console.log('CATCH ERRORS');
+  //         props.setLoading(false);
+  //       });
+  //   }, 500);
+  // };
 
-  useEffect(() => {
-    getEuropaceAccountList();
-  }, []);
+  // useEffect(() => {
+  //   getEuropaceAccountList();
+  // }, []);
   useEffect(() => {
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
@@ -346,12 +348,13 @@ const LoanListHeader = (props) => {
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description">
         <Box sx={style1}>
-          <EuropaseImport
+          <ImportSelection close={handleImportClose} reload={true} setReload={props.setReload} />
+          {/* <EuropaseImport
             close={handleImportClose}
             integrations={intigrationAccounts}
             reload={true}
             setReload={props.setReload}
-          />
+          /> */}
         </Box>
       </Modal>
 

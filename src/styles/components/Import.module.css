@@ -1,0 +1,18 @@
+.selection {
+  position: relative;
+  width: 160px;
+  height: 50px;
+  padding: 6px 10px;
+  border: 2px solid #cecece;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.selection:hover {
+  border: 2px solid #1a83cb;
+  background-color: #80abc930;
+}
+
+.intImage {
+  padding: 8px;
+}
