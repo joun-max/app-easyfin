@@ -119,6 +119,20 @@ export const proCheck24AccountDelete = (id) => {
       return err;
     });
 };
+export const proHypAccountDelete = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .delete(`${configs.api}/integrations/${id}/prohyp/delete`, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 
 export const EurospaceExportCheck = (id, data) => {
   const options = {

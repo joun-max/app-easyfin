@@ -268,7 +268,7 @@
     "S_NO": "Nr.",
     "SESSION_UPDATED": "Sitzung aktualisiert",
     "UPDATE_MESSAGE": "Ihr Konto wurde in einem anderen Browser-Tab aktualisiert. Bitte laden Sie diese Seite neu, um mit der aktuellen Sitzung fortzufahren.",
-    "RELOAD":"Neu laden"
+    "RELOAD": "Neu laden"
   },
   "INVITES": {
     "EDIT": "Bearbeiten",
@@ -991,6 +991,8 @@
     "FAILED": "gescheitert",
     "PC24_CREATED": "Hinzufügung der Procheck24-Integration mit dem Namen",
     "PC24_FAILED": "Versuchte Procheck24-Integration namens",
+    "PROHYP_CREATED": "Hinzufügung der prohyp-Integration mit dem Namen",
+    "PROHYP_FAILED": "Versuchte prohyp-Integration namens",
     "WEBHOOK_CREATED": "Webhook erstellt",
     "WEBHOOK_CREATED_FAILED": "Webhook konnte nicht erstellt werden",
     "WEBHOOK_DELETED": " hat einen Webhook gelöscht",

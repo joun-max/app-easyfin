@@ -993,6 +993,8 @@
     "FAILED": "failed",
     "PC24_CREATED": "added procheck24 integration named",
     "PC24_FAILED": "tried procheck24 integration named",
+    "PROHYP_CREATED": "added prohyp integration named",
+    "PROHYP_FAILED": "tried prohyp integration named",
     "WEBHOOK_CREATED_FAILED": "Failed to create webhook",
     "WEBHOOK_DELETED": " has deleted a webhook",
     "WEBHOOK_DELETED_FAILED": " failed to deleted a webhook",

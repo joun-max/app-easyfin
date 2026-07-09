@@ -41,6 +41,7 @@ import {
   PC24SilentSignin,
   proCheck24AccountDelete,
   ProhypAccountAdd,
+  proHypAccountDelete,
   ProhypIntigrationLists
 } from '@/services/api/private/Intigrations';
 import { ToastContainer, toast } from 'react-toastify';
@@ -94,11 +95,16 @@ const Prohyp = () => {
     clientSecret: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />),
     apiKey: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
   });
+  const schem2a = yup.object({
+    name: yup.string().required(<Translations text="ERRORS.FEILD_REQUIRED" />)
+  });
   //   const label = { slotProps: { input: { 'aria-label': 'Demo switch' } } };
 
   const formik = useFormik({
-    initialValues: { name: '', clientId: '', clientSecret: '', apiKey: '' },
-    validationSchema: schema,
+    initialValues: activeIntegration
+      ? { name: '' }
+      : { name: '', clientId: '', clientSecret: '', apiKey: '' },
+    validationSchema: activeIntegration ? schem2a : schema,
     onSubmit: (values) => {
       if (activeIntegration) {
         handleIntegreationEdit(values);
@@ -120,8 +126,6 @@ const Prohyp = () => {
   const editHandler = (integration) => {
     setActiveIntegration(integration);
     formik.setFieldValue('name', integration?.name || '');
-    formik.setFieldValue('ssoType', integration?.type || '');
-    formik.setFieldValue('ssoValue', integration?.value || '');
     handleOpen();
   };
 
@@ -227,7 +231,7 @@ const Prohyp = () => {
 
   const removeintigrationAccounts = () => {
     setBLoading(true);
-    proCheck24AccountDelete(toRemove?._id)
+    proHypAccountDelete(toRemove?._id)
       .then((res) => {
         if (res && res.success) {
           setBLoading(false);
@@ -413,7 +417,7 @@ const Prohyp = () => {
                                 borderTop: '1px solid #dddddd'
                               }}>
                               <Box>
-                                <Tooltip
+                                {/* <Tooltip
                                   title={`Weiter zur Anmeldung mit ${item?.settings?.label}`}
                                   placement="top">
                                   <Button
@@ -429,7 +433,7 @@ const Prohyp = () => {
                                     />
                                     Anmeldung
                                   </Button>
-                                </Tooltip>
+                                </Tooltip> */}
                               </Box>
                               <Button
                                 size="small"
@@ -489,57 +493,64 @@ const Prohyp = () => {
               />
             </FormControl>
           </Box>
-          <Box mt={3}>
-            <FormControl size="small" fullWidth>
-              <Typography as="p" className="form-label required">
-                Api key
-              </Typography>
-              <TextField
-                size="small"
-                name="apiKey"
-                value={formik.values.apiKey}
-                onChange={formik.handleChange}
-                error={formik.touched.apiKey && Boolean(formik.errors.apiKey)}
-              />
-              <FormHelperText error>{formik.touched.apiKey && formik.errors.apiKey}</FormHelperText>
-            </FormControl>
-          </Box>
-          <Box mt={3}>
-            <FormControl size="small" fullWidth>
-              <Typography as="p" className="form-label required">
-                Client Id
-              </Typography>
+          {!activeIntegration && (
+            <>
+              <Box mt={3}>
+                <FormControl size="small" fullWidth>
+                  <Typography as="p" className="form-label required">
+                    Api key
+                  </Typography>
+                  <TextField
+                    size="small"
+                    name="apiKey"
+                    value={formik.values.apiKey}
+                    onChange={formik.handleChange}
+                    error={formik.touched.apiKey && Boolean(formik.errors.apiKey)}
+                  />
+                  <FormHelperText error>
+                    {formik.touched.apiKey && formik.errors.apiKey}
+                  </FormHelperText>
+                </FormControl>
+              </Box>
+              <Box mt={3}>
+                <FormControl size="small" fullWidth>
+                  <Typography as="p" className="form-label required">
+                    Client Id
+                  </Typography>
 
-              <TextField
-                placeholder="Clint Id*"
-                name="clientId"
-                value={formik.values.clientId}
-                onChange={formik.handleChange}
-                size="small"
-                fullWidth
-                error={formik.touched.clientId && Boolean(formik.errors.clientId)}
-                helperText={formik.touched.clientId && formik.errors.clientId}
-              />
-            </FormControl>
-          </Box>
-          <Box mt={3}>
-            <FormControl size="small" fullWidth>
-              <Typography as="p" className="form-label required">
-                Client secrect
-              </Typography>
+                  <TextField
+                    placeholder="Clint Id*"
+                    name="clientId"
+                    value={formik.values.clientId}
+                    onChange={formik.handleChange}
+                    size="small"
+                    fullWidth
+                    error={formik.touched.clientId && Boolean(formik.errors.clientId)}
+                    helperText={formik.touched.clientId && formik.errors.clientId}
+                  />
+                </FormControl>
+              </Box>
+              <Box mt={3}>
+                <FormControl size="small" fullWidth>
+                  <Typography as="p" className="form-label required">
+                    Client secrect
+                  </Typography>
 
-              <TextField
-                placeholder="Clint Id*"
-                name="clientSecret"
-                value={formik.values.clientSecret}
-                onChange={formik.handleChange}
-                size="small"
-                fullWidth
-                error={formik.touched.clientSecret && Boolean(formik.errors.clientSecret)}
-                helperText={formik.touched.clientSecret && formik.errors.clientSecret}
-              />
-            </FormControl>
-          </Box>
+                  <TextField
+                    placeholder="Clint Id*"
+                    name="clientSecret"
+                    value={formik.values.clientSecret}
+                    onChange={formik.handleChange}
+                    size="small"
+                    fullWidth
+                    error={formik.touched.clientSecret && Boolean(formik.errors.clientSecret)}
+                    helperText={formik.touched.clientSecret && formik.errors.clientSecret}
+                  />
+                </FormControl>
+              </Box>
+            </>
+          )}
+
           <Box textAlign="right" mt={10}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" gap={4}>
               <Button variant="contained" size="" type="submit" disabled={bloading}>
