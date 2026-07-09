@@ -84,7 +84,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const route = useRouter();
   const { q, limit, view, add } = route.query;
   const [reload, setReload] = useState(false);
-  const [sideDrawer, setSideDrawer] = useState(false);
+  // const [sideDrawer, setSideDrawer] = useState(false);
   const [anchorEl, setAnchorEl] = React.useState({});
   const [anchorElContact, setAnchorElContact] = React.useState({});
   const [activeRow, setActiveRow] = useState(null);
@@ -105,6 +105,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const [copiedPhone, setCopiedPhone] = useState(false);
   const tableRef = useRef(null);
   const [cachedPages, setCachedPages] = useState({}); // Cache fetched pages
+  const sideDrawer = add === 'application';
 
   const handleCopy = (row, type) => {
     if (row?.email && type === 'email') {
@@ -184,18 +185,20 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     setCachedPages({});
     let path = route.pathname;
     let query = route.query;
-    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+    // route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+    route.push({
+      pathname: route.pathname,
+      query: {
+        ...route.query,
+        limit: parseInt(event.target.value)
+      }
+    });
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
-  useEffect(() => {
-    if (add === 'application') setSideDrawer(true);
-  }, [route.query]);
-
   const getApplications = async (p) => {
-    //mock.restore()
     setLoading(true);
 
     try {
@@ -214,19 +217,12 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       loanApplicationApi(p + 1, q, sentFilters, limit ?? rowsPerPage)
         .then((res) => {
           if (res && res.success) {
-            setViewLoading(false);
-            setLoading(false);
-
             setRows(res?.data?.applications?.docs);
             setTotalRow(res?.data?.applications?.totalDocs);
             setCachedPages((prevCache) => ({ ...prevCache, [p]: res?.data?.applications?.docs }));
           }
         })
         .catch(() => {
-          setViewLoading(false);
-
-          setLoading(false);
-
           toast.error('Failed to fetch applications', {
             position: toast.POSITION.BOTTOM_LEFT
           });
@@ -238,6 +234,11 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
       });
+    } finally {
+      setTimeout(() => {
+        setViewLoading(false);
+        setLoading(false);
+      }, 500);
     }
   };
 
@@ -309,20 +310,46 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     }
   };
 
-  const newApplicantForm = useCallback(() => {
-    setSideDrawer((prevState) => {
-      if (!prevState) {
-        route.push('/easybaufi?add=application', undefined, {
-          shallow: true
-        });
-      } else {
-        route.push('/easybaufi', undefined, {
-          shallow: true
-        });
-      }
-      return !prevState;
-    });
-  });
+  // const newApplicantForm = useCallback(() => {
+  //   const nextState = !sideDrawer;
+  //   route.push(
+  //     {
+  //       pathname: '/easybaufi',
+  //       query: nextState ? { add: 'application' } : {}
+  //     },
+  //     undefined,
+  //     { shallow: true }
+  //   );
+  //   setSideDrawer(nextState);
+  // }, [sideDrawer, route.query]);
+
+  const openDrawer = () => {
+    route.push(
+      {
+        pathname: route.pathname,
+        query: {
+          ...route.query,
+          add: 'application'
+        }
+      },
+      undefined,
+      { shallow: true }
+    );
+  };
+
+  const closeDrawer = () => {
+    const { add, ...rest } = route.query;
+
+    route.push(
+      {
+        pathname: route.pathname,
+        query: rest
+      },
+      undefined,
+      { shallow: true }
+    );
+  };
+
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
     setActiveRow(null);
@@ -371,7 +398,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     return () => {
       debouncedGetApplications.cancel();
     };
-  }, [q, memoizedFilters, limit, route.query, alignment, reload]);
+  }, [q, memoizedFilters, limit, alignment, reload]);
 
   useEffect(() => {
     if (view === 'list') {
@@ -462,7 +489,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
           </ToggleButtonGroup>
         </Box>
         <Box ml="auto">
-          <Button variant="contained" onClick={newApplicantForm} sx={{ textTransform: 'initial' }}>
+          <Button variant="contained" onClick={openDrawer} sx={{ textTransform: 'initial' }}>
             <Icon icon="tdesign:plus" style={{ marginRight: '5px' }} width={28} />{' '}
             <Translations text="COMMON.ADD_NEW" />
           </Button>
@@ -1214,10 +1241,17 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       )}
 
       {/* New application  */}
+
       <Drawer
         anchor="right"
         open={sideDrawer}
-        onClose={newApplicantForm}
+        onClose={(event, reason) => {
+          if (reason === 'backdropClick' || reason === 'escapeKeyDown') {
+            return;
+          }
+
+          setSideDrawer(false);
+        }}
         sx={{
           '& .MuiDrawer-paper': { width: { xs: '90%', sm: 600 }, padding: '1rem 1rem 2rem 1rem' }
         }}>
@@ -1232,21 +1266,21 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
             </Typography>
           </Box>
           <Box>
-            <IconButton onClick={newApplicantForm}>
+            <IconButton onClick={closeDrawer}>
               <Icon icon="carbon:close" />
             </IconButton>
           </Box>
         </Stack>
         {customers && customers.length > 0 ? (
           <CreateLoan
-            close={newApplicantForm}
+            close={closeDrawer}
             reload={setReload}
             customers={customers}
             partners={partners}
             tree={buildTree(partners)}
           />
         ) : (
-          <LeadForm close={newApplicantForm} reload={setRefetchCustomer} />
+          <LeadForm close={closeDrawer} reload={setRefetchCustomer} />
         )}
       </Drawer>
 

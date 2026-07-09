@@ -89,10 +89,10 @@ const UserDropdown = (props) => {
   };
 
   const handleLogout = () => {
-    logout();
-    authChannel.postMessage({
+    authChannel?.postMessage({
       type: 'AUTH_CHANGED'
     });
+    logout();
     handleDropdownClose();
   };
 

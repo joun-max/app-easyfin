@@ -182,10 +182,6 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
   // Avoid a layout jump when reaching the last page with empty rows.
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
-  useEffect(() => {
-    if (add === 'application') setSideDrawer(true);
-  }, []);
-
   const getApplications = async (p) => {
     //mock.restore()
     // setLoading(true);
@@ -265,20 +261,9 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
     }
   };
 
-  const newApplicantForm = useCallback(() => {
-    setSideDrawer((prevState) => {
-      if (!prevState) {
-        route.push('/easykredit?add=application', undefined, {
-          shallow: true
-        });
-      } else {
-        route.push('/easykredit', undefined, {
-          shallow: true
-        });
-      }
-      return !prevState;
-    });
-  });
+  const newApplicantForm = () => {
+    setSideDrawer((prev) => !prev);
+  };
   const closeExportSideBAr = () => {
     setExportSideBar((prevState) => !prevState);
     setActiveRow(null);

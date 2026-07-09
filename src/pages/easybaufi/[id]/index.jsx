@@ -249,40 +249,40 @@ function LoanApplication({ id }) {
   };
 
   const getApplicationData = () => {
-    setLoading(true);
-    showLoanApplicationApi(id)
-      .then((res) => {
-        if (res && res.success) {
-          // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
-          setLoanCustomerId(res?.data?.customerId);
-          setApplicantData(res.data.application);
-          setLoanBasicInfo(res.data.basicInfo);
-          setisOfferSaved(res?.data?.isOfferSaved ?? false);
-          setChildren(res.data.application);
-          setTimeout(() => {
-            setLoading(false);
-          }, 1500);
-        } else {
-          console.log('FAILED TO FETCH APPLICATION DATA', res);
-          if (res && !res.success && res?.data?.error?.code) {
-            if (res?.data?.error?.code === 'INVALID_ID') {
-              setAppError(true);
+    try {
+      setLoading(true);
+      showLoanApplicationApi(id)
+        .then((res) => {
+          if (res && res.success) {
+            // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            setLoanCustomerId(res?.data?.customerId);
+            setApplicantData(res.data.application);
+            setLoanBasicInfo(res.data.basicInfo);
+            setisOfferSaved(res?.data?.isOfferSaved ?? false);
+            setChildren(res.data.application);
+          } else {
+            console.log('FAILED TO FETCH APPLICATION DATA', res);
+            if (res && !res.success && res?.data?.error?.code) {
+              if (res?.data?.error?.code === 'INVALID_ID') {
+                setAppError(true);
+              }
             }
-          }
-          setLoading(false);
 
-          toast.error('Somthing went wrong', {
+            toast.error('Somthing went wrong', {
+              position: toast.POSITION.BOTTOM_LEFT
+            });
+          }
+        })
+        .catch((err) => {
+          toast.error(err, {
             position: toast.POSITION.BOTTOM_LEFT
           });
-        }
-      })
-      .catch((err) => {
-        setLoading(false);
-
-        toast.error(err, {
-          position: toast.POSITION.BOTTOM_LEFT
         });
-      });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   // function to add child to sate from server

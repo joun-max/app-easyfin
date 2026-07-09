@@ -34,14 +34,6 @@ function Ep2EventLogs({
   const [eventLogs, setEventLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [eventLoading, setEventLoading] = useState(false);
-  const [offerLoading, setOfferLoading] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [isOfferSaved, setisOfferSaved] = useState(false);
-  const [ep2Offers, setEp2Offers] = useState([]);
-  const [ep2FilteredOffers, setEp2FilteredOffers] = useState([]);
-  const [savedOfferLoading, setSavedOfferLoading] = useState(false);
-  const [selectedPool, setSelectedPool] = useState([]);
-  const [showDetails, setShowDetails] = useState(false);
   const [tabValue, setTabValue] = React.useState(0);
 
   const handleTabChange = (event, newValue) => {

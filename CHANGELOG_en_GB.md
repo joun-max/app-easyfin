@@ -13,6 +13,16 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.44\] - 2026-07-09
+
+### Changed
+
+- EasyBaufi and easycreit list loading state improve
+- Ep2 event log ui improved
+- SideDrawer for add application closing issue fix
+
+---
+
 ## \[1.0.43\] - 2026-07-06
 
 ### Changed
