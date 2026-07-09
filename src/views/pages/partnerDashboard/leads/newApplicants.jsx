@@ -199,7 +199,6 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   const getApplications = async (p) => {
-    debugger;
     setLoading(true);
 
     try {
@@ -1242,7 +1241,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
       )}
 
       {/* New application  */}
-      {console.log('sideDraer', sideDrawer)}
+
       <Drawer
         anchor="right"
         open={sideDrawer}
