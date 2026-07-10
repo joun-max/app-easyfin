@@ -22,7 +22,8 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   CircularProgress,
-  Backdrop
+  Backdrop,
+  Skeleton
 } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -81,6 +82,7 @@ import FilterHeader from './FilterHeader';
 const List = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
   const [loading, setLoading] = useState(true);
+  const [appLoading, setAppLoading] = useState(true);
   const [viewLoading, setViewLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
   const route = useRouter();
@@ -185,7 +187,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
   const getApplications = async (p) => {
     //mock.restore()
     // setLoading(true);
-
+    setAppLoading(true);
     try {
       const sentFilters =
         Object.keys(easyCreditfilters).length > 0
@@ -202,18 +204,17 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
       easyCreditListApi(p + 1, q, sentFilters, limit ?? rowsPerPage)
         .then((res) => {
           if (res && res.success) {
-            setViewLoading(false);
-            setLoading(false);
-
             setRows(res?.data?.applications?.docs);
             setTotalRow(res?.data?.applications?.totalDocs);
             setCachedPages((prevCache) => ({ ...prevCache, [p]: res?.data?.applications?.docs }));
+            setViewLoading(false);
+            setAppLoading(false);
           }
         })
         .catch(() => {
           setViewLoading(false);
 
-          setLoading(false);
+          setAppLoading(false);
 
           toast.error('Failed to fetch applications', {
             position: toast.POSITION.BOTTOM_LEFT
@@ -222,7 +223,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
     } catch (error) {
       setViewLoading(false);
       console.log(error);
-      setLoading(false);
+      setAppLoading(false);
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
       });
@@ -393,7 +394,7 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
               />
               <TableBody>
                 {loading ? (
-                  <Loader />
+                  <TableSkeleton />
                 ) : (
                   rows.map((row, index) => {
                     const isItemSelected = selected.includes(row.id);
@@ -1212,5 +1213,63 @@ const Loader = ({ index }) => {
         </Box>
       </TableCell>
     </TableRow>
+  );
+};
+
+const TableSkeleton = ({ rows = 15 }) => {
+  return (
+    <>
+      {Array.from({ length: rows }).map((_, index) => (
+        <TableRow key={index}>
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={70} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={180} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Box display="flex" gap={1}>
+              <Skeleton animation="wave" variant="circular" width={28} height={28} />
+              <Skeleton animation="wave" variant="circular" width={28} height={28} />
+            </Box>
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={140} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton
+              animation="wave"
+              variant="rounded"
+              width={110}
+              height={32}
+              sx={{ borderRadius: '8px' }}
+            />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={130} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={90} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={100} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Box display="flex" justifyContent="flex-end" gap={1}>
+              <Skeleton animation="wave" variant="circular" width={32} height={32} />
+              <Skeleton animation="wave" variant="circular" width={32} height={32} />
+            </Box>
+          </TableCell>
+        </TableRow>
+      ))}
+    </>
   );
 };

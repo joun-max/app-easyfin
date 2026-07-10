@@ -152,6 +152,7 @@ function CompanyUserProfile() {
                     user={user}
                     profileId={profileId}
                     role="OWNER"
+                    loading={loading}
                   />
                   <Box textAlign={'right'} mt={3}>
                     <Button variant="outlined" onClick={() => setProfileEditMode(true)}>

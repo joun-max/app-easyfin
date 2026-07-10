@@ -79,6 +79,7 @@ import configs from '@/configs/config';
 const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
   const [loading, setLoading] = useState(true);
+  const [appLoading, setAppLoading] = useState(true);
   const [viewLoading, setViewLoading] = useState(false);
   const [totalRow, setTotalRow] = useState(0);
   const route = useRouter();
@@ -199,7 +200,7 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
 
   const getApplications = async (p) => {
-    setLoading(true);
+    setAppLoading(true);
 
     try {
       const sentFilters =
@@ -220,6 +221,10 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
             setRows(res?.data?.applications?.docs);
             setTotalRow(res?.data?.applications?.totalDocs);
             setCachedPages((prevCache) => ({ ...prevCache, [p]: res?.data?.applications?.docs }));
+            setTimeout(() => {
+              setViewLoading(false);
+              setAppLoading(false);
+            }, 500);
           }
         })
         .catch(() => {
@@ -230,15 +235,10 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
     } catch (error) {
       setViewLoading(false);
       console.log(error);
-      setLoading(false);
+      setAppLoading(false);
       toast.error('Somthing went wrong', {
         position: toast.POSITION.BOTTOM_LEFT
       });
-    } finally {
-      setTimeout(() => {
-        setViewLoading(false);
-        setLoading(false);
-      }, 500);
     }
   };
 
@@ -530,8 +530,8 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                 rowCount={rows.length}
               />
               <TableBody>
-                {loading ? (
-                  <Loader />
+                {appLoading ? (
+                  <TableSkeleton />
                 ) : (
                   rows.map((row, index) => {
                     const isItemSelected = selected.includes(row.id);
@@ -1571,5 +1571,63 @@ const Loader = ({ index }) => {
         </Box>
       </TableCell>
     </TableRow>
+  );
+};
+
+const TableSkeleton = ({ rows = 15 }) => {
+  return (
+    <>
+      {Array.from({ length: rows }).map((_, index) => (
+        <TableRow key={index}>
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={70} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={180} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Box display="flex" gap={1}>
+              <Skeleton animation="wave" variant="circular" width={28} height={28} />
+              <Skeleton animation="wave" variant="circular" width={28} height={28} />
+            </Box>
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={140} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton
+              animation="wave"
+              variant="rounded"
+              width={110}
+              height={32}
+              sx={{ borderRadius: '8px' }}
+            />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={130} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={90} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Skeleton animation="wave" variant="text" width={100} height={24} />
+          </TableCell>
+
+          <TableCell sx={{ padding: '8px 12px' }}>
+            <Box display="flex" justifyContent="flex-end" gap={1}>
+              <Skeleton animation="wave" variant="circular" width={32} height={32} />
+              <Skeleton animation="wave" variant="circular" width={32} height={32} />
+            </Box>
+          </TableCell>
+        </TableRow>
+      ))}
+    </>
   );
 };
