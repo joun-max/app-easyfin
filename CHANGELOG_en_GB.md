@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.45\] - 2026-07-10
+
+### Changed
+
+- Owner profile view UI updated
+- Easybaufi ans easyCredit list loader change
+
+---
+
 ## \[1.0.44\] - 2026-07-09
 
 ### Changed
