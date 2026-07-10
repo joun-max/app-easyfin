@@ -1,18 +1,51 @@
 .selection {
   position: relative;
-  width: 160px;
-  height: 50px;
-  padding: 6px 10px;
-  border: 2px solid #cecece;
-  border-radius: 30px;
-  cursor: pointer;
+  width: 100%;
+  height: 62px;
 }
-
+/* 
 .selection:hover {
   border: 2px solid #1a83cb;
   background-color: #80abc930;
-}
+} */
 
 .intImage {
   padding: 8px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card:hover {
+  border: 2px solid var(--kh-primary);
+}
+.card {
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  height: 340px;
+  justify-content: space-between;
+  border: 2px solid #bbb;
+  cursor: pointer;
+}
+
+.icon {
+  font-size: 50px;
+  color: var(--text-accent);
+}
+
+.title {
+  font-weight: 500;
+  font-size: 16px;
+  text-align: center;
 }

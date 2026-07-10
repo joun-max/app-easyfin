@@ -47,7 +47,7 @@ const style1 = {
   boxShadow: 24,
   borderRadius: 1,
   p: 5,
-  minHeight: '522px'
+  // minHeight: '522px'
 };
 
 const LoanListHeader = (props) => {

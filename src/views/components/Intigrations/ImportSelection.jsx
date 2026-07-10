@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import EuropaceLogo from '@/images/europace_logo.svg';
 import Prohyp from '@/images/prohyp.svg';
-import { Stack, Box, IconButton, Typography } from '@mui/material';
+import { Stack, Box, IconButton, Typography, Button } from '@mui/material';
 import Image from 'next/image';
 import styles from '@/styles/components/Import.module.css';
 import EuropaseImport from './europace/import';
+import ProhypImport from './prohyp/import';
 
 function ImportSelection({
   close,
@@ -42,23 +43,76 @@ function ImportSelection({
               </IconButton>
             </Box>
           </Stack>
-          <Stack direction={'row'} alignItems={'center'} justifyContent={'start'} gap={4}>
-            <Box>
-              <Box className={styles.selection} onClick={() => handleSelection('EP2')}>
+
+          <Box className={styles.container}>
+            <Box className={styles.card} onClick={() => handleSelection('EP2')}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                className={styles.icon}>
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="m7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1-5-5zm10 0l-5-5l1.5-1.5a3.536 3.536 0 1 1 5 5zM3 21l2.5-2.5m13-13L21 3m-11 8l-2 2m5 1l-2 2"
+                />
+              </svg>
+
+              <Box className={styles.selection}>
                 <Image src={EuropaceLogo} fill={1} alt="Europace" className={styles.intImage} />
               </Box>
+
+              <Button fullWidth variant="contained" onClick={() => handleSelection('EP2')}>
+                Proceed
+              </Button>
             </Box>
-            <Box>
-              <Box className={styles.selection} onClick={() => handleSelection('prohyp')}>
+
+            <Box className={styles.card} onClick={() => handleSelection('prohyp')}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                className={styles.icon}>
+                <path d="M0 0h24v24H0z" fill="none" />
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="m7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1-5-5zm10 0l-5-5l1.5-1.5a3.536 3.536 0 1 1 5 5zM3 21l2.5-2.5m13-13L21 3m-11 8l-2 2m5 1l-2 2"
+                />
+              </svg>
+
+              <Box className={styles.selection}>
                 <Image src={Prohyp} fill={1} alt="Prohyp" className={styles.intImage} />
               </Box>
+
+              <Button fullWidth variant="contained" onClick={() => handleSelection('prohyp')}>
+                Proceed
+              </Button>
             </Box>
-          </Stack>
+          </Box>
         </>
       )}
 
       {selectedIntegration === 'EP2' && (
         <EuropaseImport
+          close={close}
+          integrations={integrations}
+          reload={reload}
+          setReload={setReload}
+          backToSelection={() => setSelectedIntegration(null)}
+        />
+      )}
+      {selectedIntegration === 'prohyp' && (
+        <ProhypImport
           close={close}
           integrations={integrations}
           reload={reload}

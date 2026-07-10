@@ -180,6 +180,22 @@ export const ImportFromEuropaceApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const ImportFromProhypApi = (data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  let url = '';
+
+  url = `${configs.api}/loan-applications/:id/import-prohyp`;
+
+  return api
+    .post(url, {}, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 export const saveImportDataApi = (id, relation, service) => {
   const options = {
     headers: {
