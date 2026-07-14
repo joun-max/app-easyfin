@@ -1484,6 +1484,7 @@
     "CUSTOMER_TYPE": "Kundentyp",
     "PRIVATE_CUSTOMER": "Privatkunde",
     "BUSINSS_CUSTOMER": "Geschäftskunde",
+    "CUSTOMER_NOT_FOUND": "Der angeforderte Kunde wurde nicht gefunden",
     "OVERVIEW": {
       "TITLE": "Übersicht",
       "CONTACT_DATA": "Kontaktdaten",

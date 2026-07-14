@@ -1485,6 +1485,7 @@
     "CUSTOMER_TYPE": "Customer type",
     "PRIVATE_CUSTOMER": "Residential customer",
     "BUSINSS_CUSTOMER": "Business customer",
+    "CUSTOMER_NOT_FOUND": "The requested customer not be found",
     "OVERVIEW": {
       "TITLE": "Overview",
       "CONTACT_DATA": "Contact data",

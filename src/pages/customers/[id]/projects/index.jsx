@@ -25,6 +25,7 @@ import { formatAddress, propertyTypeMap } from '@/utils/hepler';
 import moment from '@/utils/momentWithLocale';
 import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
+import Image from 'next/image';
 
 function createData(address, type, date) {
   return { address, type, date };
@@ -42,6 +43,7 @@ function Projects(props) {
   const [reload, setReload] = useState(false);
   const [deleteAlert, setDeleteAlert] = useState(false);
   const [projectToDelete, setProjectToDelete] = useState(null);
+  const [customerNotFound, setCustomerNotFound] = useState(false);
 
   const openDeleteAlert = (project) => {
     setProjectToDelete(project);
@@ -66,6 +68,9 @@ function Projects(props) {
         setProjects(res.data.projects);
         setLoading(false);
       } else {
+        if (profile.status === 409) {
+          setCustomerNotFound(true);
+        }
         setLoading(false);
       }
     } catch (error) {}
@@ -95,6 +100,24 @@ function Projects(props) {
       toast.error(error);
     }
   };
+
+  if (customerNotFound) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Typography variant="h6">
+          <Translations text="CUSTOMERS.CUSTOMER_NOT_FOUND" />
+        </Typography>
+      </Stack>
+    );
+  }
 
   return (
     <>

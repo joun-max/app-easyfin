@@ -17,6 +17,7 @@ import Documnet from '@/views/pages/customers/Documnet';
 import * as yup from 'yup';
 import { useFormik } from 'formik';
 import { Icon } from '@iconify/react';
+import NoRecord from '@/images/NoRecord.jpg';
 import {
   Stack,
   Typography,
@@ -49,11 +50,13 @@ import GernalCustomerOverview from '@/views/pages/customers/GernalCustomerOvervi
 import BusinessCustomerOverview from '@/views/pages/customers/BusinessCustomerOverview';
 import OverViewSkeleton from '@/views/pages/customers/OverViewSkeleton';
 import BusinerCustomerEdit from '@/views/pages/customers/BusinerCustomerEdit';
+import Image from 'next/image';
 
 function Overview(props) {
   const dispatch = useDispatch();
   const overview = useSelector((state) => state.customer.customer);
   const loading = useSelector((state) => state.customer.loading);
+  const [customerNotFound, setCustomerNotFound] = useState(false);
   const [contactsGroup, setContactsGroup] = useState([]);
   const [relationShipEl, setRelationShipEl] = useState(false);
   const { customers, addAllCustomer, user } = useAuth();
@@ -164,6 +167,11 @@ function Overview(props) {
           }
         }
 
+        dispatch(setLoading(false));
+      } else {
+        if (profile.status === 409) {
+          setCustomerNotFound(true);
+        }
         dispatch(setLoading(false));
       }
     } catch (error) {
@@ -311,6 +319,24 @@ function Overview(props) {
       getOverview();
     }
   }, [dispatch, reload, props.id]);
+
+  if (customerNotFound) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Typography variant="h6">
+          <Translations text="CUSTOMERS.CUSTOMER_NOT_FOUND" />
+        </Typography>
+      </Stack>
+    );
+  }
 
   return (
     <>
