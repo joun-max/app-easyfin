@@ -1553,6 +1553,26 @@ export const moveDocToCustomerApi = (loanAppId, slotId, data) => {
     .catch((err) => err.response);
 };
 
+export const uploadDocumentEP2Api = (loanAppId, offerId, slotId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/documents/${loanAppId}/document/ep2-upload`;
+  let data = {
+    offerId: offerId,
+    documentSlotId: slotId
+  };
+
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
 export const openIbanApi = (iban) => {
   const options = {
     headers: {

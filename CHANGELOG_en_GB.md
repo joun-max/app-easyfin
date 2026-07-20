@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.46\] - 2026-07-11
+
+### Changed
+
+- Ep2 document upload fron easydocs api and UI stiched.
+
+---
+
 ## \[1.0.45\] - 2026-07-10
 
 ### Changed

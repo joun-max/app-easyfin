@@ -302,7 +302,8 @@ const CustomerDoc = ({
       status === 'APPROVED'
     ) {
       setCurrentStatus(status);
-      updateSlotDocument({ status });
+
+      updateSlotDocument({ fileName: active?.documentSlot?.fileName || name, status });
     } else {
       if (
         data?.documentPages &&
