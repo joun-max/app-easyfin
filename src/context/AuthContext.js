@@ -28,6 +28,7 @@ import {
   Snackbar
 } from '@mui/material';
 import Translations from '@/layouts/components/Translations';
+import { logoutApi } from '@/services/api/auth';
 
 // ** Defaults
 const defaultProvider = {
@@ -814,7 +815,17 @@ const AuthProvider = ({ children }) => {
       });
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      let res = await logoutApi();
+      if (res && res.success) {
+        toast.success('Logged out successfully', {
+          position: 'bottom-left'
+        });
+      }
+    } catch (error) {
+      console.error('LOGOUT', error);
+    }
     setUser(null);
     window.localStorage.removeItem('userData');
     window.localStorage.removeItem('accessToken');
@@ -824,6 +835,7 @@ const AuthProvider = ({ children }) => {
     window.localStorage.removeItem('LoanListFilters');
     setImpersonated(false);
     window.localStorage.removeItem(authConfig.storageTokenKeyName);
+
     router.push('/signin');
   };
 
