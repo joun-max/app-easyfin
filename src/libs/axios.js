@@ -3,7 +3,9 @@ import appConfig from '@/configs/config';
 import LocalServices from '@/services/LocalServices';
 
 const api = axios.create({
-  baseURL: appConfig.api
+  baseURL: appConfig.api,
+  withCredentials: true
+
   // timeout: 10000
 });
 

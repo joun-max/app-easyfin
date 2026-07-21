@@ -94,7 +94,7 @@ const AuthProvider = ({ children }) => {
       }
     };
 
-    return () => authChannel.close();
+    // return () => authChannel.close();
   }, []);
   useEffect(() => {
     const handleAppMessage = (event) => {

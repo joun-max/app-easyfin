@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.47\] - 2026-07-21
+
+### Changed
+
+- Axios setting update
+
+---
+
 ## \[1.0.46\] - 2026-07-11
 
 ### Changed
