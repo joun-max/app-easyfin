@@ -1,0 +1,153 @@
+.form_ticket {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+.priorityGroup {
+  display: flex;
+  gap: 6px;
+}
+
+.priorityGroup :global(.MuiToggleButtonGroup-grouped) {
+  margin: 0 !important;
+  border-radius: 6px !important;
+  border: 1px solid #ded6c4 !important;
+}
+
+.priorityBtn {
+  flex: 1;
+  background: #fff !important;
+  color: #847c6c !important;
+  border: 1px solid #ded6c4 !important;
+  border-radius: 6px !important;
+  padding: 10px 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.priorityBtn:hover {
+  background: #faf7f0 !important;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Selected States */
+
+.low {
+  border-color: #6b8f71 !important;
+  background: rgba(107, 143, 113, 0.1) !important;
+  color: #6b8f71 !important;
+}
+
+.medium {
+  border-color: #b8863b !important;
+  background: rgba(184, 134, 59, 0.1) !important;
+  color: #b8863b !important;
+}
+
+.high {
+  border-color: #b84c3c !important;
+  background: rgba(184, 76, 60, 0.1) !important;
+  color: #b84c3c !important;
+}
+
+/* .priorityBtn:global(.Mui-selected) {
+  background: inherit !important;
+} */
+
+/* .priorityBtn:global(.Mui-selected:hover) {
+  background: inherit !important;
+} */
+
+.dropzone {
+  border: 1px dashed #ded6c4;
+  border-radius: 6px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.dropzone:hover {
+  background: #edf5fa;
+}
+
+.uploadIcon {
+  color: #1a83cb !important;
+  font-size: 20px !important;
+  margin-bottom: 6px;
+}
+
+.uploadText {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: #1a83cb;
+}
+
+.highlight {
+  color: #1a83cb;
+  font-weight: 500;
+}
+
+.fileList {
+  margin-top: 10px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fileItem {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #afd8f3;
+  border-radius: 6px;
+  padding: 8px 12px !important;
+}
+
+.fileInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fileIcon {
+  color: #1a83cb !important;
+  font-size: 18px !important;
+}
+
+.fileName {
+  color: #1a83cb;
+  font-size: 12px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileSize {
+  color: #1a83cb;
+  font-size: 12px !important;
+  margin-left: auto !important;
+}
+
+.removeFile {
+  color: #1a83cb !important;
+}
+
+.removeFile:hover {
+  color: #b84c3c !important;
+}
