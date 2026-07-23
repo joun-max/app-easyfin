@@ -21,7 +21,7 @@ import {
   TableContainer
 } from '@mui/material';
 import moment from '@/utils/momentWithLocale';
-import { getTickets, updateTicketStatus } from '@/services/api/private/ticket';
+import { getTickets, removeTicket, updateTicketStatus } from '@/services/api/private/ticket';
 import { DeleteOutline, EditOutlined, VisibilityOutlined } from '@mui/icons-material';
 import Translations from '@/layouts/components/Translations';
 import { useRouter } from 'next/router';
@@ -31,6 +31,7 @@ import { toast } from 'react-toastify';
 import { dateFormat } from '@/utils/hepler';
 import Link from 'next/link';
 import LocalServices from '@/services/LocalServices';
+import DialogAlert from '@/views/components/DialogAlert';
 
 const priorityColor = {
   Low: 'success',
@@ -52,11 +53,18 @@ const List = ({ reload }) => {
   const [page, setPage] = useState(0); // MUI is 0-based
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [total, setTotal] = useState(0);
-  const [deleteLoadingId, setDeleteLoadingId] = useState(null);
-  const [actionAnchor, setActionAnchor] = useState(null);
+  const [deleteLoading, setDeleteLoading] = useState(null);
+  const [actionAnchor, setActionAnchor] = useState({});
   const [selectedTicket, setSelectedTicket] = useState(null);
   const [openStatus, setOpenStatus] = useState(false);
   const [listReload, setListReload] = useState(false);
+  const [deleteConfermation, setDeleteConfermation] = useState(false);
+  const handleOpenDeleteConfirmation = (v) => {
+    setDeleteConfermation(v);
+    if (!v) {
+      setSelectedTicket(null);
+    }
+  };
   const router = useRouter();
   const handlePageChange = (_, newPage) => {
     setPage(newPage);
@@ -73,12 +81,12 @@ const List = ({ reload }) => {
   };
 
   const openActionMenu = (event, ticket) => {
-    setActionAnchor(event.currentTarget);
+    setActionAnchor((prev) => ({ ...prev, [ticket._id]: event.currentTarget }));
     setSelectedTicket(ticket);
   };
 
-  const closeActionMenu = () => {
-    setActionAnchor(null);
+  const closeActionMenu = (id) => {
+    setActionAnchor((prev) => ({ ...prev, [id]: null }));
   };
 
   const handleView = (ticket) => {
@@ -94,21 +102,22 @@ const List = ({ reload }) => {
     setOpenStatus(false);
   };
 
-  const handleDelete = async (ticket) => {
-    const confirmed = window.confirm(`Delete ticket "${ticket?.title}"?`);
-
-    if (!confirmed) return;
-
+  const deleteTicket = async (id) => {
+    setDeleteLoading(true);
     try {
-      setDeleteLoadingId(ticket?._id);
-
-      // await deleteTicket(ticket?._id);
-      loadTickets(page, rowsPerPage);
-      setTickets((prev) => prev.filter((item) => item._id !== ticket?._id));
-    } catch (err) {
-      console.error(err);
+      let res = await removeTicket(id);
+      if (res && res.success) {
+        setDeleteConfermation(false);
+        setSelectedTicket(null);
+        setListReload((prev) => !prev);
+        toast.success('Successfully deleted the ticket');
+      } else {
+        toast.error('Failed to delete ticket');
+      }
+    } catch (error) {
+      toast.error(error);
     } finally {
-      setDeleteLoadingId(null);
+      setDeleteLoading(false);
     }
   };
 
@@ -191,14 +200,30 @@ const List = ({ reload }) => {
             </colgroup>
             <TableHead>
               <TableRow>
-                <TableCell>Ticket ID</TableCell>
-                <TableCell>Title</TableCell>
-                <TableCell>Category</TableCell>
-                <TableCell>Status</TableCell>
-                <TableCell>Priority</TableCell>
-                <TableCell>Requester</TableCell>
-                <TableCell>Created</TableCell>
-                <TableCell align="center">Actions</TableCell>
+                <TableCell>
+                  <Translations text="TICKET.TICKETID" />
+                </TableCell>
+                <TableCell>
+                  <Translations text="TICKET.TITLE" />
+                </TableCell>
+                <TableCell>
+                  <Translations text="TICKET.CATEGORY" />
+                </TableCell>
+                <TableCell>
+                  <Translations text="TICKET.STATUS" />
+                </TableCell>
+                <TableCell>
+                  <Translations text="TICKET.PRIORITY" />
+                </TableCell>
+                <TableCell>
+                  <Translations text="TICKET.REQUESTER" />
+                </TableCell>
+                <TableCell>
+                  <Translations text="TICKET.CREATEDAT" />
+                </TableCell>
+                <TableCell align="center">
+                  <Translations text="TICKET.ACTION" />
+                </TableCell>
               </TableRow>
             </TableHead>
 
@@ -312,9 +337,11 @@ const List = ({ reload }) => {
                       </svg>
                     </IconButton>
                     <Menu
-                      anchorEl={actionAnchor}
-                      open={Boolean(actionAnchor)}
-                      onClose={closeActionMenu}
+                      id={`b-${ticket._id}`}
+                      anchorEl={actionAnchor[ticket._id]}
+                      open={Boolean(actionAnchor[ticket._id])}
+                      onClose={(e) => closeActionMenu(ticket._id, e)}
+                      // onClose={closeActionMenu}
                       anchorOrigin={{
                         vertical: 'bottom',
                         horizontal: 'right'
@@ -332,45 +359,108 @@ const List = ({ reload }) => {
                           closeActionMenu();
                         }}>
                         <ListItemIcon>
-                          <VisibilityOutlined fontSize="small" />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24">
+                            <path d="M0 0h24v24H0z" fill="none" />
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2">
+                              <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0" />
+                              <path d="M21 12q-3.6 6-9 6t-9-6q3.6-6 9-6t9 6" />
+                            </g>
+                          </svg>
                         </ListItemIcon>
 
-                        <ListItemText>View</ListItemText>
+                        <ListItemText>
+                          <Translations text="TICKET.VIEW" />
+                        </ListItemText>
                       </MenuItem>
-
-                      {/* <MenuItem
-                      onClick={() => {
-                        handleEdit(selectedTicket);
-                        closeActionMenu();
-                      }}>
-                      <ListItemIcon>
-                        <EditOutlined fontSize="small" />
-                      </ListItemIcon>
-
-                      <ListItemText>Edit</ListItemText>
-                    </MenuItem> */}
                       <MenuItem
                         onClick={() => {
                           handleEdit(selectedTicket);
-                          closeActionMenu();
+                          closeActionMenu(ticket._id);
                         }}>
                         <ListItemIcon>
-                          <EditOutlined fontSize="small" />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24">
+                            <path d="M0 0h24v24H0z" fill="none" />
+                            <g
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2">
+                              <path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1" />
+                              <path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3zM16 5l3 3" />
+                            </g>
+                          </svg>
                         </ListItemIcon>
 
-                        <ListItemText>Status change</ListItemText>
+                        <ListItemText>
+                          <Translations text="TICKET.STATUS_CHANGE" />
+                        </ListItemText>
                       </MenuItem>
 
                       <MenuItem
                         onClick={async () => {
                           closeTicked(selectedTicket);
-                          closeActionMenu();
+                          closeActionMenu(ticket._id);
                         }}>
                         <ListItemIcon>
-                          <DeleteOutline color="error" fontSize="small" />
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24">
+                            <path d="M0 0h24v24H0z" fill="none" />
+                            <path
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              d="M12.703 2.703a.99.99 0 0 0-1.406 0l-8.594 8.594a.99.99 0 0 0 0 1.406l8.594 8.594a.99.99 0 0 0 1.406 0l8.594-8.594a.99.99 0 0 0 0-1.406zM8.983 14.7L14.7 8.983m-5.717 0L14.7 14.7"
+                            />
+                          </svg>
                         </ListItemIcon>
 
-                        <ListItemText>Close</ListItemText>
+                        <ListItemText>
+                          <Translations text="TICKET.CLOSE_TICKET" />
+                        </ListItemText>
+                      </MenuItem>
+                      <MenuItem
+                        onClick={async () => {
+                          handleOpenDeleteConfirmation(true);
+                          closeActionMenu(ticket._id);
+                        }}>
+                        <ListItemIcon>
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width={18}
+                            height={18}
+                            viewBox="0 0 24 24">
+                            <path d="M0 0h24v24H0z" fill="none" />
+                            <path
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M4 7h16m-10 4v6m4-6v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"
+                            />
+                          </svg>
+                        </ListItemIcon>
+
+                        <ListItemText>
+                          <Translations text="DELETE" />
+                        </ListItemText>
                       </MenuItem>
                     </Menu>
                   </TableCell>
@@ -405,6 +495,18 @@ const List = ({ reload }) => {
           reload={() => setListReload((prev) => !prev)}
         />
       </MuiDrawer>
+
+      <DialogAlert
+        title="Sind Sie sicher, dass Sie dies löschen wollen?"
+        subtitle={
+          'Dies ist eine irreversible Aktion, wenn Sie diese löschen, können Sie sie nicht wiederherstellen.'
+        }
+        open={deleteConfermation}
+        close={() => handleOpenDeleteConfirmation(false)}
+        primaryBtnText={'WEITER'}
+        action={() => deleteTicket(selectedTicket?._id)}
+        loading={deleteLoading}
+      />
     </>
   );
 };

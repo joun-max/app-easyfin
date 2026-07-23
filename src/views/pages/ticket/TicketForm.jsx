@@ -28,6 +28,8 @@ import {
   updateTicket,
   uploadTicketAttachments
 } from '@/services/api/private/ticket';
+import Translations from '@/layouts/components/Translations';
+import { useTranslation } from 'react-i18next';
 
 const CATEGORIES = ['Technical Issue', 'Account Access', 'Feature Request', 'Other'];
 const PRIORITIES = [
@@ -37,6 +39,7 @@ const PRIORITIES = [
 ];
 
 function TicketForm({ reload, close, ticket }) {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [uploadingFiles, setUploadingFiles] = useState([]);
   const formik = useFormik({
@@ -258,13 +261,13 @@ function TicketForm({ reload, close, ticket }) {
       <Box>
         <FormControl fullWidth sx={{ marginBottom: '12px' }}>
           <Typography as="p" className="form-label">
-            Title
+            <Translations text="TICKET.TITLE" />
           </Typography>
           <TextField
             fullWidth
             size="small"
             name="title"
-            placeholder="Short summary of the issue/feature"
+            placeholder={t('TICKET.TITLE_PALCEHOLDER')}
             value={formik.values.title}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
@@ -274,7 +277,7 @@ function TicketForm({ reload, close, ticket }) {
         </FormControl>
         <FormControl fullWidth sx={{ marginBottom: '12px' }}>
           <Typography as="p" className="form-label">
-            Description
+            <Translations text="TICKET.DESCRIPTION" />
           </Typography>
           <TextField
             multiline
@@ -282,7 +285,7 @@ function TicketForm({ reload, close, ticket }) {
             fullWidth
             size="small"
             name="description"
-            placeholder="Describe your issue or feature request. Include any relevant details, steps to reproduce (if applicable), expected behavior, error messages, or additional context"
+            placeholder={t('TICKET.DISCREPTION_PALCEHOLDER')}
             value={formik.values.description}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
@@ -292,7 +295,7 @@ function TicketForm({ reload, close, ticket }) {
         </FormControl>
         <FormControl fullWidth size="small" sx={{ marginBottom: '12px' }}>
           <Typography id="category-label" className="form-label">
-            Category
+            <Translations text="TICKET.CATEGORY" />
           </Typography>
 
           <Select
@@ -336,7 +339,9 @@ function TicketForm({ reload, close, ticket }) {
         </FormControl>
 
         <Box sx={{ marginBottom: '12px' }}>
-          <Typography className={'form-label'}>Attachments</Typography>
+          <Typography className={'form-label'}>
+            <Translations text="TICKET.ATTACHMENTS" />
+          </Typography>
 
           <Box
             className={styles.dropzone}
@@ -349,7 +354,10 @@ function TicketForm({ reload, close, ticket }) {
             <AttachFileIcon className={styles.uploadIcon} />
 
             <Typography className={styles.uploadText}>
-              <span className={styles.highlight}>Click to upload</span> or drag files here
+              <span className={styles.highlight}>
+                <Translations text="TICKET.CLICK_TO_UPLOAD" />
+              </span>{' '}
+              <Translations text="TICKET.OR_DRAG" />
             </Typography>
 
             <input
@@ -371,12 +379,23 @@ function TicketForm({ reload, close, ticket }) {
                 <Typography className={styles.fileSize}>{formatFileSize(file.size)}</Typography>
 
                 {file.status === 'uploading' && (
-                  <Typography color="primary">Uploading...</Typography>
+                  <Typography color="primary">
+                    <Translations text="TICKET.UPLOADING" />
+                    ...
+                  </Typography>
                 )}
 
-                {file.status === 'success' && <Typography color="green">Uploaded</Typography>}
+                {file.status === 'success' && (
+                  <Typography color="green">
+                    <Translations text="TICKET.UPLOADED" />
+                  </Typography>
+                )}
 
-                {file.status === 'failed' && <Typography color="error">Failed</Typography>}
+                {file.status === 'failed' && (
+                  <Typography color="error">
+                    <Translations text="TICKET.FAILED" />
+                  </Typography>
+                )}
               </Box>
 
               <IconButton onClick={() => removeFile(file)} size="small">
@@ -407,7 +426,7 @@ function TicketForm({ reload, close, ticket }) {
               </g>
             </svg>
           )}
-          Submit
+          <Translations text="COMMON.SUBMIT" />
         </Button>
       </Box>
     </form>

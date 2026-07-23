@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import TicketForm from './TicketForm';
 import List from './List';
 import { ToastContainer } from 'react-toastify';
+import Translations from '@/layouts/components/Translations';
 
 function Main() {
   const [ticketModal, setTicketModal] = useState(false);
@@ -41,7 +42,7 @@ function Main() {
         </Box>
         <Box>
           <Button variant="contained" onClick={openCreate}>
-            Add New Ticket
+            <Translations text="TICKET.ADD_NEW_TICKET" />
           </Button>
         </Box>
       </Stack>
@@ -52,7 +53,7 @@ function Main() {
 
       <MuiDrawer open={ticketModal} onClose={closeHandler}>
         <Stack direction={'column'} height={'100%'}>
-          <ModalHeader title="Add ticket" close={closeHandler} />
+          <ModalHeader title={<Translations text="TICKET.ADD_TICKET" />} close={closeHandler} />
           <TicketForm ticket={selectedTicket} close={closeHandler} reload={onSuccess} />
         </Stack>
       </MuiDrawer>

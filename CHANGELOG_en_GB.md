@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.49\] - 2026-07-23
+
+### Changed
+
+- Ticket delete api added
+- Ticket tranaslation updated
+
+---
+
 ## \[1.0.48\] - 2026-07-22
 
 ### Changed

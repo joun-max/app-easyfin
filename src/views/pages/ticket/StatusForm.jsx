@@ -11,6 +11,7 @@ import {
 } from '@mui/material';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import Translations from '@/layouts/components/Translations';
 
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import { updateTicketStatus } from '@/services/api/private/ticket';
@@ -50,7 +51,7 @@ function StatusForm({ id, ticket, close, reload }) {
 
   return (
     <>
-      <ModalHeader title="Update Status" close={close} />
+      <ModalHeader title={<Translations text="TICKET.UPDATE_STATUS" />} close={close} />
 
       <Box component="form" onSubmit={formik.handleSubmit} p={3}>
         <FormControl
@@ -67,10 +68,6 @@ function StatusForm({ id, ticket, close, reload }) {
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             displayEmpty>
-            <MenuItem value="">
-              <em>Select Status</em>
-            </MenuItem>
-
             {STATUS_OPTIONS.map((item) => (
               <MenuItem key={item} value={item}>
                 {item}
@@ -87,11 +84,11 @@ function StatusForm({ id, ticket, close, reload }) {
 
         <Stack direction="row" justifyContent="space-between" spacing={2} mt={4}>
           <Button type="submit" variant="contained" loading={loading}>
-            Update Status{' '}
-            {loading && <CircularProgress size={15} sx={{ color: '#fff', marginRight: '8px' }} />}
+            <Translations text="TICKET.UPDATE_STATUS" />
+            {loading && <CircularProgress size={15} sx={{ color: '#fff', marginLeft: '8px' }} />}
           </Button>
           <Button variant="outlined" onClick={close} disabled={loading}>
-            Cancel
+            <Translations text="COMMON.CANCEL" />
           </Button>
         </Stack>
       </Box>

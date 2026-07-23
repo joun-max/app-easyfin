@@ -113,7 +113,9 @@ export default function TicketView() {
   if (!ticket) {
     return (
       <Box py={8} textAlign="center">
-        <Typography>No ticket found.</Typography>
+        <Typography>
+          <Translations text="TICKET.NO_TICKET_FOUND" />
+        </Typography>
       </Box>
     );
   }
@@ -150,7 +152,7 @@ export default function TicketView() {
                 d="M14 16h5v5M10 8H5V3m14.418 6.003A8 8 0 0 0 5.086 7.976m-.504 7.021a8 8 0 0 0 14.331 1.027"
               />
             </svg>
-            Update status
+            <Translations text="TICKET.UPDATE_STATUS" />
           </Button>
           <Button variant="outlined" color="secondary" onClick={back}>
             <svg
@@ -186,7 +188,7 @@ export default function TicketView() {
         <Stack direction="row" spacing={1} mt={3}>
           <Box>
             <Typography as="p" variant="lable2">
-              Priority:{' '}
+              <Translations text="TICKET.PRIORITY" />:{' '}
             </Typography>
           </Box>
 
@@ -198,7 +200,9 @@ export default function TicketView() {
         <Grid item xs={12} md={8}>
           <Card variant="outlined">
             <CardContent>
-              <Typography variant="h6">Description</Typography>
+              <Typography variant="h6">
+                <Translations text="TICKET.DESCRIPTION" />
+              </Typography>
 
               <Typography mt={2}>{ticket?.description || '-'}</Typography>
             </CardContent>
@@ -207,7 +211,7 @@ export default function TicketView() {
           <Card variant="outlined" sx={{ mt: 3 }}>
             <CardContent>
               <Typography variant="h6" gutterBottom>
-                Attachments ({ticket?.attachments?.length || 0})
+                <Translations text="TICKET.ATTACHMENTS" /> ({ticket?.attachments?.length || 0})
               </Typography>
 
               <Divider sx={{ mb: 2 }} />
@@ -257,7 +261,7 @@ export default function TicketView() {
                       fontSize: 40
                     }}
                   />
-                  No attachments available
+                  <Translations text="TICKET.NO_ATTACHMENTS_AVAILABLE" />
                 </Typography>
               )}
             </CardContent>
@@ -266,7 +270,9 @@ export default function TicketView() {
           {ticket?.internalNotes && (
             <Card variant="outlined" sx={{ mt: 3 }}>
               <CardContent>
-                <Typography variant="h6">Internal Notes</Typography>
+                <Typography variant="h6">
+                  <Translations text="TICKET.INTERNAL_NOTES" />
+                </Typography>
 
                 <Typography mt={2}>{ticket?.internalNotes}</Typography>
               </CardContent>
@@ -277,21 +283,32 @@ export default function TicketView() {
         <Grid item xs={12} md={4}>
           <Card variant="outlined">
             <CardContent>
-              <Typography variant="h6">Ticket Information</Typography>
+              <Typography variant="h6">
+                {' '}
+                <Translations text="TICKET.TICKET_INFORMATION" />
+              </Typography>
 
               <Divider sx={{ my: 2 }} />
 
-              <InfoRow label="Category" value={ticket?.category} />
+              <InfoRow label={<Translations text="TICKET.CATEGORY" />} value={ticket?.category} />
 
-              <InfoRow label="Created" value={moment(ticket?.createdAt).format('LL')} />
+              <InfoRow
+                label={<Translations text="TICKET.CREATEDAT" />}
+                value={moment(ticket?.createdAt).format('LL')}
+              />
 
-              <InfoRow label="Updated" value={moment(ticket?.updatedAt).format('LL')} />
+              <InfoRow
+                label={<Translations text="TICKET.UPDATED" />}
+                value={moment(ticket?.updatedAt).format('LL')}
+              />
             </CardContent>
           </Card>
 
           <Card variant="outlined" sx={{ mt: 3 }}>
             <CardContent>
-              <Typography variant="h6">Requester</Typography>
+              <Typography variant="h6">
+                <Translations text="TICKET.REQUESTER" />
+              </Typography>
 
               <Divider sx={{ my: 2 }} />
 

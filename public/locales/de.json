@@ -138,7 +138,7 @@
     "WORKFLOW": "Arbeitsablauf",
     "RECOMMENDED_EASYFIN": "Empfehlen Sie Easyfin weiter",
     "PREFERENCES": "Präferenz",
-    "RAISE_TICKET":"Erhöhe ein Ticket",
+    "RAISE_TICKET": "Erstelle ein Ticket",
     "REPORTS_MENU": {
       "PRODUCTIVITY": "Produktivität",
       "COMMISSION": "Provision",
@@ -269,7 +269,7 @@
     "S_NO": "Nr.",
     "SESSION_UPDATED": "Sitzung aktualisiert",
     "UPDATE_MESSAGE": "Ihr Konto wurde in einem anderen Browser-Tab aktualisiert. Bitte laden Sie diese Seite neu, um mit der aktuellen Sitzung fortzufahren.",
-    "RELOAD":"Neu laden"
+    "RELOAD": "Neu laden"
   },
   "INVITES": {
     "EDIT": "Bearbeiten",
@@ -1739,5 +1739,38 @@
     },
     "BACK_TO_CASE": "Zurück zum Fall",
     "NO_DOCUMENTS": "Keine Dokumente"
+  },
+  "TICKET": {
+    "VIEW": "Anzeigen",
+    "STATUS_CHANGE": "Status ändern",
+    "CLOSE_TICKET": "Ticket schließen",
+    "TICKETID": "Ticket-ID",
+    "TITLE": "Titel",
+    "CATEGORY": "Kategorie",
+    "PRIORITY": "Priorität",
+    "STATUS": "Status",
+    "CREATEDAT": "Erstellt",
+    "UPDATED": "Aktualisiert",
+    "ACTION": "Aktionen",
+    "REQUESTER": "Anfragender",
+    "TICKET_INFORMATION": "Ticket-Informationen",
+    "INTERNAL_NOTES": "Interne Notizen",
+    "NO_ATTACHMENTS_AVAILABLE": "Keine Anhänge verfügbar",
+    "ATTACHMENTS": "Anhänge",
+    "DESCRIPTION": "Beschreibung",
+    "UPDATE_STATUS": "Status aktualisieren",
+    "NO_TICKET_FOUND": "Kein Ticket gefunden",
+    "ADD_NEW_TICKET": "Neues Ticket hinzufügen",
+    "CLICK_TO_UPLOAD":"Zum Hochladen hier klicken",
+    "OR_DRAG":"oder Dateien hierher ziehen",
+    "UPLOADING":"Wird hochgeladen",
+    "UPLOADED":"Hochgeladen",
+    "FAILED":"Fehlgeschlagen",
+    "ADD_TICKET":"Ticket hinzufügen",
+    "TITLE_PALCEHOLDER":"Kurze Zusammenfassung des Problems/der Funktion",
+    "DISCREPTION_PALCEHOLDER":"Beschreiben Sie Ihr Problem oder Ihren Feature-Wunsch. Geben Sie dabei alle relevanten Details, Schritte zur Reproduktion (falls zutreffend), das erwartete Verhalten, Fehlermeldungen oder weitere Hintergrundinformationen an."
+    
+
+
   }
 }
