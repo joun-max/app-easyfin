@@ -379,7 +379,7 @@ function TicketForm({ reload, close, ticket }) {
                 {file.status === 'failed' && <Typography color="error">Failed</Typography>}
               </Box>
 
-              <IconButton onClick={() => removeFile(file)}>
+              <IconButton onClick={() => removeFile(file)} size="small">
                 <CloseIcon />
               </IconButton>
             </ListItem>
