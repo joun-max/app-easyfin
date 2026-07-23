@@ -3,12 +3,33 @@ import ModalHeader from '@/views/components/molecules/ModalHeader';
 import { Button, Stack, Typography, Box } from '@mui/material';
 import React, { useState } from 'react';
 import TicketForm from './TicketForm';
+import List from './List';
+import { ToastContainer } from 'react-toastify';
 
 function Main() {
   const [ticketModal, setTicketModal] = useState(false);
+  const [reload, setReload] = useState(false);
 
-  const openHandler = () => setTicketModal(true);
-  const closeHandler = () => setTicketModal(false);
+  const [selectedTicket, setSelectedTicket] = useState(null);
+  const openCreate = () => {
+    setSelectedTicket(null);
+    setTicketModal(true);
+  };
+
+  const openEdit = (ticket) => {
+    setSelectedTicket(ticket);
+    setTicketModal(true);
+  };
+
+  const closeHandler = () => {
+    setSelectedTicket(null);
+    setTicketModal(false);
+  };
+
+  const onSuccess = () => {
+    setReload((prev) => !prev);
+    closeHandler();
+  };
 
   return (
     <>
@@ -19,18 +40,23 @@ function Main() {
           </Typography>
         </Box>
         <Box>
-          <Button variant="contained" onClick={openHandler}>
+          <Button variant="contained" onClick={openCreate}>
             Add New Ticket
           </Button>
         </Box>
       </Stack>
 
+      <Box mt={5}>
+        <List reload={reload} onEdit={openEdit} />
+      </Box>
+
       <MuiDrawer open={ticketModal} onClose={closeHandler}>
         <Stack direction={'column'} height={'100%'}>
           <ModalHeader title="Add ticket" close={closeHandler} />
-          <TicketForm />
+          <TicketForm ticket={selectedTicket} close={closeHandler} reload={onSuccess} />
         </Stack>
       </MuiDrawer>
+      <ToastContainer position="bottom-left" />
     </>
   );
 }

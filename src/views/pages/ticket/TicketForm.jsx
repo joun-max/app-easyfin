@@ -14,12 +14,20 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Typography,
-  Button
+  Button,
+  CircularProgress
 } from '@mui/material';
 import styles from '@/styles/components/ticket.module.css';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import CloseIcon from '@mui/icons-material/Close';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
+import { toast } from 'react-toastify';
+import {
+  createNewticket,
+  updateTicket,
+  uploadTicketAttachments
+} from '@/services/api/private/ticket';
 
 const CATEGORIES = ['Technical Issue', 'Account Access', 'Feature Request', 'Other'];
 const PRIORITIES = [
@@ -28,24 +36,32 @@ const PRIORITIES = [
   { value: 'High', color: '#B84C3C' }
 ];
 
-function TicketForm() {
+function TicketForm({ reload, close, ticket }) {
   const [loading, setLoading] = useState(false);
+  const [uploadingFiles, setUploadingFiles] = useState([]);
   const formik = useFormik({
+    enableReinitialize: true,
     initialValues: {
-      title: '',
-      description: '',
-      category: '',
-      priority: 'Medium',
-      attachments: []
+      title: ticket?.title || '',
+      description: ticket?.description || '',
+      category: ticket?.category || 'Technical Issue',
+      priority: ticket?.priority || 'Medium',
+      attachments: ticket?.attachments || []
     },
     validationSchema: Yup.object({
-      title: Yup.string().required('Title is required'),
+      title: Yup.string()
+        .required('Title is required')
+        .max(75, 'Title cannot exceed 75 characters'),
       description: Yup.string().required('Description is required'),
       category: Yup.string().nullable(),
       priority: Yup.string().required()
     }),
     onSubmit: (values) => {
-      console.log(values);
+      if (ticket?._id) {
+        editTicketSubmit(ticket._id, values);
+      } else {
+        submitForm(values);
+      }
     }
   });
 
@@ -57,28 +73,189 @@ function TicketForm() {
 
   const fileInputRef = useRef(null);
 
-  const handleFiles = (fileList) => {
-    const uploadedFiles = Array.from(fileList).map((file) => ({
-      id: `${file.name}-${file.size}-${Math.random().toString(36).substring(2, 8)}`,
-      name: file.name,
-      size: file.size,
-      file
-    }));
+  const handleFiles = async (fileList) => {
+    const files = Array.from(fileList);
 
-    formik.setFieldValue('attachments', [...formik.values.attachments, ...uploadedFiles]);
+    for (const file of files) {
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/jpg',
+        'video/mp4',
+        'video/quicktime', // .mov
+        'video/webm'
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+        return;
+      }
+
+      // Check file size (max 2MB for example)
+      const maxSizeInMB = 25;
+      const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+      if (file.size > maxSizeInBytes) {
+        toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+        return;
+      }
+      const localId = `${file.name}-${Date.now()}-${Math.random()}`;
+
+      setUploadingFiles((prev) => [
+        ...prev,
+        {
+          localId,
+          name: file.name,
+          size: file.size,
+          status: 'uploading'
+        }
+      ]);
+
+      try {
+        let key = `media/tickets/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'TICKET';
+
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          const payload = {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          };
+
+          const res = await uploadTicketAttachments(payload);
+
+          if (!res?.success) {
+            throw new Error('Upload failed');
+          }
+
+          const media = res.data.file;
+
+          // Store only successful uploads in formik
+          formik.setFieldValue('attachments', [
+            ...formik.values.attachments,
+            {
+              mediaId: media.id,
+              name: media.name,
+              fileType: media.fileType,
+              viewUrl: media.viewUrl,
+              size: file.size
+            }
+          ]);
+
+          setUploadingFiles((prev) =>
+            prev.map((item) =>
+              item.localId === localId
+                ? {
+                    ...item,
+                    status: 'success',
+                    mediaId: media.id
+                  }
+                : item
+            )
+          );
+        } else {
+          setUploadingFiles((prev) =>
+            prev.map((item) =>
+              item.localId === localId
+                ? {
+                    ...item,
+                    status: 'failed'
+                  }
+                : item
+            )
+          );
+        }
+      } catch (err) {
+        setUploadingFiles((prev) =>
+          prev.map((item) =>
+            item.localId === localId
+              ? {
+                  ...item,
+                  status: 'failed'
+                }
+              : item
+          )
+        );
+      }
+    }
   };
 
-  const removeFile = (id) => {
-    formik.setFieldValue(
-      'attachments',
-      formik.values.attachments.filter((item) => item.id !== id)
-    );
+  const removeFile = (file) => {
+    setUploadingFiles((prev) => prev.filter((item) => item.localId !== file.localId));
+
+    if (file.mediaId) {
+      formik.setFieldValue(
+        'attachments',
+        formik.values.attachments.filter((item) => item.mediaId !== file.mediaId)
+      );
+    }
+  };
+
+  const submitForm = async (values) => {
+    try {
+      let sendData = {
+        ...values,
+        attachments: values.attachments.map((item) => item?.mediaId).filter(Boolean)
+      };
+      setLoading(true);
+      let res = await createNewticket(sendData);
+      if (res && res.success) {
+        toast.success('Successfully submited ticket');
+        formik.resetForm();
+        setLoading(false);
+        close();
+        reload();
+      } else {
+        toast.error('Failed to submit form');
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error('Failed to submit form');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const editTicketSubmit = async (id, values) => {
+    try {
+      let sendData = {
+        ...values,
+        attachments: values.attachments.map((item) => item?.mediaId).filter(Boolean)
+      };
+      setLoading(true);
+      let res = await updateTicket(id, sendData);
+      if (res && res.success) {
+        toast.success('Successfully updated ticket');
+        formik.resetForm();
+        setLoading(false);
+        close();
+      } else {
+        toast.error('Failed to submit form');
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error('Failed to submit form');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <form onSubmit={formik.handleSubmit} className={styles.form_ticket}>
       <Box>
-        {console.log(formik.values)}
         <FormControl fullWidth sx={{ marginBottom: '12px' }}>
           <Typography as="p" className="form-label">
             Title
@@ -87,7 +264,7 @@ function TicketForm() {
             fullWidth
             size="small"
             name="title"
-            placeholder="Short summary of the issue"
+            placeholder="Short summary of the issue/feature"
             value={formik.values.title}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
@@ -105,7 +282,7 @@ function TicketForm() {
             fullWidth
             size="small"
             name="description"
-            placeholder="What's happening? Include any steps to reproduce, error messages, or context that will help us help you"
+            placeholder="Describe your issue or feature request. Include any relevant details, steps to reproduce (if applicable), expected behavior, error messages, or additional context"
             value={formik.values.description}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
@@ -184,34 +361,52 @@ function TicketForm() {
             />
           </Box>
 
-          {!!formik.values.attachments.length && (
-            <List className={styles.fileList}>
-              {formik.values.attachments.map((file) => (
-                <ListItem key={file.id} className={styles.fileItem} disablePadding>
-                  <Box className={styles.fileInfo}>
-                    <DescriptionOutlinedIcon className={styles.fileIcon} />
+          {uploadingFiles.map((file) => (
+            <ListItem key={file.localId} className={styles.fileItem} disablePadding>
+              <Box className={styles.fileInfo}>
+                <DescriptionOutlinedIcon />
 
-                    <Typography className={styles.fileName} noWrap>
-                      {file.name}
-                    </Typography>
+                <Typography className={styles.fileName}>{file.name}</Typography>
 
-                    <Typography className={styles.fileSize}>{formatFileSize(file.size)}</Typography>
-                  </Box>
+                <Typography className={styles.fileSize}>{formatFileSize(file.size)}</Typography>
 
-                  <IconButton
-                    size="small"
-                    className={styles.removeFile}
-                    onClick={() => removeFile(file.id)}>
-                    <CloseIcon fontSize="small" />
-                  </IconButton>
-                </ListItem>
-              ))}
-            </List>
-          )}
+                {file.status === 'uploading' && (
+                  <Typography color="primary">Uploading...</Typography>
+                )}
+
+                {file.status === 'success' && <Typography color="green">Uploaded</Typography>}
+
+                {file.status === 'failed' && <Typography color="error">Failed</Typography>}
+              </Box>
+
+              <IconButton onClick={() => removeFile(file)}>
+                <CloseIcon />
+              </IconButton>
+            </ListItem>
+          ))}
         </Box>
       </Box>
       <Box mt={5}>
-        <Button variant="contained" type="submit">
+        <Button variant="contained" type="submit" disable={loading}>
+          {loading ? (
+            <CircularProgress size={15} sx={{ marginRight: '8px' }} />
+          ) : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={18}
+              height={18}
+              viewBox="0 0 24 24"
+              style={{ marginRight: '8px' }}>
+              <path d="M0 0h24v24H0z" fill="none" />
+              <g fill="none">
+                <path d="m12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.018-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+                <path
+                  fill="currentColor"
+                  d="M20.25 3.532a1 1 0 0 1 1.183 1.329l-6 15.5a1 1 0 0 1-1.624.362l-3.382-3.235l-1.203 1.202c-.636.636-1.724.186-1.724-.714v-3.288L2.309 9.723a1 1 0 0 1 .442-1.691l17.5-4.5Zm-2.114 4.305l-7.998 6.607l3.97 3.798zm-1.578-1.29L4.991 9.52l3.692 3.53l7.875-6.505Z"
+                />
+              </g>
+            </svg>
+          )}
           Submit
         </Button>
       </Box>
