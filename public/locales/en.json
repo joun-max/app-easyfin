@@ -64,6 +64,7 @@
     "SELECT_MANAGEMNT": "Select management partner"
   },
   "REASSIGN_ADVISOR": "Reassign Advisor",
+  "COMMUNICATION_EMAIL": "Communication EMail",
   "AUTH": {
     "LOGIN": "Login",
     "RESET_LINK": "Reset link sent",

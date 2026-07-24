@@ -63,7 +63,7 @@ export default function ProfileHeader({ profileData, user, profileId, role, load
             {profileData?.gender ? salutation(profileData?.gender) : ''} {user?.name}
           </Typography>
 
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25, fontSize: '14px', }}>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.25, fontSize: '14px' }}>
             <Typography as="span" textTransform={'capitalize'} color="inherit">
               {role ? role.toLowerCase() : ''}
             </Typography>{' '}
@@ -280,6 +280,31 @@ export default function ProfileHeader({ profileData, user, profileId, role, load
                       '&:hover': { color: 'var(--kh-link-hover-color)' }
                     }}>
                     {user?.email}
+                  </Typography>
+                </Link>
+              ) : (
+                <Typography variant="body2" sx={{ color: 'var(--text-accent)' }}>
+                  N/A
+                </Typography>
+              )}
+            </>
+          )}
+        </Stack>
+        <Stack direction="row" alignItems="center" spacing={1.25}>
+          <Icon icon="tabler:mail" style={{ fontSize: 17, color: 'var(--text-muted)' }} />
+          {loading ? (
+            <Skeleton variant="text" width={220} height={24} />
+          ) : (
+            <>
+              {profileData?.secondaryEmail ? (
+                <Link href={`mailto:${profileData?.secondaryEmail}`} hover="underline">
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: 'var(--text-accent)',
+                      '&:hover': { color: 'var(--kh-link-hover-color)' }
+                    }}>
+                    {profileData?.secondaryEmail}
                   </Typography>
                 </Link>
               ) : (

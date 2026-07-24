@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.50\] - 2026-07-24
+
+### Changed
+
+- Profile secondary email option been given to add.
+
+---
+
 ## \[1.0.49\] - 2026-07-23
 
 ### Changed

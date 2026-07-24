@@ -63,6 +63,7 @@
     "SELECT_MANAGEMNT": "Managementpartner auswählen"
   },
   "REASSIGN_ADVISOR": "Bearbeiter neu zuordnen",
+  "COMMUNICATION_EMAIL":"Kommunikation per E-Mail",
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",
@@ -524,7 +525,7 @@
       "COSTOFLIVING": "Lebenshaltungskosten"
     },
     "FORM_FIELDS": {
-      "CREDIT": "Kredit",
+      "CREDIT": "Guthaben",
       "INTEREST_INCOME": "Zinseinkommen",
       "MARKET_VALUE": "Marktwert",
       "SAVINGS_CONTRACT": "Sparvertrag",
