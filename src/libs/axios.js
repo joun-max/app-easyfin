@@ -34,7 +34,9 @@ api.interceptors.response.use(
     // Token expired
     if (
       error.response?.status === 401 &&
-      error.response.data?.error?.code === 'TOKEN_EXPIRED' &&
+      (error.response.data?.error?.code === 'AUTH_MISSING' ||
+        error.response.data?.error?.code === 'JWT_ERROR' ||
+        error.response.data?.error?.code === 'AUTH_FAILED') &&
       !originalRequest._retry
     ) {
       if (isRefreshing) {

@@ -226,7 +226,7 @@ const AllPartners = () => {
         authChannel.postMessage({
           type: 'AUTH_CHANGED'
         });
-        window.location.replace('/');
+        router.push('/dashboard');
       } else {
         setActionLoading(false);
         toast.error('Failed to switch account');
@@ -594,9 +594,9 @@ const AllPartners = () => {
       renderCell: ({ row }) => {
         return (
           <>
-            {row?.active  ? (
+            {row?.active ? (
               <Chip label="Active" color="success" />
-            )  : (
+            ) : (
               <Chip label="Non-active" color="primary" />
             )}
           </>

@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.51\] - 2026-07-27
+
+### Changed
+
+- Axios interseptor jwt token code change
+- Integration teleson removed
+
+---
+
 ## \[1.0.50\] - 2026-07-24
 
 ### Changed
