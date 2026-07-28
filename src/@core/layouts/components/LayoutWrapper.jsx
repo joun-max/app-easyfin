@@ -32,7 +32,7 @@ const LayoutWrapper = ({ children, contentHeightFixed = false, loading = false }
     } catch (err) {
       console.error('Failed to parse user from localStorage', err);
     }
-  }, []);
+  }, [auth.user]);
 
   if (!isClient) return null; // Avoid hydration mismatch
 

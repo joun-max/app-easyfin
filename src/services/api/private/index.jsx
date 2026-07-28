@@ -87,7 +87,7 @@ export const forceValidateToken = (token) => {
     }
   };
   return api
-    .post(`${configs.api}/validate-token`, {}, options)
+    .post(`${configs.api}/validate-token`, { tokenTransfer: true }, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

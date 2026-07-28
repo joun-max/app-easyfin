@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.52\] - 2026-07-28
+
+### Changed
+
+- Token validation on verify screen extra params send
+
+---
+
 ## \[1.0.51\] - 2026-07-27
 
 ### Changed
