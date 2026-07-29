@@ -14,4 +14,7 @@ export default class LocalServices {
   static setService(name, data) {
     return window.localStorage.setItem(STORAGEENUM[name], JSON.stringify(data));
   }
+  static removeService(name) {
+    return window.localStorage.removeItem(STORAGEENUM[name]);
+  }
 }

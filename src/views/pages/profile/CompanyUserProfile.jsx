@@ -19,13 +19,14 @@ import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import PreferenceSettings from '../settings/PreferenceSettings';
 import ProfileHeader from '@/views/components/partner/ProfileHeader';
-import SocialLinks from '../settings/SocialLinks';
+
 import Qualification from './Qualification';
 import PartnerDocuments from './partnerDetails/Documents';
 import PartnerSteuerInformation from './partnerDetails/SteuerInformation';
 import PartnerQualification from './partnerDetails/Qualification';
 import SteuerInformation from './SteuerInformation';
 import Documents from './Documents';
+import Sessions from '../settings/Sessions';
 
 function CompanyUserProfile() {
   const [value, setValue] = React.useState(0);
@@ -34,8 +35,8 @@ function CompanyUserProfile() {
     'qualification',
     'steuer-informationen',
     'documents',
+    'sessions',
     'preferences',
-    'social-links'
   ];
 
   const handleChange = (event, newValue) => {
@@ -132,14 +133,14 @@ function CompanyUserProfile() {
                 <Link href="/profile?q=documents">
                   <Tab sx={{ height: '60px' }} label="Dokumente" {...a11yProps(3)} />
                 </Link>
-                {/* <Link href="/profile?q=social-links">
-                  <Tab sx={{ height: '60px' }} label={'social links'} {...a11yProps(4)} />
-                </Link> */}
+                <Link href="/profile?q=sessions">
+                  <Tab sx={{ height: '60px' }} label={'Sessions'} {...a11yProps(4)} />
+                </Link>
                 <Link href="/profile?q=preferences">
                   <Tab
                     sx={{ height: '60px' }}
                     label={<Translations text="MENU.PREFERENCES" />}
-                    {...a11yProps(4)}
+                    {...a11yProps(5)}
                   />
                 </Link>
               </Tabs>
@@ -271,10 +272,10 @@ function CompanyUserProfile() {
                 </>
               )}
             </CustomTabPanel>
-            {/* <CustomTabPanel value={value} index={4}>
-              <SocialLinks />
-            </CustomTabPanel> */}
             <CustomTabPanel value={value} index={4}>
+              <Sessions />
+            </CustomTabPanel>
+            <CustomTabPanel value={value} index={5}>
               <PreferenceSettings />
             </CustomTabPanel>
           </Box>

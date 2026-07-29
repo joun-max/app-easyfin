@@ -63,7 +63,7 @@
     "SELECT_MANAGEMNT": "Managementpartner auswählen"
   },
   "REASSIGN_ADVISOR": "Bearbeiter neu zuordnen",
-  "COMMUNICATION_EMAIL":"Kommunikation per E-Mail",
+  "COMMUNICATION_EMAIL": "Kommunikation per E-Mail",
   "AUTH": {
     "LOGIN": "Anmelden",
     "RESET_LINK": "Link Gesendet",
@@ -1762,16 +1762,20 @@
     "UPDATE_STATUS": "Status aktualisieren",
     "NO_TICKET_FOUND": "Kein Ticket gefunden",
     "ADD_NEW_TICKET": "Neues Ticket hinzufügen",
-    "CLICK_TO_UPLOAD":"Zum Hochladen hier klicken",
-    "OR_DRAG":"oder Dateien hierher ziehen",
-    "UPLOADING":"Wird hochgeladen",
-    "UPLOADED":"Hochgeladen",
-    "FAILED":"Fehlgeschlagen",
-    "ADD_TICKET":"Ticket hinzufügen",
-    "TITLE_PALCEHOLDER":"Kurze Zusammenfassung des Problems/der Funktion",
-    "DISCREPTION_PALCEHOLDER":"Beschreiben Sie Ihr Problem oder Ihren Feature-Wunsch. Geben Sie dabei alle relevanten Details, Schritte zur Reproduktion (falls zutreffend), das erwartete Verhalten, Fehlermeldungen oder weitere Hintergrundinformationen an."
-    
-
-
+    "CLICK_TO_UPLOAD": "Zum Hochladen hier klicken",
+    "OR_DRAG": "oder Dateien hierher ziehen",
+    "UPLOADING": "Wird hochgeladen",
+    "UPLOADED": "Hochgeladen",
+    "FAILED": "Fehlgeschlagen",
+    "ADD_TICKET": "Ticket hinzufügen",
+    "TITLE_PALCEHOLDER": "Kurze Zusammenfassung des Problems/der Funktion",
+    "DISCREPTION_PALCEHOLDER": "Beschreiben Sie Ihr Problem oder Ihren Feature-Wunsch. Geben Sie dabei alle relevanten Details, Schritte zur Reproduktion (falls zutreffend), das erwartete Verhalten, Fehlermeldungen oder weitere Hintergrundinformationen an."
+  },
+  "SESSION": {
+    "DEVICE": "Gerät",
+    "LOCATION": "Standort",
+    "CREATED": "Erstellt",
+    "UPDATED": "Aktualisiert",
+    "EXIT": "Beenden"
   }
 }

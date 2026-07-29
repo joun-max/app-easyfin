@@ -1572,6 +1572,37 @@ export const uploadDocumentEP2Api = (loanAppId, offerId, slotId) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const getUserSessionApi = (params = {}) => {
+  const options = {
+    params,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/active-session`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+export const destorySessionApi = (deviceId) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/active-session/${deviceId}/destory`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 export const openIbanApi = (iban) => {
   const options = {

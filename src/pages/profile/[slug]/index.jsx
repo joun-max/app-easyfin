@@ -32,8 +32,9 @@ import { UserRoleEnum } from '@/utils/userRoleEnum';
 import CompanyDetails from '@/views/pages/profile/CompanyDetails';
 import Widget from '@/views/pages/profile/Widget';
 import PreferenceSettings from '@/views/pages/settings/PreferenceSettings';
-import SocialLinks from '@/views/pages/settings/SocialLinks';
+
 import { AclSubjectEnum } from '@/configs/acl';
+import Sessions from '@/views/pages/settings/Sessions';
 
 function Profile({ role }) {
   const [loading, setLoading] = useState(false);
@@ -45,7 +46,7 @@ function Profile({ role }) {
     // 'rechte',
     // 'handel',
     // 'informationen',
-    'social-links',
+    'sessions',
     'preferences'
   ];
   const router = useRouter();
@@ -98,8 +99,8 @@ function Profile({ role }) {
                   <Link href="/profile/personendaten">
                     <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
                   </Link>
-                  <Link href="/profile/social-links">
-                    <Tab sx={{ height: '60px' }} label={'social links'} {...a11yProps(1)} />
+                  <Link href="/profile/sessions">
+                    <Tab sx={{ height: '60px' }} label={'sessions'} {...a11yProps(1)} />
                   </Link>
                   <Link href="/profile/preferences">
                     <Tab
@@ -132,7 +133,7 @@ function Profile({ role }) {
                 <PersonalData />
               </CustomTabPanel>
               <CustomTabPanel value={value} index={1}>
-                <SocialLinks />
+                <Sessions />
               </CustomTabPanel>
               <CustomTabPanel value={value} index={2}>
                 <PreferenceSettings />

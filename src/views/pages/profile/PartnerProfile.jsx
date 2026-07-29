@@ -32,7 +32,7 @@ import Logo from '@/views/pages/profile/Logo';
 import { AclSubjectEnum } from '@/configs/acl';
 import Widget from './Widget';
 import PreferenceSettings from '../settings/PreferenceSettings';
-import SocialLinks from '../settings/SocialLinks';
+import Sessions from '../settings/Sessions';
 
 function PartnerProfile({ role }) {
   const [loading, setLoading] = useState(false);
@@ -44,7 +44,7 @@ function PartnerProfile({ role }) {
     // 'rechte',
     // 'handel',
     // 'informationen',
-    'social-links',
+    'sessions',
     'preferences'
   ];
   const router = useRouter();
@@ -76,8 +76,8 @@ function PartnerProfile({ role }) {
                     <Tab sx={{ height: '60px' }} label="Personendaten" {...a11yProps(0)} />
                   </Link>
 
-                  <Link href="/profile/social-links">
-                    <Tab sx={{ height: '60px' }} label="Social links" {...a11yProps(1)} />
+                  <Link href="/profile/sessions">
+                    <Tab sx={{ height: '60px' }} label="Sessions" {...a11yProps(1)} />
                   </Link>
                   <Link href="/profile/preferences">
                     <Tab
@@ -118,7 +118,7 @@ function PartnerProfile({ role }) {
                 </AccordianComp>
               </CustomTabPanel> */}
               <CustomTabPanel value={value} index={1}>
-                <SocialLinks />
+                <Sessions />
               </CustomTabPanel>
               <CustomTabPanel value={value} index={2}>
                 <PreferenceSettings />
