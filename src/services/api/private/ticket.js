@@ -62,6 +62,48 @@ export const updateTicket = (id, data) => {
       return err;
     });
 };
+export const updateTicketAttachment = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/tickets/${id}/attachments`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const addCommentApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/tickets/${id}/comment`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const removeCommentApi = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/tickets/${id}/comment/remove`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
 export const updateTicketStatus = (id, data) => {
   const options = {
     headers: {
@@ -91,6 +133,7 @@ export const removeTicket = (id) => {
     });
 };
 export const uploadTicketAttachments = (data) => {
+  console.log('UPLOAD ATTTTTTTTTTTTTTT');
   const options = {
     headers: {
       'Content-Type': 'application/json',

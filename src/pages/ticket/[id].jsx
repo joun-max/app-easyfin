@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import moment from '@/utils/momentWithLocale';
 import {
   Box,
@@ -18,8 +18,16 @@ import {
   ListItemText,
   Avatar,
   Tooltip,
-  FormControl
+  FormControl,
+  Paper,
+  TextField,
+  CardHeader,
+  CircularProgress
 } from '@mui/material';
+
+import AttachFileIcon from '@mui/icons-material/AttachFile';
+import EmojiEmotionsOutlinedIcon from '@mui/icons-material/EmojiEmotionsOutlined';
+import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import {
   AttachFile,
   Image,
@@ -30,12 +38,21 @@ import {
   OpenInNew
 } from '@mui/icons-material';
 
-import { viewTicket } from '@/services/api/private/ticket';
+import {
+  addCommentApi,
+  removeCommentApi,
+  updateTicketAttachment,
+  uploadTicketAttachments,
+  viewTicket
+} from '@/services/api/private/ticket';
 import { useRouter } from 'next/router';
 import Translations from '@/layouts/components/Translations';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import StatusForm from '@/views/pages/ticket/StatusForm';
+import { UserRoleEnum, UserRoleEnumName } from '@/utils/userRoleEnum';
+import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
+import { toast } from 'react-toastify';
 
 const priorityColor = {
   Low: 'success',
@@ -52,10 +69,13 @@ const statusColor = {
 };
 
 export default function TicketView() {
+  const fileInputRef = useRef(null);
+  const [fileUploading, setFileUploading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [ticket, setTicket] = useState(null);
   const [open, setOpen] = useState(false);
   const [reload, setReload] = useState(false);
+  const [comments, setComments] = useState([]);
   const router = useRouter();
   const { id: ticketId } = router.query;
   const getFileIcon = (type = '') => {
@@ -90,6 +110,7 @@ export default function TicketView() {
 
       if (res && res.success) {
         setTicket(res.data);
+        setComments(res.data.comments);
       }
     } finally {
       setLoading(false);
@@ -104,6 +125,105 @@ export default function TicketView() {
 
   const back = () => {
     router.push('/ticket');
+  };
+
+  const sendMessage = async (message) => {
+    try {
+      let res = await addCommentApi(ticketId, { comment: message });
+      if (res && res.success) {
+        setComments((prev) => [...prev, message]);
+        // setReload((prev) => !prev);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const removeMessage = async (message) => {
+    try {
+      let res = await removeCommentApi(ticketId, { comment: message });
+      if (res && res.success) {
+        setReload((prev) => reload);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleFiles = async (fileList) => {
+    const files = Array.from(fileList);
+
+    for (const file of files) {
+      const allowedTypes = [
+        'image/jpeg',
+        'image/png',
+        'image/jpg',
+        'video/mp4',
+        'video/quicktime', // .mov
+        'video/webm'
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        toast.error('Ungültiger Dateityp. Nur JPEG-, PNG- und jpg-Dateien sind zulässig.');
+        return;
+      }
+
+      // Check file size (max 2MB for example)
+      const maxSizeInMB = 25;
+      const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+      if (file.size > maxSizeInBytes) {
+        toast.error(`Dateigröße überschreitet ${maxSizeInMB} MB.`);
+        return;
+      }
+      const localId = `${file.name}-${Date.now()}-${Math.random()}`;
+
+      setFileUploading(true);
+
+      try {
+        let key = `media/tickets/${Date.now().toString()}`;
+        let contentType = file?.type;
+        let type = 'TICKET';
+
+        let resUrl = await generateSignedUrl({
+          key,
+          contentType,
+          type
+        });
+
+        if (resUrl && resUrl.success && resUrl?.data) {
+          let upload = await uploadViaSignedUrl({
+            file: file,
+            contentType: contentType,
+            url: resUrl?.data?.signedUrl
+          });
+
+          const payload = {
+            name: file.name,
+            path: key,
+            fileSize: file.size,
+            fileType: file?.type
+          };
+
+          const res = await uploadTicketAttachments(payload);
+
+          if (!res?.success) {
+            throw new Error('Upload failed');
+          }
+
+          const media = res.data.file;
+
+          let sendMedia = await updateTicketAttachment(ticketId, { attachments: [media?.id] });
+          if (sendMedia && sendMedia.success) {
+            setReload((prev) => !prev);
+          } else {
+            toast.error('Failed to attach file');
+          }
+        }
+      } catch (err) {
+        console.log(err);
+      } finally {
+        setFileUploading(false);
+      }
+    }
   };
 
   if (loading) {
@@ -210,9 +330,26 @@ export default function TicketView() {
 
           <Card variant="outlined" sx={{ mt: 3 }}>
             <CardContent>
-              <Typography variant="h6" gutterBottom>
-                <Translations text="TICKET.ATTACHMENTS" /> ({ticket?.attachments?.length || 0})
-              </Typography>
+              <Stack direction="row" justifyContent={'space-between'} alignItems={'center'}>
+                <Typography variant="h6" gutterBottom>
+                  <Translations text="TICKET.ATTACHMENTS" /> ({ticket?.attachments?.length || 0})
+                </Typography>
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => fileInputRef.current.click()}
+                  disabled={fileUploading}>
+                  Add More{' '}
+                  {fileUploading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
+                </Button>
+                <input
+                  ref={fileInputRef}
+                  hidden
+                  multiple
+                  type="file"
+                  onChange={(e) => e.target.files && handleFiles(e.target.files)}
+                />
+              </Stack>
 
               <Divider sx={{ mb: 2 }} />
 
@@ -321,9 +458,76 @@ export default function TicketView() {
 
               <InfoRow label="Email" value={ticket?.requester?.userId?.email} />
 
-              <InfoRow label="Company" value={ticket?.requester?.companyId?.companyName} />
+              <InfoRow
+                label="Role"
+                value={
+                  ticket?.requester?.roleId?.role
+                    ? UserRoleEnumName[ticket?.requester?.roleId?.role]
+                    : ''
+                }
+              />
+            </CardContent>
+          </Card>
+        </Grid>
 
-              <InfoRow label="Role" value={ticket?.requester?.roleId?.name} />
+        <Grid item xs={12}>
+          <Card>
+            <CardHeader title="Comment" />
+            <CardContent sx={{ position: 'relative' }}>
+              <Box display="flex" flexDirection="column" gap={2} my={5} px={3}>
+                {comments.map((comment, index) => (
+                  <Box
+                    key={index}
+                    display="flex"
+                    justifyContent={index % 2 === 0 ? 'flex-start' : 'flex-end'}>
+                    <Paper
+                      sx={{
+                        p: 2,
+                        maxWidth: '70%',
+                        bgcolor: index % 2 === 0 ? '#f2f2f2' : 'primary.light',
+                        color: index % 2 === 0 ? 'text.primary' : '#fff',
+                        borderRadius: 2
+                      }}>
+                      <Stack direction={'row'} alignItems={'center'} gap={1}>
+                        <Box>
+                          {/* <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="1em"
+                            height="1em"
+                            viewBox="0 0 256 256">
+                            <path d="M0 0h256v256H0z" fill="none" />
+                            <path
+                              fill="currentColor"
+                              d="M230.93 220a8 8 0 0 1-6.93 4H32a8 8 0 0 1-6.92-12c15.23-26.33 38.7-45.21 66.09-54.16a72 72 0 1 1 73.66 0c27.39 8.95 50.86 27.83 66.09 54.16a8 8 0 0 1 .01 8"
+                            />
+                          </svg> */}
+                        </Box>
+                        <Box>
+                          <Typography
+                            as="p"
+                            variant="label1"
+                            sx={{
+                              color: index % 2 === 0 ? 'text.primary' : '#fff'
+                            }}>
+                            {comment?.message}
+                          </Typography>
+                          <Typography
+                            as="p"
+                            variant="label4"
+                            mt={2}
+                            textAlign={'right'}
+                            sx={{
+                              color: index % 2 === 0 ? 'text.primary' : '#fff'
+                            }}>
+                            {moment(comment?.created).format('LLL')}
+                          </Typography>
+                        </Box>
+                      </Stack>
+                    </Paper>
+                  </Box>
+                ))}
+              </Box>
+              <ChatInput onSend={sendMessage} />
             </CardContent>
           </Card>
         </Grid>
@@ -347,6 +551,82 @@ function InfoRow({ label, value }) {
 
       <Typography fontWeight={500}>{value || '-'}</Typography>
     </Stack>
+  );
+}
+
+function ChatInput({ onSend, onAttach }) {
+  const [message, setMessage] = useState('');
+
+  const handleSend = () => {
+    const text = message.trim();
+
+    if (!text) return;
+
+    onSend?.(text);
+    setMessage('');
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  return (
+    <Paper
+      elevation={3}
+      sx={{
+        p: 1,
+        borderRadius: '20px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1,
+        bgcolor: '#fff',
+        border: '1px solid',
+        borderColor: 'divider'
+      }}>
+      <Box>
+        <svg xmlns="http://www.w3.org/2000/svg" width="25px" height="25px" viewBox="0 0 24 24">
+          <path d="M0 0h24v24H0z" fill="none" />
+          <g fill="currentColor">
+            <path d="m4 19l-.93-.37a1 1 0 0 0 1.125 1.35zm4.706-.936l.474-.881l-.317-.17l-.352.07l.195.98zm-3.082-3.147l.93.37l.163-.414l-.196-.399zM19 12c0 3.246-2.853 6-6.53 6v2c4.641 0 8.53-3.514 8.53-8zM5.941 12c0-3.246 2.854-6 6.53-6V4C7.83 4 3.94 7.514 3.94 12h2zm6.53-6C16.147 6 19 8.754 19 12h2c0-4.486-3.889-8-8.53-8zm0 12c-1.205 0-2.328-.3-3.291-.817l-.948 1.761A8.9 8.9 0 0 0 12.471 20zm-8.276 1.98l4.706-.936l-.39-1.961l-4.706.936l.39 1.962zm2.326-5.506A5.6 5.6 0 0 1 5.94 12h-2c0 1.2.282 2.338.786 3.36zm-1.826.073L3.07 18.631l1.858.738l1.624-4.083l-1.858-.739z" />
+            <circle cx="9" cy="12" r="1" />
+            <circle cx="12.5" cy="12" r="1" />
+            <circle cx="16" cy="12" r="1" />
+          </g>
+        </svg>
+      </Box>
+
+      <TextField
+        fullWidth
+        multiline
+        minRows={1}
+        maxRows={6}
+        placeholder="Type a message..."
+        variant="standard"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        onKeyDown={handleKeyDown}
+        InputProps={{
+          disableUnderline: true
+        }}
+      />
+
+      <IconButton
+        color="primary"
+        onClick={handleSend}
+        disabled={!message.trim()}
+        sx={{
+          bgcolor: message.trim() ? 'primary.main' : 'grey.300',
+          color: '#fff',
+          '&:hover': {
+            bgcolor: message.trim() ? 'primary.dark' : 'grey.300'
+          }
+        }}>
+        <SendRoundedIcon />
+      </IconButton>
+    </Paper>
   );
 }
 

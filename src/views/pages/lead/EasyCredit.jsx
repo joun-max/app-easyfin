@@ -117,14 +117,14 @@ const EasyCredit = ({ details, convertCustomer, addLoanapp }) => {
         financePurpose: rawData?.financingRequirement?.financingPurpose,
         loanAmount: rawData?.financingRequirement?.financingRequest?.loanAmount
       };
-      let cid = null;
+      let cid = customerId || null;
       let sid = secondCustomerId || null;
-      if (!details?.customerId) {
+      if (!details?.customerId && rawData?.firstApplicant) {
         let res = await createCustomer(rawData?.firstApplicant, 1);
 
         cid = res;
       }
-      if (!details?.secondCustomerId) {
+      if (!details?.secondCustomerId && rawData?.secondApplicant) {
         let res = await createCustomer(rawData?.secondApplicant, 2);
 
         sid = res;

@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.53\] - 2026-07-30
+
+### Changed
+
+- User session ui created on user profile
+- Ticket comment section added on details page
+
+---
+
 ## \[1.0.52\] - 2026-07-28
 
 ### Changed

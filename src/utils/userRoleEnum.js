@@ -12,3 +12,12 @@ export const UserRoleEnum = {
   TIPGIVER: 'TIPGIVER',
   MAKLER: 'MAKLER'
 };
+export const UserRoleEnumName = {
+  OWNER: 'Owner',
+  ADMIN: 'Administrator',
+  MANAGEMENT: 'Geschäftsleitung',
+  PARTNER: 'Partner',
+  CUSTOMER: 'Kunde',
+  TIPGIVER: 'Tippgeber',
+  MAKLER: 'Makler'
+};
