@@ -131,7 +131,13 @@ export default function TicketView() {
     try {
       let res = await addCommentApi(ticketId, { comment: message });
       if (res && res.success) {
-        setComments((prev) => [...prev, message]);
+        setComments((prev) => [
+          ...prev,
+          {
+            message,
+            created: new Date()
+          }
+        ]);
         // setReload((prev) => !prev);
       }
     } catch (error) {
