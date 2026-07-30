@@ -1769,7 +1769,8 @@
     "FAILED": "Fehlgeschlagen",
     "ADD_TICKET": "Ticket hinzufügen",
     "TITLE_PALCEHOLDER": "Kurze Zusammenfassung des Problems/der Funktion",
-    "DISCREPTION_PALCEHOLDER": "Beschreiben Sie Ihr Problem oder Ihren Feature-Wunsch. Geben Sie dabei alle relevanten Details, Schritte zur Reproduktion (falls zutreffend), das erwartete Verhalten, Fehlermeldungen oder weitere Hintergrundinformationen an."
+    "DISCREPTION_PALCEHOLDER": "Beschreiben Sie Ihr Problem oder Ihren Feature-Wunsch. Geben Sie dabei alle relevanten Details, Schritte zur Reproduktion (falls zutreffend), das erwartete Verhalten, Fehlermeldungen oder weitere Hintergrundinformationen an.",
+    "ADD_MORE":"Mehr hinzufügen"
   },
   "SESSION": {
     "DEVICE": "Gerät",

@@ -1769,14 +1769,14 @@
     "FAILED": "Failed",
     "ADD_TICKET": "Add Ticket",
     "TITLE_PALCEHOLDER": "Short summary of the issue/feature",
-    "DISCREPTION_PALCEHOLDER": "Describe your issue or feature request. Include any relevant details, steps to reproduce (if applicable), expected behavior, error messages, or additional context"
+    "DISCREPTION_PALCEHOLDER": "Describe your issue or feature request. Include any relevant details, steps to reproduce (if applicable), expected behavior, error messages, or additional context",
+    "ADD_MORE": "Add more"
   },
-    "SESSION": {
-      "DEVICE": "Device",
-      "LOCATION": "Location",
-      "CREATED": "Created",
-      "UPDATED": "Updated",
-      "EXIT": "Exit"
-    }
-
+  "SESSION": {
+    "DEVICE": "Device",
+    "LOCATION": "Location",
+    "CREATED": "Created",
+    "UPDATED": "Updated",
+    "EXIT": "Exit"
+  }
 }

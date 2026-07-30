@@ -339,7 +339,7 @@ export default function TicketView() {
                   size="small"
                   onClick={() => fileInputRef.current.click()}
                   disabled={fileUploading}>
-                  Add More{' '}
+                  <Translations text="TICKET.ADD_MORE" />
                   {fileUploading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
                 </Button>
                 <input
