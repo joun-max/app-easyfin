@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.54\] - 2026-07-31
+
+### Changed
+
+- Ticket UI page desgin update
+
+---
+
 ## \[1.0.53\] - 2026-07-30
 
 ### Changed

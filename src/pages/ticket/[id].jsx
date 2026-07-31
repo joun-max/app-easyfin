@@ -53,6 +53,7 @@ import StatusForm from '@/views/pages/ticket/StatusForm';
 import { UserRoleEnum, UserRoleEnumName } from '@/utils/userRoleEnum';
 import { generateSignedUrl, uploadViaSignedUrl } from '@/services/api/private';
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 const priorityColor = {
   Low: 'success',
@@ -75,6 +76,7 @@ export default function TicketView() {
   const [ticket, setTicket] = useState(null);
   const [open, setOpen] = useState(false);
   const [reload, setReload] = useState(false);
+  const { t } = useTranslation();
   const [comments, setComments] = useState([]);
   const router = useRouter();
   const { id: ticketId } = router.query;
@@ -251,10 +253,8 @@ export default function TicketView() {
       <Stack direction="row" justifyContent="space-between" alignItems="center" mb={3}>
         <Box>
           <Typography variant="h5" fontWeight={700}>
-            {ticket?.ticketId}
+            {ticket?.ticketId} - Ticket Details
           </Typography>
-
-          <Typography color="text.secondary">{ticket?.title}</Typography>
         </Box>
         <Box>
           <Button
@@ -302,29 +302,18 @@ export default function TicketView() {
         </Box>
       </Stack>
 
-      <Box my={4}>
-        <Stack direction="row" spacing={1}>
-          <Box>
-            <Typography as="p" variant="lable2">
-              Status:{' '}
-            </Typography>
-          </Box>
-          <Chip size="small" color={statusColor[ticket?.status]} label={ticket?.status} />
-        </Stack>
-        <Stack direction="row" spacing={1} mt={3}>
-          <Box>
-            <Typography as="p" variant="lable2">
-              <Translations text="TICKET.PRIORITY" />:{' '}
-            </Typography>
-          </Box>
-
-          <Chip size="small" color={priorityColor[ticket?.priority]} label={ticket?.priority} />
-        </Stack>
-      </Box>
-
       <Grid container spacing={3}>
         <Grid item xs={12} md={8}>
           <Card variant="outlined">
+            <CardContent>
+              <Typography variant="h6">
+                <Translations text="TICKET.TITLE" />
+              </Typography>
+
+              <Typography mt={2}>{ticket?.title || '-'}</Typography>
+            </CardContent>
+          </Card>
+          <Card variant="outlined" sx={{ mt: 3 }}>
             <CardContent>
               <Typography variant="h6">
                 <Translations text="TICKET.DESCRIPTION" />
@@ -345,6 +334,23 @@ export default function TicketView() {
                   size="small"
                   onClick={() => fileInputRef.current.click()}
                   disabled={fileUploading}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width={18}
+                    height={18}
+                    viewBox="0 0 24 24"
+                    style={{ marginRight: '8px' }}>
+                    <path d="M0 0h24v24H0z" fill="none" />
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 5v14m-7-7h14"
+                    />
+                  </svg>
+
                   <Translations text="TICKET.ADD_MORE" />
                   {fileUploading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
                 </Button>
@@ -433,17 +439,16 @@ export default function TicketView() {
 
               <Divider sx={{ my: 2 }} />
 
-              <InfoRow label={<Translations text="TICKET.CATEGORY" />} value={ticket?.category} />
+              <InfoRow label={t('TICKET.CATEGORY')} value={ticket?.category} />
+              <InfoRow label={t('TICKET.STATUS')} value={ticket?.status} />
+              <InfoRow label={t('TICKET.PRIORITY')} value={ticket?.priority} />
 
               <InfoRow
-                label={<Translations text="TICKET.CREATEDAT" />}
+                label={t('TICKET.CREATEDAT')}
                 value={moment(ticket?.createdAt).format('LL')}
               />
 
-              <InfoRow
-                label={<Translations text="TICKET.UPDATED" />}
-                value={moment(ticket?.updatedAt).format('LL')}
-              />
+              <InfoRow label={t('TICKET.UPDATED')} value={moment(ticket?.updatedAt).format('LL')} />
             </CardContent>
           </Card>
 
@@ -478,7 +483,7 @@ export default function TicketView() {
 
         <Grid item xs={12}>
           <Card>
-            <CardHeader title="Comment" />
+            <CardHeader title={t('TICKET.COMMENT')} />
             <CardContent sx={{ position: 'relative' }}>
               <Box display="flex" flexDirection="column" gap={2} my={5} px={3}>
                 {comments.map((comment, index) => (
@@ -486,29 +491,16 @@ export default function TicketView() {
                     key={index}
                     display="flex"
                     justifyContent={index % 2 === 0 ? 'flex-start' : 'flex-end'}>
-                    <Paper
-                      sx={{
-                        p: 2,
-                        maxWidth: '70%',
-                        bgcolor: index % 2 === 0 ? '#f2f2f2' : 'primary.light',
-                        color: index % 2 === 0 ? 'text.primary' : '#fff',
-                        borderRadius: 2
-                      }}>
-                      <Stack direction={'row'} alignItems={'center'} gap={1}>
-                        <Box>
-                          {/* <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="1em"
-                            height="1em"
-                            viewBox="0 0 256 256">
-                            <path d="M0 0h256v256H0z" fill="none" />
-                            <path
-                              fill="currentColor"
-                              d="M230.93 220a8 8 0 0 1-6.93 4H32a8 8 0 0 1-6.92-12c15.23-26.33 38.7-45.21 66.09-54.16a72 72 0 1 1 73.66 0c27.39 8.95 50.86 27.83 66.09 54.16a8 8 0 0 1 .01 8"
-                            />
-                          </svg> */}
-                        </Box>
-                        <Box>
+                    <Box sx={{ maxWidth: '70%' }}>
+                      <Stack direction={'column'}>
+                        <Box
+                          sx={{
+                            p: 2,
+
+                            bgcolor: index % 2 === 0 ? '#f2f2f2' : 'primary.light',
+                            color: index % 2 === 0 ? 'text.primary' : '#fff',
+                            borderRadius: 2
+                          }}>
                           <Typography
                             as="p"
                             variant="label1"
@@ -517,19 +509,13 @@ export default function TicketView() {
                             }}>
                             {comment?.message}
                           </Typography>
-                          <Typography
-                            as="p"
-                            variant="label4"
-                            mt={2}
-                            textAlign={'right'}
-                            sx={{
-                              color: index % 2 === 0 ? 'text.primary' : '#fff'
-                            }}>
-                            {moment(comment?.created).format('LLL')}
-                          </Typography>
                         </Box>
+
+                        <Typography as="p" variant="label4" fontSize={'10px'} textAlign={'right'}>
+                          {moment(comment?.created).format('LLL')}
+                        </Typography>
                       </Stack>
-                    </Paper>
+                    </Box>
                   </Box>
                 ))}
               </Box>
@@ -555,7 +541,17 @@ function InfoRow({ label, value }) {
     <Stack direction="row" justifyContent="space-between" py={1}>
       <Typography color="text.secondary">{label}</Typography>
 
-      <Typography fontWeight={500}>{value || '-'}</Typography>
+      <Typography
+        fontWeight={500}
+        color={
+          label === 'Status'
+            ? statusColor[value]
+            : label === 'Priority'
+              ? priorityColor[value]
+              : 'initial'
+        }>
+        {value || '-'}
+      </Typography>
     </Stack>
   );
 }
