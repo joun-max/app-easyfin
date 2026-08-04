@@ -72,6 +72,8 @@ import { FormatNumber } from '@/utils/Formator';
 import configs from '@/configs/config';
 import { useAuth } from '@/hooks/useAuth';
 import LocalServices from '@/services/LocalServices';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 
 const options = [
   {
@@ -343,6 +345,9 @@ const CustomerList = () => {
   };
 
   useEffect(() => {
+    console.log('filters', filters);
+    console.log('route.query', route.query);
+    console.log('reload', reload);
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
@@ -354,7 +359,10 @@ const CustomerList = () => {
     if (val) {
       setSearchQuery(val);
       setClearSearch(false);
-      searchGlobal(val);
+
+      if (val.length >= 3) {
+        searchGlobal(val);
+      }
     } else {
       setSearchQuery(val);
       setClearSearch(false);
@@ -1189,11 +1197,18 @@ const CustomerList = () => {
                           {!row?.updatedAt ? (
                             '-'
                           ) : (
-                            <Tooltip title={moment(row?.updatedAt).format('LLLL')} placement="top">
+                            <CustomeToolTip
+                              title={
+                                <DateTimelineTooltip
+                                  createdAt={row?.createdAt}
+                                  updatedAt={row?.updatedAt}
+                                />
+                              }
+                              placement="top">
                               <Typography as="p" variant="label2" width={'fit-content'}>
                                 {dateFormat(row?.updatedAt)}{' '}
                               </Typography>
-                            </Tooltip>
+                            </CustomeToolTip>
                           )}
                         </TableCell>
                         <TableCell

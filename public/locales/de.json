@@ -34,6 +34,7 @@
   "PERSONAL_DETAILS": "Persönliche Angaben",
   "CLEARANCE": "Freigabe",
   "PERMISSIONS": "Berechtigungen",
+  "ACTIVITYM": "Tätigkeit",
   "ADVANCED": "Erweitert",
   "IMPORT": "Importieren",
   "BULK_IMPORT": "Massenimport",
@@ -1003,7 +1004,8 @@
     "ZIP_DOWNLOAD_SUCCESS": " Der Download der ZIP-Datei mit den Fallunterlagen wurde erfolgreich abgeschlossen",
     "DOCUMENT_DOWNLOAD_STARTED": " hat den Download des Dokuments Elterngeldbescheid aus der Kategorie Antragsteller gestartet",
     "DOCUMENT_DOWNLOAD_SUCCESS": " das Dokument Elterngeldbescheid aus der Kategorie Antragsteller wurde erfolgreich heruntergeladen",
-    "DOCUMENT_DOWNLOAD_FAILED": " das Dokument Elterngeldbescheid aus der Kategorie Antragsteller konnte nicht heruntergeladen werden"
+    "DOCUMENT_DOWNLOAD_FAILED": " das Dokument Elterngeldbescheid aus der Kategorie Antragsteller konnte nicht heruntergeladen werden",
+    "UPLOAD_FAILED": " das Hochladen eines Dokuments ist fehlgeschlagen"
   },
   "NOT_EXPORTED_YET": "Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert.",
   "SETTINGS": {
@@ -1770,8 +1772,8 @@
     "ADD_TICKET": "Ticket hinzufügen",
     "TITLE_PALCEHOLDER": "Kurze Zusammenfassung des Problems/der Funktion",
     "DISCREPTION_PALCEHOLDER": "Beschreiben Sie Ihr Problem oder Ihren Feature-Wunsch. Geben Sie dabei alle relevanten Details, Schritte zur Reproduktion (falls zutreffend), das erwartete Verhalten, Fehlermeldungen oder weitere Hintergrundinformationen an.",
-    "ADD_MORE":"Mehr hinzufügen",
-    "COMMENT":"Kommentar"
+    "ADD_MORE": "Mehr hinzufügen",
+    "COMMENT": "Kommentar"
   },
   "SESSION": {
     "DEVICE": "Gerät",

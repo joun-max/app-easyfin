@@ -333,14 +333,19 @@ export const DashedButton = styled(Button)(({ theme }) => ({
 }));
 
 export const CustomeToolTip = styled(({ className, ...props }) => (
-  <Tooltip {...props} classes={{ popper: className }} />
+  <Tooltip {...props} arrow classes={{ popper: className }} />
 ))(({ theme }) => ({
   [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: '#eeeeeeff',
-    color: 'rgba(0, 0, 0, 0.87)',
-    boxShadow: theme.shadows[1],
-    fontSize: 11,
-    padding: '8px'
+    backgroundColor: theme.palette.background.paper,
+    color: theme.palette.text.primary,
+    borderRadius: '12px',
+    boxShadow: '0px 6px 24px rgba(0, 0, 0, 0.14)',
+    padding: theme.spacing(1.5),
+    maxWidth: 'none'
+  },
+
+  [`& .${tooltipClasses.arrow}`]: {
+    color: theme.palette.background.paper
   }
 }));
 

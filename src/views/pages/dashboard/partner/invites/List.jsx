@@ -44,6 +44,8 @@ import moment from 'moment';
 import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import EditInvitePartner from '@/views/components/forms/EditInvitePartner';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 
 const List = () => {
   const theme = useTheme();
@@ -518,9 +520,11 @@ const List = () => {
       width: 150,
       renderCell: ({ row }) => {
         return (
-          <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
+          <CustomeToolTip
+            title={<DateTimelineTooltip createdAt={row?.createdAt} updatedAt={row?.updatedAt} />}
+            placement="top">
             <Typography as="span">{dateFormat(row.createdAt)}</Typography>
-          </Tooltip>
+          </CustomeToolTip>
         );
       }
     },

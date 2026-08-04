@@ -36,6 +36,7 @@
   "CLEARANCE": "Clearnace",
   "PERMISSIONS": "Permissions",
   "ADVANCED": "Advanced",
+  "ACTIVITYM": "Activity",
   "IMPORT": "Import",
   "BULK_IMPORT": "Bulk import",
   "SORT_ORDER": "Sort order",
@@ -1004,7 +1005,8 @@
     "ZIP_DOWNLOAD_SUCCESS": " ZIP file download for case documents completed successfully",
     "DOCUMENT_DOWNLOAD_STARTED": " initiated the download of the Elterngeldbescheid document from the Antragsteller category",
     "DOCUMENT_DOWNLOAD_SUCCESS": " successfully downloaded the Elterngeldbescheid document from the Antragsteller category",
-    "DOCUMENT_DOWNLOAD_FAILED": " failed to download the Elterngeldbescheid document from the Antragsteller category"
+    "DOCUMENT_DOWNLOAD_FAILED": " failed to download the Elterngeldbescheid document from the Antragsteller category",
+    "UPLOAD_FAILED": " failed to upload a document"
   },
   "NOT_EXPORTED_YET": "The loan application has not yet been exported to the Europace pools",
   "SETTINGS": {

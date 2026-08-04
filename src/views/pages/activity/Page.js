@@ -18,9 +18,9 @@ import { useRouter } from 'next/router';
 import NoRecord from '@/images/NoRecord.jpg';
 import Translations from '@/layouts/components/Translations';
 
-const Page = ({ titleSection = true, more = true, company = false }) => {
+const Page = ({ titleSection = true, more = true, company = false, partnerId }) => {
   const router = useRouter();
-  const { partner } = router?.query;
+  const { partner } = router?.query || partnerId;
   const { setRecentActivity, recentActivity } = useAuth();
   const [activities, setActivity] = useState(null);
   const [activityLength, setActivityLength] = useState(null);
@@ -56,7 +56,10 @@ const Page = ({ titleSection = true, more = true, company = false }) => {
   };
   const getLogs = async (pageNum = 1, append = false) => {
     try {
-      let res = await getActivityLogs({ page: pageNum, partner: !company ? partner : undefined });
+      let res = await getActivityLogs({
+        page: pageNum,
+        partner: !company ? partner || partnerId : undefined
+      });
 
       if (res && res.success) {
         const newLogs = groupByDate(res?.data?.activities);

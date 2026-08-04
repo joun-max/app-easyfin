@@ -91,7 +91,10 @@ const NewLeads = () => {
     if (val) {
       setSearchQuery(val);
       setClearSearch(false);
-      searchGlobal(val);
+
+      if (val.length >= 3) {
+        searchGlobal(val);
+      }
     } else {
       setSearchQuery(val);
       setClearSearch(false);

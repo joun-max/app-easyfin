@@ -249,281 +249,322 @@ export default function TicketView() {
   }
 
   return (
-    <Box p={3}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" mb={3}>
-        <Box>
-          <Typography variant="h5" fontWeight={700}>
-            {ticket?.ticketId} - Ticket Details
-          </Typography>
-        </Box>
-        <Box>
-          <Button
-            variant="outlined"
-            color="primary"
-            onClick={() => setOpen(true)}
-            sx={{ marginRight: '12px' }}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="1em"
-              height="1em"
-              viewBox="0 0 24 24"
-              style={{ marginRight: '8px' }}>
-              <path d="M0 0h24v24H0z" fill="none" />
-              <path
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M14 16h5v5M10 8H5V3m14.418 6.003A8 8 0 0 0 5.086 7.976m-.504 7.021a8 8 0 0 0 14.331 1.027"
-              />
-            </svg>
-            <Translations text="TICKET.UPDATE_STATUS" />
-          </Button>
-          <Button variant="outlined" color="secondary" onClick={back}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="1em"
-              height="1em"
-              viewBox="0 0 24 24"
-              style={{ marginRight: '8px' }}>
-              <path d="M0 0h24v24H0z" fill="none" />
-              <g fill="none">
-                <path d="M24 0v24H0V0zM12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.019-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+    <>
+      <Box p={3} position="relative">
+        <Stack
+          sx={{
+            flexDirection: { xs: 'column', sm: 'row' },
+            alignItems: { xs: 'flex-start', sm: 'center' },
+            gap: { xs: 1, sm: 0 }
+          }}
+          justifyContent="space-between"
+          alignItems="center"
+          mb={3}>
+          <Box>
+            <Typography variant="h5" fontWeight={700}>
+              {ticket?.ticketId} - Ticket Details
+            </Typography>
+          </Box>
+          <Box>
+            <Button
+              variant="outlined"
+              color="primary"
+              onClick={() => setOpen(true)}
+              sx={{ marginRight: '12px' }}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                style={{ marginRight: '8px' }}>
+                <path d="M0 0h24v24H0z" fill="none" />
                 <path
-                  fill="currentColor"
-                  d="M3.636 11.293a1 1 0 0 0 0 1.414l5.657 5.657a1 1 0 0 0 1.414-1.414L6.757 13H20a1 1 0 1 0 0-2H6.757l3.95-3.95a1 1 0 0 0-1.414-1.414z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 16h5v5M10 8H5V3m14.418 6.003A8 8 0 0 0 5.086 7.976m-.504 7.021a8 8 0 0 0 14.331 1.027"
                 />
-              </g>
-            </svg>
-
-            <Translations text="COMMON.BACK" />
-          </Button>
-        </Box>
-      </Stack>
-
-      <Grid container spacing={3}>
-        <Grid item xs={12} md={8}>
-          <Card variant="outlined">
-            <CardContent>
-              <Typography variant="h6">
-                <Translations text="TICKET.TITLE" />
-              </Typography>
-
-              <Typography mt={2}>{ticket?.title || '-'}</Typography>
-            </CardContent>
-          </Card>
-          <Card variant="outlined" sx={{ mt: 3 }}>
-            <CardContent>
-              <Typography variant="h6">
-                <Translations text="TICKET.DESCRIPTION" />
-              </Typography>
-
-              <Typography mt={2}>{ticket?.description || '-'}</Typography>
-            </CardContent>
-          </Card>
-
-          <Card variant="outlined" sx={{ mt: 3 }}>
-            <CardContent>
-              <Stack direction="row" justifyContent={'space-between'} alignItems={'center'}>
-                <Typography variant="h6" gutterBottom>
-                  <Translations text="TICKET.ATTACHMENTS" /> ({ticket?.attachments?.length || 0})
-                </Typography>
-                <Button
-                  variant="contained"
-                  size="small"
-                  onClick={() => fileInputRef.current.click()}
-                  disabled={fileUploading}>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width={18}
-                    height={18}
-                    viewBox="0 0 24 24"
-                    style={{ marginRight: '8px' }}>
-                    <path d="M0 0h24v24H0z" fill="none" />
-                    <path
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M12 5v14m-7-7h14"
-                    />
-                  </svg>
-
-                  <Translations text="TICKET.ADD_MORE" />
-                  {fileUploading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
-                </Button>
-                <input
-                  ref={fileInputRef}
-                  hidden
-                  multiple
-                  type="file"
-                  onChange={(e) => e.target.files && handleFiles(e.target.files)}
-                />
-              </Stack>
-
-              <Divider sx={{ mb: 2 }} />
-
-              {ticket?.attachments && ticket?.attachments?.length ? (
-                <List disablePadding>
-                  {ticket?.attachments.map((file) => (
-                    <ListItem
-                      key={file?._id}
-                      divider
-                      secondaryAction={
-                        <Tooltip title="Open file">
-                          <IconButton
-                            edge="end"
-                            component="a"
-                            href={file?.url}
-                            target="_blank"
-                            rel="noopener noreferrer">
-                            <OpenInNew />
-                          </IconButton>
-                        </Tooltip>
-                      }>
-                      <ListItemAvatar>
-                        <Avatar
-                          sx={{
-                            // bgcolor: 'primary.light',
-                            color: 'primary.main'
-                          }}>
-                          {getFileIcon(file?.fileType)}
-                        </Avatar>
-                      </ListItemAvatar>
-
-                      <ListItemText
-                        primary={<Typography fontWeight={600}>{file?.name}</Typography>}
-                        secondary={`${file?.fileType} • ${formatFileSize(file?.fileSize)}`}
-                      />
-                    </ListItem>
-                  ))}
-                </List>
-              ) : (
-                <Typography color="text.secondary" textAlign="center" py={4}>
-                  <AttachFile
-                    sx={{
-                      display: 'block',
-                      mx: 'auto',
-                      mb: 1,
-                      fontSize: 40
-                    }}
+              </svg>
+              <Translations text="TICKET.UPDATE_STATUS" />
+            </Button>
+            <Button variant="outlined" color="secondary" onClick={back}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                style={{ marginRight: '8px' }}>
+                <path d="M0 0h24v24H0z" fill="none" />
+                <g fill="none">
+                  <path d="M24 0v24H0V0zM12.593 23.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035q-.016-.005-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427q-.004-.016-.017-.018m.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093q.019.005.029-.008l.004-.014l-.034-.614q-.005-.019-.02-.022m-.715.002a.02.02 0 0 0-.027.006l-.006.014l-.034.614q.001.018.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01z" />
+                  <path
+                    fill="currentColor"
+                    d="M3.636 11.293a1 1 0 0 0 0 1.414l5.657 5.657a1 1 0 0 0 1.414-1.414L6.757 13H20a1 1 0 1 0 0-2H6.757l3.95-3.95a1 1 0 0 0-1.414-1.414z"
                   />
-                  <Translations text="TICKET.NO_ATTACHMENTS_AVAILABLE" />
-                </Typography>
-              )}
-            </CardContent>
-          </Card>
+                </g>
+              </svg>
 
-          {ticket?.internalNotes && (
+              <Translations text="COMMON.BACK" />
+            </Button>
+          </Box>
+        </Stack>
+
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={8}>
+            <Card variant="outlined">
+              <CardContent>
+                <Typography variant="h6">
+                  <Translations text="TICKET.TITLE" />
+                </Typography>
+
+                <Typography mt={2}>{ticket?.title || '-'}</Typography>
+              </CardContent>
+            </Card>
             <Card variant="outlined" sx={{ mt: 3 }}>
               <CardContent>
                 <Typography variant="h6">
-                  <Translations text="TICKET.INTERNAL_NOTES" />
+                  <Translations text="TICKET.DESCRIPTION" />
                 </Typography>
 
-                <Typography mt={2}>{ticket?.internalNotes}</Typography>
+                <Typography mt={2}>{ticket?.description || '-'}</Typography>
               </CardContent>
             </Card>
-          )}
-        </Grid>
 
-        <Grid item xs={12} md={4}>
-          <Card variant="outlined">
-            <CardContent>
-              <Typography variant="h6">
-                {' '}
-                <Translations text="TICKET.TICKET_INFORMATION" />
-              </Typography>
+            <Card variant="outlined" sx={{ mt: 3 }}>
+              <CardContent>
+                <Stack direction="row" justifyContent={'space-between'} alignItems={'center'}>
+                  <Typography variant="h6" gutterBottom>
+                    <Translations text="TICKET.ATTACHMENTS" /> ({ticket?.attachments?.length || 0})
+                  </Typography>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    onClick={() => fileInputRef.current.click()}
+                    disabled={fileUploading}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={18}
+                      height={18}
+                      viewBox="0 0 24 24"
+                      style={{ marginRight: '8px' }}>
+                      <path d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 5v14m-7-7h14"
+                      />
+                    </svg>
 
-              <Divider sx={{ my: 2 }} />
+                    <Translations text="TICKET.ADD_MORE" />
+                    {fileUploading && <CircularProgress size={15} sx={{ marginLeft: '8px' }} />}
+                  </Button>
+                  <input
+                    ref={fileInputRef}
+                    hidden
+                    multiple
+                    type="file"
+                    onChange={(e) => e.target.files && handleFiles(e.target.files)}
+                  />
+                </Stack>
 
-              <InfoRow label={t('TICKET.CATEGORY')} value={ticket?.category} />
-              <InfoRow label={t('TICKET.STATUS')} value={ticket?.status} />
-              <InfoRow label={t('TICKET.PRIORITY')} value={ticket?.priority} />
+                <Divider sx={{ mb: 2 }} />
 
-              <InfoRow
-                label={t('TICKET.CREATEDAT')}
-                value={moment(ticket?.createdAt).format('LL')}
-              />
-
-              <InfoRow label={t('TICKET.UPDATED')} value={moment(ticket?.updatedAt).format('LL')} />
-            </CardContent>
-          </Card>
-
-          <Card variant="outlined" sx={{ mt: 3 }}>
-            <CardContent>
-              <Typography variant="h6">
-                <Translations text="TICKET.REQUESTER" />
-              </Typography>
-
-              <Divider sx={{ my: 2 }} />
-
-              <InfoRow
-                label="Name"
-                value={`${ticket?.requester?.userId?.firstName || ''} ${
-                  ticket?.requester?.userId?.lastName || ''
-                }`}
-              />
-
-              <InfoRow label="Email" value={ticket?.requester?.userId?.email} />
-
-              <InfoRow
-                label="Role"
-                value={
-                  ticket?.requester?.roleId?.role
-                    ? UserRoleEnumName[ticket?.requester?.roleId?.role]
-                    : ''
-                }
-              />
-            </CardContent>
-          </Card>
-        </Grid>
-
-        <Grid item xs={12}>
-          <Card>
-            <CardHeader title={t('TICKET.COMMENT')} />
-            <CardContent sx={{ position: 'relative' }}>
-              <Box display="flex" flexDirection="column" gap={2} my={5} px={3}>
-                {comments.map((comment, index) => (
-                  <Box
-                    key={index}
-                    display="flex"
-                    justifyContent={index % 2 === 0 ? 'flex-start' : 'flex-end'}>
-                    <Box sx={{ maxWidth: '70%' }}>
-                      <Stack direction={'column'}>
-                        <Box
-                          sx={{
-                            p: 2,
-
-                            bgcolor: index % 2 === 0 ? '#f2f2f2' : 'primary.light',
-                            color: index % 2 === 0 ? 'text.primary' : '#fff',
-                            borderRadius: 2
-                          }}>
-                          <Typography
-                            as="p"
-                            variant="label1"
+                {ticket?.attachments && ticket?.attachments?.length ? (
+                  <List disablePadding>
+                    {ticket?.attachments.map((file) => (
+                      <ListItem
+                        key={file?._id}
+                        divider
+                        secondaryAction={
+                          <Tooltip title="Open file">
+                            <IconButton
+                              edge="end"
+                              component="a"
+                              href={file?.url}
+                              target="_blank"
+                              rel="noopener noreferrer">
+                              <OpenInNew />
+                            </IconButton>
+                          </Tooltip>
+                        }>
+                        <ListItemAvatar>
+                          <Avatar
                             sx={{
-                              color: index % 2 === 0 ? 'text.primary' : '#fff'
+                              // bgcolor: 'primary.light',
+                              color: 'primary.main'
                             }}>
-                            {comment?.message}
-                          </Typography>
-                        </Box>
+                            {getFileIcon(file?.fileType)}
+                          </Avatar>
+                        </ListItemAvatar>
 
-                        <Typography as="p" variant="label4" fontSize={'10px'} textAlign={'right'}>
-                          {moment(comment?.created).format('LLL')}
-                        </Typography>
-                      </Stack>
+                        <ListItemText
+                          primary={<Typography fontWeight={600}>{file?.name}</Typography>}
+                          secondary={`${file?.fileType} • ${formatFileSize(file?.fileSize)}`}
+                        />
+                      </ListItem>
+                    ))}
+                  </List>
+                ) : (
+                  <Typography color="text.secondary" textAlign="center" py={4}>
+                    <AttachFile
+                      sx={{
+                        display: 'block',
+                        mx: 'auto',
+                        mb: 1,
+                        fontSize: 40
+                      }}
+                    />
+                    <Translations text="TICKET.NO_ATTACHMENTS_AVAILABLE" />
+                  </Typography>
+                )}
+              </CardContent>
+            </Card>
+
+            {ticket?.internalNotes && (
+              <Card variant="outlined" sx={{ mt: 3 }}>
+                <CardContent>
+                  <Typography variant="h6">
+                    <Translations text="TICKET.INTERNAL_NOTES" />
+                  </Typography>
+
+                  <Typography mt={2}>{ticket?.internalNotes}</Typography>
+                </CardContent>
+              </Card>
+            )}
+          </Grid>
+
+          <Grid item xs={12} md={4}>
+            <Card variant="outlined">
+              <CardContent>
+                <Typography variant="h6">
+                  {' '}
+                  <Translations text="TICKET.TICKET_INFORMATION" />
+                </Typography>
+
+                <Divider sx={{ my: 2 }} />
+
+                <InfoRow label={t('TICKET.CATEGORY')} value={ticket?.category} />
+                <InfoRow label={t('TICKET.STATUS')} value={ticket?.status} />
+                <InfoRow label={t('TICKET.PRIORITY')} value={ticket?.priority} />
+
+                <InfoRow
+                  label={t('TICKET.CREATEDAT')}
+                  value={moment(ticket?.createdAt).format('LL')}
+                />
+
+                <InfoRow
+                  label={t('TICKET.UPDATED')}
+                  value={moment(ticket?.updatedAt).format('LL')}
+                />
+              </CardContent>
+            </Card>
+
+            <Card variant="outlined" sx={{ mt: 3 }}>
+              <CardContent>
+                <Typography variant="h6">
+                  <Translations text="TICKET.REQUESTER" />
+                </Typography>
+
+                <Divider sx={{ my: 2 }} />
+
+                <InfoRow
+                  label="Name"
+                  value={`${ticket?.requester?.userId?.firstName || ''} ${
+                    ticket?.requester?.userId?.lastName || ''
+                  }`}
+                />
+
+                <InfoRow label="Email" value={ticket?.requester?.userId?.email} />
+
+                <InfoRow
+                  label="Role"
+                  value={
+                    ticket?.requester?.roleId?.role
+                      ? UserRoleEnumName[ticket?.requester?.roleId?.role]
+                      : ''
+                  }
+                />
+              </CardContent>
+            </Card>
+          </Grid>
+
+          <Grid item xs={12}>
+            <Card>
+              <CardHeader title={t('TICKET.COMMENT')} />
+              <CardContent
+                sx={{
+                  position: 'relative',
+                  pb: 0
+                }}>
+                <Box
+                  display="flex"
+                  flexDirection="column"
+                  gap={2}
+                  my={5}
+                  px={3}
+                  sx={{ overflowY: 'auto', maxHeight: '400px' }}>
+                  {comments.map((comment, index) => (
+                    <Box
+                      key={index}
+                      display="flex"
+                      justifyContent={index % 2 === 0 ? 'flex-start' : 'flex-end'}>
+                      <Box sx={{ maxWidth: '70%' }}>
+                        <Stack direction={'column'}>
+                          <Box
+                            sx={{
+                              p: 2,
+
+                              bgcolor: index % 2 === 0 ? '#f2f2f2' : 'primary.light',
+                              color: index % 2 === 0 ? 'text.primary' : '#fff',
+                              borderRadius: 2
+                            }}>
+                            <Typography
+                              as="p"
+                              variant="label1"
+                              sx={{
+                                color: index % 2 === 0 ? 'text.primary' : '#fff',
+                                wordBreak: 'break-all'
+                              }}>
+                              {comment?.message}
+                            </Typography>
+                          </Box>
+
+                          <Typography as="p" variant="label4" fontSize={'10px'} textAlign={'right'}>
+                            {moment(comment?.created).format('LLL')}
+                          </Typography>
+                        </Stack>
+                      </Box>
                     </Box>
-                  </Box>
-                ))}
-              </Box>
-              <ChatInput onSend={sendMessage} />
-            </CardContent>
-          </Card>
+                  ))}
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
         </Grid>
-      </Grid>
+        <Box
+          sx={{
+            position: 'sticky',
+            bottom: 0,
+            zIndex: 10,
+
+            bgcolor: 'background.paper',
+            borderTop: '1px solid',
+            borderColor: 'divider',
+
+            px: 3,
+            py: 2,
+
+            // prevents content showing behind input
+            boxShadow: '0 -6px 12px rgba(0,0,0,0.05)'
+          }}>
+          <ChatInput onSend={sendMessage} />
+        </Box>
+      </Box>
       <MuiDrawer open={open} onClose={() => setOpen(false)}>
         <StatusForm
           id={ticketId}
@@ -532,7 +573,7 @@ export default function TicketView() {
           reload={() => setReload((prev) => !prev)}
         />
       </MuiDrawer>
-    </Box>
+    </>
   );
 }
 

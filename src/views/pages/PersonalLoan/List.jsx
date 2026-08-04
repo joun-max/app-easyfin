@@ -78,6 +78,8 @@ import { financinfNeedEnumName, LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
 import CreateEasyCredit from '@/views/components/forms/CreateEasyCredit';
 import FilterHeader from './FilterHeader';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 
 const List = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -708,11 +710,22 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
                           {!row?.createdAt ? (
                             '-'
                           ) : (
-                            <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
+                            <CustomeToolTip
+                              title={
+                                <DateTimelineTooltip
+                                  createdAt={row?.createdAt}
+                                  updatedAt={row?.updatedAt}
+                                />
+                              }
+                              placement="top">
+                              {/* <Tooltip
+                                title={moment(row?.createdAt).format('LLLL')}
+                                placement="top"> */}
                               <Typography as="p" variant="label2">
                                 {dateFormat(row?.createdAt)}{' '}
                               </Typography>
-                            </Tooltip>
+                              {/* </Tooltip> */}
+                            </CustomeToolTip>
                           )}
                         </TableCell>
                         <TableCell

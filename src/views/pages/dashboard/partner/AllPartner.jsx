@@ -46,6 +46,8 @@ import { UserProfileStatusEnum } from '@/utils/LoanAppEnums';
 import InvitePartner from '@/views/components/forms/InvitePartner';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 import { authChannel } from '@/utils/authChannel';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 
 const AllPartners = () => {
   const [actionLoading, setActionLoading] = useState(false);
@@ -251,7 +253,10 @@ const AllPartners = () => {
     if (val) {
       setSearchQuery(val);
       setClearSearch(false);
-      searchGlobal(val);
+
+      if (val.length >= 3) {
+        searchGlobal(val);
+      }
     } else {
       setSearchQuery(val);
       setClearSearch(false);
@@ -629,26 +634,28 @@ const AllPartners = () => {
       width: 150,
       renderCell: ({ row }) => {
         return (
-          <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
+          <CustomeToolTip
+            title={<DateTimelineTooltip createdAt={row?.createdAt} updatedAt={row?.updatedAt} />}
+            placement="top">
             <Typography as="span">{dateFormat(row.createdAt)}</Typography>
-          </Tooltip>
+          </CustomeToolTip>
         );
       }
     },
-    {
-      field: 'updatedAt',
-      headerName: <Translations text="COMMON.UPDATED_AT" />,
-      disableColumnMenu: true,
-      sortable: false,
-      width: 150,
-      renderCell: ({ row }) => {
-        return (
-          <Tooltip title={moment(row?.updatedAt).format('DD.MM.YYYY HH:mm z')} placement="top">
-            <Typography as="span">{dateFormat(row.updatedAt)}</Typography>
-          </Tooltip>
-        );
-      }
-    },
+    // {
+    //   field: 'updatedAt',
+    //   headerName: <Translations text="COMMON.UPDATED_AT" />,
+    //   disableColumnMenu: true,
+    //   sortable: false,
+    //   width: 150,
+    //   renderCell: ({ row }) => {
+    //     return (
+    //       <Tooltip title={moment(row?.updatedAt).format('DD.MM.YYYY HH:mm z')} placement="top">
+    //         <Typography as="span">{dateFormat(row.updatedAt)}</Typography>
+    //       </Tooltip>
+    //     );
+    //   }
+    // },
     {
       field: 'action',
       headerName: <Translations text="COMMON.ACTION" />,

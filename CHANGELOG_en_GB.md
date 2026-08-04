@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.55\] - 2026-08-04
+
+### Changed
+
+- Activity section on partner profile added.
+- Tooltipadded on created at 
+- search restriction upto 3 characters.
+
+---
 ## \[1.0.54\] - 2026-07-31
 
 ### Changed

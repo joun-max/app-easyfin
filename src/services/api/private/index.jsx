@@ -1608,7 +1608,8 @@ export const openIbanApi = (iban) => {
   const options = {
     headers: {
       'Content-Type': 'application/json'
-    }
+    },
+    withCredentials: false
   };
 
   const url = `https://openiban.com/validate/${iban}?validateBankCode=true&getBIC=true`;

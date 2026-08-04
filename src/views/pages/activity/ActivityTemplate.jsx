@@ -1185,6 +1185,38 @@ const ActivityTemplate = ({
         </>
       );
     }
+    if (eventType === EventTypeEnum.DOCUMENT_UPLOAD_SLOT_FAILED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}{' '}
+              {!metaData?.firstName && (metaData?.name || '')}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.DOCUMENT_DOWNLOAD_SUCCESS" />{' '}
+              {/* {metaData?.documentName && (
+                <Typography as="span" fontSize={'12px'}>
+                  ({metaData?.documentName})
+                </Typography>
+              )} */}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    }
   }
   if (modelType === 'WEBHOOK') {
     if (eventType === EventTypeEnum.WEBHOOK_ADDED) {

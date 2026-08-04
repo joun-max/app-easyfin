@@ -24,6 +24,8 @@ import Translations from '@/layouts/components/Translations';
 import { leadEnum } from '@/utils/LoanAppEnums';
 import LocalServices from '@/services/LocalServices';
 import { useRouter } from 'next/router';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
 
 const columns = ['lead ID', 'type', 'Customer name', 'partner', 'createdAt', 'action'];
 
@@ -213,11 +215,18 @@ const List = ({ filters, reload, setReload }) => {
                     </TableCell> */}
 
                     <TableCell>
-                      <Tooltip title={moment(row?.createdAt).format('LLLL')}>
+                      <CustomeToolTip
+                        title={
+                          <DateTimelineTooltip
+                            createdAt={row?.createdAt}
+                            updatedAt={row?.updatedAt}
+                          />
+                        }
+                        placement="top">
                         <Typography as="p" variant="label2">
                           {dateFormat(row.createdAt)}
                         </Typography>
-                      </Tooltip>
+                      </CustomeToolTip>
                     </TableCell>
 
                     <TableCell>

@@ -75,6 +75,8 @@ import KanbanBoard from '../../kanban/KanbanBoard';
 import StageChange from '@/views/components/forms/StageChange';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import configs from '@/configs/config';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
+import { CustomeToolTip } from '@/@core/components/styledComponents';
 
 const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
   const theme = useTheme();
@@ -865,11 +867,18 @@ const NewApplicants = ({ customers, partners, setRefetchCustomer }) => {
                           {!row?.createdAt ? (
                             '-'
                           ) : (
-                            <Tooltip title={moment(row?.createdAt).format('LLLL')} placement="top">
+                            <CustomeToolTip
+                              title={
+                                <DateTimelineTooltip
+                                  createdAt={row?.createdAt}
+                                  updatedAt={row?.updatedAt}
+                                />
+                              }
+                              placement="top">
                               <Typography as="p" variant="label2">
                                 {dateFormat(row?.createdAt)}{' '}
                               </Typography>
-                            </Tooltip>
+                            </CustomeToolTip>
                           )}
                         </TableCell>
                         <TableCell
