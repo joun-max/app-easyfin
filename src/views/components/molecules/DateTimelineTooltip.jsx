@@ -7,7 +7,7 @@ import TimelineDot from '@mui/lab/TimelineDot';
 import TimelineOppositeContent from '@mui/lab/TimelineOppositeContent';
 import { Typography } from '@mui/material';
 import moment from '@/utils/momentWithLocale';
-
+import Translations from '@/layouts/components/Translations';
 
 const DateTimelineTooltip = ({ createdAt, updatedAt }) => {
   return (
@@ -42,7 +42,7 @@ const DateTimelineTooltip = ({ createdAt, updatedAt }) => {
 
         <TimelineContent>
           <Typography variant="caption" fontWeight={600}>
-            Created
+            <Translations text="TICKET.CREATEDAT" />
           </Typography>
 
           <Typography variant="caption" display="block" sx={{ opacity: 0.75 }}>
@@ -58,7 +58,7 @@ const DateTimelineTooltip = ({ createdAt, updatedAt }) => {
 
         <TimelineContent>
           <Typography variant="caption" fontWeight={600}>
-            Last Updated
+            <Translations text="TICKET.UPDATED" />
           </Typography>
 
           <Typography variant="caption" display="block" sx={{ opacity: 0.75 }}>

@@ -9,7 +9,7 @@ function Activity({ id }) {
       <Typography as="h4" variant="h4" mb={5}>
         <Translations text="COMMON.ACTIVITY" />
       </Typography>
-      <Page partnerId={id} />;
+      <Page partnerId={id} />
     </>
   );
 }
