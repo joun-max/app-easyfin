@@ -6,6 +6,7 @@ import {
   Container,
   FormControl,
   IconButton,
+  Paper,
   Skeleton,
   Stack,
   TextField,
@@ -711,9 +712,9 @@ const NewDetails = ({
 
 export default NewDetails;
 const TabNavigationSkeleton = () => (
-  <Stack spacing={2}>
-    {[1, 2, 3, 4, 5, 6].map((item) => (
-      <Skeleton key={item} variant="rounded" width={120} height={28} />
+  <Stack gap={4} component={Paper} padding={'3px 5px'}>
+    {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
+      <Skeleton key={item} variant="rounded" width={120} height={40} animation="wave" />
     ))}
   </Stack>
 );
