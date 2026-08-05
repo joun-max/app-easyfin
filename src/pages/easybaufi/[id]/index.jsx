@@ -251,6 +251,7 @@ function LoanApplication({ id }) {
   const getApplicationData = () => {
     try {
       setLoading(true);
+      setApplicantData({});
       showLoanApplicationApi(id)
         .then((res) => {
           if (res && res.success) {
@@ -261,11 +262,16 @@ function LoanApplication({ id }) {
             setisOfferSaved(res?.data?.isOfferSaved ?? false);
             setChildren(res.data.application);
           } else {
-            console.log('FAILED TO FETCH APPLICATION DATA', res);
             if (res && !res.success && res?.data?.error?.code) {
               if (res?.data?.error?.code === 'INVALID_ID') {
                 setAppError(true);
               }
+              if (res?.data?.error?.code === 'NOT_FOUND') {
+                setAppError(true);
+              }
+            }
+            if (res?.error?.code === 'NOT_FOUND') {
+              setAppError(true);
             }
 
             toast.error('Somthing went wrong', {
@@ -519,7 +525,7 @@ function LoanApplication({ id }) {
                 })
                 .catch((err) => toast.error('Failed to export'));
             }
-            localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
             setSaving(false);
             setSubmitForms(false);
             if (goToTab !== undefined) {

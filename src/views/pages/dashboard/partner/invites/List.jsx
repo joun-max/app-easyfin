@@ -97,7 +97,7 @@ const List = () => {
     if (invite === 'partner') setSideDrawer(true);
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
-    if (limit) setRowsPerPage(limit);
+    if (limit) setRowsPerPage(parseInt(limit));
     getInvitesListList(page, q ? q : '', limit);
   }, [reload, route.query]);
 
@@ -673,6 +673,10 @@ const List = () => {
     }
   };
 
+  const refeshList = () => {
+    getInvitesListList(0, q ? q : '', rowsPerPage);
+  };
+
   return (
     <>
       <Stack direction="row" justifyContent="space-between" mb={5}>
@@ -733,6 +737,28 @@ const List = () => {
               )
             }}
           />
+        </Box>
+        <Box ml="auto">
+          <Button variant="outlined" onClick={refeshList}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width={18}
+              height={18}
+              viewBox="0 0 24 24"
+              style={{ marginRight: '8px' }}>
+              <path d="M0 0h24v24H0z" fill="none" />
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2">
+                <path d="M19.933 13.041a8 8 0 1 1-9.925-8.788c3.899-1 7.935 1.007 9.425 4.747" />
+                <path d="M20 4v5h-5" />
+              </g>
+            </svg>
+            <Translations text="COMMON.REFRESH" />
+          </Button>
         </Box>
       </Stack>
       <Card sx={{ padding: 0 }}>

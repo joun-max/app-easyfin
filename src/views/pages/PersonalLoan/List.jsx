@@ -175,12 +175,19 @@ const List = ({ customers, partners, setRefetchCustomer }) => {
   };
 
   const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value));
+    const newLimit = parseInt(event.target.value, 10);
+
+    setRowsPerPage(newLimit);
     setPage(0);
     setCachedPages({});
-    let path = route.pathname;
-    let query = route.query;
-    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+
+    route.push({
+      pathname: route.pathname,
+      query: {
+        ...route.query,
+        limit: newLimit
+      }
+    });
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.

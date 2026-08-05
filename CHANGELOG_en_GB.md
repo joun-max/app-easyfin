@@ -17,6 +17,16 @@ this file.
 
 ### Changed
 
+- Refresh button added on all list components to re-fetch api.
+- import withot any required data restricted.
+- easydocs zip download disabled if not documnet avialble
+-
+
+------------
+
+
+### Changed
+
 - Activity section on partner profile added.
 - Tooltipadded on created at 
 - search restriction upto 3 characters.

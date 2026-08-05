@@ -234,9 +234,45 @@ const FilterHeader = (props) => {
         </Box>
         <Box ml="auto">
           <Stack direction="row" alignItems="center" gap={3}>
+            <Button variant="outlined" onClick={() => props.setReload((prev) => !prev)}>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width={18}
+                height={18}
+                viewBox="0 0 24 24"
+                style={{ marginRight: '8px' }}>
+                <path d="M0 0h24v24H0z" fill="none" />
+                <g
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2">
+                  <path d="M19.933 13.041a8 8 0 1 1-9.925-8.788c3.899-1 7.935 1.007 9.425 4.747" />
+                  <path d="M20 4v5h-5" />
+                </g>
+              </svg>
+              <Translations text="COMMON.REFRESH" />
+            </Button>
             <Box>
               <Button variant="outlined" onClick={handleImportOpen}>
-                <Icon icon="solar:import-linear" style={{ marginRight: '8px' }} />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 24 24"
+                  style={{ marginRight: '8px' }}>
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2">
+                    <path d="M12 3v12m-4-4l4 4l4-4" />
+                    <path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4" />
+                  </g>
+                </svg>
                 Import
               </Button>
             </Box>

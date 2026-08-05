@@ -46,12 +46,19 @@ function OutletHeader({
   const router = useRouter();
   const { id } = router.query;
   const customerDetails = useSelector((state) => state.document.customerDetails);
+  const documentList = useSelector((state) => state.document.documentList);
   const [downloadLoader, setDownloadLoader] = useState(false);
   const dispatch = useDispatch();
   const rolesModal = useSelector((state) => state.document.rolesModal);
   const [customerViewModal, setCustomerViewModal] = useState(false);
   const [ep2UploadModal, setEp2UploadModal] = useState(false);
   const downMD = useMediaQuery((theme) => theme.breakpoints.down('md'));
+
+  const hasDocumentPages = documentList.some((item) =>
+    item.documentSlots?.some(
+      (slot) => Array.isArray(slot.documentPages) && slot.documentPages.length > 0
+    )
+  );
 
   const buttonId = `${id}-button`;
   const menuId = `${id}-menu`;
@@ -63,7 +70,7 @@ function OutletHeader({
   const handleClose = () => {
     setAnchorEl(null);
   };
-
+  
   const style = {
     position: 'absolute',
     top: '50%',
@@ -340,7 +347,7 @@ function OutletHeader({
                   EP2
                 </button>
               )}
-              <button className="zip_btn" onClick={downloadDocuments}>
+              <button className="zip_btn" onClick={downloadDocuments} disabled={!hasDocumentPages}>
                 {downloadLoader ? (
                   <CircularProgress size={14} />
                 ) : (

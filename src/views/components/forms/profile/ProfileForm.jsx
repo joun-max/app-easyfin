@@ -690,7 +690,7 @@ function ProfileForm({
             </Grid>
             <Grid item xs={12} sm={6}>
               <FormGroup>
-                <CsFormLabel className="required">
+                <CsFormLabel>
                   <Translations text="COMMUNICATION_EMAIL" />
                 </CsFormLabel>
                 <Controller

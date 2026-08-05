@@ -50,9 +50,9 @@ import MuiDrawer from '../Cards/MuiDrawer';
 import GerneralCustomer from '@/views/pages/customers/GerneralCustomer';
 import { toast, ToastContainer } from 'react-toastify';
 import { getRelatedCustomer } from '@/services/api/private/Customer';
-import { allCustomerApi } from '@/services/api/private';
+import { allCustomerApi, customerShowApi } from '@/services/api/private';
 
-function applicant2({ collectData, LoanCustmerId }) {
+function Applicant2({ collectData, LoanCustmerId }) {
   // eslint
   const formikContext = useFormikContext();
   const { applicantData, setApplicantData, setFormDirty, importData, submitForms, setSubmitForms } =
@@ -74,160 +74,170 @@ function applicant2({ collectData, LoanCustmerId }) {
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [sameCustomerError, setSameCustomerError] = useState(null);
 
-  const getNewCustomer = (data, existingCustomer = false) => {
+  const getNewCustomer = async (data, existingCustomer = false) => {
     if (data?.error) {
       toast.error(data?.error);
       return;
     }
     try {
-      setOpenGeneralCustomer(false);
+      let res = await customerShowApi(data?._id);
+      console.log('CUSTOMER FETCH DATA', res);
+      if (res && res.success) {
+        setOpenGeneralCustomer(false);
+        data['data'] = res?.data?.customer?.profile;
+        const address = data?.data?.addresses?.[0];
+        const email =
+          data?.data?.contacts.find((item) => item?.['@type'] === 'EMAIL')?.value || data?.email;
+        const phone =
+          data?.data?.contacts.find((item) => item?.['@type'] === 'TELEPHONE')?.value || '';
 
-      const address = data?.data?.addresses?.[0];
-      const email =
-        data?.data?.contacts.find((item) => item?.['@type'] === 'EMAIL')?.value || data?.email;
-      const phone =
-        data?.data?.contacts.find((item) => item?.['@type'] === 'TELEPHONE')?.value || '';
+        formik.setFieldValue('personData.person.firstName', data?.data?.firstName);
+        formik.setFieldValue('personData.person.lastName', data?.data?.lastName);
+        formik.setFieldValue('personData.dob', data?.data?.dob);
+        formik.setFieldValue('personData.nationality', data?.data?.nationality);
+        formik.setFieldValue('externalId', existingCustomer ? data?.profileId : data?._id);
+        formik.setFieldValue('personData.person.gender', data?.data?.salutation);
+        formik.setFieldValue(
+          'contactInfo.telephone.phoneNumber',
+          phone ? phone.split(' ').join('') : ''
+        );
+        formik.setFieldValue('contactInfo.email', email);
+        formik.setFieldValue('livingSituation.address.street', address?.street);
+        formik.setFieldValue('livingSituation.address.plz', address?.zipCode);
+        formik.setFieldValue('personData.nationality', data?.data?.nationality);
+        formik.setFieldValue(
+          'personData.notEUCitizen.inGermanySince',
+          data?.data?.notEUCitizen?.inGermanySince
+        );
+        formik.setFieldValue(
+          'personData.notEUCitizen.residencePermit["@type"]',
+          data?.data?.notEUCitizen?.residencePermit?.['@type']
+        );
+        formik.setFieldValue(
+          'personData.notEUCitizen.residencePermit.limitedTo',
+          data?.data?.notEUCitizen?.residencePermit?.limitedTo
+        );
+        formik.setFieldValue(
+          'personData.notEUCitizen.residencePermit.workPermit["@type"]',
+          data?.data?.notEUCitizen?.residencePermit?.workPermit?.['@type']
+        );
+        formik.setFieldValue(
+          'personData.notEUCitizen.residencePermit.workPermit.limitedTo',
+          data?.data?.notEUCitizen?.residencePermit?.workPermit?.limitedTo
+        );
+        formik.setFieldValue(
+          'personData.maritalStatus["@type"]',
+          data?.data?.maritalStatus?.['@type']
+        );
+        formik.setFieldValue(
+          'personData.maritalStatus.separateGoodAgreed',
+          data?.data?.maritalStatus?.separateGoodAgreed
+        );
+        formik.setFieldValue('financialData.taxId', data?.data?.financialData?.taxId);
+        formik.setFieldValue(
+          'financialData.monthlyIncome',
+          data?.data?.financialData?.monthlyIncome
+        );
+        formik.setFieldValue(
+          'financialData.occupation["@type"]',
+          data?.data?.financialData?.occupation?.['@type']
+        );
+        formik.setFieldValue(
+          'financialData.occupation.profession',
+          data?.data?.financialData?.occupation?.profession
+        );
+        formik.setFieldValue(
+          'financialData.occupation.situationAfterRetirement.retirementDate',
+          data?.data?.financialData?.occupation?.situationAfterRetirement?.retirementDate
+        );
+        formik.setFieldValue(
+          'financialData.occupation.situationAfterRetirement.statutoryPensionMonthly',
+          data?.data?.financialData?.occupation?.situationAfterRetirement?.statutoryPensionMonthly
+        );
+        formik.setFieldValue(
+          'financialData.occupation.situationAfterRetirement.privatePensionMonthly',
+          data?.data?.financialData?.occupation?.situationAfterRetirement?.privatePensionMonthly
+        );
+        formik.setFieldValue(
+          'financialData.occupation.situationAfterRetirement.otherIncomeMonthly',
+          data?.data?.financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly
+        );
+        formik.setFieldValue(
+          'financialData.occupation.employmentStatus',
+          data?.data?.financialData?.occupation?.employmentStatus
+        );
+        formik.setFieldValue(
+          'financialData.occupation.employmentType.employer.name',
+          data?.data?.financialData?.occupation?.employmentType.employer?.name
+        );
+        formik.setFieldValue(
+          'financialData.occupation.employmentType.employer.inGermany',
+          data?.data?.financialData?.occupation?.employmentType.employer?.inGermany
+        );
+        formik.setFieldValue(
+          'financialData.occupation.employmentType.probationaryPeriod',
+          data?.data?.financialData?.occupation?.employmentType?.probationaryPeriod
+        );
+        formik.setFieldValue(
+          'financialData.occupation.employmentType.noOfSalriesPerYear',
+          data?.data?.financialData?.occupation?.employmentType?.noOfSalriesPerYear
+        );
+        formik.setFieldValue(
+          'financialData.occupation.employmentType.employmentSince',
+          data?.data?.financialData?.occupation?.employmentType?.employmentSince
+        );
+        formik.setFieldValue(
+          'financialData.occupation.independentActivity.workingSince',
+          data?.data?.financialData?.independentActivity?.workingSince
+        );
+        formik.setFieldValue(
+          'financialData.occupation.independentActivity.jobTitle',
+          data?.data?.financialData?.independentActivity?.jobTitle
+        );
+        formik.setFieldValue(
+          'financialData.occupation.independentActivity.company',
+          data?.data?.financialData?.independentActivity?.company
+        );
 
-      formik.setFieldValue('personData.person.firstName', data?.data?.firstName);
-      formik.setFieldValue('personData.person.lastName', data?.data?.lastName);
-      formik.setFieldValue('personData.dob', data?.data?.dob);
-      formik.setFieldValue('personData.nationality', data?.data?.nationality);
-      formik.setFieldValue('externalId', existingCustomer ? data?.profileId : data?._id);
-      formik.setFieldValue('personData.person.gender', data?.data?.salutation);
-      formik.setFieldValue(
-        'contactInfo.telephone.phoneNumber',
-        phone ? phone.split(' ').join('') : ''
-      );
-      formik.setFieldValue('contactInfo.email', email);
-      formik.setFieldValue('livingSituation.address.street', address?.street);
-      formik.setFieldValue('livingSituation.address.plz', address?.zipCode);
-      formik.setFieldValue('personData.nationality', data?.data?.nationality);
-      formik.setFieldValue(
-        'personData.notEUCitizen.inGermanySince',
-        data?.data?.notEUCitizen?.inGermanySince
-      );
-      formik.setFieldValue(
-        'personData.notEUCitizen.residencePermit["@type"]',
-        data?.data?.notEUCitizen?.residencePermit?.['@type']
-      );
-      formik.setFieldValue(
-        'personData.notEUCitizen.residencePermit.limitedTo',
-        data?.data?.notEUCitizen?.residencePermit?.limitedTo
-      );
-      formik.setFieldValue(
-        'personData.notEUCitizen.residencePermit.workPermit["@type"]',
-        data?.data?.notEUCitizen?.residencePermit?.workPermit?.['@type']
-      );
-      formik.setFieldValue(
-        'personData.notEUCitizen.residencePermit.workPermit.limitedTo',
-        data?.data?.notEUCitizen?.residencePermit?.workPermit?.limitedTo
-      );
-      formik.setFieldValue(
-        'personData.maritalStatus["@type"]',
-        data?.data?.maritalStatus?.['@type']
-      );
-      formik.setFieldValue(
-        'personData.maritalStatus.separateGoodAgreed',
-        data?.data?.maritalStatus?.separateGoodAgreed
-      );
-      formik.setFieldValue('financialData.taxId', data?.data?.financialData?.taxId);
-      formik.setFieldValue('financialData.monthlyIncome', data?.data?.financialData?.monthlyIncome);
-      formik.setFieldValue(
-        'financialData.occupation["@type"]',
-        data?.data?.financialData?.occupation?.['@type']
-      );
-      formik.setFieldValue(
-        'financialData.occupation.profession',
-        data?.data?.financialData?.occupation?.profession
-      );
-      formik.setFieldValue(
-        'financialData.occupation.situationAfterRetirement.retirementDate',
-        data?.data?.financialData?.occupation?.situationAfterRetirement?.retirementDate
-      );
-      formik.setFieldValue(
-        'financialData.occupation.situationAfterRetirement.statutoryPensionMonthly',
-        data?.data?.financialData?.occupation?.situationAfterRetirement?.statutoryPensionMonthly
-      );
-      formik.setFieldValue(
-        'financialData.occupation.situationAfterRetirement.privatePensionMonthly',
-        data?.data?.financialData?.occupation?.situationAfterRetirement?.privatePensionMonthly
-      );
-      formik.setFieldValue(
-        'financialData.occupation.situationAfterRetirement.otherIncomeMonthly',
-        data?.data?.financialData?.occupation?.situationAfterRetirement?.otherIncomeMonthly
-      );
-      formik.setFieldValue(
-        'financialData.occupation.employmentStatus',
-        data?.data?.financialData?.occupation?.employmentStatus
-      );
-      formik.setFieldValue(
-        'financialData.occupation.employmentType.employer.name',
-        data?.data?.financialData?.occupation?.employmentType.employer?.name
-      );
-      formik.setFieldValue(
-        'financialData.occupation.employmentType.employer.inGermany',
-        data?.data?.financialData?.occupation?.employmentType.employer?.inGermany
-      );
-      formik.setFieldValue(
-        'financialData.occupation.employmentType.probationaryPeriod',
-        data?.data?.financialData?.occupation?.employmentType?.probationaryPeriod
-      );
-      formik.setFieldValue(
-        'financialData.occupation.employmentType.noOfSalriesPerYear',
-        data?.data?.financialData?.occupation?.employmentType?.noOfSalriesPerYear
-      );
-      formik.setFieldValue(
-        'financialData.occupation.employmentType.employmentSince',
-        data?.data?.financialData?.occupation?.employmentType?.employmentSince
-      );
-      formik.setFieldValue(
-        'financialData.occupation.independentActivity.workingSince',
-        data?.data?.financialData?.independentActivity?.workingSince
-      );
-      formik.setFieldValue(
-        'financialData.occupation.independentActivity.jobTitle',
-        data?.data?.financialData?.independentActivity?.jobTitle
-      );
-      formik.setFieldValue(
-        'financialData.occupation.independentActivity.company',
-        data?.data?.financialData?.independentActivity?.company
-      );
+        formik.setFieldValue(
+          'financialData.otherInfo.grossAnnualIncomeExpected',
+          data?.data?.financialData?.otherInfo?.grossAnnualIncomeExpected
+        );
+        formik.setFieldValue(
+          'financialData.otherInfo.prevGrossAnnualIncome',
+          data?.data?.financialData?.otherInfo?.prevGrossAnnualIncome
+        );
+        formik.setFieldValue(
+          'financialData.otherInfo.socialSecurityNumber',
+          data?.data?.financialData?.otherInfo?.socialSecurityNumber
+        );
 
-      formik.setFieldValue(
-        'financialData.otherInfo.grossAnnualIncomeExpected',
-        data?.data?.financialData?.otherInfo?.grossAnnualIncomeExpected
-      );
-      formik.setFieldValue(
-        'financialData.otherInfo.prevGrossAnnualIncome',
-        data?.data?.financialData?.otherInfo?.prevGrossAnnualIncome
-      );
-      formik.setFieldValue(
-        'financialData.otherInfo.socialSecurityNumber',
-        data?.data?.financialData?.otherInfo?.socialSecurityNumber
-      );
-
-      setApplicantData((prevState) => ({
-        ...prevState,
-        households: prevState.households.map((household) => ({
-          ...household,
-          applicants: {
-            ...household.applicants, // Preserve other applicants data
-            secondApplicant: {
-              ...household.applicants?.secondApplicant,
-              externalId: existingCustomer ? data?.profileId : data?._id
+        setApplicantData((prevState) => ({
+          ...prevState,
+          households: prevState.households.map((household) => ({
+            ...household,
+            applicants: {
+              ...household.applicants, // Preserve other applicants data
+              secondApplicant: {
+                ...household.applicants?.secondApplicant,
+                externalId: existingCustomer ? data?.profileId : data?._id
+              }
             }
-          }
-        }))
-      }));
-      setOpenSideBar(false);
-      setShowAddCustomerOption(false);
-      setSelectedCustomer(null);
+          }))
+        }));
+        setOpenSideBar(false);
+        setShowAddCustomerOption(false);
+        setSelectedCustomer(null);
+      } else {
+        toast.error('Kunde konnte nicht gefunden werden');
+      }
     } catch (error) {
       console.log('ERROR', error);
     }
   };
 
   const onCustomerSubmit = () => {
+    console.log('CALLLED ON CUSTOMER SUBMIT');
     let ap1Id = applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId;
     let ap2Id = selectedCustomer?.profileId || selectedCustomer?._id;
     if (ap1Id && ap2Id) {
@@ -245,6 +255,10 @@ function applicant2({ collectData, LoanCustmerId }) {
   };
 
   const fetchRelatedCustomer = async () => {
+    console.log(
+      'FETCH RELATED CUSTOMER',
+      applicantData?.households?.['0']?.applicants?.firstApplicant
+    );
     try {
       let customerId =
         applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId || LoanCustmerId;
@@ -440,7 +454,8 @@ function applicant2({ collectData, LoanCustmerId }) {
 
   if (
     applicantData?.households?.['0']?.applicants?.secondApplicant?.externalId ||
-    formik.values?.externalId
+    formik.values?.externalId ||
+    applicantData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName
   ) {
     return (
       <>
@@ -2042,7 +2057,8 @@ function applicant2({ collectData, LoanCustmerId }) {
 
   if (
     !applicantData?.households?.['0']?.applicants?.secondApplicant?.externalId &&
-    !formik.values?.externalId
+    !formik.values?.externalId &&
+    !applicantData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName
   ) {
     return (
       <Stack
@@ -2226,4 +2242,4 @@ function applicant2({ collectData, LoanCustmerId }) {
   }
 }
 
-export default applicant2;
+export default Applicant2;

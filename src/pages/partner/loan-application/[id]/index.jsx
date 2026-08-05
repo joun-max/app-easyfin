@@ -501,7 +501,7 @@ function LoanApplication({ id }) {
                 })
                 .catch((err) => toast.error('Failed to export'));
             }
-            localStorage.setItem('applicationData', JSON.stringify(res.data.application));
+            // localStorage.setItem('applicationData', JSON.stringify(res.data.application));
             setSaving(false);
             setSubmitForms(false);
             if (goToTab !== undefined) {

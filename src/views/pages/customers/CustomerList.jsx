@@ -303,13 +303,23 @@ const CustomerList = () => {
   };
 
   const handleChangeRowsPerPage = (event) => {
+    const newLimit = parseInt(event.target.value, 10);
+
     setCachedPages({});
-    setRowsPerPage(parseInt(event.target.value));
+    setRowsPerPage(newLimit);
     setPage(0);
 
-    let path = route.pathname;
-    let query = route.query;
-    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+    route.push(
+      {
+        pathname: route.pathname,
+        query: {
+          ...route.query,
+          limit: newLimit
+        }
+      },
+      undefined,
+      { shallow: true }
+    );
   };
 
   // Avoid a layout jump when reaching the last page with empty rows.
@@ -345,9 +355,6 @@ const CustomerList = () => {
   };
 
   useEffect(() => {
-    console.log('filters', filters);
-    console.log('route.query', route.query);
-    console.log('reload', reload);
     if (q) setSearchQuery(q);
     if (q) setClearSearch(true);
     if (limit) setRowsPerPage(limit);
@@ -502,6 +509,10 @@ const CustomerList = () => {
     }
   };
 
+  const refeshList = () => {
+    getCustomers(0, q ? q : '', limit);
+  };
+
   return (
     <>
       <Stack direction="row" flexWrap={'wrap'} alignItems={'center'} mb={5}>
@@ -566,8 +577,31 @@ const CustomerList = () => {
             }}
           />
         </Box>
+
         <Box ml="auto">
           <Stack direction={'row'} alignItems={'center'} gap={3}>
+            <Box>
+              <Button variant="outlined" onClick={refeshList}>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 24 24"
+                  style={{ marginRight: '8px' }}>
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <g
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2">
+                    <path d="M19.933 13.041a8 8 0 1 1-9.925-8.788c3.899-1 7.935 1.007 9.425 4.747" />
+                    <path d="M20 4v5h-5" />
+                  </g>
+                </svg>
+                <Translations text="COMMON.REFRESH" />
+              </Button>
+            </Box>
             <Box>
               {Object.keys(filters).length > 0 && (
                 <Stack direction="row" alignItems="center" gap={3}>
@@ -650,7 +684,20 @@ const CustomerList = () => {
             </Box>
             <Box>
               <Button variant="outlined" onClick={openFilterSideBar}>
-                <Icon icon="clarity:filter-line" style={{ marginRight: '8px' }} />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width={18}
+                  height={18}
+                  viewBox="0 0 36 36"
+                  style={{ marginRight: '8px' }}>
+                  <path d="M0 0h36v36H0z" fill="none" />
+                  <path
+                    fill="currentColor"
+                    d="M33 4H3a1 1 0 0 0-1 1v1.67a1.8 1.8 0 0 0 .53 1.27L14 19.58v10.2l2 .76V19a1 1 0 0 0-.29-.71L4 6.59V6h28v.61L20.33 18.29A1 1 0 0 0 20 19v13.21l2 .79V19.5L33.47 8A1.8 1.8 0 0 0 34 6.7V5a1 1 0 0 0-1-1"
+                    class="clr-i-outline clr-i-outline-path-1"
+                  />
+                  <path fill="none" d="M0 0h36v36H0z" />
+                </svg>
                 Filters{' '}
                 {Object.values(filters).length > 0 ? `(${Object.values(filters).length})` : ''}
               </Button>
@@ -659,8 +706,8 @@ const CustomerList = () => {
               <Button variant="outlined" onClick={handleopendSideBar}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width={20}
-                  height={20}
+                  width={18}
+                  height={18}
                   viewBox="0 0 16 16"
                   style={{ marginRight: '5px' }}>
                   <path

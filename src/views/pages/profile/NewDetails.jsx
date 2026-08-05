@@ -6,6 +6,7 @@ import {
   Container,
   FormControl,
   IconButton,
+  Skeleton,
   Stack,
   TextField,
   Typography
@@ -625,14 +626,18 @@ const NewDetails = ({
         {/* Navigation                                                      */}
         {/* --------------------------------------------------------------- */}
 
-        <PartnerNavigation
-          tabs={visibleTabs}
-          currentTab={currentTab}
-          open={openMenu}
-          onOpen={() => setOpenMenu(true)}
-          onClose={() => setOpenMenu(false)}
-          onChange={handleTabChange}
-        />
+        {loading ? (
+          <TabNavigationSkeleton />
+        ) : (
+          <PartnerNavigation
+            tabs={visibleTabs}
+            currentTab={currentTab}
+            open={openMenu}
+            onOpen={() => setOpenMenu(true)}
+            onClose={() => setOpenMenu(false)}
+            onChange={handleTabChange}
+          />
+        )}
 
         {/* --------------------------------------------------------------- */}
         {/* Content                                                         */}
@@ -705,3 +710,52 @@ const NewDetails = ({
 };
 
 export default NewDetails;
+const TabNavigationSkeleton = () => (
+  <Stack spacing={2}>
+    {[1, 2, 3, 4, 5, 6].map((item) => (
+      <Skeleton key={item} variant="rounded" width={120} height={28} />
+    ))}
+  </Stack>
+);
+
+const TabContentSkeleton = () => {
+  return (
+    <Box>
+      {/* Header */}
+      <Stack direction="row" alignItems="center" gap={2} mb={4}>
+        <Skeleton variant="circular" width={64} height={64} />
+
+        <Box sx={{ flex: 1 }}>
+          <Skeleton variant="text" width="30%" height={32} />
+          <Skeleton variant="text" width="20%" height={22} />
+        </Box>
+      </Stack>
+
+      {/* Section title */}
+      <Skeleton variant="text" width="25%" height={30} sx={{ mb: 2 }} />
+
+      {/* Form / content rows */}
+      <Stack spacing={3}>
+        {[1, 2, 3, 4].map((item) => (
+          <Stack
+            key={item}
+            direction={{
+              xs: 'column',
+              md: 'row'
+            }}
+            spacing={3}>
+            <Box sx={{ flex: 1 }}>
+              <Skeleton variant="text" width="30%" height={20} />
+              <Skeleton variant="rounded" width="100%" height={42} sx={{ mt: 0.5 }} />
+            </Box>
+
+            <Box sx={{ flex: 1 }}>
+              <Skeleton variant="text" width="30%" height={20} />
+              <Skeleton variant="rounded" width="100%" height={42} sx={{ mt: 0.5 }} />
+            </Box>
+          </Stack>
+        ))}
+      </Stack>
+    </Box>
+  );
+};

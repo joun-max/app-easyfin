@@ -282,7 +282,9 @@
     "UNTERSCHRIEBENER_VERTRAG": "Signed Contract",
     "TEILZAHLUNG_PROVISION": "Partial Commission Payment",
     "ERFOLGREICHER_ABSCHLUSS": "Successful Completion",
-    "ANTRAG_ERFOLGLOS": "Application Unsuccessful"
+    "ANTRAG_ERFOLGLOS": "Application Unsuccessful",
+    "IMPORT_MESSAGE_1": "This case has no applicant data. Please check the case in europace and try again.",
+    "IMPORT_MESSAGE_2": "To import the case, the first applicant must have a name and email address."
   },
   "INVITES": {
     "EDIT": "Edit",

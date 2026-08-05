@@ -80,7 +80,7 @@ const List = ({ filters, reload, setReload }) => {
     return () => {
       debouncedGetLeads.cancel();
     };
-  }, [q, page, memoizedFilters, limit, route.query]);
+  }, [q, page, memoizedFilters, limit, route.query, reload]);
 
   useEffect(() => {
     setPage(0);
@@ -100,13 +100,18 @@ const List = ({ filters, reload, setReload }) => {
   //   setPage(0);
   // };
   const handleChangeRowsPerPage = (event) => {
-    // setCachedPages({});
-    setRowsPerPage(parseInt(event.target.value));
+    const limit = parseInt(event.target.value, 10);
+
+    setRowsPerPage(limit);
     setPage(0);
 
-    let path = route.pathname;
-    let query = route.query;
-    route.push(path, { query: { ...query, limit: parseInt(event.target.value) } });
+    route.push({
+      pathname: route.pathname,
+      query: {
+        ...route.query,
+        limit
+      }
+    });
   };
 
   return (

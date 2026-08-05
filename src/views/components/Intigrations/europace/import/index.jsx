@@ -428,9 +428,35 @@ const ImportPreview = ({
     }
   }, []);
 
+  if (
+    !newData?.households?.['0']?.applicants?.firstApplicant?.personData?.person?.firstName ||
+    !newData?.households?.['0']?.applicants?.firstApplicant?.contactInfo?.email
+  ) {
+    return (
+      <>
+        <Stack direction="row" justifyContent="center" alignItems="center" mt={5}>
+          <Typography as="p" variant="h6" color="error">
+            This case has no applicant data. Please check the case in europace and try again.
+            <br /> To import the case, the first applicant must have a name and email address.
+          </Typography>
+        </Stack>
+        <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
+          <Button
+            variant="outlined"
+            size="small"
+            color="error"
+            onClick={() => {
+              setNext(false);
+              setLoading(false);
+            }}>
+            <Translations text="COMMON.CANCEL" />
+          </Button>
+        </Stack>
+      </>
+    );
+  }
   return (
     <>
-      {console.log(relation)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
@@ -443,7 +469,13 @@ const ImportPreview = ({
               border="1px solid #c7c4c4"
               borderRadius={1}
               p={1.9}
-              sx={{ display: 'flex', flex: 1, flexDirection: 'row', gap: 1, alignItems: 'center' }}>
+              sx={{
+                display: 'flex',
+                flex: 1,
+                flexDirection: 'row',
+                gap: 1,
+                alignItems: 'center'
+              }}>
               <Box>
                 <Icon icon="lets-icons:user-fill" width={22} />
               </Box>
