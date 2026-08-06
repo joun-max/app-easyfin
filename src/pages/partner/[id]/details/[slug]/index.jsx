@@ -48,6 +48,7 @@ function Index() {
   const [anchorEl, setAnchorEl] = React.useState({});
   const [ProfileNotFound, setProfileNotFound] = useState(false);
   const [reload, setReload] = useState(false);
+  const [appError, setAppError] = useState({});
 
   const handleActionClose = (id) => {
     setAnchorEl((prev) => ({ ...prev, [id]: null }));
@@ -109,6 +110,17 @@ function Index() {
         setProfileNotFound(false);
         setLoading(false);
       } else {
+        if (res && !res.success && res?.error?.code) {
+          if (res?.error?.code === 'NOT_FOUND' || res?.error?.code === 'USER_ROLE_NOT_FOUND') {
+            setAppError({ message: 'NOT_FOUND' });
+          }
+          if (res?.error?.code === 'INVALID_ID') {
+            setAppError({ message: 'INVALID_ID' });
+          }
+          if (res?.error?.code === 'PERMISSION_DENIED') {
+            setAppError({ message: 'PERMISSION_DENIED' });
+          }
+        }
         if (res && !res.success && res?.error?.code === 'NOT_FOUND') {
           setProfileNotFound(true);
           toast.error('Profile not found');
@@ -179,6 +191,33 @@ function Index() {
       setBLoading(false);
     }
   };
+
+  if (!loading && appError?.message) {
+    return (
+      <>
+        <Stack
+          direction="column"
+          sx={{ height: '80vh' }}
+          justifyContent={'center'}
+          alignItems="center"
+          gap={4}>
+          <Box>
+            <Image src={NotFound} alt="no-record" width="200" height="200" />
+          </Box>
+          <Typography variant="h6" mb={2}>
+            <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+          </Typography>
+          {appError?.message === 'PERMISSION_DENIED' && (
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.PERMISSION_ERROR" />
+            </Typography>
+          )}
+        </Stack>
+        <ToastContainer position="bottom-left" />
+      </>
+    );
+  }
+
   // return <RequestAcceptDetails id={id} />;
   if (!ProfileNotFound) {
     return (

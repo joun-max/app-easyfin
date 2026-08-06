@@ -18,6 +18,7 @@ this file.
 ### Changed
 
 - Permission ui for partner to check access.
+- Permission ui added on customer pages
 
 ---
 

@@ -169,7 +169,7 @@ function Overview(props) {
 
         dispatch(setLoading(false));
       } else {
-        if (profile.status === 409) {
+        if (profile.status === 409 || profile.status === 404 || profile.status === 400) {
           setCustomerNotFound(true);
         }
         dispatch(setLoading(false));

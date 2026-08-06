@@ -16,9 +16,10 @@ import {
   CircularProgress,
   FormControl,
   Select,
-  FormLabel
+  FormLabel,
+  Stack
 } from '@mui/material';
-
+import NoRecord from '@/images/NoRecord.jpg';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 import Translations from '@/layouts/components/Translations';
@@ -33,13 +34,18 @@ function index(props) {
   const [loading, setLoading] = useState(true);
   const [apiError, setApiError] = useState(false);
   const [customerDetails, setCustomerDetails] = useState(null);
+  const [customerNotFound, setCustomerNotFound] = useState(false);
+
   const getCustomerDetails = async () => {
+    debugger;
     try {
       let res = await CustomerDetails(customerId);
       if (res && res.success) {
-        console.log('res?.data?.profile', res?.data?.profile);
         setCustomerDetails(res?.data?.profile);
       } else {
+        if (res.status === 409 || res.status === 404 || res.status === 400) {
+          setCustomerNotFound(true);
+        }
         setApiError(true);
       }
     } catch (error) {
@@ -70,6 +76,24 @@ function index(props) {
   useEffect(() => {
     getCustomerDetails();
   }, []);
+
+  if (customerNotFound) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Typography variant="h6">
+          <Translations text="CUSTOMERS.CUSTOMER_NOT_FOUND" />
+        </Typography>
+      </Stack>
+    );
+  }
 
   return (
     <>
