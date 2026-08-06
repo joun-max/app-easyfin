@@ -365,6 +365,9 @@
   },
   "APPLICANT_FORM": {
     "INVALID_ID_PAGE": "The requested application could not be found",
+    "PERMISSION_ERROR": "You do not have permission to view this application",
+    "INVALID_LEAD_PAGE": "The requested application could not be found",
+    "PERMISSION_LEAD_ERROR": "You do not have permission to view this application",
     "INVALID_ID_PARTNER": "The requested partner could not be found",
     "BASIC_INFORMATION": "Basic information",
     "SALUTATION": "Salutation",

@@ -4,6 +4,7 @@ import CustomerLayout from '@/views/layouts/CustomerLayout';
 import { Icon } from '@iconify/react';
 import Dcard from '@/views/components/Cards/Dcard';
 import Translations from '@/layouts/components/Translations';
+import NoRecord from '@/images/NoRecord.jpg';
 
 import {
   Stack,

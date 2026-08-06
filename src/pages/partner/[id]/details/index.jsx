@@ -121,6 +121,8 @@ function Index({ role }) {
     } catch (error) {
       toast.error('Somthing went wrong!');
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -179,6 +181,20 @@ function Index({ role }) {
       setBLoading(false);
     }
   };
+
+  if (loading) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <CircularProgress />
+      </Stack>
+    );
+  }
+
   // return <RequestAcceptDetails id={id} />;
   if (!ProfileNotFound) {
     return (
@@ -371,19 +387,22 @@ function Index({ role }) {
     );
   } else {
     return (
-      <Stack
-        direction="column"
-        sx={{ height: '80vh' }}
-        justifyContent={'center'}
-        alignItems="center"
-        gap={4}>
-        <Box>
-          <Image src={NotFound} alt="no-record" width="200" height="200" />
-        </Box>
-        <Typography variant="h6">
-          <Translations text="APPLICANT_FORM.INVALID_ID_PARTNER" />
-        </Typography>
-      </Stack>
+      <>
+        <Stack
+          direction="column"
+          sx={{ height: '80vh' }}
+          justifyContent={'center'}
+          alignItems="center"
+          gap={4}>
+          <Box>
+            <Image src={NotFound} alt="no-record" width="200" height="200" />
+          </Box>
+          <Typography variant="h6">
+            <Translations text="APPLICANT_FORM.INVALID_ID_PARTNER" />
+          </Typography>
+        </Stack>
+        <ToastContainer position="bottom-left" />
+      </>
     );
   }
 }

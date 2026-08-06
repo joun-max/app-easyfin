@@ -308,7 +308,7 @@ function Applicant2({ collectData, LoanCustmerId }) {
       applicantData?.households?.[0]?.applicants?.secondApplicant &&
       Object.keys(applicantData?.households?.[0]?.applicants?.secondApplicant).length > 0
         ? applicantData?.households?.[0]?.applicants?.secondApplicant
-        : FormInitialstate.applicant,
+          : FormInitialstate.applicant,
     // enableReinitialize: true,
     onSubmit: (values) => {
       let ranDomId;

@@ -4,6 +4,8 @@ import { set } from 'lodash';
 const documentSlice = createSlice({
   name: 'documents',
   initialState: {
+    easyDocLoading: true,
+    easyDocsError: {},
     uploadedDocument: [],
     pageDocuments: [],
     archiveDocuments: [],
@@ -33,6 +35,12 @@ const documentSlice = createSlice({
     addNewSlot: null
   },
   reducers: {
+    setEasyDocLoading: (state, action) => {
+      state.easyDocLoading = action.payload;
+    },
+    setEasyDocsError: (state, action) => {
+      state.easyDocsError = action.payload;
+    },
     setCustomerDetails: (state, action) => {
       state.customerDetails = action.payload;
     },
@@ -115,6 +123,8 @@ const documentSlice = createSlice({
 });
 
 export const {
+  setEasyDocLoading,
+  setEasyDocsError,
   setUploadLoading,
   setFetchLoading,
   setParticipantLoading,

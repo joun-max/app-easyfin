@@ -133,7 +133,7 @@ function LoanApplication({ id }) {
   const [LoanCustmerId, setLoanCustomerId] = useState(null);
   const [loanBasicInfo, setLoanBasicInfo] = useState({});
   const [notes, setNotes] = useState(null);
-  const [appError, setAppError] = useState(false);
+  const [appError, setAppError] = useState({});
 
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
@@ -264,10 +264,13 @@ function LoanApplication({ id }) {
           } else {
             if (res && !res.success && res?.data?.error?.code) {
               if (res?.data?.error?.code === 'INVALID_ID') {
-                setAppError(true);
+                setAppError({ message: 'INVALID_ID' });
               }
               if (res?.data?.error?.code === 'NOT_FOUND') {
-                setAppError(true);
+                setAppError({ message: 'NOT_FOUND' });
+              }
+              if (res?.data?.error?.code === 'PERMISSION_DENIED') {
+                setAppError({ message: 'PERMISSION_DENIED' });
               }
             }
             if (res?.error?.code === 'NOT_FOUND') {
@@ -287,7 +290,9 @@ function LoanApplication({ id }) {
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      setTimeout(() => {
+        setLoading(false);
+      }, 500);
     }
   };
 
@@ -494,11 +499,7 @@ function LoanApplication({ id }) {
 
   useEffect(() => {
     if (submitForms) {
-      let perConf = JSON.parse(localStorage.getItem('applicationData'));
-      // var changesData = diff(applicantData, perConf);
-      // var changesData = diff(perConf, applicantData);
       var changesData = applicantData;
-      // var changesData1 = getChangedValues(applicantData, perConf);
     }
 
     if (submitForms && Object.keys(changesData).length > 0) {
@@ -615,7 +616,7 @@ function LoanApplication({ id }) {
     );
   }
 
-  if (!loading && appError) {
+  if (!loading && appError?.message) {
     return (
       <Stack
         direction="column"
@@ -626,9 +627,16 @@ function LoanApplication({ id }) {
         <Box>
           <Image src={NoRecord} alt="no-record" width="200" height="200" />
         </Box>
-        <Typography variant="h6">
-          <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
-        </Typography>
+        <Box>
+          <Typography variant="h6">
+            <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+          </Typography>
+          {appError?.message === 'PERMISSION_DENIED' && (
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.PERMISSION_ERROR" />
+            </Typography>
+          )}
+        </Box>
       </Stack>
     );
   }

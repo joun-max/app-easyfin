@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.56\] - 2026-08-06
+
+### Changed
+
+- Permission ui for partner to check access.
+
+---
+
 ## \[1.0.55\] - 2026-08-04
 
 ### Changed
@@ -20,18 +28,16 @@ this file.
 - Refresh button added on all list components to re-fetch api.
 - import withot any required data restricted.
 - easydocs zip download disabled if not documnet avialble
--
-
-------------
-
+- ***
 
 ### Changed
 
 - Activity section on partner profile added.
-- Tooltipadded on created at 
+- Tooltipadded on created at
 - search restriction upto 3 characters.
 
 ---
+
 ## \[1.0.54\] - 2026-07-31
 
 ### Changed

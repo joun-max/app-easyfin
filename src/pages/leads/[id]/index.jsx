@@ -20,9 +20,12 @@ import BaufiSmart from '@/views/pages/lead/BaufiSmart';
 import ErrorBoundary from '@/services/ErrorBoundary';
 import Project from '@/views/pages/lead/Project';
 import EasyCredit from '@/views/pages/lead/EasyCredit';
+import NoRecord from '@/images/NoRecord.jpg';
+import Image from 'next/image';
 
 const LeadDetails = () => {
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState({});
   const [details, setDetails] = useState(null);
   const route = useRouter();
   const { id } = route.query;
@@ -33,6 +36,17 @@ const LeadDetails = () => {
       if (res && res.success) {
         setDetails(res?.data);
       } else {
+        if (res && !res.success && res?.data?.error?.code) {
+          if (res?.data?.error?.code === 'INVALID_ID') {
+            setError({ message: 'INVALID_ID' });
+          }
+          if (res?.data?.error?.code === 'NOT_FOUND') {
+            setError({ message: 'NOT_FOUND' });
+          }
+          if (res?.data?.error?.code === 'PERMISSION_DENIED') {
+            setError({ message: 'PERMISSION_DENIED' });
+          }
+        }
         if (res && !res.success && res?.response?.data?.error) {
           toast.error(res?.response?.data?.error?.message);
         } else {
@@ -179,6 +193,26 @@ const LeadDetails = () => {
           </Button>
         </Box>
       </Stack>
+
+      {!loading && error?.message && (
+        <Stack
+          direction="column"
+          justifyContent={'center'}
+          alignItems={'center'}
+          sx={{ height: '65vh' }}>
+          <Box>
+            <Image src={NoRecord} alt="no-record" width="200" height="200" />
+          </Box>
+          <Typography variant="h6" mb={2}>
+            <Translations text="APPLICANT_FORM.INVALID_LEAD_PAGE" />
+          </Typography>
+          {error?.message === 'PERMISSION_DENIED' && (
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.PERMISSION_LEAD_ERROR" />
+            </Typography>
+          )}
+        </Stack>
+      )}
 
       {!loading && details && (
         <Box mb={10}>

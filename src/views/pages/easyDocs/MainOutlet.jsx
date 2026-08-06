@@ -7,9 +7,13 @@ import { savedOffer } from '@/services/api/private';
 import { useParams, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 import { fetchBankDocumentsList } from '@/services/api';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setActiveCustomerDocument } from '@/redux/slices/documentSlice';
 import OutletBody from './template/OutletBody';
+
+import NoRecord from '@/images/NoRecord.jpg';
+import Image from 'next/image';
+import Translations from '@/layouts/components/Translations';
 
 function MainOutlet() {
   const router = useRouter();
@@ -24,6 +28,8 @@ function MainOutlet() {
   const [offerLoading, setOfferLoading] = useState(false);
   const [viewSwitch, setViewSwitch] = useState('easyDocs'); // [easyDocs,archive]
   const dispatch = useDispatch();
+  const easyDocLoading = useSelector((state) => state.document.easyDocLoading);
+  const easyDocsError = useSelector((state) => state.document.easyDocsError);
 
   const handleViewSwitch = (t) => {
     dispatch(setActiveCustomerDocument(null));
@@ -57,6 +63,59 @@ function MainOutlet() {
   useEffect(() => {
     getSavedOffers();
   }, [router]);
+
+  if (!easyDocLoading && Object.keys(easyDocsError).length > 0) {
+    return (
+      <>
+        <Stack
+          direction="column"
+          sx={{ height: '80vh' }}
+          justifyContent={'center'}
+          alignItems="center"
+          gap={4}>
+          <Box>
+            <Image src={NoRecord} alt="no-record" width="200" height="200" />
+          </Box>
+          <Box>
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+            </Typography>
+            {easyDocsError?.message === 'PERMISSION_DENIED' && (
+              <Typography variant="h6">
+                <Translations text="APPLICANT_FORM.PERMISSION_ERROR" />
+              </Typography>
+            )}
+          </Box>
+        </Stack>
+        <ToastContainer position="bottom-left" />
+      </>
+    );
+  }
+
+  if (!easyDocLoading && Object.keys(easyDocsError).length > 0) {
+    return (
+      <Stack
+        direction="column"
+        sx={{ height: '80vh' }}
+        justifyContent={'center'}
+        alignItems="center"
+        gap={4}>
+        <Box>
+          <Image src={NoRecord} alt="no-record" width="200" height="200" />
+        </Box>
+        <Box>
+          <Typography variant="h6">
+            <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+          </Typography>
+          {easyDocsError?.message === 'PERMISSION_DENIED' && (
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.PERMISSION_ERROR" />
+            </Typography>
+          )}
+        </Box>
+      </Stack>
+    );
+  }
 
   return (
     <>

@@ -22,7 +22,8 @@ import {
   Menu,
   MenuItem,
   Stack,
-  Typography
+  Typography,
+  CircularProgress
 } from '@mui/material';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -31,7 +32,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import Image from 'next/image';
 
 function Index() {
-  const [loading, setLoading] = React.useState(false);
+  const [loading, setLoading] = React.useState(true);
   const [customer, setCustomer] = React.useState(null);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [exportSideBar, setExportSideBar] = React.useState(false);
@@ -49,7 +50,7 @@ function Index() {
   const [reload, setReload] = React.useState(false);
   const [easyCreditData, setEasyCreditData] = React.useState(null);
   const [formData, setFormData] = React.useState(null);
-  const [appError, setAppError] = React.useState(false);
+  const [appError, setAppError] = React.useState({});
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -119,15 +120,13 @@ function Index() {
           console.log('FAILED TO FETCH APPLICATION DATA', res);
           if (res && !res.success && res?.data?.error?.code) {
             if (res?.data?.error?.code === 'INVALID_ID') {
-              setAppError(true);
+              setAppError({ message: 'INVALID_ID' });
+            }
+            if (res?.data?.error?.code === 'PERMISSION_DENIED') {
+              setAppError({ message: 'PERMISSION_DENIED' });
             }
           }
           setLoading(false);
-
-          toast.error('Somthing went wrong', {
-            position: toast.POSITION.BOTTOM_LEFT
-          });
-          toast.error('Failed to get information');
         }
       }
     } catch (error) {
@@ -153,21 +152,29 @@ function Index() {
     );
   }
 
-  if (!loading && appError) {
+  if (!loading && appError?.message) {
     return (
-      <Stack
-        direction="column"
-        sx={{ height: '80vh' }}
-        justifyContent={'center'}
-        alignItems="center"
-        gap={4}>
-        <Box>
-          <Image src={NoRecord} alt="no-record" width="200" height="200" />
-        </Box>
-        <Typography variant="h6">
-          <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
-        </Typography>
-      </Stack>
+      <>
+        <Stack
+          direction="column"
+          sx={{ height: '80vh' }}
+          justifyContent={'center'}
+          alignItems="center"
+          gap={4}>
+          <Box>
+            <Image src={NoRecord} alt="no-record" width="200" height="200" />
+          </Box>
+          <Typography variant="h6" mb={2}>
+            <Translations text="APPLICANT_FORM.INVALID_ID_PAGE" />
+          </Typography>
+          {appError?.message === 'PERMISSION_DENIED' && (
+            <Typography variant="h6">
+              <Translations text="APPLICANT_FORM.PERMISSION_ERROR" />
+            </Typography>
+          )}
+        </Stack>
+        <ToastContainer position="bottom-left" />
+      </>
     );
   }
 

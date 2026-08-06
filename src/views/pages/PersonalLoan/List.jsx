@@ -1275,10 +1275,6 @@ const TableSkeleton = ({ rows = 15 }) => {
           </TableCell>
 
           <TableCell sx={{ padding: '8px 12px' }}>
-            <Skeleton animation="wave" variant="text" width={90} height={24} />
-          </TableCell>
-
-          <TableCell sx={{ padding: '8px 12px' }}>
             <Skeleton animation="wave" variant="text" width={100} height={24} />
           </TableCell>
 

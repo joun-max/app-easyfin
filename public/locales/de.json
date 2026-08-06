@@ -298,8 +298,8 @@
     "TEILZAHLUNG_PROVISION": "Teilzahlung Provision",
     "ERFOLGREICHER_ABSCHLUSS": "Erfolgreicher Abschluss",
     "ANTRAG_ERFOLGLOS": "Antrag Erfolglos",
-    "IMPORT_MESSAGE_1":"Zu diesem Fall liegen keine Antragstellerdaten vor. Bitte überprüfen Sie den Fall in Europace und versuchen Sie es erneut.",
-    "IMPORT_MESSAGE_2":"Um den Fall zu importieren, müssen für den ersten Antragsteller ein Name und eine E-Mail-Adresse angegeben sein."
+    "IMPORT_MESSAGE_1": "Zu diesem Fall liegen keine Antragstellerdaten vor. Bitte überprüfen Sie den Fall in Europace und versuchen Sie es erneut.",
+    "IMPORT_MESSAGE_2": "Um den Fall zu importieren, müssen für den ersten Antragsteller ein Name und eine E-Mail-Adresse angegeben sein."
   },
   "COMPANY_FORM_OPTIONS": {
     "OPTION1": "Einzelunternehmen",
@@ -364,6 +364,9 @@
   },
   "APPLICANT_FORM": {
     "INVALID_ID_PAGE": "Die angeforderte Bewerbung wurde nicht gefunden",
+    "PERMISSION_ERROR": "Sie haben keine Berechtigung, diese Anwendung anzuzeigen.",
+    "INVALID_LEAD_PAGE": "Der angeforderte Lead konnte nicht gefunden werden",
+    "PERMISSION_LEAD_ERROR": "Sie haben keine Berechtigung, diesen Lead anzuzeigen",
     "INVALID_ID_PARTNER": "Der angeforderte Partner konnte nicht gefunden werden.",
     "BASIC_INFORMATION": "Basis Informationen",
     "SALUTATION": "Anrede",
