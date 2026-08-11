@@ -1099,7 +1099,14 @@
     "APPLICANT_NOTE_DESCRIPTION": "You can select an existing customer or create a new customer to add them as an applicant",
     "SELECT_CUSTOMER": "Select Customer",
     "OR": "Or",
-    "CREATE_NEW_CUSTOMER": "Create New Customer"
+    "CREATE_NEW_CUSTOMER": "Create New Customer",
+    "DOCUMENTS": {
+      "DOCUMENT_NAME": "Document name",
+      "TYPE": "Type",
+      "SIZE": "Size",
+      "CREATED": "Created",
+      "ACTIONS": "Action"
+    }
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Self-disclosure",

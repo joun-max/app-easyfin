@@ -1098,7 +1098,14 @@
     "APPLICANT_NOTE_DESCRIPTION": "Sie können einen bestehenden Kunden auswählen oder einen neuen Kunden anlegen, um ihn als Antragsteller hinzuzufügen",
     "SELECT_CUSTOMER": "Kunde auswählen",
     "OR": "Oder",
-    "CREATE_NEW_CUSTOMER": "Neuen Kunden anlegen"
+    "CREATE_NEW_CUSTOMER": "Neuen Kunden anlegen",
+    "DOCUMENTS":{
+      "DOCUMENT_NAME":"Dokumentname",
+      "TYPE":"Typ",
+      "SIZE":"Größe",
+      "CREATED":"Erstellen",
+      "ACTIONS":"Aktion"
+    }
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Selbstauskunft",
