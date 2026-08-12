@@ -57,6 +57,49 @@ const ActivityTemplate = ({
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.CREATED_LOAN_APPLICATION" />{' '}
               <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
+              {metaData?.lead?._id ? (
+                <>
+                  <Translations text="ACTIVITY.VIA_LEAD" />{' '}
+                  <Link href={`/leads/${metaData?.lead?._id}`}>#{metaData?.lead?.leadId}</Link>
+                </>
+              ) : (
+                ''
+              )}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    } else if (eventType === EventTypeEnum.EC_CREATED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {metaData?.lead?._id ? 'Lead ' : ''}
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.CREATED_EC_APPLICATION" />{' '}
+              <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
+              {metaData?.lead?._id ? (
+                <>
+                  <Translations text="ACTIVITY.VIA_LEAD" />{' '}
+                  <Link href={`/leads/${metaData?.lead?._id}`}>#{metaData?.lead?.leadId}</Link>
+                </>
+              ) : (
+                ''
+              )}
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -287,6 +330,35 @@ const ActivityTemplate = ({
               sx={{ display: 'inline !important' }}>
               <Translations text="ACTIVITY.EXPORTED_LOAN_APP_EP2" />{' '}
               <Link href={`/easybaufi/${moduleId}`}>#{metaData?.caseId}</Link>
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    } else if (eventType === EventTypeEnum.IMPORT_FROM_EP2_FAILED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            {metaData?.firstName && (
+              <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+                {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}
+              </Link>
+            )}
+
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.IMPORTED_EP2_FAILED" />{' '}
+              {metaData?.EP2CaesId ? `#${metaData?.EP2CaesId}` : ''}
             </Typography>
           </Typography>
           <Tooltip placement="top" title={toolTipDate}>
@@ -1356,6 +1428,63 @@ const ActivityTemplate = ({
               {createdAt}
             </Typography>
           </Tooltip>
+        </>
+      );
+    }
+  }
+
+  if (modelType === 'LEAD') {
+    if (eventType === EventTypeEnum.LEAD_CREATED) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Typography as="p" variant="label1">
+            <Link href={link} style={{ marginRight: '8px', textDecoration: 'underline' }}>
+              {metaData?.firstName ?? ''} {metaData?.lastName ?? ''}{' '}
+              {!metaData?.firstName && (metaData?.name || '')}
+            </Link>
+            <Typography
+              as="span"
+              variant="label2"
+              fontWeight={400}
+              sx={{ display: 'inline !important' }}>
+              <Translations text="ACTIVITY.LEADE_GENERATED" />{' '}
+              {metaData?.leadType && (
+                <Typography as="span" variant="label2" sx={{ display: 'inline !important' }}>
+                  {metaData?.leadType}{' '}
+                  <Link href={`/leads/${metaData?._id}`}>
+                    <Typography as="span" variant="label2" color={'primary'}>
+                      #{metaData?.leadId}
+                    </Typography>
+                  </Link>
+                </Typography>
+              )}
+            </Typography>
+          </Typography>
+          <Tooltip placement="top" title={toolTipDate}>
+            <Typography as="p" variant="subtitle2" mt={2} sx={{ width: 'fit-content' }}>
+              {createdAt}
+            </Typography>
+          </Tooltip>
+        </>
+      );
+    }
+    if (eventType === EventTypeEnum.CONVERTED_CUSTOMER) {
+      return (
+        <>
+          <Typography as="p" variant="h6" mb={2}>
+            {EventTypeName[eventType]}
+          </Typography>
+          <Created
+            partnerLink={link}
+            customerLink={`/customers/${moduleId}/overview`}
+            name={`${metaData?.firstName ?? ''} ${metaData?.lastName ?? ''}`}
+            createdAt={createdAt}
+            toolTipDate={toolTipDate}
+            metaData={metaData}
+          />
         </>
       );
     }

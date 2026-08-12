@@ -13,10 +13,11 @@ import {
   TextField,
   FormControl
 } from '@mui/material';
-import dayjs from 'dayjs';
+// import dayjs from 'dayjs';
 import { useState } from 'react';
+import moment from '@/utils/momentWithLocale';
 
-const formatDate = (date) => (date ? dayjs(date).format('DD.MM.YYYY') : '-');
+const formatDate = (date) => (date ? moment(date).format('DD.MM.YYYY') : '-');
 
 const LabelValue = ({ label, value }) => (
   <Grid item xs={12} sm={6} md={4}>

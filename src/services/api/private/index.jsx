@@ -418,7 +418,7 @@ export const InviteCustomerApi = (data) => {
  *
  */
 
-export const CreateLoanApplicationApi = (id, data) => {
+export const CreateLoanApplicationApi = (id, data, leadId) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
@@ -426,7 +426,7 @@ export const CreateLoanApplicationApi = (id, data) => {
     }
   };
   return api
-    .post(`${configs.api}/customers/${id}/create-loan-application`, data, options)
+    .post(`${configs.api}/customers/${id}/create-loan-application`, { ...data, leadId }, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };

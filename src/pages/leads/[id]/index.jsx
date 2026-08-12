@@ -87,7 +87,7 @@ const LeadDetails = () => {
   };
 
   const addLoanapp = async (data, customerId, rawData = null) => {
-    CreateLoanApplicationApi(customerId, data)
+    CreateLoanApplicationApi(customerId, data, id)
       .then(async (res) => {
         if (res && res.success) {
           console.log(res);
@@ -120,7 +120,8 @@ const LeadDetails = () => {
     try {
       let sentData = {
         ...data,
-        customerId: customerId
+        customerId: customerId,
+        leadId: id
       };
       CreateEasyCreditLoanApi(sentData)
         .then(async (res) => {

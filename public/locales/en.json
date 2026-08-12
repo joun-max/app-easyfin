@@ -957,7 +957,9 @@
     "UPDATED_LOAN_APPLICATION": "updated loan application",
     "DELETE_LOAN_APPLICATION": "deleted loan application",
     "CREATED_LOAN_APPLICATION": "created loan application",
+    "CREATED_EC_APPLICATION": "created EasyCredit application",
     "IMPORTED_EP2": "imported loan application from europace2",
+    "IMPORTED_EP2_FAILED": "failed to import loan application from europace2",
     "ARCHIVE_APPLICATION": "archived loan application",
     "STATUS_CHANGE": "changed loan application status of",
     "FROM": "from",
@@ -1011,7 +1013,9 @@
     "DOCUMENT_DOWNLOAD_STARTED": " initiated the download of the Elterngeldbescheid document from the Antragsteller category",
     "DOCUMENT_DOWNLOAD_SUCCESS": " successfully downloaded the Elterngeldbescheid document from the Antragsteller category",
     "DOCUMENT_DOWNLOAD_FAILED": " failed to download the Elterngeldbescheid document from the Antragsteller category",
-    "UPLOAD_FAILED": " failed to upload a document"
+    "UPLOAD_FAILED": " failed to upload a document",
+    "LEADE_GENERATED": "Lead generated of type",
+    "VIA_LEAD":" via lead"
   },
   "NOT_EXPORTED_YET": "The loan application has not yet been exported to the Europace pools",
   "SETTINGS": {
@@ -1628,6 +1632,12 @@
     }
   },
   "LEADS": {
+    "LEAD_ID": "Lead Id",
+    "CUSTOMER_NAME": "Customer name",
+    "TYPE": "Type",
+    "PARTNER": "Partner",
+    "CREATED": "Created",
+    "ACTIONS": "Actions",
     "HAUSKAUF_DETAILS": {
       "TITLE": "House purchase",
       "SOURCE": "Source",

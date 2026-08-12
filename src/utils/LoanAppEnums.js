@@ -4255,7 +4255,14 @@ export const EventTypeEnum = {
   UPDATED: 'UPDATED',
   DELETED: 'DELETED',
   ARCHIVED: 'ARCHIVED',
+  EC_CREATED: 'EC_CREATED',
+  EC_CREATED_FROM_EP2: 'EC_CREATED_FROM_EP2',
+  EC_STATUS_CHANGED: 'EC_STATUS_CHANGED',
+  EC_EXPORTED: 'EC_EXPORTED',
+  EC_UPDATED: 'EC_UPDATED',
+  EC_DELETED: 'EC_DELETED',
   CREATED_FROM_EP2: 'CREATED_FROM_EP2',
+  IMPORT_FROM_EP2_FAILED: 'IMPORT_FROM_EP2_FAILED',
   STATUS_CHANGED: 'STATUS_CHANGED',
   EXPORTED: 'EXPORTED',
   INVITED: 'INVITED',
@@ -4323,7 +4330,12 @@ export const EventTypeEnum = {
   WEBHOOK_DELETED: 'WEBHOOK_DELETED',
   WEBHOOK_DELETED_FAILED: 'WEBHOOK_DELETED_FAILED',
   DATA_SENT_WEBHOOK: 'DATA_SEND_WEBHOOK',
-  DATA_SENT_WEBHOOK_FAILED: 'DATA_SEND_WEBHOOK_FAILED'
+  DATA_SENT_WEBHOOK_FAILED: 'DATA_SEND_WEBHOOK_FAILED',
+  LEAD_CREATED: 'LEAD_CREATED',
+  CONVERTED_CUSTOMER: 'CONVERTED_CUSTOMER',
+  CONVERTED_APPLICATION: 'CONVERTED_APPLICATION',
+  LEAD_REJECTED: 'LEAD_REJECTED',
+  LEAD_REMOVED: 'LEAD_REMOVED'
 };
 
 export const EventTypeName = {
@@ -4331,7 +4343,14 @@ export const EventTypeName = {
   UPDATED: 'Updated',
   DELETED: 'Deleted',
   ARCHIVED: 'Archived',
+  EC_CREATED: 'Easykredit created',
+  EC_CREATED_FROM_EP2: 'Easykredit import from EP2',
+  EC_STATUS_CHANGED: 'Easykredit status changed',
+  EC_EXPORTED: 'Easykredit exported',
+  EC_UPDATED: 'Easykredit updated',
+  EC_DELETED: 'Easykredit deleted',
   CREATED_FROM_EP2: 'Imported loan application',
+  IMPORT_FROM_EP2_FAILED: 'Failed Import Ep2',
   STATUS_CHANGED: 'Status changed',
   EXPORTED: 'Exported',
   INVITED: 'Invited',
@@ -4396,7 +4415,12 @@ export const EventTypeName = {
   WEBHOOK_ADDED_FAILED: 'Webhook creation failed',
   WEBHOOK_DELETED: 'Webhook deleted',
   WEBHOOK_DELETED_FAILED: 'Webhook deletion failed',
-  DATA_SENT_WEBHOOK: 'Data sent webhook'
+  DATA_SENT_WEBHOOK: 'Data sent webhook',
+  LEAD_CREATED: 'Lead generated',
+  CONVERTED_CUSTOMER: 'Lead Customer convert',
+  CONVERTED_APPLICATION: 'Lead Application convert',
+  LEAD_REJECTED: 'Lead Rejected',
+  LEAD_REMOVED: 'Lead Removed'
 };
 
 export const industriesMHBEnum = {

@@ -24,7 +24,15 @@ const Created = ({ partnerLink, customerLink, name, createdAt, metaData, toolTip
             {metaData?.name && metaData?.name !== 'undefined undefined' && (
               <span style={{ fontWeight: 500 }}>{metaData?.name}</span>
             )}
-          </Link>
+          </Link>{' '}
+          {metaData?.leadId ? (
+            <>
+              <Translations text="ACTIVITY.VIA_LEAD" />{' '}
+              <Link href={`/leads/${metaData?._id}`}>#{metaData?.leadId}</Link>
+            </>
+          ) : (
+            ''
+          )}
         </Typography>
       </Typography>
       <Tooltip placement="top" title={toolTipDate}>

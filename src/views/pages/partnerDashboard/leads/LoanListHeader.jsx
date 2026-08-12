@@ -36,6 +36,7 @@ import LocalServices from '@/services/LocalServices';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import BulkImport from '@/views/components/Intigrations/europace/BulkImport';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -390,7 +391,7 @@ const LoanListHeader = (props) => {
           </Stack>
         </Box>
       </Stack>
-      <Modal
+      {/* <Modal
         open={importOpen}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description">
@@ -402,7 +403,16 @@ const LoanListHeader = (props) => {
             setReload={props.setReload}
           />
         </Box>
-      </Modal>
+      </Modal> */}
+
+      <MuiDrawer open={importOpen} onClose={() => setImportOpen(false)}>
+        <EuropaseImport
+          close={handleImportClose}
+          integrations={intigrationAccounts}
+          reload={true}
+          setReload={props.setReload}
+        />
+      </MuiDrawer>
 
       <Drawer
         anchor="right"

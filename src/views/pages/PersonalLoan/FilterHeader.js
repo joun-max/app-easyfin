@@ -34,6 +34,7 @@ import Fade from '@mui/material/Fade';
 import Icon from 'src/@core/components/icon';
 import LocalServices from '@/services/LocalServices';
 import { LoanAppStagesEnum } from '@/utils/LoanAppEnums';
+import MuiDrawer from '@/views/components/Cards/MuiDrawer';
 const style1 = {
   position: 'absolute',
   top: '50%',
@@ -279,7 +280,7 @@ const FilterHeader = (props) => {
           </Stack>
         </Box>
       </Stack>
-      <Modal
+      {/* <Modal
         open={importOpen}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description">
@@ -292,7 +293,16 @@ const FilterHeader = (props) => {
             service="KREDIT_SMART"
           />
         </Box>
-      </Modal>
+      </Modal> */}
+      <MuiDrawer open={importOpen} onClose={() => setImportOpen(false)}>
+        <EuropaseImport
+          close={handleImportClose}
+          integrations={intigrationAccounts}
+          reload={true}
+          setReload={props.setReload}
+          service="KREDIT_SMART"
+        />
+      </MuiDrawer>
     </>
   );
 };

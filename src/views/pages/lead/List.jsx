@@ -27,7 +27,7 @@ import { useRouter } from 'next/router';
 import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 import { CustomeToolTip } from '@/@core/components/styledComponents';
 
-const columns = ['lead ID', 'type', 'Customer name', 'partner', 'createdAt', 'action'];
+const columns = ['LEAD_ID', 'TYPE', 'CUSTOMER_NAME', 'PARTNER', 'CREATED', 'ACTIONS'];
 
 const SkeletonRow = ({ columnCount }) => (
   <TableRow>
@@ -121,7 +121,9 @@ const List = ({ filters, reload, setReload }) => {
           <TableHead>
             <TableRow>
               {columns.map((col, i) => (
-                <TableCell key={i}>{col}</TableCell>
+                <TableCell key={i}>
+                  <Translations text={`LEADS.${col}`} />
+                </TableCell>
               ))}
             </TableRow>
           </TableHead>

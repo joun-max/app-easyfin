@@ -955,7 +955,9 @@
     "UPDATED_LOAN_APPLICATION": "aktualisierte kreditantrag",
     "DELETE_LOAN_APPLICATION": "gelöschter kreditantrag",
     "CREATED_LOAN_APPLICATION": "kreditantrag erstellt",
+    "CREATED_EC_APPLICATION": "EasyCredit erstellt",
     "IMPORTED_EP2": "importierter kreditantrag aus europace2",
+    "IMPORTED_EP2_FAILED": "Der Import des Kreditantrags aus Europace2 ist fehlgeschlagen.",
     "ARCHIVE_APPLICATION": "archivierter kreditantrag",
     "STATUS_CHANGE": "geänderter status des kreditantrags",
     "FROM": "von",
@@ -1010,7 +1012,9 @@
     "DOCUMENT_DOWNLOAD_STARTED": " hat den Download des Dokuments Elterngeldbescheid aus der Kategorie Antragsteller gestartet",
     "DOCUMENT_DOWNLOAD_SUCCESS": " das Dokument Elterngeldbescheid aus der Kategorie Antragsteller wurde erfolgreich heruntergeladen",
     "DOCUMENT_DOWNLOAD_FAILED": " das Dokument Elterngeldbescheid aus der Kategorie Antragsteller konnte nicht heruntergeladen werden",
-    "UPLOAD_FAILED": " das Hochladen eines Dokuments ist fehlgeschlagen"
+    "UPLOAD_FAILED": " das Hochladen eines Dokuments ist fehlgeschlagen",
+    "LEADE_GENERATED":"Generierte Leads vom Typ",
+    "VIA_LEAD": " Über lead"
   },
   "NOT_EXPORTED_YET": "Der Kreditantrag wurde noch nicht in die Europace-Pools exportiert.",
   "SETTINGS": {
@@ -1628,6 +1632,12 @@
     }
   },
   "LEADS": {
+    "LEAD_ID": "Lead-ID",
+    "CUSTOMER_NAME": "Kundenname",
+    "TYPE": "Typ",
+    "PARTNER": "Partner",
+    "CREATED": "Erstellt",
+    "ACTIONS": "Aktionen",
     "HAUSKAUF_DETAILS": {
       "TITLE": "Hauskauf",
       "SOURCE": "Quelle",

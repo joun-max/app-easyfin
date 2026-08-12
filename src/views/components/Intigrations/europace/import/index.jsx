@@ -42,6 +42,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import moment from '@/utils/momentWithLocale';
 import { RelationshipEnum, relationshipOptions } from '@/utils/LoanAppEnums';
+import CloseBtn from '@/views/components/atom/CloseBtn';
 
 function EuropaseImport({
   close,
@@ -183,7 +184,8 @@ function EuropaseImport({
           </Typography>
         </Box>
         <Box>
-          <IconButton onClick={close}>
+          <CloseBtn close={close} />
+          {/* <IconButton onClick={close}>
             <svg xmlns="http://www.w3.org/2000/svg" width={32} height={32} viewBox="0 0 24 24">
               <path
                 fill="currentColor"
@@ -192,18 +194,20 @@ function EuropaseImport({
                 fill="currentColor"
                 d="m13.537 12l3.855-3.855a1.091 1.091 0 0 0-1.542-1.541l.001-.001l-3.855 3.855l-3.855-3.855A1.091 1.091 0 0 0 6.6 8.145l-.001-.001l3.855 3.855l-3.855 3.855a1.091 1.091 0 1 0 1.541 1.542l.001-.001l3.855-3.855l3.855 3.855a1.091 1.091 0 1 0 1.542-1.541l-.001-.001z"></path>
             </svg>
-          </IconButton>
+          </IconButton> */}
         </Box>
       </Stack>
-      <Box>
+      <Box height={'100%'} sx={{ display: 'flex', flexDirection: 'column' }}>
         {integrations && !!integrations.length && !next && (
-          <form onSubmit={formik.handleSubmit}>
-            <Box mb={5}>
+          <form
+            onSubmit={formik.handleSubmit}
+            style={{ display: 'flex', flexDirection: 'column', gap: "12px", height: '100%' }}>
+            <Box>
               <Typography as="label" variant="label1" mb={1} className="required">
                 Accounts
               </Typography>
               <FormControl
-                variant="standard"
+                // variant="standard"
                 fullWidth
                 error={formik.touched.account && Boolean(formik.errors.account)}>
                 <CsSelect
@@ -265,7 +269,8 @@ function EuropaseImport({
               </Typography>
               <FormControl fullWidth>
                 <TextField
-                  variant="standard"
+                  // variant="standard"
+                  size="small"
                   fullWidth
                   type="text"
                   value={formik.values.caseId}
@@ -315,14 +320,13 @@ function EuropaseImport({
                 </Grid>
               </Grid>
             </Box>
-            <Box mt={4}>
-              <Stack direction="row" justifyContent="flex-end" gap={3}>
-                <Button variant="outlined" size="small" onClick={close}>
+            <Box mt={'auto'}>
+              <Stack direction="row" justifyContent="space-between" gap={3}>
+                <Button variant="outlined" onClick={close}>
                   <Translations text="COMMON.CANCEL" />
                 </Button>
                 <Button
                   variant="contained"
-                  size="small"
                   // onClick={importData}
                   onClick={getCaseData}
                   disabled={!formik.values.account || !formik.values.caseId || loading}>
@@ -440,10 +444,9 @@ const ImportPreview = ({
             <br /> To import the case, the first applicant must have a name and email address.
           </Typography>
         </Stack>
-        <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
+        <Stack direction="row" justifyContent="space-between" gap={3} mt={'auto'}>
           <Button
             variant="outlined"
-            size="small"
             color="error"
             onClick={() => {
               setNext(false);
@@ -765,10 +768,9 @@ const ImportPreview = ({
             </>
           )}
       </Grid>
-      <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
+      <Stack direction="row" justifyContent="space-between" gap={3} mt={'auto'}>
         <Button
           variant="outlined"
-          size="small"
           color="error"
           onClick={() => {
             setNext(false);
@@ -778,7 +780,6 @@ const ImportPreview = ({
         </Button>
         <Button
           variant="contained"
-          size="small"
           onClick={importSave}
           // onClick={getCaseData}
           disabled={loading || Object.values(errors).length > 0}>

@@ -13,6 +13,16 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.57\] - 2026-08-12
+
+### Changed
+
+- Lead activty added.
+- import modal ui shif to side bar.
+- lead table translations and date format correction
+
+---
+
 ## \[1.0.56\] - 2026-08-06
 
 ### Changed

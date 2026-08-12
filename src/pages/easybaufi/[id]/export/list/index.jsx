@@ -20,7 +20,8 @@ import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import { AclSubjectEnum } from '@/configs/acl';
-
+import { CustomeToolTip } from '@/@core/components/styledComponents';
+import DateTimelineTooltip from '@/views/components/molecules/DateTimelineTooltip';
 
 const ExportList = ({ id }) => {
   const [loading, setLoading] = useState(true);
@@ -124,10 +125,19 @@ const ExportList = ({ id }) => {
                           </Typography>
                         </TableCell>
                         <TableCell as="td">
-                          {' '}
-                          <Typography as="p" sx={{ textTransform: 'capitalize' }}>
-                            {dateFormat(list?.createdAt)}
-                          </Typography>
+                        
+                          <CustomeToolTip
+                            title={
+                              <DateTimelineTooltip
+                                createdAt={list?.createdAt}
+                                updatedAt={list?.updatedAt}
+                              />
+                            }
+                            placement="top">
+                            <Typography as="p" variant="label2">
+                              {dateFormat(list?.createdAt)}{' '}
+                            </Typography>
+                          </CustomeToolTip>
                         </TableCell>
                       </TableRow>
                     );

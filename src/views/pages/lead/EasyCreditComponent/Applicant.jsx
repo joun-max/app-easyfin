@@ -2,9 +2,10 @@ import Translations from '@/layouts/components/Translations';
 import { getCountryName } from '@/utils/hepler';
 import { MarriageStatusName, OccupationEnum, ResidencePermitName } from '@/utils/LoanAppEnums';
 import { Grid, Typography, Divider, Paper } from '@mui/material';
-import dayjs from 'dayjs';
+// import dayjs from 'dayjs';
+import moment from '@/utils/momentWithLocale';
 
-const formatDate = (date) => (date ? dayjs(date).format('DD.MM.YYYY') : '-');
+const formatDate = (date) => (date ? moment(date,'DD/MM/YYYY').format('DD.MM.YYYY') : '-');
 
 const LabelValue = ({ label, value }) => (
   <Grid item xs={12} sm={6} md={4}>
@@ -65,6 +66,11 @@ export default function Applicant({ data = {} }) {
             </Typography>
           )}
         </Grid>
+        {console.log(
+          'personalData?.birthDate',
+          personalData?.birthDate,
+          typeof personalData?.birthDate
+        )}
         {/* <LabelValue label="Titel" value={personalData?.titles} /> */}
         <LabelValue label="Vorname" value={personalData?.firstName} />
         <LabelValue label="Nachname" value={personalData?.lastName} />
