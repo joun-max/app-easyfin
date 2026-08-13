@@ -83,6 +83,7 @@ import ApplicationRoles from '@/views/pages/dashboard/partner/applicant/Applicat
 import Image from 'next/image';
 import Ep2EventLogs from '@/views/components/templates/Ep2EventLogs';
 import CaseDocuments from '@/views/pages/easybaufi/documents';
+import ImportDocument from '@/views/pages/easybaufi/ImportDocument';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -138,6 +139,7 @@ function LoanApplication({ id }) {
   const [loanBasicInfo, setLoanBasicInfo] = useState({});
   const [notes, setNotes] = useState(null);
   const [appError, setAppError] = useState({});
+  const [openDocumentFetch, setOpenDocumentFetch] = useState(false);
 
   const filterOffers = (e, value, caseId) => {
     if (e.target.checked) {
@@ -1371,9 +1373,27 @@ function LoanApplication({ id }) {
             <LoanAppMoreInfo loanAppId={id} data={loanBasicInfo} setReload={setReload} />
 
             <LoanAppTextInfo loanAppId={id} data={loanBasicInfo?.note} setNotes={setNotes} />
+
+            <Box>
+              <Button
+                fullWidth
+                variant="contained"
+                sx={{ padding: '0.6rem' }}
+                onClick={() => setOpenDocumentFetch(true)}>
+               <Translations text="EASYBAUFI.IMPORT_DOCUMENT" />
+              </Button>
+            </Box>
           </Box>
         </Grid>
       </Grid>
+
+      <MuiDrawer open={openDocumentFetch}>
+        <ImportDocument
+          close={() => setOpenDocumentFetch(false)}
+          applicationId={id}
+          reload={setReload}
+        />
+      </MuiDrawer>
 
       <MuiModal
         open={offerModal}

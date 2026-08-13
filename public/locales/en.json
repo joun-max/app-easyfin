@@ -272,7 +272,9 @@
     "S_NO": "S.No.",
     "SESSION_UPDATED": "Session updated",
     "UPDATE_MESSAGE": "Your account was updated in another browser tab. Please reload this page to continue with the latest session.",
-    "RELOAD": "Reload"
+    "RELOAD": "Reload",
+    "PREVIEW": "Preview",
+    "DOWNLOAD": "Download"
   },
   "EASY_BAUFI": {
     "UNBEARBEITETER_LEAD": "Unprocessed Lead",
@@ -1100,12 +1102,17 @@
     "SELECT_CUSTOMER": "Select Customer",
     "OR": "Or",
     "CREATE_NEW_CUSTOMER": "Create New Customer",
+    "IMPORT_DOCUMENT": "Import documents",
+    "IMPORT_EXPORT_LIST": "Import/Export list",
+    "DOCUMENT_ERROR": "Failed to load documents",
+    "NO_DOC_FOUND": "No documents found.",
     "DOCUMENTS": {
       "DOCUMENT_NAME": "Document name",
       "TYPE": "Type",
       "SIZE": "Size",
       "CREATED": "Created",
-      "ACTIONS": "Action"
+      "ACTIONS": "Action",
+      "SELECTED":"Ausgewählt"
     }
   },
   "EASYCREDIT": {
