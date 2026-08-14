@@ -829,7 +829,6 @@ const ImportEasyCreditPreview = ({
 
   return (
     <>
-      {console.log('newData', newData)}
       <Grid container spacing={4}>
         <Grid item xs={12}>
           <Typography as="p" variant="label1">
@@ -1049,10 +1048,10 @@ const ImportEasyCreditPreview = ({
             </Grid>
           )}
       </Grid>
-      <Stack direction="row" justifyContent="flex-end" gap={3} mt={5}>
+      <Stack direction="row" justifyContent="space-between" gap={3} mt={"auto"}>
         <Button
           variant="outlined"
-          size="small"
+          
           color="error"
           onClick={() => {
             setNext(false);
@@ -1063,7 +1062,7 @@ const ImportEasyCreditPreview = ({
         {console.log('DIABLED', loading, errors)}
         <Button
           variant="contained"
-          size="small"
+          
           onClick={importSave}
           // onClick={getCaseData}
           disabled={loading || Object.values(errors).length > 0}>
