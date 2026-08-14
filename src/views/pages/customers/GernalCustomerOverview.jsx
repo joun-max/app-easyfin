@@ -121,7 +121,9 @@ function GernalCustomerOverview({ overview, isMainaddress, handleEditOpen }) {
                         : ''} */}
                   {moment(overview?.data?.dob, moment.ISO_8601, true).isValid()
                     ? moment().diff(moment(overview?.data?.dob), 'years')
-                    : ''}
+                    : moment(overview?.data?.dob, 'DD/MM/YYYY', true).isValid()
+                      ? moment().diff(moment(overview?.data?.dob, 'DD/MM/YYYY', true), 'years')
+                      : ''}
                 </Typography>
               </Box>
             )}
@@ -185,7 +187,9 @@ function GernalCustomerOverview({ overview, isMainaddress, handleEditOpen }) {
                   <>
                     {moment(overview?.data?.dob, moment.ISO_8601, true).isValid()
                       ? moment(overview?.data?.dob).format('DD.MM.YYYY')
-                      : ''}
+                      : moment(overview?.data?.dob, 'DD/MM/YYYY', true).isValid()
+                        ? moment(overview?.data?.dob, 'DD/MM/YYYY').format('DD.MM.YYYY')
+                        : ''}
                   </>
                 ) : (
                   <Translations text="CUSTOMERS.OVERVIEW.NO_DATE_OF_BIRTH" />

@@ -13,6 +13,15 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.58\] - 2026-08-14
+
+### Changed
+
+- Customer UI data improvement
+- Activity logs modules added.
+
+---
+
 ## \[1.0.57\] - 2026-08-12
 
 ### Changed

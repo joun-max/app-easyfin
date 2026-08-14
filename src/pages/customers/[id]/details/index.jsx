@@ -354,6 +354,23 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                   <option value="VERHEIRATET">
                     <Translations text="CUSTOMERS.DETAILS.MARRIED" />
                   </option>
+                  
+                  <option value="GESCHIEDEN">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_DIVORCED" />
+                  </option>
+                  <option value="VERWITWET">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_WIDOWED" />
+                  </option>
+                  <option value="GETRENNT_LEBEND">
+                    {' '}
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_SEPARATED" />
+                  </option>
+                  <option value="EHEAEHNLICHE_LEBENSGEMEINSCHAFT">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_PARTNERSHIP" />
+                  </option>
+                  <option value="EINGETRAGENE_LEBENSPARTNERSCHAFT">
+                    <Translations text="EASYCREDIT.MARITAL_STATUS_REGISTERED_PARTNERSHIP" />
+                  </option>
                 </Select>
               </Grid>
 
