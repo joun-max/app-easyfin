@@ -21,13 +21,28 @@ import * as yup from 'yup';
 import { useFormik } from 'formik';
 import Translations from '@/layouts/components/Translations';
 import { useState } from 'react';
-import { moveDocToCustomerApi } from '@/services/api/private';
+import { moveCaseDocsToCustomerApi, moveDocToCustomerApi } from '@/services/api/private';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/router';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
+import { useAuth } from '@/hooks/useAuth';
+import { saveCustomerDocument } from '@/services/api/private/Customer';
 
-const MoveDocumentToCustomer = ({ activeDocumetSlot, close, customerDetails }) => {
+const MoveDocumentToCustomer = ({ close, selectedDocuments }) => {
   const [loading, setLoading] = useState(false);
+  const { applicantData } = useAuth();
+  const firstApplicantProfileId =
+    applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId;
+  const secondApplicantProfileId =
+    applicantData?.households?.['0']?.applicants?.secondApplicant?.externalId;
+  const firstApplicantName =
+    applicantData?.households?.['0']?.applicants?.firstApplicant?.personData?.person?.firstName +
+    ' ' +
+    applicantData?.households?.['0']?.applicants?.firstApplicant?.personData?.person?.lastName;
+  const secondApplicantName =
+    applicantData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.firstName +
+    ' ' +
+    applicantData?.households?.['0']?.applicants?.secondApplicant?.personData?.person?.lastName;
   const route = useRouter();
   const initialValues = {
     recipients: [],
@@ -49,17 +64,23 @@ const MoveDocumentToCustomer = ({ activeDocumetSlot, close, customerDetails }) =
     initialValues: initialValues,
     validationSchema: schema,
     onSubmit: (values) => {
+      // console.log(values);
       moveToCustomer(values);
     }
   });
 
-  const moveToCustomer = async (values) => {
+  const moveToCustomer = async (data) => {
     try {
       setLoading(true);
-      let res = await moveDocToCustomerApi(route?.query?.id, activeDocumetSlot?.id, {
-        customers: values?.recipients,
-        payload: { ...values, recipients: undefined }
-      });
+      let sendData = {
+        docs: selectedDocuments,
+        title: data?.documentName,
+        category: data?.documentCategory,
+        type: data?.['@type'],
+        recipients: data?.recipients
+      };
+      let res = await moveCaseDocsToCustomerApi(route.query.id, sendData);
+
       if (res && res.success) {
         toast.success('Dokument wurde erfolgreich verschoben');
         close();
@@ -125,26 +146,22 @@ const MoveDocumentToCustomer = ({ activeDocumetSlot, close, customerDetails }) =
               <FormControlLabel
                 control={
                   <Checkbox
-                    checked={formik.values.recipients.includes(
-                      customerDetails?.firstApplicant?.profileId
-                    )}
-                    onChange={() => toggleRecipient(customerDetails?.firstApplicant?.profileId)}
+                    checked={formik.values.recipients.includes(firstApplicantProfileId)}
+                    onChange={() => toggleRecipient(firstApplicantProfileId)}
                   />
                 }
-                label={`${customerDetails?.firstApplicant?.firstName} ${customerDetails?.firstApplicant?.lastName}`}
+                label={firstApplicantName}
               />
 
-              {customerDetails?.secondApplicant?.profileId && (
+              {secondApplicantProfileId && (
                 <FormControlLabel
                   control={
                     <Checkbox
-                      checked={formik.values.recipients.includes(
-                        customerDetails?.secondApplicant?.profileId
-                      )}
-                      onChange={() => toggleRecipient(customerDetails?.secondApplicant?.profileId)}
+                      checked={formik.values.recipients.includes(secondApplicantProfileId)}
+                      onChange={() => toggleRecipient(secondApplicantProfileId)}
                     />
                   }
-                  label={`${customerDetails?.secondApplicant?.firstName} ${customerDetails?.secondApplicant?.lastName}`}
+                  label={secondApplicantName}
                 />
               )}
 
@@ -268,7 +285,7 @@ const MoveDocumentToCustomer = ({ activeDocumetSlot, close, customerDetails }) =
           </Grid>
         </Box> */}
       </Box>
-      <Box className={styles.footer}>
+      <Box className={styles.footer} mt={'auto'}>
         <Button variant="outlined" color="secondary" onClick={close}>
           Abbrechen
         </Button>

@@ -396,7 +396,10 @@ function CaseDocuments() {
         </MenuItem>
       </Menu>
       <MuiDrawer open={moveDocumentDrawerOpen} onClose={() => setMoveDocumentDrawerOpen(false)}>
-        <MoveDocumentToCustomer />
+        <MoveDocumentToCustomer
+          close={() => setMoveDocumentDrawerOpen(false)}
+          selectedDocuments={selectedDocuments}
+        />
       </MuiDrawer>
     </Box>
   );
