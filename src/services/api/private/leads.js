@@ -13,7 +13,7 @@ export const addLeads = (page, type) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -33,7 +33,7 @@ export const getLeads = (page, searchParam, filters, limit) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -57,7 +57,7 @@ export const leadDetails = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api

@@ -26,7 +26,6 @@ const RolesCard = ({ role, reload, active }) => {
   };
 
   const switchAccounthandler = async (roleid) => {
-    // debugger;
     setLoading(true);
     try {
       let res = await switchDashboard(roleid);

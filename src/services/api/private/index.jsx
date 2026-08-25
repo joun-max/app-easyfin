@@ -54,8 +54,8 @@ import publicAxios from '@/libs/publicAxios';
 export const validateToken = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -68,8 +68,8 @@ export const validateToken = () => {
 export const statsDashboard = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -97,8 +97,8 @@ export const forceValidateToken = (token) => {
 export const newroleApi = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -111,8 +111,8 @@ export const newroleApi = () => {
 export const quickPartner = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -124,8 +124,8 @@ export const quickPartner = (data) => {
 export const rolesApi = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -137,8 +137,8 @@ export const rolesApi = () => {
 export const invitesApi = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -150,8 +150,8 @@ export const invitesApi = () => {
 export const acceptInvite = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -163,8 +163,8 @@ export const acceptInvite = (data) => {
 export const rejectInvite = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -176,8 +176,8 @@ export const rejectInvite = (data) => {
 export const partnerOnboardingList = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -189,8 +189,8 @@ export const partnerOnboardingList = () => {
 export const sendPartnerInviteApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -203,8 +203,8 @@ export const sendPartnerInviteApi = (data) => {
 export const editPartnerInviteApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -217,8 +217,8 @@ export const editPartnerInviteApi = (id, data) => {
 export const getWebhookApi = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -232,8 +232,8 @@ export const getWebhookApi = () => {
 export const reSendPartnerInviteApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -247,8 +247,8 @@ export const reSendPartnerInviteApi = (id) => {
 export const partnerInvitesApi = (page, q, limit) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -265,8 +265,8 @@ export const partnerInvitesApi = (page, q, limit) => {
 export const deleteInvitesApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -281,8 +281,8 @@ export const deleteInvitesApi = (id) => {
 export const partnerAllActiveApi = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -296,8 +296,8 @@ export const partnerAllActiveApi = () => {
 export const partnerActiveApi = (page, q, filters, limit = 10) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -316,8 +316,8 @@ export const partnerActiveApi = (page, q, filters, limit = 10) => {
 export const partnerRequestApi = (page, q, filters, limit = 10) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -336,8 +336,8 @@ export const partnerRequestApi = (page, q, filters, limit = 10) => {
 export const showPartnerApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -356,8 +356,8 @@ export const showPartnerApi = (id) => {
 export const PartnerStatusApi = (id, status) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -382,8 +382,8 @@ export const PartnerStatusApi = (id, status) => {
 export const switchDashboard = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -401,8 +401,8 @@ export const switchDashboard = (id) => {
 export const InviteCustomerApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -421,8 +421,8 @@ export const InviteCustomerApi = (data) => {
 export const CreateLoanApplicationApi = (id, data, leadId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -440,8 +440,8 @@ export const CreateLoanApplicationApi = (id, data, leadId) => {
 export const CreateEasyCreditLoanApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -459,8 +459,8 @@ export const CreateEasyCreditLoanApi = (data) => {
 export const getEasyCreditLoanApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -478,8 +478,8 @@ export const getEasyCreditLoanApi = (id) => {
 export const saveEasyCreditLoanApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -497,8 +497,8 @@ export const saveEasyCreditLoanApi = (id, data) => {
 export const loanApplicationApi = (page, q, filters, limit = 25) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -519,8 +519,8 @@ export const loanApplicationApi = (page, q, filters, limit = 25) => {
 export const loanApplicationShortApi = (page, q, filters, limit = 25) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -541,8 +541,8 @@ export const loanApplicationShortApi = (page, q, filters, limit = 25) => {
 export const easyCreditListApi = (page, q, filters, limit = 25) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -563,8 +563,8 @@ export const easyCreditListApi = (page, q, filters, limit = 25) => {
 export const loanApplicationKanbanViewApi = (page, q, filters, limit = 25) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -586,8 +586,8 @@ export const loanApplicationKanbanViewApi = (page, q, filters, limit = 25) => {
 export const loanApplicationStageApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -609,8 +609,8 @@ export const loanApplicationStageApi = (data) => {
 export const loanApplicationOrderApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -628,8 +628,8 @@ export const loanApplicationOrderApi = (data) => {
 export const showLoanApplicationApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -646,8 +646,8 @@ export const showLoanApplicationApi = (id) => {
 export const saveLoanApplicationApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -664,8 +664,8 @@ export const saveLoanApplicationApi = (id, data) => {
 export const reAssignAgent = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -682,8 +682,8 @@ export const reAssignAgent = (id, data) => {
 export const assignRoleToApplication = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -701,8 +701,8 @@ export const assignRoleToApplication = (id, data) => {
 export const visibilityLoanApp = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -719,8 +719,8 @@ export const visibilityLoanApp = (id, data) => {
 export const archiveLoanApp = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -737,8 +737,8 @@ export const archiveLoanApp = (id, data) => {
 export const undoArchiveLoanApp = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -756,8 +756,8 @@ export const undoArchiveLoanApp = (id) => {
 export const deleteLoanApp = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -775,8 +775,8 @@ export const deleteLoanApp = (id) => {
 export const allCustomerApi = (getData = false) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -794,8 +794,8 @@ export const allCustomerApi = (getData = false) => {
 export const customersListApi = (page, q, filters, limit) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -817,8 +817,8 @@ export const customersListApi = (page, q, filters, limit) => {
 export const customerShowApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -836,8 +836,8 @@ export const customerShowApi = (id) => {
 export const customerLoansApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -857,8 +857,8 @@ let percent = 0;
 export const exportToEuropaceApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   let url;
@@ -884,8 +884,8 @@ export const exportToEuropaceApi = (id, data) => {
 export const recommendationApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -904,8 +904,8 @@ export const recommendationApi = (data) => {
 export const partnerChangeStatusApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -922,8 +922,8 @@ export const partnerChangeStatusApi = (id, data) => {
 export const createClearance = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -940,8 +940,8 @@ export const createClearance = (id, data) => {
 export const listClearance = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -958,8 +958,8 @@ export const listClearance = (id) => {
 export const approveClearance = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -976,8 +976,8 @@ export const approveClearance = (id, data) => {
 export const getClearance = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -994,8 +994,8 @@ export const getClearance = (id, data) => {
 export const removeClearanceApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1015,12 +1015,32 @@ export const removeClearanceApi = (id) => {
 export const switchUser = (roleId, partnerId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
     .get(`${configs.api}/switch-partner/${roleId}/${partnerId}`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * logoutImpersonate
+ *
+ *
+ */
+
+export const logoutImpersonate = () => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/auth/logout-impersonate`, {}, options)
     .then((res) => res.data)
     .catch((err) => err.response);
 };
@@ -1035,8 +1055,8 @@ export const switchUser = (roleId, partnerId) => {
 export const getActivityLogs = (page, type) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1058,8 +1078,8 @@ export const getActivityLogs = (page, type) => {
 export const partnerArchive = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1076,8 +1096,8 @@ export const partnerArchive = (id) => {
 export const slotCategoriesApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1094,8 +1114,8 @@ export const slotCategoriesApi = (id) => {
 export const createCustomSlotDocument = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1112,8 +1132,8 @@ export const createCustomSlotDocument = (id, data) => {
 export const deleteCustomSlotDocument = (id, presetid) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1130,8 +1150,8 @@ export const deleteCustomSlotDocument = (id, presetid) => {
 export const fetchOffers = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1148,8 +1168,8 @@ export const fetchOffers = (id) => {
 export const regenerateOffers = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1166,8 +1186,8 @@ export const regenerateOffers = (id, data) => {
 export const regenerateEasyCreditOffers = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1184,8 +1204,8 @@ export const regenerateEasyCreditOffers = (id, data) => {
 export const saveOffer = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1211,8 +1231,8 @@ export const saveOffer = (data) => {
 export const saveEasyCreditOffer = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1241,8 +1261,8 @@ export const saveEasyCreditOffer = (id, data) => {
 export const easyCreditSavedOffer = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1259,8 +1279,8 @@ export const easyCreditSavedOffer = (id) => {
 export const savedOffer = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1277,8 +1297,8 @@ export const savedOffer = (id) => {
 export const deleteSavedOffer = (offerId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -1296,8 +1316,8 @@ export const deleteSavedOffer = (offerId) => {
 export const calculationOfferApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1323,8 +1343,8 @@ export const calculationOfferApi = (id, data) => {
 export const repaymentOfferApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1350,8 +1370,8 @@ export const repaymentOfferApi = (id, data) => {
 export const getCompanies = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1372,8 +1392,8 @@ export const getCompanies = (id, data) => {
 export const approveCompany = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1388,8 +1408,8 @@ export const approveCompany = (data) => {
 export const companyTreeApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1403,8 +1423,8 @@ export const companyTreeApi = (data) => {
 export const completeOnboarding = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1419,8 +1439,8 @@ export const completeOnboarding = (data) => {
 export const generateSignedUrl = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1448,8 +1468,8 @@ export const uploadViaSignedUrl = (data) => {
 export const createCompanyUserApi = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1463,8 +1483,8 @@ export const createCompanyUserApi = (data) => {
 export const removeCompanyUserApi = (id) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1478,8 +1498,8 @@ export const removeCompanyUserApi = (id) => {
 export const updateCompanyUserApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1493,8 +1513,8 @@ export const updateCompanyUserApi = (id, data) => {
 export const getCompanyUserListApi = () => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1509,8 +1529,8 @@ export const getCompanyUserListApi = () => {
 export const postParticipantsApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1525,8 +1545,8 @@ export const postParticipantsApi = (id, data) => {
 export const getParticipantsApi = (id, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1540,8 +1560,8 @@ export const getParticipantsApi = (id, data) => {
 export const moveDocToCustomerApi = (loanAppId, slotId, data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1556,8 +1576,8 @@ export const moveDocToCustomerApi = (loanAppId, slotId, data) => {
 export const uploadDocumentEP2Api = (loanAppId, offerId, slotId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1576,8 +1596,8 @@ export const getUserSessionApi = (params = {}) => {
   const options = {
     params,
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -1591,8 +1611,8 @@ export const getUserSessionApi = (params = {}) => {
 export const destorySessionApi = (deviceId) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 

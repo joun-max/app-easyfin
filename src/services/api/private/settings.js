@@ -7,7 +7,7 @@ import { UserRoleEnum } from '@/utils/userRoleEnum';
 const getAxiosOptions = () => ({
   headers: {
     'Content-Type': 'application/json',
-    Authorization: `Bearer ${LocalServices.getServices('token')}`
+    // Authorization: `Bearer ${LocalServices.getServices('token')}`
   },
   timeout: 10000 // Set a timeout of 10 seconds
 });
@@ -16,7 +16,7 @@ export const getCompanySettings = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -35,7 +35,7 @@ export const getPartnerSettings = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -54,7 +54,7 @@ export const updateCompanySettings = (data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -74,7 +74,7 @@ export const updatePartnerSettings = (roleId, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -94,7 +94,7 @@ export const getCompanyDetails = () => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -114,7 +114,7 @@ export const getWidgetScript = (roleId, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -133,7 +133,7 @@ export const updateWidgetStatus = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -153,7 +153,7 @@ export const getWidget = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -172,7 +172,7 @@ export const saveSmptSettings = (data, role) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   let url;
@@ -200,7 +200,7 @@ export const testSmptSettings = () => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -219,7 +219,7 @@ export const updateEmailTemplate = (data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -238,7 +238,7 @@ export const getSingleMailTemplateViaTypeApi = (data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -257,7 +257,7 @@ export const getSingleMailTemplateApi = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -276,7 +276,7 @@ export const getEmailTemplateApi = (data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 

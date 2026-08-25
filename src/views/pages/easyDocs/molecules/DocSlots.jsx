@@ -85,11 +85,13 @@ const DocSlots = ({
       let key = `media/${user?.roleData?.companyId}/cases/${id}/document/${Date.now().toString()}`;
       let contentType = formData?.type;
       let type = 'BANK_DOCUMENT';
-
+      console.log('APPID222', id);
+      console.log('router ID22', router.query.id);
       let resUrl = await generateSignedUrl({
         key,
         contentType,
-        type
+        type,
+        caseId: id
       });
 
       if (resUrl && resUrl.success && resUrl?.data) {
@@ -102,7 +104,7 @@ const DocSlots = ({
         if (upload && upload?.status === 200) {
           let res = await uploadSlotDocumentApi(id, slotItemId, {
             name: formData.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: formData.size,
             fileType: formData?.type
           });

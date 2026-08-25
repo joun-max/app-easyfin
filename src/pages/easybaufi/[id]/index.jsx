@@ -211,7 +211,6 @@ function LoanApplication({ id }) {
     }
   };
   const getSavedOffers = async () => {
-    // debugger;
     // setOfferLoading(true);
     try {
       let offers = await savedOffer(id);

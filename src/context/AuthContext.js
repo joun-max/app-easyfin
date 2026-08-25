@@ -100,7 +100,7 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     const handleAppMessage = (event) => {
       if (event.origin === `${configs.publicURL}`) {
-        localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
+        // localStorage.setItem('accessToken', JSON.stringify(event.data.accessToken));
         localStorage.setItem('userData', JSON.stringify(event.data.user));
       }
     };
@@ -111,21 +111,14 @@ const AuthProvider = ({ children }) => {
 
     const initAuth = async () => {
       try {
-        const rawToken = localStorage.getItem('accessToken');
+        const token = LocalServices.getCookie('authId');
 
-        if (!rawToken) {
+        if (!token) {
           if (isMounted) {
             setUser(null);
             setLoading(false);
           }
           return;
-        }
-
-        let token;
-        try {
-          token = JSON.parse(rawToken);
-        } catch {
-          token = rawToken;
         }
 
         const res = await validateToken(token);
@@ -158,7 +151,8 @@ const AuthProvider = ({ children }) => {
           setUser(null);
           localStorage.clear();
         }
-      } catch {
+      } catch (err) {
+        console.log(err);
         if (isMounted) {
           setUser(null);
           localStorage.clear();
@@ -806,7 +800,7 @@ const AuthProvider = ({ children }) => {
             role: res?.data?.user?.roleData?.roleName || 'CUSTOMER'
           })
         );
-        localStorage.setItem('accessToken', response.data.accessToken);
+        // localStorage.setItem('accessToken', response.data.accessToken);
 
         router.push('/partner');
       })
@@ -828,7 +822,7 @@ const AuthProvider = ({ children }) => {
     }
     setUser(null);
     window.localStorage.removeItem('userData');
-    window.localStorage.removeItem('accessToken');
+    // window.localStorage.removeItem('accessToken');
     window.localStorage.removeItem('applicationData');
     window.localStorage.removeItem('userParentData');
     window.localStorage.removeItem('userParentToken');

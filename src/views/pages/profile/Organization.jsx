@@ -284,7 +284,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
         if (upload && upload?.status === 200) {
           let res = await uploadCompanyIcon(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type,
             haveCompany: formik.values?.haveCompany
@@ -360,7 +360,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
 
       let key = `media/partner/companyLogos/${Date.now().toString()}`;
       let contentType = file?.type;
-      let type = 'LOGO';
+      let type = 'LOGO_ICON';
 
       let resUrl = await generateSignedUrl({
         key,
@@ -378,7 +378,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
         if (upload && upload?.status === 200) {
           let res = await uploadCompanyLogo(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type,
             haveCompany: formik.values?.haveCompany
@@ -460,7 +460,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
       setFileUploading((prev) => ({ ...prev, building: true }));
       let key = `media/partner/companyLogos/${Date.now().toString()}`;
       let contentType = file?.type;
-      let type = 'LOGO';
+      let type = 'BUILDING_IMAGE';
 
       let resUrl = await generateSignedUrl({
         key,
@@ -478,7 +478,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
         if (upload && upload?.status === 200) {
           let res = await uploadBuildingPicture(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           });

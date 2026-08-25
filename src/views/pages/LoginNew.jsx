@@ -126,13 +126,13 @@ const LoginNew = () => {
             res.data.user.accountType === AccountType.COMPANY_OWNER
           ) {
             localStorage.setItem('userData', JSON.stringify(res.data.user));
-            localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
-            authChannel.postMessage({
-              type: 'AUTH_CHANGED'
-            });
+            // localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
+            // authChannel?.postMessage({
+            //   type: 'AUTH_CHANGED'
+            // });
             setUser({
               ...res.data.user,
-              accessToken: res.data.accessToken,
+              // accessToken: res.data.accessToken,
               role: res?.data?.user?.roleData?.role || 'CUSTOMER'
             });
             // TAB SWITCH CONTROLL

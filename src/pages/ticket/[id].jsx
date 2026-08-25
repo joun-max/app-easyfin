@@ -206,7 +206,7 @@ export default function TicketView() {
 
           const payload = {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           };

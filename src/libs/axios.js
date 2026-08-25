@@ -79,6 +79,13 @@ api.interceptors.response.use(
     }
 
     // Token revoked
+    if (
+      error.response?.status === 401 &&
+      (error.response?.data?.error?.code === 'SESSION_INVALID' ||
+        error.response?.data?.error?.code === 'SESSION_COOKIE_MISSING')
+    ) {
+      redirectToLoginPage();
+    }
     if (error.response?.status === 403 && error.response?.data?.error?.code === 'TOKEN_REVOKED') {
       redirectToLoginPage();
     }

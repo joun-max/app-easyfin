@@ -133,7 +133,7 @@ function TicketForm({ reload, close, ticket }) {
 
           const payload = {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           };
