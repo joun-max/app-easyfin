@@ -111,7 +111,7 @@ const AuthProvider = ({ children }) => {
 
     const initAuth = async () => {
       try {
-        const token = LocalServices.getCookie('authId');
+        const token = LocalServices.getCookie('_easyfin24AuthId');
 
         if (!token) {
           if (isMounted) {
