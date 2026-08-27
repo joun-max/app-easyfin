@@ -112,6 +112,7 @@ api.interceptors.response.use(
 );
 
 function redirectToLoginPage() {
+  document.cookie = '_easyfin24AuthId=;expires=Thu, 01 jan 1990 00:00:00 GMT;path=/;';
   LocalServices.removeService('token');
   LocalServices.removeService('userData');
   window.location.href = '/signin';

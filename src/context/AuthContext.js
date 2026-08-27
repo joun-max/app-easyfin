@@ -95,7 +95,7 @@ const AuthProvider = ({ children }) => {
       }
     };
 
-    return () => authChannel?.close?.();
+    // return () => authChannel?.close?.();
   }, []);
   useEffect(() => {
     const handleAppMessage = (event) => {
@@ -819,6 +819,8 @@ const AuthProvider = ({ children }) => {
       }
     } catch (error) {
       console.error('LOGOUT', error);
+    }finally{
+      document.cookie = '_easyfin24AuthId=;expires=Thu, 01 jan 1990 00:00:00 GMT;path=/;';
     }
     setUser(null);
     window.localStorage.removeItem('userData');
