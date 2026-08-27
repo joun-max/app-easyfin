@@ -457,7 +457,6 @@ const Ep2ManageDocument = () => {
 
     // drag type source---done
     if (active?.data?.current?.type === 'slotGroup:presents') {
-      // debugger;
       let categoryId = active?.data?.current?.categoryId; // You may adjust this based on your `over.id` structure
       let overCategoryId =
         over?.data?.current?.type || over?.data?.current?.slotCategory?.categoryId;

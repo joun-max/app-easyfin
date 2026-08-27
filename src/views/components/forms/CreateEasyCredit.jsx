@@ -54,7 +54,6 @@ function CreateEasyCredit({ close, customers, reload, partners, tree }) {
   });
 
   const createApplication = (values) => {
-    // debugger;
     try {
       let sentData = {
         advisorId: values.advisor,

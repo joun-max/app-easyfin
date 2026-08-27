@@ -37,7 +37,6 @@ function index(props) {
   const [customerNotFound, setCustomerNotFound] = useState(false);
 
   const getCustomerDetails = async () => {
-    debugger;
     try {
       let res = await CustomerDetails(customerId);
       if (res && res.success) {
@@ -354,7 +353,7 @@ const UserFinancialOverview = ({ user, onSubmit, loading }) => {
                   <option value="VERHEIRATET">
                     <Translations text="CUSTOMERS.DETAILS.MARRIED" />
                   </option>
-                  
+
                   <option value="GESCHIEDEN">
                     <Translations text="EASYCREDIT.MARITAL_STATUS_DIVORCED" />
                   </option>

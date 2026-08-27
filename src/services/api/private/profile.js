@@ -6,7 +6,7 @@ import { handleError } from '../Errors';
 const getAxiosOptions = () => ({
   headers: {
     'Content-Type': 'application/json',
-    Authorization: `Bearer ${LocalServices.getServices('token')}`
+    // Authorization: `Bearer ${LocalServices.getServices('token')}`
   }
 });
 
@@ -14,7 +14,7 @@ export const getPartnerProfile = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -33,7 +33,7 @@ export const getPartnerApprovedProfile = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -53,7 +53,7 @@ export const saveBasicInfo = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -72,7 +72,7 @@ export const updateProfilePicture = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -98,7 +98,7 @@ export const uploadProvisionDoc = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -113,7 +113,7 @@ export const uploadBaufinexStatus = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -128,7 +128,7 @@ export const uploadForumStatus = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -143,7 +143,7 @@ export const uploadCompanyLogo = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -158,7 +158,7 @@ export const uploadCompanyIcon = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -173,7 +173,7 @@ export const uploadBuildingPicture = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -189,7 +189,7 @@ export const uploadCreditScore = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -204,7 +204,7 @@ export const uploadPoliceCertificate = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -219,7 +219,7 @@ export const uploadTradeRegisterDoc = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -234,7 +234,7 @@ export const uploadPhotoIdDoc = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -249,7 +249,7 @@ export const uploadInsuranceDoc = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -265,7 +265,7 @@ export const uploadProof34iDoc = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -281,7 +281,7 @@ export const uploadBusinessRegistrationDoc = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -297,7 +297,7 @@ export const addWebhookApi = (data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -312,7 +312,7 @@ export const deleteWebhookApi = (webhookId) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 
@@ -327,7 +327,7 @@ export const sendDataWebhookApi = (partnerId, webhookId) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
 

@@ -6,7 +6,7 @@ export const createNewticket = (data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -24,7 +24,7 @@ export const getTickets = (params = {}) => {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-cache',
       Pragma: 'no-cache',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -38,7 +38,7 @@ export const viewTicket = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -52,7 +52,7 @@ export const updateTicket = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -66,7 +66,7 @@ export const updateTicketAttachment = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -80,7 +80,7 @@ export const addCommentApi = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -94,7 +94,7 @@ export const removeCommentApi = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -108,7 +108,7 @@ export const updateTicketStatus = (id, data) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -122,7 +122,7 @@ export const removeTicket = (id) => {
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api
@@ -133,11 +133,10 @@ export const removeTicket = (id) => {
     });
 };
 export const uploadTicketAttachments = (data) => {
-  console.log('UPLOAD ATTTTTTTTTTTTTTT');
   const options = {
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${LocalServices.getServices('token')}`
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
   return api

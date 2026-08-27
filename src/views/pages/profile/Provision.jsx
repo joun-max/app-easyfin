@@ -210,7 +210,7 @@ const Provision = ({
         if (upload && upload?.status === 200) {
           let res = await uploadForumStatus(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           });
@@ -306,7 +306,7 @@ const Provision = ({
         if (upload && upload?.status === 200) {
           let res = await uploadBaufinexStatus(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           });

@@ -128,7 +128,7 @@ const Banks = ({ editBank, editIndex, update, saveNew, data, profileId }) => {
         if (upload && upload?.status === 200) {
           let res = await uploadProvisionDoc(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           });

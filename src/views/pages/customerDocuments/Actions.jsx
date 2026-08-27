@@ -312,7 +312,6 @@ const ActionInformation = ({ activeDocumetSlot }) => {
     updateSlotDocument(data);
   };
   const bankNoteHandle = () => {
-    // debugger;
     let data = {
       externalNote: noteActionValue?.bankNote
     };

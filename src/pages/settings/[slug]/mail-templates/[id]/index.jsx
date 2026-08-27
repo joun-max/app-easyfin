@@ -61,7 +61,6 @@ const EditTemplate = () => {
   });
 
   const handleSubmit = async (values) => {
-    debugger;
     setLoading(true);
     try {
       const res = await updateEmailTemplate(values);

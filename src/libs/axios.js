@@ -79,6 +79,13 @@ api.interceptors.response.use(
     }
 
     // Token revoked
+    if (
+      error.response?.status === 401 &&
+      (error.response?.data?.error?.code === 'SESSION_INVALID' ||
+        error.response?.data?.error?.code === 'SESSION_COOKIE_MISSING')
+    ) {
+      redirectToLoginPage();
+    }
     if (error.response?.status === 403 && error.response?.data?.error?.code === 'TOKEN_REVOKED') {
       redirectToLoginPage();
     }
@@ -105,6 +112,7 @@ api.interceptors.response.use(
 );
 
 function redirectToLoginPage() {
+  document.cookie = '_easyfin24AuthId=;expires=Thu, 01 jan 1990 00:00:00 GMT;path=/;';
   LocalServices.removeService('token');
   LocalServices.removeService('userData');
   window.location.href = '/signin';

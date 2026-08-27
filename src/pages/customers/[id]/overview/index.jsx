@@ -283,7 +283,7 @@ function Overview(props) {
 
         if (upload && upload?.status === 200) {
           let sendData = {
-            path: key,
+            path: resUrl?.data?.key,
             title: data?.documentName,
             fileSize: data?.file?.size,
             fileType: data?.file?.type,

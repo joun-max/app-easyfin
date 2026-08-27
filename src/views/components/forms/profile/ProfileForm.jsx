@@ -225,7 +225,7 @@ function ProfileForm({
         if (upload && upload?.status === 200) {
           let res = await updateProfilePicture(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           });

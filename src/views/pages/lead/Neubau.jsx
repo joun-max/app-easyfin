@@ -91,7 +91,6 @@ const Neubau = ({ details, convertCustomer, addLoanapp }) => {
   };
 
   const createApplication = async () => {
-    // debugger;
     try {
       setCreateAppLoading(true);
       let sentData = {

@@ -13,6 +13,13 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.59\] - 2026-08-26
+
+### Changed
+
+- Offer ui data structure change
+
+---
 ## \[1.0.58\] - 2026-08-14
 
 ### Changed

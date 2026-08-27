@@ -147,21 +147,15 @@ function Index({ role }) {
     try {
       let res = await switchUser(roleId, userId);
       if (res && res.success) {
-        let ownerData = localStorage.getItem('userData');
-        let ownerToken = localStorage.getItem('accessToken');
-        localStorage.setItem('userParentData', ownerData);
-        localStorage.setItem('userParentToken', ownerToken);
         localStorage.setItem('userData', JSON.stringify(res.data.user));
 
-        localStorage.setItem('accessToken', JSON.stringify(res.data.accessToken));
         setImpersonated(true);
         setUser({
           ...res.data.user,
-          accessToken: res.data.accessToken,
-          role: res?.data?.user?.roleData?.role || 'CUSTOMER'
+          role: res?.data?.user?.roleData?.role
         });
 
-        window.location.replace('/');
+        window.location.replace('/dashboard');
       } else {
         setBLoading(false);
         toast.error('Failed to switch account');
