@@ -84,6 +84,7 @@ import Image from 'next/image';
 import Ep2EventLogs from '@/views/components/templates/Ep2EventLogs';
 import CaseDocuments from '@/views/pages/easybaufi/documents';
 import ImportDocument from '@/views/pages/easybaufi/ImportDocument';
+import ImportDocumentWithTab from '@/views/pages/easybaufi/ImportWithTab';
 
 function LoanApplication({ id }) {
   const [accordian, setAccordian] = useState({
@@ -118,7 +119,9 @@ function LoanApplication({ id }) {
     importData,
     setImportData,
     submitForms,
-    setSubmitForms
+    setSubmitForms,
+    setCaseDocTabReload,
+    caseDocTabReload
   } = useAuth();
   const [loading, setLoading] = useState(true);
   const [isChild, setIsChild] = useState(false);
@@ -1380,7 +1383,7 @@ function LoanApplication({ id }) {
                 variant="contained"
                 sx={{ padding: '0.6rem' }}
                 onClick={() => setOpenDocumentFetch(true)}>
-               <Translations text="EASYBAUFI.IMPORT_DOCUMENT" />
+                <Translations text="EASYBAUFI.IMPORT_DOCUMENT" />
               </Button>
             </Box>
           </Box>
@@ -1388,7 +1391,12 @@ function LoanApplication({ id }) {
       </Grid>
 
       <MuiDrawer open={openDocumentFetch}>
-        <ImportDocument
+        {/* <ImportDocument
+          close={() => setOpenDocumentFetch(false)}
+          applicationId={id}
+          reload={setReload}
+        /> */}
+        <ImportDocumentWithTab
           close={() => setOpenDocumentFetch(false)}
           applicationId={id}
           reload={setReload}

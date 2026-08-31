@@ -297,11 +297,11 @@ function CaseDocuments() {
                 <TableRow
                   key={document.id || document._id}
                   hover
-                  selected={selectedDocuments.includes(document.id || document._id)}>
+                  selected={selectedDocuments.includes(document?.mediaId?._id)}>
                   <TableCell padding="checkbox">
                     <Checkbox
-                      checked={selectedDocuments.includes(document.id || document._id)}
-                      onChange={() => handleSelectDocument(document.id || document._id)}
+                      checked={selectedDocuments.includes(document?.mediaId?._id)}
+                      onChange={() => handleSelectDocument(document?.mediaId?._id)}
                     />
                   </TableCell>
                   <TableCell>

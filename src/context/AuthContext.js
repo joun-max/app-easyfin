@@ -81,6 +81,7 @@ const AuthProvider = ({ children }) => {
     immobileCost: 0,
     personalContribution: 0
   });
+  const [caseDocTabReload, setCaseDocTabReload] = useState(false);
   // ** Hooks
   const router = useRouter();
   const path = router.pathname;
@@ -895,7 +896,9 @@ const AuthProvider = ({ children }) => {
     provisionState,
     setProvisionState,
     recentActivity,
-    setRecentActivity
+    setRecentActivity,
+    setCaseDocTabReload,
+    caseDocTabReload
   };
 
   return (
