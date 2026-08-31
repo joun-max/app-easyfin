@@ -31,6 +31,7 @@ import Image from 'next/image';
 import NewDetails from '@/views/pages/profile/NewDetails';
 import { AclSubjectEnum } from '@/configs/acl';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
+import { authChannel } from '@/utils/authChannel';
 
 function Index({ role }) {
   const { user, setUser, setImpersonated } = useAuth();
@@ -148,19 +149,23 @@ function Index({ role }) {
       let res = await switchUser(roleId, userId);
       if (res && res.success) {
         localStorage.setItem('userData', JSON.stringify(res.data.user));
+        localStorage.removeItem('LoanListFilters');
 
         setImpersonated(true);
         setUser({
           ...res.data.user,
-          role: res?.data?.user?.roleData?.role
+          role: res.data.user?.roleData?.role || 'CUSTOMER'
         });
-
-        window.location.replace('/dashboard');
+        authChannel.postMessage({
+          type: 'AUTH_CHANGED'
+        });
+        router.push('/dashboard');
       } else {
         setBLoading(false);
         toast.error('Failed to switch account');
       }
     } catch (error) {
+      console.log('CATCH_ERROR', error);
       setBLoading(false);
 
       toast.error('Failed to switch account');
