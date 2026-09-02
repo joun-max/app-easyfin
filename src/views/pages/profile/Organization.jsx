@@ -284,7 +284,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
         if (upload && upload?.status === 200) {
           let res = await uploadCompanyIcon(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type,
             haveCompany: formik.values?.haveCompany
@@ -378,7 +378,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
         if (upload && upload?.status === 200) {
           let res = await uploadCompanyLogo(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type,
             haveCompany: formik.values?.haveCompany
@@ -478,7 +478,7 @@ const Organization = ({ profileData, user, profileId, disabled, handleBack, hand
         if (upload && upload?.status === 200) {
           let res = await uploadBuildingPicture(profileId, {
             name: file.name,
-            path: key,
+            path: resUrl?.data?.key,
             fileSize: file.size,
             fileType: file?.type
           });

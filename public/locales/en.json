@@ -1106,6 +1106,7 @@
     "IMPORT_EXPORT_LIST": "Import/Export list",
     "DOCUMENT_ERROR": "Failed to load documents",
     "NO_DOC_FOUND": "No documents found.",
+    "MOVE_DOCUMENT": "Move document",
     "DOCUMENTS": {
       "DOCUMENT_NAME": "Document name",
       "TYPE": "Type",

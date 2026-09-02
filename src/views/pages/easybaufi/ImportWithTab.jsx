@@ -20,12 +20,14 @@ import ModalHeader from '@/views/components/molecules/ModalHeader';
 import { aimportDocument } from '@/services/api/private';
 import { toast, ToastContainer } from 'react-toastify';
 import Translations from '@/layouts/components/Translations';
+import { useAuth } from '@/hooks/useAuth';
 
-function ImportDocumentWithTab({ close, applicationId, reload }) {
+function ImportDocumentWithTab({ close, applicationId }) {
   const [exportLists, setExportLists] = useState([]);
   const [integrations, setIntegrations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const { setCaseDocTabReload } = useAuth()
 
   // 0 = Export List
   // 1 = Europace Integration
@@ -113,7 +115,7 @@ function ImportDocumentWithTab({ close, applicationId, reload }) {
           }
 
           close?.(response);
-          reload((prev) => !prev);
+          setCaseDocTabReload((prev) => !prev);
         } else {
           toast.error('Dokumente konnten nicht abgerufen werden');
         }
@@ -167,7 +169,7 @@ function ImportDocumentWithTab({ close, applicationId, reload }) {
           {/* Tabs */}
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs value={activeTab} onChange={handleTabChange} variant="fullWidth">
-              <Tab label="Export List" />
+              <Tab label={<Translations text="EASYBAUFI.IMPORT_EXPORT_LIST" />} />
               <Tab label="Europace Integration" />
             </Tabs>
           </Box>
@@ -193,10 +195,6 @@ function ImportDocumentWithTab({ close, applicationId, reload }) {
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   displayEmpty>
-                  <MenuItem value="">
-                    <em>Select Export List</em>
-                  </MenuItem>
-
                   {hasExportLists &&
                     exportLists.map((item) => (
                       <MenuItem key={item._id} value={item._id}>
@@ -231,10 +229,6 @@ function ImportDocumentWithTab({ close, applicationId, reload }) {
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
                     displayEmpty>
-                    <MenuItem value="">
-                      <em>Select Integration</em>
-                    </MenuItem>
-
                     {integrations.map((integration) => (
                       <MenuItem key={integration._id} value={integration._id}>
                         {integration.settings?.label}

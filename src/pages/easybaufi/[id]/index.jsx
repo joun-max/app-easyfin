@@ -632,7 +632,7 @@ function LoanApplication({ id }) {
 
   useEffect(() => {
     getDocuments(id);
-  }, []);
+  }, [caseDocTabReload]);
 
   if (loading) {
     return (
@@ -1399,7 +1399,7 @@ function LoanApplication({ id }) {
         <ImportDocumentWithTab
           close={() => setOpenDocumentFetch(false)}
           applicationId={id}
-          reload={setReload}
+          
         />
       </MuiDrawer>
 

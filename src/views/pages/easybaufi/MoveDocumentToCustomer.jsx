@@ -3,6 +3,7 @@ import {
   Box,
   Button,
   Checkbox,
+  CircularProgress,
   FormControl,
   FormControlLabel,
   FormHelperText,
@@ -27,9 +28,11 @@ import { useRouter } from 'next/router';
 import ModalHeader from '@/views/components/molecules/ModalHeader';
 import { useAuth } from '@/hooks/useAuth';
 import { saveCustomerDocument } from '@/services/api/private/Customer';
+import configs from '@/configs/config';
 
 const MoveDocumentToCustomer = ({ close, selectedDocuments }) => {
   const [loading, setLoading] = useState(false);
+  const [iframeLoading, setIframeLoading] = useState(true);
   const { applicantData } = useAuth();
   const firstApplicantProfileId =
     applicantData?.households?.['0']?.applicants?.firstApplicant?.externalId;
@@ -109,33 +112,11 @@ const MoveDocumentToCustomer = ({ close, selectedDocuments }) => {
   };
 
   return (
-    <form onSubmit={formik.handleSubmit}>
-      <ModalHeader title={'Move Document'} close={close} />
+    <form
+      onSubmit={formik.handleSubmit}
+      style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <ModalHeader title={<Translations text="EASYBAUFI.MOVE_DOCUMENT" />} close={close} />
       <Box className={styles.container}>
-        {/* <div className={styles.alert}>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#2196F3"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-          <div>
-            <Typography as="h6" className={styles.alert_title}>
-              Ablauf-/Aktualitätsdaten erkannt
-            </Typography>
-            <Typography as="p" className={styles.alert_subHeading}>
-              Diese Datei wird ins Archiv kopiert. Sobald sie veraltet ist, kann der Broker sie über
-              den Mülleimer aus der Unterlagenliste entfernen.
-            </Typography>
-          </div>
-        </div> */}
-
         <Grid container spacing={2} mb={2}>
           <Grid item xs={12}>
             <Box>
@@ -172,7 +153,7 @@ const MoveDocumentToCustomer = ({ close, selectedDocuments }) => {
           </Grid>
           <Grid item xs={12} md={6}>
             <FormControl fullWidth>
-              <Typography className={styles.label}>Dokumenttyp (blaudirekt)</Typography>
+              <Typography className={styles.label}>Dokumenttyp</Typography>
 
               <Select
                 native
@@ -285,7 +266,44 @@ const MoveDocumentToCustomer = ({ close, selectedDocuments }) => {
           </Grid>
         </Box> */}
       </Box>
-      <Box className={styles.footer} mt={'auto'}>
+
+      <Box
+        sx={{
+          flex: '1 1 auto',
+          position: 'relative',
+          width: '100%',
+          height: '50vh'
+        }}>
+        {iframeLoading && (
+          <Box
+            sx={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: '#fff',
+              zIndex: 1
+            }}>
+            <CircularProgress />
+          </Box>
+        )}
+
+        <iframe
+          src={`${configs.api}/media/${selectedDocuments[0]}/view`}
+          width="100%"
+          height="100%"
+          onLoad={() => setIframeLoading(false)}
+          style={{
+            border: 'none',
+            display: 'block'
+          }}
+        />
+      </Box>
+
+      <Box
+        mt={'auto'}
+        sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between' }}>
         <Button variant="outlined" color="secondary" onClick={close}>
           Abbrechen
         </Button>
