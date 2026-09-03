@@ -271,7 +271,9 @@
     "S_NO": "Nr.",
     "SESSION_UPDATED": "Sitzung aktualisiert",
     "UPDATE_MESSAGE": "Ihr Konto wurde in einem anderen Browser-Tab aktualisiert. Bitte laden Sie diese Seite neu, um mit der aktuellen Sitzung fortzufahren.",
-    "RELOAD": "Neu laden"
+    "RELOAD": "Neu laden",
+    "PREVIEW": "Vorschau",
+    "DOWNLOAD": "Herunterladen"
   },
   "INVITES": {
     "EDIT": "Bearbeiten",
@@ -1102,7 +1104,20 @@
     "APPLICANT_NOTE_DESCRIPTION": "Sie können einen bestehenden Kunden auswählen oder einen neuen Kunden anlegen, um ihn als Antragsteller hinzuzufügen",
     "SELECT_CUSTOMER": "Kunde auswählen",
     "OR": "Oder",
-    "CREATE_NEW_CUSTOMER": "Neuen Kunden anlegen"
+    "CREATE_NEW_CUSTOMER": "Neuen Kunden anlegen",
+    "IMPORT_DOCUMENT": "Dokument importieren",
+    "IMPORT_EXPORT_LIST": "Import-/Exportliste",
+    "DOCUMENT_ERROR": "Dokumente konnten nicht geladen werden",
+    "NO_DOC_FOUND": "Es wurden keine Dokumente gefunden.",
+    "MOVE_DOCUMENT":"Dokument verschieben",
+    "DOCUMENTS": {
+      "DOCUMENT_NAME": "Dokumentname",
+      "TYPE": "Typ",
+      "SIZE": "Größe",
+      "CREATED": "Erstellen",
+      "ACTIONS": "Aktion",
+      "SELECTED": "Ausgewählt"
+    }
   },
   "EASYCREDIT": {
     "SELF_DISCLOSURE": "Selbstauskunft",

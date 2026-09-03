@@ -266,12 +266,13 @@ function Overview(props) {
 
       let key = `media/cutomer/${props.id}/document/${Date.now().toString()}`;
       let contentType = data?.file?.type;
-      let type = 'BANK_DOCUMENT';
+      let type = 'CUSTOMER_DOCUMENT';
 
       let resUrl = await generateSignedUrl({
         key,
         contentType,
-        type
+        type,
+        customerProfileId: props?.id
       });
 
       if (resUrl && resUrl.success && resUrl?.data) {

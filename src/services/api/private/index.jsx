@@ -449,6 +449,97 @@ export const CreateEasyCreditLoanApi = (data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+/*
+ *
+ *
+ * this api provides document which been extracted directly from europace
+ *
+ */
+export const getCaseDocumentEP2Api = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .get(`${configs.api}/loan-applications/${id}/get-case-documents`, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+/*
+ *
+ *
+ * this api provides document for existing case.
+ *
+ */
+export const aimportDocument = (id, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+  return api
+    .post(`${configs.api}/loan-applications/${id}/import-case-documents`, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
+/*
+ *
+ *
+ * this api download the case document
+ *
+ */
+// export const downloadDocumentEP2Api = (id, mediId) => {
+//   const options = {
+//     headers: {
+//       'Content-Type': 'application/json',
+//       Authorization: `Bearer ${LocalServices.getServices('token')}`
+//     }
+//   };
+//   return api
+//     .get(`${configs.api}/loan-applications/${id}/case-document/${mediId}/download`, options)
+//     .then((res) => res.data)
+//     .catch((err) => err.response);
+// };
+
+export const downloadDocumentEP2Api = async (id, mediId) => {
+  try {
+    const response = await api.get(
+      `${configs.api}/loan-applications/${id}/case-document/${mediId}/download`,
+
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${LocalServices.getServices('token')}`
+        }
+      }
+    );
+
+    return {
+      data: response.data,
+      fileName: getFileNameFromDisposition(response.headers['Content-Disposition']),
+      error: null
+    };
+  } catch (error) {
+    const message = error?.response?.data?.message || error.message || 'Unknown error';
+
+    // Optional: log it, or send to Sentry, etc.
+    console.error('getAllModules failed:', message);
+
+    return {
+      data: null,
+      error: {
+        status: error.response?.status || 500,
+        message
+      }
+    };
+  }
+};
+
 /*
  *
  *
@@ -1572,6 +1663,21 @@ export const moveDocToCustomerApi = (loanAppId, slotId, data) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+export const moveCaseDocsToCustomerApi = (loanAppId, data) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/loan-applications/${loanAppId}/case-document/move`;
+  console.log(url);
+  return api
+    .post(url, data, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
 
 export const uploadDocumentEP2Api = (loanAppId, offerId, slotId) => {
   const options = {
@@ -1639,3 +1745,10 @@ export const openIbanApi = (iban) => {
     .then((res) => res.data)
     .catch((err) => err.response);
 };
+
+function getFileNameFromDisposition(header) {
+  if (!header) return 'download.pdf';
+  const match = header.match(/filename="(.+)"/);
+
+  return match ? match[1] : 'download.pdf';
+}

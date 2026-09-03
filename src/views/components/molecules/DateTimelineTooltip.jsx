@@ -37,7 +37,8 @@ const DateTimelineTooltip = ({ createdAt, updatedAt }) => {
       <TimelineItem>
         <TimelineSeparator>
           <TimelineDot color="success" />
-          <TimelineConnector />
+
+          {updatedAt && <TimelineConnector />}
         </TimelineSeparator>
 
         <TimelineContent>
@@ -51,21 +52,23 @@ const DateTimelineTooltip = ({ createdAt, updatedAt }) => {
         </TimelineContent>
       </TimelineItem>
 
-      <TimelineItem>
-        <TimelineSeparator>
-          <TimelineDot color="primary" />
-        </TimelineSeparator>
+      {updatedAt && (
+        <TimelineItem>
+          <TimelineSeparator>
+            <TimelineDot color="primary" />
+          </TimelineSeparator>
 
-        <TimelineContent>
-          <Typography variant="caption" fontWeight={600}>
-            <Translations text="TICKET.UPDATED" />
-          </Typography>
+          <TimelineContent>
+            <Typography variant="caption" fontWeight={600}>
+              <Translations text="TICKET.UPDATED" />
+            </Typography>
 
-          <Typography variant="caption" display="block" sx={{ opacity: 0.75 }}>
-            {moment(updatedAt).format('LLLL')}
-          </Typography>
-        </TimelineContent>
-      </TimelineItem>
+            <Typography variant="caption" display="block" sx={{ opacity: 0.75 }}>
+              {moment(updatedAt).format('LLLL')}
+            </Typography>
+          </TimelineContent>
+        </TimelineItem>
+      )}
     </Timeline>
   );
 };
