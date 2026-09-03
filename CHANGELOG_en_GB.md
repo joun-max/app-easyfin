@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.60\] - 2026-09-03
+
+### Changed
+
+- Ep2 document fetched from europace and move to customer
+
+------
+
 ## \[1.0.59\] - 2026-08-26
 
 ### Changed

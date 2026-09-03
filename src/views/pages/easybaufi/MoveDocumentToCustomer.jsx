@@ -114,7 +114,7 @@ const MoveDocumentToCustomer = ({ close, selectedDocuments }) => {
   return (
     <form
       onSubmit={formik.handleSubmit}
-      style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      style={{ display: 'flex', flexDirection: 'column', height: '100%',gap:"12px" }}>
       <ModalHeader title={<Translations text="EASYBAUFI.MOVE_DOCUMENT" />} close={close} />
       <Box className={styles.container}>
         <Grid container spacing={2} mb={2}>
@@ -272,7 +272,7 @@ const MoveDocumentToCustomer = ({ close, selectedDocuments }) => {
           flex: '1 1 auto',
           position: 'relative',
           width: '100%',
-          height: '50vh'
+          height: '30vh'
         }}>
         {iframeLoading && (
           <Box
