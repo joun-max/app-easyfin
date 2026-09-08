@@ -218,6 +218,10 @@ export const finPurposeTypeMap = (key) => {
   }
 };
 
+// export const onboardingStepMap = (key) => {
+//   s
+// }
+
 export const salutation = (item) => {
   switch (item) {
     case 'FRAU':
