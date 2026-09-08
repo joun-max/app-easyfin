@@ -236,7 +236,6 @@ const UserJourney = ({ id }) => {
   return (
     <Card>
       <CardContent>
-
         <Box sx={{ height: '78vh', overflowY: 'auto', overflowX: 'hidden' }}>
           <Timeline
             sx={{
@@ -340,7 +339,7 @@ const UserJourney = ({ id }) => {
                             <Divider sx={{ my: 1.5 }} />
 
                             <Typography variant="caption" color="text.secondary">
-                              Performed by: {item.performedBy}
+                              Performed by: {item.performedBy?.userId?.fullName}
                             </Typography>
                           </>
                         )}

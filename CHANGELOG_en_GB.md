@@ -13,13 +13,21 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.61\] - 2026-09-08
+
+### Changed
+
+- Partner journey UI created on invite list menu
+
+---
+
 ## \[1.0.60\] - 2026-09-03
 
 ### Changed
 
 - Ep2 document fetched from europace and move to customer
 
-------
+---
 
 ## \[1.0.59\] - 2026-08-26
 
@@ -28,6 +36,7 @@ this file.
 - Offer ui data structure change
 
 ---
+
 ## \[1.0.58\] - 2026-08-14
 
 ### Changed
