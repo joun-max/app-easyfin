@@ -1730,6 +1730,22 @@ export const destorySessionApi = (deviceId) => {
     .catch((err) => err.response);
 };
 
+export const getJourneyApi = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+      // Authorization: `Bearer ${LocalServices.getServices('token')}`
+    }
+  };
+
+  const url = `${configs.api}/user/${id}/journey`;
+
+  return api
+    .get(url, options)
+    .then((res) => res.data)
+    .catch((err) => err.response);
+};
+
 export const openIbanApi = (iban) => {
   const options = {
     headers: {

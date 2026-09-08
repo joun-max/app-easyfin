@@ -1017,7 +1017,7 @@
     "DOCUMENT_DOWNLOAD_FAILED": " failed to download the Elterngeldbescheid document from the Antragsteller category",
     "UPLOAD_FAILED": " failed to upload a document",
     "LEADE_GENERATED": "Lead generated of type",
-    "VIA_LEAD":" via lead"
+    "VIA_LEAD": " via lead"
   },
   "NOT_EXPORTED_YET": "The loan application has not yet been exported to the Europace pools",
   "SETTINGS": {
@@ -1811,5 +1811,95 @@
     "CREATED": "Created",
     "UPDATED": "Updated",
     "EXIT": "Exit"
+  },
+  "ONBOARDINF_STEP": {
+    "BASIC": "Basic info",
+    "AGENTINFO": "Broker Information",
+    "TAXINFO": "Tax information",
+    "LEGALDOC": "Document",
+    "PROVISION": "Provision",
+    "COMPANY": "Company"
+  },
+  "PARTNER_JOURNEY": {
+    "PARTNER_INVITED": {
+      "LABEL": "Partner Invited",
+      "DESCRIPTION": "Partner invitation was created."
+    },
+    "INVITATION_OPENED": {
+      "LABEL": "Invitation Opened",
+      "DESCRIPTION": "Partner opened the invitation."
+    },
+    "INVITATION_RESENT": {
+      "LABEL": "Invitation Resent",
+      "DESCRIPTION": "Partner invitation was resent."
+    },
+    "INVITATION_ACCEPTED": {
+      "LABEL": "Invitation Accepted",
+      "DESCRIPTION": "Partner accepted the invitation."
+    },
+    "EMAIL_VERIFIED": {
+      "LABEL": "Email Verified",
+      "DESCRIPTION": "Partner verified their email address."
+    },
+    "ACCOUNT_CREATED": {
+      "LABEL": "Account Created",
+      "DESCRIPTION": "Partner account was created."
+    },
+    "LOGGED_IN": {
+      "LABEL": "Logged In",
+      "DESCRIPTION": "Partner logged into the application."
+    },
+    "ONBOARDING_DASHBOARD": {
+      "LABEL": "Onboarding Dashboard",
+      "DESCRIPTION": "Partner reached the onboarding dashboard."
+    },
+    "ONBOARDING_STARTED": {
+      "LABEL": "Onboarding Started",
+      "DESCRIPTION": "Partner started the onboarding process."
+    },
+    "ONBOARDING_STEP_COMPLETED": {
+      "LABEL": "Onboarding Step Completed",
+      "DESCRIPTION": "Partner completed an onboarding step."
+    },
+    "PARTNER_ONBOARDING": {
+      "LABEL": "Partner Onboarding",
+      "DESCRIPTION": "Partner is progressing through onboarding."
+    },
+    "PARTNER_ONBOARDING_PENDING_SUBMISSION": {
+      "LABEL": "Onboarding Pending Submission",
+      "DESCRIPTION": "Partner has completed onboarding and is ready to submit."
+    },
+    "ONBOARDING_COMPLETED": {
+      "LABEL": "Onboarding Completed",
+      "DESCRIPTION": "Partner completed the onboarding process."
+    },
+    "SUBMITTED_FOR_APPROVAL": {
+      "LABEL": "Submitted for Approval",
+      "DESCRIPTION": "Partner was submitted for approval."
+    },
+    "PARTNER_APPROVED": {
+      "LABEL": "Partner Approved",
+      "DESCRIPTION": "Partner was approved."
+    },
+    "PARTNER_REJECTED": {
+      "LABEL": "Partner Rejected",
+      "DESCRIPTION": "Partner was rejected."
+    },
+    "PARTNER_ACTIVATED": {
+      "LABEL": "Partner Activated",
+      "DESCRIPTION": "Partner account was activated."
+    },
+    "PARTNER_SUSPENDED": {
+      "LABEL": "Partner Suspended",
+      "DESCRIPTION": "Partner account was suspended."
+    },
+    "PARTNER_DEACTIVATED": {
+      "LABEL": "Partner Deactivated",
+      "DESCRIPTION": "Partner account was deactivated."
+    },
+    "LANDED_ON_APP_DASHBOARD": {
+      "LABEL": "Application Dashboard",
+      "DESCRIPTION": "Partner reached the application dashboard."
+    }
   }
 }
