@@ -51,7 +51,7 @@ const UserDropdown = (props) => {
 
   // ** States
   const [anchorEl, setAnchorEl] = useState(null);
-
+const [pendingRoute, setPendingRoute] = useState(null);
   // ** Hooks
   const router = useRouter();
   const { logout } = useAuth();
@@ -63,16 +63,23 @@ const UserDropdown = (props) => {
     setAnchorEl(event.currentTarget);
   };
 
-  const handleDropdownClose = (url) => {
-    setAnchorEl(null); // close menu first
+const handleDropdownClose = (url) => {
+  if (url) {
+    setPendingRoute(url);
+  }
 
-    if (url) {
-      // Wait for closing animation (~100ms)
-      setTimeout(() => {
-        router.push(url);
-      }, 150);
-    }
-  };
+  setAnchorEl(null);
+};
+
+const handleMenuExited = () => {
+  if (!pendingRoute) return;
+
+  const route = pendingRoute;
+
+  setPendingRoute(null);
+
+  router.push(route);
+};
 
   const styles = {
     px: 4,
@@ -89,11 +96,11 @@ const UserDropdown = (props) => {
   };
 
   const handleLogout = () => {
+    handleDropdownClose();
     authChannel?.postMessage({
       type: 'AUTH_CHANGED'
     });
     logout();
-    handleDropdownClose();
   };
 
   const handleImageError = () => {
@@ -160,6 +167,12 @@ const UserDropdown = (props) => {
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={() => handleDropdownClose()}
+        TransitionProps={{
+          onExited: handleMenuExited
+        }}
+        ModalProps={{
+          keepMounted: false
+        }}
         sx={{ '& .MuiMenu-paper': { width: 320, mt: 4.5 } }}
         anchorOrigin={{ vertical: 'bottom', horizontal: direction === 'ltr' ? 'right' : 'left' }}
         transformOrigin={{ vertical: 'top', horizontal: direction === 'ltr' ? 'right' : 'left' }}>
