@@ -13,6 +13,13 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.61\] - 2026-09-08
+
+### Changed
+
+- Header menu on navigation to profile overlay stayed active which stalled  the paged-fix
+
+------
 ## \[1.0.60\] - 2026-09-03
 
 ### Changed
