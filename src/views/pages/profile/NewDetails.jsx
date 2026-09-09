@@ -39,6 +39,7 @@ import { clearanceStatusEnum } from '@/utils/LoanAppEnums';
 import { UserRoleEnum } from '@/utils/userRoleEnum';
 import { useAuth } from '@/hooks/useAuth';
 import Activity from './partnerDetails/Activity';
+import UserJourney from '@/views/components/UserJourney';
 
 /* -------------------------------------------------------------------------- */
 /*                                  CONSTANTS                                 */
@@ -53,7 +54,8 @@ const TAB_IDS = {
   WIDGET: 'widget',
   ADVANCED: 'advanced',
   WEBHOOK: 'webhook',
-  ACTIVITYM: 'activity'
+  ACTIVITYM: 'activity',
+  JOURNEY: 'journey'
 };
 
 const TABS = [
@@ -102,6 +104,11 @@ const TABS = [
   {
     id: TAB_IDS.ACTIVITYM,
     label: 'ACTIVITYM'
+  },
+  {
+    id: TAB_IDS.JOURNEY,
+    label: 'JOURNEY',
+    authRoles: [UserRoleEnum.OWNER]
   }
 ];
 
@@ -602,6 +609,8 @@ const NewDetails = ({
         );
       case TAB_IDS.ACTIVITYM:
         return <Activity id={router.query.id} />;
+      case TAB_IDS.JOURNEY:
+        return <UserJourney id={router.query.id} />;
 
       default:
         return null;
