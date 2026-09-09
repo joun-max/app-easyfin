@@ -19,7 +19,16 @@ import {
   DescriptionOutlined,
   VerifiedOutlined,
   BlockOutlined,
-  DashboardOutlined
+  DashboardOutlined,
+  WidgetsOutlined,
+  SyncAlt,
+  AddCircleOutline,
+  EditOutlined,
+  AccountBalanceOutlined,
+  CloudDownloadOutlined,
+  CloudUploadOutlined,
+  SwapHorizOutlined,
+  PersonOutline
 } from '@mui/icons-material';
 import { getJourneyApi } from '@/services/api/private';
 import Translations from '@/layouts/components/Translations';
@@ -165,6 +174,115 @@ const EVENT_CONFIG = {
     description: <Translations text="PARTNER_JOURNEY.LANDED_ON_APP_DASHBOARD.DESCRIPTION" />,
     icon: <DashboardOutlined />,
     color: 'success'
+  },
+
+  WIDGET_GENERATED: {
+    label: <Translations text="PARTNER_JOURNEY.WIDGET_GENERATED.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.WIDGET_GENERATED.DESCRIPTION" />,
+    icon: <WidgetsOutlined />,
+    color: 'info'
+  },
+
+  EUROPACE_INTEGRATION: {
+    label: <Translations text="PARTNER_JOURNEY.EUROPACE_INTEGRATION.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.EUROPACE_INTEGRATION.DESCRIPTION" />,
+    icon: <SyncAlt />,
+    color: 'primary'
+  },
+
+  PROCHECK24_INTEGRATION: {
+    label: <Translations text="PARTNER_JOURNEY.PROCHECK24_INTEGRATION.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.PROCHECK24_INTEGRATION.DESCRIPTION" />,
+    icon: <SyncAlt />,
+    color: 'primary'
+  },
+
+  LEAD_GENERATED: {
+    label: <Translations text="PARTNER_JOURNEY.LEAD_GENERATED.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.LEAD_GENERATED.DESCRIPTION" />,
+    icon: <PersonAdd />,
+    color: 'success'
+  },
+
+  PROFILE_UPDATE: {
+    label: <Translations text="PARTNER_JOURNEY.PROFILE_UPDATE.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.PROFILE_UPDATE.DESCRIPTION" />,
+    icon: <EditOutlined />,
+    color: 'info'
+  },
+
+  EASYBAUFI_CREATED: {
+    label: <Translations text="PARTNER_JOURNEY.EASYBAUFI_CREATED.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.EASYBAUFI_CREATED.DESCRIPTION" />,
+    icon: <AddCircleOutline />,
+    color: 'success'
+  },
+
+  EASYCREDIT_CREATED: {
+    label: <Translations text="PARTNER_JOURNEY.EASYCREDIT_CREATED.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.EASYCREDIT_CREATED.DESCRIPTION" />,
+    icon: <AddCircleOutline />,
+    color: 'success'
+  },
+
+  EP2_DOCUMENT_IMPORT: {
+    label: <Translations text="PARTNER_JOURNEY.EP2_DOCUMENT_IMPORT.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.EP2_DOCUMENT_IMPORT.DESCRIPTION" />,
+    icon: <CloudDownloadOutlined />,
+    color: 'info'
+  },
+
+  EP2_DOCUMENT_EXPORT: {
+    label: <Translations text="PARTNER_JOURNEY.EP2_DOCUMENT_EXPORT.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.EP2_DOCUMENT_EXPORT.DESCRIPTION" />,
+    icon: <CloudUploadOutlined />,
+    color: 'info'
+  },
+
+  CASE_IMPORT: {
+    label: <Translations text="PARTNER_JOURNEY.CASE_IMPORT.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.CASE_IMPORT.DESCRIPTION" />,
+    icon: <CloudDownloadOutlined />,
+    color: 'info'
+  },
+
+  CASE_EXPORT: {
+    label: <Translations text="PARTNER_JOURNEY.CASE_EXPORT.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.CASE_EXPORT.DESCRIPTION" />,
+    icon: <CloudUploadOutlined />,
+    color: 'info'
+  },
+
+  QUICK_ONBOARDING_PROFILE_BASIC: {
+    label: <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_BASIC.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_BASIC.DESCRIPTION" />,
+    icon: <PersonOutline />,
+    color: 'primary'
+  },
+
+  QUICK_ONBOARDING_PROFILE_MAKLER: {
+    label: <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_MAKLER.LABEL" />,
+    description: (
+      <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_MAKLER.DESCRIPTION" />
+    ),
+    icon: <PersonOutline />,
+    color: 'primary'
+  },
+
+  QUICK_ONBOARDING_PROFILE_TAX: {
+    label: <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_TAX.LABEL" />,
+    description: <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_TAX.DESCRIPTION" />,
+    icon: <DescriptionOutlined />,
+    color: 'primary'
+  },
+
+  QUICK_ONBOARDING_PROFILE_DOCUMENT: {
+    label: <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_DOCUMENT.LABEL" />,
+    description: (
+      <Translations text="PARTNER_JOURNEY.QUICK_ONBOARDING_PROFILE_DOCUMENT.DESCRIPTION" />
+    ),
+    icon: <DescriptionOutlined />,
+    color: 'primary'
   }
 };
 
@@ -252,6 +370,8 @@ const UserJourney = ({ id }) => {
 
               const step = item?.metadata?.step;
               const stepNumber = item?.metadata?.stepNumber;
+              const importFrom = item?.metadata?.import;
+              const importType = item?.metadata?.type;
 
               return (
                 <TimelineItem key={item._id || index}>
@@ -313,12 +433,16 @@ const UserJourney = ({ id }) => {
                             mt: 0.5
                           }}>
                           {step ? (
-                            <>
-                              {config.description} (
-                              <Translations text={`ONBOARDINF_STEP.${step}`} />)
-                            </>
+                            <Translations text={`ONBOARDINF_STEP.${step}`} />
                           ) : (
-                            config.description
+                            <>
+                              {console.log('index', index, '---', importFrom, importType)}
+                              {config.description}
+                              {importFrom === 'EP2' ? ' Ep2 - ' : ''}
+                              {importFrom === 'EP2' && importType === 'EASYBAUFI'
+                                ? ' Easybaufi '
+                                : importFrom === 'EP2' && importType === 'EASYCREDIT' ? ' EasyKredit ':''}
+                            </>
                           )}
                         </Typography>
 
