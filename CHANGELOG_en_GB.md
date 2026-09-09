@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.63\] - 2026-09-09
+
+### Changed
+
+- Customer Notes UI added on customer layout
+
+---
+
 ## \[1.0.62\] - 2026-09-09
 
 ### Changed
@@ -25,7 +33,7 @@ this file.
 
 ### Changed
 
-- Header menu on navigation to profile overlay stayed active which stalled  the paged-fix
+- Header menu on navigation to profile overlay stayed active which stalled the paged-fix
 - Partner journey UI created on invite list menu
 
 ---
