@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.62\] - 2026-09-09
+
+### Changed
+
+- Partner journey UI created on partner details page
+
+---
+
 ## \[1.0.61\] - 2026-09-08
 
 ### Changed

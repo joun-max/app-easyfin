@@ -36,6 +36,7 @@
   "PERMISSIONS": "Berechtigungen",
   "ACTIVITYM": "Tätigkeit",
   "ADVANCED": "Erweitert",
+  "JOURNEY":"Reise",
   "IMPORT": "Importieren",
   "BULK_IMPORT": "Massenimport",
   "SORT_ORDER": "Sortierreihenfolge",
@@ -1902,6 +1903,66 @@
     "LANDED_ON_APP_DASHBOARD": {
       "LABEL": "Anwendungs-Dashboard",
       "DESCRIPTION": "Der Partner hat das Anwendungs-Dashboard erreicht."
+    },
+    "WIDGET_GENERATED": {
+      "LABEL": "Widget erstellt",
+      "DESCRIPTION": "Ein Widget wurde für den Partner erstellt."
+    },
+    "EUROPACE_INTEGRATION": {
+      "LABEL": "EUROPACE-Integration",
+      "DESCRIPTION": "Die EUROPACE-Integration wurde eingerichtet."
+    },
+    "PROCHECK24_INTEGRATION": {
+      "LABEL": "ProCheck24-Integration",
+      "DESCRIPTION": "Die ProCheck24-Integration wurde eingerichtet."
+    },
+    "LEAD_GENERATED": {
+      "LABEL": "Lead erstellt",
+      "DESCRIPTION": "Ein neuer Lead wurde erstellt."
+    },
+    "PROFILE_UPDATE": {
+      "LABEL": "Profil aktualisiert",
+      "DESCRIPTION": "Das Partnerprofil wurde aktualisiert."
+    },
+    "EASYBAUFI_CREATED": {
+      "LABEL": "easyBaufi erstellt",
+      "DESCRIPTION": "Ein easyBaufi-Vorgang wurde erstellt."
+    },
+    "EASYCREDIT_CREATED": {
+      "LABEL": "easyCredit erstellt",
+      "DESCRIPTION": "Ein easyCredit-Vorgang wurde erstellt."
+    },
+    "EP2_DOCUMENT_IMPORT": {
+      "LABEL": "EP2-Dokument importiert",
+      "DESCRIPTION": "Ein Dokument wurde aus EP2 importiert."
+    },
+    "EP2_DOCUMENT_EXPORT": {
+      "LABEL": "EP2-Dokument exportiert",
+      "DESCRIPTION": "Ein Dokument wurde nach EP2 exportiert."
+    },
+    "CASE_IMPORT": {
+      "LABEL": "Fall importiert",
+      "DESCRIPTION": "Ein Fall wurde importiert."
+    },
+    "CASE_EXPORT": {
+      "LABEL": "Fall exportiert",
+      "DESCRIPTION": "Ein Fall wurde exportiert."
+    },
+    "QUICK_ONBOARDING_PROFILE_BASIC": {
+      "LABEL": "Basisprofil abgeschlossen",
+      "DESCRIPTION": "Die Basisinformationen des Profils wurden im Quick-Onboarding abgeschlossen."
+    },
+    "QUICK_ONBOARDING_PROFILE_MAKLER": {
+      "LABEL": "Maklerprofil abgeschlossen",
+      "DESCRIPTION": "Die Maklerinformationen wurden im Quick-Onboarding abgeschlossen."
+    },
+    "QUICK_ONBOARDING_PROFILE_TAX": {
+      "LABEL": "Steuerprofil abgeschlossen",
+      "DESCRIPTION": "Die Steuerinformationen wurden im Quick-Onboarding abgeschlossen."
+    },
+    "QUICK_ONBOARDING_PROFILE_DOCUMENT": {
+      "LABEL": "Dokumente hochgeladen",
+      "DESCRIPTION": "Die erforderlichen Dokumente wurden im Quick-Onboarding hochgeladen."
     }
   }
 }

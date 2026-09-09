@@ -36,6 +36,7 @@
   "CLEARANCE": "Clearnace",
   "PERMISSIONS": "Permissions",
   "ADVANCED": "Advanced",
+  "JOURNEY": "Reise",
   "ACTIVITYM": "Activity",
   "IMPORT": "Import",
   "BULK_IMPORT": "Bulk import",
@@ -1900,6 +1901,66 @@
     "LANDED_ON_APP_DASHBOARD": {
       "LABEL": "Application Dashboard",
       "DESCRIPTION": "Partner reached the application dashboard."
+    },
+    "WIDGET_GENERATED": {
+      "LABEL": "Widget Generated",
+      "DESCRIPTION": "A widget was generated for the partner."
+    },
+    "EUROPACE_INTEGRATION": {
+      "LABEL": "EUROPACE Integration",
+      "DESCRIPTION": "The EUROPACE integration was set up."
+    },
+    "PROCHECK24_INTEGRATION": {
+      "LABEL": "ProCheck24 Integration",
+      "DESCRIPTION": "The ProCheck24 integration was set up."
+    },
+    "LEAD_GENERATED": {
+      "LABEL": "Lead Generated",
+      "DESCRIPTION": "A new lead was generated."
+    },
+    "PROFILE_UPDATE": {
+      "LABEL": "Profile Updated",
+      "DESCRIPTION": "The partner profile was updated."
+    },
+    "EASYBAUFI_CREATED": {
+      "LABEL": "easyBaufi Created",
+      "DESCRIPTION": "An easyBaufi process was created."
+    },
+    "EASYCREDIT_CREATED": {
+      "LABEL": "easyCredit Created",
+      "DESCRIPTION": "An easyCredit process was created."
+    },
+    "EP2_DOCUMENT_IMPORT": {
+      "LABEL": "EP2 Document Imported",
+      "DESCRIPTION": "A document was imported from EP2."
+    },
+    "EP2_DOCUMENT_EXPORT": {
+      "LABEL": "EP2 Document Exported",
+      "DESCRIPTION": "A document was exported to EP2."
+    },
+    "CASE_IMPORT": {
+      "LABEL": "Case Imported",
+      "DESCRIPTION": "A case was imported."
+    },
+    "CASE_EXPORT": {
+      "LABEL": "Case Exported",
+      "DESCRIPTION": "A case was exported."
+    },
+    "QUICK_ONBOARDING_PROFILE_BASIC": {
+      "LABEL": "Basic Profile Completed",
+      "DESCRIPTION": "The basic profile information was completed during quick onboarding."
+    },
+    "QUICK_ONBOARDING_PROFILE_MAKLER": {
+      "LABEL": "Broker Profile Completed",
+      "DESCRIPTION": "The broker information was completed during quick onboarding."
+    },
+    "QUICK_ONBOARDING_PROFILE_TAX": {
+      "LABEL": "Tax Profile Completed",
+      "DESCRIPTION": "The tax information was completed during quick onboarding."
+    },
+    "QUICK_ONBOARDING_PROFILE_DOCUMENT": {
+      "LABEL": "Documents Uploaded",
+      "DESCRIPTION": "The required documents were uploaded during quick onboarding."
     }
   }
 }
