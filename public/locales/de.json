@@ -36,7 +36,7 @@
   "PERMISSIONS": "Berechtigungen",
   "ACTIVITYM": "Tätigkeit",
   "ADVANCED": "Erweitert",
-  "JOURNEY":"Reise",
+  "JOURNEY": "Reise",
   "IMPORT": "Importieren",
   "BULK_IMPORT": "Massenimport",
   "SORT_ORDER": "Sortierreihenfolge",
@@ -1514,6 +1514,15 @@
     "PRIVATE_CUSTOMER": "Privatkunde",
     "BUSINSS_CUSTOMER": "Geschäftskunde",
     "CUSTOMER_NOT_FOUND": "Der angeforderte Kunde wurde nicht gefunden",
+    "NOTES": {
+      "WARNING": "Warnung",
+      "INFO": "Info",
+      "OTHER": "Sonstiges",
+      "NOTES": "Notizen",
+      "NOTE": "Notiz",
+      "ADD_NOTE":"Notiz hinzufügen",
+      "TYPE":"Typ"
+    },
     "OVERVIEW": {
       "TITLE": "Übersicht",
       "CONTACT_DATA": "Kontaktdaten",
@@ -1822,8 +1831,8 @@
     "COMPANY": "Unternehmen"
   },
   "PARTNER_JOURNEY": {
-    "JOURNEY":"Reise",
-    "NOT_FOUND":"Es wurden keine Reiseereignisse gefunden.",
+    "JOURNEY": "Reise",
+    "NOT_FOUND": "Es wurden keine Reiseereignisse gefunden.",
     "PARTNER_INVITED": {
       "LABEL": "Partner eingeladen",
       "DESCRIPTION": "Die Einladung des Partners wurde erstellt."

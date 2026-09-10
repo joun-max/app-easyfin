@@ -1515,6 +1515,15 @@
     "PRIVATE_CUSTOMER": "Residential customer",
     "BUSINSS_CUSTOMER": "Business customer",
     "CUSTOMER_NOT_FOUND": "The requested customer not be found",
+    "NOTES": {
+      "WARNING": "Warning",
+      "INFO": "Info",
+      "OTHER": "Other",
+      "NOTES": "Notes",
+      "NOTE": "Note",
+      "ADD_NOTE": "Add note",
+      "TYPE": "Type"
+    },
     "OVERVIEW": {
       "TITLE": "Overview",
       "CONTACT_DATA": "Contact data",
