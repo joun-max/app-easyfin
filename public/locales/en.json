@@ -36,7 +36,7 @@
   "CLEARANCE": "Clearnace",
   "PERMISSIONS": "Permissions",
   "ADVANCED": "Advanced",
-  "JOURNEY": "Reise",
+  "JOURNEY": "Journey",
   "ACTIVITYM": "Activity",
   "IMPORT": "Import",
   "BULK_IMPORT": "Bulk import",
@@ -1522,7 +1522,8 @@
       "NOTES": "Notes",
       "NOTE": "Note",
       "ADD_NOTE": "Add note",
-      "TYPE": "Type"
+      "TYPE": "Type",
+      "NO_NOTE": "No notes available"
     },
     "OVERVIEW": {
       "TITLE": "Overview",

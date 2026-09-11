@@ -1521,7 +1521,8 @@
       "NOTES": "Notizen",
       "NOTE": "Notiz",
       "ADD_NOTE":"Notiz hinzufügen",
-      "TYPE":"Typ"
+      "TYPE":"Typ",
+      "NO_NOTE":"Keine Notizen vorhanden"
     },
     "OVERVIEW": {
       "TITLE": "Übersicht",
