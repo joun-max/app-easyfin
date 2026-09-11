@@ -35,6 +35,7 @@ import api from 'src/services/api';
 import { createNoteApi, deleteNoteApi, getNotesApi } from '@/services/api/private/Customer';
 import Translations from '@/layouts/components/Translations';
 import { useTranslation } from 'react-i18next';
+import DialogAlert from '@/views/components/DialogAlert';
 
 const CustomerNotes = ({ customerId }) => {
   const [notes, setNotes] = useState([]);
@@ -46,7 +47,8 @@ const CustomerNotes = ({ customerId }) => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(null);
-  const [deleteConfirmation,setDeleteConfermation] = useState()
+  const [deleteConfirmation, setDeleteConfermation] = useState(false);
+  const [activeNote, setActiveNote] = useState(null);
   const { t } = useTranslation();
   /**
    * Get notes
@@ -102,6 +104,7 @@ const CustomerNotes = ({ customerId }) => {
    * Delete note
    */
   const deleteNote = async (noteId) => {
+    
     if (!noteId || deleting) return;
 
     try {
@@ -110,6 +113,7 @@ const CustomerNotes = ({ customerId }) => {
       await deleteNoteApi(customerId, noteId);
 
       setNotes((prev) => prev.filter((note) => note._id !== noteId));
+      handlecloseDeleteConfirmation()
     } catch (error) {
       console.error('Failed to delete note:', error);
     } finally {
@@ -211,6 +215,15 @@ const CustomerNotes = ({ customerId }) => {
   const warningCount = notes.filter((note) => note['@type'] === 'WARNING').length;
   const totalCount = notes && Array.isArray(notes) && notes.length;
 
+  const handlecloseDeleteConfirmation = () => {
+    setActiveNote(null);
+    setDeleteConfermation(false);
+  };
+  const handleOpenDeleteConfirmation = (note) => {
+    setActiveNote(note);
+    setDeleteConfermation(true);
+  };
+
   /**
    * Skeleton
    */
@@ -252,361 +265,371 @@ const CustomerNotes = ({ customerId }) => {
   };
 
   return (
-    <Card
-      variant="outlined"
-      sx={{
-        width: '100%',
-        borderRadius: 1.5,
-        boxShadow: 'none',
-        borderColor: '#ddd'
-      }}>
-      {/* Header */}
-      <Box
+    <>
+      <Card
+        variant="outlined"
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          px: 1.5,
-          py: 1
+          width: '100%',
+          borderRadius: 1.5,
+          boxShadow: 'none',
+          borderColor: '#ddd'
         }}>
+        {/* Header */}
         <Box
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: 0.8
+            px: 1.5,
+            py: 1
           }}>
-          <NotesOutlined
+          <Box
             sx={{
-              fontSize: 18,
-              color: 'text.secondary'
-            }}
-          />
-
-          <Typography
-            variant="subtitle2"
-            sx={{
-              fontWeight: 600
+              display: 'flex',
+              alignItems: 'center',
+              gap: 0.8
             }}>
-            <Translations text="CUSTOMERS.NOTES.NOTES" />
-          </Typography>
-        </Box>
-        <Box ml="auto">
-          {loading ? (
-            <Skeleton variant="rounded" width={30} height={24} />
-          ) : (
-            <Box ml={'auto'} sx={{ display: 'flex', alignItems: 'center', gap: '0.8' }}>
-              {warningCount > 0 && (
-                <Chip
-                  size="small"
-                  icon={
-                    <WarningAmberOutlined
-                      sx={{
-                        fontSize: '12px !important'
-                      }}
-                    />
-                  }
-                  label={warningCount}
-                  sx={{
-                    height: 24,
-                    backgroundColor: '#fff1c7',
-                    color: '#b7791f',
-                    fontSize: 11,
+            <NotesOutlined
+              sx={{
+                fontSize: 18,
+                color: 'text.secondary'
+              }}
+            />
 
-                    '& .MuiChip-icon': {
-                      color: '#b7791f'
+            <Typography
+              variant="subtitle2"
+              sx={{
+                fontWeight: 600
+              }}>
+              <Translations text="CUSTOMERS.NOTES.NOTES" />
+            </Typography>
+          </Box>
+          <Box ml="auto">
+            {loading ? (
+              <Skeleton variant="rounded" width={30} height={24} />
+            ) : (
+              <Box ml={'auto'} sx={{ display: 'flex', alignItems: 'center', gap: '0.8' }}>
+                {warningCount > 0 && (
+                  <Chip
+                    size="small"
+                    icon={
+                      <WarningAmberOutlined
+                        sx={{
+                          fontSize: '12px !important'
+                        }}
+                      />
+                    }
+                    label={warningCount}
+                    sx={{
+                      height: 24,
+                      backgroundColor: '#fff1c7',
+                      color: '#b7791f',
+                      fontSize: 11,
+
+                      '& .MuiChip-icon': {
+                        color: '#b7791f'
+                      }
+                    }}
+                  />
+                )}
+                {totalCount > 0 && (
+                  <Typography as="span" fontSize={11} ml={2}>
+                    {totalCount}
+                  </Typography>
+                )}
+              </Box>
+            )}
+          </Box>
+
+          <IconButton size="small" onClick={() => setExpanded((prev) => !prev)}>
+            {expanded ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+          </IconButton>
+        </Box>
+
+        <Collapse in={expanded}>
+          <CardContent
+            sx={{
+              pt: 0,
+              px: 1.5,
+              pb: 1.5
+            }}>
+            {/* Type */}
+            {hideForm ? (
+              <>
+                <Button
+                  variant="outlined"
+                  size="small"
+                  sx={{ marginBottom: '8px' }}
+                  onClick={handleShowForm}>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="1em"
+                    height="1em"
+                    viewBox="0 0 16 16"
+                    style={{ marginRight: '8px' }}>
+                    <path d="M0 0h16v16H0z" fill="none" />
+                    <path
+                      fill="currentColor"
+                      d="M8 1a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2H9v5a1 1 0 1 1-2 0V9H2a1 1 0 0 1 0-2h5V2a1 1 0 0 1 1-1"
+                    />
+                  </svg>
+                  <Translations text="CUSTOMERS.NOTES.ADD_NOTE" />
+                </Button>
+              </>
+            ) : (
+              <Box>
+                <FormControl fullWidth size="small" sx={{ mb: 2 }}>
+                  <InputLabel id="note-type-label">
+                    <Translations text="CUSTOMERS.NOTES.TYPE" />
+                  </InputLabel>
+
+                  <Select
+                    labelId="note-type-label"
+                    value={type}
+                    label={`${t('CUSTOMERS.NOTES.TYPE')}`}
+                    onChange={(event) => setType(event.target.value)}>
+                    <MenuItem value="OTHER">
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 1
+                        }}>
+                        <ChatBubbleOutline
+                          sx={{
+                            fontSize: 16,
+                            color: 'text.secondary'
+                          }}
+                        />
+                        <Translations text="CUSTOMERS.NOTES.OTHER" />
+                      </Box>
+                    </MenuItem>
+
+                    <MenuItem value="WARNING">
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 1
+                        }}>
+                        <WarningAmberOutlined
+                          sx={{
+                            fontSize: 16,
+                            color: '#b7791f'
+                          }}
+                        />
+                        <Translations text="CUSTOMERS.NOTES.WARNING" />
+                      </Box>
+                    </MenuItem>
+
+                    <MenuItem value="INFO">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="16px"
+                        height="16px"
+                        viewBox="0 0 1024 1024"
+                        style={{ color: '#1A83CB', marginRight: '6px' }}>
+                        <path d="M0 0h1024v1024H0z" fill="none" />
+                        <path
+                          fill="currentColor"
+                          d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448s448-200.6 448-448S759.4 64 512 64m0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372s372 166.6 372 372s-166.6 372-372 372"
+                        />
+                        <path
+                          fill="currentColor"
+                          d="M464 336a48 48 0 1 0 96 0a48 48 0 1 0-96 0m72 112h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V456c0-4.4-3.6-8-8-8"
+                        />
+                      </svg>
+                      Info
+                    </MenuItem>
+                  </Select>
+                </FormControl>
+
+                {/* Text */}
+                <TextField
+                  fullWidth
+                  multiline
+                  rows={3}
+                  placeholder={t('CUSTOMERS.NOTES.NOTE')}
+                  value={text}
+                  onChange={(event) => setText(event.target.value)}
+                  size="small"
+                  sx={{
+                    mb: 1,
+
+                    '& .MuiInputBase-root': {
+                      alignItems: 'flex-start'
                     }
                   }}
                 />
-              )}
-              {totalCount > 0 && (
-                <Typography as="span" fontSize={11} ml={2}>
-                  {totalCount}
-                </Typography>
-              )}
-            </Box>
-          )}
-        </Box>
 
-        <IconButton size="small" onClick={() => setExpanded((prev) => !prev)}>
-          {expanded ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
-        </IconButton>
-      </Box>
-
-      <Collapse in={expanded}>
-        <CardContent
-          sx={{
-            pt: 0,
-            px: 1.5,
-            pb: 1.5
-          }}>
-          {/* Type */}
-          {hideForm ? (
-            <>
-              <Button
-                variant="outlined"
-                size="small"
-                sx={{ marginBottom: '8px' }}
-                onClick={handleShowForm}>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="1em"
-                  height="1em"
-                  viewBox="0 0 16 16"
-                  style={{ marginRight: '8px' }}>
-                  <path d="M0 0h16v16H0z" fill="none" />
-                  <path
-                    fill="currentColor"
-                    d="M8 1a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2H9v5a1 1 0 1 1-2 0V9H2a1 1 0 0 1 0-2h5V2a1 1 0 0 1 1-1"
-                  />
-                </svg>
-                <Translations text="CUSTOMERS.NOTES.ADD_NOTE" />
-              </Button>
-            </>
-          ) : (
-            <Box>
-              <FormControl fullWidth size="small" sx={{ mb: 2 }}>
-                <InputLabel id="note-type-label">
-                  <Translations text="CUSTOMERS.NOTES.TYPE" />
-                </InputLabel>
-
-                <Select
-                  labelId="note-type-label"
-                  value={type}
-                  label={`${t('CUSTOMERS.NOTES.TYPE')}`}
-                  onChange={(event) => setType(event.target.value)}>
-                  <MenuItem value="OTHER">
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1
-                      }}>
-                      <ChatBubbleOutline
-                        sx={{
-                          fontSize: 16,
-                          color: 'text.secondary'
-                        }}
-                      />
-                      <Translations text="CUSTOMERS.NOTES.OTHER" />
-                    </Box>
-                  </MenuItem>
-
-                  <MenuItem value="WARNING">
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 1
-                      }}>
-                      <WarningAmberOutlined
-                        sx={{
-                          fontSize: 16,
-                          color: '#b7791f'
-                        }}
-                      />
-                      <Translations text="CUSTOMERS.NOTES.WARNING" />
-                    </Box>
-                  </MenuItem>
-
-                  <MenuItem value="INFO">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16px"
-                      height="16px"
-                      viewBox="0 0 1024 1024"
-                      style={{ color: '#1A83CB', marginRight: '6px' }}>
-                      <path d="M0 0h1024v1024H0z" fill="none" />
-                      <path
-                        fill="currentColor"
-                        d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448s448-200.6 448-448S759.4 64 512 64m0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372s372 166.6 372 372s-166.6 372-372 372"
-                      />
-                      <path
-                        fill="currentColor"
-                        d="M464 336a48 48 0 1 0 96 0a48 48 0 1 0-96 0m72 112h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V456c0-4.4-3.6-8-8-8"
-                      />
-                    </svg>
-                    Info
-                  </MenuItem>
-                </Select>
-              </FormControl>
-
-              {/* Text */}
-              <TextField
-                fullWidth
-                multiline
-                rows={3}
-                placeholder={t('CUSTOMERS.NOTES.NOTE')}
-                value={text}
-                onChange={(event) => setText(event.target.value)}
-                size="small"
-                sx={{
-                  mb: 1,
-
-                  '& .MuiInputBase-root': {
-                    alignItems: 'flex-start'
-                  }
-                }}
-              />
-
-              {/* Actions */}
-              <Box
-                sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 1,
-                  mb: 1.5
-                }}>
-                <Button
-                  variant="contained"
-                  size="small"
-                  disabled={!text.trim() || saving}
-                  onClick={createNote}
+                {/* Actions */}
+                <Box
                   sx={{
-                    textTransform: 'none',
-                    boxShadow: 'none'
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1,
+                    mb: 1.5
                   }}>
-                  {saving ? <CircularProgress size={18} /> : <Translations text="COMMON.SAVE" />}
-                </Button>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    disabled={!text.trim() || saving}
+                    onClick={createNote}
+                    sx={{
+                      textTransform: 'none',
+                      boxShadow: 'none'
+                    }}>
+                    {saving ? <CircularProgress size={18} /> : <Translations text="COMMON.SAVE" />}
+                  </Button>
 
-                <Button
-                  variant="text"
-                  size="small"
-                  onClick={handleCancel}
-                  sx={{
-                    textTransform: 'none'
-                  }}>
-                  <Translations text="COMMON.CANCEL" />
-                </Button>
+                  <Button
+                    variant="text"
+                    size="small"
+                    onClick={handleCancel}
+                    sx={{
+                      textTransform: 'none'
+                    }}>
+                    <Translations text="COMMON.CANCEL" />
+                  </Button>
+                </Box>
               </Box>
-            </Box>
-          )}
+            )}
 
-          {/* Existing Notes */}
-          {loading ? (
-            renderSkeleton()
-          ) : notes.length > 0 ? (
-            <Box mt={3}>
-              {notes.map((note, index) => {
-                const typeStyle = getTypeStyle(note['@type']);
+            {/* Existing Notes */}
+            {loading ? (
+              renderSkeleton()
+            ) : notes.length > 0 ? (
+              <Box mt={3}>
+                {notes.map((note, index) => {
+                  const typeStyle = getTypeStyle(note['@type']);
 
-                return (
-                  <React.Fragment key={note._id}>
-                    {index > 0 && <Divider sx={{ my: 1.2 }} />}
+                  return (
+                    <React.Fragment key={note._id}>
+                      {index > 0 && <Divider sx={{ my: 1.2 }} />}
 
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        gap: 2,
-                        py: 0.5
-                      }}>
-                      {/* Avatar */}
                       <Box
                         sx={{
-                          width: 28,
-                          height: 28,
-                          minWidth: 28,
-                          borderRadius: 1,
                           display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          backgroundColor: '#fff0bd',
-                          color: '#b7791f',
-                          fontSize: 11,
-                          fontWeight: 600
+                          gap: 2,
+                          py: 0.5
                         }}>
-                        {getInitials(note.autorName)}
-                      </Box>
-
-                      {/* Content */}
-                      <Box
-                        sx={{
-                          flex: 1,
-                          minWidth: 0
-                        }}>
+                        {/* Avatar */}
                         <Box
                           sx={{
+                            width: 28,
+                            height: 28,
+                            minWidth: 28,
+                            borderRadius: 1,
                             display: 'flex',
                             alignItems: 'center',
-                            gap: 0.8,
-                            flexWrap: 'wrap'
+                            justifyContent: 'center',
+                            backgroundColor: '#fff0bd',
+                            color: '#b7791f',
+                            fontSize: 11,
+                            fontWeight: 600
                           }}>
-                          <Chip
-                            label={getTypeLabel(note['@type'])}
-                            size="small"
+                          {getInitials(note.autorName)}
+                        </Box>
+
+                        {/* Content */}
+                        <Box
+                          sx={{
+                            flex: 1,
+                            minWidth: 0
+                          }}>
+                          <Box
                             sx={{
-                              height: 20,
-                              borderRadius: 0.8,
-                              fontSize: 10,
-                              fontWeight: 600,
-                              color: typeStyle.color,
-                              backgroundColor: typeStyle.backgroundColor
-                            }}
-                          />
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 0.8,
+                              flexWrap: 'wrap'
+                            }}>
+                            <Chip
+                              label={getTypeLabel(note['@type'])}
+                              size="small"
+                              sx={{
+                                height: 20,
+                                borderRadius: 0.8,
+                                fontSize: 10,
+                                fontWeight: 600,
+                                color: typeStyle.color,
+                                backgroundColor: typeStyle.backgroundColor
+                              }}
+                            />
+
+                            <Typography
+                              variant="caption"
+                              sx={{
+                                color: 'text.disabled',
+                                fontSize: 10
+                              }}>
+                              {formatDate(note.createdAt)}
+                            </Typography>
+                          </Box>
 
                           <Typography
-                            variant="caption"
+                            variant="body2"
                             sx={{
-                              color: 'text.disabled',
-                              fontSize: 10
+                              mt: 2,
+                              fontSize: 13,
+                              color: 'text.primary',
+                              wordBreak: 'break-word'
                             }}>
-                            {formatDate(note.createdAt)}
+                            {note.text}
                           </Typography>
                         </Box>
 
-                        <Typography
-                          variant="body2"
+                        {/* Delete */}
+                        <IconButton
+                          size="small"
+                          disabled={deleting === note._id}
+                          onClick={() => handleOpenDeleteConfirmation(note)}
                           sx={{
-                            mt: 2,
-                            fontSize: 13,
-                            color: 'text.primary',
-                            wordBreak: 'break-word'
+                            alignSelf: 'flex-start',
+                            color: 'text.disabled',
+
+                            '&:hover': {
+                              color: 'error.main'
+                            }
                           }}>
-                          {note.text}
-                        </Typography>
+                          {deleting === note._id ? (
+                            <Skeleton variant="circular" width={17} height={17} />
+                          ) : (
+                            <DeleteOutline
+                              sx={{
+                                fontSize: 17
+                              }}
+                            />
+                          )}
+                        </IconButton>
                       </Box>
-
-                      {/* Delete */}
-                      <IconButton
-                        size="small"
-                        disabled={deleting === note._id}
-                        onClick={() => deleteNote(note._id)}
-                        sx={{
-                          alignSelf: 'flex-start',
-                          color: 'text.disabled',
-
-                          '&:hover': {
-                            color: 'error.main'
-                          }
-                        }}>
-                        {deleting === note._id ? (
-                          <Skeleton variant="circular" width={17} height={17} />
-                        ) : (
-                          <DeleteOutline
-                            sx={{
-                              fontSize: 17
-                            }}
-                          />
-                        )}
-                      </IconButton>
-                    </Box>
-                  </React.Fragment>
-                );
-              })}
-            </Box>
-          ) : (
-            <Typography
-              variant="caption"
-              sx={{
-                display: 'block',
-                textAlign: 'center',
-                color: 'text.disabled',
-                py: 1
-              }}>
-              Keine Notizen vorhanden
-            </Typography>
-          )}
-        </CardContent>
-      </Collapse>
-    </Card>
+                    </React.Fragment>
+                  );
+                })}
+              </Box>
+            ) : (
+              <Typography
+                variant="caption"
+                sx={{
+                  display: 'block',
+                  textAlign: 'center',
+                  color: 'text.disabled',
+                  py: 1
+                }}>
+                <Translations text="CUSTOMERS.NOTES.NO_NOTE" />
+              </Typography>
+            )}
+          </CardContent>
+        </Collapse>
+      </Card>
+      <DialogAlert
+        title={<Translations text="OFFERS.DELETE_TITLE" />}
+        subtitle={<Translations text="OFFERS.DELETE_SUBTITLE" />}
+        open={deleteConfirmation}
+        close={() => handlecloseDeleteConfirmation(false)}
+        primaryBtnText={<Translations text="OFFERS.CONTINUE" />}
+        action={() => deleteNote(activeNote._id)}
+      />
+    </>
   );
 };
 

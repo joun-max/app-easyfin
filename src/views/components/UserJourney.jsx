@@ -32,6 +32,7 @@ import {
 } from '@mui/icons-material';
 import { getJourneyApi } from '@/services/api/private';
 import Translations from '@/layouts/components/Translations';
+import DialogAlert from './DialogAlert';
 
 const EVENT_CONFIG = {
   PARTNER_INVITED: {
@@ -312,6 +313,7 @@ const getEventConfig = (event) => {
 const UserJourney = ({ id }) => {
   const [journey, setJouney] = useState([]);
   const [loading, setLoading] = useState(true);
+
   const getJourney = async (jid) => {
     try {
       let res = await getJourneyApi(jid);
@@ -352,183 +354,36 @@ const UserJourney = ({ id }) => {
   }
 
   return (
-
-        <Box sx={{ height: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
-          <Timeline
-            sx={{
-              p: 0,
-              m: 0,
-
-              [`& .MuiTimelineItem-root:before`]: {
-                flex: 0,
-                padding: 0
-              }
-            }}>
-            {journey.map((item, index) => {
-              const config = getEventConfig(item.event);
-
-              const step = item?.metadata?.step;
-              const stepNumber = item?.metadata?.stepNumber;
-              const importFrom = item?.metadata?.import;
-              const importType = item?.metadata?.type;
-
-              return (
-                <TimelineItem key={item._id || index}>
-                  {/* Timeline dot + connector */}
-                  <TimelineSeparator>
-                    <TimelineDot color={config.color}>{config.icon}</TimelineDot>
-
-                    {index !== journey.length - 1 && <TimelineConnector />}
-                  </TimelineSeparator>
-
-                  {/* Everything on the right */}
-                  <TimelineContent
-                    sx={{
-                      py: 1,
-                      px: 2,
-                      pb: 3
-                    }}>
-                    <Card
-                      variant="outlined"
-                      sx={{
-                        borderRadius: 2,
-                        transition: 'all 0.2s',
-
-                        '&:hover': {
-                          boxShadow: 2
-                        }
-                      }}>
-                      <CardContent
-                        sx={{
-                          '&:last-child': {
-                            pb: 2
-                          }
-                        }}>
-                        {/* Title + Step */}
-                        <Stack
-                          direction="row"
-                          alignItems="center"
-                          justifyContent="space-between"
-                          spacing={2}>
-                          <Typography variant="subtitle1" fontWeight={600}>
-                            {config.label}
-                          </Typography>
-
-                          {stepNumber && (
-                            <Chip
-                              size="small"
-                              label={`Step ${stepNumber}`}
-                              color="primary"
-                              variant="outlined"
-                            />
-                          )}
-                        </Stack>
-
-                        {/* Description */}
-                        <Typography
-                          variant="body2"
-                          color="text.secondary"
-                          sx={{
-                            mt: 0.5
-                          }}>
-                          {step ? (
-                            <Translations text={`ONBOARDINF_STEP.${step}`} />
-                          ) : (
-                            <>
-                              {console.log('index', index, '---', importFrom, importType)}
-                              {config.description}
-                              {importFrom === 'EP2' ? ' Ep2 - ' : ''}
-                              {importFrom === 'EP2' && importType === 'EASYBAUFI'
-                                ? ' Easybaufi '
-                                : importFrom === 'EP2' && importType === 'EASYCREDIT' ? ' EasyKredit ':''}
-                            </>
-                          )}
-                        </Typography>
-
-                        {/* Date */}
-                        <Typography
-                          variant="caption"
-                          color="text.secondary"
-                          sx={{
-                            display: 'block',
-                            mt: 1
-                          }}>
-                          {formatDate(item.createdAt)}
-                        </Typography>
-
-                        {/* Performed By */}
-                        {item.performedBy && (
-                          <>
-                            <Divider sx={{ my: 1.5 }} />
-
-                            <Typography variant="caption" color="text.secondary">
-                              Performed by: {item.performedBy?.userId?.fullName}
-                            </Typography>
-                          </>
-                        )}
-                      </CardContent>
-                    </Card>
-                  </TimelineContent>
-                </TimelineItem>
-              );
-            })}
-          </Timeline>
-        </Box>
-      
-  );
-};
-
-export default UserJourney;
-
-const PartnerJourneySkeleton = () => {
-  return (
-    <Card>
-      <CardContent>
-        {/* Header */}
-        <Stack spacing={0.5} sx={{ mb: 3 }}>
-          <Skeleton variant="text" width={180} height={32} />
-          <Skeleton variant="text" width={280} height={22} />
-        </Stack>
-
-        <Box
+    <>
+      <Box sx={{ height: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
+        <Timeline
           sx={{
-            height: '85vh',
-            overflowY: 'auto',
-            overflowX: 'hidden'
+            p: 0,
+            m: 0,
+
+            [`& .MuiTimelineItem-root:before`]: {
+              flex: 0,
+              padding: 0
+            }
           }}>
-          <Timeline
-            sx={{
-              p: 0,
-              m: 0,
+          {journey.map((item, index) => {
+            const config = getEventConfig(item.event);
 
-              [`& .MuiTimelineItem-root:before`]: {
-                flex: 0,
-                padding: 0
-              }
-            }}>
-            {[1, 2, 3, 4, 5].map((item, index) => (
-              <TimelineItem key={item}>
-                {/* Dot + Connector */}
+            const step = item?.metadata?.step;
+            const stepNumber = item?.metadata?.stepNumber;
+            const importFrom = item?.metadata?.import;
+            const importType = item?.metadata?.type;
+
+            return (
+              <TimelineItem key={item._id || index}>
+                {/* Timeline dot + connector */}
                 <TimelineSeparator>
-                  <TimelineDot
-                    sx={{
-                      p: 0,
-                      boxShadow: 'none',
-                      backgroundColor: 'transparent'
-                    }}>
-                    <Skeleton variant="circular" width={40} height={40} />
-                  </TimelineDot>
+                  <TimelineDot color={config.color}>{config.icon}</TimelineDot>
 
-                  {index !== 4 && (
-                    <TimelineConnector
-                      sx={{
-                        backgroundColor: 'rgba(0, 0, 0, 0.08)'
-                      }}
-                    />
-                  )}
+                  {index !== journey.length - 1 && <TimelineConnector />}
                 </TimelineSeparator>
 
-                {/* Right Side Content */}
+                {/* Everything on the right */}
                 <TimelineContent
                   sx={{
                     py: 1,
@@ -538,7 +393,12 @@ const PartnerJourneySkeleton = () => {
                   <Card
                     variant="outlined"
                     sx={{
-                      borderRadius: 2
+                      borderRadius: 2,
+                      transition: 'all 0.2s',
+
+                      '&:hover': {
+                        boxShadow: 2
+                      }
                     }}>
                     <CardContent
                       sx={{
@@ -546,37 +406,171 @@ const PartnerJourneySkeleton = () => {
                           pb: 2
                         }
                       }}>
-                      {/* Date */}
-                      <Skeleton variant="text" width={130} height={20} sx={{ mb: 0.5 }} />
-
                       {/* Title + Step */}
                       <Stack
                         direction="row"
                         alignItems="center"
                         justifyContent="space-between"
                         spacing={2}>
-                        <Skeleton variant="text" width={200} height={28} />
+                        <Typography variant="subtitle1" fontWeight={600}>
+                          {config.label}
+                        </Typography>
 
-                        <Skeleton variant="rounded" width={70} height={24} />
+                        {stepNumber && (
+                          <Chip
+                            size="small"
+                            label={`Step ${stepNumber}`}
+                            color="primary"
+                            variant="outlined"
+                          />
+                        )}
                       </Stack>
 
                       {/* Description */}
-                      <Skeleton variant="text" width="80%" height={22} sx={{ mt: 0.5 }} />
+                      <Typography
+                        variant="body2"
+                        color="text.secondary"
+                        sx={{
+                          mt: 0.5
+                        }}>
+                        {step ? (
+                          <Translations text={`ONBOARDINF_STEP.${step}`} />
+                        ) : (
+                          <>
+                            {console.log('index', index, '---', importFrom, importType)}
+                            {config.description}
+                            {importFrom === 'EP2' ? ' Ep2 - ' : ''}
+                            {importFrom === 'EP2' && importType === 'EASYBAUFI'
+                              ? ' Easybaufi '
+                              : importFrom === 'EP2' && importType === 'EASYCREDIT'
+                                ? ' EasyKredit '
+                                : ''}
+                          </>
+                        )}
+                      </Typography>
 
-                      <Skeleton variant="text" width="55%" height={22} />
+                      {/* Date */}
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{
+                          display: 'block',
+                          mt: 1
+                        }}>
+                        {formatDate(item.createdAt)}
+                      </Typography>
 
                       {/* Performed By */}
-                      <Divider sx={{ my: 1.5 }} />
+                      {item.performedBy && (
+                        <>
+                          <Divider sx={{ my: 1.5 }} />
 
-                      <Skeleton variant="text" width={160} height={18} />
+                          <Typography variant="caption" color="text.secondary">
+                            Performed by: {item.performedBy?.userId?.fullName}
+                          </Typography>
+                        </>
+                      )}
                     </CardContent>
                   </Card>
                 </TimelineContent>
               </TimelineItem>
-            ))}
-          </Timeline>
-        </Box>
-      </CardContent>
-    </Card>
+            );
+          })}
+        </Timeline>
+      </Box>
+    </>
+  );
+};
+
+export default UserJourney;
+
+const PartnerJourneySkeleton = () => {
+  return (
+    <Box
+      sx={{
+        height: '85vh',
+        overflowY: 'auto',
+        overflowX: 'hidden'
+      }}>
+      <Timeline
+        sx={{
+          p: 0,
+          m: 0,
+
+          [`& .MuiTimelineItem-root:before`]: {
+            flex: 0,
+            padding: 0
+          }
+        }}>
+        {[1, 2, 3, 4, 5].map((item, index) => (
+          <TimelineItem key={item}>
+            {/* Dot + Connector */}
+            <TimelineSeparator>
+              <TimelineDot
+                sx={{
+                  p: 0,
+                  boxShadow: 'none',
+                  backgroundColor: 'transparent'
+                }}>
+                <Skeleton variant="circular" width={40} height={40} />
+              </TimelineDot>
+
+              {index !== 4 && (
+                <TimelineConnector
+                  sx={{
+                    backgroundColor: 'rgba(0, 0, 0, 0.08)'
+                  }}
+                />
+              )}
+            </TimelineSeparator>
+
+            {/* Right Side Content */}
+            <TimelineContent
+              sx={{
+                py: 1,
+                px: 2,
+                pb: 3
+              }}>
+              <Card
+                variant="outlined"
+                sx={{
+                  borderRadius: 2
+                }}>
+                <CardContent
+                  sx={{
+                    '&:last-child': {
+                      pb: 2
+                    }
+                  }}>
+                  {/* Date */}
+                  <Skeleton variant="text" width={130} height={20} sx={{ mb: 0.5 }} />
+
+                  {/* Title + Step */}
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    spacing={2}>
+                    <Skeleton variant="text" width={200} height={28} />
+
+                    <Skeleton variant="rounded" width={70} height={24} />
+                  </Stack>
+
+                  {/* Description */}
+                  <Skeleton variant="text" width="80%" height={22} sx={{ mt: 0.5 }} />
+
+                  <Skeleton variant="text" width="55%" height={22} />
+
+                  {/* Performed By */}
+                  <Divider sx={{ my: 1.5 }} />
+
+                  <Skeleton variant="text" width={160} height={18} />
+                </CardContent>
+              </Card>
+            </TimelineContent>
+          </TimelineItem>
+        ))}
+      </Timeline>
+    </Box>
   );
 };
