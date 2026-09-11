@@ -46,6 +46,7 @@ const CustomerNotes = ({ customerId }) => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(null);
+  const [deleteConfirmation,setDeleteConfermation] = useState()
   const { t } = useTranslation();
   /**
    * Get notes

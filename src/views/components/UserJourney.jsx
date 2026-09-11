@@ -352,9 +352,8 @@ const UserJourney = ({ id }) => {
   }
 
   return (
-    <Card>
-      <CardContent>
-        <Box sx={{ height: '78vh', overflowY: 'auto', overflowX: 'hidden' }}>
+
+        <Box sx={{ height: '100%', overflowY: 'auto', overflowX: 'hidden' }}>
           <Timeline
             sx={{
               p: 0,
@@ -475,8 +474,7 @@ const UserJourney = ({ id }) => {
             })}
           </Timeline>
         </Box>
-      </CardContent>
-    </Card>
+      
   );
 };
 
