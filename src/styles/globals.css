@@ -241,3 +241,7 @@ label.required::after {
 .acc_error {
   box-shadow: 0 0 2px 0px #f00 !important;
 }
+
+.activeLink {
+  color: #1a83cb !important;
+}

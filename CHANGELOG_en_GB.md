@@ -13,6 +13,14 @@ this file.
 
 ## \### Fixed
 
+## \[1.0.64\] - 2026-09-15
+
+### Changed
+
+- Activity link reload issue fix. transaltion bug fix
+
+---
+
 ## \[1.0.63\] - 2026-09-09
 
 ### Changed

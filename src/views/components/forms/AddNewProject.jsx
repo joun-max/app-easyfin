@@ -82,28 +82,28 @@ function AddNewProject({ id, setReload, close }) {
           value={formik.values?.['@type']}
           onChange={formik.handleChange}>
           <MenuItem value="DOPPELHAUSHAELFTE">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.SEMI_DETACHED_HOUSE" />
           </MenuItem>
           <MenuItem value="EIGENTUMSWOHNUNG">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.CONDOMINIUM" />
           </MenuItem>
           <MenuItem value="EINFAMILIENHAUS">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.DETACHED_HOUSE" />
           </MenuItem>
           <MenuItem value="IMMOBILIE_OHNE_TYP">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.PROPERTY_WITHOUT_TYPE" />
           </MenuItem>
           <MenuItem value="MEHRFAMILIENHAUS">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.APARTMENT_BUILDING" />
           </MenuItem>
           <MenuItem value="REIHENHAUS">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TOWN_HOUSE" />
           </MenuItem>
           <MenuItem value="ZWEIFAMILIENHAUS">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.TWO_FAMILY_HOUSE" />
           </MenuItem>
           <MenuItem value="BAUGRUNDSTUECK">
-            <Translations text="REAL_ESTATES.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
+            <Translations text="REAL_ESTATE.BASIC_INFO.PROPERTY_TYPE.BUILDING_GROUND" />
           </MenuItem>
         </CsSelect>
         {formik.touched?.['@type'] && (
