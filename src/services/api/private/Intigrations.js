@@ -342,7 +342,7 @@ export const PC24AccountAdd = (data) => {
 export const ProhypAccountAdd = (data) => {
   const options = {
     headers: {
-      'Content-Type': 'application/json',
+      'Content-Type': 'application/json'
       // Authorization: `Bearer ${LocalServices.getServices('token')}`
     }
   };
@@ -361,6 +361,19 @@ export const ProhypAccountUpdate = (id, data) => {
   };
   return api
     .patch(`${configs.api}/integrations/${id}/prohyp`, data, options)
+    .then((res) => res.data)
+    .catch((err) => {
+      return err;
+    });
+};
+export const ProhypAccountSummaryList = (id) => {
+  const options = {
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  };
+  return api
+    .get(`${configs.api}/integrations/${id}/prohyp/summary/list`, options)
     .then((res) => res.data)
     .catch((err) => {
       return err;

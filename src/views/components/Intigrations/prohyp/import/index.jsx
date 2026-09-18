@@ -41,6 +41,7 @@ import {
   EurospaceIntigrationLists,
   ImportFromEuropaceApi,
   ImportFromProhypApi,
+  ProhypAccountSummaryList,
   ProhypIntigrationLists,
   saveImportDataApi
 } from '@/services/api/private/Intigrations';
@@ -62,6 +63,10 @@ function ProhypImport({
   const [next, setNext] = useState();
   const [importId, setImportId] = useState(null);
   const [europaceData, setEuropaceData] = useState(null);
+  const [prohypSummaryList, setProhypSummaryList] = useState([]);
+  const [loadingSummaryList, setLoadingSummaryList] = useState(false);
+  const [loadingCaseData, setLoadingCaseData] = useState(false);
+  const [caseData, setCaseData] = useState(null);
   const router = useRouter();
   const [relation, setRelation] = useState({
     imFirst: 'HUSBAND',
@@ -105,6 +110,13 @@ function ProhypImport({
           if (res && res.success) {
             setLoading(false);
             setIntegrations(res.data?.integrations);
+            if (
+              res.data?.integrations &&
+              Array.isArray(res.data?.integrations) &&
+              res.data?.integrations.length > 0
+            ) {
+              formik.setFieldValue('account', res.data?.integrations?.[0]?._id);
+            }
           } else {
             toast.error('Failed to get integration accounts');
           }
@@ -119,6 +131,12 @@ function ProhypImport({
   useEffect(() => {
     getProhypAccountList();
   }, []);
+
+  useEffect(() => {
+    if (formik.values.account) {
+      getSummaryList(formik.values.account);
+    }
+  }, [formik.values.account]);
 
   const getCaseData = async () => {
     if (Object.keys(formik.errors).length > 0) return false;
@@ -192,6 +210,32 @@ function ProhypImport({
     }
   };
 
+  const getSummaryList = async (id) => {
+    try {
+      setLoadingSummaryList(true);
+      let res = await ProhypAccountSummaryList(id);
+      if (res && res.success) {
+        setProhypSummaryList(res?.data);
+      } else {
+        setProhypSummaryList([]);
+      }
+    } catch (error) {
+      toast.error(error?.message);
+    } finally {
+      setLoadingSummaryList(false);
+    }
+  };
+
+  const fetchCaseData = (id) => {
+    try {
+      setLoadingCaseData(true);
+      
+    } catch (error) {
+    } finally {
+      setLoadingCaseData(false);
+    }
+  };
+
   return (
     <>
       <Box>
@@ -205,117 +249,207 @@ function ProhypImport({
           </Stack>
         )}
         {!loading && integrations && !!integrations.length && !next && (
-          <form onSubmit={formik.handleSubmit}>
-            <Box mb={5}>
-              <Typography as="label" variant="label1" mb={1} className="required">
-                Accounts
-              </Typography>
-              <FormControl
-                fullWidth
-                error={formik.touched.account && Boolean(formik.errors.account)}>
-                <CsSelect
-                  labelId="europase-accounts"
-                  id="europase-accounts"
-                  name="account"
-                  value={formik.values.account}
-                  onChange={formik.handleChange}
-                  renderValue={() => selectedCategories}
-                  helperText={formik.touched.account && formik.errors.account}>
-                  {integrations.map((account) => {
-                    return (
-                      <MenuItem value={account._id} key={account._id}>
-                        <ListItemText primary={account.name} />
-                      </MenuItem>
-                    );
-                  })}
-                </CsSelect>
-                <FormHelperText color="error">
-                  {formik.touched.account && formik.errors.account}
-                </FormHelperText>
-              </FormControl>
-            </Box>
-
-            <Box>
-              <Typography as="label" variant="label1" mb={1}>
-                vorgangsnummer
-              </Typography>
-              <FormControl fullWidth>
-                <TextField
-                size='small'
+          <>
+            <form onSubmit={formik.handleSubmit}>
+              <Box mb={5}>
+                <Typography as="label" variant="label1" mb={1} className="required">
+                  Accounts
+                </Typography>
+                <FormControl
                   fullWidth
-                  type="text"
-                  value={formik.values.caseId}
-                  name="caseId"
-                  onChange={formik.handleChange}
-                  InputProps={{
-                    autoComplete: 'bfkhsif6s9ifks'
-                  }}
-                />
-              </FormControl>
-            </Box>
-            {/* <Box mt={4}>
-              <Typography as="p" fontSize="14px" mb={3}>
-                Wie finde ich die Vorgangsnummer ?
-              </Typography>
-              <Grid container spacing={4}>
-                <Grid item xs={12} sm={6}>
-                  <Box>
-                    <Image
-                      src={Imp1}
-                      width={400}
-                      height={200}
-                      alt="vorgangsnummner1"
-                      style={{ width: '100%', height: '135px' }}
-                    />
+                  error={formik.touched.account && Boolean(formik.errors.account)}>
+                  <CsSelect
+                    labelId="europase-accounts"
+                    id="europase-accounts"
+                    name="account"
+                    value={formik.values.account}
+                    onChange={formik.handleChange}
+                    renderValue={() => selectedCategories}
+                    helperText={formik.touched.account && formik.errors.account}>
+                    {integrations.map((account) => {
+                      return (
+                        <MenuItem value={account._id} key={account._id}>
+                          <ListItemText primary={account.name} />
+                        </MenuItem>
+                      );
+                    })}
+                  </CsSelect>
+                  <FormHelperText color="error">
+                    {formik.touched.account && formik.errors.account}
+                  </FormHelperText>
+                </FormControl>
+              </Box>
+
+              <Box>
+                <Typography as="label" variant="label1" mb={1}>
+                  vorgangsnummer
+                </Typography>
+                <FormControl fullWidth>
+                  <TextField
+                    size="small"
+                    fullWidth
+                    type="text"
+                    value={formik.values.caseId}
+                    name="caseId"
+                    onChange={formik.handleChange}
+                    InputProps={{
+                      autoComplete: 'bfkhsif6s9ifks'
+                    }}
+                  />
+                </FormControl>
+              </Box>
+
+              <Box mt={4}>
+                <Stack direction="row" alignItems={'center'} gap={3}>
+                  <Box ml="auto">
+                    <Button variant="outlined" size="small" onClick={close}>
+                      <Translations text="COMMON.CANCEL" />
+                    </Button>
                   </Box>
-                </Grid>
-                <Grid item xs={12} sm={6}>
-                  <Box mb={4}>
-                    <Image
-                      src={Imp2}
-                      width={400}
-                      height={200}
-                      alt="vorgangsnummner2"
-                      style={{ width: '100%', height: '82px' }}
-                    />
-                  </Box>
-                  <Box>
-                    <Image
-                      src={Imp3}
-                      width={400}
-                      height={200}
-                      alt="vorgangsnummner3"
-                      style={{ width: '100%', height: '80px' }}
-                    />
-                  </Box>
-                </Grid>
-              </Grid>
-            </Box> */}
-            <Box mt={4}>
-              <Stack direction="row" alignItems={'center'} gap={3}>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    // onClick={importData}
+                    onClick={getCaseData}
+                    disabled={!formik.values.account || !formik.values.caseId || loading}>
+                    Suchen
+                    {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
+                  </Button>
+                </Stack>
+              </Box>
+            </form>
+            <>
+              {!caseData ? (
                 <Box>
-                  <Button variant="outlined" size="small" onClick={backToSelection}>
-                    <Translations text="BACK_TO_SELECTION" />
-                  </Button>
+                  <Typography variant="body2" sx={{ fontWeight: 600, mb: 2 }}>
+                    Vorgänge der letzten 400 Tage
+                  </Typography>
+                  {loadingSummaryList ? (
+                    <Stack direction="row" alignItems="center" gap={2} sx={{ py: 3 }}>
+                      <CircularProgress size={16} />
+                      <Typography variant="body2">wird geladen…</Typography>
+                    </Stack>
+                  ) : prohypSummaryList.length === 0 ? (
+                    <Typography variant="body2" color="text.secondary">
+                      Keine Vorgänge gefunden.
+                    </Typography>
+                  ) : (
+                    <Box sx={{ maxHeight: '40vh', overflowY: 'auto' }}>
+                      {prohypSummaryList.map((v) => {
+                        const id = v?.mortgageIntentId || v?.id;
+
+                        return (
+                          <Stack
+                            key={id}
+                            direction="row"
+                            alignItems="center"
+                            gap={3}
+                            sx={{ py: 2, borderBottom: '1px solid #eee' }}>
+                            <Box sx={{ flex: 1 }}>
+                              <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                                {id}
+                                {v?.externalMortgageIntentId
+                                  ? ` · ${v.externalMortgageIntentId}`
+                                  : ''}
+                              </Typography>
+                            </Box>
+
+                            <Button
+                              size="small"
+                              variant="outlined"
+                              onClick={() => fetchCaseData(id)}
+                              disabled={loadingCaseData}
+                              sx={{ textTransform: 'none' }}>
+                              Ansehen
+                            </Button>
+                          </Stack>
+                        );
+                      })}
+                    </Box>
+                  )}
                 </Box>
-                <Box ml="auto">
-                  <Button variant="outlined" size="small" onClick={close}>
-                    <Translations text="COMMON.CANCEL" />
-                  </Button>
+              ) : null}
+              {caseData ? (
+                <Box>
+                  <Stack direction="row" alignItems="center" gap={2} sx={{ mb: 3 }}>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      Vorgang {nummer}
+                    </Typography>
+                    <Button
+                      size="small"
+                      onClick={() => setVorgang(null)}
+                      sx={{ textTransform: 'none', ml: 'auto' }}>
+                      Zurück zur Liste
+                    </Button>
+                  </Stack>
+
+                  <Stack spacing={3} sx={{ mb: 4 }}>
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Personen ({personen.length})
+                      </Typography>
+                      {personen.map((p, i) => (
+                        <Typography key={p?.externalPersonId || i} variant="body2">
+                          {personName(p)}
+                          {p?.birthDate ? ` · geb. ${alsTag(p.birthDate)}` : ''}
+                        </Typography>
+                      ))}
+                      {personen.length === 0 ? (
+                        <Typography variant="body2" color="text.secondary">
+                          keine
+                        </Typography>
+                      ) : null}
+                    </Box>
+
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Kinder ({kinder.length})
+                      </Typography>
+                      {kinder.map((k, i) => (
+                        <Typography key={i} variant="body2">
+                          {personName(k)}
+                          {k?.birthDate ? ` · geb. ${alsTag(k.birthDate)}` : ''}
+                        </Typography>
+                      ))}
+                    </Box>
+
+                    <Box>
+                      <Typography variant="caption" color="text.secondary">
+                        Objekte ({objekte.length})
+                      </Typography>
+                      {objekte.map((o, i) => (
+                        <Typography key={i} variant="body2">
+                          {o?.estateRole || 'Objekt'}
+                          {o?.address?.postalCode || o?.address?.city
+                            ? ` · ${o.address.postalCode || ''} ${o.address.city || ''}`.trim()
+                            : ''}
+                        </Typography>
+                      ))}
+                    </Box>
+                  </Stack>
+
+                  <Stack direction="row" justifyContent="flex-end" gap={3}>
+                    <Button
+                      variant="contained"
+                      onClick={uebernehmen}
+                      disabled={uebernimmt || personen.length === 0}
+                      startIcon={uebernimmt ? <CircularProgress size={16} color="inherit" /> : null}
+                      sx={{ textTransform: 'none' }}>
+                      {uebernimmt ? 'Übernimmt…' : 'Als EasyBaufi-Fall übernehmen'}
+                    </Button>
+                  </Stack>
+                  {personen.length === 0 ? (
+                    <Alert severity="warning" sx={{ mt: 3, fontSize: 12.5 }}>
+                      Ohne Personen entsteht keine sinnvolle Akte — dieser Vorgang ist bei eHyp
+                      leer.
+                    </Alert>
+                  ) : null}
                 </Box>
-                <Button
-                  variant="contained"
-                  size="small"
-                  // onClick={importData}
-                  onClick={getCaseData}
-                  disabled={!formik.values.account || !formik.values.caseId || loading}>
-                  Suchen
-                  {loading && <CircularProgress size={12} sx={{ marginLeft: '8px' }} />}
-                </Button>
-              </Stack>
-            </Box>
-          </form>
-        )}{' '}
+              ) : null}
+            </>
+          </>
+        )}
+
         {!loading && integrations && integrations.length === 0 && !next && (
           <>
             <Box mb={5}>
